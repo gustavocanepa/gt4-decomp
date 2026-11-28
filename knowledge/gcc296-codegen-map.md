@@ -1082,3 +1082,16 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - Jump tables need the empty `case N:` labels; four labels give a compare tree.
 - Index the array, not a pointer copy: `buf[i]` keeps `daddu t0,s0` (002AD388).
 - Open: 0023E740 and 002B7310 (2 off each), 0026F0A8 (3 off), 004C6C90 (3 off), 00529770 (23 off), 0052C640 (2 off).
+
+## 24. Fourth pass of 2026-11-28 (wA7 / wB7)
+
+- A guarded call (`if (e) f(n, &x);` where cse folds the guard away) followed by a label keeps flow's `(use (const_int 0))`, lengthening the live range of every pseudo live across it by one insn; this fixed an s0/s1 priority swap (00529770).
+- A load from a union member has alias set 0, so later stores become its dependents and it issues first in sched2; `struct { u16; u16; } __attribute__((aligned(4)))` keeps the 4-byte SImode slot with a u16 alias set and ties the counts (00529770). A plain two-u16 struct is BLKmode in a 16-byte slot.
+- A 64-bit scratch (`long m = length;`) is not unified by cse (one mode per class) and shows up as a plain `daddu` copy (004C6C90).
+- `struct Node : Link, Entry` with `e = n->used ? (Entry *)n : 0` equals the inline null-checked cast (00529770).
+- Reference local vs pointer local in a loop: `ReplayCar &rc = r->cars[i];` keeps an unbiased cursor; a pointer local is strength-reduced and biases the cursor (00388E38). Block-move scratch registers are reload registers taken round-robin from the spill pool.
+- `int` accessor into a `u8` keeps `lw` + `sb`; a direct `u8 = int field` narrows to `lbu` at expand.
+- Float constants as early locals: cse1 merges per-call constant pseudos into one callee-saved register; gcse cprop undoes it only if the single set is in another block than the use. `float w = 640.0f;` before an earlier `if` gives `li.s` at each call (00342B28). Pointer locals for `base + K` arguments are placed early by sched1.
+- `spin / 2.0f` always folds to `* 0.5f`; `spin / (float)(passes - 1)` with `int passes = 3` keeps `div.s` with the constant loaded in the loop (003E0FF8). Members read through an inline `get()` get their `this` address hoisted by loop.c.
+- A const member through a ctor-`this` register survives calls in cse; at `sp+N` it is reloaded.
+- Open: 00338088 (32 off), 0039A908 (22 off), 0052C640, 0023E740, 00214D28, 002B7310 (2 off each).
