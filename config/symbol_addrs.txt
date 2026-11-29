@@ -9039,3 +9039,6 @@ litodp = 0x0057FB88; // type:func
 // Function starts splat missed: the code after a break-trap stub and its nop padding (2026-10-22)
 func_0058B3B8 = 0x0058B3B8; // type:func
 func_005C1D50 = 0x005C1D50; // type:func
+
+// Reconstructed libstream constructor, using the EE-GCC 2.96 symbol spelling.
+__11VoiceFilterUx = 0x0055CFE8; // type:func
