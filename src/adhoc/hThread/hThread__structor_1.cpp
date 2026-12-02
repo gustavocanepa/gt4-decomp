@@ -52,7 +52,6 @@ typedef int s32;
 struct RefCounter;
 extern "C" void func_003285A8(RefCounter *p);
 extern "C" void func_003285F8(RefCounter *p);
-extern "C" TypeInfo *HObject__tf(void);
 extern "C" TypeInfo *func_005F0970(void);
 extern "C" void hObject__structor_2(void *self, int inCharge);
 extern char D_0069E298[];
