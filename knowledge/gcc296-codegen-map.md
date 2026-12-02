@@ -1120,3 +1120,9 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - Handlers that run in sequence and reuse one stack area: a `union` of per-handler frame structs, with a size assertion.
 - Placement-new of a `Value[N]` array into frame storage recovers the register assignment that pointer arithmetic does not.
 - Reusing an existing pointer local for a callback result, while taking the argument array directly from its frame, only works in combination: each change alone left the diff score unchanged.
+
+## 27. Mid-size round (2026-12-02), func_003AB570 / 0049B850
+
+- Which use of a shared variable comes last decides the scheduler's tie-break (the dying use is favoured). Moving the last use changes issue order and with it the float register assignments. This closed 003AB570 after a 600 s permuter run found nothing.
+- Where an expression's first use sits can fix where its instructions land (a `nreg << 60` moved inside the first block that uses it placed the `dsll32`).
+- Recomputing a cursor after the stores, or an inline helper around the tag write, does not keep a separate copy of the cursor.
