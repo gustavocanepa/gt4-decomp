@@ -46,7 +46,7 @@ public:
 extern "C" GeometryInfo *func_0038DC00(CarGeometry *);
 extern "C" void func_00487830(Quaternion *, const Vec *, float);
 extern "C" void func_00421D30(const Quaternion *, float *, float, float, float);
-extern "C" void func_00421E50(Vec *, const Quaternion *, const Vec *);
+extern "C" void Numerical_Math__Quaternion__rotate(Vec *, const Quaternion *, const Vec *);
 
 // Stack layout indicates separate 16-byte-aligned samples for the two rotations.
 // The original angle type name is unknown.
@@ -85,7 +85,7 @@ extern "C" void func_003B1FA8(Crew *crew, CarGeometry *geo,
     func_00487830(&rotation, normal, mirroredPitch.value);
     Vec *delta = &offset;
     delta->set(-info->x, info->y, -info->z);
-    func_00421E50(normal, &rotation, delta);
+    Numerical_Math__Quaternion__rotate(normal, &rotation, delta);
 
     float dx = normal->x + info->x;
     float dy = normal->y;

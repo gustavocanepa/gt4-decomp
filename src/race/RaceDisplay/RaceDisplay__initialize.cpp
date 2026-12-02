@@ -250,7 +250,7 @@ void RaceRichCountDisplay__setTotal(LapCounter *, int);
 void func_003ADF00(Tooltip *);
 void func_003AE2B8(Tooltip *, int enabled);
 void RaceDisplayObjectBase__setLocation(void *, short x, short y);
-void func_003AEC90(void *, short width, short height);
+void RaceMiniMap__virtual_07(void *, short width, short height);
 void RaceDisplayObjectBase__setAlignment(void *, int, int);
 void RaceDisplayObjectBase__selectTexture(void *, const char *);
 void func_003BECB0(MiniMap *, Organization *);
@@ -317,8 +317,8 @@ extern "C" void RaceDisplay__initialize(RaceDisplay *self) {
     RaceMessageDisplay__clear(resultScore);
     RaceDisplayObjectBase__setAlignment(resultLabel, 2, 2);
     RaceDisplayObjectBase__setAlignment(resultScore, 2, 2);
-    func_003AEC90(resultLabel, 560, 0);
-    func_003AEC90(resultScore, 560, 0);
+    RaceMiniMap__virtual_07(resultLabel, 560, 0);
+    RaceMiniMap__virtual_07(resultScore, 560, 0);
     RaceDisplayObjectBase__setLocation(resultLabel, 320, 264);
     RaceDisplayObjectBase__setLocation(resultScore, 320, 304);
     resultLabel->setVisible(true);
@@ -436,6 +436,6 @@ extern "C" void RaceDisplay__initialize(RaceDisplay *self) {
     music->scaleY = 1.0f;
     music->field1C = 0;
     RaceDisplayObjectBase__setLocation(music, 41, 432);
-    func_003AEC90(music, 0, 0);
+    RaceMiniMap__virtual_07(music, 0, 0);
     AutomaticFader__reset(&self->music.fader);
 }

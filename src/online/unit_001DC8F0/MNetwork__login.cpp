@@ -80,7 +80,7 @@ extern "C" s32 func_001F2958(s32);
 extern "C" s32 func_001F5BB8(s32);
 extern "C" s32 func_001F29A8(s32);
 /* MNetwork login: config/adhoc_methods.txt. Partial layouts follow MNetwork__adduser. */
-extern "C" void func_001DEF80(s32 *ret, void *ctx, s32 argc, Obj **args) {
+extern "C" void MNetwork__login(s32 *ret, void *ctx, s32 argc, Obj **args) {
     s32 h0[4];
     union { Str s; s32 h[4]; } u;
     Str b;

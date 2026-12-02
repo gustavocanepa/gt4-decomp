@@ -27,7 +27,7 @@ static inline int isDue(Sequence *s)
 }
 
 extern "C" {
-void func_0055CFE8(void *out, long long id);
+void __11VoiceFilterUx(void *out, long long id);
 void func_0055C9A0(int, void *, void (*)(void), void *, int);
 void func_0055AB00(void);
 
@@ -35,7 +35,7 @@ void func_0055AB98(Sequence *s)
 {
     if (s->pending) {
         int id[16];
-        func_0055CFE8(id, s->target);
+        __11VoiceFilterUx(id, s->target);
         func_0055C9A0(id[0], id, func_0055AB00, s, 0);
         s->pending = 0;
     }

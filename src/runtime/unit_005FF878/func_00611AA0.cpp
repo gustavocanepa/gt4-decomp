@@ -7,7 +7,7 @@ struct Owner { char p0[8]; s64 id; int key; s16 x,y; char p18[12]; int f24; char
 extern s64 D_006C8BD0;
 extern "C" void *func_00559AC0(void*,u32);
 extern "C" void func_0055A8B0(Owner*,void*,int,int,int,void*,Tone*);
-extern "C" int func_0055CFE8(Request*,s64);
+extern "C" int __11VoiceFilterUx(Request*,s64);
 extern "C" void *func_0055D0B0(Request*,int);
 extern "C" void *func_0055D1C0(Request*);
 extern "C" void func_0055D5F0(void*,int);
@@ -27,7 +27,7 @@ extern "C" void func_00611AA0(Owner *self,int index,int note,int arg3) {
     int value,selector;
     if(key!=-1) {
         selector=key;
-        func_0055CFE8(&req,self->id);
+        __11VoiceFilterUx(&req,self->id);
         voice=func_0055D0B0(&req,selector);
         if(voice) { value=0; goto setup; }
         goto done;
@@ -35,13 +35,13 @@ extern "C" void func_00611AA0(Owner *self,int index,int note,int arg3) {
         value=tone->a;
         selector=tone->b;
         if(value) {
-            func_0055CFE8(&req,D_006C8BD0);
+            __11VoiceFilterUx(&req,D_006C8BD0);
             req.flags|=32;
             req.m24=value;
             voice=func_0055D1C0(&req);
         }
         if(!voice) {
-            func_0055CFE8(&req,self->id);
+            __11VoiceFilterUx(&req,self->id);
             req.flags|=2;
             req.m14=4;
             voice=func_0055D1C0(&req);

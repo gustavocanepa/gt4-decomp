@@ -19,7 +19,7 @@ struct S00659988 {
 extern char D_0055CF28[];
 extern char D_00655340[];
 extern "C" void func_00576100(void *);
-extern "C" void func_0055CFE8(void *, s64);
+extern "C" void __11VoiceFilterUx(void *, s64);
 extern "C" void func_0055C9A0(s32, void *, void *, void *, s32);
 extern "C" void func_00576140(void *);
 
@@ -39,7 +39,7 @@ extern "C" void func_0055BB30(s32 *arg0, void *arg1) {
     v_s2 = (char *)&D_00655340;
     func_00576100(v_s2);
     if (((struct func_0055BB30_arg0 *)arg0)->unk60 != 0) {
-        func_0055CFE8(buf0, ((struct func_0055BB30_arg0 *)arg0)->unk28);
+        __11VoiceFilterUx(buf0, ((struct func_0055BB30_arg0 *)arg0)->unk28);
         func_0055C9A0(buf0[0], buf0, &D_0055CF28, arg1, 0);
         ((struct func_0055BB30_arg0 *)arg0)->unk60 = 0;
     }

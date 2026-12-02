@@ -11,7 +11,7 @@ extern "C" void func_004AA168(unsigned int);
 extern "C" int func_004A2A10(int);
 extern "C" void func_004A6668(float,float,float,float,float,float,float,float);
 /* magnifyScreen: render the active buffer using inset texture coordinates. */
-extern "C" void func_002182E0(void *self, float x, float y, float scale, float border, unsigned int color)
+extern "C" void mRenderContextPS2__magnifyScreen(void *self, float x, float y, float scale, float border, unsigned int color)
 {
     Table *t = &D_0061850C;
     Entry *e = &t->e[t->m78];

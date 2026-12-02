@@ -49,7 +49,7 @@ struct StreamOwner {
 extern InterruptSection D_00655340;
 extern "C" void func_00576100(InterruptSection *section);
 extern "C" void func_00576140(InterruptSection *section);
-extern "C" void func_0055CFE8(VoiceFilter_0055B898 *filter, u64 selectionMask);
+extern "C" void __11VoiceFilterUx(VoiceFilter_0055B898 *filter, u64 selectionMask);
 extern "C" void func_0055C9A0(VoiceSystem *system, VoiceFilter_0055B898 *filter,
                                void (*callback)(Voice *voice, s32 payload), s32 payload,
                                void (*postCallback)(s32 payload));
@@ -59,7 +59,7 @@ extern "C" void func_0055B898(StreamOwner *self) {
     u8 pendingValue = self->stream.get();
     self->channels[channel].channelValue = pendingValue;
     VoiceFilter_0055B898 filter;
-    func_0055CFE8(&filter, self->selectionMask);
+    __11VoiceFilterUx(&filter, self->selectionMask);
     filter.channelCriterion = channel;
     filter.enabledConstraints |= 0x40;
     func_00576100(&D_00655340);

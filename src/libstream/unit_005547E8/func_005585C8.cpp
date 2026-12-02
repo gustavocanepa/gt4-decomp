@@ -2,7 +2,7 @@
 struct Callback { void (*fn)(); int arg; };
 extern int D_0064D260,D_0064D25C,D_0064D254,D_0064D258;
 extern void *D_00873560;
-extern "C" void *func_005C1498(unsigned);
+extern "C" void *exception__structor_0(unsigned);
 extern "C" void func_00557C70(void *,float);
 extern "C" int func_005782E8(int,int);
 extern "C" int func_00578B50(unsigned,int);
@@ -16,7 +16,7 @@ extern "C" void func_005585C8(float f) {
     Callback cb;
     if(!D_0064D260) {
         void **storage=&D_00873560;
-        void *p=func_005C1498(0x7a0);
+        void *p=exception__structor_0(0x7a0);
         func_00557C70(p,f);
         *storage=p;
         int *sema=&D_0064D25C;
