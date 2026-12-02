@@ -1114,3 +1114,9 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - `s32 *p = &self->field;` declared inside the loop body is hoisted to the preheader and spilled; declared before the loop it is set before the guard.
 - Identical tail calls in two switch cases add weighted references (shifting register allocation) while jump2 still merges the code.
 - Flag bytes inside a `u64` overlapping the next field: `*(u64 *)&f` with two separate `&= ~mask` statements. Bitfields emit `sb`.
+
+## 26. Online script event dispatch, func_001FADB0 (PR #90, mellotroniac-collab)
+
+- Handlers that run in sequence and reuse one stack area: a `union` of per-handler frame structs, with a size assertion.
+- Placement-new of a `Value[N]` array into frame storage recovers the register assignment that pointer arithmetic does not.
+- Reusing an existing pointer local for a callback result, while taking the argument array directly from its frame, only works in combination: each change alone left the diff score unchanged.
