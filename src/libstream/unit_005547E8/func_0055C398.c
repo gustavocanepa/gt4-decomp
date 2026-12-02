@@ -28,7 +28,7 @@ extern u64 D_006C8BD0;
 extern void func_00576100(struct Section *s);
 extern void func_00576140(struct Section *s);
 extern void func_0055C928(void *o, int index, int value, int notify);
-extern void func_0055CFE8(struct Req *r, u64 key);
+extern void __11VoiceFilterUx(struct Req *r, u64 key);
 extern void func_0055D2C0(struct Req *r, int a, int b);
 
 static inline void set_(int kind, int mask, int notify, struct Target *target) {
@@ -37,7 +37,7 @@ static inline void set_(int kind, int mask, int notify, struct Target *target) {
         func_00576100(&D_00655340);
         target->mask = mask;
         if (notify) {
-            func_0055CFE8(&r, D_006C8BD0);
+            __11VoiceFilterUx(&r, D_006C8BD0);
             r.target = target;
             r.kind = kind;
             r.flags |= 9;

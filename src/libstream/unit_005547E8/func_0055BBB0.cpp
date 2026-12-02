@@ -6,7 +6,7 @@ typedef signed char s8;
 typedef unsigned long long u64;
 struct VoiceSystem;
 struct Voice { char unknown00[0xE0]; };
-struct VoiceFilter {
+struct VoiceFilter_0055BBB0 {
     VoiceSystem *system;
     s32 unknown04;
     u64 selectionMask;
@@ -49,8 +49,8 @@ struct StreamOwner {
 extern InterruptSection D_00655340;
 extern "C" void func_00576100(InterruptSection *section);
 extern "C" void func_00576140(InterruptSection *section);
-extern "C" void func_0055CFE8(VoiceFilter *filter, u64 selectionMask);
-extern "C" void func_0055C9A0(VoiceSystem *system, VoiceFilter *filter,
+extern "C" void __11VoiceFilterUx(VoiceFilter_0055BBB0 *filter, u64 selectionMask);
+extern "C" void func_0055C9A0(VoiceSystem *system, VoiceFilter_0055BBB0 *filter,
                                void (*callback)(Voice *voice, s32 payload), s32 payload,
                                void (*postCallback)(s32 payload));
 extern "C" void func_0055CF28(Voice *voice, s32 payload);
@@ -61,8 +61,8 @@ extern "C" void func_0055BBB0(StreamOwner *self, s32 channel, s32 enabled, s32 p
     else
         record->playbackEnabled = 0;
     if (record->playbackEnabled != 0 && record->active != 0) {
-        VoiceFilter filter;
-        func_0055CFE8(&filter, self->selectionMask);
+        VoiceFilter_0055BBB0 filter;
+        __11VoiceFilterUx(&filter, self->selectionMask);
         func_00576100(&D_00655340);
         filter.channelCriterion = channel;
         filter.enabledConstraints |= 0x40;

@@ -20,7 +20,7 @@ extern char D_0055CF28[];
 extern char D_00655340[];
 extern s64 D_006C8BD0;
 extern "C" void func_00576100(void *);
-extern "C" void func_0055CFE8(void *, s64);
+extern "C" void __11VoiceFilterUx(void *, s64);
 extern "C" void func_0055C9A0(s32, void *, void *, void *, s32);
 extern "C" void func_00576140(void *);
 
@@ -32,7 +32,7 @@ extern "C" void func_0055A550(s32 *arg0, void *arg1) {
     char *v_s2;
     v_s2 = (char *)&D_00655340;
     func_00576100(v_s2);
-    func_0055CFE8(buf0, D_006C8BD0);
+    __11VoiceFilterUx(buf0, D_006C8BD0);
     buf3[0] = (buf3[0] | 0x1);
     buf1[0] = 0x5;
     if (arg1 != 0) {
