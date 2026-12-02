@@ -1095,3 +1095,22 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - `spin / 2.0f` always folds to `* 0.5f`; `spin / (float)(passes - 1)` with `int passes = 3` keeps `div.s` with the constant loaded in the loop (003E0FF8). Members read through an inline `get()` get their `this` address hoisted by loop.c.
 - A const member through a ctor-`this` register survives calls in cse; at `sp+N` it is reloaded.
 - Open: 00338088 (32 off), 0039A908 (22 off), 0052C640, 0023E740, 00214D28, 002B7310 (2 off each).
+
+## 25. Large-function round (2026-12-02), gcc 2.96
+
+- `if (c < -1) c += 0x10000;` produces the `slt` + `mult` shape.
+- A pointer taken after a loop recreates the `b` + `lbu` exit.
+- `if (x == 0) v = 1.0f; else v = x * k;` keeps the reloads.
+- `throw()` on a callee changes the delay-slot branch (`bnez` vs `bnel`).
+- `*const` on stack-passed pointer parameters marks the argument reloads unchanging, so sched2 hoists them.
+- `int idx = s[strlen(s) - 1] - '1';` as its own statement avoids folding.
+- Literals bound to `const f32 &` create temporaries right to left.
+- `(unsigned)(x - 1) < 2` gives `addiu` / `sltiu`.
+- A duplicated tail in both arms lets sched2 order the arguments per arm before jump2 merges them.
+- gcse PRE orders loop-hoisted addresses by the first set of each address pseudo.
+- A POD `struct Iter { Entry *p; }` with inline `operator*` / `operator++` keeps the iterator in a stack slot. A plain pointer loses the slot.
+- `operator!=(Entry *const &)` against an `end()` returning `Entry *` fixes a v0/v1 swap at the loop tail.
+- A virtual prototype written float-first, `fn(this, f32, s32...)`, keeps the EABI registers but changes argument evaluation order.
+- `s32 *p = &self->field;` declared inside the loop body is hoisted to the preheader and spilled; declared before the loop it is set before the guard.
+- Identical tail calls in two switch cases add weighted references (shifting register allocation) while jump2 still merges the code.
+- Flag bytes inside a `u64` overlapping the next field: `*(u64 *)&f` with two separate `&= ~mask` statements. Bitfields emit `sb`.
