@@ -1149,3 +1149,4 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - A hard-register first operand blocks local-alloc tying (`px = $1 + k4` against `px = pw + k4`).
 - regmove rewrites `w2 = w + 16` into `w2 = t + 16` after `t = w` only if the destination is a different pseudo (read in regmove.c, 0049B850).
 - Not adopted: 0052C640 and 00214D28 match the judge only through zero offsets such as `((v | M) - M)` and `(x & 1) >> 1` written to steer scheduling. No plausible source contains them, so they stay unmatched.
+- The judge does not compare jump tables, so a MATCH can still send a case to the wrong body. The full build catches it ("differs from the original"): in 00376638 `case -1` is `goto done`, not part of `default`. Check that the function links before counting it.

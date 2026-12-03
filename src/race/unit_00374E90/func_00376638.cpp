@@ -198,6 +198,7 @@ extern "C" s32 func_00376638(Obj *self, s32 idx, char *source, Ctx *ctx, s32 arg
             goto done;
         }
         case -1:
+            goto done;
         case 8:
         default:
             if (func_00375F58(self, idx, saved, ctx, arg4, level, rng, 0) != 0)
