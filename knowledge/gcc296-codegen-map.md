@@ -1902,3 +1902,25 @@ Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the m
   issued in that same cycle (one later than here). Naming the two products as variables, in any
   order or position, moves the mul but swaps the l0/l1 registers or a `$v0`/`$v1` tie (7 rows).
 - Open on 00421828: retail's `mov.s $f1,$f0` with w stored from `$f1` (9/45), see the diary.
+
+## 47. Reference locals keep loop pointers unreduced; a jump-to-next-label decides a global tie (func_00392640, 2026-12-03)
+- **Base reduced, offset added at the use** (`addiu $a2,$s0,0x64` / `addiu $s0,$s0,8` each
+  iteration, instead of one pointer that already includes 0x64): g++ 2.96 sets every C++ reference
+  variable twice in .00.rtl (`ref = 0`, then `ref = &x`), so loop.c sees n_times_set 2 and does
+  not treat it as a giv: only `base + i*stride` is strength-reduced and the field offset stays at
+  the use. Write the element as a reference local in the loop body
+  (`const PlayerParam &param = info->players[i]; SePlayer &player = self->players[i];`) and use it
+  directly in later blocks: `SePlayer__Play(&player, ...)` with the call written directly
+  (arguments are evaluated last to first, so `&player` is read after the volume branches), and
+  smoothing written on `f32 &level`. Passing the reference to an inline helper's pointer parameter
+  undoes it: cse substitutes it into the parameter copy, which is a single-set giv again and is
+  reduced together with the offset (as is a temporary like `&self->groups[n].listener` passed
+  straight to a call, which retail also reduces with the offset).
+- **Invisible jump lengthens a live range**: `if (p < 0) f = -p; else f = p;` leaves a jump from the
+  then-arm to the label that follows it (deleted only by jump2) in each loop body that inlines it,
+  one more insn at lreg time. Here that made the reduced info base live 34 insns instead of 33,
+  priority 4117 against the hoisted `0x7FFFFFFE` limit's 4125 (11 refs, 40 insns x2 for its
+  constant `lui` set), and swapped `$s0`/`$s1`. `if (p < 0) p = -p; f32 magnitude = p;` emits
+  the same instructions without the jump and matches. When a global tie differs by 1 in live
+  length and every body insn reaches the output, look in the lreg dump for a jump to the next
+  label or a copy that reload deletes later.
