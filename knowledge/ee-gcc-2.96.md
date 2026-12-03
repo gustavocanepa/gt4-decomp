@@ -1036,3 +1036,20 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   differ only in the reload register; cross-jumping then merges them in the draft and not in
   retail until the earlier reload count matches. Fix the earlier differences first.
 - The `-991111-01` build differs from `-991111` in hazard nops (mtc1 -> c.eq.s, loop heads).
+
+## One local reused for three values; `else if` vs `||` and cse's jump following (func_00353EE8, 2960 B, 162 -> 0)
+- **Retail puts three successive float values in one register (`neg.s f5` slip, `sub.s f5 = 1 - ...`,
+  `div.s f5`) and issues the multiply that reads the second before the divide that writes the
+  third; yours issues the divide first and spreads them over more registers**: the source reuses
+  one local (`x = |slip|; x = 1 - x * a; k += x * b; x = (p + q) / r; k += x * c;`). The single
+  pseudo's anti-dependence orders sched1, and every later register shifts by one. The same goes for
+  `s = load; s = (s + C1) / C2; v *= s;`, which reuses the load's register for the divide.
+- **`if ((a > 0 && 0 < f) || (a < 0 && f < 0)) f *= g;` reuses an earlier zero register in the
+  second test; retail loads a fresh `mtc1 $zero` there but still has a single `f *= g`**: write
+  `if (a > 0 && 0 < f) f *= g; else if (a < 0 && f < 0) f *= g;`. The `else` label has two uses,
+  so cse1 neither follows the jump into it (`LABEL_NUSES == 1` is required) nor skips around the
+  first test. The second test keeps its own constant pseudo. jump2 then cross-jumps the two
+  `f *= g` into retail's single one, with a `bc1tl` whose delay slot holds the multiply.
+- **`&table[i].member` with `+0x70` folded into the symbol (`lui at; addiu at, 0x3720`) where retail
+  keeps the base in a register and adds `idx + 0x70` first**: read the fields directly
+  (`table[i].tone.b79`) rather than through a `T *p = &table[i].tone` pointer or an array member.
