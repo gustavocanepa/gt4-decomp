@@ -1925,6 +1925,33 @@ Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the m
   length and every body insn reaches the output, look in the lreg dump for a jump to the next
   label or a copy that reload deletes later.
 
+### Code-free references, reload's round robin, regmove/cprop on copies (func_0037FFB0, parked 9/807, 2026-12-03)
+- **Extra reference with no code = a load duplicated into both arms of an if/else** (jump2 merges
+  the tails). REG_N_REFS is recomputed at lreg, weighted by loop depth (flow.c adds
+  `loop_depth + 1`), and global.c's priority multiplies by floor_log2(refs), so 15 -> 16 refs
+  jumps the factor from 3 to 4 (pad: 914 -> 1298, enough to take `$s1` from a pointer at 1200).
+  Side effects to check: the merged variable is now global (can change its register: `lb $v0`
+  vs a block-local `lb $v1`); an explicit `else` gives the join label two uses, so cse stops
+  following the jump and constants are no longer shared across it.
+- **jump2 cross-jumps after sched2.** The merged copy of a duplicated tail ends up before the
+  join label, so it can never be scheduled among the join's insns. A retail `mov.s` that sits
+  in the middle of the join's schedule was never a duplicated tail.
+- **Live length ties**: insns that exist at lreg and vanish later (duplicated arm loads, jumps to
+  the next label, copies that reload deletes) count in REG_LIVE_LENGTH. Two duplicate loads inside
+  one pseudo's range (and not the rival's) cost it a 423/423 tie (ties go to the lower pseudo).
+- **Output-reload register = allocate_reload_reg's round robin, not find_reg.** greg's "Using reg N"
+  (find_reg) can say `$f0` for two insns in a row and the second still gets `$f1`: after a real
+  round-robin allocation into `$f0`, the next FP reload gets `$f1`. An inherited reload (value
+  already in the register) does not advance it. To get retail's `$f1`, the preceding FP reload
+  must be a real allocation: e.g. a spilled local loaded straight from memory (`panX = o->x`)
+  rather than copied from a hard-register temporary (`x = o->x; panX = x`).
+- **Copies of a call-crossing pseudo float past calls in sched1.** haifa only pins before the next
+  call the insns that use a pseudo with REG_N_CALLS_CROSSED == 0. regmove's optimize_reg_copy_1
+  turns `a = x; b = x;` (x dies at b) into `a = x; b = a;`. If `a` crosses calls, `b = a` is then
+  free to move after the call (a spill reload/store after `jal`). gcse cprop deletes `b = a`
+  outright when `a` is not modified between the copy and b's use (a vanished spill slot, insn
+  count -2). The copy survives only if its source is modified on some path before the use.
+
 ### A store through an inline pointer parameter orders a later frame load; a pointer alias reorders a preheader (func_003D4C38, matched 2026-12-03)
 - **v0/v1 of `addu; lw; andi; bnez`**: local-alloc ties the loaded value with its `andi` result
   (one qty, refs summed), so the value wins `$v0` unless an insn sits between the `lw` and the
