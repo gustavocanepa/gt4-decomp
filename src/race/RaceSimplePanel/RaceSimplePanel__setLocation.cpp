@@ -1,0 +1,128 @@
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+#define M2C_FIELD(p,t,o) (*(t)((char *)(p)+(o)))
+extern "C" void RaceDisplayObjectBase__setLocation(void *, s32, s32);
+extern "C" void RaceMiniMap__virtual_07(void *, s32, s32);
+extern "C" void RaceDisplayObjectBase__setAlignment(void *, s32, s32);
+extern "C" s32 func_003AFD78(s32, s32, s32);
+
+extern "C" void RaceSimplePanel__setLocation(char *arg0, s32 arg1, s32 arg2) {
+    s32 left;
+    s32 cx;
+    s32 right;
+    s32 bottom;
+    s32 temp_v0_2;
+    u16 temp_v1;
+
+    RaceDisplayObjectBase__setLocation(arg0, arg1, arg2);
+    left = func_003AFD78(M2C_FIELD(arg0, s16 *, 4), M2C_FIELD(arg0, s16 *, 8), M2C_FIELD(arg0, u8 *, 1));
+    temp_v0_2 = func_003AFD78(M2C_FIELD(arg0, s16 *, 6), M2C_FIELD(arg0, s16 *, 0xA), M2C_FIELD(arg0, u8 *, 2));
+    temp_v1 = (u16) M2C_FIELD(arg0, s16 *, 8);
+    bottom = temp_v0_2 + M2C_FIELD(arg0, s16 *, 0xA);
+    cx = left + (s16)temp_v1 / 2;
+    right = left + (s16)temp_v1;
+    if (M2C_FIELD(arg0, u8 *, 0x388) != 0) {
+        RaceDisplayObjectBase__setLocation(arg0 + 0x2C, right - 0x1A, bottom - 0x2C);
+        RaceMiniMap__virtual_07(arg0 + 0x2C, 0x52, 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x2C, 1, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x48, right - 0x3B, bottom - 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x48, 1, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x100, right - 0x1A, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x100, 0xA0, 0xA);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x100, 1, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x124, right - 0x72, bottom - 0x2C);
+        RaceMiniMap__virtual_07(arg0 + 0x124, 0x18, 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x124, 1, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x17C, right - 0x8F, bottom - 0x2D);
+        RaceMiniMap__virtual_07(arg0 + 0x17C, 0x2C, 0x20);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x17C, 1, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x1D4, right - 0x8E, bottom - 0x1C);
+        RaceMiniMap__virtual_07(arg0 + 0x1D4, 8, 8);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x1D4, 1, 0);
+        { s32 *p = (s32 *)(arg0 + 0x290); *p &= ~0xFF; }
+        RaceDisplayObjectBase__setLocation(arg0 + 0x210, left, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x210, 0x16, 0x42);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x210, 0, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0xD0, left + 0x20, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0xD0, 0x28, 0x44);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0xD0, 0, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x80, left + 0x50, bottom - 0x1E);
+        RaceMiniMap__virtual_07(arg0 + 0x80, 0x56, 0xB);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x80, 0, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0xA8, left + 0x50, bottom - 0x2A);
+        RaceMiniMap__virtual_07(arg0 + 0xA8, 0x56, 0xB);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0xA8, 0, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x2BC, left + 0x5C, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x2BC, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x2BC, 2, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x300, left + 0x78, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x300, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x300, 2, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x344, left + 0x94, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x344, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x344, 2, 1);
+        return;
+    }
+    if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
+        RaceDisplayObjectBase__setLocation(arg0 + 0x2C, right - 0x1A, bottom - 0x2C);
+        RaceMiniMap__virtual_07(arg0 + 0x2C, 0x52, 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x2C, 0xD, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x48, right - 0x3B, bottom - 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x48, 0xD, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x80, left + 0x6B, bottom - 0x1E);
+        RaceMiniMap__virtual_07(arg0 + 0x80, 0x56, 0xB);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x80, 4, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0xA8, left + 0x6B, bottom - 0x2A);
+        RaceMiniMap__virtual_07(arg0 + 0xA8, 0x56, 0xB);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0xA8, 4, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0xD0, left + 0x3A, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0xD0, 0x28, 0x44);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0xD0, 4, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x100, right - 0x1A, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x100, 0xA0, 0xA);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x100, 0xD, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x124, right - 0x72, bottom - 0x2C);
+        RaceMiniMap__virtual_07(arg0 + 0x124, 0x18, 0x1A);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x124, 0xD, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x17C, right - 0x8F, bottom - 0x2D);
+        RaceMiniMap__virtual_07(arg0 + 0x17C, 0x2C, 0x20);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x17C, 0xD, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x1D4, right - 0x8E, bottom - 0x1C);
+        RaceMiniMap__virtual_07(arg0 + 0x1D4, 8, 8);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x1D4, 0xD, 0);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x210, left + 0x1A, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x210, 0x16, 0x42);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x210, 4, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x290, cx, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x290, 0xD6, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x290, 2, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x344, left + 0xAF, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x344, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x344, 6, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x300, left + 0x93, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x300, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x300, 6, 1);
+        RaceDisplayObjectBase__setLocation(arg0 + 0x2BC, left + 0x77, bottom);
+        RaceMiniMap__virtual_07(arg0 + 0x2BC, 0x18, 0x18);
+        RaceDisplayObjectBase__setAlignment(arg0 + 0x2BC, 6, 1);
+        return;
+    }
+    RaceDisplayObjectBase__setLocation(arg0 + 0x2C, right - 0x1A, bottom);
+    RaceMiniMap__virtual_07(arg0 + 0x2C, 0x52, 0x1C);
+    RaceDisplayObjectBase__setAlignment(arg0 + 0x2C, 0xD, 1);
+    RaceDisplayObjectBase__setLocation(arg0 + 0x48, right - 0x3B, bottom - 8);
+    RaceDisplayObjectBase__setAlignment(arg0 + 0x48, 0xD, 1);
+    RaceDisplayObjectBase__setLocation(arg0 + 0x80, left + 0x4A, bottom);
+    RaceMiniMap__virtual_07(arg0 + 0x80, 0x56, 0xB);
+    RaceDisplayObjectBase__setAlignment(arg0 + 0x80, 4, 1);
+    RaceDisplayObjectBase__setLocation(arg0 + 0xA8, left + 0x4A, bottom - 0xC);
+    RaceMiniMap__virtual_07(arg0 + 0xA8, 0x56, 0xB);
+    RaceDisplayObjectBase__setAlignment(arg0 + 0xA8, 4, 1);
+    RaceDisplayObjectBase__setLocation(arg0 + 0xD0, left + 0x1A, bottom);
+    RaceMiniMap__virtual_07(arg0 + 0xD0, 0x28, 0x44);
+    RaceDisplayObjectBase__setAlignment(arg0 + 0xD0, 4, 1);
+}

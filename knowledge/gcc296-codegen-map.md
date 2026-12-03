@@ -1494,3 +1494,83 @@ residuals: every difference below was read there, and none of them needed a poin
   sched, killed in gcse. In alias.c only `fixed_scalar_and_varying_struct_p` separates the two (sched passes
   `rtx_varies_p`, gcse `rtx_addr_varies_p`): strict aliasing, the result store flagged scalar (`mem/f`) and `len`
   alias-compatible with it. 150 variants did not produce a `mem/f` half-word store inside the 8-byte result.
+
+## 39. Worker fX1 round (2026-12-03): matched 003A7AB8 (2008 B); 00175920 at 2/374, structure solved
+
+- **Class neighbours beat byte similarity.** 003A7AB8 (RaceSimplePanel setLocation) shares no long instruction
+  runs with its solved siblings (RaceOnboardPanel / RacePriusPanel setLocation), yet their header, compiler
+  marker (no-strict-aliasing) and statement style made the kept m2c draft match in two judge runs. For a named
+  method, grep `src/` for the other classes' method of the same name and for the callees before anything else.
+- **m2c address temporaries are not variables.** In a layout function of call triples
+  (`setLocation(obj, x, y); setSize(obj, w, h); setAlignment(obj, a, b);`) every `temp_sN = arg0 + K` and
+  `temp = right - 0x1A` of the draft is cse output: write `arg0 + K` and the coordinate expression at each
+  call and let cse, the allocator and sched place them (149 -> 0 of 501 with one more rule below).
+- **`addiu a3,s6,K; lw v0,0(a3); ...; sw v0,0(a3)`** (an address kept in a register for one read-modify-write,
+  not folded into the offsets) = the field is reached through a block-local pointer:
+  `{ s32 *p = (s32 *)(arg0 + 0x290); *p &= ~0xFF; }`. `FIELD(arg0, 0x290) &= ~0xFF` folds to `lw/sw 0x290(s6)`.
+- **`lui v1,HI; addiu v0,v1,LO` (high part and address in different registers) for a constant address stored
+  once** = the high part is a pseudo shared across blocks that got no register, re-emitted by reload into the
+  next free register. The source that gives it: the same symbol stored earlier in a store that flow deletes as
+  dead. Typical C++: constructor writes the base vtable then the derived one (`pc->vtbl = BaseVt;
+  pc->vtbl = DerivedVt;`, only the second `sw` survives), destructor resets the base vtable in every exit
+  path. gcse makes the later `(high BaseVt)` reuse the first one, flow (mem_set_list) deletes the overwritten
+  store, the hi pseudo crosses calls with all saved registers taken and stays unallocated. Tried and NOT
+  giving it: a temp or function-wide variable for the address, inline destructor, a doubled store at the
+  tail, `Sym + 0x20` spellings, symbol type shapes (00175920).
+- **All nine saved registers in use = function-scope pointer locals stop getting registers.** `Cb *pc = &c;`
+  then shows as `sw v0,0x20(sp)` for `pc->vtbl = ...` (reload substitutes the equivalent address) and as
+  `addiu v0,sp,0x20; daddu a3,v0` where it is passed. The sibling with one saved register free keeps the same
+  source in `$s5` (001756A0 against 00175920): do not change the source, count the saved registers.
+- **Ignored `int` results, three more sightings** (section 32): `jal ctor; lw v1,0(fp)` (next load in v1),
+  `jal f; li v1,1; beq s0,v1` (switch constant in v1) and `jal dtor; lui v1` each needed the preceding callee
+  declared `int`. With the shared-hi rule above the destructor goes back to `void`.
+- **An early-exit arm that ends in the function's cleanup shows as `b` into the middle of the main arm's
+  tail** (here onto `jal dtor` with only `daddu a0,sN` in the slot). Write the cleanup twice (`...; return;`
+  in the arm); one shared tail gives `jal; li; b` in the arm instead. A phi pointer (`del = pa` in both arms,
+  one call) compiles to the same code.
+- `default: ok = 0;` in a switch whose other cases leave `ok` alone is what puts `daddu s7,zero,zero` in the
+  delay slot of both default branches although `ok` was initialised to 0 above.
+- **Global-alloc order is priority, then pseudo number; one insn of live length flips it.** Two pseudos with
+  the same reference count take saved registers in the order of `floor(log2(refs)) * refs * 10000 / length`
+  (`tools/alloc_table.py ADDR FILE`, column `pri`). 00175920 with the constructor rule: `arg0` 7 refs / 261
+  insns (536) against the main arm's array pointer 7 / 260 (538) = `$s5`/`$s6` swapped in 20 rows and nothing
+  else wrong. Insns that leave no code still count (unallocated pointer definitions, the shared hi, no-op
+  copies, `(use (const_int 0))` after a call that ends an `if` body). Open: one such insn less in block 1 or
+  the else arm, or one more between the last `*arg0 = nv` and the array destructor
+  (`build/swarm/fX1/y2.cpp`; `li4.cpp` is the 2/374 draft without the constructor rule).
+
+## 40. Worker fX2 round (2026-12-03), unit_00494578 network senders: no match; 00530630 at 3/308, 005303F0 structure solved, 0052B6A0 still 2/267
+
+Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swarm/fX2/005303f0_best.c`
+(C, as2004g). Rules that moved rows (each checked with the judge):
+
+- **Frame slots of C++ locals follow declaration order** when all are declared at function scope; a BLK
+  struct takes a 16-byte-rounded, 16-aligned slot. `struct {int a,b;} __attribute__((aligned(8)))` is DImode:
+  `x = T()` zeroes it with one `sd zero`. A plain (BLK) pair needs `*(long*)&tmp = 0` for the same `sd zero`.
+- **Two `lhu` of the same stack u16 around a compare** (`lhu v1; sltu; beqz; lhu v0; subu`) = the clamp
+  variable is `unsigned short n` (`n = 8; if (len < 8U) n = len;`): shorten_compare makes a HImode compare
+  whose load does not CSE with the later zero-extended load. `int`/`unsigned n` gives one load.
+- **`addiu sN,sp,K` hoisted into a saved register + `ldl/ldr K(sN)`** = the local is used through a pointer
+  local (`Id *hp = &h; f(hp); x = *hp;`), not `&h` twice.
+- **`beql` to the return right after a call in only one arm** = the null check lives in that arm only
+  (`else { ...; conn = get(0); if (conn == 0) return ...; }`), not after the join.
+- **Two stores in swapped order** (`sw` of the constant before the loaded value): load into a local first
+  (`int ga = G->a; src.a = 1; src.b = ga;`).
+- **Declaring an ignored callee `int` instead of `void`** shifts the next temp from v0 to v1.
+- **`ld a0,K(sp); lw v0,off(v1); jalr v0` with the 8-byte id never spilled to a temp** = `struct {int a,b}`
+  passed BY VALUE from C (as2004g). The same in C++ adds a 0x20 temp to the frame. 005303F0 uses it for
+  both the vtable `bad(key)` call and `func_00531F40(0, key, ...)`.
+- **Loaded `r->id` / `r->arg` shared between global stores and the next call's arg registers** = the call
+  passes the globals just stored (`open(&key, api, Hook.data, Hook.id)`); cse forwards the stored regs.
+  Passing `r->arg, r->id` again reloads.
+- **A vtable fn-pointer load that stays after preceding int stores** = the slot has the stores' alias set:
+  declare it `int open;` and cast at the call. A real function-pointer field (own alias set) lets sched1
+  hoist the load above the stores.
+- `addu s1,v1,s1` (operands swapped) = `p = r->len + p`.
+- Open, 00530630 tail: retail `andi v1; sh v1,0(fp); daddu t0,v1; ldr/ldl a1` (total not tied to t0). The
+  unaligned U64 field load is `unspec [mem:BLK alias 0]` (movdi_uld), so it always depends on the `sh` and
+  sched puts the store last; a typed `*(U64*)p` load gives retail's order but `ld`. Not tried: the whole
+  function as C with the id passed as a by-value pair (as in 005303F0).
+- Open, 005303F0 vcall block: retail loads call, id, api, arg in one group, then the three stores in source
+  order, then the fn pointer, `a0 = &key` in the delay slot. Pointer-typed hook or request fields let the
+  loads float but reverse the stores and swap s1/s2; locals for id/arg do the same.
