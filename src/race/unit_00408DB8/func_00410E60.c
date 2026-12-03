@@ -19,7 +19,7 @@ s32 func_003863D8(s32);                             /* extern */
 s32 func_003863E8(s32);                             /* extern */
 s32 func_00386418(s32);                             /* extern */
 s32 func_00386428(s32);                             /* extern */
-s32 func_0040FC78(s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *); /* extern */
+void func_0040FC78(s32, f32, f32, f32, f32, s32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, s32 *, s32 *); /* extern */
 
 struct func_00410E60_arg0 {
     s32 unk0;
@@ -80,7 +80,7 @@ void func_00410E60(struct func_00410E60_arg0 *arg0, s32 arg1, f32 fparg0, f32 fp
     temp_s3 = func_003863E8(arg0->unk8);
     temp_s2 = func_00385CC8(arg0->unk0);
     temp_s1 = func_00385CE8(arg0->unk0);
-    func_0040FC78(0, fparg0, fparg1, temp_f20, fparg2, arg1, sp5C, sp60, sp64, sp68, temp_s7, temp_s5, sp6C, temp_fp, temp_s6, temp_s4, temp_s3, temp_s2, temp_s1, func_00386428(arg0->unk8), &sp50, &sp54);
+    func_0040FC78(0, fparg0, fparg1, temp_f20, fparg2, arg1, (f32 *)sp5C, (f32 *)sp60, (f32 *)sp64, (f32 *)sp68, (f32 *)temp_s7, (f32 *)temp_s5, (f32 *)sp6C, (f32 *)temp_fp, (f32 *)temp_s6, (f32 *)temp_s4, (f32 *)temp_s3, (f32 *)temp_s2, (f32 *)temp_s1, (f32 *)func_00386428(arg0->unk8), &sp50, &sp54);
     temp_f20_2 = arg0->unk110;
     sp70 = func_00385BE8(arg0->unk0);
     sp74 = func_00385C08(arg0->unk0);
@@ -95,7 +95,7 @@ void func_00410E60(struct func_00410E60_arg0 *arg0, s32 arg1, f32 fparg0, f32 fp
     temp_s3_2 = func_003863D8(arg0->unk8);
     temp_s2_2 = func_00385CB8(arg0->unk0);
     temp_s1_2 = func_00385CD8(arg0->unk0);
-    func_0040FC78(1, fparg0, fparg1, temp_f20_2, fparg2, sp58, sp70, sp74, sp78, sp7C, sp80, temp_fp_2, temp_s7_2, temp_s6_2, temp_s5_2, temp_s4_2, temp_s3_2, temp_s2_2, temp_s1_2, func_00386418(arg0->unk8), &sp54, &sp50);
+    func_0040FC78(1, fparg0, fparg1, temp_f20_2, fparg2, sp58, (f32 *)sp70, (f32 *)sp74, (f32 *)sp78, (f32 *)sp7C, (f32 *)sp80, (f32 *)temp_fp_2, (f32 *)temp_s7_2, (f32 *)temp_s6_2, (f32 *)temp_s5_2, (f32 *)temp_s4_2, (f32 *)temp_s3_2, (f32 *)temp_s2_2, (f32 *)temp_s1_2, (f32 *)func_00386418(arg0->unk8), &sp54, &sp50);
     func_00386030(arg0->unkC, 0, sp50);
     func_00386030(arg0->unkC, 1, sp54);
 }
