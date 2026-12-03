@@ -1139,3 +1139,13 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - With sched2 enabled, local-alloc's widened fake lifetimes can prevent reuse of a floating-point register even when the true lifetimes do not overlap.
 - A single-level aggregate initializer emits a code-free memory CLOBBER in store_constructor. The BLK reference conservatively depends on earlier scalar stores; it consumes a sched1 issue slot, separating the sine's final use from the first corner's birth. Flattening the four Point subobjects into eight float fields leaves exactly one such CLOBBER and closes this 5/85 residual.
 - Causal controls with the original compiler under GDB: one canonical BLK CLOBBER inserted before sched1 gives 85/85, two give 23/85 differences. These are diagnostic only; the submitted aggregate initialization matches without debugger intervention or changed flags. Nested aggregates emit multiple CLOBBERs and can move other allocations.
+
+## 30. Fable near-miss round (2026-12-03): 00376638, 0023E740, 00411628
+
+- A draft that calls the float-to-double libcall explicitly (as m2c shows it) misorders arguments. Pass the float straight to the varargs function (00376638).
+- `path`/`name` initialised to 0 and read through an inline `text_of(Value *)` before the call gives retail's argument copy order (0023E740).
+- A redundant store of a value already in the slot survives to sched1 and local-alloc and leaves no code; it takes an issue slot and delays the next load, which can equalise two pointer lifetimes. Here it is a plausible `fix(...); *t = 0.0f;` (00411628).
+- A pre-call `T *p = array;` used after the call takes a sched1 ALU slot and leaves no code when it gets no register (003CA698, still 3/268).
+- A hard-register first operand blocks local-alloc tying (`px = $1 + k4` against `px = pw + k4`).
+- regmove rewrites `w2 = w + 16` into `w2 = t + 16` after `t = w` only if the destination is a different pseudo (read in regmove.c, 0049B850).
+- Not adopted: 0052C640 and 00214D28 match the judge only through zero offsets such as `((v | M) - M)` and `(x & 1) >> 1` written to steer scheduling. No plausible source contains them, so they stay unmatched.
