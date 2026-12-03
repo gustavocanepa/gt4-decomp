@@ -1133,3 +1133,9 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - 0023E740: sched1 shows retail's order needs the a1 copy not ready, or after a2; a plain call emits argument registers in order.
 - cse1 starts a pass at a loop exit test and follows the jump back into the body when the body label has a single use, folding addresses through equivalences set at the test. A second use of the label, or something before it, would block this (00338088).
 - 00338088: an `s32 n` inline parameter passed on to `pop(n)` lets cse reuse a saved register for a later `== 1` compare.
+
+## 29. Quad aggregate initialization, func_00453A58
+
+- With sched2 enabled, local-alloc's widened fake lifetimes can prevent reuse of a floating-point register even when the true lifetimes do not overlap.
+- A single-level aggregate initializer emits a code-free memory CLOBBER in store_constructor. The BLK reference conservatively depends on earlier scalar stores; it consumes a sched1 issue slot, separating the sine's final use from the first corner's birth. Flattening the four Point subobjects into eight float fields leaves exactly one such CLOBBER and closes this 5/85 residual.
+- Causal controls with the original compiler under GDB: one canonical BLK CLOBBER inserted before sched1 gives 85/85, two give 23/85 differences. These are diagnostic only; the submitted aggregate initialization matches without debugger intervention or changed flags. Nested aggregates emit multiple CLOBBERs and can move other allocations.
