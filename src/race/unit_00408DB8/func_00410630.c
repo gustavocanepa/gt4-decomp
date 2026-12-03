@@ -23,7 +23,7 @@ s32 func_00386408(s32);
 s32 func_00385B68(s32);                             /* extern */
 s32 func_00386418(s32);                             /* extern */
 s32 func_00386428(s32);                             /* extern */
-s32 func_0040FC78(s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *); /* extern */
+void func_0040FC78(s32, f32, f32, f32, f32, s32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, s32 *, s32 *); /* extern */
 
 struct func_00410630_arg0 {
     s32 unk0;
@@ -75,7 +75,7 @@ void func_00410630(struct func_00410630_arg0 *arg0, f32 fparg0, f32 fparg1, f32 
     temp_s3 = func_003863E8(arg0->unk8);
     temp_s2 = func_00385CC8(arg0->unk0);
     temp_s1 = func_00385CE8(arg0->unk0);
-    func_0040FC78(0, fparg0, fparg1, temp_f20, fparg2, 0, sp58, sp5C, sp60, sp64, sp68, temp_s7, temp_fp, temp_s6, temp_s5, temp_s4, temp_s3, temp_s2, temp_s1, func_00386428(arg0->unk8), &sp50, &sp54);
+    func_0040FC78(0, fparg0, fparg1, temp_f20, fparg2, 0, (f32 *)sp58, (f32 *)sp5C, (f32 *)sp60, (f32 *)sp64, (f32 *)sp68, (f32 *)temp_s7, (f32 *)temp_fp, (f32 *)temp_s6, (f32 *)temp_s5, (f32 *)temp_s4, (f32 *)temp_s3, (f32 *)temp_s2, (f32 *)temp_s1, (f32 *)func_00386428(arg0->unk8), &sp50, &sp54);
     p1 = (f32 *)func_00385BE8(arg0->unk0);
     p2 = (f32 *)func_00385C08(arg0->unk0);
     p3 = (f32 *)func_003863E8(arg0->unk8);
