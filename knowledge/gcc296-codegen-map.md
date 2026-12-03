@@ -1326,3 +1326,73 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
   copy on `$v1/$a0`; `int n = 2; ... p += n;` plus a `do { } while (0)` header block reproduces the first 17
   instructions but not the rest. Byte-wise copies give `lbu`, packed-int copies to a stack slot give `sw`: both
   wrong, retail's `lb`/`swl` come from block moves.
+
+## 35. Worker fV2 round (2026-12-03), library lane: matched 005570E0 (1608 B, soft-double loop)
+
+Read the loop pass's own log (`tools/rtl_dumps.py FILE --as ADDR`, then the `.loop` dump: "giv at N combined
+with giv at M", "reduced to", "not worth while, A vs B", "Reversed loop") before guessing at strength-reduction
+residuals: every difference below was read there, and none of them needed a pointer or volatile hack.
+
+- **Which base register an array address gets is decided by the field offset mod 16.** For `p->f[i]` with a
+  variable index, expand forms `(p + (offset mod 16)) + (i*size + offset - offset mod 16)` (DECL_OFFSET_ALIGN
+  is 128 bits on the EE), so a field at 0x88 goes through an invariant `p+8` and one at 0x90 through `p`
+  (or `p+16` for a member at +8 of an element whose array starts at +8). Loop's `combine_givs` only merges
+  givs whose bases are the same pseudo, so **rows of `struct Vec3 {double x,y,z} a[6]` give two pointer
+  families (x and z together, y alone), where `double a[6][3]` gives one**. Retail keeping two induction
+  pointers 8 bytes apart for one table (`-0x90(fp)` and `-0x90(v1)`) is this: write the element as a struct.
+- **An unreduced `addu v0,idx8,base; sd v, K(v0)` next to reduced pointers** is a store whose giv stood alone:
+  one DEST_ADDR giv has benefit 4, lifetime 1 (4*1*33 = 132 against the loop's insn count), not worth reducing,
+  while two combined ones are. In a then/else pair of stores to the same element both combine and both are
+  reduced, unless the then-store's address giv "cannot derive": a CODE_LABEL between the address computation
+  and the store of a conditionally executed assignment sets `cant_derive`. The label comes from an inline
+  conditional in the right-hand side that is not a call: **builtin `fabs(x)` on soft doubles** (ABS_EXPR
+  expands to move, `dpcmp`, `bgez`, `0 - x`). A `static inline` abs function does not do it (calls are
+  pre-expanded before the lhs address), a ternary does not either (fold distributes the outer `- 50.0` into
+  both arms and duplicates the store). Once that store stays unreduced, `i` is still used, so the loop is no
+  longer reversed to a count-down and the invariant `p+8` survives: three retail features from one source fact.
+- **Soft-double code: reading the shapes.** `daddu a0,zero; jal dpsub` is unary minus (0 - x). Constants come
+  as `ori; dsll32` when the upper 16 bits suffice (decode `ori K; dsll32 n` as `K << (32+n)` truncated to 64
+  bits: `0xFF80 << 46` is +0.5, not -0.5) and from .rodata otherwise; .rodata doubles with a zero low word and
+  29 zero bits are float-precision values: write them as hex doubles (`0x1.22f368p+9`).
+- **A value copied to a callee-saved register just to be squared** (`daddu s5,v0; daddu a0,s5; jal dpmul;
+  daddu a1,a0`) is one source variable reused later for something that does live across calls (here `t` for
+  the three coordinate differences and then for the average). Separate variables put it straight in `$a0`.
+- **Spill slot order = pseudo number order** (reload's `alter_reg` loop): parameters first (0x50, 0x54 after
+  a 0x48-byte local array), then locals in declaration order, then loop's new pointers. A frame that shows
+  `this` and another argument between an array and three doubles means the doubles are scalar locals, not a
+  second array.
+
+## 36. Worker fV1 round (2026-12-03): matched 004BD4A8; 004C4218 at 18/259, 0049BE10 at 36/178
+
+- **A recorded match whose source is gone is a recipe, not a loss.** 004BD4A8's wB3 draft had been deleted; the
+  diary line plus the solved siblings (004BC978 types and `ENT` macro) rebuilt it in three judge runs. New detail:
+  the empty-slot test is written `(p[0] | p[1]) == 0` (a bare `or`), not through the `get16` inline (`sll 8; or`);
+  `int` count/first/last/j (u16 locals add `andi` and turn `slt` into `sltu`).
+- **cse1 reuses a value across skipped if-blocks by value, not by register.** On the path "around b, around c, into
+  d" a second `x | C` in block d is replaced by block 1's result even when written with another variable holding
+  the same value. Retail recomputing `or v0,t3,a2` in a later block, with the operand held in a copy
+  (`sra a0,v0,2; daddu t3,a0`), = the source assigns ONE function-scope variable in several blocks
+  (`q = (r*3) >> 2; ... if (c) { q = r >> 2; ... } if (d) { q = (r*3) >> 2; ... }`): the skipped block's set
+  invalidates q, cse1 cannot reuse, gcse (one pass, one expression level) PREs only the `sra` into a new register
+  and leaves the copy, and the `or` above it stays in each block (0049BE10: 127 -> 36).
+- **The copy left by that PRE is not tied** (both registers are multi-block pseudos, so local-alloc never sees
+  them); regmove then rewrites the later use in the first block to the copy. A `daddu rX,rY` right after the
+  instruction that computes rY, with rX used from there on, is this pattern, not a `long` conversion.
+- **Masks on a byte-assembled word survive only where their constants are shared.** `GET32(p)` with
+  `& 0xff000000` / `& 0xff0000` masks: the first use in the function folds the masks away (combine sees the
+  constants), but the hoisted `lui 0xFF00` / `lui 0xFF` stay at the top for the later uses. An unmasked first
+  read with masked later reads and both `lui` in the prologue = the same masked macro everywhere (004C4218).
+- **Slot offsets added as separate index registers** (`addiu a0,t0,0x10; addiu t3,t0,0x20`, every store at
+  `0..0xC(base+idx)`) = `int o1 = i * 0x2C + 0x10;` locals added to `(char *)root->s`; a `u32` sum inside one
+  macro folds the constant into the displacement.
+- A shared fail block in the middle of a function (`lui; b; ori`) reached by several tests = one `if` with
+  `||` and comma expressions (`length < 12 || (n = ..., n < 7) || (n -= 6, q == 0) || ...`); separate
+  `if (...) return E;` lines each put `ori` in their own delay slot.
+- `count * 4 + (int)q + 0x24` gives `addu v0,v0,s5` (index first); pointer forms give `addu v0,s5,v0`.
+- `s->weight += x - 2` is refolded to `(weight + x) - 2`; `int w = x - 2; s->weight += w;` keeps `addiu -2` first.
+- Read order of byte-assembled locals is a search space: 120 orders of five `RAW32` reads ranged 18..135.
+- Open (004C4218, `build/swarm/fV1/004c4218.cpp`): `addu a1,a0,t3; lw v1,4(a1); daddu a0,a1; ...; sw v0,0(a0)`.
+  Sixteen source forms give `addu a0,a0,t3` with no copy; by the rule above the store base is probably a
+  multi-block variable, but duplicating the store into both `kind` arms is worse (46).
+- Open (0049BE10, `build/swarm/fV1/0049be10.cpp`): constant 0x30000000 and `r << 16` take each other's
+  register (a2/t0), and blocks b/c compute w1 before w0.
