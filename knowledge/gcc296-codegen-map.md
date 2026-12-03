@@ -1924,3 +1924,33 @@ Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the m
   the same instructions without the jump and matches. When a global tie differs by 1 in live
   length and every body insn reaches the output, look in the lreg dump for a jump to the next
   label or a copy that reload deletes later.
+
+### A store through an inline pointer parameter orders a later frame load; a pointer alias reorders a preheader (func_003D4C38, matched 2026-12-03)
+- **v0/v1 of `addu; lw; andi; bnez`**: local-alloc ties the loaded value with its `andi` result
+  (one qty, refs summed), so the value wins `$v0` unless an insn sits between the `lw` and the
+  `andi` and stretches its span; then the address (born first) wins the tie. In sched1 that is
+  another load that becomes ready only after the `lw`.
+- Making a frame load wait: a store to `sp+0x30` and a load from `sp+0x40` are independent
+  (constant frame offsets). If the store goes through an inline function's pointer parameter
+  (`static inline void widen(V2 *v, ...) { v->x = edge(v->x, ...); }` called as `widen(&p, ...)`),
+  the address stays a pseudo, alias.c cannot separate it, and the load gets a store→load
+  dependence (cost 2 on the EE). Here that moved `q.x`'s load after `side[i]`'s `lw` and fixed 4
+  rows. Doing it for both points lost the cse-known `q.x` value in a later arm (49 rows).
+- **sched1 ranking** (haifa rank_for_schedule): priority, then register weight (+1 per register
+  set, −1 per REG_DEAD/REG_UNUSED note), then the relation to the last scheduled insn, then the
+  number of dependents, then luid. A compare that kills its operand (`single = mode < 2`, weight 0)
+  always beats `i = 0` (weight 1) in a preheader. sched2 has no weight step, so its ties fall to
+  luid, which is sched1's output order.
+- **Getting an insn ahead of that compare without new code**: declare a pointer alias to a
+  loop-body local and write through it (`V2 p, q; V2 *start = &p; start->x = f(...);
+  moveToOuterEdge(start, ...)`). loop.c hoists both `r = sp+0x30` and `start = r` into the
+  preheader; the copy is a dependent, so the address set gets priority 2 and takes sched1's t0 ALU
+  slot. The compare then issues a cycle later, after the second hoisted constant, and its spill
+  store follows that constant in sched2's luid order (retail: `slti; mtc1 0.0; lui/mtc1 0.5; i=0;
+  sw; lui/mtc1 1.0`). Both insns vanish: the alias has few references, so global leaves it
+  unallocated, and its REG_EQUAL frame address turns into REG_EQUIV, which reload rematerialises.
+  Too few uses (only the helper call) and cse folds the copy away; too many and the alias takes a
+  callee-saved register (visible `addiu $fp,$sp,0x30`, which is how this was found: listing the
+  preheader order of every draft showed the one draft whose order matched).
+- `tools/oracle.py force ADDR DRAFT --steer` tells whether only scheduler picks are left (it found
+  6 picks and 0 registers here); `report` names the pass, block and tie-break of each pick.
