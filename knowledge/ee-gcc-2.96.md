@@ -207,6 +207,22 @@ shows X, write Y. "(probe)" marks rules re-checked by compiling the C++ shown wi
   the call right after the branch was enough (00564990, 00556BB8, both 1 off for several tiers).
   It works the other way too: 00559808 needed `throw()` on the callee to get retail's `bnel`.
   Whenever the only difference is a branch's likely bit, try `throw()` on each nearby callee.
+  The mark is per callee, and the right set can be mixed: func_0020EEB8 (3104 B) needed every
+  callee without `throw()` (ten exits otherwise became `beql`) except the ungetc func_0020E6F8.
+  That one decides a plain slot's *choice*. At a branch target `a1 = c; jal ungetc; a0 = r(slot)`,
+  reorg leaves a `(use (a0 = r))` marker, so a0 looks live there. Only when the scan can pass
+  the (nothrow) call does its clobber kill a0 again, and then the fall-through's `a0 = tok` may
+  fill the branch slot (ours took `a2 = 0`; 2 off to MATCH). Sweep `throw()` one callee at a time
+  (traced with gdb: cc1plus has debug info; break at `fill_slots_from_thread` and
+  `mark_target_live_regs`).
+- **Loop-shape levers found on func_0020EEB8.** (1) `(u32)(c - '0') < N` as a do-while predicate
+  emits the body first and gcse's `c - '0'` takes v1. Written as a nested inline
+  (`inRange(c, lo, n)` called by `isBin`/`isOct`), g++ emits the check first like the ctype-based
+  loops, and the register is v0 as in retail. Single-level inlines, `if`, ranges and `bool`/`int`
+  forms changed nothing. (2) A loop exit that returns the call result (`c = get(); if (c == -1)
+  return c;` at the top of `for (;;)`) leaves the `v0 = c` copy in the block right after
+  `s0 = v0`. Postreload drops it and the branch goes straight to the epilogue. A
+  `while (... != -1 && ...)` with a post-loop test keeps a redundant `beq` or if-converts to `movz`.
 - **A `b` to the epilogue with an empty slot (`nop`) where ours copies the epilogue's `ld $s0`**
   into it, after a loop whose exit sets the return value: the shared `return K;` block sits in the
   middle of the function, not at the end. Placing `fail: return K;` right after the loop (later
