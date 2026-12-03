@@ -1150,3 +1150,179 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - regmove rewrites `w2 = w + 16` into `w2 = t + 16` after `t = w` only if the destination is a different pseudo (read in regmove.c, 0049B850).
 - Not adopted: 0052C640 and 00214D28 match the judge only through zero offsets such as `((v | M) - M)` and `(x & 1) >> 1` written to steer scheduling. No plausible source contains them, so they stay unmatched.
 - The judge does not compare jump tables, so a MATCH can still send a case to the wrong body. The full build catches it ("differs from the original"): in 00376638 `case -1` is `goto done`, not part of `default`. Check that the function links before counting it.
+
+## 31. Worker fU2 round (2026-12-03): 003D4C38 (8/291), 003CAAC8 (26/256), no new matches
+
+- **sched1 flushes its memory lists every 33 references.** `sched_analyze_1` (haifa-sched.c): a store reached with
+  `pending_lists_length > 32` (pending reads + writes of the block, in insn order before scheduling) becomes a
+  barrier: it depends on every pending reference, and every later memory insn depends on it. Reading it in a listing:
+  in a long straight-line block of stores, one cheap store (a constant or an already loaded value) that is NOT used
+  as a filler right after the preceding load, but waits for the computed stores written before it in source order,
+  while the stores after it float freely again. Count the block's memory reads and writes in source order: the 34th
+  reference, if a store, is the barrier (a block copy counts 2). When the barrier sits N references earlier than in
+  the draft with the same instructions, retail's RTL had N more memory references before it (loads cse did not merge
+  that a later pass removed, or a different statement order). 003CAAC8: barrier is y's `w[7] = 0.6f`, the draft's is
+  two stores later.
+- **A `float` field set to `0.0f` is stored as `sw $zero`** when the constant is not shared into a hoisted FP
+  register (one 0.0 per straight-line fill): no FP register appears, and as a float store it still makes the next
+  float load through a pointer wait two clocks. An `int` field gives the same instruction but no dependence, so the
+  first load is scheduled before it (003CAAC8: this alone orders the top of the block).
+- **Stores to a union-typed stack object are alias set 0**: a later `lw` from an int array at a variable index depends
+  on them with latency 2 (store unit), so they stay ahead of the address computation and other loads fill the gap.
+  Two listings that differ only in "float store before or after the next int array load" = union or plain struct
+  (003D4C38: `union Vec` for the two stack points and for the destination pair fixes 20 rows).
+- **Hoisted-constant order names the inline helper.** loop.c emits the moved constant loads in order of first use, and
+  a weight passed to an inline `lerp(a, b, t) { return a * (1.0f - t) + b * t; }` appears as `t`, then `1.0`, then the
+  folded `1 - t`. A `1.0` load between two unrelated constants, and pairs such as 0.333/0.667 in "t first" order, mean
+  the folded value came from such a helper; writing both products with literal weights gives another order. The folded
+  constant with a short lifetime (`1.0f - 0.9f`, used once right after) is not hoisted (loop.c's
+  `threshold * savings * lifetime >= insn_count` test) and stays in the body.
+- Decimal literals are truncated, not rounded, by this compiler for these values: `0.4f` = 0x3ECCCCCC, `0.6f` =
+  0x3F199999, `0.1f` = 0x3DCCCCCC, `0.333f` = 0x3EAA7EF9, `0.666f` = 0x3F2A7EF9; `1.0f - 0.9f` folds to 0x3DCCCCD0 and
+  `1.0f - 0.666f` to 0x3EAB020E. Such "off by one ulp" constants are plain decimal source literals.
+- Stack slots are not shared between named locals, nested-block locals, inline-function locals, constructor
+  temporaries or by-value argument copies in any of 20 forms probed (each BLKmode object gets its own 0x40 slot). A
+  listing that builds at slot N+1 and copies to slot N three times in a row (003CAAC8) is reproduced only by four
+  named objects `a, b, c, d` with `fill(b); a = b; fill(c); b = c; fill(d); c = d;`.
+- `x = px; if (...) r = x - w; else r = x + w; p.x = r;` loads once before the branch and keeps the result in its own
+  register; writing `p.x - w` in both arms loads in each arm (reorg may still hoist one copy into the delay slot, which
+  looks the same for the second of two such tests but changes local-alloc's spans).
+- Open (003D4C38): `addr v0 / value v1` against `addr v1 / value v0` for `lw; andi; bnez` = whether the value+andi
+  quantity spans 2 or 3 insns after sched1; retail has one more insn (the next FP load) between `lw` and `andi`.
+
+## 32. Worker fU1 round (2026-12-03): matched 00501C68, 004C7478, 00508840; 00533790 left at 61/341
+
+- Several lock guards sharing ONE stack slot (sp+0) = the guard object lives inside an inline method
+  (`void clear() { Guard g(mutex); a = 0; b = 0; c = 0; }`) compiled under no-strict-aliasing. The strict compiler
+  gives each inlined guard its own slot, addressed through a saved register.
+- `addiu tmp,sN,K; sw tmp,slot` copies of `&self->member` set in several branches (gcse-PRE leftovers) = the member is
+  reached through inline member wrappers (`self->list.add(n)`, `.remove()`, `.find()`, `.first()`): the wrapper's
+  `this` pseudo is PRE'd and spilled. Passing `&self->list` straight to the extern gives `addiu a0,sN,K` at each call.
+- `daddu v1,a0,zero` right after `lw a0`, one copy sign-tested (`bltz`) and the other used by `div` = an extra `long`
+  copy of the int: `long lidx = idx; if (lidx >= 0) r = idx % n;`. The SI->DI extension is emitted as a plain move.
+- Stack slots of spilled pseudos follow pseudo creation order: declare locals at first use to order the slots.
+- Back branch testing `next` instead of `n` (`daddu s1,s2; bnel s2,...`) = `if (n) do { ...; n = next; } while (next);`.
+  `for (...; n; n = next)` tests `n`.
+- Stores in the first basic block are permuted by sched: three zero stores written a,b,c come out a,c,b; four stores
+  written [204,A8,AC,A4] come out [AC,204,A8,A4]. Try permutations of the source order before anything else.
+- `while (n-- != 0) { if (skip) { p++; continue; } ...; p++; }` (explicit increments) gives the increment in each
+  continue-branch delay slot and `bnel` + first loop insn in the back-branch slot. `for (; n-- != 0; p++)` lets reorg
+  put the increment into the back-branch slot (plain `bne`).
+- `addiu v0,sp,N; daddu aK,v0` at every use of a local struct's address (never CSE'd into a saved register) =
+  function-scope pointer variable `Entry *e1 = &e1s;`: the invariant pseudo stays unallocated and reload
+  rematerialises it at each use. Direct `&local` gives `addiu aK,sp,N`.
+- `best = -1;` written AFTER `n1 = -1; n2 = -1;` keeps a separate `addiu v0,zero,-1` for the stores; written before
+  them, cse reuses best's register for the stores.
+- Per-arm `sll v0,X,16` joined by one `sra`, with `lh` loads = one conditional expression assigned to a short:
+  `score = best + (c1 ? 0 : (c2 ? e->hC : e->h8));`. if/else assignments give `lhu` and a different shape.
+- One function-scope variable used in every arm (e.g. `u16 tag`) gets one saved register; block-scoped copies get
+  temporaries.
+- A store sitting in a `beqz` delay slot after the load that feeds the test (`lw flags; andi; beqz; sw`) under
+  no-strict-aliasing = the tested bit was read into a block-scoped local BEFORE the store
+  (`int has = p->flags & 2; blk->id = 1; if (has)`), with a second local `flags = p->flags` kept in a register across
+  later stores. const pointer, `*const` parameter, const member and bitfield do not produce it (C or C++).
+- Block copies: `struct { int d[25]; }` assignment = `lw/sw` tail with a runtime `& 7` alignment check;
+  `struct { char d[100]; }` = `lwl/lwr` tail. 7/9-byte `ldl/lwl` copies from rodata = `strcpy(dst, "literal")`.
+  `D[cnt++] = x` reuses the loaded count.
+- A label that follows a barrier (`b`, `jr`) is aligned to 8 bytes, so a stray `nop` between two arms of an if/else
+  chain moves when the code before it is one instruction too long or short. Fix the length first; the nop is not a
+  source difference.
+- An IGNORED non-void result still shapes local-alloc. `lw v1,D; lw v0,off(v1); jalr v0` (table in v1, function in
+  v0) followed by the next test using v1 (`lw v1,..; beqz v1`) = the callee is declared returning `int` and the result
+  is dropped. Declared `void`, the table goes to v0 and the function to v1, and the following test uses v0. Same for a
+  direct `jal` followed by `lw v1,local; sltiu v1,...`.
+- Deciding the aliasing mode from load/store order: under no-strict-aliasing a load through one pointer never moves
+  above a store through another, so `lw A; lw B; sw A'; sw B'` needs source temporaries. Under the strict compiler it
+  needs only DIFFERENT FIELD TYPES (function pointer against int, enum against int): sched1 floats loads up to the
+  last same-typed store, in pairs because of the load latency. A union member store (alias set 0) pins a later load
+  of any type. Typing the fields (callbacks as function pointers) took 00533790 from 322/353 to 61/341.
+- Open (00533790, draft `build/swarm/fU1/strict61.c`): stores stay in source order while loads float in pairs
+  (`sw 15C; lw B4; lw sock; sw 104; sw 160; lw B8; lw d34; sw 134; sw 148; sw 138; ...`). A grid over field types
+  (int / `void *` / enum / same or distinct function-pointer types) stays at 60; the Event fill
+  (`li 3; lw arg; li 1; sw f8; sw fC; sw f10; sw f0; sw f4; lw notify; jalr`) resists all 24 store permutations.
+
+## 33. Worker fU3 round (2026-12-03), library lane: matched 00564C10, 005666E0, 0057A680
+
+- `lhu` + `sll 16` + `sra 16` left unfolded on every value of a group (instead of `lh`) = the load and the sign
+  extension could not be combined: a store or call lies between them, or the pseudo is used in more than one block.
+  Source that gives it: a `u16` array element read as `(s16)items[k]` and passed (twice) to small static inline
+  helpers that modify their `int` parameter in place and return early
+  (`static inline int below(int n) { n = 0x7F - n; if (n < 0) return 0; return n; }`). The early return keeps the
+  clamp a branch until the post-combine `ce` pass, so the values are multi-block pseudos: `sra` into a fresh
+  register plus a `daddu` copy, as in the original (00564C10).
+- Compare order `beq x,1 / beqz x / slti x,6` with one shared tail = a `switch` with fallthrough
+  (`case 2: case 3: case 4: case 5: {...} case 1: {...}`), not a flag or `do {} while (0)`. `beql` where an
+  `if (t < 4 && t != 0)` gives `beqz` + a fallthrough delay slot = `switch (t) { case 1: case 2: case 3: ... }`.
+- `x.flags &= p->flags` with v0/v1 swapped against the original: pass the loaded value through an `int`
+  (`int f = p->flags; x.flags &= f;` or a static inline taking an `int` parameter).
+- `or s1,v0,s1` kept immediately after a `jal`, not sunk into the following stores = its basic block ends there:
+  the code after it is entered through a label from another arm (`goto steering;` from a later `case`). Duplicated
+  bodies (cross-jumping) and `do {} while (0)` do not reproduce it. `buttons = f() | buttons;` against
+  `buttons |= f();` picks the operand order of the `or` (005666E0).
+- `do {} while (0)` as a substitute for `break`/`goto` is not neutral: the loop notes stop strength reduction of the
+  inner loops it encloses.
+- A constant in an odd register far from its use (`li t0,1` in the delay slot of an unrelated `bnez flag`, used only
+  by `beq type,t0` two branches later, while the neighbouring case constants are plain `li v0,2` / `li v0,3` at their
+  compares) = a source variable holding that constant earlier in the same extended block, whose own use vanished:
+  `bool resolved = true; if (!resolved) continue;`. The dead test is folded, but CSE has already made the older
+  register the canonical holder of `1` and the switch reuses it; the register lives across the preceding
+  computation (hence t0) and reshuffles that block's v0/v1/a0-a3 layout and the order of the loads around it.
+  What does NOT give it: comparing the flag itself with the constant (`fresh != true` gives `beq flag,t0` and the
+  switch compares against the flag), an unused or `(void)`-used local (never expanded), an empty `if`,
+  `do {} while (0)`, reading the flag through a reference or volatile (0057A680).
+- Pointer-to-member constants: `ldl/ldr` from rodata + `sdl/sdr` to the stack, then `lh idx; bltz idx` and
+  `ld -8(vtbl + idx*8); dsra32` = `(self->*apply)(a, b)` with `apply = &Class::method`. Non-virtual targets that
+  are plain `func_ADDR` symbols can be declared inside the class with an asm label
+  (`void add32(int, int) asm("func_0057A5D0");`); the judge then checks the 8-byte constants against the
+  original rodata.
+- A static library function can already be matched inside a libmatch source group: 005BD2C0 (`throw_helper`) is the
+  last body of the 005BCF00 group (`old_find_exception_handler.c`, 467 instructions). The queue still lists it
+  because the static has no `func_` symbol; check `config/libs/*_symbols.txt` and the group source before working
+  on an address inside a `source_groups` range.
+
+## 34. Worker fU1 round 2 (2026-12-03): matched 00533CE8, 0053CE50, 00508F90; 00533790 at 12/341, 004BDF68 at 13/275, 00514D90 structure only
+
+- **Read the solved siblings first.** The "Solved example" blocks of `swarm.py prompt` are usually the same
+  source file: 00533CE8 and 00533790 use the struct types of func_005341C0, 00508F90 is func_00508840 with other
+  globals, 0053CE50 is the twin of func_0053D450. Copy the types, do not re-derive them.
+- **Function-pointer typedefs are alias sets.** Under the strict compiler a field declared `void (*cb)(Event *)`
+  and one declared through `typedef void (*EventCb)(Event *)` get different alias sets, and loads float past
+  stores between them. Use the one typedef everywhere (00533790: 61 -> 12 with real types and typedefs).
+- **Which compiler: a load hoisted above stores of the same C type decides it.** 00508F90: retail reads
+  `D_0064A26C` (unsigned) before three `blk->x = 0` int stores. The no-strict-aliasing compiler cannot move that
+  load (12 off, and a local `n = D_...` copy changes the allocation); the default strict compiler gives it at once.
+  The sibling 00508840 is a no-strict-aliasing match, so siblings do not share the marker reliably: try both.
+- **A load that stays before a store of another type = the stored field has the load's type.** 00508F90 kept
+  `lw err` between `sw zero,addr` and `sw zero,res.list` only with `Result.list` typed `int` (a pointer-typed
+  field has another alias set and sched1 puts the store first). Statement and declaration order did nothing.
+- **An argument register that already holds the right value is the argument.** `jal f; nop` with `$a1` holding a
+  global loaded for the compare just before: the call is `f(&list, capacity)`, not `f(&list, p->index + 1)`.
+- **Statement order is a search space under strict aliasing.** Stack and field stores keep source order on sched
+  ties, but saved-register choice and load pairing follow the exact statement order; brute-force permutation of a
+  fill block (5 s per judge run) found the retail order three times in 00533790/00533CE8.
+- **Flag locals: declaration-with-initialiser order picks the saved registers and the spilled one**; the emitted
+  init order is not the source order (0053CE50: `client, udp, port, ext`).
+- `cond1 && cond2` in one `if` with a single `else` (local `Conn *c = self->conn`) gives `bne ..; daddu a1,a0` with
+  the copy in the slot; nested ifs with duplicated else bodies coalesce the copy away.
+- `if (err == 0) { ...; return err; }` returns `daddu v0,zero,zero`; an if/else falling into the common
+  `return err` gives `daddu v0,s3`. `out->err = 3; err = 1; out->x0 = err;` (variable assigned after the first
+  store) gives `li v0,3` before `li s2,1`.
+- A value in `$a0` from `lw a0,0x40(v1)` in each arm with a joined `addiu s1,a0,N` = the add written in each arm
+  (`p = tbl->e[i].p + N;` twice, cross-jumped), not a shared `base` variable. A second assignment to the same
+  variable makes a call result a real variable (`daddu a0,v0`).
+- **C++ vs C for `&local` call arguments (004BDF68, open).** g++ 2.96 builds the whole function as trees first, so
+  an address-taken local is in the stack before any RTL: `&name` expands to a pseudo `fp+N`, gcse shares it
+  between two calls and reload rematerialises it through `$v0` (`addiu v0,sp,N; daddu t0,v0`, +4 instructions).
+  The C front end expands statement by statement and passes `(addressof)` straight into the argument register
+  (`addiu t0,sp,N`). But the same function needs its callees nothrow (three plain `beqz`/`blez` where C without
+  the mark gives `beql`/`blezl`, section 8c), which only `throw()` in C++ provides for declared-only callees.
+  Both at once need the callee bodies in the file; no single-function source reached it. Do not retry 004BDF68
+  without a way to mark C callees nothrow or to keep g++ from sharing the address pseudo.
+- **Packet readers with unaligned block moves (00514D90, open).** Every `H2`/`W4`/`B16`/`B20`/`B100` struct
+  assignment is a `movstrsi_internal` with four scratch registers that reload hands out round-robin, so one
+  different reload early in the function shifts the scratch register of every later copy: a 225-instruction diff
+  can be a single cause. Count the rotation (print the `lwl`/`ldl` registers of both sides), do not read the diff
+  line by line. Retail there has `li v0,2` (the first `case` constant) as the first body instruction and the id
+  copy on `$v1/$a0`; `int n = 2; ... p += n;` plus a `do { } while (0)` header block reproduces the first 17
+  instructions but not the rest. Byte-wise copies give `lbu`, packed-int copies to a stack slot give `sw`: both
+  wrong, retail's `lb`/`swl` come from block moves.
