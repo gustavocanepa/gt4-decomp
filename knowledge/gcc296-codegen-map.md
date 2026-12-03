@@ -1396,3 +1396,101 @@ residuals: every difference below was read there, and none of them needed a poin
   multi-block variable, but duplicating the store into both `kind` arms is worse (46).
 - Open (0049BE10, `build/swarm/fV1/0049be10.cpp`): constant 0x30000000 and `r << 16` take each other's
   register (a2/t0), and blocks b/c compute w1 before w0.
+
+## 37. Worker fW2 round (2026-12-03): matched 00525390; 0052B6A0 at 2/267
+
+- **Which locals live in memory, and in what order (C front end).** `put_var_into_stack` uses the lazy
+  `ADDRESSOF` form only when the variable's mode equals its promoted mode. So in C:
+  - a `u16`/`short`/`char` local (promoted to SImode) goes to the stack AT ONCE, at the first textual `&x`, in
+    first-`&` order, 2-byte aligned (`((u8 *)&a)[0] = p[0]` gives `sb; sb; lhu; andi; sh` on the slot);
+  - an `int`/pointer local whose address is taken gets its slot later, at `purge_addressof` (after all the
+    promoted ones), only if the address really is needed;
+  - a `union { u16 s; u8 b[2]; }` local is HImode but NOT promoted: it stays a register and `u.b[0] = x` becomes
+    `lhu; andi 0xFF00; or; sh` bit inserts once it is forced to memory;
+  - any BLKmode local (a struct of u16 fields, even 8 bytes) is 16-byte aligned on the stack;
+  - a plain flag kept on the stack with `sw zero` at entry and `lw` at each use can simply be the pseudo that
+    lost the last callee-saved register (spill slots come after the locals).
+  Retail's `sp+8 ext, +A a, +C k, +E e, +10 size1, +12 h, +14 size2, +18 slot, +1C raw, +20 extra` in 0052B6A0 is
+  exactly that: seven address-taken `u16` in first-use order, two SImode addressable locals, one spill.
+  `volatile` gives the same layout but kills the `daddu a0,v0; beqz a0; sw v0,slot` forwarding. C++ (trees
+  first) puts every address-taken local on the stack in declaration order, but copies a by-value
+  `struct { int a, b; }` argument through `ldl/sdl` temporaries; C passes it with one `ld` from its home.
+- **A local load hoisted above a store to a stack scalar = the load is a struct member through a pointer.**
+  `lhu k; lhu 0(s1); andi; andi; beqz; sh k`: alias.c's fixed-scalar-against-varying-struct rule says a scalar
+  at a fixed address never conflicts with `p->field`, under any aliasing mode. `msg[0]` with `u16 *msg` keeps
+  the order `lhu; andi; sh; lhu`; `msg->flags` lets sched1 float the load (0052B6A0: 26 -> 21).
+- **A stray register copy of a pointer computed before a loop (`addu s0,s1,s3; daddu s2,s0`) = gcse PRE.**
+  Source computes the same expression twice: `first = (u8 *)msg + pos;` before the loop and
+  `p = (u8 *)msg + pos;` as the FIRST statement of the `while` body. PRE moves the loop's copy to the back edge
+  (`bnez; addu s0,s1,s3` in the delay slot) and leaves `first = T` as an untied copy. Writing `first = p` or
+  `p = first` gets copy-propagated away and loses the register (and here the tenth pseudo, so a spill too).
+- **Unaligned 4-byte read into an int that is later passed by value**: `int raw; __builtin_memcpy(&raw, q, 4);`
+  gives `lwl/lwr/swl/swr` with the slot assigned at purge time (after other SImode addressable locals). A union
+  with a `char[4]` struct member gets its slot earlier and changes the frame order.
+- **`ori s5,K` before a call and `bnez v0,ret; daddu v0,s5` after it** = `status = K; if (call()) break;` with the
+  loop followed by `return status`. `return status` right there is constant-propagated (`ori v0,K`) and the
+  assignment dies.
+- **Global-alloc order of two callee-saved variables is refs weighted by loop depth over live length**: one
+  `return status` inside the loop counts double. `if (status) goto done; } done: return status;` against
+  `if (status) return status; } return status;` emit the same instructions but swap `status` and the context
+  pointer between s4/s5 (0052B6A0: 21 -> 2). `if (status) break;` changes the loop shape instead.
+- `if (a == 0) { r = f(); if (r) return r; } else more = 1;` gives `bnel a,join; li more,1` then the call with
+  `beqz v0,join; nop; b ret`; the arms the other way round give `beqz` + `b join`.
+- An ignored `int` result again: `lhu v1; andi v1,v1,K; beqz v1` right after a call whose result is unused =
+  the callee returns `int` (v0 is still the dead result's register); `void` gives v0.
+- **Local-alloc: a store's constant against the slot address (00525390).** `li v1,8; addu a0,s1,v0; sw v1,4(a0)`
+  (constant in the lower register) = the length is a function-scope variable, `int len = sizeof(h);`, used for
+  `total + len`, `.size = len`, `total += len`. A literal 8 gives `li a0,8; addu v1,...`. Nothing else in the
+  block moved it (statement order, index local, pointer local, inline `add()` member: 4/174 each).
+- `i = 0; if (o->count) do { ...; i++; } while (i < o->count);` gives `daddu n,0; beqz; daddu i,0`; the `for`
+  form initialises `i` first. A local `Entry *entries = o->entries;` before `c2 = chan * 2;` puts the `lw` first
+  in the pair of loads (statement order is the load order here).
+- Open (0052B6A0, `build/swarm/fW2/0052b6a0_best.c`): `if (slot == 0)` after the `& 0x8000` test loads the
+  stack variable into `a2` in retail (`lw a2,0x18(sp); bnel a2`), a block-local pseudo (v0) in every draft. It
+  looks like a reload register or an `a2` copy preference: a temp `s = slot` shared with the `C300`/`C640`
+  argument is either merged away or spilled to its own slot (+4 instructions); arm order and `!slot` do nothing.
+
+## 38. Worker fW1 round (2026-12-03), near-miss lane: no new matches; one class closed as not C, 00565EF8 60 -> 39
+
+- **`sdr; sdl` / `swr; swl` to an aligned `$sp` slot is assembly text, not compiler output.** The compiler's
+  `movdi_usd` / `movsi_usw` patterns (mips.md) print plain `sd` / `sw` whenever the address is `$sp` or `$fp` plus
+  a multiple of 8 / 4, and its block moves print `sdl` before `sdr`. The reversed order is the later assembler's
+  expansion of a literal `usd` / `usw`. Exactly ten functions have it on the stack, always
+  `qmfc2.ni $v0,$vfN; pcpyud $v1,$v0,$v0; usd $v0,N($sp); usw $v1,N+8($sp)`, and all ten are unmatched: 003905B0,
+  00390980, 003B8530, 003B8EA0, 003D51B0, 003E2710, 003E8790, 0044DCC0, 004522D8, 0049E2D8. The original stored
+  the VU0 register through an inline-asm macro with a memory operand; through a pointer in a register the same
+  macro is indistinguishable from the C packed store (twin 00390660 matches in C). 21 C forms of the local
+  (inline helper with pointer or reference parameter, union / packed / array / `char[12]` locals, integer pointer
+  casts, volatile, pointer variable, the local owned by an inline or a constructor) all give `sd`. These stay open
+  under asm_policy (the store would be asm statements 3 and 4); do not spend C attempts on them.
+- **sched1's register-pressure tie-break reads the death notes of the source order.** `INSN_REG_WEIGHT` is
+  computed before scheduling, so an argument copy `$f13 = v` written after five stores of `v` carries v's
+  REG_DEAD note (weight +1 - 1 = 0) and ties with the stores; the next tie-break is the dependents count, and the
+  copy (the other argument copies and the calls depend on it) wins and is hoisted. `v` then overlaps `$f13` and
+  cannot take it (0039A480: `lwc1 $f0` + `mov.s $f13,$f0` against retail's `lwc1 $f13`). Retail's stores read
+  the hard register, which only regmove's `optimize_reg_copy_1` produces, and only when the copy precedes the
+  stores in the insn stream before sched1. Read `-fsched-verbose=5` (prio, cost, dependents per insn) before
+  trying statement orders: `build/swarm/fW1/dumps.py SRC OUTDIR` keeps all dumps with that trace on Windows
+  (`tools/schedtrace.py` only runs under Linux, its shell command uses `$HOME`).
+- **Equal-priority loads: memory dependents decide, then the unit.** A load through a pointer that later stores
+  may alias collects those stores as dependents and is issued before stack loads of the same priority
+  (00423DD8: `in[0]`, `in[1]` before the sine/cosine slots). With an issue rate of 2 and one memory unit, a
+  low-priority address add fills the free ALU slot beside the second load, so it lands between the loads in
+  local-alloc's numbering and lengthens every quantity born before it. Write the quantity spans down
+  (refs / span, span counted on the sched1 order) before sweeping: there the four orders that keep `c` before `s`
+  all break one inequality, which 106 source forms confirmed.
+- **A pointer with no base keeps a reload in a loop arm.** A slot pointer assigned back into the parameter
+  variable (`o = (Obj *)&o->slots[idx]`), or computed from an `int` handle, has no REG_BASE_VALUE, so a stack
+  store in the loop kills the `p->len` expression in gcse and PRE re-inserts the load at the end of the arm
+  (`lw` only on the path that stored). With a single-set pointer derived from a pointer parameter the store is
+  known not to alias, the load is fully redundant and loop.c hoists it. Sony's gcse prints an `LDST list` and kills
+  loads by `true_dependence`, not by the snapshot's any-store-in-block rule (00565EF8: 56 -> 39).
+- **Local slots are 16-byte aligned per object in declaration order** (C++): `u8 buf[32]; Res r; int idx;` gives
+  0x00 / 0x20 / 0x30 and the by-value return copy 0x40; a buffer at `$sp+0` needs no saved register for its
+  address (`daddu a1,sp,zero`). A struct of four `u16` returned in `$v0` is copied to a temp and assembled with
+  four `lhu` + mask + `or` steps (expand_return on a BLKmode value): that tail is the return type, not source.
+- Open (00565EF8, `build/swarm/fW1/00565ef8_best39.cpp`): retail reads `sl->len` before the stores to the result
+  (ahead of the loop and in the arm: `lhu; lw len; or; sh`) and still reloads it per stored iteration: free in
+  sched, killed in gcse. In alias.c only `fixed_scalar_and_varying_struct_p` separates the two (sched passes
+  `rtx_varies_p`, gcse `rtx_addr_varies_p`): strict aliasing, the result store flagged scalar (`mem/f`) and `len`
+  alias-compatible with it. 150 variants did not produce a `mem/f` half-word store inside the 8-byte result.
