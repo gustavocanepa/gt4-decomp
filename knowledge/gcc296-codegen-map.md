@@ -1126,3 +1126,10 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - Which use of a shared variable comes last decides the scheduler's tie-break (the dying use is favoured). Moving the last use changes issue order and with it the float register assignments. This closed 003AB570 after a 600 s permuter run found nothing.
 - Where an expression's first use sits can fix where its instructions land (a `nreg << 60` moved inside the first block that uses it placed the `dsll32`).
 - Recomputing a cursor after the stores, or an inline helper around the tag write, does not keep a separate copy of the cursor.
+
+
+## 28. Quad aggregate initialization, func_00453A58
+
+- With sched2 enabled, local-alloc's widened fake lifetimes can prevent reuse of a floating-point register even when the true lifetimes do not overlap.
+- A single-level aggregate initializer emits a code-free memory CLOBBER in store_constructor. The BLK reference conservatively depends on earlier scalar stores; it consumes a sched1 issue slot, separating the sine's final use from the first corner's birth. Flattening the four Point subobjects into eight float fields leaves exactly one such CLOBBER and closes this 5/85 residual.
+- Causal controls with the original compiler under GDB: one canonical BLK CLOBBER inserted before sched1 gives 85/85, two give 23/85 differences. These are diagnostic only; the submitted aggregate initialization matches without debugger intervention or changed flags. Nested aggregates emit multiple CLOBBERs and can move other allocations.
