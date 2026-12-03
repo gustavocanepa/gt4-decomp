@@ -1126,6 +1126,98 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - Which use of a shared variable comes last decides the scheduler's tie-break (the dying use is favoured). Moving the last use changes issue order and with it the float register assignments. This closed 003AB570 after a 600 s permuter run found nothing.
 - Where an expression's first use sits can fix where its instructions land (a `nreg << 60` moved inside the first block that uses it placed the `dsll32`).
 - Recomputing a cursor after the stores, or an inline helper around the tag write, does not keep a separate copy of the cursor.
+## func_001FADB0 (3256 B, 2026-12-02): retail `addiu $s2,$sp,N; daddu $s6,$s2; jal f; daddu $a0,$s6`
+
+- Pass: regmove `optimize_reg_copy_1`. For a copy `dst = src` where `src` does not die, it scans
+  forward in the basic block; if `src` dies before `src` or `dst` is set again, every use of
+  `src` in between becomes `dst`. That is how retail's call reads the copy (`$s6`) while the
+  first pseudo (`$s2`) holds the address.
+- Source that gives it: `target = &h; ph = target; f(target); ...; target = 0;` with `target` a
+  function-scope scratch pointer reused later (here as the argument string's address in two blocks).
+  The reset in the same basic block does two things. gcse records no copy whose source is set
+  again in its block, so cprop leaves `ph` alone. And `target` dies at the call argument, which
+  lets regmove fire. Life deletes the reset, so it leaves no code. The later reuses keep `target`
+  live across calls (a saved register) and make it cse's class head, so cse1 leaves `f(target)`
+  alone. Without the reset, cprop folds `ph` into `target` (811 instead of 813 instructions).
+  Without the later reuse, combine merges the copy.
+- Allocation: the extra reference from `a0 = ph` lifts `ph`'s priority above `hi(D_00645570)`;
+  without it the two swap `$s6`/`$s7`.
+- The same file also needed `func_002FA120` declared as returning `void *` (it fixes the v0/v1
+  swaps in the string constructors), `new (pa) Value[2]` with `&args[1]` taken before the
+  string conversion, and an `if / else if / else` chain for a constant chosen around a wait loop.
+  A shared `msg = X` before the inner `if` makes gcse keep the constant's high half in a saved
+  register.
+
+### Two zero holders across an if/else: cse path TAKEN vs AROUND (func_0037FFB0, 2026-12-02)
+- Symptom: retail keeps 0.0 in two registers (`mtc1 $zero,$fA` before a call, `mov.s $fB,$fA` after
+  it); early compares read `$fB`, while the compare and `x = 0` inside an else arm read `$fA`.
+- cse.c cse_end_of_basic_block follows a conditional jump as TAKEN when its label comes after a
+  BARRIER (an else arm). That path invalidates nothing, so the class head is the same in both
+  arms. Only an AROUND skip (a branch around a block with no barrier in front of the label) calls
+  invalidate_skipped_block. For the else arm to fall back to `$fA`, the head holder `$fB` must be
+  set inside that arm, before the use.
+- Source that reproduced it: the holder is a zero-initialised local declared after the call
+  (cse turns it into a copy of the earlier zero). Its last mention falls after the other zero's
+  (so it becomes the head at the early compares) and before the arm's result variable's (so
+  `holder = a + b; result = holder;` in the arm leaves `result` as head and combine folds the
+  copy). 0037FFB0 went from 22 to 14 differing lines.
+- regmove optimize_reg_copy_1 turns `t = load; a = t; b = t;` into `b = a` when `t` dies at
+  `b = t` in the same block. That lets sched move `b`'s copy past a call. Setting `t` in both
+  arms of a preceding if/else and copying `b = t` after the join puts a block end between the
+  copies, so `b` keeps reading `t`.
+  - Why the copy moves (haifa-sched.c): sched1 pins a use of a pseudo that crosses no call before
+    the next call (`sched_before_next_call`, REG_N_CALLS_CROSSED == 0). `b = t` reads `t`, which
+    crosses no call, so it stays before the call. After regmove `b = a` reads `a`, which lives
+    across calls, so nothing pins it and the copy waits for `a`'s latency, past the call.
+  - Knock-on in reload: once `t` dies at the first copy, its hard register (here `$f0`) is free at
+    the next spilled load, and reload takes it. Retail's `$f1` there shows `t` was still live.
+  - Stop conditions (regmove.c `optimize_reg_copy_1`, `perhaps_ends_bb_p`): the scan stops at a
+    label, a jump, a new set of `t` or `a`, or a call (only with exceptions on or nonlocal gotos).
+    Statement order inside the block does not matter; neither do chained forms (`a = b = t`). A
+    later use of `t` only moves its death, and regmove rewrites that use too.
+  - Seen in func_0037FFB0, open at 17/807. The arms form above stops the rewrite, but it loads
+    `t` in the arms, so the copies issue before the call's argument load (retail loads `t` after
+    the join). Loading `t` after the join brings the rewrite back.
+  - Related cse1 swap (cse.c, end of cse_insn): for `(set REG0 REG1)` where REG0 is the class
+    head, cse rewrites the pair `REG1 = load; REG0 = REG1` into `REG0 = load; REG1 = REG0`, but only
+    when the copy immediately follows the insn that sets REG1. One statement between them keeps the
+    source's direction (`b = load; other; a = b;`). That decides which of the two gcse cprop can fold.
+- Reload picks reload registers round-robin (reload1.c allocate_reload_reg): the search starts
+  after `last_spill_reg`, the spill register the previous reload took (integer ones count too),
+  "to use all spill regs equally". A spilled pseudo loaded and stored right away
+  (`lwc1 $fN; swc1 $fN,slot`) therefore takes `$f0` or `$f1` depending on the reloads before it,
+  not on what is live. If retail and yours differ only in that register, look for one reload more
+  or less earlier on: a spilled
+  pseudo set straight from a load costs an output reload, while a copy from a register pseudo
+  costs none. (func_0037FFB0: `panXBase = o->x` instead of `x = o->x; panXBase = x` moved fov's
+  reload from `$f0` to `$f1`, as in retail.)
+- (0037FFB0, cont.) `f32 roll = orbit.z; ...; f32 startRoll = roll;` lets gcse cprop rewrite the
+  later `startRoll` compares and adds to `roll` ("COPY-PROP: Replacing reg S ... with reg R" in the
+  .08.gcse dump). Retail keeps them on the copy (`lwc1 $f25; mov.s $f22,$f25`, compares on
+  `$f22`). Reading the second value through a pointer cse1 cannot resolve (`startRoll = o->z`
+  with `Vec4 *o = &orbit`) means the copy only appears in cse2, after gcse. Resets in the same
+  block (`roll = startRoll;`) do nothing, because cse1 deletes them first.
+- Two virtual calls in a row through one reused `VEntry *e` tie the second call's `fn` to the
+  entry's register (`jalr $v0`); retail has the entry in `$v0` and `jalr $v1`. Separate locals
+  (or a block for each call) give retail's form.
+- Check a callee's return type against matched sources before chasing a `$v0`/`$v1` swap after
+  the call: an `int` prototype for a `void` function (func_004A06F0) swapped the registers of the
+  next two insns.
+- **Two zero holders with separate final values** (func_0037FFB0, open): retail keeps a zero in
+  Z (set before a call) and its copy H (after the call) while the later `dx`/`dy` live in other
+  registers. Write Z as `f32 rest = 0.0f;` before the call, H as `f32 delta = rest;` after it,
+  and give H a late dead store (`delta = 0.0f;` near the end): cse/cse2 compare REGNO_LAST_UID,
+  so the dead store keeps H the class head for every `!= 0.0f` until H is reassigned, and flow
+  deletes the store before allocation (H's life ends where retail's does). Without it, cse2 makes
+  the zero pseudo it created for a later compare the head and copies H into it.
+- **One C variable reused for unrelated values raises its global priority** (func_0037FFB0):
+  retail `$f21` holds the 0.05 constant, the zoom input and then the X stick. A separate stick
+  local (3 refs) is allocated late; reusing the zoom-input variable for it adds the refs
+  (floor_log2(refs)*refs/len over the union) and lands it in `$f21` ahead of longer-lived values.
+- **An argument pointer computed before the branches that decide another argument**
+  (`char *panRamp = self + 0x1B0;` before `s32 panning = 0; if (x || y) panning = 1;`): retail's
+  `addiu $a0` sits in the block before the tests; writing `self + 0x1B0` in the call puts it in
+  the call block.
 
 ## 28. Near-miss round (2026-12-02), no new matches
 
