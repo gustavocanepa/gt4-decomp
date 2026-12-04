@@ -1768,3 +1768,45 @@ Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swar
   visible in the listing; reusing `first`/`delta` leaves their own early home in s3 (6-8 rows).
   Also there: `lb b3` in `$v1` with `$v0` free reads like two scratch variables reused for each
   field pair (b2/b3, x/y, v/b4); one shared variable fixes only the first of each pair.
+
+## 46. Worker gC3 round (2026-12-03/04), unit_00415E90 floats: matched 0041C6F8; 0041CB20 left at 5/392; 00421828 still 9/45
+
+Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the main evidence:
+
+- **Read the temp slots before guessing the expression shape** (function.c
+  `assign_stack_temp_for_type`). Class objects live in 16-byte temp slots, the free list is
+  newest-first, a slot is freed at the end of the full expression (temporaries, locals of inlined
+  functions) or of the block (named variables), and adjacent free slots are merged. One nested
+  expression `Vec n = normalized(m * (*target - *base));` allocates n, the product, the difference
+  and then the inlines' `r` in that order, so retail's offsets say which calls were nested in one
+  statement and where a `{ }` block closed. Address-taken scalars (`s32 flag`, a `f32` passed by
+  const ref) and the operand of `-Angle(x)` get permanent `assign_stack_local` slots instead.
+- `*out = f();` through a pointer shows two `sq` (result temp, then target); `Vec n = f();` one.
+- By-value `Vec(f32, f32, f32)` loads its arguments before the stores; the const-ref constructor
+  loads each after the previous store.
+- A dot product whose operands are read differently (`f32 bx = b[0], ax = a.x, by = b[1], ...`:
+  `operator[]` on one, members on the other) decides which base address becomes a register and
+  the load order; plain `a.x * b.x` on both does not give it.
+- `normalizeSafe(Vec *v) { f32 l = v->lengthSq(); if (0.0f < l) *v = scaled(*v, rsqrt(l)); }`
+  called twice on the out pointer reproduces the reloads through the pointer.
+- **A dead float store just before a `Quat q` copy** is an `Angle(x).value()` temporary taking
+  the newest free slot; write the read as `Angle(p->f).value()`.
+- **A tree constant as the first `mul.s` operand** needs it in a register at expand time: an
+  inline `mulf(-5.0f, 0.0f)` keeps the multiply (the `-0.0` product is not folded) and cse reuses
+  a pseudo already holding 0.0 or 1.0 on that path.
+- `clampMap(const LinearMap &m, const f32 &v, f32 lo, f32 hi)` with v by const ref puts the lo/hi
+  stores before the load of v; by value the load comes first.
+- `Vec f = m * D; dbg->forward = f;` folds the member offset into the `sq`; assigning the call
+  result directly leaves `addiu` + `sq 0()`.
+- Declaring a callee with its real, unused pointer return type keeps `$v0` busy after the call
+  and flips a `$v0`/`$v1` tie in local-alloc (func_00418FF8 as `Debug *`). The same change on a
+  callee whose result register is not contended only adds rows (func_004878C0: 5 -> 11).
+- A constant in a user variable set at function top (`s32 mode = 1;`, section 45) fixed the whole
+  s-register rotation of 0041CB20.
+- Open on 0041CB20 (`build/swarm/gC3/cb20_r6.cpp`): one sched2 pick. Retail issues the second
+  `mul.s` (k*l1) right after the first and before `sq`/`jal` of the next call; here the store and
+  the call outrank it for two cycles. `tools/alloc_table.py ADDR FILE --fresh --sched` shows it:
+  the first mul becomes ready 8 cycles after `div.s`, and retail's order needs the preceding `lq`
+  issued in that same cycle (one later than here). Naming the two products as variables, in any
+  order or position, moves the mul but swaps the l0/l1 registers or a `$v0`/`$v1` tie (7 rows).
+- Open on 00421828: retail's `mov.s $f1,$f0` with w stored from `$f1` (9/45), see the diary.
