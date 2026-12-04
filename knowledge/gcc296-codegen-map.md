@@ -1743,3 +1743,28 @@ Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swar
   `sw f1; lw f2` in source order with folded `base+const` addresses (header block exact), but a
   volatile load is never copied into a `bnel` delay slot (retail `bnel; lw a0,0x18(s0)` becomes
   `bnez; nop`), and a volatile store alone does not hold back the next plain load.
+
+## 45. Worker gB1 round (2026-12-03), donor lane: no match; 00611CF0 40 -> 6/164, cause of the residual read from local-alloc.c
+- **A loop-hoisted constant in the LAST free s-register where retail has it in the middle**
+  (00611CF0: `li s7,1` vs retail `li s3,1`, every s-home after it rotated, 36 of 40 rows; three
+  tiers stalled there). `update_equiv_regs` (local-alloc.c) doubles `REG_LIVE_LENGTH` of every
+  pseudo whose first set in insn order is a function invariant (`REG_EQUIV` constant), "to
+  decrease the priority of that register": `alloc_table.py` shows it as a `len` about twice the
+  loop's insn count (r137: refs 9, len 158, pri 1708; undoubled 3417 = retail's rank). The same
+  holds for a flag set to 0 then 1 (doubled at the first set).
+- The pseudo is NOT doubled when an earlier insn (stream order) sets it to something that is not
+  invariant: then `REG_N_SETS != 1` with no constant note calls `no_equiv` and every later set is
+  skipped. So retail's constant sits in a user variable that also has a non-constant assignment.
+  Checked: holding the 1 in a reused variable (`first = 1;` then `v->type = first; ...`) moved the
+  constant to retail's s3 and every other s-register with it (40 -> 6).
+- **loop.c hoists such an assignment only from the top of the loop body.** A register that is
+  also set or used outside the loop is a movable only while `maybe_never` is clear, i.e. before
+  the first call or conditional exit of the body (scan_loop); written after them it stays in the
+  loop as `li` per iteration (112 off). A single-set temporary has no such limit.
+- Not levers for this (no change): a struct local holding the constant (`K k = {0}; k.v = 1`, no
+  CLOBBER is emitted), `int one = one`, `bool`, an inline taking the constant, an explicit
+  `one = 1` before a do-while (single set: doubled). `do { } while (0)` around the uses: worse.
+- Open on 00611CF0: retail's s3 holds only the 1, so the variable's other assignment is not
+  visible in the listing; reusing `first`/`delta` leaves their own early home in s3 (6-8 rows).
+  Also there: `lb b3` in `$v1` with `$v0` free reads like two scratch variables reused for each
+  field pair (b2/b3, x/y, v/b4); one shared variable fixes only the first of each pair.
