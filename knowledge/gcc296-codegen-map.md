@@ -1126,6 +1126,98 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - Which use of a shared variable comes last decides the scheduler's tie-break (the dying use is favoured). Moving the last use changes issue order and with it the float register assignments. This closed 003AB570 after a 600 s permuter run found nothing.
 - Where an expression's first use sits can fix where its instructions land (a `nreg << 60` moved inside the first block that uses it placed the `dsll32`).
 - Recomputing a cursor after the stores, or an inline helper around the tag write, does not keep a separate copy of the cursor.
+## func_001FADB0 (3256 B, 2026-12-02): retail `addiu $s2,$sp,N; daddu $s6,$s2; jal f; daddu $a0,$s6`
+
+- Pass: regmove `optimize_reg_copy_1`. For a copy `dst = src` where `src` does not die, it scans
+  forward in the basic block; if `src` dies before `src` or `dst` is set again, every use of
+  `src` in between becomes `dst`. That is how retail's call reads the copy (`$s6`) while the
+  first pseudo (`$s2`) holds the address.
+- Source that gives it: `target = &h; ph = target; f(target); ...; target = 0;` with `target` a
+  function-scope scratch pointer reused later (here as the argument string's address in two blocks).
+  The reset in the same basic block does two things. gcse records no copy whose source is set
+  again in its block, so cprop leaves `ph` alone. And `target` dies at the call argument, which
+  lets regmove fire. Life deletes the reset, so it leaves no code. The later reuses keep `target`
+  live across calls (a saved register) and make it cse's class head, so cse1 leaves `f(target)`
+  alone. Without the reset, cprop folds `ph` into `target` (811 instead of 813 instructions).
+  Without the later reuse, combine merges the copy.
+- Allocation: the extra reference from `a0 = ph` lifts `ph`'s priority above `hi(D_00645570)`;
+  without it the two swap `$s6`/`$s7`.
+- The same file also needed `func_002FA120` declared as returning `void *` (it fixes the v0/v1
+  swaps in the string constructors), `new (pa) Value[2]` with `&args[1]` taken before the
+  string conversion, and an `if / else if / else` chain for a constant chosen around a wait loop.
+  A shared `msg = X` before the inner `if` makes gcse keep the constant's high half in a saved
+  register.
+
+### Two zero holders across an if/else: cse path TAKEN vs AROUND (func_0037FFB0, 2026-12-02)
+- Symptom: retail keeps 0.0 in two registers (`mtc1 $zero,$fA` before a call, `mov.s $fB,$fA` after
+  it); early compares read `$fB`, while the compare and `x = 0` inside an else arm read `$fA`.
+- cse.c cse_end_of_basic_block follows a conditional jump as TAKEN when its label comes after a
+  BARRIER (an else arm). That path invalidates nothing, so the class head is the same in both
+  arms. Only an AROUND skip (a branch around a block with no barrier in front of the label) calls
+  invalidate_skipped_block. For the else arm to fall back to `$fA`, the head holder `$fB` must be
+  set inside that arm, before the use.
+- Source that reproduced it: the holder is a zero-initialised local declared after the call
+  (cse turns it into a copy of the earlier zero). Its last mention falls after the other zero's
+  (so it becomes the head at the early compares) and before the arm's result variable's (so
+  `holder = a + b; result = holder;` in the arm leaves `result` as head and combine folds the
+  copy). 0037FFB0 went from 22 to 14 differing lines.
+- regmove optimize_reg_copy_1 turns `t = load; a = t; b = t;` into `b = a` when `t` dies at
+  `b = t` in the same block. That lets sched move `b`'s copy past a call. Setting `t` in both
+  arms of a preceding if/else and copying `b = t` after the join puts a block end between the
+  copies, so `b` keeps reading `t`.
+  - Why the copy moves (haifa-sched.c): sched1 pins a use of a pseudo that crosses no call before
+    the next call (`sched_before_next_call`, REG_N_CALLS_CROSSED == 0). `b = t` reads `t`, which
+    crosses no call, so it stays before the call. After regmove `b = a` reads `a`, which lives
+    across calls, so nothing pins it and the copy waits for `a`'s latency, past the call.
+  - Knock-on in reload: once `t` dies at the first copy, its hard register (here `$f0`) is free at
+    the next spilled load, and reload takes it. Retail's `$f1` there shows `t` was still live.
+  - Stop conditions (regmove.c `optimize_reg_copy_1`, `perhaps_ends_bb_p`): the scan stops at a
+    label, a jump, a new set of `t` or `a`, or a call (only with exceptions on or nonlocal gotos).
+    Statement order inside the block does not matter; neither do chained forms (`a = b = t`). A
+    later use of `t` only moves its death, and regmove rewrites that use too.
+  - Seen in func_0037FFB0, open at 17/807. The arms form above stops the rewrite, but it loads
+    `t` in the arms, so the copies issue before the call's argument load (retail loads `t` after
+    the join). Loading `t` after the join brings the rewrite back.
+  - Related cse1 swap (cse.c, end of cse_insn): for `(set REG0 REG1)` where REG0 is the class
+    head, cse rewrites the pair `REG1 = load; REG0 = REG1` into `REG0 = load; REG1 = REG0`, but only
+    when the copy immediately follows the insn that sets REG1. One statement between them keeps the
+    source's direction (`b = load; other; a = b;`). That decides which of the two gcse cprop can fold.
+- Reload picks reload registers round-robin (reload1.c allocate_reload_reg): the search starts
+  after `last_spill_reg`, the spill register the previous reload took (integer ones count too),
+  "to use all spill regs equally". A spilled pseudo loaded and stored right away
+  (`lwc1 $fN; swc1 $fN,slot`) therefore takes `$f0` or `$f1` depending on the reloads before it,
+  not on what is live. If retail and yours differ only in that register, look for one reload more
+  or less earlier on: a spilled
+  pseudo set straight from a load costs an output reload, while a copy from a register pseudo
+  costs none. (func_0037FFB0: `panXBase = o->x` instead of `x = o->x; panXBase = x` moved fov's
+  reload from `$f0` to `$f1`, as in retail.)
+- (0037FFB0, cont.) `f32 roll = orbit.z; ...; f32 startRoll = roll;` lets gcse cprop rewrite the
+  later `startRoll` compares and adds to `roll` ("COPY-PROP: Replacing reg S ... with reg R" in the
+  .08.gcse dump). Retail keeps them on the copy (`lwc1 $f25; mov.s $f22,$f25`, compares on
+  `$f22`). Reading the second value through a pointer cse1 cannot resolve (`startRoll = o->z`
+  with `Vec4 *o = &orbit`) means the copy only appears in cse2, after gcse. Resets in the same
+  block (`roll = startRoll;`) do nothing, because cse1 deletes them first.
+- Two virtual calls in a row through one reused `VEntry *e` tie the second call's `fn` to the
+  entry's register (`jalr $v0`); retail has the entry in `$v0` and `jalr $v1`. Separate locals
+  (or a block for each call) give retail's form.
+- Check a callee's return type against matched sources before chasing a `$v0`/`$v1` swap after
+  the call: an `int` prototype for a `void` function (func_004A06F0) swapped the registers of the
+  next two insns.
+- **Two zero holders with separate final values** (func_0037FFB0, open): retail keeps a zero in
+  Z (set before a call) and its copy H (after the call) while the later `dx`/`dy` live in other
+  registers. Write Z as `f32 rest = 0.0f;` before the call, H as `f32 delta = rest;` after it,
+  and give H a late dead store (`delta = 0.0f;` near the end): cse/cse2 compare REGNO_LAST_UID,
+  so the dead store keeps H the class head for every `!= 0.0f` until H is reassigned, and flow
+  deletes the store before allocation (H's life ends where retail's does). Without it, cse2 makes
+  the zero pseudo it created for a later compare the head and copies H into it.
+- **One C variable reused for unrelated values raises its global priority** (func_0037FFB0):
+  retail `$f21` holds the 0.05 constant, the zoom input and then the X stick. A separate stick
+  local (3 refs) is allocated late; reusing the zoom-input variable for it adds the refs
+  (floor_log2(refs)*refs/len over the union) and lands it in `$f21` ahead of longer-lived values.
+- **An argument pointer computed before the branches that decide another argument**
+  (`char *panRamp = self + 0x1B0;` before `s32 panning = 0; if (x || y) panning = 1;`): retail's
+  `addiu $a0` sits in the block before the tests; writing `self + 0x1B0` in the call puts it in
+  the call block.
 
 ## 28. Near-miss round (2026-12-02), no new matches
 
@@ -1810,3 +1902,165 @@ Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the m
   issued in that same cycle (one later than here). Naming the two products as variables, in any
   order or position, moves the mul but swaps the l0/l1 registers or a `$v0`/`$v1` tie (7 rows).
 - Open on 00421828: retail's `mov.s $f1,$f0` with w stored from `$f1` (9/45), see the diary.
+
+## 47. Reference locals keep loop pointers unreduced; a jump-to-next-label decides a global tie (func_00392640, 2026-12-03)
+- **Base reduced, offset added at the use** (`addiu $a2,$s0,0x64` / `addiu $s0,$s0,8` each
+  iteration, instead of one pointer that already includes 0x64): g++ 2.96 sets every C++ reference
+  variable twice in .00.rtl (`ref = 0`, then `ref = &x`), so loop.c sees n_times_set 2 and does
+  not treat it as a giv: only `base + i*stride` is strength-reduced and the field offset stays at
+  the use. Write the element as a reference local in the loop body
+  (`const PlayerParam &param = info->players[i]; SePlayer &player = self->players[i];`) and use it
+  directly in later blocks: `SePlayer__Play(&player, ...)` with the call written directly
+  (arguments are evaluated last to first, so `&player` is read after the volume branches), and
+  smoothing written on `f32 &level`. Passing the reference to an inline helper's pointer parameter
+  undoes it: cse substitutes it into the parameter copy, which is a single-set giv again and is
+  reduced together with the offset (as is a temporary like `&self->groups[n].listener` passed
+  straight to a call, which retail also reduces with the offset).
+- **Invisible jump lengthens a live range**: `if (p < 0) f = -p; else f = p;` leaves a jump from the
+  then-arm to the label that follows it (deleted only by jump2) in each loop body that inlines it,
+  one more insn at lreg time. Here that made the reduced info base live 34 insns instead of 33,
+  priority 4117 against the hoisted `0x7FFFFFFE` limit's 4125 (11 refs, 40 insns x2 for its
+  constant `lui` set), and swapped `$s0`/`$s1`. `if (p < 0) p = -p; f32 magnitude = p;` emits
+  the same instructions without the jump and matches. When a global tie differs by 1 in live
+  length and every body insn reaches the output, look in the lreg dump for a jump to the next
+  label or a copy that reload deletes later.
+
+### Code-free references, reload's round robin, regmove/cprop on copies (func_0037FFB0, matched 2026-12-04)
+- **Extra reference with no code = a load duplicated into both arms of an if/else** (jump2 merges
+  the tails). REG_N_REFS is recomputed at lreg, weighted by loop depth (flow.c adds
+  `loop_depth + 1`), and global.c's priority multiplies by floor_log2(refs), so 15 -> 16 refs
+  jumps the factor from 3 to 4 (pad: 914 -> 1298, enough to take `$s1` from a pointer at 1200).
+  Side effects to check: the merged variable is now global (can change its register: `lb $v0`
+  vs a block-local `lb $v1`); an explicit `else` gives the join label two uses, so cse stops
+  following the jump and constants are no longer shared across it.
+- **jump2 cross-jumps after sched2.** The merged copy of a duplicated tail ends up before the
+  join label, so it can never be scheduled among the join's insns. A retail `mov.s` that sits
+  in the middle of the join's schedule was never a duplicated tail.
+- **Live length ties**: insns that exist at lreg and vanish later (duplicated arm loads, jumps to
+  the next label, copies that reload deletes) count in REG_LIVE_LENGTH. Two duplicate loads inside
+  one pseudo's range (and not the rival's) cost it a 423/423 tie (ties go to the lower pseudo).
+- **Output-reload register = allocate_reload_reg's round robin, not find_reg.** greg's "Using reg N"
+  (find_reg) can say `$f0` for two insns in a row and the second still gets `$f1`: after a real
+  round-robin allocation into `$f0`, the next FP reload gets `$f1`. An inherited reload (value
+  already in the register) does not advance it. To get retail's `$f1`, the preceding FP reload
+  must be a real allocation: e.g. a spilled local loaded straight from memory (`panX = o->x`)
+  rather than copied from a hard-register temporary (`x = o->x; panX = x`).
+- **Copies of a call-crossing pseudo float past calls in sched1.** haifa only pins before the next
+  call the insns that use a pseudo with REG_N_CALLS_CROSSED == 0. regmove's optimize_reg_copy_1
+  turns `a = x; b = x;` (x dies at b) into `a = x; b = a;`. If `a` crosses calls, `b = a` is then
+  free to move after the call (a spill reload/store after `jal`). gcse cprop deletes `b = a`
+  outright when `a` is not modified between the copy and b's use (a vanished spill slot, insn
+  count -2). The copy survives only if its source is modified on some path before the use.
+- **Pick the duplicated load whose merge lands where retail has it** (2026-12-04, 9 -> 5). The
+  merged tail of a duplicate sits at the join head, so duplicate only a read that retail issues
+  first after a join (here `lbu 0x56` after `if (pad[0x55])`, not `lb 0x50` after the sound
+  call: retail mixes that one into the next block's schedule, and the lift read after the 0x52
+  join takes the `lb` out of sched1's block, so a constant gets the memory unit first). Find
+  candidates by listing loads of the variable that follow a branch target in the original.
+- **Constants cse no longer carries across a two-use join: name them.** The `else` that holds
+  the duplicate made the 0x55 join label two-use, and the two 64-bit FLAGS masks were rebuilt
+  in the next block (304 off). `s64 keepA = (s32)0xFF00FFFF; s64 keepB = ...;` before the first
+  use gives one pseudo each, live across the join (`$a1`/`$a2` as retail). `const s64` folds
+  back into immediates and loses it.
+- **Code-free statements that set a pseudo once and use it once in another block** (2026-12-04,
+  5 -> 2). `s32 *downHeld = &limit[2];` (an sp/fp + const address) used once by a store in a
+  later block: update_equiv_regs (local-alloc) substitutes the address into the use and deletes
+  the set, but REG_LIVE_LENGTH was already counted with both insns, so every pseudo live across
+  them gets longer and its global priority drops. Only function invariants qualify (a
+  `self + K` pointer stays an `addiu`).
+- **Reload register choice, exactly** (reload1.c): finish_spills makes each insn's usable set
+  "every spill register not live at the insn", and allocate_reload_reg goes round robin from
+  `last_spill_reg` over spill_regs in regno order (here `[$v0, $f0, $f1]`). find_reg only builds
+  the spill list. Inherited reloads and find_equiv_reg hits do not advance the round robin; an
+  integer reload resets the next FP one to `$f0`. Retail's register for a spill reload tells you
+  whether the reload before it was real.
+- **A real reload that leaves no code**: reload_cse (cselib) deletes a reload whose register
+  already holds the value. Unlike find_equiv_reg, which gives up at *any* intervening store for a
+  MEM goal, cselib keeps a load across stores to other sp slots. So `x = o->x; panX = x; ...;
+  panXBase = orbit.x;` in one block (cse1/cse2 do not equate `[o]` with `[fp+32]`) gives
+  panXBase's read a real reload that advances the round robin, then vanishes. cselib clears at
+  every CODE_LABEL, so the first load must be in the same block. Trap: reload processes insns in
+  sched1 order, so the surviving spill store sits after any load that follows it, and sched2
+  keeps sp-slot stores behind `OFF($sN)` loads (alias-dependent).
+- **cse2's class head can differ from cse1's**: make_regs_eqv makes the copy's destination the
+  head when its REGNO_LAST_UID is later. A copy that gcse cprop folds between the two passes
+  (`x = panX;` hoisted above a loop, so `orbit.x = x` after it becomes `orbit.x = panX`) moves a
+  register's last use, and cse2 then rewrites `b = x` to `b = a` after gcse can no longer fold
+  it. The new copy reads a call-crossing pseudo, so sched1 does not pin it before the next call.
+- **What matched it: a write-back store that makes cse forget a value.** `x = o->x; pitch =
+  orbit.y; orbit.x = x; panX = x; panXBase = o->x; moveX = 0; fov = self[0x1AC]; moveY = 0;`
+  (o = &orbit). The store `orbit.x = x` invalidates cse's memory of `[o]`, so `panXBase = o->x`
+  stays a real load after panX's copy. panX's spill store comes from the hard `x` (no reload),
+  panXBase's reload is the real one into `$f0`, and the round robin gives fov `$f1`, with both
+  stores before the fov load. A read through the pointer and one through the variable
+  (`o->x = x; ...; panXBase = orbit.x`) work the same. When one reload's register is off by one
+  in the `[$v0, $f0, $f1]` round robin, look for a source order where the earlier spill store
+  comes from a hard register and the later one from a real load.
+
+### A store through an inline pointer parameter orders a later frame load; a pointer alias reorders a preheader (func_003D4C38, matched 2026-12-03)
+- **v0/v1 of `addu; lw; andi; bnez`**: local-alloc ties the loaded value with its `andi` result
+  (one qty, refs summed), so the value wins `$v0` unless an insn sits between the `lw` and the
+  `andi` and stretches its span; then the address (born first) wins the tie. In sched1 that is
+  another load that becomes ready only after the `lw`.
+- Making a frame load wait: a store to `sp+0x30` and a load from `sp+0x40` are independent
+  (constant frame offsets). If the store goes through an inline function's pointer parameter
+  (`static inline void widen(V2 *v, ...) { v->x = edge(v->x, ...); }` called as `widen(&p, ...)`),
+  the address stays a pseudo, alias.c cannot separate it, and the load gets a store→load
+  dependence (cost 2 on the EE). Here that moved `q.x`'s load after `side[i]`'s `lw` and fixed 4
+  rows. Doing it for both points lost the cse-known `q.x` value in a later arm (49 rows).
+- **sched1 ranking** (haifa rank_for_schedule): priority, then register weight (+1 per register
+  set, −1 per REG_DEAD/REG_UNUSED note), then the relation to the last scheduled insn, then the
+  number of dependents, then luid. A compare that kills its operand (`single = mode < 2`, weight 0)
+  always beats `i = 0` (weight 1) in a preheader. sched2 has no weight step, so its ties fall to
+  luid, which is sched1's output order.
+- **Getting an insn ahead of that compare without new code**: declare a pointer alias to a
+  loop-body local and write through it (`V2 p, q; V2 *start = &p; start->x = f(...);
+  moveToOuterEdge(start, ...)`). loop.c hoists both `r = sp+0x30` and `start = r` into the
+  preheader; the copy is a dependent, so the address set gets priority 2 and takes sched1's t0 ALU
+  slot. The compare then issues a cycle later, after the second hoisted constant, and its spill
+  store follows that constant in sched2's luid order (retail: `slti; mtc1 0.0; lui/mtc1 0.5; i=0;
+  sw; lui/mtc1 1.0`). Both insns vanish: the alias has few references, so global leaves it
+  unallocated, and its REG_EQUAL frame address turns into REG_EQUIV, which reload rematerialises.
+  Too few uses (only the helper call) and cse folds the copy away; too many and the alias takes a
+  callee-saved register (visible `addiu $fp,$sp,0x30`, which is how this was found: listing the
+  preheader order of every draft showed the one draft whose order matched).
+- `tools/oracle.py force ADDR DRAFT --steer` tells whether only scheduler picks are left (it found
+  6 picks and 0 registers here); `report` names the pass, block and tie-break of each pick.
+
+## 48. Event objects built inline and posted through a handle (func_00251EF0, 2912 B, MATCH 2026-12-04)
+
+The function builds `mKeyPressEvent`/`mKeyReleaseEvent` objects inline (`func_00326750` allocation,
+`mWindowEvent` base constructor, field stores, vtable store) and posts each one through a handle
+(`func_002A95E0` constructor, `func_00250CE0` post, `func_002AA7B0`/`func_002AB508` destructor).
+Retail has nine distinct 4-byte slots (sp+0x20..0x40), one per post site, and a shared 16-byte
+handle at sp+0x10.
+- **Distinct never-reused slots = class temporaries without a destructor.** Inline-function locals
+  and block-scope locals are freed at the end of their statement or block, so nine sites share one
+  slot (frame 0xC0 instead of 0xE0). A temporary bound to a const reference (keep=2, at
+  target_temp_slot_level) is never reused. `func_002A95E0(&h, (KeyEvent *)e)` with a
+  `KeyEvent *const &` parameter gives the right frame.
+- **Address of the slot before the `new` call (`addiu $s5,$sp,0x28` before `jal`)**: sched1 lets a
+  pseudo move above a call only if it already crosses one (haifa-sched.c, REG_N_CALLS_CROSSED). So
+  the address has to exist before the allocation in RTL. A class temporary whose inline constructor
+  does the allocation (`struct NewKeyPress : EventPtr { NewKeyPress(...) { e = alloc; ...; p = e; } }`,
+  passed as `func_002A95E0(&h, NewKeyPress(...))`) evaluates `this` (the slot address) first.
+  Retail shows the early address only in blocks that loop.c moved out of loops; the pattern
+  reproduced that exactly. An inline function that *returns* the pointer gives late addresses
+  and lets the arm tails merge too early.
+- **loop.c moves an arm that ends in `break` out of the loop** (to after an earlier barrier). jump2
+  then cross-jumps its tail into the other arm (`b` into `jal func_002AB508`). It needs each arm to
+  end with its own `func_002AB508(&h, 2); break;`; one shared tail after the if/else keeps the arm
+  in place.
+- **A constructor returns `this`**: declaring the handle constructor `EventHandle *func_002A95E0(...)`
+  instead of `void` makes the call a call_value that sets `$v0`. In sched2 that clears
+  reg_last_uses[v0], so later calls (which clobber `$v0`) no longer add anti dependences to the
+  vtable store `sw $v0,4($s0)`. With fewer dependents it loses the rank_for_schedule tie (priority,
+  then dependent count) to the `y`/`port` stores, as in retail. That fixed the last 15 rows (6 sites).
+  When a store of `$v0`/`$v1` wins a tie that retail gives to another store, check whether the next
+  call returns a value.
+- Spill slots follow pseudo creation order: `int changed;` declared before `now = buttons()` and
+  `pressed` before `released` gave retail's 0x4C/0x50/0x54/0x58. `changed = 1` after each handle
+  destructor; `port | 0x10` written at each site (loop.c hoists it only where retail does).
+- Two dead-zone tests through an inline `float deadZone(float)` split the second one into a copy
+  (`mov.s $f1`), which swapped `$f20`/`$f21`/`$f22`. Written out (`if (v >= 0 ? v < 0.5f : v > -0.5f)
+  v = 0;`) they match, with one shared zero block each.

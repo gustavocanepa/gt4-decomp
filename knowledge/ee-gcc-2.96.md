@@ -207,6 +207,22 @@ shows X, write Y. "(probe)" marks rules re-checked by compiling the C++ shown wi
   the call right after the branch was enough (00564990, 00556BB8, both 1 off for several tiers).
   It works the other way too: 00559808 needed `throw()` on the callee to get retail's `bnel`.
   Whenever the only difference is a branch's likely bit, try `throw()` on each nearby callee.
+  The mark is per callee, and the right set can be mixed: func_0020EEB8 (3104 B) needed every
+  callee without `throw()` (ten exits otherwise became `beql`) except the ungetc func_0020E6F8.
+  That one decides a plain slot's *choice*. At a branch target `a1 = c; jal ungetc; a0 = r(slot)`,
+  reorg leaves a `(use (a0 = r))` marker, so a0 looks live there. Only when the scan can pass
+  the (nothrow) call does its clobber kill a0 again, and then the fall-through's `a0 = tok` may
+  fill the branch slot (ours took `a2 = 0`; 2 off to MATCH). Sweep `throw()` one callee at a time
+  (traced with gdb: cc1plus has debug info; break at `fill_slots_from_thread` and
+  `mark_target_live_regs`).
+- **Loop-shape levers found on func_0020EEB8.** (1) `(u32)(c - '0') < N` as a do-while predicate
+  emits the body first and gcse's `c - '0'` takes v1. Written as a nested inline
+  (`inRange(c, lo, n)` called by `isBin`/`isOct`), g++ emits the check first like the ctype-based
+  loops, and the register is v0 as in retail. Single-level inlines, `if`, ranges and `bool`/`int`
+  forms changed nothing. (2) A loop exit that returns the call result (`c = get(); if (c == -1)
+  return c;` at the top of `for (;;)`) leaves the `v0 = c` copy in the block right after
+  `s0 = v0`. Postreload drops it and the branch goes straight to the epilogue. A
+  `while (... != -1 && ...)` with a post-loop test keeps a redundant `beq` or if-converts to `movz`.
 - **A `b` to the epilogue with an empty slot (`nop`) where ours copies the epilogue's `ld $s0`**
   into it, after a loop whose exit sets the return value: the shared `return K;` block sits in the
   middle of the function, not at the end. Placing `fail: return K;` right after the loop (later
@@ -1020,3 +1036,20 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   differ only in the reload register; cross-jumping then merges them in the draft and not in
   retail until the earlier reload count matches. Fix the earlier differences first.
 - The `-991111-01` build differs from `-991111` in hazard nops (mtc1 -> c.eq.s, loop heads).
+
+## One local reused for three values; `else if` vs `||` and cse's jump following (func_00353EE8, 2960 B, 162 -> 0)
+- **Retail puts three successive float values in one register (`neg.s f5` slip, `sub.s f5 = 1 - ...`,
+  `div.s f5`) and issues the multiply that reads the second before the divide that writes the
+  third; yours issues the divide first and spreads them over more registers**: the source reuses
+  one local (`x = |slip|; x = 1 - x * a; k += x * b; x = (p + q) / r; k += x * c;`). The single
+  pseudo's anti-dependence orders sched1, and every later register shifts by one. The same goes for
+  `s = load; s = (s + C1) / C2; v *= s;`, which reuses the load's register for the divide.
+- **`if ((a > 0 && 0 < f) || (a < 0 && f < 0)) f *= g;` reuses an earlier zero register in the
+  second test; retail loads a fresh `mtc1 $zero` there but still has a single `f *= g`**: write
+  `if (a > 0 && 0 < f) f *= g; else if (a < 0 && f < 0) f *= g;`. The `else` label has two uses,
+  so cse1 neither follows the jump into it (`LABEL_NUSES == 1` is required) nor skips around the
+  first test. The second test keeps its own constant pseudo. jump2 then cross-jumps the two
+  `f *= g` into retail's single one, with a `bc1tl` whose delay slot holds the multiply.
+- **`&table[i].member` with `+0x70` folded into the symbol (`lui at; addiu at, 0x3720`) where retail
+  keeps the base in a register and adds `idx + 0x70` first**: read the fields directly
+  (`table[i].tone.b79`) rather than through a `T *p = &table[i].tone` pointer or an array member.
