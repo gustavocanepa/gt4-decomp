@@ -1648,3 +1648,84 @@ Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swar
   with `const` reference to a packed member, `build/swarm/fY1/q1.cpp`) gives the second but `andi t0`.
   The same inline over an aligned field (`p7.cpp`) is retail exactly, with `ld`. Whole function as C
   (`n4.c`): tail registers right, `sh` in the delay slot, `&src` hoisted out of the loop, 66.
+
+## 43. Worker fZ1 round (2026-12-03), donor lane: matched 004CB7B0, 00606020, 001D4698; 004A0F68 94 -> 7/117
+- Finding candidates beyond section 41's scans (all in `build/swarm/fZ1/`): `scan_callees.py seq`
+  (difflib on the ordered `jal` targets against every matched function: 004A0F68 <- 004A21F0 at
+  1.00 although the opcode scan did not pair them), `scan_stl_neighbors.py` (open functions whose
+  nearest matched neighbours carry the stl marker or include `stl_*.h`), `scan_fresh_donors.py`
+  (donor source newer than the open function's last diary entry; file dates are blurred by
+  organize.py moves, read the diary dates too). Also grep the diary of open functions for
+  "spelled out"/"STL": two of the three matches were hand copies of template code.
+- **A hand-struct or spelled-out copy of STL code that stalls on s-register homes: use the real
+  template.** 004CB7B0 (72-78 off for every earlier draft, 9/78 on the first compile): the unit's
+  own header (`GameAlloc`, `map<int, void *>` from 004CB040) and `m.clear()`, `m.~Map()`, a
+  `Map::const_iterator` loop. 00606020 (`__default_alloc_template<false,0>::_S_chunk_alloc`,
+  10-27 off spelled out with extern globals): `#include <stl_alloc.h>` and the explicit
+  instantiation of the one member, `template char *__default_alloc_template<false, 0>::
+  _S_chunk_alloc(size_t, int &);` (class statics get other address pseudos than file externs).
+  Before the include: `#define malloc func_00575DC8` and `#define __THROW_BAD_ALLOC ...` (no
+  iostream). `template class X<..>;` instantiates every member and the judge takes the first.
+  asm labels on `template<>` declarations of members are ignored: the mangled statics resolve
+  through tools/resolve_symbols.py after a full build; record the function's own mangled name
+  with `stl.record_symbols` (config/stl_symbols.txt).
+- **`delete p` of a class whose destructor is `throw()`** (`struct Sub { ~Sub() throw()
+  asm("func_004CA4D0"); }; delete self->sub;`) gives `beqz p` + the two-argument call (p, 3);
+  without `throw()` (or as `if (p) dtor(p, 3)`) the null test is `beql`.
+- **`const_iterator it = m.begin()`** stores the begin node twice (iterator temporary at its own
+  slot, then `it`); `iterator it = m.begin()` stores it once. Retail's `sw v0,0(s1); sw v0,0(sp)`.
+- **A stride kept in a register (`li t1,0x2E0` before the loop, `addu p,p,t1` inside)**
+  (001D4698): the stride is a variable set BEFORE the loop and the access is indexed with a
+  multiply, `int stride = 0x2E0; ... *(char *)(p + i * stride)`. gcse's constant propagation
+  cannot put a constant into the `mult` insn, and loop.c reduces the giv with a register
+  `mult_val`. Folded to `addiu p,p,0x2E0` by: `p += stride` (cprop into the add), `i * 0x2E0`,
+  and an inline `mul(i, 0x2E0)` inside the loop (its parameter set is a movable, which
+  `simplify_giv_expr` reads through). Outside loops the inline `mul(v, K)` is what keeps a real
+  `mult` by a `li` register.
+- **Index-first `addu` on a scratchpad slot** (004A0F68: `addu v0,idx,base; addiu s1,v0,0x1D`):
+  the address is integer arithmetic, `(volatile u8 *)(ch * 12 + (int)p + 0x1D)`. Every pointer or
+  array spelling (`&p->chan[ch].flag`, `p->chan + ch`, byte arrays, `ch*12 + (char *)p`) is
+  canonicalised base first.
+- **A pointer in one saved register for the entry test and a second one for the loop test, with a
+  call-crossing value pushed to the stack** (004A0F68): the flag is read through a small
+  `static inline volatile u8 *flagp(...)` called at both places (not one pointer local: 86, not a
+  value-returning inline: 28). loop.c hoists the second call's address as a copy of the first.
+- **An s-register home that differs between a parameterised inline and the open-coded loop**
+  (004A0F68 unlink loop, open): global.c pass 0 keeps a pseudo out of the registers a
+  lower-priority conflicting pseudo prefers; that pseudo's preference for `$v0` is pruned as soon
+  as a block-local load sits in `$v0` while it is live. A multi-block `n = local.next` (one
+  global pseudo) restores the preference and moves the others to retail's a1/a2; see the diary.
+- Not C under the policy: 00562820 waits with Sony's `bc0f` loop block (5 `nop`, `bc0f`, 2 `nop`).
+- **Masked byte-assembled words, second case (004C9BD0, MATCH):** retail shows masks only on the
+  SECOND big-endian word (`lui 0xFF00` / `lui 0xFF` right at its use, after two calls) and none on
+  the first. Same cause as 004C4218: one macro with all four masks used for both words,
+  `(p[0]<<24 & 0xFF000000) | (p[1]<<16 & 0xFF0000) | (p[2]<<8 & 0xFF00) | (p[3] & 0xFF)`. cse1 makes
+  the second word reuse the first word's mask pseudos; they cross the calls without a saved
+  register, so reload rematerialises the `lui` at the use. Masking only the word where retail
+  shows masks lets combine fold them (14-36 off for three workers).
+- **`lw G; xori c,c,0; movn; sw G` for `if (c) G = 1;` on a global** needs the then-block to be ONE
+  insn: the `1` must already be in a pseudo, i.e. another `H = 1;` store sits BEFORE the `if` in
+  the source (cse shares the constant). Then the ce pass converts the conditional store (load,
+  `xor c,0`, cmove, store). With the constant store after the `if` (or no other use of 1) the
+  then-block is `li` + `sw` and the branch stays (00508488: 61 -> 40, still open on sched order).
+- **Two shapes of a `switch` dispatch.** Folded: `sll; lui; addu; lw r,%lo(tbl)(r); jr r` (combine
+  merges high + lo_sum + plus + load). Unfolded: `[lui/addiu | addiu r,sN,%lo] ; addu; lw a0,0(r);
+  jr a0` when the `(high tbl)` insn is not in the dispatch block: gcse PRE hoists it out of a
+  `for (;;)` whose every path reaches the dispatch (expat getAtts, 004E0AA0/004DC560); the load
+  then lands in `$a0` (local-alloc's widened life conflicts with both `$v0`/`$v1`), and a hoisted
+  pseudo without a hard register is rematerialised by reload as `lui` next to the `addiu`.
+  loop.c never does this hoist: an insn with a REG_LABEL note marks every loop holding the table
+  invalid (`find_and_verify_loops`). Open: 004DEDC8 (little2_scanLt) has the unfolded form inside
+  a `while (ptr != end)` with a range check, where PRE has nothing to hoist (0 substs), and the
+  unmodified expat source gives the folded one (big2/normal instances fold in retail too).
+- **`ulw` has one base.** A packed/unaligned member read is one `movsi_ulw` insn, printed as the
+  `ulw` macro; ee-as expands it to `lwl r,off+3(base); lwr r,off(base)` on the SAME base (checked).
+  A retail pair on two bases (`addiu v0,sp,0x122; lwl a1,0x125(sp); lwr a1,0(v0)`, 00549130)
+  cannot come from a packed member, a pointer to a packed struct or a block move (all tried); it
+  reads like an asm macro with two independent memory operands. A pointer-to-packed local set
+  before an early exit does give the separate `addiu a0,p,2` + `lwl/lwr 3(a0)/0(a0)` form.
+- **sched2 issues two insns per cycle and `sync` (asm) takes a slot** (0054D0F0, open at 2/85): after
+  `sq; sync` in one cycle, a split address `li` (hi, lo) and an independent value `lui` come out
+  hi+value, lo. Retail's hi, lo, value order needs the hi to share a cycle with something else
+  (as after a call: call+hi, then lo+value). `do { } while (0)` barriers, 64-bit values, pointer
+  locals and inline setters do not change it.
