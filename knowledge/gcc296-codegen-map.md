@@ -2026,3 +2026,41 @@ Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the m
   preheader order of every draft showed the one draft whose order matched).
 - `tools/oracle.py force ADDR DRAFT --steer` tells whether only scheduler picks are left (it found
   6 picks and 0 registers here); `report` names the pass, block and tie-break of each pick.
+
+## 48. Event objects built inline and posted through a handle (func_00251EF0, 2912 B, MATCH 2026-12-04)
+
+The function builds `mKeyPressEvent`/`mKeyReleaseEvent` objects inline (`func_00326750` allocation,
+`mWindowEvent` base constructor, field stores, vtable store) and posts each one through a handle
+(`func_002A95E0` constructor, `func_00250CE0` post, `func_002AA7B0`/`func_002AB508` destructor).
+Retail has nine distinct 4-byte slots (sp+0x20..0x40), one per post site, and a shared 16-byte
+handle at sp+0x10.
+- **Distinct never-reused slots = class temporaries without a destructor.** Inline-function locals
+  and block-scope locals are freed at the end of their statement or block, so nine sites share one
+  slot (frame 0xC0 instead of 0xE0). A temporary bound to a const reference (keep=2, at
+  target_temp_slot_level) is never reused. `func_002A95E0(&h, (KeyEvent *)e)` with a
+  `KeyEvent *const &` parameter gives the right frame.
+- **Address of the slot before the `new` call (`addiu $s5,$sp,0x28` before `jal`)**: sched1 lets a
+  pseudo move above a call only if it already crosses one (haifa-sched.c, REG_N_CALLS_CROSSED). So
+  the address has to exist before the allocation in RTL. A class temporary whose inline constructor
+  does the allocation (`struct NewKeyPress : EventPtr { NewKeyPress(...) { e = alloc; ...; p = e; } }`,
+  passed as `func_002A95E0(&h, NewKeyPress(...))`) evaluates `this` (the slot address) first.
+  Retail shows the early address only in blocks that loop.c moved out of loops; the pattern
+  reproduced that exactly. An inline function that *returns* the pointer gives late addresses
+  and lets the arm tails merge too early.
+- **loop.c moves an arm that ends in `break` out of the loop** (to after an earlier barrier). jump2
+  then cross-jumps its tail into the other arm (`b` into `jal func_002AB508`). It needs each arm to
+  end with its own `func_002AB508(&h, 2); break;`; one shared tail after the if/else keeps the arm
+  in place.
+- **A constructor returns `this`**: declaring the handle constructor `EventHandle *func_002A95E0(...)`
+  instead of `void` makes the call a call_value that sets `$v0`. In sched2 that clears
+  reg_last_uses[v0], so later calls (which clobber `$v0`) no longer add anti dependences to the
+  vtable store `sw $v0,4($s0)`. With fewer dependents it loses the rank_for_schedule tie (priority,
+  then dependent count) to the `y`/`port` stores, as in retail. That fixed the last 15 rows (6 sites).
+  When a store of `$v0`/`$v1` wins a tie that retail gives to another store, check whether the next
+  call returns a value.
+- Spill slots follow pseudo creation order: `int changed;` declared before `now = buttons()` and
+  `pressed` before `released` gave retail's 0x4C/0x50/0x54/0x58. `changed = 1` after each handle
+  destructor; `port | 0x10` written at each site (loop.c hoists it only where retail does).
+- Two dead-zone tests through an inline `float deadZone(float)` split the second one into a copy
+  (`mov.s $f1`), which swapped `$f20`/`$f21`/`$f22`. Written out (`if (v >= 0 ? v < 0.5f : v > -0.5f)
+  v = 0;`) they match, with one shared zero block each.
