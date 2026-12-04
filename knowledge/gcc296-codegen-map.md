@@ -1729,3 +1729,17 @@ Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swar
   hi+value, lo. Retail's hi, lo, value order needs the hi to share a cycle with something else
   (as after a call: call+hi, then lo+value). `do { } while (0)` barriers, 64-bit values, pointer
   locals and inline setters do not change it.
+
+## 44. Worker gA1 round (2026-12-03), donor lane: matched 00526C00; 00450310 left with a partial lever
+- **Read the callee's own matched source (and the matched function at the next address) before
+  counting argument registers.** 00526C00 stalled at 18-52 for four tiers because every draft passed
+  a 4th argument in `$a3` (`rec`): func_00528600's matched source takes three, `$a3` was only the
+  allocator's home for `records + slot`. The invented argument copy (`$a3 = rec`, scheduled above
+  the stores by sched1) cost one move and shifted every t-register. The prefix came verbatim from
+  the address neighbour 00526D28 (`values = e->items; records = o->recs; n = e->uses;
+  values[slot] = records + slot; n++; e->uses = n;`), the tail from 00525190 (`Request::add`).
+  The opcode-similarity scans paired neither: `grep -l func_CALLEE src` finds such twins.
+- **`volatile` as a store/load order lever is half a lever** (00450310): a `volatile Blob *` keeps
+  `sw f1; lw f2` in source order with folded `base+const` addresses (header block exact), but a
+  volatile load is never copied into a `bnel` delay slot (retail `bnel; lw a0,0x18(s0)` becomes
+  `bnez; nop`), and a volatile store alone does not hold back the next plain load.
