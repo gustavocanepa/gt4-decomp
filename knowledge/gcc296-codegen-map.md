@@ -1574,3 +1574,77 @@ Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swar
 - Open, 005303F0 vcall block: retail loads call, id, api, arg in one group, then the three stores in source
   order, then the fn pointer, `a0 = &key` in the delay slot. Pointer-typed hook or request fields let the
   loads float but reverse the stores and swap s1/s2; locals for id/arg do the same.
+
+## 41. Worker fY2 round (2026-12-03), sibling lane: matched 004E7600 (2128 B) and mMBox__doRenderChildren 002B8778 (1320 B)
+- Finding candidates: masked-opcode similarity of every open function against every matched one
+  (opcode/funct 3-grams, then difflib on the opcode sequence; build/swarm/fY2/scan.py) plus
+  same-named methods in config/symbol_addrs.txt (build/swarm/fY2/scan3.py). Two open functions had
+  a donor nobody had used: 004E7600 <- 002EAFE0 (0.82) and mMBox <- mDBox (by name only, 656 B vs
+  1320 B, similarity too low for the scan).
+- **Inlined `map<string,string>::erase(iterator)`** (004E7600): take the SGI
+  `_Rb_tree_rebalance_for_erase` text from func_002EAFE0 and the Rep/Str/Pair/Tree header of
+  func_004EA4B0; `if (!value) { Iter it = m.find(Str(key)); ... m.erase(it); } else
+  m.insert(Pair(Str(key), Str(value)));` gave 18/531 on the first compile.
+- **A bool-returning inline in an `if` gives REG_BR_PROB 5000, a pointer compare written in the
+  `if` gives 3999** (predict.c: the bp pass sees `sltu`/`xor` feeding the branch, not EQ/NE, and
+  falls to PROB_EVEN; reorg's `mostly_true_jump` treats >= 5000 as likely and fills the slot from
+  the target). Symptom: retail `beq a,b,epilogue` with the first fall-through insn in the slot,
+  draft `beq a,b,epilogue+4` with `ld s0` stolen from the epilogue. Fix: `if (it.node !=
+  e.node)` instead of `if (it != end())`.
+- **Then read the `end()` temporary through a const reference**: `const Iter &e = m.end(); if
+  (it.node != e.node)` keeps the stored header in its register (the reference is the same address
+  pseudo as the store); `Iter e = m.end(); if (it.node != e.node)` or `m.end().node` reloads it
+  from the slot (`lw v0,0x10(sp)`, header moved to a0: 20/531).
+- **`a[var] = 0` vs `a[0] = 0` before a loop** (mMBox): initialising the row arrays as
+  `rowH[rows] = 0; rowE[rows] = 0;` right after `int rows = 0;` (not with a literal 0) took the
+  draft from 318/333 to 34/330: the pre-loop address expressions make the float array's address
+  its own giv (`addiu v0,sp,0x190; move s4,v0`) and leave the int array on base + PRE'd
+  `rows*4` (`sll s2,s6,2` on the bnel path, `move s2,fp` on the other).
+- **Order of the reset inside a wrap block decides giv order and s-register homes**: `if (col ==
+  n) { col = 0; rows++; ... }` (reset first) emits the giv initialisers as rows*4, &rowH, &colW,
+  col*4 and matched; `rows++; ...; col = 0;` emits the column givs first. Same in the second
+  loop: `c = 0;` before the call in the row-end block moved c/&colW/&rowE/c*4 from s6/s2/s5/s4
+  to retail's s5/s6/s4/s2 (15/330 -> MATCH).
+- Two out-parameters whose stack slots swap roles between calls (`get(child, &h, &w)` then
+  `getWindowSize(self, &w, &h)`) are one pair of locals passed in the other order, not four.
+
+## 42. Worker fY1 round (2026-12-03), near-miss lane: matched 00175920 (1496 B); 00530630 still 3/308 with the scheduler tables read
+
+- **`if (p) v = call(...);` leaves a `(use (const_int 0))` insn after the call; `v = p ? call(...) : 0;` does
+  not.** The insn makes no code but counts in the live length of every pseudo live there, so it can flip a
+  global-alloc priority tie (section 39). A hand-written `dynamic_cast` (null test + `__dynamic_cast` call)
+  is a conditional expression in the front end: write it as `?:`. 00175920: `arg0` 261 -> 260 insns, equal to
+  the array pointer's 260, the lower pseudo number wins, `$s5`/`$s6` right, 20 -> MATCH
+  (`src/gamedata/unit_001742D0/mMemoryCardFile__m_loadInstance.cpp`). When a saved-register pair is swapped
+  on a one-insn margin, look in the `.19.lreg` dump for `use`, unallocated definitions and no-op copies
+  inside the longer range before touching statements.
+- **Scheduler tables on demand.** `-fsched-verbose=9` next to `-da` prints, per block and per pass
+  (`.17.sched`, `.25.sched2`), each insn's priority, cost and forward dependences plus the ready list of
+  every cycle (`build/swarm/fY1/sv.sh FILE`, run inside WSL). Read these before guessing why a store or a
+  copy moved: priority = longest cost path to the block end; ties go to the earlier insn.
+- **A hard-register argument copy `tN = A` ties A to tN only if A dies there.** `andi v1; ...; daddu t0,v1`
+  (value kept in v1, copied to the argument) means that after sched1 some use of A (typically the store of
+  the same value) still came after the copy. A store whose only successor is the call has priority 2 in
+  sched1 and sinks to the end, so A stays untied; a store that a later load depends on gets the load's
+  priority plus 2, runs first, and A becomes the argument register (`andi t0`).
+- **C and C++ differ in sched2 for a store before a call.** C: the store->call link is free, the store keeps
+  priority 2 and ends in the call's delay slot (`jal; sh` in 005303F0). C++ (-fexceptions profile): the link
+  costs 2, the store is pulled up to just after its operands. Language of a function in a mixed-looking unit
+  can be read from this.
+- **Alias sets of 8-byte reads.** C++: every aggregate access and every unaligned (`uld`) read is
+  `unspec [mem/s:BLK ... 0]`, alias set 0, whatever the spelling (aligned(4) typedef field, packed field or
+  struct, union, by-value struct through `...`); only an aligned `ld` carries the scalar's alias set. C: a
+  by-value `struct {int a,b}` argument read from a 4-aligned field is `uld` with the struct's own alias set
+  and no temporary (C++ copies it to a 0x20 frame temp first, except through an ellipsis).
+  Typed pointers, references and array typedefs of an aligned(4) typedef all drop the alignment (`ld`).
+- **A link can exist in one scheduling pass only.** Before reload a store through a pointer pseudo set once
+  from a frame address has a known stack base: it is independent of loads from symbols
+  (`base_alias_check`). After reload the same store through a hard register has no base and depends on
+  every alias-set-0 load before it (00530630: `sh v1,0(fp)` gains a link from the `D_0064B47C` load in
+  sched2 only).
+- Open, 00530630 tail (`andi v1; sh v1,0(fp); daddu t0,v1; ldr/ldl a1`): needs sched1 to leave `sh` after the
+  t0 copy and sched2 to see `sh` before the `uld` with a link. `uld` before the store (comma expression,
+  fX2 draft) gives the first but an anti link in sched2 (store after `ldl`); `uld` after the store (inline
+  with `const` reference to a packed member, `build/swarm/fY1/q1.cpp`) gives the second but `andi t0`.
+  The same inline over an aligned field (`p7.cpp`) is retail exactly, with `ld`. Whole function as C
+  (`n4.c`): tail registers right, `sh` in the delay slot, `&src` hoisted out of the loop, 66.
