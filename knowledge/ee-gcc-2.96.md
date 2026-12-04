@@ -1053,3 +1053,10 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
 - **`&table[i].member` with `+0x70` folded into the symbol (`lui at; addiu at, 0x3720`) where retail
   keeps the base in a register and adds `idx + 0x70` first**: read the fields directly
   (`table[i].tone.b79`) rather than through a `T *p = &table[i].tone` pointer or an array member.
+
+## Case study: disjoint temporary lifetimes and shared branches
+
+See [func_00349418 (APEX)](ee-gcc-2.96-apex.md) for native-confirmed
+examples of shared-arm delay-slot duplication, the historical call-boundary
+USE marker, interference across disjoint temporary lifetimes, and moving a
+quantity from local to global allocation by reusing a source variable.
