@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /*
- * func_00251EF0: one pad port's input step for a UI window (inferred).
+ * mKeyPressEvent__structor_1: one pad port's input step for a UI window (inferred).
  * Unless the window is busy, feeds the two analog axes (with a +-0.5 dead zone) and the d-pad
  * (diagonals scaled by 0.707) to the window's two stick ramps, then caps them. Then compares
  * the port's buttons with the previous frame and posts mKeyPressEvent / mKeyReleaseEvent
@@ -60,7 +60,7 @@ extern "C" void func_002AA7B0(EventHandle *handle, int flags) throw();
 extern "C" void func_002AB508(EventHandle *handle, int flags) throw();
 extern "C" void func_00250CE0(PadInput *self, EventHandle *handle) throw();
 extern "C" void func_00230EC0(Window *window, float *x, float *y);
-extern "C" int func_00251300(PadInput *self, int port, int unused, Window *window);
+extern "C" int mKeyPressEvent__structor_0(PadInput *self, int port, int unused, Window *window);
 extern "C" int func_00250FC0(PadInput *self, int port);
 extern "C" void *func_0022F1F0(Window *window, int port);
 extern "C" void *func_0022F350(Window *window);
@@ -129,7 +129,7 @@ static inline void postRelease(PadInput *self, EventHandle &h, Window *w, void *
     func_00250CE0(self, &h);
 }
 
-extern "C" int func_00251EF0(PadInput *self, int port, Window *w, void *target)
+extern "C" int mKeyPressEvent__structor_1(PadInput *self, int port, Window *w, void *target)
 {
     float x, y;
     EventHandle h;
@@ -176,7 +176,7 @@ extern "C" int func_00251EF0(PadInput *self, int port, Window *w, void *target)
     }
 
     func_00230EC0(w, &x, &y);
-    posted = func_00251300(self, port, 0, w) != 0;
+    posted = mKeyPressEvent__structor_0(self, port, 0, w) != 0;
     int diff = func_00250FC0(self, port) ^ now;
     if (diff) {
         if (!func_0022F1F0(w, port))
