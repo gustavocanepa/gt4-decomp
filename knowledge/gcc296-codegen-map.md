@@ -2113,3 +2113,31 @@ handle at sp+0x10.
 - A block of `load; (neg); narrow store` statements whose registers are reused in retail (a1 three
   times, v1 three times) was left sequential by sched1 and only compacted by sched2 inside the
   register chains; such a listing does not need variable reuse in the source.
+
+## 50. Worker ord4 round (2026-12-05), order/tie lane: no match; 004A9228 22 -> 21; five rules read
+
+- **The call-before-label lever needs a call whose value is not used (func_004053A8).** With
+  `T *get(h, now) { T *r = 0; if (now) r = f(h); return r; }` the call is followed by the copy of
+  `$v0`, not by the label, so flow emits no `(use (const_int 0))` (all 16 subsets of the four calls:
+  identical code). The lever of section 49 is for void calls or ignored results only.
+- **local-alloc first tries a range one insn wider on each side (func_004A9228).** block_alloc
+  calls find_free_reg with fake_birth/fake_death before the real range, so a pseudo born on the
+  insn right after another dies does not reuse that register (0x11000000 went to a1, retail v1,
+  because it was born right after 0x51000006 died in v1). One insn between them, or one variable
+  for both values (`vif = A; p[3] = vif; vif = B; g[-2] = vif;`), fixes it. The same rule explains
+  a pointer skipping a register whose next owner is born on the insn after its death.
+- **`q = p + const` with p dying there is tied to p's quantity.** The table shows the two pseudos
+  apart, but the priority that counts is the sum (p 11 refs + 3, span 45 = .467, not .393). Read a
+  pair that shares a register across such an add as one quantity before comparing priorities.
+- **do-while(0) LOOP notes are barriers in sched1 and in sched2, and add no ref weight.** Retail
+  interleaving two statements' insns proves they are not separated by a macro block (004A9228:
+  nine groupings of the first header, all worse). REG_N_REFS is weighted by bb->loop_depth from
+  flow_loops_find (natural loops), so wrapping a statement in do-while(0) does not raise a
+  pseudo's global priority (func_0036CEE8, three forms, identical code).
+- **A block-leaf insn has only its own latency as haifa priority (func_003C1430, read).** Values
+  computed for both arms of a following branch are issued last in sched1; when retail has them
+  early enough to conflict with the block's temporaries, they had an in-block successor.
+- Open ties with the numbers: 004053A8 needs off (3 refs, i4-19) above scale (i2-15) above factor
+  (i11-24), which lengths cannot give with those births; 0036CEE8 needs c (6 refs/226) above b
+  (6/220); 004A9228 needs g = p+4 (4 refs, span 10) above the p quantity (.467): 5 refs at span 10
+  or a tied copy of g that survives cse.
