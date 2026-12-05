@@ -98,7 +98,7 @@ def violations(src, addr=None):
         exempt = INTRINSICS | UNALIGNED_STORES
     vector = addr is not None and addr in address_list("asm_vu0.txt")
     for text in statements(src):
-        insns = [s for s in re.split(r'\\n|;', text) if s.strip() and not s.strip().startswith(".")]
+        insns = [s for s in re.split(r'\\n|[\r\n;]', text) if s.strip() and not s.strip().startswith(".")]
         if len(insns) > 1:
             out.append(f"inline block of {len(insns)} instructions")
         first = text.strip().split()[0].lower() if text.strip() else ""
