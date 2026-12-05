@@ -1053,3 +1053,13 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
 - **`&table[i].member` with `+0x70` folded into the symbol (`lui at; addiu at, 0x3720`) where retail
   keeps the base in a register and adds `idx + 0x70` first**: read the fields directly
   (`table[i].tone.b79`) rather than through a `T *p = &table[i].tone` pointer or an array member.
+
+## Scheduling differences are not a compiler or flag problem (measured 2026-12-05)
+
+- 46 matched functions rebuilt with one extra flag each: still matching 4 with -fno-schedule-insns2,
+  2 with -fno-delayed-branch, 11 with -mcpu=r8000, 22 with -mcpu=r5000. The configuration is pinned.
+- Best draft of 94 unmatched functions with 40 flags not in the earlier sweep: 0 matches.
+- 26 order-only drafts with the 11 other installed compiler builds: none closer.
+- Conclusion: do not add profiles for scheduling mismatches. Work them one by one in the source
+  (tools/schedtrace.py, -fsched-verbose=5). Where -fno-sched-interblock helps, suspect that the
+  original source had more basic blocks in that region (unverified per function).
