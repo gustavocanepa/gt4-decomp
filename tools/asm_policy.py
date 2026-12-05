@@ -18,6 +18,10 @@ The functions in config/asm_unaligned.txt store a VU0 value to an unaligned stac
 compiler cannot emit from C. In those only, `usd` and `usw` (one per statement) do not count towards
 MAX_ASM. The project owner approved that list; do not add to it without asking.
 
+The functions in config/asm_vu0.txt are VU0 vector code. In those only, VU0/COP2 instructions,
+MMI instructions and `usd`/`usw` (one per statement, written as named macros, everything else in C)
+do not count towards MAX_ASM. The project owner approved that list too.
+
     asm_policy.py FILE...    print the violations; exit 1 if any
 """
 import os
@@ -36,6 +40,9 @@ FILE_SCOPE = re.compile(r'^(?:__asm__|asm)\s*\(', re.M)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _grandfathered = None
 UNALIGNED_STORES = {"usd", "usw"}
+VECTOR = re.compile(r"(?:v[a-z0-9]+|qmfc2|qmtc2|lqc2|sqc2|cfc2|ctc2|usd|usw|"
+                    r"p(?:cpy|ext|pac|add|sub|and|or|xor|nor|sll|srl|sra|max|min|rot|ex[ec]|inte|cgt|ceq|mfhl|mult|madd)"
+                    r"[a-z0-9]*)(?:\.[a-z]+)*$")
 
 
 def address_list(name):
@@ -89,12 +96,13 @@ def violations(src, addr=None):
     exempt = INTRINSICS
     if addr is not None and addr in address_list("asm_unaligned.txt"):
         exempt = INTRINSICS | UNALIGNED_STORES
+    vector = addr is not None and addr in address_list("asm_vu0.txt")
     for text in statements(src):
         insns = [s for s in re.split(r'\\n|;', text) if s.strip() and not s.strip().startswith(".")]
         if len(insns) > 1:
             out.append(f"inline block of {len(insns)} instructions")
         first = text.strip().split()[0].lower() if text.strip() else ""
-        if first not in exempt:
+        if first not in exempt and not (vector and VECTOR.match(first)):
             count += 1
     if count > MAX_ASM and (addr is None or addr not in grandfathered()):
         out.append(f"{count} inline asm statements (at most {MAX_ASM}): a body made of them is assembly, "
