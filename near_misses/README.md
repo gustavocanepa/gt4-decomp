@@ -38,6 +38,7 @@ This is a snapshot from 2026-12-05.
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |
+| [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
 | [00421828](func_00421828.cpp) | 9 | 45 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 10 | 28 | default |

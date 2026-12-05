@@ -217,6 +217,13 @@ dir = "~/.local/share/gt4/compilers/ee-gcc2.96-nsa-nosib"
 command = "bash {tools}/cc_as.sh \"$HOME/.local/share/gt4/compilers/ee-gcc3.2-040921/bin/ee-as -EL -march=r5900 -mabi=eabi -g -G0\" \"{dir}/bin/ee-gcc -B {dir}/bin/ee- -O2 -G0 -fno-exceptions -fno-strict-aliasing -fno-optimize-sibling-calls -Iinclude\""
 archive = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz"
 needs = { "ee-gcc3.2-040921" = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc3.2-040921.tar.xz" }
+# The SDK compiler at -O1: two plain struct copies (0057FBEC) are byte-exact only without the
+# scheduling passes -O2 adds.
+[compilers."ee-gcc2.9-O1"]
+dir = "~/.local/share/gt4/compilers/ee-gcc2.9-991111"
+command = "{dir}/bin/ee-gcc -c -O1 -G0 -fno-exceptions -Iinclude"
+archive = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.xz"
+
 [swarm]
 # Who takes which functions (tools/swarm.py assign --tier, plan). `fresh` is the size band (bytes)
 # of functions never tried; `retries` lists the tiers whose give-ups this tier picks up
