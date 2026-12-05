@@ -26,13 +26,13 @@ to the other (`tools/crossgame.py`).
 - A first pilot matched 13 of 20 randomly picked functions by hand; see [PILOT.md](PILOT.md).
 - 14% of the functions are exact copies of another; one match settles a whole group.
 <!-- progress:start -->
-- **Progress (December 2026, commit `4ae4abcc0b90`): 30,499 of 30,874 functions match (98.8%), 95.2% of the code bytes; 87.4% of the sources are clean.**
-  Clean source: 87.4% of the 30,499 function sources are free of m2c
+- **Progress (December 2026, commit `a65c90551f23`): 30,502 of 30,874 functions match (98.8%), 95.2% of the code bytes; 87.4% of the sources are clean.**
+  Clean source: 87.4% of the 30,502 function sources are free of m2c
   macros, raw offset casts, temp_/var_ names and pasted headers (`tools/clean_report.py`).
   The live numbers are on the `progress` branch (objdiff report format); this paragraph is written by
   `tools/update_readme.py` from `progress/report.json`, never by hand.
 - **The full build reproduces the original executable** (both loaded segments, SHA-1 checked):
-  30,471 functions, 95.0% of the code bytes, are linked from C/C++
+  30,474 functions, 95.0% of the code bytes, are linked from C/C++
   source at their original addresses, and the rest is assembled from splat's disassembly of your own
   executable. 775,567 of 2,664,152 data bytes (29.11%; `.data` plus `.bss`)
   are byte-proven from source: the constants of 1,571 functions plus 15,213 typed
