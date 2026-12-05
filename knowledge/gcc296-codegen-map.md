@@ -2064,3 +2064,30 @@ handle at sp+0x10.
 - Two dead-zone tests through an inline `float deadZone(float)` split the second one into a copy
   (`mov.s $f1`), which swapped `$f20`/`$f21`/`$f22`. Written out (`if (v >= 0 ? v < 0.5f : v > -0.5f)
   v = 0;`) they match, with one shared zero block each.
+
+### Ref weights follow loop NOTES, and loop.c moves exit blocks out of them (func_005024B0, matched 2026-12-04)
+- flow weighs each reference `loop_depth + 1`, and the depth is the nesting of
+  `NOTE_INSN_LOOP_BEG/END` notes where the insn sits in the insn stream, not natural-loop
+  membership. Count it in the .17.sched dump: walk the insns, +1 at LOOP_BEG, -1 at LOOP_END
+  (function body = 1), and each mention of the pseudo adds depth+1. That reproduces lreg's
+  "used N times" exactly (r99: 4+5+5+4 = 18; r180: 3+4+4+4 = 15).
+- loop.c `find_and_verify_loops` (loop.c ~2560) moves a block shaped `condjump L; ...; jump OUT;
+  barrier; L:` (the `if (quit) { ok = 0; break; }` of a retry loop) to the nearest barrier of the
+  break target's loop, searching back from the target first. There it sits outside the inner
+  loop's notes, so its refs weigh one less than the source nesting suggests. Only an EH region
+  note or a label in front of the block stops the move. With -fno-exceptions and after jump.c, a
+  goto-label spelling is folded back into the same shape.
+- In s-register ties, check all three invisible terms before changing source: the REG_EQUIV
+  doubling of the first constant set (section 15), flow's `(use (const_int 0))` after a call
+  that ends a block before a label (counted in live length, and re-added at every CFG rebuild,
+  so a dead insn that cse1 deletes does not stop it), and the order loop.c emits movables
+  (body order; the last movable is scheduled last in the preheader by luid, so its life there
+  is 1).
+- **Resolved (2026-12-04):** the cs-only region needed one more insn. `pop(s32 n) { IntrLock l(&cs);
+  if (n > 0) advance(n); }` called with 1 puts the if's end label right after the advance call, so
+  flow adds its `(use (const_int 0))` there, where only `cs` is live (101 -> 102, tie flipped).
+  The extra insn moved gcse's table from 295 to 297 buckets. The PRE hash formula (ee-gcc-2.96.md,
+  "gcse table size") gives every size with the original's slot order (285/295/305/311). The count
+  went up to 611 with code-neutral knobs: `const s32 &` for literal arguments of inline queue
+  operations (+3 per op) and `sleepFor(const s32 &usec)` (+3 per call). Going up to the next good
+  size was easier than finding one insn to remove.
