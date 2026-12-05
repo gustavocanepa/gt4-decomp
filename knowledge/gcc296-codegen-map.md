@@ -2091,3 +2091,25 @@ handle at sp+0x10.
   went up to 611 with code-neutral knobs: `const s32 &` for literal arguments of inline queue
   operations (+3 per op) and `sleepFor(const s32 &usec)` (+3 per call). Going up to the next good
   size was easier than finding one insn to remove.
+
+## 49. Worker ord3 round (2026-12-05), order/tie lane: matched 00469918; three mechanisms read
+
+- **func_00469918 (MATCH): one insn of live length through flow's call-before-label use.** sub had
+  6 refs over 59 insns (2033) against o/other at 3 over 15 (2000); retail needs the tie (lower
+  pseudo first). The second call went into `static inline void retarget(Obj *, Other *, int now)
+  { if (now) call(); }` called with 1: the if's end label still exists when the CFG is first
+  built, so find_basic_blocks_1 emits `(use (const_int 0))` after the call. Only pseudos live
+  across the call get the extra insn (the arguments die at the call), which is what makes this
+  lever selective: use it when the pseudo to demote is live across a call and its rivals are not.
+- **Temp slots under strict aliasing (func_0041CB20, refutes the "default profile" lead).**
+  assign_stack_temp_for_type reuses a slot only when the alias set is non-zero and equal; frames of
+  inlined functions are allocated without a type (alias set 0), so they are never reused, whatever
+  the user types. A frame that matches under -fno-strict-aliasing and doubles under the default
+  profile (0x1B0 vs 0x360 here) means the unit is nsa; unifying vector types changes nothing.
+- **Interblock region limit is exact (func_001024A8).** The draft's sched1 dump says `rgn 0
+  nr_blocks 10`; too_large() trips at more than 10. Retail's block-local order there means 11 or
+  more blocks at sched1. When `-fno-sched-interblock` improves a draft, count the blocks in the
+  .sched dump first: at 10 a single extra block is the whole residual.
+- A block of `load; (neg); narrow store` statements whose registers are reused in retail (a1 three
+  times, v1 three times) was left sequential by sched1 and only compacted by sched2 inside the
+  register chains; such a listing does not need variable reuse in the source.

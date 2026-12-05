@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 11 of 82 instructions differ. Not part of the build. */
+/* NOT MATCHING: 2 of 82 instructions differ. Not part of the build. */
 /* Printer media object setup: default fields, photo path, zeroed job state, work buffer and
    the EPSON printer driver module (host build or cdrom build chosen by the device prefix). */
 struct Media {
@@ -35,7 +35,6 @@ static inline void init(Media *m, const char *dev) {
     m->f3C = 0;
     m->f48 = 0;
     m->f40 = 0;
-    m->f6C = -1;
     m->f4C = 0;
     m->f44 = 0;
     m->f50 = 0;
@@ -45,6 +44,7 @@ static inline void init(Media *m, const char *dev) {
     m->f60 = 0;
     m->f64 = 0;
     m->f68 = -1;
+    m->f6C = -1;
     m->f70 = 0;
     m->f74 = 0;
     m->f78 = 0;
