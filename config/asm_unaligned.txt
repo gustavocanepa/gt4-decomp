@@ -1,0 +1,11 @@
+# Functions allowed to use `usd`/`usw` inline stores (see tools/asm_policy.py). Approved 2026-12-05.
+00390980
+003905B0
+003B8530
+003B8EA0
+003D51B0
+003E2710
+003E8790
+0044DCC0
+004522D8
+0049E2D8

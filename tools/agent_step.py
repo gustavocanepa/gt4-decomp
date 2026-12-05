@@ -119,7 +119,7 @@ def cmd_prompt(addr):
 
 def cmd_try(addr, path):
     src = open(path, encoding="utf-8").read()
-    bad = asm_policy.violations(src)
+    bad = asm_policy.violations(src, addr)
     if bad:
         print("REJECTED: " + "; ".join(bad) + ". Write C, not assembly: only single-instruction "
               "intrinsics (e.g. sqrt.s) may be inline asm. If the function cannot be written in C, "
