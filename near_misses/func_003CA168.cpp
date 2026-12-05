@@ -1,12 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 14 of 320 instructions differ. Not part of the build. */
+/* NOT MATCHING: 12 of 320 instructions differ. Not part of the build. */
 /*
  * Draws a ribbon along a spline: 24 samples of three key tracks (x, y, z), each turned into
  * two parallel line strips pushed apart by 0.01 along two directions perpendicular to the
  * curve. Neighbour 003CA698 (near_misses/) is in the same unit.
  *
  * Open (all logic, control flow, constants and the stack frame match):
- * - loop 1, second spline call: retail moves t into $f12 before $a0, this draft after;
  * - the walker p: retail loads it after w's stores, here before them (writing it after
  *   w.set() instead gives the right load but delays the -1.0f constant: 20 off);
  * - offset loop: retail loads p[4] into $f5 and p[5] into $f4 (swapping the two statements
@@ -49,7 +48,10 @@ extern "C" void func_004AB040(int mode);
 extern "C" void func_004A2808(int mode, f32 value);
 extern "C" void func_004AA1D8(f32 r, f32 g, f32 b, f32 a);
 extern "C" void *func_004A5B70(int qwords);
-extern "C" f32 func_004860E8(f32 *keys, int count, f32 t);
+/* Declared float-first (same registers under the EE ABI: t in $f12, keys/count in $a0/$a1): the
+   argument copies are emitted in prototype order and the first one joins the previous call's
+   post-call group in sched1, which gives retail's $f12-before-$a0 on every call. */
+extern "C" f32 func_004860E8(f32 t, f32 *keys, int count);
 extern "C" void func_0049FD50(int count, f32 *verts, void *uv, unsigned *colors, int a, int b);
 
 extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
@@ -76,9 +78,9 @@ extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
     unsigned *c = mesh.colors;
     for (i = 0; i < 24; i++) {
         if (i == 23) t = 1.0f;
-        f32 x = func_004860E8(keysX, count, t);
-        f32 y = func_004860E8(keysY, count, t);
-        f32 z = func_004860E8(keysZ, count, t);
+        f32 x = func_004860E8(t, keysX, count);
+        f32 y = func_004860E8(t, keysY, count);
+        f32 z = func_004860E8(t, keysZ, count);
         t += 1.0f / 23.0f;
         a[0] = x; a[1] = y; a[2] = z;
         a[3] = x; a[4] = y; a[5] = z;
