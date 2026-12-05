@@ -186,7 +186,7 @@ def cmd_giveup(addr, attempts):
 
 def cmd_stats():
     n = len(project.sources(refresh=True))
-    rows = [json.loads(l) for l in open(autoloop.LOG) if l.strip()]
+    rows = [json.loads(l) for l in open(autoloop.LOG) if l.strip()] if os.path.exists(autoloop.LOG) else []
     agent = [r for r in rows if r.get("effort") == "agent" or r.get("levels") == ["agent"]]
     total = inventory.targets()
     print(f"{n}/{total} functions ({n / total:.1%}); agent results: "

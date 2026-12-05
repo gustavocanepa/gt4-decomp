@@ -84,7 +84,7 @@ first line is `/* compiler: NAME */` use the profile `NAME`, and cannot be compi
 
 ```sh
 bash tools/splat.sh
-python tools/find_functions.py orig/SCUS-97328/files/CORE.GT4 build/functions.csv
+python tools/inventory.py
 python tools/build.py --jobs 2
 bash tools/run_tests.sh
 ```
@@ -94,8 +94,13 @@ bash tools/run_tests.sh
   `D_006D6050`, `D_0083F5C8`, `D_0083F5E8` and `D_00846468`; it still exits 0 and the build is
   unaffected.
 - **Stuck point: `build/functions.csv`.** `build.py` reads it at start-up and fails with
-  `FileNotFoundError: ... build/functions.csv` on a fresh checkout, so `find_functions.py` comes
-  before the build (under a second, 15,068 functions).
+  `FileNotFoundError: ... build/functions.csv` on a fresh checkout, so the inventory comes
+  before the build. `inventory.py` builds it from splat's split (about a second, 31,166
+  functions). `find_functions.py` writes the same file from call targets only (15,068
+  functions): the build still passes with it, but `match.py` then rejects every function reached
+  only through a pointer or a vtable as `not a known function start`, 13 of the drafts in
+  `near_misses/` among them, and `work_queue.py` and `agent_step.py fill` never offer those
+  functions.
 - `build.py` compiled 30,157 sources and linked 29,995 functions in 867 s, with `--jobs 2` (the
   limit in `.claude/skills/gt4-decomp/SKILL.md`). It ends with
   `.text OK  sha1 28422e7e20a6298224294255355487b9a22cef31` and `.data OK`; `build/full/report.json`

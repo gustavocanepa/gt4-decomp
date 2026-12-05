@@ -94,8 +94,10 @@ Requirements: Python 3.11+ with `rabbitizer` (`pip install rabbitizer`), and Lin
 2. Set up the Linux side once: `bash tools/setup_linux.sh` (compiler, MIPS binutils, permuter).
 3. Split the executable with splat (assembly for every function, under `build/splat/`):
    `bash tools/splat.sh` (in WSL/Linux).
-4. Build the function list, which the build reads:
-   `python tools/find_functions.py orig/SCUS-97328/files/CORE.GT4 build/functions.csv`.
+4. Build the function list, which the build and the judge read, from splat's split:
+   `python tools/inventory.py` (every function, including those reached only through pointers
+   and vtables; `find_functions.py` lists call targets only, and `match.py` then rejects the
+   pointer-only ones as "not a known function start").
 5. Check that the full build reproduces your executable: `python tools/build.py`.
 6. Build the duplicate groups: `python tools/dedup.py scan`.
 
