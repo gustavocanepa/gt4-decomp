@@ -3,7 +3,10 @@
 /* RaceCourse constructor, NOT MATCHING yet (3 of 35: after the second member
    constructor retail issues the listener's owner store before the vtable
    lui and the -1 load; ours issues lui and li first). Kept as the closest
-   real-C++ form: see the attempts diary. */
+   real-C++ form: see the attempts diary.
+   gT1 2026-12-05: build/swarm/gT1/00394c20_order.cpp gets retail's instruction order
+   (owner set by a base-class ctor after an empty `do { } while (0)`: loop notes make
+   the owner store a scheduler barrier) but swaps v1/a0 (5 of 35), so this file stays. */
 struct PitmenData__structor_0 { char d[0x70]; PitmenData__structor_0(); };
 struct func_004072E0 { int a, b; func_004072E0(); };
 struct RaceCourse;
