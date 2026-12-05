@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 150 instructions differ. Not part of the build. */
-/* Left: (1) the GIF restart keeps the 0x1000A000 pointer in v1 and the CHCR value in v0 (retail the
- * other way round); (2) in the wake-up tail cse1 rewrites (d + 0x10) + offset as (d + offset) + 0x10
- * and reuses the flags pointer (lw 0x10(v0)), retail keeps addiu v1,a2,0x10; addu v1,v1,v0; lw 0(v1). */
+/* NOT MATCHING: 6 of 150 instructions differ. Not part of the build. */
+/* Left: in the wake-up tail combine merges lists = d + 0x10; h = lists + offset; n = *h into
+ * h = d + offset; n = h[0x10 / 4] (lw 0x10(v0) after a copy of the flags pointer); retail keeps
+ * addiu v1,a2,0x10; addu v1,v1,v0; lw 0(v1), with the flags pointer in a0. */
 #include "spr.h"
 // DMA channel interrupt handler: follows the end of a transfer on channel ch, restarts the
 // GIF/VIF1 paths that wait for it and wakes the threads queued on the channel.
@@ -33,6 +33,9 @@ static inline Node **get_head(void *base, int offset) { return (Node **)((char *
 extern "C" int func_004AB6D8(int ch) {
     Work *d = (Work *)((char *)spr_base() + 0x50);
     u32 chcr = D_00629DC8[ch]->chcr;
+    // One scratch value for the VIF1 state check and the GIF CHCR read: used in two blocks it is
+    // allocated after the block-local 0x1000A000 pointer, which keeps the pointer in v0.
+    int c;
     if (((chcr >> 2) & 3) == 1) {
         switch ((chcr >> 28) & 7) {
         case 6:
@@ -49,7 +52,8 @@ extern "C" int func_004AB6D8(int ch) {
         switch (ch) {
         case 1:
             d->vif1_state++;
-            if (d->vif1_state == 2) func_004AB930(d);
+            c = d->vif1_state;
+            if (c == 2) func_004AB930(d);
             break;
         case 2:
             if (chcr & 0x40000) {
@@ -61,7 +65,7 @@ extern "C" int func_004AB6D8(int ch) {
                     if (d->gif_hold < 0) goto no_restart;
                 }
                 {
-                    u32 c = GIF_DMA->chcr;
+                    c = GIF_DMA->chcr;
                     GIF_DMA->qwc = 0;
                     GIF_DMA->chcr = c | 0x100;
                     __asm__ volatile("sync");
