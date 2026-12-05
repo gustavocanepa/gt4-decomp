@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 7 of 430 instructions differ. Not part of the build. */
 /* RigidBody::Update: one integration step of a free rigid body (debris, cones).
    The orientation is advanced with the 4th-order Forest-Ruth splitting of the
    Euler equations, the position with explicit Euler; then the body is
@@ -70,13 +69,13 @@ extern "C" void func_003E3290(RigidBody *body);
 extern "C" void func_003E3458(RigidBody *body, Vec3 *contacts);
 extern "C" void func_00395A38(void *course, void *callback, CollideArgs *args, int area,
                               f32 x0, f32 z0, f32 x1, f32 z1);
-extern "C" int func_003E29F8(RigidBody *body);
+extern "C" int func_003E29F8(RigidBody *body) throw();
 extern "C" void func_003E3748(RigidBody *body, Vec3 *contacts, int count);
 extern "C" void func_003E3C48(RigidBody *body, Vec3 *contacts, int count);
 
 #define TWO_PI 0x1.921fb4p+2f
 
-extern "C" int func_003E2B28(RigidBody *self, f32 dt)
+extern "C" int RigidBody__Update(RigidBody *self, f32 dt)
 {
     Vec3 contacts[8];
     Vec3 force;
@@ -143,11 +142,12 @@ extern "C" int func_003E2B28(RigidBody *self, f32 dt)
             /* Forest-Ruth coefficients */
             f32 w = 0x1.59e8b6p-1f;
             f32 v = -0x1.67a2d8p-3f;
-            D_008456B0[0] = w;
+            int one = 1;
             D_008456B0[3] = w;
-            D_008456B0[2] = v;
-            D_008456B0[1] = v;
-            D_00621D08 = 1;
+            D_008456B0[0] = w;
+            /* The do-while is only here to stop the scheduler moving the guard store; the original
+               source was likely written differently. */
+            do { D_00621D08 = one; D_008456B0[1] = v; D_008456B0[2] = v; } while (0);
         }
         f32 h = dt * D_008456B0[0];
         f32 t = (wx * sz - wy * cz) * inv;
