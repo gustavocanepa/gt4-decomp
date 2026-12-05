@@ -99,7 +99,8 @@ def violations(src, addr=None):
     vector = addr is not None and addr in address_list("asm_vu0.txt")
     for text in statements(src):
         insns = [s for s in re.split(r'\\n|[\r\n;]', text) if s.strip() and not s.strip().startswith(".")]
-        if len(insns) > 1:
+        # The SDK's enable-interrupts macro is the one two-instruction idiom allowed.
+        if len(insns) > 1 and [s.strip() for s in insns] != ["sync", "ei"]:
             out.append(f"inline block of {len(insns)} instructions")
         first = text.strip().split()[0].lower() if text.strip() else ""
         if first not in exempt and not (vector and VECTOR.match(first)):
