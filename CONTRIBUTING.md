@@ -27,6 +27,7 @@ Follow **Setup** in [README.md](README.md). Then pick work in one of these ways:
    python tools/agent_step.py giveup ADDR 4   # record a hard one as deferred
    ```
 3. **Finish near misses** with the permuter: `python tools/permute_deferred.py`.
+   Drafts that are almost there are listed in [near_misses/](near_misses/README.md).
 4. **Hard functions**: deferred ones (see `python tools/autoloop.py report`) and the larger ones
    that need shared code reconstructed first (STL templates, the reference-counted string class).
 5. **Understanding**: naming functions, recovering structs and classes, documenting idioms in
