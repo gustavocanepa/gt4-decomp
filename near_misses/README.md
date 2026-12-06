@@ -20,7 +20,6 @@ This is a snapshot from 2026-12-05.
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
 | [003FEE08](func_003FEE08.cpp) | 2 | 86 | default |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
-| [0036CEE8](func_0036CEE8.cpp) | 2 | 199 | default |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |

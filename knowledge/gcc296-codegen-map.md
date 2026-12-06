@@ -2179,3 +2179,58 @@ handle at sp+0x10.
   was "Increment value can't be calculated", not "No final conditional branch found".
   The precise reason for the increment failure was not independently traced in loop.c;
   do not infer it solely from the final loop notes.
+
+### Late cross-jumping changes register priorities without changing emitted code (0036CEE8)
+
+The controller-effect calculation's last maximum can be written as two
+successive clamps, or as a nested decision:
+
+```cpp
+float r = a + b;
+if (r < base) {
+    if (base < c)
+        r = c;
+    else
+        r = base;
+} else if (r < c) {
+    r = c;
+}
+```
+
+The successive-clamp control has the right zero-copy graph but ten
+instruction differences: global allocation exchanges the homes of b and c.
+The nested decision preserves that graph and creates a second comparison
+and assignment from c. Both copies survive sched1, allocation and sched2.
+Native allocation tables give the following values (weighted references,
+effective live length and integer priority):
+
+| Pseudo | Control | Nested | Nested home |
+|---|---|---|---|
+| a | 8 / 224 / 1071 | 8 / 224 / 1071 | f6 |
+| b | 6 / 220 / 545 | 6 / 220 / 545 | f8 |
+| c | 6 / 226 / 530 | 8 / 232 / 1034 | f7 |
+
+The constant REG_EQUAL note on c's initial zero copy remains present through
+sched1. In the nested decision's native dumps, the two compare/move pairs
+(UIDs 621/631 and 649/659) survive .25.sched2. At .27.jump2 the earlier pair
+is gone and the surviving pair is marked as belonging to multiple blocks.
+Delay-slot scheduling then emits the retail tail. Seven of ten targeted
+nested/merged-tail variants matched; a shared goto clamp instead returns to
+the ten-difference control. This is a late cross-jumping effect, not a
+different compiler profile or a requirement to remove a constant note.
+
+Earlier diagnostic interventions showed that deleting c's REG_EQUAL at
+local allocation, or seeding an appropriate hard-register preference,
+also produced an exact output. Those were sufficiency tests only.
+Deleting the note before GCSE was ineffective: CSE2 restored it. Raw f0
+preferences were pruned by conflicts. Seeding b's f8 preference before
+expand_preferences propagated it to the final result and produced six
+differences, although seeding it after expansion could match. None of
+these interventions is used in the accepted source. Redundant zero-reset
+experiments reached one differing source-register bit but were discarded.
+
+Reusable lesson: when a value needs extra allocation references but has
+no extra emitted uses, inspect semantically equivalent nested decisions
+whose duplicated tails survive until jump2. Compare sched1/lreg/sched2
+against jump2, and validate the resulting ordinary source with the stock
+compiler and complete link.
