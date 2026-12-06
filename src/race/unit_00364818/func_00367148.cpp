@@ -7,13 +7,7 @@
  * The sum of the third output over class!=0 wheels (x4 when the course type is 0) is scaled and handed to
  * func_003438C8 at the end. Purpose unknown in game terms (looks like a per-wheel ground/tyre response; inferred
  * from the shape only). The sqrt is an inline sqrt.s asm helper and the offsets 0xEC/0x164 index the wheel array. */
-#include "types.h"
-
-struct Tab { s16 n; f32 *x; f32 *y; };
-struct Curve { f32 m0; char pad4[0x1C]; Tab x; char pad2C[0x40]; Tab y; f32 base; f32 threshold; f32 slope; };
-struct Special { f32 scale, lo, loValue, hi, hiValue; };
-struct Flag { u8 x; char pad1[0x1E]; u8 y; char pad20[8]; };
-struct FlagSet { Flag a[4]; Flag b[4]; Flag c[4]; };
+#include "gt4/wheel_response.h"
 
 struct Wheel {
     f32 angle;
@@ -57,15 +51,9 @@ struct Car {
 extern "C" void func_003438C8(void *, f32);
 extern "C" u8 DynamicsConductor__getCourseType(void *);
 extern "C" Rec *func_00359510(void *);
-extern "C" f32 func_00359830(Tab *, f32);
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D2B8(f32) throw();
 
-extern FlagSet D_006224B0;
-extern Curve D_00843A20[4];
-extern Curve D_00843C30[4];
-extern Curve D_00843E40[4];
-extern Special D_00844050;
 
 static inline Wheel *wheelAt(Car *c, s32 i) { return (Wheel *)((char *)c + i * 0xEC + 0x164); }
 
@@ -122,10 +110,10 @@ extern "C" void func_00367148(Car *self) {
             if (kindByte != 1 && kindByte != 10 && kindByte != 11 && kindByte != 21) {
                 s32 firstContactFlag = 0;
                 f32 curveX, curveY;
-                curveX = !D_006224B0.a[kindClass].x ? speedAbs : rotatedAbsA;
-                curveX = func_00359830(&D_00843A20[kindClass].x, curveX);
-                curveY = !D_006224B0.a[kindClass].y ? valueF38 : deviationAbs;
-                curveY = func_00359830(&D_00843A20[kindClass].y, curveY);
+                curveX = !D_006224B0.first[kindClass].firstInputMode ? speedAbs : rotatedAbsA;
+                curveX = func_00359830(&D_00843A20[kindClass].first, curveX);
+                curveY = !D_006224B0.first[kindClass].tail.secondInputMode ? valueF38 : deviationAbs;
+                curveY = func_00359830(&D_00843A20[kindClass].second, curveY);
                 f32 outB4Value = root(curveY * curveY + curveX * curveX);
                 curveX = w->f40 - D_00843A20[kindClass].threshold;
                 if (curveX > 0.0f) outB4Value += curveX * D_00843A20[kindClass].slope;
@@ -134,10 +122,10 @@ extern "C" void func_00367148(Car *self) {
                     if (outB4Value != D_00843A20[kindClass].base) firstContactFlag = 1;
                 }
                 w->outB4 = outB4Value;
-                curveX = !D_006224B0.b[kindClass].x ? speedAbs : rotatedAbsA;
-                curveX = func_00359830(&D_00843C30[kindClass].x, curveX);
-                curveY = !D_006224B0.b[kindClass].y ? valueF38 : deviationAbs;
-                curveY = func_00359830(&D_00843C30[kindClass].y, curveY);
+                curveX = !D_006224B0.second[kindClass].firstInputMode ? speedAbs : rotatedAbsA;
+                curveX = func_00359830(&D_00843C30[kindClass].first, curveX);
+                curveY = !D_006224B0.second[kindClass].tail.secondInputMode ? valueF38 : deviationAbs;
+                curveY = func_00359830(&D_00843C30[kindClass].second, curveY);
                 f32 outB8Value = D_00843C30[kindClass].base + root(curveY * curveY + curveX * curveX);
                 curveX = w->f40 - D_00843C30[kindClass].threshold;
                 if (curveX > 0.0f) outB8Value += curveX * D_00843C30[kindClass].slope;
@@ -145,7 +133,7 @@ extern "C" void func_00367148(Car *self) {
                 w->outB8 = outB8Value;
                 kind = w->kind;
             } else {
-                Special *special = &D_00844050;
+                WheelSpeedResponse *special = &D_00844050;
                 f32 ratio = w->f48 / 0x1.323ffep+11f - 0.25f;
                 if (ratio < 0.0f) ratio = 0.0f;
                 else if (ratio > 1.0f) ratio = 1.0f;
@@ -157,20 +145,20 @@ extern "C" void func_00367148(Car *self) {
                 else if (slipScale > 1.0f) slipScale = 1.0f;
                 w->outB4 = slipScale * scaleT * special->scale;
                 f32 interp;
-                if (ratio <= special->lo) {
-                    interp = special->loValue;
-                } else if (ratio >= special->hi) {
-                    interp = special->hiValue;
+                if (ratio <= special->lowSpeed) {
+                    interp = special->lowValue;
+                } else if (ratio >= special->highSpeed) {
+                    interp = special->highValue;
                 } else {
-                    interp = special->loValue + ((ratio - special->lo) * (special->hiValue - special->loValue)) / (special->hi - special->lo);
+                    interp = special->lowValue + ((ratio - special->lowSpeed) * (special->highValue - special->lowValue)) / (special->highSpeed - special->lowSpeed);
                 }
                 w->outB8 = interp;
             }
             if (kind == 12) kindClass = 1;
-            f32 curveX = !D_006224B0.c[kindClass].x ? speedAbs : rotatedAbsA;
-            curveX = func_00359830(&D_00843E40[kindClass].x, curveX);
-            f32 curveY = !D_006224B0.c[kindClass].y ? valueF38 : deviationAbs;
-            curveY = func_00359830(&D_00843E40[kindClass].y, curveY);
+            f32 curveX = !D_006224B0.third[kindClass].firstInputMode ? speedAbs : rotatedAbsA;
+            curveX = func_00359830(&D_00843E40[kindClass].first, curveX);
+            f32 curveY = !D_006224B0.third[kindClass].tail.secondInputMode ? valueF38 : deviationAbs;
+            curveY = func_00359830(&D_00843E40[kindClass].second, curveY);
             f32 outBCValue = root(curveY * curveY + curveX * curveX);
             curveX = w->f40 - D_00843E40[kindClass].threshold;
             if (curveX > 0.0f) outBCValue += curveX * D_00843E40[kindClass].slope;

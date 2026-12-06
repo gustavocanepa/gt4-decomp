@@ -1,14 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Self {char pad0[0x2C]; float x[8]; float y[8]; char sub[1];};
-struct Data {char pad0[2]; unsigned char nl, nr; char pad1[8]; unsigned char l0[4]; unsigned char l1[4]; unsigned char r0[4]; unsigned char r1[4];};
+#include "gt4/wheel_response.h"
+
 extern "C" int func_00359A38(char *, int, float *, float *, int, int);
-extern "C" int func_00366BC8(Self *self, Data *d, int flag, float sa, float sb, float sc){
-    char *sub = self->sub;
-    float *x = self->x;
-    float *y = self->y;
+extern "C" int func_00366BC8(WheelResponseTable *self, PackedWheelResponse *d, int flag, float sa, float sb, float sc){
+    char *sub = (char *)&self->second;
+    float *x = self->secondX;
+    float *y = self->secondY;
     int i;
-    unsigned char *r1 = d->r1, *l0 = d->l0, *r0 = d->r0, *l1 = d->l1;
-    int n = d->nl, m = d->nr;
+    unsigned char *r1 = d->tail.curvePoints[2], *l0 = d->curvePoints[2], *r0 = d->tail.curvePoints[1], *l1 = d->tail.curvePoints[0];
+    int n = d->negativeCount, m = d->positiveCount;
     for (i = 0; i < n; i++) {
         x[i] = -(float)l0[n - 1 - i] * sa;
         y[i] = (float)l1[n - 1 - i] * sb;

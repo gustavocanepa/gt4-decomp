@@ -2141,3 +2141,41 @@ handle at sp+0x10.
   (i11-24), which lengths cannot give with those births; 0036CEE8 needs c (6 refs/226) above b
   (6/220); 004A9228 needs g = p+4 (4 refs, span 10) above the p quantity (.467): 5 refs at span 10
   or a tied copy of g that survives cse.
+
+## 51. APEX DRIVE (2026-12-06), func_00366D68: matched 248 instructions
+
+- **Split the validated base from loop-carried cursors when global ranking is wrong.** The
+  initial tuning pointer is local to the entry block, crosses the validation call, and gets
+  the first saved register. Derive the second-bank cursor before copying the first-bank
+  cursor; the scheduled copy precedes the advance and the initial base dies on the advance.
+  The first cursor can rank above the second while the latter still inherits the original
+  register through preference/conflicts. Separating the invariant third-bank address and its
+  traversal copy by the real offset initialization preserves the address producer through
+  CSE, allowing reload to materialize the third-bank address independently.
+- **A source-level pointer split can resolve both sched1 and local allocation in a tail.**
+  Here two floating-point constants and five byte loads use the memory unit; the first load's
+  native priority is 12 and the constants' is 8. Making the post-validation special-block
+  pointer a fresh local derived after the output pointer gives the advance its own RTL
+  definition and delays the loads. Mutable scalar factors retain their initial definitions
+  rather than being substituted at each use (confirmed in the expansion dump). The changed
+  sched1 lifetimes produce the required local assignments, and normal sched2 produces the
+  exact linked tail. Keeping the loop cursor alive into the tail instead changes global
+  allocation and scheduling; it is not enough to permute the arithmetic or store order.
+- **Separate immutable bank addresses from mutable traversal cursors.** Declare the three
+  output-bank bases in ascending bank order, then initialize the traversal cursors in the
+  reverse order. This preserves the low-half consumers and gives the right order of the
+  high-half definitions. All six ordinary source variants tested with this staging matched.
+- **Diagnose before changing source.** Verbose scheduler dumps and debugger observations
+  confirmed that the two constants share the memory unit with loads, but the output high
+  half uses the ALU. The call-cycle choice was not a priority tie: the constant had priority
+  8 and the output high half 4. Swapping their LUIDs at the call did not change the code.
+  Reordering existing forward-dependency list entries changed which insn issued in the
+  remaining slot. A controlled pre-local-allocation move of the two constant definitions
+  produced all thirteen independently predicted local assignments and an exact tail without
+  a sched2 intervention. These debugger experiments are diagnostic only; the accepted
+  source requires none of them or any nondefault compiler profile.
+- **Loop final-value calculation:** an explicit countdown-and-break avoided the unwanted
+  final BIV value that a do-while control generated. The actual break-form diagnostic
+  was "Increment value can't be calculated", not "No final conditional branch found".
+  The precise reason for the increment failure was not independently traced in loop.c;
+  do not infer it solely from the final loop notes.
