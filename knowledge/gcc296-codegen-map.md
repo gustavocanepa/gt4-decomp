@@ -2179,3 +2179,36 @@ handle at sp+0x10.
   was "Increment value can't be calculated", not "No final conditional branch found".
   The precise reason for the increment failure was not independently traced in loop.c;
   do not infer it solely from the final loop notes.
+
+## 52. Stores before a call: when they outrank the argument moves (func_003B5E80, MATCH 2026-12-06)
+
+Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and checked on 003B5E80.
+
+- **A call reads memory.** sched_analyze_2 walks the call pattern, and `(mem:SI (symbol_ref
+  func))` is a MEM read: every pending store that `true_dependence` cannot separate from it gets a
+  TRUE dependence on the call (cost = the store's latency, 2), not just the anti dependence of
+  flush_pending_lists. Such stores get priority leader+2 and issue before the argument moves
+  (leader+1): one store and one move per cycle. Stores with only the anti link sit at leader+0 and
+  all the moves go first.
+- **Which stores conflict**: base_alias_check (alias.c) says "no alias" whenever both addresses
+  have a known base and the bases differ; a frame pointer (`base = (char *)&local`, the soft frame
+  register `$at` before reload, also through `p = base + K` and `base += K`) never conflicts with a
+  function symbol. Only an address with reg_base_value 0 conflicts: a pointer loaded from memory, a
+  pseudo set twice where a later set is not `self op x`, a sum of two registers neither flagged as
+  a pointer, an asm output.
+- **Post-call group** (sched_analyze, `in_post_call_group_p`): reg-reg moves right after a call
+  that touch a hard register are glued to the call (CANT_MOVE); the group's last insn is the leader
+  that every dependence is redirected to (compute_block_forward_dependences, group_leader), so the
+  arguments of the next call and anything anchored to that call share one priority base.
+- **ADJUST_COST on MIPS** makes anti and output dependences free; only true dependences add
+  latency to priority().
+- **Resolution (2026-12-06).** The last 12 rows were the car reload positions, and none of the
+  sched1 levers above settled them: the spilled car pointer had to be unchanging. Holding it as
+  the reference returned by an inline accessor (`Automobile &automobile() const`) marks the
+  pseudo `/u`; reload copies the flag to the spill slot, and sched2's true_dependence lets the
+  reloads pass the pointer stores. Also confirmed: a callee whose argument copies must follow
+  another order can be declared with its float parameters before the pointers (EE passes floats
+  and integers in separate register sequences, so the registers do not change, only the copy
+  order and luid ties); on a near miss, check the diary in `git stash list` too: 53 records of
+  this function sat in a pre-rebase stash for three days.
+

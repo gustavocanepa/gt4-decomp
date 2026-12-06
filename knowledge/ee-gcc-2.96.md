@@ -1001,6 +1001,11 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   pseudo: the reference returned by an inline accessor (`const Quat &rotation() const`). A plain
   `const Quat &r = j.rot;` is set twice (0, then the address) at expansion and is not unchanging;
   reload copies the flag to the spill slot and sched2's true_dependence lets the load pass stores.
+  The same works for a plain object pointer: `Automobile &automobile() const { return *car_; }`
+  and `Automobile &vehicle = self->automobile(); Automobile *car = &vehicle;` made the spilled car
+  pointer's reloads (`lw a0, slot` before each callee) pass the pointer stores in a wheel loop
+  (func_003B5E80, last 12 of 735). A local `Automobile *const`, or a const reference bound to a
+  temporary, is never unchanging.
 - **A reload order that retail swaps at a call (v0 vs v1 first) can come from the previous call's
   return type.** A call that sets `$v0` (callee declared returning a pointer, result unused) resets
   sched_analyze's last uses/sets of v0, so the next reload into v0 stops depending on earlier v0
