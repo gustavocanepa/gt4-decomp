@@ -1068,3 +1068,20 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
 - Conclusion: do not add profiles for scheduling mismatches. Work them one by one in the source
   (tools/schedtrace.py, -fsched-verbose=5). Where -fno-sched-interblock helps, suspect that the
   original source had more basic blocks in that region (unverified per function).
+
+## Constant stores swapped with a spill store (func_003B4040, 6 KB, 2 -> 0)
+
+In a two-insn arm `obj.field = 2; flag = 1;` where `flag` is later spilled, sched1 issues `li 2`
+and `li 1` together at t=0 (two ALUs). Reload puts the spill store right after `li 1`, so it gets
+the earlier luid, and sched2 (same priority, same class, no dependents) then emits it before the
+field store. Source order, `flag = field - 1`, `++flag` and copies from other variables do not
+help: cse and gcse fold them all back to `li 1`. What works is holding the 2 in a local set once,
+earlier (`s32 shiftSide = 2;` before the enclosing if). gcse cannot propagate a non-zero constant
+into a memory store, so the store keeps reading a long-lived pseudo. sched1 then sees store and
+`li 1` with equal rank and keeps source order. Reload rematerializes the REG_EQUIV constant
+(`li 2`) right before the store. Signature: retail has `li a,2; li b,1; sw a,field; sw b,spill`
+and yours swaps the two stores.
+
+A 16-byte slot reserved in one arm but never written (no store anywhere, so flow did not delete
+one) matched with an unused block-scope `Vec` declared before the arm's temporaries. A
+Vec-returning inline with no `return` gives the same slot; m2-style `v = f(...)` stores into it.
