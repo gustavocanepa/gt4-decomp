@@ -1085,3 +1085,25 @@ and yours swaps the two stores.
 A 16-byte slot reserved in one arm but never written (no store anywhere, so flow did not delete
 one) matched with an unused block-scope `Vec` declared before the arm's temporaries. A
 Vec-returning inline with no `return` gives the same slot; m2-style `v = f(...)` stores into it.
+
+## Filter pointers from gcse, case constants from an early variable (func_0037EA78, 2640 B, 581 -> 0)
+
+- **Per-branch `addiu sN, self, OFF` reused after the if.** Retail computes a filter's address in
+  both arms (`if (first) init(self + OFF, ...) else step(self + OFF, ...)`) and reads the value later
+  through the same saved register. A pointer variable declared before the if computes it once, and
+  `M2C_FIELD(self, f32 *, OFF)` folds the offset into the load. What works is reading back through an
+  inlined getter, `static inline f32 current(char *f) { return *(f32 *)f; }` with
+  `current(self + OFF)`. The parameter is a separate `(set p (plus self OFF))`, and gcse PRE finds it
+  fully redundant with the two arms' argument computations, so it reuses their register. 581 -> 78
+  in one step.
+- **`beq v0, sN` for a `case 1:` with `li sN, 1` far above.** A switch compares against a constant
+  that MIPS must load into a register. cse substitutes an older pseudo known to hold 1 in the same
+  extended block. That pseudo must have a real use, or the jump pass deletes it before cse; an
+  unused `s32 one = 1` does nothing. Retail had the variable passed where a literal 1 would go (the
+  flag of both `func_00384EE8` calls, which gcse later folds back to `li a2, 1`).
+- **Switch layout.** Both case tests come first, then `b out`, then the bodies in source order, and
+  the identical `count = N` tails are cross-jumped into one `sw v0, 0(s0)`. An if/else-if puts body 0
+  right after its test.
+- **A delay slot that holds a load from the then-block on a non-likely `bc1f`.** That load sat
+  before the branch in the source (`f32 fadeEnd = self->f250;` above `if (fadeStart < fade)`).
+  Otherwise dbr fills the slot with the last store before the branch.
