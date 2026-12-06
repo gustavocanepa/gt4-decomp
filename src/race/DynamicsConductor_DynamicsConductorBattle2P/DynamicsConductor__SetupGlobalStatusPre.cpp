@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef unsigned char u8;
+#include "gt4/wheel_response.h"
 struct V {short delta,index; int (*fn)(char *);};
 struct V1 {short delta,index; int (*fn)(char *,char *);};
 extern char D_00620B00[],D_00620AF0[];
@@ -12,7 +12,6 @@ extern "C" void func_003F7BE0();
 extern "C" int GtbABC_SetupGlobal(char *,char *,int,int);
 extern "C" int AutomobileOverrideEnvptr();
 extern "C" void SetupEffectParameters(char *);
-extern "C" int func_00366D68();
 extern "C" void SetupBrakeHeatParameters();
 extern "C" int func_003F3808();
 extern "C" int DynamicsConductor__SetupSlowCarBoost(char *) throw();
