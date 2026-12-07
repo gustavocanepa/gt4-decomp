@@ -35,7 +35,6 @@ This is a snapshot from 2026-12-05.
 | [004AB6D8](func_004AB6D8.cpp) | 6 | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 6 | 164 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 7 | 169 | ee-gcc2.96-no-strict-aliasing |
-| [00468C50](func_00468C50.cpp) | 7 | 165 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 7 | 43 | default |
 | [0058EDA8](func_0058EDA8.c) | 7 | 66 | ee-gcc2.9-991111 |
 | [004A0F68](func_004A0F68.cpp) | 7 | 117 | ee-gcc2.96-no-strict-aliasing |
