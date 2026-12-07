@@ -15,6 +15,7 @@ where it is expected) and the files under `src/` are derived from it mechanicall
 | GNU libio (iostream/streambuf of libstdc++ v2) | 2.8.0, gcc snapshot 2000-10-03 | GPLv2 with the libio special exception (see below); marked `licence: libio` | 0x591248-0x59bee8 (its objects), 0x614068-0x616370 (out-of-line copies of its inline members and its classes' type_info functions) | gcc-20001003/libio/ |
 | GCC runtime (libgcc.a of gcc 2.96: libgcc2.c, fp-bit.c, frame.c, the C++ runtime cp/tinfo*.cc, exception.cc, new*.cc) | gcc snapshot 2000-10-03 | GPL with the GCC runtime/linking exceptions (see below); marked `licence: gcc-runtime` | 0x5ba060-0x5c1ce0, 0x616370-0x616f24 | gcc-20001003/gcc/ |
 | Mersenne Twister MT19937 (Matsumoto and Nishimura) | mt19937ar.c (2002/1/26) | BSD 3-clause (see below) | 0x579438-0x579708 (init_genrand, genrand_int32 and its refill, on a state object) | http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/MT2002/emt19937ar.html |
+| Speex (Jean-Marc Valin / Xiph.Org) | 1.1.4–1.1.6 comb filter (identical relevant upstream body); EE adaptation | BSD 3-clause, retained in source | libstream, 0x56e4b0 | https://github.com/xiph/speex/tree/Speex-1.1.6 |
 
 ## Expat 1.95.7
 
