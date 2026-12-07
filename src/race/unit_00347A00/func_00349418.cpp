@@ -51,7 +51,7 @@ struct Input { u8 flags; u8 mode; u8 b2; char pad3; s16 steer; char pad6[2]; s16
 struct Pt { char pad0[0x30]; f32 f30; };
 
 extern "C" Info *func_00359510(Config *);
-extern "C" void func_00348850(Obj *, Input *, int);
+extern "C" void func_00348850(void *, void *, int);
 extern "C" f32 func_0057D118(f32, f32);
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D2B8(f32);

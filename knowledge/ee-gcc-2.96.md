@@ -1107,3 +1107,10 @@ Vec-returning inline with no `return` gives the same slot; m2-style `v = f(...)`
 - **A delay slot that holds a load from the then-block on a non-likely `bc1f`.** That load sat
   before the branch in the source (`f32 fadeEnd = self->f250;` above `if (fadeStart < fade)`).
   Otherwise dbr fills the slot with the last store before the branch.
+
+## Case study: disjoint temporary lifetimes and shared branches
+
+See [func_00349418 (APEX)](ee-gcc-2.96-apex.md) for native-confirmed
+examples of shared-arm delay-slot duplication, the historical call-boundary
+USE marker, interference across disjoint temporary lifetimes, and moving a
+quantity from local to global allocation by reusing a source variable.
