@@ -68,7 +68,9 @@ static inline f32 correction(State *st, Config *cfg, f32 avg) {
     return d;
 }
 
-extern "C" void func_00348850(Obj *self, Input *in) {
+extern "C" void func_00348850(void *object, void *packet, s32 /*mode4Or6*/) {
+    Obj *self = (Obj *)object;
+    Input *in = (Input *)packet;
     State *st = (State *)((char *)self + 0x104);
     f32 avg = 0.0f;
     Config *cfg = self->cfg;
