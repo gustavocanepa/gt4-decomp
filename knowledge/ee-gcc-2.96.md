@@ -1001,6 +1001,11 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   pseudo: the reference returned by an inline accessor (`const Quat &rotation() const`). A plain
   `const Quat &r = j.rot;` is set twice (0, then the address) at expansion and is not unchanging;
   reload copies the flag to the spill slot and sched2's true_dependence lets the load pass stores.
+  The same works for a plain object pointer: `Automobile &automobile() const { return *car_; }`
+  and `Automobile &vehicle = self->automobile(); Automobile *car = &vehicle;` made the spilled car
+  pointer's reloads (`lw a0, slot` before each callee) pass the pointer stores in a wheel loop
+  (func_003B5E80, last 12 of 735). A local `Automobile *const`, or a const reference bound to a
+  temporary, is never unchanging.
 - **A reload order that retail swaps at a call (v0 vs v1 first) can come from the previous call's
   return type.** A call that sets `$v0` (callee declared returning a pointer, result unused) resets
   sched_analyze's last uses/sets of v0, so the next reload into v0 stops depending on earlier v0
@@ -1063,3 +1068,42 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
 - Conclusion: do not add profiles for scheduling mismatches. Work them one by one in the source
   (tools/schedtrace.py, -fsched-verbose=5). Where -fno-sched-interblock helps, suspect that the
   original source had more basic blocks in that region (unverified per function).
+
+## Constant stores swapped with a spill store (func_003B4040, 6 KB, 2 -> 0)
+
+In a two-insn arm `obj.field = 2; flag = 1;` where `flag` is later spilled, sched1 issues `li 2`
+and `li 1` together at t=0 (two ALUs). Reload puts the spill store right after `li 1`, so it gets
+the earlier luid, and sched2 (same priority, same class, no dependents) then emits it before the
+field store. Source order, `flag = field - 1`, `++flag` and copies from other variables do not
+help: cse and gcse fold them all back to `li 1`. What works is holding the 2 in a local set once,
+earlier (`s32 shiftSide = 2;` before the enclosing if). gcse cannot propagate a non-zero constant
+into a memory store, so the store keeps reading a long-lived pseudo. sched1 then sees store and
+`li 1` with equal rank and keeps source order. Reload rematerializes the REG_EQUIV constant
+(`li 2`) right before the store. Signature: retail has `li a,2; li b,1; sw a,field; sw b,spill`
+and yours swaps the two stores.
+
+A 16-byte slot reserved in one arm but never written (no store anywhere, so flow did not delete
+one) matched with an unused block-scope `Vec` declared before the arm's temporaries. A
+Vec-returning inline with no `return` gives the same slot; m2-style `v = f(...)` stores into it.
+
+## Filter pointers from gcse, case constants from an early variable (func_0037EA78, 2640 B, 581 -> 0)
+
+- **Per-branch `addiu sN, self, OFF` reused after the if.** Retail computes a filter's address in
+  both arms (`if (first) init(self + OFF, ...) else step(self + OFF, ...)`) and reads the value later
+  through the same saved register. A pointer variable declared before the if computes it once, and
+  `M2C_FIELD(self, f32 *, OFF)` folds the offset into the load. What works is reading back through an
+  inlined getter, `static inline f32 current(char *f) { return *(f32 *)f; }` with
+  `current(self + OFF)`. The parameter is a separate `(set p (plus self OFF))`, and gcse PRE finds it
+  fully redundant with the two arms' argument computations, so it reuses their register. 581 -> 78
+  in one step.
+- **`beq v0, sN` for a `case 1:` with `li sN, 1` far above.** A switch compares against a constant
+  that MIPS must load into a register. cse substitutes an older pseudo known to hold 1 in the same
+  extended block. That pseudo must have a real use, or the jump pass deletes it before cse; an
+  unused `s32 one = 1` does nothing. Retail had the variable passed where a literal 1 would go (the
+  flag of both `func_00384EE8` calls, which gcse later folds back to `li a2, 1`).
+- **Switch layout.** Both case tests come first, then `b out`, then the bodies in source order, and
+  the identical `count = N` tails are cross-jumped into one `sw v0, 0(s0)`. An if/else-if puts body 0
+  right after its test.
+- **A delay slot that holds a load from the then-block on a non-likely `bc1f`.** That load sat
+  before the branch in the source (`f32 fadeEnd = self->f250;` above `if (fadeStart < fade)`).
+  Otherwise dbr fills the slot with the last store before the branch.
