@@ -2267,3 +2267,26 @@ Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and chec
   order and luid ties); on a near miss, check the diary in `git stash list` too: 53 records of
   this function sat in a pre-rebase stash for three days.
 
+
+## 52. One pointer variable for two values puts a single-block address in a callee-saved reg (func_0036B0C8, matched 2026-12-06)
+
+- **Symptom:** a short-lived address (`addu sN, slot*4, cfg; lwc1 0x2D4(sN)`) sits in a callee-saved
+  register in retail, while mine uses `v0`. Nothing about that value crosses a call.
+- **Cause:** retail reuses one pointer variable for that address and for a loop-invariant base set
+  later (`table = cfg + 4`). The variable is live across the loop's calls, so global allocation gives
+  it a callee-saved reg, and the earlier, single-block live range shares it.
+- **Where the set goes:** it must come after the loop's entry test, so the source is
+  `i = 0; if (i < n) { table = cfg + 4; for (; i < n; i++) ... }`. A set at the top of the loop body
+  does not work: gcse PREs `cfg + 4` into a new pseudo and cprop replaces the use in the next block,
+  so the variable dies before the loop. A set before the `for` lands before the entry test.
+- **Operand order:** `(char *)(slot * 4 + (s32)cfg)` gives `addu sN, v0, fp`; `cfg + slot * 4` swaps
+  the operands.
+
+### Inline accessors keep object addresses in registers (func_0023C0D0, 129 -> 60, 2026-12-06)
+
+- Retail reads `holder.p` through `lw v0, 0(fp)`, with `fp = &holder` kept for the whole path. An
+  inline `void *get() const { return p; }` used for every read reproduces this: the inline's `this`
+  pseudo survives cse.
+- A `Sym(Elem *)` temporary passed as a `const Sym &` argument (`f(net.get(), &obj, Sym(&tok[0]))`)
+  loads the earlier arguments before the constructor's call. Left-to-right argument evaluation is
+  what shows it.
