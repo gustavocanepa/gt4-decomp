@@ -631,6 +631,14 @@ context errors. A GT3 draft pipeline needs a `$gp` base rule first (open).
   invariant (`0x80` of `0x80 - x`) comes before another (a base-register copy for the second
   byte read) only if its expression comes first in the body: `int angle = 0x80 - a[j]; u8 r =
   b[j];` instead of reading both bytes first (func_00361908, 2 -> 0).
+- A constant that the first loop pass rejects (`threshold * savings * lifetime < insn_count`)
+  but the rerun accepts (fewer insns by then) is emitted after every first-pass movable. The
+  lifetime is counted in luids, and NOTE_INSN_BLOCK notes get luids. So an inline helper's
+  by-value parameter (set before the inline block's BEG note) lives one luid longer than a
+  `const float &` parameter. Pitmen__update (003CFA98): `fmax(const float &, const float &)`
+  for `max.s` brought 0.01's combined life*savings from 12 to 9. With threshold 49 and 509 loop
+  insns it then moved only in the rerun, after 1.0f, as in retail. Read the `.09.loop` dump:
+  `Insn N: regno R (life L), move-insn savings S` and which pass moved it.
 
 ### 19. Stack-slot layout and rules from a 4.9 KB match (func_004173B0, 2026-11-18)
 - Temp slots (function.c assign_stack_temp_for_type) are reused only by the SAME machine mode,
