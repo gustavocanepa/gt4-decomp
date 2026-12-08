@@ -55,8 +55,8 @@ f32 RaceCarSound__getMasterVolume(void);
 void func_0055CD18(void *, s32, s32, s32);
 void SePlayer__Play(SePlayer *, f32, f32, s32, s32, f32, s32);
 }
-extern char D_006518C8[];
-extern f32 D_006213E0;
+extern char SDDRV__VoiceSystem__master_[];
+extern f32 RaceCarSound__external_volume_;
 
 static inline f32 fmax(f32 a, f32 b) { f32 r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline f32 fmin(f32 a, f32 b) { f32 r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
@@ -169,7 +169,7 @@ extern "C" void RaceCourseSound__playUpdate(RaceCourseSound *self, Org *org) {
     level += d;
     self->level = level;
     mode = (s32)(level * 32767.0f);
-    func_0055CD18(D_006518C8, 2, mode, mode);
+    func_0055CD18(SDDRV__VoiceSystem__master_, 2, mode, mode);
     Slot *front = rumble->front;
     if (front->on) {
         f32 v = front->info->level;
@@ -187,7 +187,7 @@ extern "C" void RaceCourseSound__playUpdate(RaceCourseSound *self, Org *org) {
     ch[4].pitch = 1.0f;
     ch[3].pitch = 1.0f;
     s32 max = 0x7FFFFFFE;
-    f32 vol = D_006213E0 * RaceCarSound__getMasterVolume();
+    f32 vol = RaceCarSound__external_volume_ * RaceCarSound__getMasterVolume();
     for (i = 0; i < 5; i++) {
         s32 active = self->channels[i].active;
         Channel *c = &ch[i];
