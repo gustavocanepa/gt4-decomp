@@ -2290,3 +2290,28 @@ Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and chec
 - A `Sym(Elem *)` temporary passed as a `const Sym &` argument (`f(net.get(), &obj, Sym(&tok[0]))`)
   loads the earlier arguments before the constructor's call. Left-to-right argument evaluation is
   what shows it.
+
+## 53. Which registers reload may hand out, and placing a value inside a packet-macro barrier (func_004A9470, matched 2026-12-08)
+- Symptom: every spill reload of a 2664-byte function takes one register too early or too late
+  in the round-robin (`lw $a3, 0x40($sp)` for `lw $a1`, a hoisted constant one call later), and one
+  spilled u64 is reloaded once where the original reloads it three times.
+- Pass: reload. The round-robin (`last_spill_reg`, section on reload registers above) runs over the
+  spill set only, and a hard register joins that set only when `find_reg` picks it for some insn:
+  the lowest free register in REG_ALLOC_ORDER (v0, v1, a0, a1, ...) that no live pseudo occupies.
+  The set is global, so one insn in the last block decides the registers of reloads in the first.
+  Read it from the greg dump: `awk '/^Spilling for insn/{i=$4} /^Using reg/{print i, $3}'`; compare
+  the set with the registers the original loads spill slots into (`lw/ld REG, N($sp)`).
+- Lever: change what is live at the insn that should pick the missing register. Here the original
+  had the `pk.fC` load (in $v0) live when `scissor & 0xFFF` was reloaded; writing the four scissor
+  fields as separate u64 locals in the order `y0, x1, x0, y1` moved sched1's `x0` after that load,
+  $a1 joined the set instead of $a3, and 80 differing lines dropped to 3.
+- Barrier lever: the SET64 `do { } while (0)` loop notes are a scheduling barrier for sched1 and
+  sched2. A value computed before the macro (`char *end = (char *)(last + 1); SET64(last, ...)`)
+  stays before the quad's stores; computed inside the macro's block after its stores
+  (`SET64_END(dst, val, reg, next)`, ending in `(next) = (char *)(q + 1)`) sched2 can put it after
+  them while its live range still overlaps the stored constant (so the register choice of both is
+  kept). Computing it after the macro instead changes local-alloc (the constant 1 moved to $a2).
+- Also decided here: an inline helper with the sibling's body (func_004A9ED8) gives the caller a
+  second pseudo for the cursor (`hdr = (u32 *)s->cur` after it), which the hdr spill needed; and
+  in-place parameter shifts (`a0 >>= 6`) order the spill slots like the original (parameter
+  pseudos are numbered before body temporaries, and reload assigns slots in pseudo order).
