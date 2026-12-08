@@ -2315,3 +2315,21 @@ Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and chec
   second pseudo for the cursor (`hdr = (u32 *)s->cur` after it), which the hdr spill needed; and
   in-place parameter shifts (`a0 >>= 6`) order the spill slots like the original (parameter
   pseudos are numbered before body temporaries, and reload assigns slots in pseudo order).
+
+### 54. Curve constants stored to a small local object: rebuild the unit's helper, not the values
+- Symptom (func_00404890, 2384 B, 35 aligned -> 0): two `slope * x + offset` blocks store the
+  slope and offset to a frame object (`addiu $v0, $sp, 0x30; swc1 ...($v0)`, offset at 0x34($sp))
+  and the clamp bounds to their own slots, but a struct built from the final constants (`Line(a,
+  b)`) schedules the next call's argument load (`lw $a0, 0($s1)`) after all the stores; no
+  statement order, ctor order, const qualifier or init/eval form moved it, and the hex offsets
+  never folded from simple endpoint formulas either.
+- Cause: the original built the object from endpoints with the unit's LinearMap(in0, in1, out0,
+  out1) (`inv = 1/(in1 - in0); scale = (out1 - out0) * inv; offset = inv * (in1*out0 -
+  in0*out1)`, as in func_004173B0) and clamped with `clampMap(m, v, lo, hi)` (bounds by value,
+  passed on by reference). The folded constants come out bit-exact only from that expression
+  (PI_4 = 0x1.921fb4p-1f; the correctly rounded 0x1.921fb6p-1f is 1 ulp off in the offset), and
+  the different RTL of the ctor gives the original schedule. Named locals `LinearMap m1(...)`;
+  temporaries passed straight to clampMap are 68 off.
+- Lever: when a residual sits on odd-looking float constants stored to a local object, grep the
+  unit and its neighbours for a helper struct that computes them (LinearMap, Angle, Spring) and
+  use it with the unit's own PI constants before tuning order.
