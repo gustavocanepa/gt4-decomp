@@ -2341,3 +2341,71 @@ Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and chec
 - Lever: when a residual sits on odd-looking float constants stored to a local object, grep the
   unit and its neighbours for a helper struct that computes them (LinearMap, Angle, Spring) and
   use it with the unit's own PI constants before tuning order.
+
+## 54. Variable-index field addresses: 16-byte field offsets, the pre-add and the giv base (func_003D03E0, open, 2026-12-08)
+
+How `p->arr[i].f` expands decides which base register loop.c strength-reduces, and which
+constant ends up in the load's displacement (expr.c `get_inner_reference`, the COMPONENT_REF case
+of `expand_expr`, and stor-layout.c):
+
+- Field positions are stored as `DECL_FIELD_OFFSET` (bytes, rounded down to `BIGGEST_ALIGNMENT`,
+  16 on the EE) plus `DECL_FIELD_BIT_OFFSET` (the remainder). Once the index is variable, every
+  field's DECL_FIELD_OFFSET and every *constant* array index go into the offset tree, and the
+  bit offsets go into `bitpos`. A field at 0x90F4 contributes 0x90F0 to the offset and 4 to bitpos.
+- If the chain's alignment equals the access mode's (any float/int struct: 32 bits), expand
+  **pre-adds** bitpos to the base (`base + bitpos` forced into a register), then adds the offset.
+  `self->boxes[i].dist` with `{a, b, dist}` at 0x90F4 gives `(self+12) + (0x90F0+12i)`, an
+  `ori 0x90F0` giv and displacement 0xC. Retail's `ori 0x90F4` giv with displacement 8 is
+  `struct { float a; float range[2]; }` read as `range[1]`: bitpos 4+4 = 8, offset 0x90F0+4+12i.
+  The constant-index array is how to move 4 bytes from bitpos into the offset.
+- loop.c substitutes a movable of the *current* loop into a giv's add_val
+  (`simplify_giv_expr`), so a pre-added `self+c` computed inside the loop vanishes into the giv.
+  When GCSE merges it with the same `self+c` computed outside, for example a box access before
+  the inner loop and crew reads inside both pre-adding 8, it stays a register (an extra
+  `addiu sN, self, 8` hoisted out).
+- An address constant that is in a register before the inner loop (`i*0x8D0` emitted as `mult` by
+  a hoisted register 0x8D0) is not a giv of the outer loop. The outer loop strength-reduces
+  `i*stride` only when the expression is still inside the inner loop body when the inner loop's
+  givs are reduced (it then becomes part of an add_val).
+- Read through a reference or pointer (`MotionChannel &chan = ...; chan.x`), every field load
+  shares chan's register (`4(chan)`). Retail's separate read base (`self+T+K`, displacements
+  0x3E8/0x3F0/0x3F4) next to the call's `chan` register is not produced by a reference, a pointer,
+  an inline accessor returning a reference, or pointer arithmetic (all identical).
+
+## 55. Global-alloc priority levers and what moves them (func_00403260, func_0023C0D0, open, 2026-12-08)
+
+Read from local-alloc.c (`update_equiv_regs`), global.c (`allocno_compare`, `prune_preferences`,
+`find_reg`), cse.c, ifcvt.c and reorg.c of the 2000-10-03 tree and checked with
+tools/alloc_table.py:
+
+- Priority is `floor_log2(refs) * refs / live_length * 10000`; refs are weighted by loop depth + 1
+  (flow.c), and with no loops in the function every ref counts 1. A tie goes to the lower allocno
+  (the lower pseudo number). Each pseudo takes the lowest free register in REG_ALLOC_ORDER
+  (s0..s7, fp for call-crossing values). Hard-register preferences only come from copies to hard
+  registers, so `regs_someone_prefers` never explains an s1/s6 swap.
+- `update_equiv_regs` doubles REG_LIVE_LENGTH of every once-set pseudo whose value is an invariant
+  (`u32 *rnd = &seed`, constant 1). Such a pointer loses about half its priority against a
+  user variable set twice (`hands = 1` then `= 0`). One insn more inside a doubled constant's
+  range moves it 2 units.
+- The constant's range starts where sched1 puts its set, not where the source mentions it.
+  sched1 issues two insns per cycle and the set has the lowest priority, so it fills the first free
+  slot. A pointer set (`rnd = &seed`) moved into the range lengthens it.
+- cse1 replaces the `T = 1` of a compare (`type == 1`) with a register that already holds 1 in the
+  same cse block (`hands = 1;` written first). That adds a ref to `hands`. An if/else keeps T,
+  and ifcvt (.15.ce) then hoists `hands = 1` above the last test of an `a || b || c` chain only,
+  never above the first. A by-value `ident(const s32 &)` helper is folded back; a by-reference
+  `assign(s32 &, ...)` makes the variable addressable.
+- gcse PRE merges every `&local` into one temporary (spilled and rematerialised as
+  `addiu vN,sp,K; daddu aN,vN`). A user pointer `s32 *st = &state` used by the next call and
+  load survives cse1/gcse but cse2 folds it back into the temporary. Retail's
+  `addiu s0,sp,0x18` held across a call (00403260 drive block) needs a source shape not found.
+- reorg fills a conditional branch's slot from the fall-through when it can skip a trapping
+  load (`lw a2` then `daddu a1`). Retail taking the epilogue's `ld s0` instead (same
+  REG_BR_PROB 3999) is not explained by the jump's form (if/else, `== 0`, pointer local).
+- A stray `nop` after `b` plus its delay slot is the `.p2align 3` of the next label: one insn
+  more or less before it, not a separate difference.
+- Stack layout (0023C0D0): 4-byte handle classes with a user copy constructor get 16-byte slots
+  like retail. Without the copy constructor they take 4-aligned slots. Freed slots are merged by
+  the objects' real sizes, so small handles keep a later branch's argument array in the first
+  freed region, as retail does.
+
