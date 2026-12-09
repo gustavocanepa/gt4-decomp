@@ -65,3 +65,4 @@ This is a snapshot from 2026-12-05.
 | [00534E18](func_00534E18.c) | 6 | 126 | ee-gcc2.96-as2004 |
 | [00336068](func_00336068.cpp) | 8 | 98 | ee-gcc2.96-no-strict-aliasing |
 | [0042C348](func_0042C348.cpp) | 15 | 81 | ee-gcc2.96-no-strict-aliasing |
+| [001CED68](func_001CED68.cpp) | 1 | 86 | ee-gcc2.96-nogcse |
