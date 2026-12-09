@@ -62,3 +62,4 @@ This is a snapshot from 2026-12-05.
 | [0010D080](func_0010D080.cpp) | 9 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
 | [00471550](func_00471550.c) | 3 | 122 | ee-gcc2.96-nsa-nogcse |
+| [00534E18](func_00534E18.c) | 6 | 126 | ee-gcc2.96-as2004 |
