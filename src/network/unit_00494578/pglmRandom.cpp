@@ -6,7 +6,7 @@
  * the higher local-alloc priority so that it takes $f0 (the return register) and the 1.0
  * constant takes $f1, as in retail. Without it the volatile mtc1 keeps retail's order, but the
  * shorter-lived 1.0 wins $f0. */
-extern "C" float func_004AC400(void) {
+extern "C" float pglmRandom(void) {
     float f;
     __asm__ volatile("vrnext.x $vf1, R");
     __asm__ volatile("qmfc2.ni $8, $vf1" : : : "$8");
