@@ -30,7 +30,7 @@ extern "C" void RaceGasConsumptionDisplay__render_main(void *) throw();
 extern "C" void RacePriusPanel__init_texset(void *) throw();
 extern "C" void RacePriusHybridDisplay__render_main(void *);
 extern "C" void func_003AEF18(s32 t, f32 x, f32 y, s32 xf, s32 yf);
-extern "C" s32 RaceDisplayUtil__getScaledColor(s32 c, f32 a, f32 b);
+extern "C" unsigned int RaceDisplayUtil__getScaledColor(unsigned int c, f32 a, f32 b);
 extern "C" void func_004AA168(s32);
 extern "C" void func_004AA1D8(f32 r, f32 g, f32 b, f32 a);
 
@@ -60,12 +60,12 @@ extern "C" void RacePriusPanel__render_main(char *self, s32 arg1) {
     } else {
         f = (f32)s->unk1F * 0.5f;
     }
-    func_004AA168(RaceDisplayUtil__getScaledColor((s32)0x800099FF, f, s->unkC));
+    func_004AA168(RaceDisplayUtil__getScaledColor(0x800099FF, f, s->unkC));
     func_003AEF18(s->unk24C, s->unk34, s->unk38, 1, 1);
     f = 1.0f;
     if (s->unk22 == 0) {
         f = 0.0f;
     }
-    func_004AA168(RaceDisplayUtil__getScaledColor((s32)0x800000C8, f, s->unkC));
+    func_004AA168(RaceDisplayUtil__getScaledColor(0x800000C8, f, s->unkC));
     func_003AEF18(s->unk250, s->unk2C, s->unk38, 0, 1);
 }

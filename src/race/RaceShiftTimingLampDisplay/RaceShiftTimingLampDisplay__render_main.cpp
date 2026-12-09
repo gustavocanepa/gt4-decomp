@@ -14,7 +14,7 @@ struct Lamp {
     char pad18[4];
     float f1C;
 };
-extern "C" s32 RaceDisplayUtil__getScaledColor(u32, float, float);
+extern "C" u32 RaceDisplayUtil__getScaledColor(u32, float, float);
 extern "C" void func_004AA168(s32);
 extern "C" void func_003AEF18(void *, float, float, u32, u32);
 extern "C" void RaceShiftTimingLampDisplay__render_main(struct Lamp *self) {

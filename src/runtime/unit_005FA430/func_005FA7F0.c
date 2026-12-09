@@ -1,5 +1,5 @@
-extern void RaceDisplayUtil__getScaledColor(void);
-void func_005FA7F0(void)
+extern unsigned int RaceDisplayUtil__getScaledColor(unsigned int, float, float);
+unsigned int func_005FA7F0(unsigned int color, float rgb, float alpha)
 {
-    RaceDisplayUtil__getScaledColor();
+    return RaceDisplayUtil__getScaledColor(color, rgb, alpha);
 }

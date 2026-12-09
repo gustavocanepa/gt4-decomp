@@ -47,7 +47,7 @@ extern char D_006A1420[];
 
 extern "C" void func_003AF4F8(void *t, f32 x0, f32 y0, f32 x1, f32 y1, s32 filter, s32 blend);
 extern "C" s32 func_003AFD78(s32 x, s32 w, s32 fl);
-extern "C" s32 RaceDisplayUtil__getScaledColor(u32 c, f32 a, f32 b);
+extern "C" u32 RaceDisplayUtil__getScaledColor(u32 c, f32 a, f32 b);
 extern "C" s32 func_003AFEC8(u32 c, f32 a);
 extern "C" void func_0044D920(void *p, const char *name);
 extern "C" void func_0044D988(void *p);
