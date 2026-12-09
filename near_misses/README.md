@@ -71,3 +71,4 @@ This is a snapshot from 2026-12-05.
 | [0046FA10](func_0046FA10.cpp) | 8 (aligned; 361 positional) | 371 | ee-gcc2.96-no-strict-aliasing |
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [00463EA8](func_00463EA8.cpp) | 15 | 531 | ee-gcc2.96-no-strict-aliasing |
+| [003FFD10](func_003FFD10.cpp) | 2 | 445 | ee-gcc2.96-no-strict-aliasing |
