@@ -59,3 +59,5 @@ This is a snapshot from 2026-12-05.
 | [0039A480](func_0039A480.cpp) | 14 | 29 | default |
 | [004053A8](func_004053A8.cpp) | 14 | 50 | default |
 | [00549130](func_00549130.cpp) | 15 | 74 | ee-gcc2.96-no-strict-aliasing |
+| [0010D080](func_0010D080.cpp) | 9 | 152 | ee-gcc2.96-no-strict-aliasing |
+| [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
