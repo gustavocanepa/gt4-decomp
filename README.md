@@ -26,7 +26,7 @@ to the other (`tools/crossgame.py`).
 - A first pilot matched 13 of 20 randomly picked functions by hand; see [PILOT.md](PILOT.md).
 - 14% of the functions are exact copies of another; one match settles a whole group.
 <!-- progress:start -->
-- **Progress (December 2026, commit `0b6af61cb6b6`): 30,553 of 30,874 functions match (99.0%), 96.4% of the code bytes; 87.4% of the sources are clean.**
+- **Progress (December 2026, commit `eda57b22a9b6`): 30,553 of 30,873 functions match (99.0%), 96.4% of the code bytes; 87.4% of the sources are clean.**
   Clean source: 87.4% of the 30,553 function sources are free of m2c
   macros, raw offset casts, temp_/var_ names and pasted headers (`tools/clean_report.py`).
   The live numbers are on the `progress` branch (objdiff report format); this paragraph is written by
@@ -39,7 +39,7 @@ to the other (`tools/crossgame.py`).
   strings, pointer tables, vtables and arrays under `data/`, all placed at their original addresses. The
   `.bss` has no bytes to compare: its 18,875 variables (1,885,020 bytes) are declared
   under `data/bss/`, located by the link, and the code that uses them stays identical.
-  290 functions that were hand-written assembly in the original are listed in
+  291 functions that were hand-written assembly in the original are listed in
   [`config/asm_functions.txt`](config/asm_functions.txt) and not counted.
 <!-- progress:end -->
 - Matched functions are in [`src/`](src/), one file per function, organised as
