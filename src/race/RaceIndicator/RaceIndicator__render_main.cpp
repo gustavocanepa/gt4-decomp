@@ -5,7 +5,7 @@ struct Obj {
  float f18; char pad1c[0x38-0x1c];
  unsigned int color; float prev; unsigned char mode;
 };
-extern "C" int RaceDisplayUtil__getScaledColor(unsigned int, float, float);
+extern "C" unsigned int RaceDisplayUtil__getScaledColor(unsigned int, float, float);
 extern "C" void func_004AA168(int);
 extern "C" void func_003AF108(int,unsigned char,unsigned char,float,float,float,float);
 static inline float maxf(float a,float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }

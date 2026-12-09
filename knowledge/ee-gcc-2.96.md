@@ -1114,3 +1114,45 @@ See [func_00349418 (APEX)](ee-gcc-2.96-apex.md) for native-confirmed
 examples of shared-arm delay-slot duplication, the historical call-boundary
 USE marker, interference across disjoint temporary lifetimes, and moving a
 quantity from local to global allocation by reusing a source variable.
+
+## Separate float conversion from in-place scaling (RaceDisplayUtil::getScaledColor, 003AFE18, 176 B, MATCH)
+
+A combined initializer `float x = (float)channel * scale;` and the staged form
+`float x = (float)channel; x *= scale;` can produce the same operations but
+very different scheduling and allocation on Sony EE-GCC 2.96. In this color
+utility, convert all four channels, scale them in place, apply the upper and
+lower clamps in separate stages, convert back to integers, and pack unsigned
+channel values. The staged representation was motivated by the corresponding
+GTHD function (00472120), not by a claim to have recovered its exact source.
+
+Native controls on this function (same -O2 -G0 -fno-exceptions
+-fno-strict-aliasing profile, no compiler changes): the combined-product
+candidate differed in 20 of 44 words. After separating conversion and scale,
+regmove preserves an in-place multiplication on the existing SF pseudo. The
+four tied FP quantities have three members instead of four, with weighted
+reference counts unchanged. In sched1, the green product's register weight
+changes from 0 to +1, tying the zero load (+1); the critical-path priorities
+remain equal. With dependency class also equal, the zero load wins the
+forward-dependent-count tie-break (five versus two). It issues at cycle 7
+rather than 10. Its local allocation interval changes from 40..58 to 28..58
+(half-instruction slots). The other FP quantity intervals are unchanged.
+The resulting allocation order is blue, alpha, zero, green, 255, red, with
+all six retail FP homes. The second scheduler now produces the retail order.
+
+When diagnosing this symptom, compare the actual pre-reload RTL and
+register-weight values, not only the final assembly or individual pseudo
+lifetimes. The register-weight comparison is skipped after reload; equal
+post-reload priorities may instead resolve by incoming instruction order.
+A temporary diagnostic reordering of the local quantities left six schedule
+mismatches; that intervention is not part of the accepted source. Merely
+naming intermediates or moving the constant declaration did not help.
+The final source uses the existing neighboring 003AFEC8 single-instruction
+min/max idiom; replacing it with native C++ min/max operators in the final
+source differs in 38 of 44 words. No new compiler profile is required.
+
+The stock compiler produces all 44 retail words with no relocations; the
+Tourist Trophy counterpart at 0038F548 is byte-identical. The complete GT4
+link on 28c376d691bf98f093e2a17ef92cc5d972342f8a with the source and caller
+prototype corrections reproduces both original text and data. This is a
+verified source representation and compiler mechanism, not proof of the
+original variable names or statement spelling.
