@@ -8,12 +8,13 @@ extern "C" int func_0051C410(int index, int kind, int flags, const void *data, u
     int status = func_0051BE28();
     if (status == 0) {
         int result;
-        if (!data || length >= 0x201U) {
+        if (!data || length > 0x200U) {
             result = 2;
         } else {
-            result = 2;
             Context *ctx = func_0051DD88(index);
-            if (ctx) {
+            if (!ctx) {
+                result = 2;
+            } else {
                 result = 0xCB2D;
                 if (ctx->type == 8) {
                     Owner *out = ctx->normal;

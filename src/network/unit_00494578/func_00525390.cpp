@@ -14,21 +14,19 @@ extern "C" int func_00525390(Obj *o, u8 group, u8 chan, u16 kind, u8 flags, Pack
     u8 h[8];
     u16 index;
     Entry *out[3];
-    int unused;
+    int status = 0;
     unsigned n, i;
-    /* A variable, not a literal: the store's constant then outranks the slot address in local-alloc. */
-    int len = sizeof(h);
+    int header_len = sizeof(h);
     index = sentinel();
-    unused = 0;
     if (!o) return 2;
     if (group >= o->n) return 2;
     if (chan >= 4) return 2;
     if (!packet) return 2;
-    func_00526040(o, &unused, &index);
+    func_00526040(o, &status, &index);
     if (index >= o->count) return 0xD4ED;
     if (o->groups) {
         Group *g = o->groups + group;
-        func_00538F70(h, func_00525648(0xB, (u16)(packet->total + len)));
+        func_00538F70(h, func_00525648(0xB, (u16)(packet->total + header_len)));
         Entry *entries = o->entries; int c2 = chan * 2;
         u16 *seq = (u16 *)(c2 + (index * 0x44 + (int)entries) + 0x36);
         func_00538F70(h + 2, (*seq)++);
@@ -37,8 +35,8 @@ extern "C" int func_00525390(Obj *o, u8 group, u8 chan, u16 kind, u8 flags, Pack
         func_00538EC8(h + 7, ((flags & 0xF) << 4) | (kind & 0xF));
         if (packet->count < 8) {
             packet->parts[packet->count].data = h;
-            packet->parts[packet->count].size = len;
-            packet->total += len;
+            packet->parts[packet->count].size = header_len;
+            packet->total += header_len;
             packet->count++;
         }
         if (o->entries + index != g->list[index]) return 0xD4EE;

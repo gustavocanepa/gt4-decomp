@@ -1,3 +1,4 @@
+/* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "types.h"
 
 struct Inner {
@@ -7,9 +8,7 @@ struct Inner {
     u16 unk170A;
 };
 
-extern "C" f32 func_00364EB8(void **arg0, s32 *arg1) {
-    void * volatile *p = arg0;
-    volatile s32 *out = arg1;
-    *out = (s32)((Inner *)*p)->unk170A;
-    return ((Inner *)*p)->unk1704;
+extern "C" f32 func_00364EB8(Inner **arg0, s32 *arg1) {
+    *arg1 = (s32)(*arg0)->unk170A;
+    return (*arg0)->unk1704;
 }

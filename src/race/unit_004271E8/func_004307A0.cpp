@@ -1,12 +1,8 @@
+/* Deleting-destructor tail: frees the object when the delete flag is set. */
+extern "C" void func_005C1628(void *);
 
-extern void func_005C1628(int, int);
-void func_004307A0(int arg0, int arg1)
+void func_004307A0(void *self, int flags)
 {
-  arg1 = arg1 & 1;
- do { } while (0);
-  if (arg1)
-  {
-    func_005C1628(arg0, arg1);
-    return;
-  }
+    if (flags & 1)
+        return func_005C1628(self);
 }

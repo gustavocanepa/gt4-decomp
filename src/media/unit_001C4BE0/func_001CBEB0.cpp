@@ -1,10 +1,12 @@
-/* Calls func_001CBDC8 with the address of the member at +0xD and the constant 7. The unused volatile 16-byte buffer gives the function the stack frame the original has (inferred: it has no other effect). */
-#include "types.h"
-
-extern "C" void func_001CBDC8(void *self, s32 arg1);
-
-extern "C" void func_001CBEB0(void *self) {
-    volatile char pad[16];
-    (void)pad;
-    func_001CBDC8((char *)self + 0xD, 7);
+/* Decodes the 7-character code stored at +0xD of the record into its 64-bit key and returns
+ * it wrapped in the small by-value key struct (the by-value struct return is what gives the
+ * original its non-tail-call frame). */
+typedef unsigned long long Key;
+extern "C" Key func_001CBDC8(const signed char *text, int count);
+struct Record { char pad[0xD]; signed char code[8]; };
+struct KeyValue { Key value; };
+extern "C" KeyValue func_001CBEB0(Record *self) {
+    KeyValue key;
+    key.value = func_001CBDC8(self->code, 7);
+    return key;
 }

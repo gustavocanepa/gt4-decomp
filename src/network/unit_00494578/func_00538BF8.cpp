@@ -1,26 +1,21 @@
-
 extern int func_00538B08();
-extern void func_005A48D8(int arg0, int arg1, long long arg2);
-extern int func_00538BF8(int *arg0, int arg1)
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" int func_00538BF8(int *out, unsigned long size)
 {
-  long long new_var;
-  int var_v0 = 0x64;
-  new_var = arg1;
-  if (arg0 != 0)
+  int ret = 0x64;
+  if (out != 0)
   {
-    *arg0 = 0;
-    var_v0 = func_00538B08();
-    if (var_v0 == 0)
+    *out = 0;
+    ret = func_00538B08();
+    if (ret == 0)
     {
-      int temp_v0 = *arg0;
-      if (temp_v0 != 0)
+      if (*out != 0)
       {
-        long long se = (long long) ((int) new_var);
-        func_005A48D8(temp_v0, 0, se);
+        memset((void *)*out, 0, size);
         return 0;
       }
-      var_v0 = 0x64;
+      ret = 0x64;
     }
   }
-  return var_v0;
+  return ret;
 }

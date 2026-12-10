@@ -22,16 +22,16 @@ extern "C" void func_0034ED48(In *a, Out *o) {
         if (a->b116 == 0 || a->b118 == 0 || a->b11A == 0) o->f_fc = 0.0f;
     }
     if (o->f_fc == 0.0f) {
-        o->f_f8 = 0.0f;
         o->s_d6 = 0;
         o->b_d8 = 0;
         o->f_e4 = 0.0f;
         o->f_ec = 0.0f;
         o->f_f4 = 0.0f;
         o->s_d4 = 0;
-        do { o->b_d9 = 0; } while (0);
+        o->b_d9 = 0;
         o->f_e8 = 0.0f;
         o->f_f0 = 0.0f;
+        o->f_f8 = 0.0f;
     } else {
         o->b_d8 = a->b114;
         if (o->b_d8 >= 3U) o->b_d8 = 0;

@@ -18,11 +18,8 @@ enum { FONT_COUNT = 1, RECORD_SIZE = 6 };
 static inline u8 *current(u8 *record) { return record; }
 
 extern "C" int func_004C2830(Obj *self, u16 *key, int limit, unsigned int *filter, Run **ret) {
-    /* `count` is declared before `i`: the two tie in global-alloc priority and the lower
-       pseudo number takes the lower saved register. */
     int count;
-    u8 i;
-    for (i = 0; i < FONT_COUNT; i++) {
+    for (u8 i = 0; i < FONT_COUNT; i++) {
         u16 name[16];
         u8 *p;
         u8 *end;

@@ -11,14 +11,10 @@ extern "C" void DynamicsConductor__getEachEntrantInfo_TypicalTT(Self *self, int 
     *a = 0;
     *b = entrant->value;
     Info *info = race->entries->items[index]->info;
-    if (info->active) {
-        if (!race->special || !info->special) {
-            *kind = 0;
-            if (DynamicsConductor__IsBSpecRace(self)) *kind = 1;
-            else if (self->mode == 4) *kind = 2;
-        } else {
-            *kind = 2;
-        }
+    if (info->active && (!race->special || !info->special)) {
+        *kind = 0;
+        if (DynamicsConductor__IsBSpecRace(self)) *kind = 1;
+        else if (self->mode == 4) *kind = 2;
     } else {
         *kind = 2;
     }

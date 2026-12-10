@@ -1,12 +1,7 @@
+extern "C" void func_005C1628(void *arg0);
 
-extern void func_005C1628(int, int);
-void func_004B3B58(int arg0, int arg1)
-{
-  arg1 = arg1 & 1;
- do { } while (0);
-  if (arg1)
-  {
-    func_005C1628(arg0, arg1);
-    return;
-  }
+extern "C" void func_004B3B58(void *arg0, int arg1) {
+    if (arg1 & 1) {
+        return func_005C1628(arg0);
+    }
 }

@@ -1,7 +1,6 @@
 /* Counts the peers by state; when one peer is selected and none is busy, notifies the selection and
  * sends each ready peer (state 3 or 4) a 2-byte command through func_00527488 (flags 0xF000).
- * The loop tests self->count directly (the hoisted load gives retail's copy), and the Packet keeps
- * size/count in memory so loop.c does not hoist the constants. */
+ * The loop tests self->count directly (the hoisted load gives retail's copy). */
 struct Item { int state; char pad4[0x18]; int pending; char pad20[0x24]; };
 struct Self;
 typedef void (*SelectFn)(int, int, int, int);
@@ -17,8 +16,8 @@ struct Packet {
     void add(void * const p, const int n) {
         entries[count].ptr=p;
         entries[count].size=n;
-        size = size+n;
-        count = count+1;
+        size += n;
+        count += 1;
     }
 };
 extern "C" int func_00525648(int,int) throw() __attribute__((const));

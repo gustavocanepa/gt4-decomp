@@ -18,13 +18,13 @@ static inline void construct(Str *s) {
     s->p = d;
 }
 extern "C" int func_0020E348(Obj *o, int n) {
-    volatile int tmp[4];
     Str *p = &o->other;
     construct(&o->name);
     o->line = 1;
     func_002F7390(&o->reader, n);
     construct(p);
-    new (&o->v) Vec;
+    Alloc al;
+    new (&o->v) Vec(al);
     o->a28 = 1;
     o->a20 = 0;
     o->a24 = 0;

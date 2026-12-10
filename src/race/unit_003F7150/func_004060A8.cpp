@@ -11,10 +11,9 @@
  *
  * What decides the code: the spring as a small local struct (force in memory at sp+0, the two
  * accessor pointers spilled beside it) built from both accessor results; the random term as an
- * inline lerp `(hi - lo) * r + lo`; the zero the force is cleared with declared late, so its
- * saved FPR ($f23) outranks the speed's ($f24); the clear in its own block, which keeps the
- * limit's 0.0 ($f20) above the accessor call. The nsa-nogcse profile keeps that zero in a
- * register for the force stores (swc1) instead of `sw $zero`.
+ * inline lerp `(hi - lo) * r + lo`; step() ends by clearing the consumed force. The
+ * nsa-nogcse profile keeps that zero in a register for the force stores (swc1) instead of
+ * `sw $zero`.
  */
 typedef unsigned int u32;
 typedef unsigned long u64;
@@ -53,6 +52,7 @@ struct Spring {
         force -= *vel * damping;
         *vel += force * dt;
         *pos += *vel * dt;
+        force = 0.0f;
     }
 };
 
@@ -76,12 +76,10 @@ extern "C" void func_004060A8(Obj *o, u32 *seed)
     f32 x = t * w + w;
     x *= func_0057D1F0(a);
     x -= func_0057D2B8(a) * 450.0f;
-    f32 zero = 0.0f;
     s.force += x;
     s.force += (0.5f - *s.pos) * 0.25f;
     if (v < 0x1.638e38p+0f) s.step(5.0f, o->dt);   /* 5 km/h */
     else s.step(1.0f, o->dt);
-    do { s.force = zero; } while (0);
 
     f32 lim = 0.0f;
     if (!(*func_00385D38(o->pose) < lim)) {

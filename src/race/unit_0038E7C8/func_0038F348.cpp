@@ -14,7 +14,7 @@ struct Self {
     Rec arr[7];
     char pad230[0x8];
     s32 flag;
-    char *volatile obj;
+    char *obj;
     f32 f240;
     f32 f244;
 };

@@ -15,7 +15,6 @@ extern s32 func_004B4BA8(void *arg0)
   s32 key;
   s32 count;
   s32 sum;
-  s32 new_var;
   s32 n;
   s8 b;
   temp = ((char *) arg0) + ((1 - ((struct func_004B4BA8_arg0 *) arg0)->unk858) * 0x41C);
@@ -24,13 +23,12 @@ extern s32 func_004B4BA8(void *arg0)
   sum = 0;
   if (count > 0)
   {
-    key = *((s32 *) e);
     n = count;
     do
     {
-      new_var = key;
+      key = *((s32 *) (temp + 0x20));
       p = e + 0x218;
-      if (new_var == 0)
+      if (key == 0)
       {
         b = *((s8 *) p);
         if (b == 6)
@@ -39,19 +37,19 @@ extern s32 func_004B4BA8(void *arg0)
         }
       }
       else
-        if (new_var == 1)
+        if (key == 1)
       {
         b = *((s8 *) p);
-        if ((b == 6) || (b == new_var))
+        if ((b == 6) || (b == 1))
         {
           sum += (*((s16 *) (p + 6))) - (*((s16 *) (p + 4)));
         }
       }
       else
-        if (new_var == 2)
+        if (key == 2)
       {
         b = *((s8 *) p);
-        if (((((b == 6) || (b == new_var)) || (b == 3)) || (b == 4)) || (b == 5))
+        if (((((b == 6) || (b == 2)) || (b == 3)) || (b == 4)) || (b == 5))
         {
           sum += (*((s16 *) (p + 6))) - (*((s16 *) (p + 4)));
         }

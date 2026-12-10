@@ -26,8 +26,7 @@ extern s32 func_00359538(void *);
 extern f32 func_00369510(struct func_00369510_arg0 *self, f32 *outFactor)
 {
   char *v = ((char *) self) + 0x104;
-  f32 new_var;
-  if (((new_var = *((f32 *) (v + 0x48C))) == 0.0f) || ((*((f32 *) (v + 0x514))) == 0.0f))
+  if ((*((f32 *) (v + 0x48C)) == 0.0f) || (*((f32 *) (v + 0x514)) == 0.0f))
   {
     *outFactor = 1.0f;
     return 0.0f;
@@ -43,12 +42,7 @@ extern f32 func_00369510(struct func_00369510_arg0 *self, f32 *outFactor)
   {
     meanF20 = -meanF20;
   }
-  f32 b;
-  f32 scaledMean = meanF20 * 0x1.89374Cp-7f;
-  f32 baseFactor = 0x1.333332p-2f;
   f32 sumF64 = wheelA->f64 + wheelB->f64;
-  f32 factor = scaledMean + baseFactor;
-  f32 result = sumF64 * 0x1.999998p-3f;
-  *outFactor = factor;
-  return result;
+  *outFactor = meanF20 * 0x1.89374Cp-7f + 0x1.333332p-2f;
+  return sumF64 * 0x1.999998p-3f;
 }

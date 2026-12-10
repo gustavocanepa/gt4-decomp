@@ -1,9 +1,10 @@
+/* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Initializes a race object for the id `baseId` (what kind of object is unknown): stores the id at +0xD8, clears three
  * fields, registers id+0x20 with the sub-object at +0x10 (func_004076E0, plus func_004078D0 with the global D_00622F4C + 0x13938
  * when the flag is set), reads two values back from it (func_00407BC0 / func_00407C40) and falls back to the sub-object's +0x44 and
  * the object's +0xA0 when they come back negative. If a value is stored at +0x00 it also allocates a 0x19C-byte node
  * (allocator named exception__structor_0 in the symbol table), constructs it, hooks callback func_003DCC28 and marks it with flags
- * 1 / 0 / 1 at +0x10 / +0x14 / +0x18. The volatile accesses only keep the compiler's store order. */
+ * 1 / 0 / 1 at +0x10 / +0x14 / +0x18. */
 #include "types.h"
 
 struct Obj {
@@ -73,11 +74,9 @@ extern "C" void func_003DCC50(Obj *self, s32 baseId, s32 extraFlag) {
         func_00474F38(node, self->f00, 0, self->f08);
         self->f04 = node;
         func_00475D78(node, func_003DCC28, self);
-        *(volatile s32 *)&((Node *)self->f04)->f10 = 1;
-        {
-            Node *nodeAgain = *(Node * volatile *)&self->f04;
-            nodeAgain->f18 = 1;
-            nodeAgain->f14 = 0;
-        }
+        ((Node *)self->f04)->f10 = 1;
+        Node *nodeAgain = (Node *)self->f04;
+        nodeAgain->f18 = 1;
+        nodeAgain->f14 = 0;
     }
 }

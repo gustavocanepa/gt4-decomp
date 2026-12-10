@@ -1,9 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* printf-style formatter: walks the format string with func_00493438, sends literal runs to the output callback, and
  * parses flags, width, precision (a '*' precision writes into the width, as in the original), the h/l/L size and the
- * conversion, fetching arguments with va_arg. Returns the total written or -1 on an output error. The float/skip
- * conversions are split into three identical cases that jump optimisation merges again; the extra back edges give
- * the format pointer the original's register priority. */
+ * conversion, fetching arguments with va_arg. Returns the total written or -1 on an output error. The float
+ * (E G e f g) and pointer/count (n p) conversions only consume their argument. */
 typedef unsigned long long u64;
 typedef long long s64;
 struct Ctx { char pad[0x74]; int esc; char pad2[0xA0 - 0x78]; int state; };
@@ -127,13 +126,13 @@ extern "C" int func_00493C70(Ctx *ctx, OutFn out, char *dst, const unsigned char
             break;
         case 'E': case 'G':
             __builtin_va_arg(ap, u64);
-            continue;
+            break;
         case 'e': case 'f': case 'g':
             __builtin_va_arg(ap, u64);
-            continue;
+            break;
         case 'n': case 'p':
             __builtin_va_arg(ap, u64);
-            continue;
+            break;
         default:
             fmt = start;
             break;

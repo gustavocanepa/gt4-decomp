@@ -11,7 +11,6 @@ extern "C" int func_004F0D48(S *);
 extern "C" void func_00500DA0();
 extern "C" int func_00505F98(Request *, void (*)(), int);
 extern volatile int D_0085147C[1];
-static inline volatile int *reset() { volatile int *p = D_0085147C; (void)(*p = 0); return p; }
 extern "C" void func_00500CB8(S *s, Arg *arg) {
     int status = -999;
     Request request;
@@ -22,9 +21,9 @@ extern "C" void func_00500CB8(S *s, Arg *arg) {
             request.value = s->field;
             r = func_00505F98(&request, func_00500DA0, arg->value8);
             if (r == 0) {
-                volatile int *done = reset();
+                D_0085147C[0] = 0;
                 for (;;) {
-                    if (*done != 0) return;
+                    if (D_0085147C[0] != 0) return;
                     func_004FB548(s);
                     if (func_004F0D48(s) != 1) return;
                 }

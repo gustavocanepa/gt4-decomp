@@ -21,7 +21,8 @@ extern "C" void func_00405C68(W *w, int trigger, unsigned int *seed) {
         float *p = func_003864B8(w->a8);
         *p = randomRange(seed, 0.5f, 1.0f);
     }
-    if (func_00385948(w->a0) == 0.0f) {
+    if (func_00385948(w->a0) != 0.0f) speed = 10.0f;
+    else {
         if (trigger) {
             float *out = func_003864B8(w->a8);
             float *p = func_003864B8(w->a8);
@@ -31,7 +32,7 @@ extern "C" void func_00405C68(W *w, int trigger, unsigned int *seed) {
         float *p = func_003864B8(w->a8);
         *p += randomRange(seed, 0.05f, 0.25f)*w->dt;
         if (*func_003864B8(w->a8) > 1.0f) speed = 10.0f;
-    } else speed = 10.0f;
+    }
     if (speed > 0.0f) {
         if (*func_003864B8(w->a8) > 0.0f) {
             *func_00385D28(w->a0) += speed*w->dt;

@@ -2409,3 +2409,7 @@ tools/alloc_table.py:
   the objects' real sizes, so small handles keep a later branch's argument array in the first
   freed region, as retail does.
 
+
+## 55. Trick audit 2026-12-10: what the "steering constructs" really were
+
+Of 144 files flagged, 66 were replaced by clean source that matches the same bytes. Recurring causes (look here before reaching for a barrier or a volatile): (1) deleting-destructor tails are `void f(void *p, int flag) { if (flag & 1) return func_005C1628(p); }` with a ONE-argument callee prototype (the old `arg1 &= 1; do{}while(0)` form was a mis-modelled two-argument call); (2) `volatile` locals that only forced a reload vanish with `/* compiler: ee-gcc2.96-no-strict-aliasing */` and plain pointers; (3) a `volatile long long` copy is a by-value 64-bit struct argument; (4) a reserved `volatile int tmp[4]` is a real local object passed to a constructor; (5) `new_var` aliases and seed copies are ordinary repeated statements, a plain loop, or reading the value inside the loop body; (6) a pair of single-instruction asm statements can be a header macro (`ExitHandler()` in ee_kernel.h); (7) `const f32 &` parameters make the compiler spill values by itself. About 70 functions still depend on a barrier or volatile; they stay listed in build/auto/trick_audit_report.md until cleaned.

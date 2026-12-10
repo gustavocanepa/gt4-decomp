@@ -51,10 +51,11 @@ extern "C" int func_0026F9E0(Obj *o,Vector *v,Widget *w,float x,float y,int inde
  Rect p=func_00267F70(w);p.translate(x,y);
  Rect q=func_00268228(w);q.translate(x,y);
  Rect clip(0.0f,0.0f,0.0f,0.0f);
- if(func_0026F7E8(o,&clip)) {
+ if(!func_0026F7E8(o,&clip)) result=1;
+ else {
  r=r.intersect(clip);p=p.intersect(clip);q=q.intersect(clip);
  if(r.z-r.x>0.0f && r.w-r.y>0.0f) result=1;
- } else result=1;
+ }
  if(result) {
  func_0026F790(o,&p,&q);
  push(v,Elem(w,o->depth,p,q));

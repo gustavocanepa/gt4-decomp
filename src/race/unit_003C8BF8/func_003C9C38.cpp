@@ -3,10 +3,9 @@ struct Point { float x, y; };
 struct Skip { char pad[0x10]; int polygon, edge; };
 extern "C" int func_003C9C38(int *arg0, int arg1, Point *arg2, Skip *arg3) {
     int n = arg0[0];
-    Point *p, *q, *hi;
+    Point *p, *q, *lo, *hi;
     int i;
     int inside;
-    float *new_var;
     q = (Point *)((char *)arg0 + 4);
     i = 0;
     inside = 0;
@@ -14,12 +13,11 @@ extern "C" int func_003C9C38(int *arg0, int arg1, Point *arg2, Skip *arg3) {
     if (n > 0) {
         do {
             if (arg1 != arg3->polygon || i != arg3->edge) {
-                if ((*(new_var = &p->y)) != q->y) {
-                    hi = q;
-                    if (!(p->y < q->y)) { hi = p; p = q; }
-                    if (p->y <= arg2->y) {
+                if (p->y != q->y) {
+                    if (p->y < q->y) { lo = p; hi = q; } else { lo = q; hi = p; }
+                    if (lo->y <= arg2->y) {
                         if (arg2->y < hi->y) {
-                            float cr = ((arg2->x - p->x) * (hi->y - p->y)) - ((arg2->y - p->y) * (hi->x - p->x));
+                            float cr = ((arg2->x - lo->x) * (hi->y - lo->y)) - ((arg2->y - lo->y) * (hi->x - lo->x));
                             if (0.0f < cr) inside ^= 1;
                         }
                     }
