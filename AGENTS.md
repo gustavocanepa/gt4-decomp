@@ -110,6 +110,11 @@ repository root. Other workers run in parallel on other functions; they never to
 - Script loops of `try` runs or brute-force permutations. Every command must end on its own: no
   command that waits on input, no background jobs.
 - Prefer the natural source form; do not wrap code in `do { } while (0)` to move an instruction.
+- The goal is the code the original programmers wrote, never a recompilable approximation. No construct whose only
+  purpose is to steer scheduling or register allocation: no `do { } while (0)` barriers, duplicated if/else arms,
+  uninitialized or dead variables, reused variables that split one address computation, duplicate labels, volatile
+  added to move a load, or asm that only adds references. If a function only matches with such a construct, it does
+  not match: leave it as a near miss with the reason, do not commit it to `src/`.
 
 ### Report
 
