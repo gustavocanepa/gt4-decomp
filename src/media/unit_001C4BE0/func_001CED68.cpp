@@ -15,7 +15,7 @@ struct Elem { char p[0x178]; };
 extern char D_00688280[];
 extern "C" void func_0043A408(void *, s32);
 extern "C" void *func_0043DC20(void *);
-extern "C" void func_00444210(void *, int);
+extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, int);
 struct Obj {
     void *vt;
     int pad;
@@ -26,7 +26,7 @@ struct Obj {
         if (arr != 0) {
             Elem *e = arr + 3;
             if (arr != e) {
-                do { e--; func_00444210(e, 2); } while (arr != e);
+                do { e--; SPEC_DATABASE__CarEquipments__setVariationOrder(e, 2); } while (arr != e);
             }
         }
         func_0043A408(this, 0);
