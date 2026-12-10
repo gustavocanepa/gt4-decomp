@@ -36,11 +36,18 @@ public:
     void destroy(T *p) { p->~T(); }
 };
 
-union Tm { long long v; double d; };
 extern char D_006950D8[];
-struct Self { char pad0[0x78]; char name[0x20]; };
+/* a 64-bit stamp returned in a register by the owner (func_001CD840); bits 32..48 name the file */
+struct Stamp {
+    long long v;
+    int id() const { return (int)(v >> 32) & 0x1FFFF; }
+};
+struct Self {
+    char pad0[0x78];
+    char name[0x20];
+    Stamp stamp() __asm__("func_001CD840");
+};
 struct Src { char pad0[0xF8]; vector<u8, PlainAlloc<u8> > v; };
-extern "C" long long func_001CD840(void);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" s32 func_001CF400(Self *, void *);
 extern "C" s32 func_001D0678(Self *, Src *);
@@ -49,11 +56,8 @@ extern "C" void func_001D4D10(u8 *, s32, s32, s32, float, float);
 extern "C" s32 func_001CCEC8(Self *, void *, u8 *, s32, s32);
 
 extern "C" s32 func_001D0698(Self *self, void *arg1, Src *src, s32 arg3) {
-    long long t = func_001CD840();
-    volatile long long keep;
-    keep = t;
-    int hi = (int)(t >> 32) & 0x1FFFF;
-    func_0057DA20(self->name, D_006950D8, hi);
+    Stamp t = self->stamp();
+    func_0057DA20(self->name, D_006950D8, t.id());
     if (!func_001CF400(self, arg1)) return 1;
     vector<u8, PlainAlloc<u8> > v((size_t)func_001D0678(self, src));
     u8 *p = v.begin();

@@ -1,12 +1,9 @@
+/* The out-of-line destructor of a class with nothing to destroy: gcc 2.96 emits only the
+   deleting part (`if (__in_chrg & 1) func_005C1628(this)`). The class name is not known. */
+struct Object {
+    ~Object();
+};
 
-extern void func_005C1628(int, int);
-void func_0043A108(int arg0, int arg1)
+Object::~Object()
 {
-  arg1 = arg1 & 1;
- do { } while (0);
-  if (arg1)
-  {
-    func_005C1628(arg0, arg1);
-    return;
-  }
 }

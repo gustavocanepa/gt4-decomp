@@ -1,60 +1,92 @@
-#include "types.h"
+/* compiler: ee-gcc2.96-stl */
+#include <stl_algobase.h>
+#include <stl_alloc.h>
+#include <stl_construct.h>
+#include <stl_uninitialized.h>
+#include <stl_vector.h>
 
-struct Rep {
-    s32 len;
-    s32 cap;
-    s32 ref;
-    s32 sel;
-};
+/* Destructor of a reader object (class name unknown): runs clear() (func_0020E640), then the
+   members in reverse order: the SGI STL vector with the game's allocator (its _Vector_base
+   deallocation is the stack store of _M_start), a basic_string, a member with an out-of-line
+   destructor and the first basic_string; deleting when __in_chrg & 1. */
+typedef unsigned int u32;
 
-struct Str {
-    char *p;
-    char pad[0xC];
-};
-
-struct S00659988 {
+struct TypeInfo {
     const char *name;
 };
 
-extern "C" void func_0020E640(void *);
-extern "C" void func_002F6748(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C1100(void);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" TypeInfo *func_005C1100(void);
+extern "C" TypeInfo *func_005C11A8(void);
+extern "C" void *func_00326750(int size, int align, const char *name);
+extern "C" void func_00326798(void *p, int size, int align, const char *name);
 extern "C" void func_005C1628(void *) throw();
 
-static inline void str_release(Str *s) {
-    Rep *q = (Rep *)(s->p - 0x10);
-    if (--q->ref == 0) {
-        s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+template <class T> struct TypeTag;
+
+template <class T>
+class GameAlloc {
+public:
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef T *pointer;
+    typedef const T *const_pointer;
+    typedef T &reference;
+    typedef const T &const_reference;
+    typedef T value_type;
+    template <class U> struct rebind { typedef GameAlloc<U> other; };
+    GameAlloc() throw() {}
+    GameAlloc(const GameAlloc &) throw() {}
+    template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
+    ~GameAlloc() throw() {}
+    T *allocate(size_type n, const void * = 0) {
+        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
-}
-
-extern "C" void func_0020E430(void *arg0, s32 arg1) {
-    char *o = (char *)arg0;
-    volatile s32 tmp[4];
-    char *v1;
-    char *begin;
-    s32 n;
-
-    func_0020E640(arg0);
-
-    v1 = o + 0x10;
-    begin = *(char **)(v1 + 0x4);
-    n = (*(s32 *)(v1 + 0xC) - (s32)begin) >> 2;
-    *(volatile s32 *)&tmp[0] = (s32)begin;
-    if (begin != 0) {
-        func_00326798(begin, n << 2, 4, func_005C1100()->name);
+    void deallocate(T *p, size_type n) {
+        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
+    size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
+    void construct(T *p, const T &v) { new (p) T(v); }
+    void destroy(T *p) { p->~T(); }
+};
 
-    str_release((Str *)(o + 0xC));
-
-    func_002F6748(o + 8, 2);
-
-    str_release((Str *)o);
-
-    if (arg1 & 1) {
-        func_005C1628(arg0);
+struct Rep {
+    u32 len;
+    u32 res;
+    u32 ref;
+    u32 selfish;
+    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    void release() {
+        if (--ref == 0)
+            operator delete(this, sizeof(Rep) + res);
     }
+};
+
+struct String {
+    char *dat;
+    Rep *rep() const { return (Rep *)dat - 1; }
+    ~String() { rep()->release(); }
+};
+
+struct Member {
+    int f0;
+    ~Member() __asm__("func_002F6748");
+};
+
+struct Item;
+template <> struct TypeTag<Item *> { static void *tf() { return func_005C1100(); } };
+
+struct Reader {
+    String name;
+    int f4;
+    Member member;
+    String text;
+    vector<Item *, GameAlloc<Item *> > items;
+    ~Reader();
+    void clear() __asm__("func_0020E640");
+    static void operator delete(void *p) { func_005C1628(p); }
+};
+
+Reader::~Reader()
+{
+    clear();
 }

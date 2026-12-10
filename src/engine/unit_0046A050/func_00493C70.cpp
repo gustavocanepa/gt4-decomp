@@ -124,14 +124,14 @@ extern "C" int func_00493C70(Ctx *ctx, OutFn out, char *dst, const unsigned char
         case 's':
             if (func_00493468(out, &dst, ctx, flags, width, prec, __builtin_va_arg(ap, const char *)) < 0) return -1;
             break;
-        case 'E': case 'G':
-            __builtin_va_arg(ap, u64);
+        case 'E': case 'G': case 'e': case 'f': case 'g':
+            __builtin_va_arg(ap, double);
             break;
-        case 'e': case 'f': case 'g':
-            __builtin_va_arg(ap, u64);
+        case 'n':
+            __builtin_va_arg(ap, int *);
             break;
-        case 'n': case 'p':
-            __builtin_va_arg(ap, u64);
+        case 'p':
+            __builtin_va_arg(ap, void *);
             break;
         default:
             fmt = start;

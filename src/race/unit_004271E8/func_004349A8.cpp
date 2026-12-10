@@ -1,4 +1,14 @@
-/* compiler: ee-gcc2.96-no-strict-aliasing */
+/* compiler: ee-gcc2.96-stl */
+#include <stl_algobase.h>
+#include <stl_alloc.h>
+#include <stl_construct.h>
+#include <stl_uninitialized.h>
+#include <stl_vector.h>
+#include <stl_function.h>
+#include <stl_numeric.h>
+#include <stl_tempbuf.h>
+#include <stl_heap.h>
+#include <stl_algo.h>
 struct G { char pad[0x39DF8]; int v0,v1; }; extern G *D_00622F4C;
 struct Self { char pad[0x64]; int idx,seed; };
 extern char D_006614F8[], D_00661A70[], D_00660CD8[];
@@ -9,15 +19,43 @@ extern "C" int func_001D1228(void *,int);
 extern "C" int func_001D1038(void *,void *,int,int);
 extern "C" int func_001D1340(void *,int,void *);
 extern "C" void free(void *) throw();
-extern "C" int *func_00575E60(int,int);
+extern "C" void *func_00575E60(int,int);
 extern "C" void func_00579420(void *,int);
-extern "C" int *func_005E7668(int *,int,int *);
-extern "C" void func_00601288(int *,int *,int);
-extern "C" void func_006012C0(int *,int *,void *);
+extern "C" float func_00579548(void *);
+
+template <class T>
+class GameAlloc {
+public:
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef T *pointer;
+    typedef const T *const_pointer;
+    typedef T &reference;
+    typedef const T &const_reference;
+    typedef T value_type;
+    template <class U> struct rebind { typedef GameAlloc<U> other; };
+    GameAlloc() throw() {}
+    GameAlloc(const GameAlloc &) throw() {}
+    template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
+    ~GameAlloc() throw() {}
+    T *allocate(size_type n, const void * = 0) {
+        return n != 0 ? (T *)func_00575E60(0x10, n * sizeof(T)) : 0;
+    }
+    void deallocate(T *p, size_type n) { free(p); }
+    size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
+    void construct(T *p, const T &v) { new (p) T(v); }
+    void destroy(T *p) { p->~T(); }
+};
+
+/* random number functor for random_shuffle over the race's random generator */
+struct RandGen {
+    void *state;
+    RandGen(void *s) : state(s) {}
+    int operator()(int n) { return (int)(func_00579548(state) * n); }
+};
 struct Context { char *vt; char pad[12]; char table[0xC80]; int count; char tail[12]; ~Context(){vt=D_00660CD8;} };
 struct Reader { char pad[0x4c]; char *vt; void *p; char tail[12]; };
 struct Rng {char data[0x9d0];};
-struct Vec { int pad; int *b,*e,*c; char tail[16]; };
 extern "C" int func_004349A8(Self *self,void *out) {
  Context ctx;
  char *basevt=D_006614F8;
@@ -40,25 +78,11 @@ extern "C" int func_004349A8(Self *self,void *out) {
  if(D_00622F4C->v1==1) {
   Rng rng;
   func_00579420(&rng,self->seed);
-  int n=ctx.count;
-  Vec vec; Vec *v=&vec;
-  v->b=0;v->e=0;v->c=0;
-  int *p; int bytes;
-  if(n) {bytes=n*4;p=func_00575E60(16,bytes);}else{p=0;bytes=0;}
-  v->b=p;v->e=p;v->c=(int*)((char*)p+bytes);
-  union Tmp {int *p;Rng *rng;} tmp;
- int *volatile oldslot;
- int z;
-  tmp.p=p;
-  z=0;
-  v->e=func_005E7668(p,n,&z);
-  func_00601288(vec.b,vec.e,0);
-  Tmp *pt=&tmp;pt->rng=&rng;
-  func_006012C0(vec.b,vec.e,pt);
-  int *entry=vec.b+i;
-  i=*entry;
-  int *old=vec.b;oldslot=old;
-  if(old) free(old);
+  vector<int, GameAlloc<int> > order(ctx.count);
+  iota(order.begin(),order.end(),0);
+  RandGen gen(&rng);
+  random_shuffle(order.begin(),order.end(),gen);
+  i=order[i];
  }
  int ok=func_001D1340(table,i,out);
  int result=ctx.count;

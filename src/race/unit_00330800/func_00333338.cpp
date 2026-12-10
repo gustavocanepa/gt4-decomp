@@ -1,69 +1,57 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef int s32; typedef signed char s8; typedef unsigned char u8;
-#define M2C_FIELD(p,t,o) (*(t)((char *)(p)+(o)))
-extern "C" void func_00333338(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s8 arg6) {
-    volatile s8 sp0;
-    s32 stride=arg1*arg2;
-    s32 temp_t2;
-    s32 temp_t2_2;
-    s32 temp_v0_2;
-    s32 var_t0;
-    s32 var_t1;
-    s32 var_t3;
-    s32 var_v1;
-    s32 var_v1_2;
-    u8 *var_a6;
-    u8 *var_a6_2;
-    u8 *var_a7;
-    u8 *var_a7_2;
-    u8 *base;
-    u8 temp_v0;
-    u8 temp_v0_3;
+/* Transposes a width x rows x depth byte image through the block buffer of `work` in column
+   strips of at most `strip` bytes: each strip is gathered column by column into the buffer and
+   scattered back row-major. The element copy is a functor passed by value (its operator() makes
+   the parameter addressable: the byte stored to the stack at entry). */
+typedef int s32; typedef unsigned char u8;
+struct Work { s32 f0; u8 *buffer; };
+struct Copy {
+    void operator()(u8 &dst, const u8 &src) const { dst = src; }
+};
+extern "C" void func_00333338(u8 *image, s32 width, s32 rows, s32 depth, s32 strip, Work *work, Copy copy) {
+    s32 stride = width * rows;
+    s32 x;
+    if (width < strip) strip = width;
 
-    sp0 = arg6;
-    if (arg1 < arg4) arg4=arg1;
-
-    var_t3 = 0;
-    if (arg1 > 0) {
+    x = 0;
+    if (width > 0) {
         do {
-            temp_t2 = arg1 - var_t3;
-            base = M2C_FIELD(arg5, u8 **, 4);
-            temp_t2_2 = (arg4 < temp_t2) ? arg4 : temp_t2;
-            var_a7 = base;
-            if (arg2 > 0) {
-                var_t1 = var_t3;
-                var_t0 = arg2;
+            s32 left = width - x;
+            u8 *base = work->buffer;
+            s32 step = (strip < left) ? strip : left;
+            u8 *dst = base;
+            if (rows > 0) {
+                s32 column = x;
+                s32 row = rows;
                 do {
-                    var_a6 = arg0 + var_t1;
-                    if (arg3 > 0) {
-                        var_v1 = arg3;
+                    u8 *src = image + column;
+                    if (depth > 0) {
+                        s32 k = depth;
                         do {
-                            temp_v0 = *var_a6;
-                            var_a6 += stride;
-                            var_v1 -= 1;
-                            *var_a7 = temp_v0;
-                            var_a7 += temp_t2_2;
-                        } while (var_v1 != 0);
+                            copy(*dst, *src);
+                            src += stride;
+                            k -= 1;
+                            dst += step;
+                        } while (k != 0);
                     }
-                    var_t0 -= 1;
-                    var_t1 += arg1;
-                } while (var_t0 != 0);
-                base=M2C_FIELD(arg5,u8 **,4);
+                    row -= 1;
+                    column += width;
+                } while (row != 0);
+                base = work->buffer;
             }
-            temp_v0_2 = arg2 * arg3;
-            var_a7_2 = base;
-            var_a6_2 = arg0 + var_t3;
-            if (temp_v0_2 > 0) {
-                var_v1_2 = temp_v0_2;
+            s32 count = rows * depth;
+            u8 *from = base;
+            u8 *to = image + x;
+            if (count > 0) {
+                s32 k = count;
                 do {
-                    temp_v0_3 = *var_a7_2;
-                    var_a7_2 += temp_t2_2;
-                    var_v1_2 -= 1;
-                    *var_a6_2 = temp_v0_3;
-                    var_a6_2 += arg1;
-                } while (var_v1_2 != 0);
+                    copy(*to, *from);
+                    from += step;
+                    k -= 1;
+                    to += width;
+                } while (k != 0);
             }
-            var_t3 += arg4;
-        } while (var_t3 < arg1);
+            x += strip;
+        } while (x < width);
     }
 }
