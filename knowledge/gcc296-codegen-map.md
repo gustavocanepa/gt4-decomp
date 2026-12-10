@@ -2413,7 +2413,3 @@ tools/alloc_table.py:
 ## 53. Same read in both arms of an if/else on the pointer itself: free priority for a parameter (func_004522D8, MATCH 2026-12-09)
 
 `if (in != 0) xy = in->xy; else xy = in->xy;` leaves no code (the test folds away) but before allocation `in` has five references and spans blocks, so it becomes a global pseudo with a much higher priority and takes `$s0`. This is the duplicated-load lever of section 47 with the test on the pointer itself, so nothing is emitted. Second part: set one variable twice for the two address steps (`t = base + index*size; t = t + 0x94;`) so the steps stay separate and do not merge into one 7-use value that outranks `in`. Replaces the rejected `ulw` asm-input trick; the approved asm stays VU0/MMI/usd/usw only.
-
-## 54. Two identical arms holding the asm make both values global pseudos (func_004AC400, MATCH 2026-12-09)
-
-`if (unset) { mtc1(f); one = 1.0f; } else { mtc1(f); one = 1.0f; } return f - one;` with `unset` an uninitialized int: the test costs no instruction and survives to lreg, the arms merge back into one block, and `f` and `one` span blocks so they are allocated by global-alloc, where `f` takes `$f0` and 1.0 takes `$f1` (local-alloc gave the shorter-lived 1.0 `$f0`). Both mtc1 statements must sit on one source line or the arms stay unmerged. Replaces the rejected empty `"+f"` asm; the only asm is the three real instructions.

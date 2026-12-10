@@ -273,6 +273,7 @@
 004a7aa8 VU0 helper library (hand asm): $t0/$t1, bnel, branch into the middle
 004ac260 VU0 sine/cosine (hand asm): $t0-$t9 by hand, cvt.w.s as a raw word, one routine with 004ac334
 004ac334 VU0 sine/cosine (hand asm): second entry of the routine at 004ac260, branches across the boundary
+004ac400 VU0 random float (hand asm): vrnext.x, qmfc2.ni into $8, mtc1 by hand; no source form gives retail $f0/$f1 without an allocation-steering asm (about 80 variants and 11 profiles tried 2026-12-09)
 00539688 hand assembly: accumulates in $at, reads $t4-$t7 (o3 and o5)
 00563e10 hand-written assembly (trapping addi, pref of a zeroed register, empty delay slots)
 0058a280 SDK hand assembly: one routine of 8 entries 0058a280-0058acb0 joined by j/branches into each other's middle, loads into $zero
