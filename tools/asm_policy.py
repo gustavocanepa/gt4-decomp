@@ -22,6 +22,10 @@ The functions in config/asm_vu0.txt are VU0 vector code. In those only, VU0/COP2
 MMI instructions and `usd`/`usw` (one per statement, written as named macros, everything else in C)
 do not count towards MAX_ASM. The project owner approved that list too.
 
+The functions in config/asm_gp128.txt may call the named one-instruction GP preservation
+helpers in ee_kernel.h. The owner approved these two ERX addresses in discussion #100.
+No raw GP por assembly or other instruction exemption is added.
+
     asm_policy.py FILE...    print the violations; exit 1 if any
 """
 import os
@@ -39,6 +43,7 @@ ASM_BLOCK = re.compile(r'\b(?:__asm__|asm)\s*(?:volatile|__volatile__)?\s*\(\s*(
 FILE_SCOPE = re.compile(r'^(?:__asm__|asm)\s*\(', re.M)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _grandfathered = None
+GP128_HELPERS = re.compile(r"\b(?:ReadGp128|WriteGpPointer|RestoreGp128)\b")
 UNALIGNED_STORES = {"usd", "usw"}
 VECTOR = re.compile(r"(?:v[a-z0-9]+|qmfc2|qmtc2|lqc2|sqc2|cfc2|ctc2|usd|usw|"
                     r"p(?:cpy|ext|pac|add|sub|and|or|xor|nor|sll|srl|sra|max|min|rot|ex[ec]|inte|cgt|ceq|mfhl|mult|madd)"
@@ -92,6 +97,8 @@ def violations(src, addr=None):
     if fakematch(src):
         out.append("register variable pinned to a machine register (register ... asm(\"$n\")); "
                    "the original code did not choose its registers by hand")
+    if GP128_HELPERS.search(src) and addr not in address_list("asm_gp128.txt"):
+        out.append("ERX GP preservation helpers restricted to config/asm_gp128.txt")
     count = 0
     exempt = INTRINSICS
     if addr is not None and addr in address_list("asm_unaligned.txt"):
@@ -103,6 +110,8 @@ def violations(src, addr=None):
         if len(insns) > 1 and [s.strip() for s in insns] != ["sync", "ei"]:
             out.append(f"inline block of {len(insns)} instructions")
         first = text.strip().split()[0].lower() if text.strip() else ""
+        if first == "por" and re.search(r"\$(?:gp|28)\b", text, re.I):
+            out.append("full-width GP por must use the approved named helpers")
         if first not in exempt and not (vector and VECTOR.match(first)):
             count += 1
     if count > MAX_ASM and (addr is None or addr not in grandfathered()):
@@ -133,7 +142,7 @@ if __name__ == "__main__":
     for path in sys.argv[1:]:
         text = open(path, encoding="utf-8").read()
         v = violations(text, addr=-1)
-        if v and any("inline asm statements" in x for x in v):
+        if v and any("inline asm statements" in x or "ERX GP preservation helpers" in x for x in v):
             v = violations(text, addr=address_of(path))
         if v:
             bad += 1

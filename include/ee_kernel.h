@@ -28,4 +28,27 @@ static __inline__ void *SetGp(void *gp)
     return old;
 }
 
+typedef unsigned int Gp128 __attribute__((mode(TI)));
+
+/* Full-width ERX module callback GP preservation (discussion #100).
+ * The original Sony helper spelling is unverified. The saved GP is an ordinary
+ * compiler-allocated TI value; the pointer install does not read the old GP.
+ * These single-instruction helpers are scoped to config/asm_gp128.txt. */
+static __inline__ Gp128 ReadGp128(void)
+{
+    Gp128 gp;
+    __asm__ volatile("por %0, $0, $28" : "=r"(gp) : : "memory");
+    return gp;
+}
+
+static __inline__ void WriteGpPointer(void *gp)
+{
+    __asm__ volatile("move $gp, %0" : : "r"(gp) : "memory");
+}
+
+static __inline__ void RestoreGp128(Gp128 gp)
+{
+    __asm__ volatile("por $28, $0, %0" : : "r"(gp) : "memory");
+}
+
 #endif
