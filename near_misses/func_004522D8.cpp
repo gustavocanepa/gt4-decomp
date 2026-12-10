@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
+/* NOT MATCHING: 13 of 54 instructions differ. Not part of the build. */
 typedef unsigned long u64;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -42,22 +43,13 @@ extern "C" float func_004522D8(Owner *self, Vec3In *in, int index) {
     float x;
     u128 q;
     u64 lo;
-    u64 xy;
     u32 hi;
-    /* One variable for both address steps (element base, then the tracks offset): as two
-       pseudos the base takes $v0 and the offset add is no longer done in place. */
-    Track *t = (Track *)((char *)self + index * sizeof(Track));
+    Track *t = &self->tracks[index];
     float dx, dy;
 
-    t = (Track *)((char *)t + 0x94);
     func_0049E3E0();
     VU_NOP();
-    /* Contrived: the same read in both arms. The compiler merges the arms and drops the test
-       after register allocation, so no code is added, but until then `in` has two more
-       references and spans blocks, which ranks it above the track pointer ($s0 / $s1 as in
-       the original). Written once, the two registers come out swapped. */
-    if (in != 0) xy = in->xy; else xy = in->xy;
-    VU_PCPYLD(q, in->z, xy);
+    VU_PCPYLD(q, in->z, in->xy);
     VU_QMTC2_VF1(q);
     VU_MULAX_24_1();
     VU_MADDAY_25_1();
