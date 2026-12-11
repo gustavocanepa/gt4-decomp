@@ -1161,3 +1161,19 @@ link on 28c376d691bf98f093e2a17ef92cc5d972342f8a with the source and caller
 prototype corrections reproduces both original text and data. This is a
 verified source representation and compiler mechanism, not proof of the
 original variable names or statement spelling.
+
+
+### MPEG reference gather: nested statement macros (func_00569938)
+
+With the stock EE-GCC 2.96 profile, the initial C++ gather reconstruction
+was 18/352 instructions off: nine count-up loops put the exit comparison
+before the destination cursor update. Native RTL dumps locate the difference
+in sched1, before delay-slot filling. A reusable statement macro for a complete
+row-copy operation (sample-copy groups followed by the row and cursor updates)
+reproduces the retail order. The adjacent func_00569EB8 uses a comparable
+COPY64 statement macro. Removing the inner sample groups gives 81/352
+differences; separate chroma transfer temporaries give 77/352 differences.
+A shared row-scoped transfer temporary with both grouping levels gives MATCH
+(352 instructions). The loop-note effect explains the tested reconstruction,
+not necessarily the original source spelling. This is not a standalone
+single-iteration wrapper around cursor increments.
