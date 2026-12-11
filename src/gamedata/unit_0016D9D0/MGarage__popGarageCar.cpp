@@ -20,7 +20,8 @@ extern "C" void func_001792D8(void *,void *);
 extern "C" void func_00179280(void *,int);
 extern "C" void func_001CDA10(void *);
 extern "C" int func_001CC528(void *,void *);
-extern "C" int func_001CEEC0(void *,void *,void *,void *,int);
+struct Result { int value; };
+extern "C" Result func_001CEEC0(void *,void *,void *,void *,int);
 extern "C" void func_001CC060(void *,int);
 extern "C" const char *GT4MC__getFileResultString(int);
 extern "C" char *func_005C2560(Rep *);
@@ -63,7 +64,7 @@ extern "C" void MGarage__popGarageCar(void **out,void *arg1,int argc,void **args
  result=3;
  func_001CDA10(sp.ctx);
  if(func_001CC528(sp.ctx,*(void **)((char *)sp.h[0]+0x1c)))
- result=func_001CEEC0(sp.ctx,*(void **)((char *)sp.h[0]+0x1c),garage,car,id);
+ result=func_001CEEC0(sp.ctx,*(void **)((char *)sp.h[0]+0x1c),garage,car,id).value;
  sp.vt=D_006614F8;
  func_001CC060(sp.ctx,0);
  func_00179280(sp.h,2);
