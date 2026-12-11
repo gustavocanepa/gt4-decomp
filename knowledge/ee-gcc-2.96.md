@@ -27,6 +27,11 @@ shows X, write Y. "(probe)" marks rules re-checked by compiling the C++ shown wi
   source construct to imitate.
 
 ## Register allocation and temporaries
+
+See [Loop-carried copies (LIMELIGHT)](ee-gcc-2.96-limelight.md) for native probes
+of cross-block copy propagation, independent CSE2/combine substitution,
+and late copies from non-replaceable induction variables.
+
 - Register allocation and instruction order follow statement order: if only a few instructions
   differ, try reordering statements, introducing or removing a temporary, a pointer variable for a
   sub-struct, an inline helper, a different loop form, or signed/unsigned types.
