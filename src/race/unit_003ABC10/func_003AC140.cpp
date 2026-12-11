@@ -7,15 +7,15 @@ struct V16 { f32 a, b, c, d; };
 
 extern "C" int func_00499728(Obj *);
 extern "C" void func_0049CC48(void *);
-extern "C" void func_0049FD50(s32, void *, void *, s32, s32, s32);
-extern "C" void *func_004A5B70(s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, void *, s32, s32, s32);
+extern "C" void *pglAllocatePacket(s32);
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D2B8(f32) throw();
 
 extern "C" void func_003AC140(s32 unused, Obj *obj, s32 n, f32 cx, f32 cy, f32 r0, f32 r1, f32 a0, f32 a1) {
     s32 cnt = n * 2 + 2;
     s32 q = (cnt * 3 + 3) / 4;
-    V24 *p = (V24 *)func_004A5B70(q + (cnt * 2 + 3) / 4);
+    V24 *p = (V24 *)pglAllocatePacket(q + (cnt * 2 + 3) / 4);
     V16 *t = (V16 *)((char *)p + q * 16);
     V24 *pv = p;
     V16 *tv = t;
@@ -52,5 +52,5 @@ extern "C" void func_003AC140(s32 unused, Obj *obj, s32 n, f32 cx, f32 cy, f32 r
     }
     func_00499728(obj);
     func_0049CC48(obj->p18);
-    func_0049FD50(cnt, p, t, 0, 0, 0);
+    pgluTriangleStrip3fv(cnt, p, t, 0, 0, 0);
 }

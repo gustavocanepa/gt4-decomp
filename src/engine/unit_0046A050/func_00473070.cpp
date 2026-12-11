@@ -9,7 +9,7 @@ struct Obj {
 };
 extern "C" void func_00473000(Obj *, int, Vec2 *, int, int) throw();
 extern "C" void func_00473638(Obj *);
-extern "C" Vec2 *func_004A5B70(int);
+extern "C" Vec2 *pglAllocatePacket(int);
 
 static inline f32 sqrtf_(f32 x)
 {
@@ -24,7 +24,7 @@ extern "C" void func_00473070(Obj *o, Vec2 *src, int count, int closed, f32 widt
         return;
     if (o->ready == 0)
         func_00473638(o);
-    Vec2 *base = func_004A5B70((count * 16 + 31) >> 4);
+    Vec2 *base = pglAllocatePacket((count * 16 + 31) >> 4);
     Vec2 *in = src;
     f32 x0 = in[0].x, y0 = in[0].y;
     f32 x = in[1].x, y = in[1].y;

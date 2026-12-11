@@ -3,7 +3,7 @@ struct Entry {short delta,index; int (*fn)(void*);};
 struct Self {char pad[12];float alpha;int pad10;Entry *vt;float value,lo,hi;char pad24[12];float previous;signed char count;char pad35[19];float start,end,r0,r1;};
 extern float D_006A2918;
 extern "C" {
-void func_0049FD50(int,int,int,int,int,int);
+void pgluTriangleStrip3fv(int,int,int,int,int,int);
 void func_004A1638(int);
 void func_004A2808(int,float);
 void func_004A2B10(float,float);
@@ -38,7 +38,7 @@ extern "C" void RaceRoundMeterBase__virtual_14(Self *s) {
   func_004A7890(span,span,span);
   func_004A2C58(s->count,i,1.0f);
   i++;
-  func_0049FD50(6,a,0,b,0,0);
+  pgluTriangleStrip3fv(6,a,0,b,0,0);
   func_004A5400();
  }
  func_004A2B10(0.5f,0.5f);

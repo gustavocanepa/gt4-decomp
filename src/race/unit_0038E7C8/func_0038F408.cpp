@@ -12,7 +12,7 @@ static inline float frsq(float a, float b) {
 }
 
 extern "C" void func_0049C0D8(s32 a, float *buf1, s32 b, s32 *buf2, s32 c, s32 d);
-extern "C" float *func_004A5B70(s32 n);
+extern "C" float *pglAllocatePacket(s32 n);
 extern "C" s32 func_004AA0D0(float a, float b, float c, float d, float e);
 
 extern "C" void func_0038F408(V4 *dir, V4 *col, float alpha) {
@@ -36,8 +36,8 @@ extern "C" void func_0038F408(V4 *dir, V4 *col, float alpha) {
     s32 n;
     c1 = func_004AA0D0(col->x, col->y, col->z, col->w * alpha, 255.0f);
     c0 = func_004AA0D0(col->x, col->y, col->z, u, 255.0f);
-    b1 = func_004A5B70(0x10);
-    b2 = (s32 *)func_004A5B70(6);
+    b1 = pglAllocatePacket(0x10);
+    b2 = (s32 *)pglAllocatePacket(6);
     p = b1;
     q = b2;
     v = dir->w;

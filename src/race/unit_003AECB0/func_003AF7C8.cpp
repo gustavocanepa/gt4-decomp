@@ -2,9 +2,9 @@
 struct Point { float x,y; };
 struct Vertex { float x,y; int z; };
 extern "C" Point *func_003AFCE8(int,int);
-extern "C" void func_0049FD50(int,void*,void*,void*,int,int);
+extern "C" void pgluTriangleStrip3fv(int,void*,void*,void*,int,int);
 extern "C" void RaceEntryCar__update(int);
-extern "C" void *func_004A5B70(int);
+extern "C" void *pglAllocatePacket(int);
 extern "C" void func_004A7550(float*);
 extern "C" unsigned pglGetColor1ui();
 extern "C" void func_004A7CE0(int*,int*,int*,int*);
@@ -15,9 +15,9 @@ extern "C" void func_003AF7C8(int n,float x0,float y0,float x1,float y1,float u0
  unsigned color=pglGetColor1ui();
  float alpha=(float)((color>>24)&255);
  color=(color>>1)&0x7f7f7f;
- Vertex *verts=(Vertex*)func_004A5B70(n*18-6);
- float *uv=(float*)func_004A5B70(n*12-4);
- unsigned *colors=(unsigned*)func_004A5B70(n*6-2);
+ Vertex *verts=(Vertex*)pglAllocatePacket(n*18-6);
+ float *uv=(float*)pglAllocatePacket(n*12-4);
+ unsigned *colors=(unsigned*)pglAllocatePacket(n*6-2);
  RaceEntryCar__update(1);
  func_004A7CE0(&viewport[0],&viewport[1],&viewport[2],&viewport[3]);
  func_004A7550(matrix);
@@ -46,6 +46,6 @@ extern "C" void func_003AF7C8(int n,float x0,float y0,float x1,float y1,float u0
  b[8]=0;b[9]=0;b[10]=0;b[11]=0;b+=12;
  c[4]=0;c[5]=0;c+=6;
  }
- func_0049FD50(n*6-2,verts,uv,colors,0,0);
+ pgluTriangleStrip3fv(n*6-2,verts,uv,colors,0,0);
  }
 }

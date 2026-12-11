@@ -13,11 +13,11 @@ extern char D_006A44F0[];
 extern "C" void func_0040AD10(float *, float, float, float) throw();
 extern "C" int func_0040B3C8(float *, int, float) throw();
 extern "C" void func_0049CC48(void *);
-extern "C" void func_0049FD50(int, void *, void *, void *, int, int);
+extern "C" void pgluTriangleStrip3fv(int, void *, void *, void *, int, int);
 extern "C" void func_004A2808(int, float);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
-extern "C" int *func_004A5B70(int);
+extern "C" int *pglAllocatePacket(int);
 extern "C" void func_004A7550(float *);
 extern "C" void func_004A7698(float *);
 
@@ -37,7 +37,7 @@ extern "C" void func_0040B4E0(Self *self) {
     func_004A7698(m);
     float d = (self->f14 - v[0]) * m[4] + (self->f18 - v[1]) * m[5] + (self->f1C - v[2]) * m[6];
     if (!(d < 0.0f)) s2 = 0;
-    int *s1 = func_004A5B70(1);
+    int *s1 = pglAllocatePacket(1);
     int c = func_0040B3C8(&m[4], s2, self->f48);
     s1[0] = c;
     s1[1] = c;
@@ -46,7 +46,7 @@ extern "C" void func_0040B4E0(Self *self) {
     Glob *g = D_00621B44;
     if (g) func_0049CC48(g->f18 + self->f4C->f0 * 0x28);
     func_004A2808(0x64, 1.0f);
-    func_0049FD50(4, self->f4C->f34, D_006A44F0, s1, 0, 0);
+    pgluTriangleStrip3fv(4, self->f4C->f34, D_006A44F0, s1, 0, 0);
     func_004A5400();
     if (g) func_0049CC48(g->f18);
     func_004A2808(0x68, 1.0f);

@@ -3434,9 +3434,11 @@
 0x004918B0	PDISTD__FontSet__outputImage	low	no	PDISTD::FontSet::outputImage() const	1 string(s) only these two functions use; sizes 224/356
 0x0049AC70	pgluTexReset	medium	yes	pgluTexReset	called at the same place by 1 paired function(s) (0x00105930), anchored; sizes 40/20
 0x0049AC98	pgluTexImage	medium	yes	pgluTexImage	called at the same place by 1 paired function(s) (0x00105930), anchored; sizes 616/20
+0x0049FD50	pgluTriangleStrip3fv	medium	yes	pgluTriangleStrip3fv	called by RaceDisplayUtil::fillRectangle at the same position as in the paired function (0x003AFAE0); name from the GT HD symbol table
 0x004A19D8	pglFrontFace	medium	yes	pglFrontFace	called at the same place by 1 paired function(s) (0x00341710), anchored; sizes 40/20
 0x004A5348	RaceEntryCar__update	medium	yes	RaceEntryCar::update()	called at the same place by 1 paired function(s) (0x0033C858), anchored; sizes 176/184
 0x004A5418	pglPushAttrib	medium	yes	pglPushAttrib	called at the same place by 2 paired function(s) (0x003AD0D0, 0x003ABC10), anchored; sizes 624/20
+0x004A5B70	pglAllocatePacket	medium	yes	pglAllocatePacket	called by RaceDisplayUtil::fillRectangle at the same position as in the paired function (0x003AFAE0); name from the GT HD symbol table
 0x004A7C28	pglGetColor1ui	medium	yes	pglGetColor1ui	called at the same place by 1 paired function(s) (0x003D7930), anchored; sizes 16/20
 0x004AC400	pglmRandom	medium	yes	pglmRandom	called at the same place by 1 paired function(s) (0x003C1430), same call count; sizes 28/20
 0x004B6880	PDISTD__InputBuffer__dumpDebugO	low	no	PDISTD::InputBuffer::dumpDebugO() const	1 string(s) only these two functions use; sizes 440/452

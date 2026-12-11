@@ -2,14 +2,14 @@
 typedef unsigned int u32;
 struct Vec { volatile float x, y, z; };
 struct Self { char pad[0xc]; float alpha; char pad10[0x10]; u32 flags; };
-extern "C" Vec *func_004A5B70(int);
+extern "C" Vec *pglAllocatePacket(int);
 extern "C" int func_003AFEC8(u32, float);
-extern "C" void func_0049FD50(int, void *, void *, void *, int, int);
+extern "C" void pgluTriangleStrip3fv(int, void *, void *, void *, int, int);
 static inline float maxf(float a,float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline float minf(float a,float b) { float r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 extern "C" void RaceSimpleBarMeter__render_bar(Self *self, u32 color, float x, float y, float w, float h, float a, float b) {
- Vec *v = func_004A5B70(5);
- volatile int *c = (volatile int *)func_004A5B70(2);
+ Vec *v = pglAllocatePacket(5);
+ volatile int *c = (volatile int *)pglAllocatePacket(2);
  u32 flags = self->flags;
  float lo, hi, mid;
  if (!(flags & 2)) {
@@ -52,5 +52,5 @@ extern "C" void RaceSimpleBarMeter__render_bar(Self *self, u32 color, float x, f
  v[0].z = 0; v[1].z = 0; v[2].z = 0; v[3].z = 0; v[4].z = 0; v[5].z = 0;
  color = func_003AFEC8(color, self->alpha);
  c[0] = 0; c[1] = 0; c[2] = color; c[3] = color; c[4] = color; c[5] = color;
- func_0049FD50(6, (void *)v, 0, (void *)c, 0, 0);
+ pgluTriangleStrip3fv(6, (void *)v, 0, (void *)c, 0, 0);
 }

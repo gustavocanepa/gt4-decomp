@@ -1,4 +1,4 @@
-extern "C" void *func_004A5B70(int);
+extern "C" void *pglAllocatePacket(int);
 
 struct Pool {
     int a;
@@ -11,6 +11,6 @@ struct Pool {
 Pool::Pool(int a_, int count_) {
     a = a_;
     count = count_;
-    head = func_004A5B70((count_ * 24 + 15) >> 4);
+    head = pglAllocatePacket((count_ * 24 + 15) >> 4);
     base = head;
 }

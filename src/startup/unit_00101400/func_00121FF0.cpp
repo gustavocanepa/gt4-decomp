@@ -63,10 +63,10 @@ extern "C" f32 func_00490830(Font *);
 extern "C" f32 func_00490860(Font *);
 extern "C" void func_00490890(Font *, f32, f32);
 extern "C" void func_00490950(Font *, const char *, ...);
-extern "C" void func_0049FD50(s32, void *, s32, s32, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, s32, s32, s32, s32);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A2808(s32, f32);
-extern "C" Vtx *func_004A5B70(s32);
+extern "C" Vtx *pglAllocatePacket(s32);
 extern "C" void func_004A7288(f32, f32, f32, f32, f32, f32);
 extern "C" void func_004AB040(s32);
 extern "C" void func_004AB2B0(E16 *);
@@ -173,7 +173,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
         }
     }
     func_004AB2E8(1.0f, 0.0f, 0.0f);
-    Vtx *v = func_004A5B70(3);
+    Vtx *v = pglAllocatePacket(3);
     v[0].x = mid - inv;
     v[0].y = h;
     v[0].z = 0.0f;
@@ -186,7 +186,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
     v[3].x = mid + inv;
     v[3].y = lo;
     v[3].z = 0.0f;
-    func_0049FD50(4, v, 0, 0, 0, 0);
+    pgluTriangleStrip3fv(4, v, 0, 0, 0, 0);
     func_00120540(mid, inv * 8.0f, yc + 11.0f, yc + 1.0f);
     func_004AB040(9);
 }

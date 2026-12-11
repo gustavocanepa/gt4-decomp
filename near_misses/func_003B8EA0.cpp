@@ -49,7 +49,7 @@ extern char D_006A2660[];
 extern "C" int func_0049C0D8(int a, int b, int c, int d, int e, int f);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
-extern "C" int func_004A5B70(int amount);
+extern "C" int pglAllocatePacket(int amount);
 extern "C" void func_004A7454(void);
 extern "C" void func_004A7844(float x, float y, float z);
 
@@ -99,8 +99,8 @@ extern "C" void func_003B8EA0(Owner *self, Light *l, float alpha) {
         float k = z / M(2);
         float cx = M(0) * k;
         float cy = M(1) * k;
-        float *vtx = (float *)func_004A5B70(3);
-        int *col = (int *)func_004A5B70(1);
+        float *vtx = (float *)pglAllocatePacket(3);
+        int *col = (int *)pglAllocatePacket(1);
         func_004A7454();
         float h = (self->maxH - self->minH) * s + self->minH;
         h *= l->size;

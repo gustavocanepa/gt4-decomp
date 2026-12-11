@@ -32,7 +32,7 @@ void func_0049BBF0();
 void func_0049C0D8(int, float *, int, int, int, int);
 void func_0049CEA0(int);
 void func_0049D308(int);
-float *func_004A5B70(int);
+float *pglAllocatePacket(int);
 }
 
 static inline Item *item_at(Obj *o, unsigned n) { ItemTab *b = o->items; return b->it + n; }
@@ -67,7 +67,7 @@ extern "C" void BillboardSet__render(Obj *o, int idx) {
                     func_0049CEA0(e->type);
                     fp = e->type;
                 }
-                float *v = func_004A5B70(3);
+                float *v = pglAllocatePacket(3);
                 float t6 = e->f4 + D_00846590[0] * it->f0;
                 v[9] = t6;
                 float t7 = e->f8;

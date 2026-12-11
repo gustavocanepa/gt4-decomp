@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" float *func_004A5B70(int);
-extern "C" void func_0049FD50(int, float *, int, int, int, int);
+extern "C" float *pglAllocatePacket(int);
+extern "C" void pgluTriangleStrip3fv(int, float *, int, int, int, int);
 extern "C" void func_00218430(void *self, float *p, float f) {
-    float *v = func_004A5B70(3);
+    float *v = pglAllocatePacket(3);
     int i = 1;
     float &py0 = p[i];
     float &px1 = p[2];
@@ -28,5 +28,5 @@ extern "C" void func_00218430(void *self, float *p, float f) {
     v[9] = px1 - ox;
     v[10] = py1 + oy;
     v[11] = 0;
-    func_0049FD50(4, v, 0, 0, 0, 0);
+    pgluTriangleStrip3fv(4, v, 0, 0, 0, 0);
 }

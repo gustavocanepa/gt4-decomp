@@ -18,7 +18,7 @@ void func_0048A3B8(Q*,V3*,V3*);
 void func_0048BE88(Q*,float,float,float);
 void func_004A1638(int);
 void func_004A2808(int,float);
-unsigned *func_004A5B70(int);
+unsigned *pglAllocatePacket(int);
 void func_004AA1D8(float,float,float,float);
 void func_004AB040(int);
 }
@@ -27,7 +27,7 @@ extern "C" void func_0040C208(float *p,Obj *o){
  if(p[0]==0 && p[1]==0 && p[2]==0 && p[3]==0)return;
  int i=9;
  func_004A1638(6);func_004AB040(15);func_004A2808(0x44,1.0f);func_004AA1D8(0,0,0,0x1.999998p-1f);
- unsigned *packet=func_004A5B70(3);h[0].v=(int)packet;
+ unsigned *packet=pglAllocatePacket(3);h[0].v=(int)packet;
  for(;i>=0;i--)packet[i]=0x80000000u;
  float zero=0;
  i=0;

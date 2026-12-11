@@ -47,12 +47,12 @@ extern "C" void func_004A1638(int mode);
 extern "C" void func_004AB040(int mode);
 extern "C" void func_004A2808(int mode, f32 value);
 extern "C" void func_004AA1D8(f32 r, f32 g, f32 b, f32 a);
-extern "C" void *func_004A5B70(int qwords);
+extern "C" void *pglAllocatePacket(int qwords);
 /* Declared float-first (same registers under the EE ABI: t in $f12, keys/count in $a0/$a1): the
    argument copies are emitted in prototype order and the first one joins the previous call's
    post-call group in sched1, which gives retail's $f12-before-$a0 on every call. */
 extern "C" f32 func_004860E8(f32 t, f32 *keys, int count);
-extern "C" void func_0049FD50(int count, f32 *verts, void *uv, unsigned *colors, int a, int b);
+extern "C" void pgluTriangleStrip3fv(int count, f32 *verts, void *uv, unsigned *colors, int a, int b);
 
 extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
 {
@@ -67,9 +67,9 @@ extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
     func_004AA1D8(0.0f, 0.0f, 0.0f, 0.8f);
 
     Mesh mesh;
-    mesh.strip[0] = (f32 *)func_004A5B70(0x24);   /* 48 vertices */
-    mesh.strip[1] = (f32 *)func_004A5B70(0x24);
-    mesh.colors = (unsigned *)func_004A5B70(0xC);  /* 48 colours */
+    mesh.strip[0] = (f32 *)pglAllocatePacket(0x24);   /* 48 vertices */
+    mesh.strip[1] = (f32 *)pglAllocatePacket(0x24);
+    mesh.colors = (unsigned *)pglAllocatePacket(0xC);  /* 48 colours */
 
     /* Sample the curve at t = 0, 1/23, ..., 1: both strips get each point twice. */
     f32 t = 0.0f;
@@ -142,7 +142,7 @@ extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
         bv[1].Z() -= w.Z() * 0.01f;
     }
 
-    func_0049FD50(0x30, mesh.strip[0], 0, mesh.colors, 0, 0);
-    func_0049FD50(0x30, mesh.strip[1], 0, mesh.colors, 0, 0);
+    pgluTriangleStrip3fv(0x30, mesh.strip[0], 0, mesh.colors, 0, 0);
+    pgluTriangleStrip3fv(0x30, mesh.strip[1], 0, mesh.colors, 0, 0);
     func_004A1638(15);
 }

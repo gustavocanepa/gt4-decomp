@@ -7,7 +7,7 @@ extern char D_00618340[];
 extern char D_00618400[];
 extern "C" int func_00499728(void *);
 extern "C" void func_0049CC48(s32);
-extern "C" void func_0049FD50(s32, void *, void *, s32, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, void *, s32, s32, s32);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A2808(s32, float);
 extern "C" void RaceEntryCar__update(s32);
@@ -40,7 +40,7 @@ extern "C" void func_00102EC0(V4 *arg0) {
     func_00499728(s1);
     func_0049CC48(s2);
     func_004AA1D8(arg0->x, arg0->y, arg0->z, arg0->w);
-    func_0049FD50(4, D_00618340, D_00618400, 0, 0, 0);
+    pgluTriangleStrip3fv(4, D_00618340, D_00618400, 0, 0, 0);
     RaceEntryCar__update(1);
     func_004A5400();
     RaceEntryCar__update(0);

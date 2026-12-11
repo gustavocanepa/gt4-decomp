@@ -14,8 +14,8 @@ extern "C" void func_004A1638(int);
 extern "C" void func_004A29A8(int);
 extern "C" void func_004AA1D8(float,float,float,float);
 extern "C" void func_004A2808(int,float);
-extern "C" void *func_004A5B70(int);
-extern "C" void func_0049FD50(int,void *,void *,int,int,int);
+extern "C" void *pglAllocatePacket(int);
+extern "C" void pgluTriangleStrip3fv(int,void *,void *,int,int,int);
 static inline u32 pow2(u32 n) {
     u32 z;
     __asm__("plzcw %0, %1" : "=r"(z) : "r"(n-1));
@@ -51,8 +51,8 @@ extern "C" void func_001AB110(char *base,Item *item,Context *ctx) {
     func_004A2808(100,alpha);
     float y,x,x2,y2;
     x=a.x; y=a.y; x2=b.x; y2=b.y;
-    float *v=(float *)func_004A5B70(3);
-    float *t=(float *)func_004A5B70(2);
+    float *v=(float *)pglAllocatePacket(3);
+    float *t=(float *)pglAllocatePacket(2);
     float u = (float)(u32)w / (float)pow2(w);
     float tv = (float)(u32)h / (float)pow2(h);
     v[0]=x;
@@ -75,5 +75,5 @@ extern "C" void func_001AB110(char *base,Item *item,Context *ctx) {
     t[4]=0.0f;
     t[5]=tv;
     t[7]=tv;
-    func_0049FD50(4,v,t,0,0,0);
+    pgluTriangleStrip3fv(4,v,t,0,0,0);
 }

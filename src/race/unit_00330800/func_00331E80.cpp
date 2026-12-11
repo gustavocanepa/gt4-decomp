@@ -13,14 +13,14 @@ struct Image {
 };
 extern "C" {
 int func_004997B0(int, u32, u32, void *);
-void func_0049FD50(int, float *, float *, int, int, int);
+void pgluTriangleStrip3fv(int, float *, float *, int, int, int);
 void func_004A1638(int);
 void func_004A2808(int, float);
 void func_004A29A8(int);
 void func_004A2C58(int, int, float);
 void func_004A4550(int, int);
 void func_004A4810(int, u32, u32);
-float *func_004A5B70(int);
+float *pglAllocatePacket(int);
 void func_004A7844(float, float, float);
 void func_004A7890(float, float, float);
 void func_004A79D8(float);
@@ -84,7 +84,7 @@ extern "C" void func_00331E80(Image *img, int rotate, float width, float height,
             float left = dx * (float)i, top = dy * (float)j;
             float bottom = top + dy;
             func_004A1638(2);
-            float *p = func_004A5B70(3), *q = func_004A5B70(2);
+            float *p = pglAllocatePacket(3), *q = pglAllocatePacket(2);
             float right = left + dx;
             p[0] = left; p[1] = top; p[2] = 0;
             p[3] = right; p[4] = top; p[5] = 0;
@@ -95,7 +95,7 @@ extern "C" void func_00331E80(Image *img, int rotate, float width, float height,
             for (int k = 0; k < passes; ++k) {
                 func_004A2808(100, 1.0f / ((float)k + 1.0f));
                 func_004A2C58(passes, k, 0.7f);
-                func_0049FD50(4, p, q, 0, 0, 0);
+                pgluTriangleStrip3fv(4, p, q, 0, 0, 0);
             }
         }
     }

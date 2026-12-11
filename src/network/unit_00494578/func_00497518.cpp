@@ -7,7 +7,7 @@ extern "C" void func_00497200(int,int,int) throw();
 extern "C" void func_0049FE28();
 extern "C" void func_004A4550(int,int);
 extern "C" void func_004A4910();
-extern "C" int *func_004A5B70(int);
+extern "C" int *pglAllocatePacket(int);
 extern "C" void func_004AA1D8(float,float,float,float);
 extern "C" void func_004A6668(float,float,float,float,float,float,float,float);
 static inline int *build_packet(S *p, int w, Spr *spr) {
@@ -36,7 +36,7 @@ static inline int *build_packet(S *p, int w, Spr *spr) {
     end[3] = 0;
     end += 4;
     int count = end-start;
-    int *out = func_004A5B70(count/4) + count;
+    int *out = pglAllocatePacket(count/4) + count;
     while (start < end) {
         --end;
         --out;

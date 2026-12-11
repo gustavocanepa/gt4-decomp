@@ -1,6 +1,6 @@
 #include "types.h"
 extern "C" {
-void func_0049FD50(s32, void *, s32, s32, s32, s32);
+void pgluTriangleStrip3fv(s32, void *, s32, s32, s32, s32);
 void func_004A1638(s32);
 void func_004A2808(s32, float);
 void RaceEntryCar__update(s32);
@@ -31,7 +31,7 @@ extern "C" void func_00102D90(V *arg0) {
     func_004A1638(6);
     func_004A2808(0x44, 1.0f);
     func_004AA1D8(arg0->a, arg0->b, arg0->c, arg0->d);
-    func_0049FD50(4, D_00618340, 0, 0, 0, 0);
+    pgluTriangleStrip3fv(4, D_00618340, 0, 0, 0, 0);
     RaceEntryCar__update(1);
     func_004A5400();
     RaceEntryCar__update(0);

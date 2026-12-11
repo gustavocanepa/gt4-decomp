@@ -28,7 +28,7 @@ extern "C" void func_003C6B08(s32, void *);
 extern "C" void func_0049C6C8(s32, V *, s32, s32, s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
-extern "C" V *func_004A5B70(s32);
+extern "C" V *pglAllocatePacket(s32);
 extern "C" void func_004A7988(f32);
 extern "C" void func_004AA1D8(f32, f32, f32, f32);
 extern "C" void func_004AB040(s32);
@@ -50,7 +50,7 @@ extern "C" void func_003C6860(Src *src, f32 a, f32 b, f32 c, f32 d) {
     }
     Vec *pv = &f.v;
     pv->n = f.cnt + src->count * 2 - 4;
-    pv->end = pv->begin = func_004A5B70((pv->n * 0x18 + 0xF) >> 4);
+    pv->end = pv->begin = pglAllocatePacket((pv->n * 0x18 + 0xF) >> 4);
     func_004AA1D8(a, b, c, d);
     func_004AB040(0xF);
     func_004AB040(2);
