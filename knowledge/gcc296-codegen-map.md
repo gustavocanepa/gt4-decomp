@@ -2445,3 +2445,23 @@ From 91 aligned diff-lines (PR #122 near miss) to MATCH. Each lever is one hunk 
 - **Arm order with a global address**: `if (kind >= 0) D[1] = kind; else set(q < 0.5f);` with
   the bool computed before the address (inline `setLightKind(s32)`). The address then sits in
   the store's own block and is rematerialised like retail.
+
+## 57. Leg IK pass: levers from 497 to 41 aligned diff-lines (func_0041E678, near miss, 2026-12-11)
+
+Draft: near_misses/func_0041E678.cpp (sibling of func_0041D140/func_0041EFE0, same Vec/Quat/Mat3
+classes). What moved it, in order:
+- **A cse1 path that ends at the debug block**: retail's constants are not reused across the
+  `if (dbg)` copy of the two poles. `Debug::setPoles(const Vec *l, const Vec *r)` with an inline
+  null test per pointer gives the CODE_LABELs that stop skip-blocks there; the tests fold away
+  later, so no branch is left. Two plain `if (dbg)` stores, or one with both copies, do not.
+- **Out-param reference helper** (`legPoles(..., Vec &right, Vec &left, Vec &poleL, Vec &poleR)`)
+  keeps the slot address pseudos live long enough to stay unallocated (rematerialised `addiu sp`).
+- **Named `Degree five(5.0f)` after `Angle minAngle`** and `minAngle.set(five)` per leg; passing
+  `Angle(Degree(5.0f))` inline reorders the calls.
+- **`res->setReachedL(flag)` taking `const s32 &`** and in-place `angL *= p->bendL * 0.5f`.
+- **sret transpose** `Mat3 func_00486B38(const Mat3 *)` with a Mat3 `operator=` of three u128 rows.
+- `Angle(-angR)`, not `-Angle(angR)`: the latter stores an extra Angle temporary whose pseudo
+  outranks &m for an fp callee-saved register.
+Left: 1.0 (11 refs/722 insns, priority 457) beats 0.0 (5/222, 450), so the two FP callee-saved
+registers come out swapped; sched2 hoists the PI load to the entry. About 40 spellings of the
+clamp, rsqrt, normalize, tolerance and result test leave both unchanged (attempts.jsonl).
