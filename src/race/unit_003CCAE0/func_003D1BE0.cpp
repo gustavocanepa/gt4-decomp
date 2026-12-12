@@ -56,7 +56,7 @@ void *func_003CC840(void *) throw();
 void func_003CC498(void *, void *, void *, s32);
 void *func_0034C190(void *, s32);
 s32 func_003CF5C8(void *, s32, void *, s32, s32);
-void func_004A5348(s32);
+void RaceEntryCar__update(s32);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A7454(void);
@@ -69,9 +69,9 @@ f32 func_003CA038(s32);
 s32 func_003D0B70(f32, f32, f32);
 void func_003C9F00(char *, s32);
 void func_00427820(Motion *);
-void *func_003CC808(void *);
-void func_00427830(Motion *, Info *, void *);
-s32 func_003CC958(s32);
+void *Pitmen__getMotion(void *);
+void GT4_Motion__MotionSetPlayer__set(Motion *, Info *, void *);
+s32 Pitmen__is_tireman(s32);
 void func_003C9F18();
 void func_00428D48(Motion *, s32, f32, s32, s32, char *, s32, f32);
 void func_0040A1D0(void *, s32);
@@ -164,7 +164,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
         if (busy)
             continue;
         s32 redraw = 1;
-        func_004A5348(0);
+        RaceEntryCar__update(0);
         func_004A53F8();
         func_004A7454();
         CrewState *crew = (CrewState *)(self + 8);
@@ -188,14 +188,14 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             func_004A7454();
             func_00427820(&motion);
             Info *info = func_003CC8E8(self);
-            func_00427830(&motion, info, func_003CC808(self));
+            GT4_Motion__MotionSetPlayer__set(&motion, info, Pitmen__getMotion(self));
             f32 t;
-            if (func_003CC958(i))
+            if (Pitmen__is_tireman(i))
                 t = pit->blend[view][i];
             else
                 t = 0.0f;
             s32 anim;
-            if (func_003CC958(i) && team->holding[i & 1]) {
+            if (Pitmen__is_tireman(i) && team->holding[i & 1]) {
                 if (i < 2)
                     anim = *(s32 *)((char *)self + 0x4E0C + i * 0xAA4);
                 else
@@ -214,7 +214,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
                 func_004A7698(&world);
                 func_00455610(func_003CC8E8(self), model, 0);
                 func_004A5400();
-                if (func_003CC958(i)) {
+                if (Pitmen__is_tireman(i)) {
                     func_003CA0C8(kind, &px, &py, &pz);
                     func_004A53F8();
                     func_004A7454();
@@ -263,17 +263,17 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             fm->m[0][3] = 0.0f; fm->m[1][3] = 0.0f; fm->m[2][3] = 0.0f; fm->m[3][3] = 1.0f;
             func_004A7698(&world);
             func_004A53F8();
-            func_004A5348(1);
+            RaceEntryCar__update(1);
             func_004A53F8();
             func_0049AB58(0.01f);
-            func_004A5348(0);
+            RaceEntryCar__update(0);
             func_004A7698(fm);
             func_004A29A8(0);
             func_003D0BD0(func_003CC920(self), 0, *(s32 *)(slot + 0x540), pos);
             func_004A29A8(1);
-            func_004A5348(1);
+            RaceEntryCar__update(1);
             func_004A5400();
-            func_004A5348(0);
+            RaceEntryCar__update(0);
             func_004A5400();
             if (kind >= 0) {
                 setLightKind(kind);
@@ -286,7 +286,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             func_003D0BD0(func_003CC8E8(self), *(s32 *)(slot + 0xA98), *(s32 *)(slot + 0x540), pos);
             func_004567E0(1);
             func_004A5400();
-            if (func_003CC958(i)) {
+            if (Pitmen__is_tireman(i)) {
                 Mat *m = func_003C9F18p(*(s32 *)(slot + 0xA98));
                 if (m) {
                     func_004A53F8();
@@ -299,7 +299,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
                 }
             }
         }
-        if (func_003CC958(i)) {
+        if (Pitmen__is_tireman(i)) {
             f32 scale = 6.24f;
             frame.c0[i] = crew->sideSpeed[view][i].v * scale;
             frame.d0[i] = crew->fwdSpeed[view][i].v * scale;
