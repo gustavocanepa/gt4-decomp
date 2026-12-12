@@ -2413,3 +2413,35 @@ tools/alloc_table.py:
 ## 55. Trick audit 2026-12-10: what the "steering constructs" really were
 
 Of 144 files flagged, 66 were replaced by clean source that matches the same bytes. Recurring causes (look here before reaching for a barrier or a volatile): (1) deleting-destructor tails are `void f(void *p, int flag) { if (flag & 1) return func_005C1628(p); }` with a ONE-argument callee prototype (the old `arg1 &= 1; do{}while(0)` form was a mis-modelled two-argument call); (2) `volatile` locals that only forced a reload vanish with `/* compiler: ee-gcc2.96-no-strict-aliasing */` and plain pointers; (3) a `volatile long long` copy is a by-value 64-bit struct argument; (4) a reserved `volatile int tmp[4]` is a real local object passed to a constructor; (5) `new_var` aliases and seed copies are ordinary repeated statements, a plain loop, or reading the value inside the loop body; (6) a pair of single-instruction asm statements can be a header macro (`ExitHandler()` in ee_kernel.h); (7) `const f32 &` parameters make the compiler spill values by itself. About 70 functions still depend on a barrier or volatile; they stay listed in build/auto/trick_audit_report.md until cleaned.
+
+## 56. Pitmen draw pass: constants, eye table, prototypes (func_003D1BE0, matched 2026-12-11)
+
+From 91 aligned diff-lines (PR #122 near miss) to MATCH. Each lever is one hunk family:
+- **`a; daddu b,a; daddu c,b` copy chain feeding three loads** (`lwc1 -0x6F08/-0x6F10/-0x6F0C`
+  through v1, a0, v0) = three separate `T + base` address sums that reload_cse turns into
+  copies. A 2-D float table gives one sum per element: `f32 eye[4][3]` and
+  `f(c->eye[view][0], c->eye[view][1], c->eye[view][2])`. An `Elem {x,y,z}` member, a pointer
+  local, reference helpers and struct copies all give one shared sum. Sibling 003D1488 matched
+  with the same form.
+- **A loop constant that retail hoists but yours does not** (`savings 1 ... not desirable` in
+  the .loop dump): a block-local user var set and used in one block is movable even in a
+  maybe-never block, and its life covers the whole block. `if (d >= 2.25f) { f32 len = 1.5f; ... }`
+  and `if (...) { f32 scale = 6.24f; ... }` hoist like retail. Function-scope named constants
+  sit before `i = 0` in the preheader instead, in the wrong order. The threshold is
+  1 + n_non_fixed_regs (61-64 here), minus 3 per move, against `savings * life * T >= insns`.
+- **Arg-load order follows the callee's parameter order.** Retail loads `$f12` before `$a3`
+  because the float is the third parameter: `(void *, int, float, int, int, char *, int, float)`,
+  taken from matched sibling 003CD920. Loading the int into a local first keeps the
+  `func_003C9F18` high's loop life at 6, so loop pass 2 does not hoist it (it does at life 7).
+- **Round robin off by one after a call that takes `&stackobj`**: retail
+  `addiu v1,sp,0x1B0; daddu a0,v1` is a spilled pseudo with an sp equiv, rematerialised. Use
+  `Mat *fm = &flat;` for both the fill and the later call `func_004A7698(fm)`. It crosses calls,
+  so it is spilled, and the fill stores fold to sp offsets.
+- **gcse PRE of a clamped pair**: `f32 z = clampXZ(r->x, r->z)` returning z (both by reference),
+  then `f32 x = r->x;` before any store to the destination matrix, gives retail's
+  `mov.s f5,f0; lwc1 f4,0(s0)` then-arm tail. A store between the clamp and the x read kills
+  x's PRE.
+- **Chained zero stores go right to left**: `m[3][2] = m[3][1] = m[3][0] = 0` stores m30 first.
+- **Arm order with a global address**: `if (kind >= 0) D[1] = kind; else set(q < 0.5f);` with
+  the bool computed before the address (inline `setLightKind(s32)`). The address then sits in
+  the store's own block and is rematerialised like retail.
