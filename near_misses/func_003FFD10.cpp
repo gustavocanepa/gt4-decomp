@@ -2,11 +2,14 @@
 /* NOT MATCHING: 167 of 447 instructions differ by position (56 aligned diff-lines; retail has 445).
  * Not part of the build. */
 /* Natural form. Reading the y components through Vec::operator[] (tmp[1], dir[1], anchor->pos[1])
- * gives retail's hoisted &tmp.y / &dir.y registers in the item loop (124 -> 56 aligned). What is
- * left: the saved-register numbering from the prologue on, and the last loop, where retail also
- * keeps &dir (dir.x stored through it) and &h in saved registers. Declaration placement of h, d
- * and dir (108 variants) and inline helpers for the direction or the func_003FFA48 call do not
- * get there; local pointer aliases do (PR #132 review: not accepted). See attempts.jsonl. */
+ * gives retail's hoisted &tmp.y / &dir.y registers in the item loop (124 -> 56 aligned). With it,
+ * the function matches once the last loop has two pointer locals, Vec *dp = &d and Vec *dirp = &dir
+ * (and anchor->dir[1] for the anchor's heading): named pointers survive to the allocator, so the
+ * last loop's &d stays the items pointer ($s4) and &dir gets $s6. Written as &d / &dir, gcse copies
+ * the items pointer into a new pseudo and &dir gets none. Inline helpers with Vec * parameters do
+ * not give it (integrate substitutes the constant address), nor do 55 placements of h, d and dir,
+ * Vec::set or reference prototypes. The two pointer locals only steer addressing (PR #132 review),
+ * so the draft stays in this form. See attempts.jsonl. */
 /* Inferred: builds the list of up to 64 candidate points for a course object (0x1D00 bytes of
  * 0x74-byte entries; count in self->count). Each entry holds a position, a direction, a distance
  * band from func_003FFC68 and a height range. The entries are: the optional anchor first; then the
