@@ -1,5 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 275 instructions differ. Not part of the build. */
+/* NOT MATCHING: 10 of 275 instructions differ. Not part of the build. */
+/* Inserts a record into three sorted index lists of a table (by name, by key name, by order).
+ * A single exit (r, goto out) instead of the early returns turns two of the loop-head beql into
+ * retail's plain beqz. Left: the first func_004BC978 test is still blezl (retail blez), and the
+ * 0xFFFF mask of the count is scheduled into the first func_004BDAE8 call's delay slot here,
+ * while retail issues it before the argument copies. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -63,6 +68,7 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
     int klen;
     Ent *e;
     u32 total;
+    int r;
 
     if (kind == 0x200) {
         cnt = ((TblA *)fs->tbl)->e[id & 0xFF].a;
@@ -86,7 +92,7 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
             break;
         }
         rec.id = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) <= 0) return -1;
+        if (func_004BC978(fs->tbl, id, &rec, 0) <= 0) { r = -1; goto out; }
         func_004BDAE8(fs->tbl, id, &rec, 4, &name1, &len1);
         cmp = func_004BD8F0(name0, name1, len0, len1);
         if (cmp == 0 && len0 == len1) {
@@ -116,7 +122,7 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
             break;
         }
         rec.id = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) return -1;
+        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) { r = -1; goto out; }
         func_004BDAE8(fs->tbl, id, &rec, 0, &name1, &len1);
         klen = len1;
         cmp = func_004C92D8(name0, name1, len0 < klen ? len0 : klen);
@@ -139,12 +145,14 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
             break;
         }
         rec.id = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) return -1;
+        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) { r = -1; goto out; }
         if (key->order < rec.order) {
             func_004BD378(fs->tbl, id, 2, cur, 1);
             func_004BC868(p, &key->id, 1);
-            return 0;
+            break;
         }
     }
-    return 0;
+    r = 0;
+out:
+    return r;
 }

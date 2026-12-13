@@ -1,5 +1,11 @@
-/* NOT MATCHING: 12 of 341 instructions differ. Not part of the build. */
+/* NOT MATCHING: 8 of 341 instructions differ (0 op-rows). Not part of the build. */
+/* The two connection-state fields are enum types (T_ST, T_100), and the callback block is copied as
+ * notifyArg, notify, f130, then f12C: every instruction is now in retail's order. Left: register numbers only.
+ * Retail loads notifyArg into v1 and notify into v0 (ours the other way), and the D_0064B4A8 pointer into v1
+ * with fAC in a2. Block-scoped temporaries in every order and a struct copy of the four fields did not fix it. */
 typedef unsigned short u16;
+typedef enum StE { ST0, ST1, ST2, ST3 } StE;
+typedef enum XE { X0 } XE;
 struct Event;
 typedef void (*EventCb)(struct Event *);
 typedef int (*DataCb)(void *, int);
@@ -9,7 +15,8 @@ typedef DataCb T_B4;
 typedef DataCb T_BC;
 typedef enum DestKind { DK_0, DK_1 } T_D0;
 typedef int T_134;
-typedef int T_ST;
+typedef StE T_ST;
+typedef StE T_100;
 
 
 typedef struct Event {
@@ -23,7 +30,7 @@ typedef struct Event {
 typedef enum DestType { DT_0, DT_1, DT_2, DT_3, DT_4 } DestType;
 typedef struct Conn {
     char pad0[0x100];
-    int f100;
+    T_100 f100;
     int f104;
     char pad108[0x1C];
     EventCb notify;
@@ -229,10 +236,10 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
     conn = func_00535B08();
     if (conn == 0) return 0x16;
     conn->notifyArg = ctx->notifyArg;
-    conn->f12C = ctx->fAC;
-    prm.conn = conn;
-    conn->f130 = ctx->fB0;
     conn->notify = ctx->notify;
+    conn->f130 = ctx->fB0;
+    prm.conn = conn;
+    conn->f12C = ctx->fAC;
     r = D_0064B4A8->create(&sock, &prm);
     if (r != 0) {
         int e;
@@ -261,8 +268,8 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
     conn->f138 = ctx->fB8;
     conn->f13C = ctx->fBC;
     conn->f140 = ctx->fC0;
-    conn->f154 = ctx->f134;
     conn->state = 2;
+    conn->f154 = ctx->f134;
     conn->f158 = dst->type;
     conn->f100 = 0;
     out->err = func_00535B20(h, conn);
@@ -304,14 +311,14 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
             }
             func_0053A890(&tm, &elapsed);
             if (elapsed > 30000) {
-                out->err = 3;
                 conn->state = 3;
+                out->err = 3;
                 return 3;
             }
         }
         if (conn->state != 1) {
-            out->err = 3;
             conn->state = 3;
+            out->err = 3;
             return 3;
         }
     }

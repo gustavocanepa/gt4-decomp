@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 4 of 303 instructions differ. Not part of the build. */
+/* NOT MATCHING: 3 of 303 instructions differ. Not part of the build. */
 typedef int s32;
 typedef float f32;
 
@@ -39,7 +39,7 @@ extern "C" void func_004A2A10(s32);
 extern "C" void func_004A5348(s32);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
-extern "C" void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" f32 func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004A74B4(Mtx *);
 extern "C" void func_004A7550(Mtx *);
 extern "C" void func_004A7698(Mtx *);
@@ -108,9 +108,9 @@ extern "C" void func_00216988(Tex *self, Rect *rect) {
         func_004A74B4(&inv);
         Vec out;
         func_004A7AA8(&out, &v);
-        off = out.y;
-        f32 a = -(out.z + out.w) / off;
-        f32 ny = -off;
+        f32 a = out.y;
+        f32 ny = -a;
+        a = -(out.z + out.w) / a;
         f32 b = -(ny + out.w) / out.z;
         func_004A5400();
         Vec3 pos[4];
