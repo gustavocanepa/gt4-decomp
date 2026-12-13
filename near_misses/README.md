@@ -29,7 +29,6 @@ This is a snapshot from 2026-12-05.
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB6D8](func_004AB6D8.cpp) | 6 | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 6 | 164 | ee-gcc2.96-no-strict-aliasing |
-| [003F8D70](func_003F8D70.cpp) | 7 | 169 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [0058EDA8](func_0058EDA8.c) | 6 | 66 | ee-gcc2.9-991111 |
 | [004A0F68](func_004A0F68.cpp) | 7 | 117 | ee-gcc2.96-no-strict-aliasing |
@@ -63,3 +62,5 @@ This is a snapshot from 2026-12-05.
 | [00590978](func_00590978.c) | 9 | 58 | ee-gcc2.9-991111 |
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
 | [003CAAC8](func_003CAAC8.cpp) | 13 | 256 | ee-gcc2.96-no-strict-aliasing |
+| [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
+| [004B1C70](func_004B1C70.cpp) | 12 | 177 | ee-gcc2.96-no-strict-aliasing |
