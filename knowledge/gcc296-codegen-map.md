@@ -2485,8 +2485,9 @@ clamp, rsqrt, normalize, tolerance and result test leave both unchanged (attempt
 ## 59. Tail of a long straight-line block: local-alloc chains and the last store (func_004A81A8, 2026-12-12)
 
 These levers closed func_004A81A8 with the GS register writes as `do { } while (0)` statement macros.
-That form was not accepted (PR #132, discussion #99), so the function is a near miss in the natural
-form (365 aligned diff-lines). The levers below are still the ones that decide the tail.
+That macro shape is the module's (func_004A9470, func_004A9ED8, func_004A6140, func_004A4CF0 and
+func_004ABB88 use it and none matches with plain braces), which is the evidence discussion #99 asks
+for; with plain braces or an inline function 004A81A8 is 365 aligned diff-lines off.
 
 - A value chain (shift, mask, shift, subtract) is one local-alloc qty with priority
   floor_log2(refs) x refs / span. To push a high-priority chain below another, declare its last

@@ -1,14 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 395 of 433 instructions differ by position (124 aligned diff-lines; retail has
- * 445). Not part of the build. */
-/* Natural form. What is left: retail keeps the frame addresses of the work vectors in saved
- * registers across both loops (items in $s4, the delta in $s7, &tmp.y in $s6; in the last loop the
- * delta, dir, h and &dir.y), and reads anchor->dir and anchor->pos.y through registers set before
- * the stores. Spelling each of those as a local pointer or reference alias (typ, dy, dp, dirp, hp,
- * dyp, adir, ay, y3) matches, and every one of the nine is needed (2 to 389 differences each
- * without it), but the aliases only steer addressing (PR #132 review), so the draft stays in this
- * form. Inline helpers for the distance and the direction reach 442 instructions (137 aligned).
- * See attempts.jsonl. */
+/* NOT MATCHING: 167 of 447 instructions differ by position (56 aligned diff-lines; retail has 445).
+ * Not part of the build. */
+/* Natural form. Reading the y components through Vec::operator[] (tmp[1], dir[1], anchor->pos[1])
+ * gives retail's hoisted &tmp.y / &dir.y registers in the item loop (124 -> 56 aligned). What is
+ * left: the saved-register numbering from the prologue on, and the last loop, where retail also
+ * keeps &dir (dir.x stored through it) and &h in saved registers. Declaration placement of h, d
+ * and dir (108 variants) and inline helpers for the direction or the func_003FFA48 call do not
+ * get there; local pointer aliases do (PR #132 review: not accepted). See attempts.jsonl. */
 /* Inferred: builds the list of up to 64 candidate points for a course object (0x1D00 bytes of
  * 0x74-byte entries; count in self->count). Each entry holds a position, a direction, a distance
  * band from func_003FFC68 and a height range. The entries are: the optional anchor first; then the
@@ -22,7 +20,11 @@ static inline float fsqrt(float x) {
     return r;
 }
 
-struct Vec { float x, y, z; };
+struct Vec {
+    float x, y, z;
+    float &operator[](int i) { return (&x)[i]; }
+    const float &operator[](int i) const { return (&x)[i]; }
+};
 struct Item { int flags; Vec pos; };
 struct Anchor { Vec pos; Vec dir; float f18; };
 struct Entry {
@@ -91,15 +93,15 @@ extern "C" void func_003FFD10(Self *self, Ctx *ctx, Src *src, int seed, Anchor *
         lo = anchor->f18;
         if (hi < anchor->f18) lo = hi;
         float half = hi * 0.5f;
-        float ang = func_0036EB98(0.0f, func_0036EAD8(anchor->dir.y)) + -90.0f;
+        float ang = func_0036EB98(0.0f, func_0036EAD8(anchor->dir[1])) + -90.0f;
         if (hi <= ang) ang = -hi * 0.5f;
         e->item = 0;
         func_005F5040(&anchor->pos, &e->pos);
         func_005F5040(&anchor->dir, &e->dir);
         e->range = hi;
         e->dist = dist;
-        e->bottom = anchor->pos.y;
-        e->top = anchor->pos.y;
+        e->bottom = anchor->pos[1];
+        e->top = anchor->pos[1];
         e->angle = ang;
         e->half = half;
         func_005F5040(&zero, &e->off);
@@ -121,7 +123,7 @@ extern "C" void func_003FFD10(Self *self, Ctx *ctx, Src *src, int seed, Anchor *
             Item *p = items[i];
             float px = p->pos.x, py = p->pos.y, pz = p->pos.z;
             tmp.x = px;
-            tmp.y = py;
+            tmp[1] = py;
             tmp.z = pz;
             Vec d;
             func_005F5040(&pos, &d);
@@ -130,20 +132,20 @@ extern "C" void func_003FFD10(Self *self, Ctx *ctx, Src *src, int seed, Anchor *
             if (dist < 0.1f) dist = 0.1f;
             func_003FFC68(&hi, &lo, dist);
             Vec dir;
-            dir.y = func_0036EBE8(func_0036EA50(&d), hi, 0x1.cccccap-2f);
+            dir[1] = func_0036EBE8(func_0036EA50(&d), hi, 0x1.cccccap-2f);
             dir.x = func_0036EA98(&d);
             dir.z = 0.0f;
             float half = lo * 0.5f;
-            float ang = func_0036EB98(0.0f, func_0036EAD8(dir.y)) + -90.0f;
+            float ang = func_0036EB98(0.0f, func_0036EAD8(dir[1])) + -90.0f;
             if (lo <= ang) ang = -lo * 0.5f;
             idx = -1;
-            float top = tmp.y;
+            float top = tmp[1];
             float h = func_003FE358(id, &tmp, &idx);
             float bottom = top;
             if (idx >= 0 && (items[i]->flags & 4)) {
                 top = h + 3.0f;
                 bottom = h + 0.4f;
-                if (top < tmp.y) top = tmp.y;
+                if (top < tmp[1]) top = tmp[1];
             }
             e->item = items[i];
             func_005F5040(&tmp, &e->pos);
@@ -187,15 +189,15 @@ extern "C" void func_003FFD10(Self *self, Ctx *ctx, Src *src, int seed, Anchor *
                   float dist = fsqrt(func_005F5010(&d));
                   if (dist < 0.1f) dist = 0.1f;
                   func_003FFC68(&hi, &lo, dist);
-                  dir.y = func_0036EBE8(func_0036EA50(&d), hi, 0x1.cccccap-2f);
+                  dir[1] = func_0036EBE8(func_0036EA50(&d), hi, 0x1.cccccap-2f);
                   dir.x = func_0036EA98(&d);
                   dir.z = 0.0f;
                   float half = lo * 0.5f;
-                  float ang = func_0036EB98(0.0f, func_0036EAD8(dir.y)) + -90.0f;
+                  float ang = func_0036EB98(0.0f, func_0036EAD8(dir[1])) + -90.0f;
                   if (lo <= ang) ang = -lo * 0.5f;
                   float top = h + 3.0f;
                   h += 0.4f;
-                  if (top < tmp.y) tmp.y = top;
+                  if (top < tmp[1]) tmp[1] = top;
                   e->item = 0;
                   func_005F5040(&tmp, &e->pos);
                   func_005F5040(&dir, &e->dir);
