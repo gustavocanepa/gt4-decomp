@@ -55,7 +55,7 @@ struct Driver {
 };
 
 extern "C" {
-s32 func_0044F4C0(void);
+s32 DRIVERSUPPORT_NAME__GetMotoristDynamicParameter(void);
 void func_00385470(s32 *, char *);
 void func_00385EC8(s32 *, Driver *);
 void func_00386148(s32 *, char *);
@@ -83,8 +83,8 @@ void func_00413FC8(Context *);
 void func_00414130(Context *);
 void func_00411FB0(Context *);
 void func_00414578(Context *);
-s32 func_0038E768(Local *);
-s32 func_0038E738(Local *);
+s32 CarGeometry__IsFixedFoot(Local *);
+s32 CarGeometry__IsFixedHandle(Local *);
 void func_00405470(Context *);
 void func_00405668(Context *);
 void func_00405800(Context *);
@@ -136,7 +136,7 @@ extern "C" void func_00403260(Driver *self, char *car)
     char *params;
     char *last;
     s32 drive, arms, body, hit, special, hit2, is3, is4, is5, any;
-    if (!func_0044F4C0()) return;
+    if (!DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) return;
     params = self->params;
     Hd hd;
     func_00385470(&hd.pose, params);
@@ -217,8 +217,8 @@ extern "C" void func_00403260(Driver *self, char *car)
     else if (kind == 5) func_00414130(&ctx);
     else if (drive) func_00411FB0(&ctx);
     else func_00414578(&ctx);
-    if (arms && func_0038E768(&local) != 1 && !any) func_00405470(&ctx);
-    if (arms && func_0038E738(&local) != 1 && !any) func_00405668(&ctx);
+    if (arms && CarGeometry__IsFixedFoot(&local) != 1 && !any) func_00405470(&ctx);
+    if (arms && CarGeometry__IsFixedHandle(&local) != 1 && !any) func_00405668(&ctx);
     if (arms && any) func_00405800(&ctx);
     if (body) {
         func_00405C68(&ctx, hit2, &rnd.seed);
@@ -238,7 +238,7 @@ extern "C" void func_00403260(Driver *self, char *car)
         if (hands == 1 && !any) func_00411150(&ctx, 1);
     }
     if (any) func_004065B8(&ctx);
-    else if (drive && func_0038E738(&local) != 1) func_00406388(&ctx);
+    else if (drive && CarGeometry__IsFixedHandle(&local) != 1) func_00406388(&ctx);
     else {
         *func_00385BB8(&hd.pose) = 0x1.999998p-4f;
         *func_00385BC8(&hd.pose) = 0x1.999998p-4f;

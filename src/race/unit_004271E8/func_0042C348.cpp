@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /*
- * Motion sample: looks up segment idx (func_0042A3D8), mirrors x when the segment's flag is set,
+ * Motion sample: looks up segment idx (GT4_Motion__PlayList__getElement), mirrors x when the segment's flag is set,
  * takes the two table entries at (int)y and (int)y + 1 (each clamped to 0..n-1), and calls
  * func_0042B440 (int (Motion *, int ia, float sa, int ib, float sb, float blend, Target *), see
  * its source) either with no blend (fraction 0 or equal entries) or blending by frac(y).
@@ -17,7 +17,7 @@
  */
 struct Seg { short *tbl; float a; float b; float c; unsigned short n; unsigned char flag; };
 struct Obj { char p0[8]; char *segs; };
-extern "C" Seg *func_0042A3D8(void *);
+extern "C" Seg *GT4_Motion__PlayList__getElement(void *);
 extern "C" int func_0042B440(Obj *, int, float, int, float, float, int);
 static inline int clampIdx(int i, int last) {
     if (i < 0) return 0;
@@ -25,7 +25,7 @@ static inline int clampIdx(int i, int last) {
     return i;
 }
 extern "C" int func_0042C348(Obj *o, int idx, float x, float y, int arg) {
-    Seg *s = func_0042A3D8(o->segs + idx * 32);
+    Seg *s = GT4_Motion__PlayList__getElement(o->segs + idx * 32);
     if (s->flag) x = (s->a + (s->a + s->c)) - x;
     int last = s->n - 1;
     int i = (int)y;

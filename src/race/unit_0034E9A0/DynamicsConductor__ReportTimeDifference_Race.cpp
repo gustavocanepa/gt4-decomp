@@ -39,7 +39,7 @@ static inline int rows(Self *self)
     return e->fn((char *)self + e->delta);
 }
 
-extern "C" void func_00359238(Self *self)
+extern "C" void DynamicsConductor__ReportTimeDifference_Race(Self *self)
 {
     for (int i = 0; i < rows(self); i++) {
         Data *d = &self->data;

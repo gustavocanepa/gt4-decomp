@@ -26,7 +26,7 @@ extern "C" void func_00384E58(char *, char *, f32, f32, f32);
 extern "C" void func_00384EE8(char *, char *, s32, f32, f32);
 extern "C" void func_00385058(char *, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_00385098(char *, f32);
-extern "C" f32 func_00395400(void *);
+extern "C" f32 RaceCourse__getCourseLength(void *);
 extern "C" f32 func_003DDBC8(s32, f32);
 extern "C" void func_003FC618(char *, f32 *);
 extern "C" void func_003FC7B0(f32 *, char *, f32);
@@ -75,7 +75,7 @@ extern "C" s32 func_0037C138(char *self, char *owner, s32 unused, char *car) {
     case 0:
     default:
         t = func_003FC8E8(path, func_003FD7E0(M2C_FIELD(path, f32 *, 4), M2C_FIELD(path, f32 *, 8),
-                                              func_00395400(M2C_FIELD(self, void **, 0x190)), M2C_FIELD(car, f32 *, 0x34)),
+                                              RaceCourse__getCourseLength(M2C_FIELD(self, void **, 0x190)), M2C_FIELD(car, f32 *, 0x34)),
                           &done);
         break;
     }

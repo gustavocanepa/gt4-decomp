@@ -147,23 +147,23 @@ struct Light { void *vt; char x[0x6C]; };
 struct Info { char pad[0x40]; u16 f40; };
 
 extern "C" {
-void func_004567B0(s32);
+void ModelSet2__farClip(s32);
 void func_004568C0(s32);
 void func_00397E38(Scene *);
 void func_00398718(Scene *);
 void func_00340738(Sorter *, VehicleModel *);
 void func_003407D8(Sorter *);
 s32 func_00340550(VehicleModel *, f32);
-s32 func_00366678(CarEntry *);
+s32 Automobile__getDrawMode(CarEntry *);
 s32 func_003ED928(VehicleModel *, VehicleModel *, f32);
 void func_004A5FE0(s32);
 void func_00105250(Mat *);
 void func_00105280(Mat *, s32);
 void func_00105378(Mat *, void *);
-Info *func_00396800(View *);
+Info *CourseData__getRunway(View *);
 void func_00105460(Mat *, s32, s32);
 void func_00105528(Mat *);
-void func_00105930(Mat *, ViewInfo *);
+void GSBuffer__getTexture(Mat *, ViewInfo *);
 void func_0038E7F8(Ctx *, View *, Node *, f32);
 void func_0038EFF8(Ctx *);
 void func_0038F168(Ctx *, s32);
@@ -171,7 +171,7 @@ void func_0038F240(Ctx *);
 void func_0038F5D0(Ctx *, Mat *, void *, Light *, s32);
 void func_0044EEA8(Light *);
 void func_0044EF18(Light *, f32, f32, f32);
-void func_0044F198(Light *, s32);
+void CameraBase__structor_1(Light *, s32);
 s32 func_003D2A68(void *, CarEntry *);
 }
 
@@ -191,7 +191,7 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
     Iter it;
     Ctx ctx;
 
-    func_004567B0(1);
+    ModelSet2__farClip(1);
     Scene *scene = race->env->view->scene;
     func_00397E38(scene);
     func_00398718(scene);
@@ -216,12 +216,12 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
     isUseProjectionShadow();
     func_00105250(&mat);
     func_00105378(&mat, buffer);
-    bool half = func_00396800(view)->f40 != 0;
+    bool half = CourseData__getRunway(view)->f40 != 0;
     if (half) {
         func_00105460(&mat, 0x100, 0x100);
         func_00105528(&mat);
     }
-    func_00105930(&mat, &vi);
+    GSBuffer__getTexture(&mat, &vi);
     for (it.p = sorter.begin(); it != sorter.end(); ++it) {
         VehicleModel *m = (*it).model;
         CarEntry *ce = m->entry;
@@ -229,7 +229,7 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
             continue;
         if (!func_00340550(m, t))
             continue;
-        if (func_00366678(ce) == 2) {
+        if (Automobile__getDrawMode(ce) == 2) {
             if (func_003ED928((*it).model, player, 0.0f) != 0)
                 continue;
             s32 cur = D_0061850C.cur;
@@ -252,7 +252,7 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
             func_0044EF18(&light, pos.x, pos.y, pos.z);
             func_0038F5D0(&ctx, &mat, buffer, &light, (*it).model == focus);
             light.vt = D_006883F8;
-            func_0044F198(&light, 0);
+            CameraBase__structor_1(&light, 0);
         }
         func_0038EFF8(&ctx);
         s32 few = 0;
@@ -290,7 +290,7 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
         func_004A5FE0(0);
     }
     func_004568C0(0);
-    func_004567B0(0);
+    ModelSet2__farClip(0);
     func_00105280(&mat, 2);
 }
 

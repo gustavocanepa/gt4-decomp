@@ -20,7 +20,7 @@
 typedef int s32; typedef unsigned int u32; typedef float f32;
 
 struct Pitmen;
-extern "C" s32 func_003CC7B0(Pitmen *);
+extern "C" s32 Pitmen__isValid(Pitmen *);
 extern "C" s32 func_0034C750(char *);
 extern "C" void *func_0034C190(char *, s32);
 extern "C" f32 func_003448B8(void *, f32);
@@ -32,14 +32,14 @@ extern "C" s32 func_003C9F38(void *);
 extern "C" void func_003D3040(Pitmen *, s32);
 extern "C" void func_003CD430(Pitmen *, s32, char *);
 extern "C" void func_003D0D88(Pitmen *, s32, char *);
-extern "C" void func_003CFA98(Pitmen *, s32, char *, f32);
-extern "C" void func_003934A0(void *, s32, s32, f32, f32);
-extern "C" void func_00393528(void *, s32);
+extern "C" void Pitmen__update(Pitmen *, s32, char *, f32);
+extern "C" void RaceSoundPlay(void *, s32, s32, f32, f32);
+extern "C" void RaceSoundStop(void *, s32);
 extern "C" void func_003CF570(Pitmen *, char *, f32);
 extern "C" f32 func_003F3708(void *);
 extern "C" f32 func_003F3720(void *);
 extern "C" f32 func_003F3738(void *);
-extern "C" s32 func_003CC958(s32);
+extern "C" s32 Pitmen__is_tireman(s32);
 extern "C" s32 func_003D34D8(void *, void *);
 extern "C" void func_003CAFE0(void *);
 
@@ -84,7 +84,7 @@ static inline f32 at(char *base, s32 off) { return *(f32 *)(base + off); }
 extern "C" void func_003D03E0(Pitmen *self, char *owner, f32 dt) {
     f32 s, c, w;
     s32 i;
-    if (!func_003CC7B0(self)) return;
+    if (!Pitmen__isValid(self)) return;
     bool ok = func_0034C750(owner);
     if (!ok) return;
     s32 n = I(owner, 0xF8A0);
@@ -139,7 +139,7 @@ extern "C" void func_003D03E0(Pitmen *self, char *owner, f32 dt) {
     }
     for (i = 0; i < n; i++) {
         func_003D0D88(self, i, owner);
-        func_003CFA98(self, i, owner, dt);
+        Pitmen__update(self, i, owner, dt);
     }
     s32 all = 1;
     for (i = 0; i < n; i++) {
@@ -148,11 +148,11 @@ extern "C" void func_003D03E0(Pitmen *self, char *owner, f32 dt) {
             break;
         }
     }
-    if (all) func_00393528((char *)self + 0x98E8, 1);
+    if (all) RaceSoundStop((char *)self + 0x98E8, 1);
     for (i = 0; i < n; i++) {
         if (((Rows *)((char *)self + 8))->pair[i].a == ((Rows *)((char *)self + 8))->pair[i].b) continue;
         if (((Rows *)((char *)self + 8))->pair[i].a == 0) continue;
-        func_003934A0((char *)self + 0x98E8, 0x46, 0x40, 1.0f, 1.0f);
+        RaceSoundPlay((char *)self + 0x98E8, 0x46, 0x40, 1.0f, 1.0f);
         break;
     }
     func_003CF570(self, owner, dt);
@@ -191,7 +191,7 @@ extern "C" void func_003D03E0(Pitmen *self, char *owner, f32 dt) {
             Sphere sp;
             func_0057D8A0(F(u, 0x3F4), &c, &s);
             f32 rad, k;
-            if (func_003CC958(j)) {
+            if (Pitmen__is_tireman(j)) {
                 rad = 0x1.999998p-3f;
                 k = 0x1.333332p+0f;
             } else {

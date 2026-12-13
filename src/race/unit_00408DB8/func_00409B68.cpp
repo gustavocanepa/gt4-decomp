@@ -35,9 +35,9 @@ struct Out { float f0; float f4; int count; Unit unit[4]; };
 struct Entry { Light *l; float w; float x, y, z; };
 
 extern "C" int func_00409A48(Obj *, Hit *, Probe *, float, float, float);
-extern "C" Area *func_00396800(Model *);
+extern "C" Area *CourseData__getRunway(Model *);
 extern "C" short *func_003E6C60(Area *, Key *);
-extern "C" void func_004099F0(Out *) throw();
+extern "C" void ConcourseLighting__clear(Out *) throw();
 extern "C" float func_004A5ED8(float);
 extern "C" float func_0057D6C0(float, float);
 
@@ -61,13 +61,13 @@ extern "C" int func_00409B68(Out *out, float x, float y, float z, Obj *obj, Prob
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Area *area = func_00396800(obj->model);
+    Area *area = CourseData__getRunway(obj->model);
     if (area != 0 && __builtin_expect(area->enabled, 0)) {
         Entry ent[9];
         Key key(q->id);
         short *list = func_003E6C60(area, &key);
         if (list == 0) {
-            func_004099F0(out);
+            ConcourseLighting__clear(out);
             out->f4 = 0;
             out->f0 = 1.0f;
             return 1;

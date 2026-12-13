@@ -87,7 +87,7 @@ Vec func_0041B898(Joint *j);
 Vec func_0041B9E0(Joint *j);
 s32 func_00420AA8(s32 *flag, Joint *j1, Joint *j2, Joint *j3, f32 l1, f32 l2, f32 l3, const Vec *pole, const Vec *base, const Vec *target,
                   const Vec *axis, const Vec *up, const Angle &minAngle, s32 mode);
-Vec func_00421E50(const Quat *q, const Vec *v);
+Vec Numerical_Math__Quaternion__rotate(const Quat *q, const Vec *v);
 Angle func_00423AA0(const Vec *a, const Vec *b, const Vec *axis);
 Debug *func_00418FF8(Debug *d, const Grip *g);
 Mat3 *func_00421C58(Mat3 *out, const Quat *q);
@@ -157,7 +157,7 @@ extern "C" s32 func_0041CB20(Params *p, Body *b, Grip *g, const Vec *target, Res
             f32 l = v.lengthSq();
             if (0x1.a36e2ep-14f < l) {
                 q = b->spine[2].rotation();
-                Vec fwd = func_00421E50(&q, &D_00622B20);
+                Vec fwd = Numerical_Math__Quaternion__rotate(&q, &D_00622B20);
                 v = scaled(v, rsqrt(l));
                 Vec axis = func_0041B9E0(&b->spine[2]);
                 f32 tw = func_00423AA0(&fwd, &v, &axis).value() * 0.25f;

@@ -29,7 +29,7 @@ extern "C" {
 Rect *func_0021A760(View *);
 int func_0021A808(View *);
 void func_004AA4A0(void);
-void func_004A5418(int);
+void pglPushAttrib(int);
 void func_004AB040(int);
 void func_004A1638(int);
 void func_004A26F0(int);
@@ -46,7 +46,7 @@ void func_001FE5B0(void *, Holder *);
 void func_004A60B0(float, float, float, float);
 void func_0049F7D8(float, float, float, float, float, float);
 Cam *func_0021A798(View *);
-void func_004A5348(int);
+void RaceEntryCar__update(int);
 void func_004A53F8(void);
 void func_004A7454(void);
 int func_00105818(void *);
@@ -77,7 +77,7 @@ extern char D_006184D0[];
 extern char D_00618604[];
 extern char D_00618E40[];
 
-extern "C" void func_00217058(Self *self, View *view, View *other)
+extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *other)
 {
     Rect in;
     Rect out;
@@ -99,7 +99,7 @@ extern "C" void func_00217058(Self *self, View *view, View *other)
     float dim = 0.3f;
     if (self->hidden != 0) return;
 
-    func_004A5418(0x887);
+    pglPushAttrib(0x887);
     func_004AB040(8);
     func_004A1638(5);
     func_004A26F0(3);
@@ -135,7 +135,7 @@ extern "C" void func_00217058(Self *self, View *view, View *other)
     float half = 0.5f;
     func_0049F7D8(0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
     Cam *cam = func_0021A798(view);
-    func_004A5348(1);
+    RaceEntryCar__update(1);
     func_004A53F8();
     func_004A7454();
     float cx = out.x + out.w * half;
@@ -151,7 +151,7 @@ extern "C" void func_00217058(Self *self, View *view, View *other)
     float t = func_0057D380(fov);
     func_004A59B8(-cx, right, bottom, cy, nearz, farz, hh / t);
     func_00107328(D_006184D0);
-    func_004A5348(0);
+    RaceEntryCar__update(0);
     func_004A53F8();
     func_004A2980(0xFFFFFF);
     func_004A3078(0x80000000);
@@ -199,9 +199,9 @@ extern "C" void func_00217058(Self *self, View *view, View *other)
         func_004A6788(zero, zero, tw, th, res->x, res->y, res->x + res->w, res->y + res->h);
     }
     func_0049CE68(0);
-    func_004A5348(0);
+    RaceEntryCar__update(0);
     func_004A5400();
-    func_004A5348(1);
+    RaceEntryCar__update(1);
     func_004A5400();
     func_001055C0(&a);
     func_001055C0(&b);
