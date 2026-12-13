@@ -1,48 +1,26 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct V2 {
-    float x, y;
-};
+#include "car_collision.h"
 
-struct Point {
-    V2 pos;                 /* 0x00 */
-    V2 norm;                /* 0x08 */
-    V2 world;               /* 0x10 */
-    char pad18[0x44 - 0x18];
-};
+using namespace CarCollision;
 
-struct Obj {
-    char pad0[8];
-    Point points[8];        /* 0x008 */
-    char pad228[0x390 - 0x228];
-    V2 pos;                 /* 0x390 */
-    float z;                /* 0x398 */
-    char pad39c[0x430 - 0x39C];
-    int active;             /* 0x430 */
-    char pad434[0x4A8 - 0x434];
-    Obj *objects;           /* 0x4A8 */
-    char pad4ac[0x4C4 - 0x4AC];
-    float radius[8];        /* 0x4C4 */
-    char pad4e4[0x4F0 - 0x4E4];
-};
+extern "C" void func_0045CBB8(Body *, float, float) throw();
 
-extern "C" void func_0045CBB8(Obj *, float, float) throw();
-
-extern "C" void func_0045FAD0(Obj *self, int index)
+extern "C" void func_0045FAD0(Body *self, int index)
 {
     if (!self->active) return;
-    Obj *other = &self->objects[index];
+    Body *other = &self->bodies[index];
     if (!other->active) return;
-    if (__builtin_fabsf(self->z - other->z) > 4.0f) return;
-    float dx = other->pos.x - self->pos.x, dy = other->pos.y - self->pos.y;
-    if (self->radius[index] < dx * dx + dy * dy) return;
+    if (__builtin_fabsf(self->height - other->height) > 4.0f) return;
+    float dx = other->position.x - self->position.x, dy = other->position.y - self->position.y;
+    if (self->combinedRadiusSq[index] < dx * dx + dy * dy) return;
     float by = 0.0f, bx = 0.0f, best = 0.0f;
-    Point *p = other->points;
+    Vertex *p = other->vertices;
     for (int i = 0; i < 8; i++, p++) {
         float px = p->world.x, py = p->world.y;
         float ny = 0.0f, nx = 0.0f, depth = 0.0f;
         int hit = 0;
-        Point *prev = &self->points[7];
-        Point *cur = &self->points[0];
+        Vertex *prev = &self->vertices[7];
+        Vertex *cur = &self->vertices[0];
         int j;
         for (j = 0; j < 8; j++, prev = cur++) {
             float ex = cur->world.x - prev->world.x, ey = cur->world.y - prev->world.y;

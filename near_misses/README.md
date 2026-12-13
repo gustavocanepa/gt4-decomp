@@ -49,7 +49,9 @@ This is a snapshot from 2026-12-05.
 | [0010D080](func_0010D080.cpp) | 9 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
 | [00471550](func_00471550.c) | 3 | 122 | ee-gcc2.96-nsa-nogcse |
+| [00534E18](func_00534E18.c) | 6 | 126 | ee-gcc2.96-as2004 |
 | [00336068](func_00336068.cpp) | 2 | 98 | ee-gcc2.96-no-strict-aliasing |
+| [0042C348](func_0042C348.cpp) | 15 | 81 | ee-gcc2.96-no-strict-aliasing |
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [00463EA8](func_00463EA8.cpp) | 15 | 531 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
@@ -64,3 +66,15 @@ This is a snapshot from 2026-12-05.
 | [003CAAC8](func_003CAAC8.cpp) | 13 | 256 | ee-gcc2.96-no-strict-aliasing |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 12 | 177 | ee-gcc2.96-no-strict-aliasing |
+| [0039A480](func_0039A480.cpp) | 14 | 29 | default |
+| [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
+| [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
+| [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
+| [003FFD10](func_003FFD10.cpp) | 2 | 445 | ee-gcc2.96-no-strict-aliasing |
+| [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
+| [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
+| [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |
+| [004BDF68](func_004BDF68.c) | 13 | 275 | ee-gcc2.96-no-strict-aliasing |
+| [005186A8](func_005186A8.cpp) | 13 | 186 | ee-gcc2.96-nsa-g |
+| [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
+| [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
