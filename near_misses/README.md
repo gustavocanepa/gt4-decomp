@@ -21,7 +21,6 @@ This is a snapshot from 2026-12-05.
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
-| [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 4 | 29 | ee-gcc2.96-nosched1 |
 | [004A4DE0](func_004A4DE0.cpp) | 4 | 89 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 4 | 186 | ee-gcc2.9-991111 |
