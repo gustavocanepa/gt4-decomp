@@ -40,7 +40,7 @@ This is a snapshot from 2026-12-05.
 | [00425770](func_00425770.cpp) | 9 | 31 | ee-gcc2.96-nosched1 |
 | [00564B18](func_00564B18.c) | 6 | 35 | ee-gcc2.96-nosched1 |
 | [0055E948](func_0055E948.cpp) | 11 | 60 | ee-gcc2.96-no-strict-aliasing |
-| [00533790](func_00533790.c) | 8 | 341 | default |
+| [00533790](func_00533790.c) | 7 | 341 | default |
 | [0055EFC8](func_0055EFC8.cpp) | 13 | 14 | default |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [0054C430](func_0054C430.cpp) | 13 | 124 | ee-gcc2.96-no-strict-aliasing |

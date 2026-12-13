@@ -1,8 +1,10 @@
-/* NOT MATCHING: 8 of 341 instructions differ (0 op-rows). Not part of the build. */
-/* The two connection-state fields are enum types (T_ST, T_100), and the callback block is copied as
- * notifyArg, notify, f130, then f12C: every instruction is now in retail's order. Left: register numbers only.
- * Retail loads notifyArg into v1 and notify into v0 (ours the other way), and the D_0064B4A8 pointer into v1
- * with fAC in a2. Block-scoped temporaries in every order and a struct copy of the four fields did not fix it. */
+/* NOT MATCHING: 7 of 341 instructions differ (0 op-rows). Not part of the build. */
+/* The service table is read as D_0064B4A8[0]: an array element has a real alias set, so after reload the
+ * create-pointer load depends only on the conn+0x128 store (its $v1), and notify is copied before
+ * notifyArg: all five callback/pointer registers now match retail. Left: retail issues notifyArg's load
+ * and store before notify's and B0/ptr before fAC; ours keeps notify first because sched1 issues the
+ * notify load first (the only order that gives notify $v0 in local-alloc), and sched2 ties both on
+ * priority and dependents, so the luid from sched1 decides. */
 typedef unsigned short u16;
 typedef enum StE { ST0, ST1, ST2, ST3 } StE;
 typedef enum XE { X0 } XE;
@@ -135,7 +137,7 @@ typedef struct Ops4 {
     void (*f44)(Conn *, int);
 } Ops4;
 
-extern NetOps *D_0064B4A8;
+extern NetOps *D_0064B4A8[];
 extern Ops2 *D_0064B4AC;
 extern Ops3 *D_0064B4B0;
 extern Ops4 *D_0064B4B4;
@@ -209,7 +211,7 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
         len = ptr - buf;
         ptr = buf;
     }
-    D_0064B4A8->init(&prm);
+    D_0064B4A8[0]->init(&prm);
     if (dst->type == 1 || dst->type == 4) {
         prm.mode = 0;
     } else if (dst->type == 3) {
@@ -235,15 +237,15 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
     prm.cb48 = func_00536CA0;
     conn = func_00535B08();
     if (conn == 0) return 0x16;
-    conn->notifyArg = ctx->notifyArg;
     conn->notify = ctx->notify;
+    conn->notifyArg = ctx->notifyArg;
     conn->f130 = ctx->fB0;
     prm.conn = conn;
     conn->f12C = ctx->fAC;
-    r = D_0064B4A8->create(&sock, &prm);
+    r = D_0064B4A8[0]->create(&sock, &prm);
     if (r != 0) {
         int e;
-        D_0064B4A8->close(sock);
+        D_0064B4A8[0]->close(sock);
         if (conn->notify != 0) {
             func_005A48D8(&ev1, 0, 0x14);
             ev1.f0 = 0;
@@ -279,7 +281,7 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
         out->err = D_0064B4AC->f4(conn, ctx->f4, ctx->fCC);
     }
     if (out->err != 0) {
-        D_0064B4A8->close(sock);
+        D_0064B4A8[0]->close(sock);
         if (conn->notify != 0) {
             func_005A48D8(&ev2, 0, 0x14);
             ev2.f0 = 0;
@@ -303,7 +305,7 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
     if (conn->notify == 0) {
         func_0053A860(&tm);
         while (conn->state == 2) {
-            int pr = D_0064B4A8->poll(sock, 1);
+            int pr = D_0064B4A8[0]->poll(sock, 1);
             if (pr != 0) {
                 conn->state = 3;
                 out->err = func_00535780(pr);
