@@ -1,6 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (pi alias; chained float store; dim declared early; shared zero/half locals; which = 1 selector; separate if (flag)/if (!flag) calls instead of if/else). Rewritten naturally it is 453 of 460 instructions off. Not part of the build. */
-/*
+/* NOT MATCHING: 2 of 471 instructions differ. Before the func_004A6788 call in the pass loop the
+ * original issues `mtc1 $zero, $f12` (the reload of the zero argument) before the loop counter's
+ * `addiu $s4, $s4, 1`; this draft issues them the other way round. Moving i++, the zero variable or
+ * the argument temporaries in the source does not change the order. Not part of the build.
+ *
  * mRenderContextPS2 virtual 64: renders the view through the frame buffer records of D_0061850C.
  * The owner's virtual 0x1F8 maps the view's rectangle; the view's mode gives 2 or 4 sub-passes.
  * Unless the context is hidden it sets up the render state, two frame contexts and a texture
@@ -10,16 +13,12 @@
  * func_004A6788. Retail details: the source rectangle's address is held from the start
  * (`Rect *pi = &in`), the output rectangle is cleared with one chained float store, 0.3 and 0.5
  * are float locals, one `zero` local is shared by the zero arguments, and the result context is
- * chosen through `which = 1` declared before the loop. The frame contexts and the texture holder
- * are C++ objects (constructor and destructor calls), and the two blend calls are separate guarded
- * calls (`if (flag != 0)` / `if (flag == 0)`): flow's no-op USE after the second call then takes
- * the issue slot that otherwise lets the loop counter's increment overtake the zero argument. */
+ * chosen through `which = 1` declared before the loop. */
 struct VEntry { short delta; short index; void *fn; };
 struct Rect { float x, y, w, h; };
 struct Frame { char pad0[8]; int width; char pad0C[0x30]; };
-struct Ctx { int f0; int f4; int f8; int fC; int x; int y; int w; int h; char pad20[0x20];
-    Ctx(Frame *) __asm__("func_00105378"); ~Ctx() __asm__("func_00105280"); };
-struct Holder { int f0; int f4; int f8; char padC[0x34]; Holder() __asm__("func_00107AE8"); ~Holder() __asm__("func_00107B00"); };
+struct Ctx { int f0; int f4; int f8; int fC; int x; int y; int w; int h; char pad20[0x20]; };
+struct Holder { int f0; int f4; int f8; char padC[0x34]; };
 struct Cam { char pad0[8]; float near; float far; };
 struct Info { char pad0[0x18]; int id; };
 struct Self { int f0; char *vtbl; char pad8[0x1DA0 - 8]; int hidden; };
@@ -30,16 +29,18 @@ extern "C" {
 Rect *func_0021A760(View *);
 int func_0021A808(View *);
 void func_004AA4A0(void);
-void pglPushAttrib(int);
+void func_004A5418(int);
 void func_004AB040(int);
 void func_004A1638(int);
 void func_004A26F0(int);
 void func_004A4550(int, int);
 void func_004A2930(int, int, int, int);
+void func_00105378(Ctx *, Frame *);
 void func_00105528(Ctx *);
 void func_00105670(Ctx *);
 void func_001056A0(void *);
 void func_00105708(void *);
+void func_00107AE8(Holder *);
 Src *func_0021A7C8(View *);
 void func_00107BE8(Holder *, Info *);
 void func_0049CE68(int);
@@ -47,7 +48,7 @@ void func_001FE5B0(void *, Holder *);
 void func_004A60B0(float, float, float, float);
 void func_0049F7D8(float, float, float, float, float, float);
 Cam *func_0021A798(View *);
-void RaceEntryCar__update(int);
+void func_004A5348(int);
 void func_004A53F8(void);
 void func_004A7454(void);
 int func_00105818(void *);
@@ -69,8 +70,10 @@ float func_002317C8(Self *);
 void func_004AA1D8(float, float, float, float);
 void func_004A2808(signed char, float);
 void func_004A6788(float, float, float, float, float, float, float, float);
+void func_00105280(void *, int);
 void func_001055C0(Ctx *);
 void func_004A5688(void);
+void func_00107B00(Holder *, int);
 }
 struct FrameTable { Frame f[2]; int cur; char pad7C[0xF8 - 0x7C]; char back[4]; };
 extern FrameTable D_0061850C;
@@ -78,7 +81,7 @@ extern char D_006184D0[];
 extern char D_00618604[];
 extern char D_00618E40[];
 
-extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *other)
+extern "C" void func_00217058(Self *self, View *view, View *other)
 {
     Rect in;
     Rect out;
@@ -100,7 +103,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     float dim = 0.3f;
     if (self->hidden != 0) return;
 
-    pglPushAttrib(0x887);
+    func_004A5418(0x887);
     func_004AB040(8);
     func_004A1638(5);
     func_004A26F0(3);
@@ -110,8 +113,10 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     func_004A2930(1, 1, 1, 1);
     FrameTable *ft = &D_0061850C;
     Frame *frame = &ft->f[ft->cur];
-    Ctx a(frame);
-    Ctx b(frame);
+    Ctx a;
+    func_00105378(&a, frame);
+    Ctx b;
+    func_00105378(&b, frame);
     a.f4 = 0;
     func_00105528(&a);
     func_00105670(&a);
@@ -120,6 +125,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     func_001056A0(&b);
     func_00105708(ft->back);
     Holder h;
+    func_00107AE8(&h);
     Src *src = func_0021A7C8(view);
     if (src != 0) {
         VEntry *e = (VEntry *)(src->vtbl + 0x80);
@@ -136,7 +142,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     float half = 0.5f;
     func_0049F7D8(0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
     Cam *cam = func_0021A798(view);
-    RaceEntryCar__update(1);
+    func_004A5348(1);
     func_004A53F8();
     func_004A7454();
     float cx = out.x + out.w * half;
@@ -152,7 +158,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     float t = func_0057D380(fov);
     func_004A59B8(-cx, right, bottom, cy, nearz, farz, hh / t);
     func_00107328(D_006184D0);
-    RaceEntryCar__update(0);
+    func_004A5348(0);
     func_004A53F8();
     func_004A2980(0xFFFFFF);
     func_004A3078(0x80000000);
@@ -183,7 +189,8 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
         func_004A5400();
         Ctx *res = which ? &a : &b;
         func_00105728(res);
-        Ctx tmp(frame);
+        Ctx tmp;
+        func_00105378(&tmp, frame);
         func_001054A0(&tmp, 0);
         func_001056A0(&tmp);
         func_004A4550(3, 0);
@@ -194,15 +201,16 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
         func_004A1638(6);
         func_004AA1D8(1.0f, 1.0f, 1.0f, func_002317C8(self));
         if (flag != 0) func_004A2808(0x68, alpha * dim);
-        if (flag == 0) func_004A2808(0x64, alpha);
+        else func_004A2808(0x64, alpha);
         float tw = tmp.f8;
         float th = func_00105818(&tmp);
         func_004A6788(zero, zero, tw, th, res->x, res->y, res->x + res->w, res->y + res->h);
+        func_00105280(&tmp, 2);
     }
     func_0049CE68(0);
-    RaceEntryCar__update(0);
+    func_004A5348(0);
     func_004A5400();
-    RaceEntryCar__update(1);
+    func_004A5348(1);
     func_004A5400();
     func_001055C0(&a);
     func_001055C0(&b);
@@ -216,4 +224,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     func_004A29A8(0);
     func_004A5688();
     func_004A2930(1, 1, 1, 0);
+    func_00107B00(&h, 2);
+    func_00105280(&b, 2);
+    func_00105280(&a, 2);
 }
