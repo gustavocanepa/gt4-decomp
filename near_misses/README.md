@@ -64,3 +64,4 @@ This is a snapshot from 2026-12-05.
 | [00548A80](func_00548A80.c) | 11 | 167 | default |
 | [00590978](func_00590978.c) | 9 | 58 | ee-gcc2.9-991111 |
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
+| [003CAAC8](func_003CAAC8.cpp) | 13 | 256 | ee-gcc2.96-no-strict-aliasing |
