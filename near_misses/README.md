@@ -107,7 +107,6 @@ match in a form the original programmers would plausibly have written.
 | [00528BA8](func_00528BA8.c) | 157 | 175 | default |
 | [003C1430](func_003C1430.cpp) | 180 | 186 | ee-gcc2.96-no-strict-aliasing |
 | [00340950](func_00340950.cpp) | 311 | 416 | ee-gcc2.96-no-strict-aliasing |
-| [00359238](func_00359238.cpp) | 152 | 159 | ee-gcc2.96-no-strict-aliasing |
 | [0036E4B8](func_0036E4B8.cpp) | 264 | 266 | ee-gcc2.96-no-strict-aliasing |
 | [0037C138](func_0037C138.cpp) | 506 | 515 | ee-gcc2.96-no-strict-aliasing |
 | [003834A0](func_003834A0.cpp) | 174 | 178 | ee-gcc2.96-no-strict-aliasing |
