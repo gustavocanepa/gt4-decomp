@@ -114,7 +114,6 @@ match in a form the original programmers would plausibly have written.
 | [003B5438](func_003B5438.c) | 145 | 324 | ee-gcc2.96-no-strict-aliasing |
 | [003CE4A0](func_003CE4A0.cpp) | 230 | 288 | ee-gcc2.96-nsa-nogcse |
 | [003D03E0](func_003D03E0.cpp) | 397 | 447 | ee-gcc2.96-no-strict-aliasing |
-| [003FE0A8](func_003FE0A8.cpp) | 138 | 171 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 536 | 604 | ee-gcc2.96-no-strict-aliasing |
 | [00409B68](func_00409B68.cpp) | 373 | 406 | ee-gcc2.96-no-strict-aliasing |
 | [004242F0](func_004242F0.cpp) | 126 | 127 | ee-gcc2.96-no-strict-aliasing |
