@@ -17,26 +17,19 @@ enum { TireKinds = 13, WordCount = (TireKinds + 31) / 32 };
 
 struct Choices {
     char unknown[0x3c];
-    struct Membership {
-        int count;
-        u32 words[WordCount];  // +0x40 in Choices
+    struct Counter {
+        int value;
 
-        void clearBits() {
-            for (int i = 0; i < WordCount; ++i)
-                words[i] = 0;
-        }
-        void increment() { ++count; }
-    } members;
+        void increment() { ++value; }
+    } count;
+    u32 words[WordCount];
 
     void insert(int index) {
-        // As in 004078D0, compute the word offset relative to the choice set.
-        u32 offset = 0x40 + (index >> 5) * sizeof(u32);
-        u32 *word = (u32 *)((char *)this + offset);
+        u32 old = words[index >> 5];
         u32 mask = 1u << (index & 31);
-        u32 old = *word;
         if (!(old & mask)) {
-            *word = old | mask;
-            members.increment();
+            words[index >> 5] = old | mask;
+            count.increment();
         }
     }
 };
@@ -44,10 +37,12 @@ struct Choices {
 struct Selection {
     int position, unknown;
     Choices choices;
+
     void reset() {
         position = 0;
-        choices.members.count = 0;
-        choices.members.clearBits();
+        choices.count.value = 0;
+        for (int i = 0; i < WordCount; ++i)
+            choices.words[i] = 0;
     }
 };
 struct State {
@@ -69,6 +64,7 @@ extern "C" void func_004076E0(State *state, Entry *entry) {
     for (i = 0; i < TireKinds; ++i)
         if (func_00441300(i) == frontGroup)
             state->front.choices.insert(i);
+
     int rearGroup = func_00441300(rear);
     for (i = 0; i < TireKinds; ++i)
         if (func_00441300(i) == rearGroup)
