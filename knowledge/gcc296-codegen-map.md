@@ -2623,3 +2623,26 @@ The JPEG decoder's IDCT (IJG jidctfst.c form). Two levers, each confirmed by a s
 - Also in this function: the tables must be `extern const` (unchanging loads; non-const is 63 rows
   off), and no `int *error = &self->error` is needed: gcc hoists `self+4` itself and every table
   loop takes it as its base.
+
+## 65. Straight-line float code: registers from local-alloc spans, then sched2 ties by sched1 order (func_00422710, MATCH 2026-12-15)
+
+A 50-instruction quaternion step (one basic block, all pseudos local) had every multiply and
+expression tree right and still 29 rows off. Three decisions stack up, each fed by the one before:
+
+1. **sched1** orders the block by priority, then INSN_REG_WEIGHT (sets minus inputs dying there,
+   computed by flow in *input* order, so it changes with statement order), then luid.
+2. **local-alloc** ties an output to its first dying input (the second if commutative), so each
+   `a - b + c` sum becomes one quantity from its first product to its store. Quantities go in
+   order of floor_log2(refs) * refs / (2 * span) (span in the scheduled order), ties by birth, and
+   each takes the lowest FP register free over its span. The four partial sums' order (py $f0,
+   px $f1, pw $f2, pz $f3 in the original) is just the order of their spans.
+3. **sched2** reorders with the allocated registers; among equal-priority insns the luid (sched1's
+   output order) decides, which fixed the order of the final `b*q` / `a*p` multiplies and adds.
+
+No statement or declaration order satisfied all three. The lever was a source shape: the `b*q`
+products written as their own locals before the product sums (`float bx = b * x; ...`), then
+`t.c.x = a * px + bx`. That moves the four `b*` multiplies in the input order independently of
+the `a*` ones. How it was found: replay sched1 with tools/schedsim.py, feed the order into a
+local-alloc model (build/work/422710/an/lalloc.py, exact on two real compiles), recompute the
+register weights for each candidate input order, and search orders for the original's registers
+plus the luid constraints sched2 needs. 198 model hits, 51 compiled to MATCH.
