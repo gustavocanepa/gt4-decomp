@@ -1,5 +1,25 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 4 of 303 instructions differ. Not part of the build. */
+/* NOT MATCHING: 3 of 303 instructions differ. Not part of the build.
+ *
+ * What's left: the projected y value. The original keeps it in $f3 for its whole life (its only three
+ * uses are `lwc1 $f3,0x114($sp)`, `neg.s $f20,$f3` and `div.s $f21,$f0,$f3`); this source puts it in
+ * $f21, sharing a variable with the quotient `a`. Given its own variable it gets $f2 and z moves to $f3.
+ *
+ * Why: sched1 issues the z and w loads ahead of y (their chains after the call are longer), so
+ * local-alloc gives y $f2 (priority 12000 against z's 6666). To get $f3, y must be allocated by
+ * global.c, which needs a second set or death that later disappears.
+ *
+ * A full match exists but is not used, because it needs a redundant re-read: take `f32 &oy = out.y;`
+ * before the loop, then `f32 y = out.y; f32 ny = -y; y = oy;`. The second assignment gives y two sets,
+ * so global.c gives it $f3; the reference gets no register, reload turns it into 0x114($sp), and
+ * reload_cse deletes the now-identical second load. It assigns a variable the value it already holds
+ * only to change register allocation, which counts as dummy code under this project's rules.
+ *
+ * Natural shapes tried without success: a shared function-scope temporary or two real assignment arms
+ * (y would share $f3 with the other value, which the original never does), inline solve/getY helpers
+ * (6-12), reference or pointer out-parameters (158-305), struct returns (166-174), and a one-float
+ * struct (96: the first use gets $f3, but the second gets $f1 plus a mov.s because w dies first). That
+ * last shape would match if the `a` division were scheduled before the ny + w add. */
 typedef int s32;
 typedef float f32;
 
@@ -39,7 +59,7 @@ extern "C" void func_004A2A10(s32);
 extern "C" void func_004A5348(s32);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
-extern "C" void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" f32 func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004A74B4(Mtx *);
 extern "C" void func_004A7550(Mtx *);
 extern "C" void func_004A7698(Mtx *);
@@ -108,9 +128,9 @@ extern "C" void func_00216988(Tex *self, Rect *rect) {
         func_004A74B4(&inv);
         Vec out;
         func_004A7AA8(&out, &v);
-        off = out.y;
-        f32 a = -(out.z + out.w) / off;
-        f32 ny = -off;
+        f32 a = out.y;
+        f32 ny = -a;
+        a = -(out.z + out.w) / a;
         f32 b = -(ny + out.w) / out.z;
         func_004A5400();
         Vec3 pos[4];

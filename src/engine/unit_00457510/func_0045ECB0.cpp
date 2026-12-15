@@ -1,156 +1,112 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct V2 {
-    float x, y;
-    V2() {}
-};
+#include "car_collision.h"
 
-struct Item {
-    char pad[0x20];
-    int flags;              /* 0x20 */
-    char pad24[0x44 - 0x24];
-};
-
-struct Edge {
-    float x0, y0;           /* 0x00 */
-    float x1, y1;           /* 0x08 */
-    float nx, ny, k;        /* 0x10 */
-    char pad[0x2C - 0x1C];
-};
-
-struct Obj {
-    char pad0[8];
-    Item items[8];          /* 0x008 */
-    Edge edges[8];          /* 0x228 */
-    char pad388[4];
-    float t0;               /* 0x38C */
-    V2 pos;                 /* 0x390 */
-    float z;                /* 0x398 */
-    float angle;            /* 0x39C */
-    float t1;               /* 0x3A0 */
-    V2 npos;                /* 0x3A4 */
-    float nz;               /* 0x3AC */
-    float nangle;           /* 0x3B0 */
-    V2 delta;               /* 0x3B4 */
-    char pad3bc[0x18];
-    V2 low;                 /* 0x3D4 */
-    V2 high;                /* 0x3DC */
-    V2 size;                /* 0x3E4 */
-    int pad3ec;
-    int hit;                /* 0x3F0 */
-    int hit2;               /* 0x3F4 */
-    int pad3f8;
-    float time;             /* 0x3FC */
-    char pad400[8];
-    int edge;               /* 0x408 */
-    int other;              /* 0x40C */
-    int vertex;             /* 0x410 */
-    V2 point;               /* 0x414 */
-    char pad41c[0x14];
-    int active;             /* 0x430 */
-    int front;              /* 0x434 */
-    int back;               /* 0x438 */
-    int pad43c;
-    int contact;            /* 0x440 */
-    char pad444[0x64];
-    Obj *objects;           /* 0x4A8 */
-    char pad4ac[0x18];
-    float radius[8];        /* 0x4C4 */
-    char pad4e4[0xC];
-};
+using namespace CarCollision;
 
 extern "C" float func_0057D2B8(float) throw();
 extern "C" float func_0057D1F0(float);
 
-extern "C" int func_0045ECB0(Obj *self, int index)
+extern "C" int func_0045ECB0(Body *self, int index)
 {
     if (!self->active) return 0;
-    Obj *other = &self->objects[index];
+    Body *other = &self->bodies[index];
     if (!other->active) return 0;
-    if (__builtin_fabsf(self->z - other->z) > 4.0f) return 0;
-    float dx = other->high.x - self->low.x, dy = other->high.y - self->low.y;
+    if (__builtin_fabsf(self->height - other->height) > 4.0f) return 0;
+    float dx = other->boundsMax.x - self->boundsMin.x, dy = other->boundsMax.y - self->boundsMin.y;
     if (dx < 0.0f) return 0;
     if (dy < 0.0f) return 0;
-    if (other->size.x + self->size.x < dx) return 0;
-    if (other->size.y + self->size.y < dy) return 0;
+    if (other->boundsSize.x + self->boundsSize.x < dx) return 0;
+    if (other->boundsSize.y + self->boundsSize.y < dy) return 0;
 
-    V2 a, b, c, d, e, f, hit, p, q, u, v, w;
-    b.x = other->delta.x - self->delta.x;
-    b.y = other->delta.y - self->delta.y;
-    a.x = other->pos.x - self->pos.x;
-    a.y = other->pos.y - self->pos.y;
-    float len = b.x * b.x + b.y * b.y;
-    float proj = -a.x * b.x - a.y * b.y;
-    if (proj <= 0.0f) c = a;
-    else if (len <= proj) { c.x = a.x + b.x; c.y = a.y + b.y; }
-    else { float t = proj / len; c.x = a.x + b.x * t; c.y = a.y + b.y * t; }
-    if (self->radius[index] < c.x * c.x + c.y * c.y) return 0;
+    // Reject pairs whose closest approach exceeds the sum of their radii.
+    Vec2 separation, motion, closest, predicted, localStart, localEnd;
+    Vec2 hit, startPoint, endPoint, toA, toB, travel;
+    motion.x = other->delta.x - self->delta.x;
+    motion.y = other->delta.y - self->delta.y;
+    separation.x = other->position.x - self->position.x;
+    separation.y = other->position.y - self->position.y;
+    float len = motion.x * motion.x + motion.y * motion.y;
+    float proj = -separation.x * motion.x - separation.y * motion.y;
+    if (proj <= 0.0f) {
+        closest = separation;
+    } else if (len <= proj) {
+        closest.x = separation.x + motion.x;
+        closest.y = separation.y + motion.y;
+    } else {
+        float t = proj / len;
+        closest.x = separation.x + motion.x * t;
+        closest.y = separation.y + motion.y * t;
+    }
+    if (self->combinedRadiusSq[index] < closest.x * closest.x + closest.y * closest.y) return 0;
 
-    d.x = other->npos.x - self->npos.x;
-    d.y = other->npos.y - self->npos.y;
+    // Sweep each partner vertex against our edges in our local frame.
+    predicted.x = other->predictedPosition.x - self->predictedPosition.x;
+    predicted.y = other->predictedPosition.y - self->predictedPosition.y;
     float angle = other->angle - self->angle;
-    float nangle = other->nangle - self->nangle;
+    float predictedAngle = other->predictedAngle - self->predictedAngle;
     float s0 = func_0057D2B8(-self->angle);
     float c0 = func_0057D1F0(-self->angle);
-    float s1 = func_0057D2B8(-self->nangle);
-    float c1 = func_0057D1F0(-self->nangle);
-    e.x = c0 * a.x - s0 * a.y;
-    f.x = c1 * d.x - s1 * d.y;
-    e.y = s0 * a.x + c0 * a.y;
-    f.y = s1 * d.x + c1 * d.y;
+    float s1 = func_0057D2B8(-self->predictedAngle);
+    float c1 = func_0057D1F0(-self->predictedAngle);
+    localStart.x = c0 * separation.x - s0 * separation.y;
+    localEnd.x = c1 * predicted.x - s1 * predicted.y;
+    localStart.y = s0 * separation.x + c0 * separation.y;
+    localEnd.y = s1 * predicted.x + c1 * predicted.y;
     float sa = func_0057D2B8(angle), ca = func_0057D1F0(angle);
-    float sb = func_0057D2B8(nangle), cb = func_0057D1F0(nangle);
+    float sb = func_0057D2B8(predictedAngle), cb = func_0057D1F0(predictedAngle);
     float best = 2.0f;
     int vertex = -1;
     int edge = -1;
     int i, j;
     i = 0;
     do {
-        if (other->items[i].flags != 0) continue;
-        Edge *pt = &other->edges[i];
-        p.x = ca * pt->x0 - sa * pt->y0 + e.x;
-        p.y = sa * pt->x0 + ca * pt->y0 + e.y;
-        q.x = cb * pt->x0 - sb * pt->y0 + f.x;
-        q.y = sb * pt->x0 + cb * pt->y0 + f.y;
+        if (other->vertices[i].flags != 0) continue;
+        Edge *otherEdge = &other->edges[i];
+        startPoint.x = ca * otherEdge->a.x - sa * otherEdge->a.y + localStart.x;
+        startPoint.y = sa * otherEdge->a.x + ca * otherEdge->a.y + localStart.y;
+        endPoint.x = cb * otherEdge->a.x - sb * otherEdge->a.y + localEnd.x;
+        endPoint.y = sb * otherEdge->a.x + cb * otherEdge->a.y + localEnd.y;
         for (j = 0; j < 8; j++) {
-            float start = p.x * self->edges[j].nx + p.y * self->edges[j].ny + self->edges[j].k;
-            float end = q.x * self->edges[j].nx + q.y * self->edges[j].ny + self->edges[j].k;
+            float start = startPoint.x * self->edges[j].normal.x + startPoint.y * self->edges[j].normal.y + self->edges[j].offset;
+            float end = endPoint.x * self->edges[j].normal.x + endPoint.y * self->edges[j].normal.y + self->edges[j].offset;
             if (end > 0.0f || start < 0.0f) continue;
-            u.x = self->edges[j].x0 - p.x;
-            u.y = self->edges[j].y0 - p.y;
-            v.x = self->edges[j].x1 - p.x;
-            v.y = self->edges[j].y1 - p.y;
-            w.x = q.x - p.x;
-            w.y = q.y - p.y;
-            float cross1 = u.x * w.y - u.y * w.x, cross2 = v.x * w.y - v.y * w.x;
+            toA.x = self->edges[j].a.x - startPoint.x;
+            toA.y = self->edges[j].a.y - startPoint.y;
+            toB.x = self->edges[j].b.x - startPoint.x;
+            toB.y = self->edges[j].b.y - startPoint.y;
+            travel.x = endPoint.x - startPoint.x;
+            travel.y = endPoint.y - startPoint.y;
+            float cross1 = toA.x * travel.y - toA.y * travel.x;
+            float cross2 = toB.x * travel.y - toB.y * travel.x;
             if (cross1 < 0.0f && cross2 < 0.0f) continue;
             if (cross1 > 0.0f && cross2 > 0.0f) continue;
             float den = start - end;
             float t = den != 0.0f ? start / den : 1.0f;
-            float time = (self->t1 - self->t0) * t + self->t0;
+            float time = (self->endTime - self->startTime) * t + self->startTime;
             bool outside = time < 0.0f || time > 1.0f;
             if (outside) continue;
             if (time < best) {
                 best = time;
                 vertex = i;
                 edge = j;
-                hit.x = p.x + w.x * t;
-                hit.y = p.y + w.y * t;
+                hit.x = startPoint.x + travel.x * t;
+                hit.y = startPoint.y + travel.y * t;
             }
         }
     } while (++i < 8);
     if (vertex < 0) return 0;
-    if ((self->hit || self->hit2) && self->time < best) return 0;
-    self->edge = edge;
-    self->time = best;
-    self->other = index;
-    self->vertex = vertex;
-    self->hit = 1;
-    self->point = hit;
-    self->contact = 1;
-    if (self->edge < 3) self->front = 1;
-    else if ((unsigned)(self->edge - 4) < 3) self->back = 1;
-    other->contact = 1;
-    if (self->vertex < 4) other->front = 1;
-    else other->back = 1;
+    if ((self->carHit || self->vertexHit) && self->hitTime < best) return 0;
+    self->edgeIndex = edge;
+    self->hitTime = best;
+    self->otherIndex = index;
+    self->otherVertexIndex = vertex;
+    self->carHit = 1;
+    self->localContact = hit;
+    self->carContact = 1;
+    if (self->edgeIndex < 3) self->frontContact = 1;
+    else if ((unsigned)(self->edgeIndex - 4) < 3) self->rearContact = 1;
+    other->carContact = 1;
+    if (self->otherVertexIndex < 4) other->frontContact = 1;
+    else other->rearContact = 1;
     return 1;
 }

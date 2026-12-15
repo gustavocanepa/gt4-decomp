@@ -2465,3 +2465,20 @@ classes). What moved it, in order:
 Left: 1.0 (11 refs/722 insns, priority 457) beats 0.0 (5/222, 450), so the two FP callee-saved
 registers come out swapped; sched2 hoists the PI load to the entry. About 40 spellings of the
 clamp, rsqrt, normalize, tolerance and result test leave both unchanged (attempts.jsonl).
+
+## 58. Three local quantities in a block: the first-born one is allocated first (func_0046FA10, MATCH 2026-12-12)
+
+- Symptom: two local registers swapped (here `self+8` and `c<<3` in v1/v0 instead of v0/v1), and
+  no change of statement order or priority moves them.
+- Pass: local-alloc, block_alloc. With exactly 2 or 3 quantities in a block it does not call qsort
+  but runs `switch (next_qty)` with `qty_compare (0, 1)` and `qty_compare (1, 2)`. Those compare
+  quantity numbers, not positions in qty_order. With 3 quantities the swaps of positions 0 and 1
+  cancel out, so the result is [0,1,2], [0,2,1] or [2,1,0]. Quantity 0 (the first born) is first
+  unless both later quantities beat their predecessors. The same switch in the suggested-register
+  pass uses qty_sugg_compare.
+- Lever: change which value is born first. Here a pointer to the sub-struct that holds the array
+  (`Sampling *sampling = &self->sampling`) puts `self+8` before the index shift.
+- Same function: `a[c][1]` on a member array is addressed as base + (c*8+4), which cse cannot match
+  with `a[c][0]` = base + c*8. combine then splits it into c*8 + base after cse2, so the retail code
+  computes `&a[c]` twice. A `trap_if` (divide-by-zero check) is a dependence for later memory
+  loads: computing a pointer before the divisions lowers the trap's priority.
