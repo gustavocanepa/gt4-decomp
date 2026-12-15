@@ -274,7 +274,9 @@ holds a license to compare against:
 - **Polyphony's own libraries** (not third-party): `pdistd-http library` (0x4e6bd8-0x4ec078,
   HTTP/1.1 client with cookies and chunked transfer), `PDI_NETCNF`/`pdinetcnf.irx`
   (0x4ed0c0-0x4ee7c8), the kana/romaji tables at 0x4b8b10, `PDISTD::Inflator` and `Jpeg2Sys`
-  (unit_0046A050: their own inflate and JPEG decoder, not zlib/libjpeg), `stdio_vprintf.cxx`
+  (unit_0046A050: their own inflate and JPEG decoder, not zlib/libjpeg; its inverse DCT
+  func_004719F8 is the AAN algorithm in the form of the IJG's `jidctfst.c`, written here from the
+  instructions: this software is based in part on the work of the Independent JPEG Group), `stdio_vprintf.cxx`
   (`PDISTD::PrintFormatTargetBase`).
 - **Logitech `liblgdev` 1.11.036** (built 2005-01-27; steering wheels), proprietary.
 - **Sony SDK** (`libcdvd`, `sceMc`, `libdbc`, `sceSif*`, `libkernl`'s `SceStdio*` layer) at
