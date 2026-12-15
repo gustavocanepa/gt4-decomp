@@ -2588,3 +2588,20 @@ single-change judge run:
   parameter's register. A copy `p = b` leaves `b` live and adds a move.
 - **Init order of independent sets before a loop = source order.** sched1 takes ready
   insns of equal priority in luid order. Retail's `h, i, q, w` order fixed the last four lines.
+
+## 63. One shift temporary serializes a block; a test value kept in a user variable (func_004719F8, MATCH 2026-12-15)
+
+The JPEG decoder's IDCT (IJG jidctfst.c form). Two levers, each confirmed by a single-change judge run:
+- **A run of independent computations that retail issues strictly one after another** (here the
+  eight pass-2 outputs, each in `$v0`/`$v1` with its store before the next one starts) comes from
+  one pseudo they all assign. libjpeg's `RIGHT_SHIFT_IS_UNSIGNED` macros write every shift through
+  `shift_temp`. Reusing that one variable gives sched1 anti and output dependences between the
+  outputs, so it cannot interleave them. Writing the shifts as plain expressions let sched1
+  interleave them (instruction-order distance 96; with the shared temporary 15).
+- **A comparison value in a call-clobbered register that local-alloc would put in `$v0`** is held in
+  a user variable used elsewhere. `if ((a | b | ...) == 0)` makes the OR chain one local-alloc
+  quantity (tied pseudos, first free = `$v0`). Retail had it in the register of `tmp0`, set again
+  right after the test: `tmp0 = a | b | ...; if (tmp0 == 0)` makes it the global pseudo of `tmp0`
+  (144 to 40). `tools/oracle.py trace` shows the tied local quantity directly.
+- The last swap (`output` and `tmp1`, priorities 5572 and 5669) closed by the libjpeg spelling of
+  the pointer steps at the end of both paths. The two extra references are enough to reorder them.
