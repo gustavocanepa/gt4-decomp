@@ -2482,3 +2482,86 @@ clamp, rsqrt, normalize, tolerance and result test leave both unchanged (attempt
   with `a[c][0]` = base + c*8. combine then splits it into c*8 + base after cse2, so the retail code
   computes `&a[c]` twice. A `trap_if` (divide-by-zero check) is a dependence for later memory
   loads: computing a pointer before the divisions lowers the trap's priority.
+## 59. Tail of a long straight-line block: local-alloc chains and the last store (func_004A81A8, 2026-12-12)
+
+These levers closed func_004A81A8 with the GS register writes as `do { } while (0)` statement macros.
+That macro shape is the module's (func_004A9470, func_004A9ED8, func_004A6140, func_004A4CF0 and
+func_004ABB88 use it and none matches with plain braces), which is the evidence discussion #99 asks
+for; with plain braces or an inline function 004A81A8 is 365 aligned diff-lines off.
+
+- A value chain (shift, mask, shift, subtract) is one local-alloc qty with priority
+  floor_log2(refs) x refs / span. To push a high-priority chain below another, declare its last
+  step later in the source (here `int pages_h` after the param[22] store). The span grows and the
+  registers of the other chains move up. Moving the declarations of earlier steps changes nothing.
+- When two insns tie on priority in sched1 and sched2, luid decides. A single step of a chain can
+  go earlier by naming it as its own local next to its input (`u64 page_y1 = y1 >> 5;`) while the
+  consumer stays late.
+- Among stores through one pointer, the last one in the source carries the pointer's REG_DEAD.
+  That gives it one less register weight, so sched1 issues it first among equal-priority stores.
+  Through the order after sched1 this decides which reload register a spilled value gets later
+  (tex0_tag: $a1). Sweep the order of the tail stores. Here 6! orders took the miss from 4 to 0.
+- `!(int)((x1 >> 6) - page_x & 1)` on the untruncated 64-bit difference gives andi+bnez on the
+  doubleword. The same test on the int `pages_w` adds a truncation.
+
+## 60. Argument moves before a call swapped in the delay slot: the callee's return value (func_003FFD10, 2026-12-12)
+
+This closed the alias form of func_003FFD10 (local pointer aliases keep the work vectors' frame
+addresses in saved registers). The aliases were not accepted (PR #132), so the function is a near
+miss in the natural form. The rule below holds on its own.
+
+- Symptom: `daddu a0,v1; jal; daddu a1,v0` in retail, but `daddu a1,v0; jal; daddu a0,v1` in yours.
+  sched2 ranks the two argument moves on how many insns depend on them. The a1 move had one
+  more: an anti-dependence on the next `addiu v0, ...`, which comes after the following call.
+- Fix: check whether that following callee returns a value. func_005F5268 (in-place vector
+  subtract) returns its first argument in $v0. Declared as returning `Vec *`, its call sets $v0
+  and clears the earlier readers of $v0. The moves then tie, and luid puts a0 first.
+- A `void` prototype for a function that really returns something hides a set of $v0 from the
+  scheduler. Read the callee's asm (`match.py asm`) before you trust a void prototype.
+
+## 61. Loop address split (base+K) + (i*stride + C): the struct the array sits in decides K and C (func_0046D100, near miss 2026-12-12)
+
+- Symptom: in a loop over `obj->arr[i].f`, retail keeps two loop-invariant bases such as
+  `self+0x14`, `self+0x18` and adds an index giv `i*24 + 0xD80` per field. Yours gets the same
+  shape with other constants (`self+4`, `self+8` and `i*24 + 0xD90`), or a single pointer giv.
+- Pass: the split is already in the expanded RTL (00.rtl), not made by loop.c. With the array
+  directly in `self` the index constant is the array offset plus the offset of the field loaded
+  first in the loop. With the array in a member struct at a nonzero offset (here the decoder
+  object at `self+8` that the callees receive), the split follows that member.
+- Lever: try placing the array inside the enclosing member struct (`self->decoder.comps[i].dc`).
+  Check in a small harness first: one loop, the same offsets, `-S`, then grep the constants. Here
+  `struct J { char pad[8]; Inner in; }`, with the array at Inner+0xD7C, gave exactly retail's
+  `+20/+24` and 3456.
+- Same function: loop.c hoists `reg = const` movables only when threshold * savings * lifetime >=
+  the loop's real insn count. Two equal constants in the loop (savings 2, lifetime 2) were hoisted
+  at 194 insns and not at about 260. A hoisted constant that gets no hard register is
+  rematerialised by reload, and its reload register comes from reload's rotation (v0, v1, a0, a1,
+  ...). This changes every later reload register in the function.
+- Same function, error exits inside a loop: an inline `{ fail; return 0; }` copy picks up
+  values that cse already knows. Here its `failed = 1` reused havePending's 1, which then came
+  back as `lw` from the stack slot. A label at the copy with only one user does not stop this:
+  cse follows a jump to a label that has one use. Two users (each marker check jumps to the
+  other copy's label) make cse start fresh, and the constant becomes a plain reload.
+- Reload registers rotate (v0, v1, a0, a1, ...), skipping any register live at the insn. The
+  rotation runs through the function in insn order, so moving one reload changes the registers of
+  every later block. Line up the original's spill loads and constants in order: a single phase
+  step usually means one reload too many or too few earlier, or blocks laid out in a different
+  order.
+- A retail `beq -> X; b Y; <delay>` cannot come from reorg: reorg fills delay slots before
+  relax_delay_slots would invert it. jump2 inverts every conditional jump over an unconditional
+  one (jump.c, "conditional jump jumping over an unconditional jump"). So the b was left over
+  from a partial cross-jump, with at least one insn of the copy remaining before it.
+- The common form of that shape is `if (c) return K;` written as a jump-around: `v0 = K` sits
+  between the beq and the `b ret`, so jump2 does not invert it, and reorg then moves `v0 = K`
+  into the b's delay slot (the ELF has ~170 matched instances, e.g. 004806B0). When the leftover
+  is not the return value (0046D100: `li v1,1` that the shared tail stores), the copy it was cut
+  from must have differed from its partner at exactly that insn. find_cross_jump stops at the
+  first unequal insn walking back, or at a label on the jumping side only.
+- `-freorder-blocks` is not on at -O2 in ee-gcc 2.96, although toplev.c in the reconstructed
+  source enables it. `-da` writes no bbro dump, and the output only changes when the flag is
+  passed explicitly.
+- **bnel where retail has bne with the same delay insn taken from the target** (0046D100): the
+  fall-through's next call can throw. reorg's opposite-thread liveness
+  (find_dead_or_set_registers) stops at any insn that can_throw, which includes a call without
+  a REG_EH_REGION 0 note, even under -fno-exceptions. A register that the call would clobber
+  then looks live, and the slot is annulled. Declare the callee `throw()` (the unit's matched
+  sources do).
