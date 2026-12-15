@@ -1177,3 +1177,25 @@ A shared row-scoped transfer temporary with both grouping levels gives MATCH
 (352 instructions). The loop-note effect explains the tested reconstruction,
 not necessarily the original source spelling. This is not a standalone
 single-iteration wrapper around cursor increments.
+
+## A stack copy of the input as addressable scalars (func_00424F18 near miss, 3x4 inverse, 150 insns)
+
+- **A prologue that copies a matrix element by element into stack slots, one slot apart from the
+  others, and then reads the copies** comes from scalar locals whose address is taken, not from
+  a local array or struct. In func_00424F18 the original stores `in[0][0]` at `sp+0`, the
+  ConstRow temporary of the row proxy at `sp+0x10`, and the other 11 elements at `sp+0x20..0x48`;
+  the frame is 0x90 with f20-f26 saved.
+- Reproduced exactly (frame, saves, load/store/copy prologue, total length) by twelve locals
+  declared in order with their initializers, `float ax = (*in)[0][0], ay = (*in)[0][1], ...`,
+  and all of the math in a `static inline int inv34(Mat *out, const float &ax, ..., const float
+  &cw)` called as `return inv34(out, ax, ..., cw);`. Each local gets its slot at its declarator,
+  which is why the proxy temporary of `ax`'s initializer lands between `ax` and `ay`. Binding by
+  `const float &` to an inline function that uses a reference more than once keeps the locals in
+  memory.
+- Forms that do not give the frame: plain scalars stay in registers (131 insns, no copy); a
+  16-byte-aligned vector struct packs the copies differently (229 insns).
+- Still open: the original computes all 18 products (the six determinant products and the twelve
+  cofactor products) before the `det == 0` test, with only the subtractions after it, and presets
+  the result register to 0. With the helper above the cofactor products stay after the branch,
+  and making them locals before the test changes the length (148). The frame model is the part
+  to keep.
