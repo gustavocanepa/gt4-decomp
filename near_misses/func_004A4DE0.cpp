@@ -1,22 +1,26 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* NOT MATCHING: 13 of 89 instructions differ by position. Not part of the build.
+ * The inline IMAGE writer and direct stores give the same result. The compiler
+ * issues the zero store and source mask early. The SET64 wrapper in PR #141
+ * constrained scheduling, but its use in the original source is unproven. */
 #include "spr.h"
 #include "render_context.h"
 
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-struct Entry { u64 data, reg; };
+struct Entry {
+    u64 data, reg;
+
+    void image(int count, bool last) {
+        // IMAGE has no register list. Only the final chunk sets EOP.
+        reg = 0;
+        data = (u64)count | (last ? 0x0800000000008000ULL : 0x0800000000000000ULL);
+    }
+};
+
 struct Header { u32 base:24, psm:8; };
 extern "C" int func_004A4CF0(Entry *, Header *, int x, int y, int width, int height);
-
-// Same two-word packet writer as the transfer setup routine.
-#define SET64(dst, val, addr) do { \
-    u64 data = (val); \
-    u64 reg = (addr); \
-    Entry *q = (dst); \
-    q->reg = reg; \
-    q->data = data; \
-} while (0)
 
 struct DmaTag {
     u32 control, address, vif, direct;
@@ -57,9 +61,7 @@ extern "C" void func_004A4DE0(u32 base, int format, int stride, int x, int y,
         do {
             int chunk = remaining <= 0x7ff8 ? remaining : 0x7ff8;
             remaining -= chunk;
-            // Set EOP only on the final IMAGE tag.
-            SET64(&p->gif, (u64)chunk | (remaining == 0 ? 0x0800000000008000ULL
-                                                        : 0x0800000000000000ULL), 0);
+            p->gif.image(chunk, remaining == 0);
             ++p;
             p->dma.reference(source, chunk);
             ++p;

@@ -31,7 +31,8 @@ struct RenderContext {
 
     char unmodeledState[0x102c - 0x228];
     // Payload only. DMA tags and transfer setup are excluded.
-    int uploadQuadwords;
+    int uploadQuadwords;     // VIF1 DIRECTHL via cursor
+    int gifUploadQuadwords;  // GIF chain via bufferTop
 };
 
 #endif
