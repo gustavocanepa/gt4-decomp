@@ -2565,3 +2565,26 @@ miss in the natural form. The rule below holds on its own.
   a REG_EH_REGION 0 note, even under -fno-exceptions. A register that the call would clobber
   then looks live, and the slot is annulled. Declare the callee `throw()` (the unit's matched
   sources do).
+
+## 62. Loop ends shared across loops: end-pointer variables, gcse PRE and spill-slot order (func_00572D98, MATCH 2026-12-15)
+
+Info-ZIP huft_build in Polyphony's pointer style (libstream). Four levers, each confirmed by a
+single-change judge run:
+- **Spill slots follow pseudo numbers (confirms section 9).** No pseudo was spilled during
+  reload (no `now on stack` in `.20.greg`), and the slots came out in pseudo-number order.
+  gcse PRE always stores the shared value in a new reaching register (gcse.c `pre_delete`:
+  `gen_reg_rtx`), numbered after every pseudo made at expansion. So a value written as
+  `X + n` in three loops (here n*4 for `b + n` and `v + n`) gets the last spill slot, and that
+  slot then moves all the others.
+  If retail spills it before a user variable, the first computation was an expansion temp that
+  PRE did not replace: `unsigned *end = b + n;` before the count loop gave retail's order. A
+  variable declared at its first use (`int y = 1 << k;`) is numbered after the temps above it.
+- **One end register for a loop's guard and its body** comes from an end-pointer variable. A
+  `for` loop whose condition is `p != c + len` expands that condition twice (guard and bottom
+  test), and PRE adds a copy between the two registers. Writing `unsigned *cend = c + len;`
+  before the loop removes the copy.
+- **Each loop with its own pointer register = its own pointer variable.** A loop that walks a
+  parameter directly (`for (val = 0; b != bend; val++) ... *b++`) puts the pointer in the
+  parameter's register. A copy `p = b` leaves `b` live and adds a move.
+- **Init order of independent sets before a loop = source order.** sched1 takes ready
+  insns of equal priority in luid order. Retail's `h, i, q, w` order fixed the last four lines.
