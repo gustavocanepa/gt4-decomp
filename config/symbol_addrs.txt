@@ -9039,6 +9039,8 @@ dptoli = 0x0057FA98; // type:func
 fptodp = 0x0057FB50; // type:func
 litodp = 0x0057FB88; // type:func
 // Function starts splat missed: the code after a break-trap stub and its nop padding (2026-10-22)
+// The thread-start function after func_0057FFB0's endless loop (no epilogue between them) (2026-12-14)
+func_00580080 = 0x00580080; // type:func
 func_0058B3B8 = 0x0058B3B8; // type:func
 func_005C1D50 = 0x005C1D50; // type:func
 
