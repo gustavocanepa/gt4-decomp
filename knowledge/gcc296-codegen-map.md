@@ -2605,3 +2605,21 @@ The JPEG decoder's IDCT (IJG jidctfst.c form). Two levers, each confirmed by a s
   (144 to 40). `tools/oracle.py trace` shows the tied local quantity directly.
 - The last swap (`output` and `tmp1`, priorities 5572 and 5669) closed by the libjpeg spelling of
   the pointer steps at the end of both paths. The two extra references are enough to reorder them.
+
+## 64. Store order behind a repeated division: the duplicate trap_if is a sched1 barrier (func_00470DF0, MATCH 2026-12-15)
+
+- **Shape.** A JPEG setup loop writes three quantization tables per index: luma to q0, chroma to q1
+  and q2. Retail stores q0, q1, q2 with the strength-reduced base on q2 (`-0x200`, `-0x100`, `0`).
+- **One reused temporary** (`value = luma...; q0 = value; value = chroma...; q1 = value; q2 =
+  value;`, the IJG style) gives retail's registers and load order in both quality loops, but sched1
+  issues q2 before q1: both are ready in the same cycle and q2 carries `value`'s REG_DEAD, so its
+  register weight wins (rank_for_schedule: priority, then weight, then class, dependents, luid).
+  Storing q2 first in source fixes the order but moves the giv base to q1 (the base is the last
+  address giv in insn order, as combine_givs breaks ties by giv number and the list is reversed).
+- **Lever.** Compute the chroma value again for q2 (`value = chroma[i] * scale / 50;` before the q2
+  store). cse reuses the quotient, but the second division's divide-by-zero `trap_if` stays through
+  sched1; a trap_if flushes the pending memory lists, so it depends on the q1 store and the q2 store
+  depends on it, and q2 issues a cycle after q1. The duplicate trap is gone by the final code.
+- Also in this function: the tables must be `extern const` (unchanging loads; non-const is 63 rows
+  off), and no `int *error = &self->error` is needed: gcc hoists `self+4` itself and every table
+  loop takes it as its base.
