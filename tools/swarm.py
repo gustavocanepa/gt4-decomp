@@ -925,8 +925,9 @@ def cmd_try(a):
             if closure:
                 print(closure["note"])
             return
-        # Atomic: a full build may be reading src/ at this moment.
-        tmp = os.path.join(SWARM, f"save_{addr:08x}_{os.getpid()}.tmp")
+        # Atomic: a full build may be reading src/ at this moment. The temporary file lives in src/
+        # itself so os.replace never crosses filesystems (build/ may be a symlink to another disk).
+        tmp = os.path.join(ROOT, "src", f".save_{addr:08x}_{os.getpid()}.tmp")
         shutil.copy(path, tmp)
         ext = "c" if path.endswith(".c") else "cpp"  # the language it was judged as
         os.replace(tmp, os.path.join(ROOT, "src", f"func_{addr:08X}.{ext}"))

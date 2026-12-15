@@ -20,6 +20,20 @@ class SourceCoverageTests(unittest.TestCase):
                                                {0x1000: 0x10, 0x1010: 0x10})
         self.assertNotIn(0x1010, result)
 
+    def test_trailing_alignment_nops_do_not_count_as_code(self):
+        self.assertEqual(build.code_size([0x27BDFFF0, 0x03E00008, 0, 0]), 8)
+        self.assertEqual(build.code_size([0x03E00008, 0x24020001]), 8)
+        self.assertEqual(build.code_size([0]), 4)
+
+    def test_piece_ending_in_alignment_padding_is_covered(self):
+        # The covering object is 0x20 bytes; the second piece spans 0x14 bytes, the last word
+        # being the alignment nop the inventory kept. Measured by code_size it fits.
+        size = build.code_size([0x24020001, 0x03E00008, 0x00000000, 0x24030002, 0])
+        self.assertEqual(size, 0x10)
+        result = build.record_source_coverage({0x1000: "linked"}, {0x1000: 0x20},
+                                               {0x1000: 0x10, 0x1010: size})
+        self.assertEqual(result[0x1010], "linked as part of func_00001000")
+
     def test_rejected_parent_clears_earlier_coverage(self):
         for failure in ("differs after linking", "brings its own data: .rodata"):
             with self.subTest(failure=failure):

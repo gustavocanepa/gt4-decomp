@@ -88,6 +88,18 @@ def elf_section(path, name):
     return b""
 
 
+def code_size(words):
+    """Bytes of code in an inventory piece, not counting trailing nops.
+
+    A piece cut off the end of a covering source by the inventory keeps the alignment nop after
+    that source's last instruction: the nop is padding the link places, not code of the object,
+    so it must not count against coverage. A piece that is a single nop keeps its size."""
+    end = len(words)
+    while end > 1 and words[end - 1] == match.NOP:
+        end -= 1
+    return 4 * end
+
+
 def record_source_coverage(status, objects, function_sizes):
     """Record whole functions supplied by verified source groups, including ones
     without a separate source file. A failed parent never confers coverage."""
@@ -1175,8 +1187,8 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
         for row in csv.DictReader(inventory_file):
             address, span = int(row["address"], 16), int(row["max_size"])
             if text_addr <= address and address + span <= text_addr + len(orig_text):
-                function_sizes[address] = 4 * len(match.trim_padding(
-                    match.words_at(text_addr, orig_text, address, span)))
+                function_sizes[address] = code_size(
+                    match.trim_padding(match.words_at(text_addr, orig_text, address, span)))
     status = record_source_coverage(status, objects, function_sizes)
     linked_bytes = sum(objects[a] for a in objects if status[a] == "linked")
     data_sizes = {}

@@ -14,3 +14,6 @@ progress/
 
 # Drafts the swarm kept (tools/attempt_store.py): text, not tracked.
 drafts/
+
+# Temporary file of swarm.py's atomic save, left only if a save is interrupted.
+src/.save_*.tmp
