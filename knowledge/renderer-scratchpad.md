@@ -52,6 +52,6 @@ The two cursors move toward each other. [004A1A98](../src/network/unit_00494578/
 
 The GS and VIF1 DMA handlers count readiness at `+0x65`. They pass a pointer to `+0x50` into `004AB930`, so that function's offsets `+0x15` and `+0x44` refer to scratchpad offsets `+0x65` and `+0x94`. The latter holds the current descriptor. Marker 1 keeps the transfer ready for the next chunk. A final descriptor clears readiness so the completion path can invoke a nonzero callback with the encoded DMA destination and argument. The call ignores the return value. The original return type and argument types cannot be inferred from that alone.
 
-## Future shared header
+## Using the shared header
 
-Keep the local views until a separate migration can check each consumer. Compare offsets on the EE compiler, where pointers are four bytes and `unsigned long` is eight. Preserve each function's byte or quadword units, pointer base, volatile accesses and compiler profile. Rejudge every changed function and verify the linked image. The separate item hook and readback callback should remain distinct even if the two declarations later share a header.
+The [shared RenderContext](../include/render_context.h) covers the register writer, packet header allocator and readback builder. Check the base address before adopting it in other functions. Compare offsets on the EE compiler, where pointers are four bytes and `unsigned long` is eight. Preserve each function's byte or quadword units, pointer base, volatile accesses and compiler profile. Rejudge every changed function and verify the linked image. The separate item hook and readback callback should remain distinct.

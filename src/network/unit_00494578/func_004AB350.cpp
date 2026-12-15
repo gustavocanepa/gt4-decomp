@@ -1,37 +1,33 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct R {
-    char pad0[0x1D8];
-    unsigned long l1D8;
-    unsigned long l1E0;
-    unsigned long l1E8;
-};
+#include "render_context.h"
+
 extern char D_0062A040[];
 extern char D_0062A050[];
 extern char D_0062A060[];
 extern "C" int func_004AB318(int, long, char *, void *) throw();
 
-extern "C" int func_004AB350(R *o, int b) {
-    int v0 = 0;
-    int a3 = b;
-    unsigned long v1 = o->l1D8;
-    unsigned long s1 = v1 & o->l1E8;
-    unsigned long a0 = (s1 >> 32);
-    a0 &= 0x3FF;
-    if (s1 == 0) return v0;
-    o->l1D8 = v1 & ~s1;
-    o->l1E0 = o->l1E0 | s1;
-    if (a0 != 0) {
-        a3 = func_004AB318(b, a0, D_0062A040, (char *)o + 0x120);
+extern "C" int func_004AB350(RenderContext *ctx, int start) {
+    int quadwords = 0;
+    int out = start;
+    unsigned long dirty = ctx->dirtyRegisters;
+    unsigned long selected = dirty & ctx->enabledRegisters;
+    unsigned long mask = (selected >> 32);
+    mask &= 0x3FF;
+    if (selected == 0) return quadwords;
+    ctx->dirtyRegisters = dirty & ~selected;
+    ctx->emittedRegisters = ctx->emittedRegisters | selected;
+    if (mask != 0) {
+        out = func_004AB318(start, mask, D_0062A040, ctx->commonRegisters);
     }
-    a0 = s1 & 0x1FFF;
-    if (a0 != 0) {
-        a3 = func_004AB318(a3, a0, D_0062A050, (char *)o + 0x170);
+    mask = selected & 0x1FFF;
+    if (mask != 0) {
+        out = func_004AB318(out, mask, D_0062A050, ctx->contextRegisters);
     }
-    a0 = (s1 >> 16);
-    a0 &= 0x1FFF;
-    if (a0 != 0) {
-        a3 = func_004AB318(a3, a0, D_0062A060, (char *)o + 0x170);
+    mask = (selected >> 16);
+    mask &= 0x1FFF;
+    if (mask != 0) {
+        out = func_004AB318(out, mask, D_0062A060, ctx->contextRegisters);
     }
-    v0 = (a3 - b) >> 4;
-    return v0;
+    quadwords = (out - start) >> 4;
+    return quadwords;
 }
