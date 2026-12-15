@@ -28,6 +28,10 @@ struct RenderContext {
     void (*itemCallback)(unsigned short);
     unsigned int readbackCallback;
     unsigned int readbackArgument;
+
+    char unmodeledState[0x102c - 0x228];
+    // Payload only. DMA tags and transfer setup are excluded.
+    int uploadQuadwords;
 };
 
 #endif
