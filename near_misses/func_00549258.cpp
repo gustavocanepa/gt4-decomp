@@ -1,21 +1,47 @@
-/* NOT MATCHING: 10 of 28 instructions differ. Not part of the build. */
-typedef unsigned char u8;
-typedef unsigned int u32;
-void *memcpy(void *, const void *, unsigned int);
-struct Range { u32 start; u32 size; };
-struct PackedU32 { u32 v; } __attribute__((packed));
-extern "C" u8 *func_00549130(void *a, u32 base, int c);
-static inline u32 read32(const u8 *p) { return ((const PackedU32 *)p)->v; }
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+/* NOT MATCHING: 3 of 28 instructions differ. See knowledge/00549258/README.md. */
+// Prefix of the variable-length directory record returned by 00549130.
+// Each numeric field is stored little-endian first, then big-endian.
+struct LittleEndian32 { unsigned char bytes[4]; };
+struct DirectoryRecord {
+    unsigned char length, extendedAttributeLength;
+    LittleEndian32 extent;
+    unsigned char extentBE[4];
+    LittleEndian32 dataLength;
+    unsigned char dataLengthBE[4];
+};
 
-extern "C" int func_00549258(void *a, Range *out, u32 base) {
-    u8 *e;
-    out->start = 0;
-    out->size = 0;
-    e = func_00549130(a, base, 0);
-    if (e != 0) {
-        out->start = read32(e + 2) + base;
-        out->size = read32(e + 10);
-        return 1;
-    }
-    return 0;
+struct FileRange {
+    unsigned sector;
+    unsigned bytes;
+};
+
+extern "C" DirectoryRecord *func_00549130(signed char *path, unsigned base,
+                                          unsigned *volumeSize) throw();
+
+// Fields can start on any byte. Both loads can consume several bytes.
+// Name the whole field for the high load and the enclosing record
+// for the low load. Pass a record lvalue without side effects.
+#define READ_LE32(record, field, cursor, word) { \
+    (cursor) = &(record).field; \
+    asm("lwl %0, %1" : "=r"(word) : "m"((cursor)->bytes[3]), "m"(*(cursor))); \
+    asm("lwr %0, 0(%1)" : "=r"(word) : "r"(cursor), "0"(word), "m"(record)); \
+}
+
+extern "C" int func_00549258(signed char *path, FileRange *out, unsigned base) {
+    out->sector = 0;
+    out->bytes = 0;
+    const DirectoryRecord *entry = func_00549130(path, base, 0);
+    if (!entry)
+        return 0;
+
+    // The entry borrows the directory buffer. Only the extent is relative
+    // to the volume base. The file length is already in bytes.
+    unsigned word;
+    const LittleEndian32 *cursor;
+    READ_LE32(*entry, extent, cursor, word);
+    out->sector = word + base;
+    READ_LE32(*entry, dataLength, cursor, word);
+    out->bytes = word;
+    return 1;
 }
