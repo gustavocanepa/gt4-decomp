@@ -1,11 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* RaceEntryCar: hands its RaceCarModel an item picked from per-kind tables of three entries.
- * The tables are g++ 2.96 function-local statics with dynamic initializers (guard word, brace
- * initializer built in a stack temporary, guard set, block copy); the judge cannot take a file that
- * defines its own data, so they are written against the extern guard/object symbols.
- * C rather than C++: g++ 2.96 rejects the compound-literal assignment in C++, and its constructor
- * temporary lets sched1 hoist the guard store (102 off); the C++ class form matches everything else.
- * Virtual calls go through a typed vtable struct (g++ 2.96 entries: delta, index, fn). */
+ * The tables are function-local statics with dynamic initializers (guard word, initializer
+ * built in a stack temporary, guard set, block copy); they are written against the extern
+ * guard/object symbols. Virtual calls go through a typed vtable struct (entries: delta, index, fn). */
 typedef struct Triple { int a, b, c; } Triple;
 typedef struct ItemInfo { unsigned char b0, b1, kind, multi; } ItemInfo;
 

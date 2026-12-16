@@ -8,10 +8,6 @@
  * first frame, stepped after. The results go to the camera record and to the view matrix
  * (func_004A79D8.. as in func_00382E30).
  *
- * Source forms that decide the code: vectors are reached through the reference accessors X()/Y()/Z();
- * the filters are read back through Filter::current(), so gcse reuses the filter addresses of the
- * calls; the init calls sit in an if, the step calls follow it; the range factor is 1.0 unless the
- * first random draw is below 0.16.
  */
 #include "types.h"
 
