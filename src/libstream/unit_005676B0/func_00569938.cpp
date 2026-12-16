@@ -8,24 +8,9 @@
  * Called once per prediction by func_00568A38 with the workspace pointer
  * held in D_00655348; the return value is not used.
  *
- * Source structure (inferred, not recovered). The copies are written as
- * nested statement macros: a row macro (COPY_LUMA_ROW / COPY_CHROMA_ROW)
- * whose body is the sample-copy macros followed by the row/cursor step.
- * Each do-while(0) body is a whole unit of the algorithm (copy one sample;
- * process one row), the same idiom as COPY64 in func_00569EB8. Under ee-gcc
- * 2.96 the loop notes of these bodies are sched1 barriers: the end of a
- * sample copy keeps the row step after the stores, and the end of the row
- * macro makes the loop's exit compare wait for both cursor advances. That
- * gives retail's `row++; out += 2; compare; branch; in++ (delay slot)`
- * order. Both levels and the one transfer variable shared by the two chroma
- * copies are required: without the inner groups 81/352 instructions differ;
- * with a separate temporary per chroma copy 77/352 differ (register choice
- * only). This is not the rejected stand-alone advance wrapper
- * (do { row++; out += 2; in++; } while (0) around the increments alone).
- * The barrier positions are the same, but here the groups express
- * complete algorithmic operations. This reconstruction reproduces
- * the observed scheduling; the original grouping and spelling are
- * not established. */
+ * Each row is copied by a small statement macro: one for the sample copy,
+ * one for the row (samples, then the row counter and both cursors). The
+ * two chroma samples of a row share one transfer variable. */
 
 typedef unsigned long Row64; /* EE ABI: unsigned long is 64 bits. */
 
