@@ -2565,3 +2565,84 @@ miss in the natural form. The rule below holds on its own.
   a REG_EH_REGION 0 note, even under -fno-exceptions. A register that the call would clobber
   then looks live, and the slot is annulled. Declare the callee `throw()` (the unit's matched
   sources do).
+
+## 62. Loop ends shared across loops: end-pointer variables, gcse PRE and spill-slot order (func_00572D98, MATCH 2026-12-15)
+
+Info-ZIP huft_build in Polyphony's pointer style (libstream). Four levers, each confirmed by a
+single-change judge run:
+- **Spill slots follow pseudo numbers (confirms section 9).** No pseudo was spilled during
+  reload (no `now on stack` in `.20.greg`), and the slots came out in pseudo-number order.
+  gcse PRE always stores the shared value in a new reaching register (gcse.c `pre_delete`:
+  `gen_reg_rtx`), numbered after every pseudo made at expansion. So a value written as
+  `X + n` in three loops (here n*4 for `b + n` and `v + n`) gets the last spill slot, and that
+  slot then moves all the others.
+  If retail spills it before a user variable, the first computation was an expansion temp that
+  PRE did not replace: `unsigned *end = b + n;` before the count loop gave retail's order. A
+  variable declared at its first use (`int y = 1 << k;`) is numbered after the temps above it.
+- **One end register for a loop's guard and its body** comes from an end-pointer variable. A
+  `for` loop whose condition is `p != c + len` expands that condition twice (guard and bottom
+  test), and PRE adds a copy between the two registers. Writing `unsigned *cend = c + len;`
+  before the loop removes the copy.
+- **Each loop with its own pointer register = its own pointer variable.** A loop that walks a
+  parameter directly (`for (val = 0; b != bend; val++) ... *b++`) puts the pointer in the
+  parameter's register. A copy `p = b` leaves `b` live and adds a move.
+- **Init order of independent sets before a loop = source order.** sched1 takes ready
+  insns of equal priority in luid order. Retail's `h, i, q, w` order fixed the last four lines.
+
+## 63. One shift temporary serializes a block; a test value kept in a user variable (func_004719F8, MATCH 2026-12-15)
+
+The JPEG decoder's IDCT (IJG jidctfst.c form). Two levers, each confirmed by a single-change judge run:
+- **A run of independent computations that retail issues strictly one after another** (here the
+  eight pass-2 outputs, each in `$v0`/`$v1` with its store before the next one starts) comes from
+  one pseudo they all assign. libjpeg's `RIGHT_SHIFT_IS_UNSIGNED` macros write every shift through
+  `shift_temp`. Reusing that one variable gives sched1 anti and output dependences between the
+  outputs, so it cannot interleave them. Writing the shifts as plain expressions let sched1
+  interleave them (instruction-order distance 96; with the shared temporary 15).
+- **A comparison value in a call-clobbered register that local-alloc would put in `$v0`** is held in
+  a user variable used elsewhere. `if ((a | b | ...) == 0)` makes the OR chain one local-alloc
+  quantity (tied pseudos, first free = `$v0`). Retail had it in the register of `tmp0`, set again
+  right after the test: `tmp0 = a | b | ...; if (tmp0 == 0)` makes it the global pseudo of `tmp0`
+  (144 to 40). `tools/oracle.py trace` shows the tied local quantity directly.
+- The last swap (`output` and `tmp1`, priorities 5572 and 5669) closed by the libjpeg spelling of
+  the pointer steps at the end of both paths. The two extra references are enough to reorder them.
+
+## 64. Store order behind a repeated division: the duplicate trap_if is a sched1 barrier (func_00470DF0, MATCH 2026-12-15)
+
+- **Shape.** A JPEG setup loop writes three quantization tables per index: luma to q0, chroma to q1
+  and q2. Retail stores q0, q1, q2 with the strength-reduced base on q2 (`-0x200`, `-0x100`, `0`).
+- **One reused temporary** (`value = luma...; q0 = value; value = chroma...; q1 = value; q2 =
+  value;`, the IJG style) gives retail's registers and load order in both quality loops, but sched1
+  issues q2 before q1: both are ready in the same cycle and q2 carries `value`'s REG_DEAD, so its
+  register weight wins (rank_for_schedule: priority, then weight, then class, dependents, luid).
+  Storing q2 first in source fixes the order but moves the giv base to q1 (the base is the last
+  address giv in insn order, as combine_givs breaks ties by giv number and the list is reversed).
+- **Lever.** Compute the chroma value again for q2 (`value = chroma[i] * scale / 50;` before the q2
+  store). cse reuses the quotient, but the second division's divide-by-zero `trap_if` stays through
+  sched1; a trap_if flushes the pending memory lists, so it depends on the q1 store and the q2 store
+  depends on it, and q2 issues a cycle after q1. The duplicate trap is gone by the final code.
+- Also in this function: the tables must be `extern const` (unchanging loads; non-const is 63 rows
+  off), and no `int *error = &self->error` is needed: gcc hoists `self+4` itself and every table
+  loop takes it as its base.
+
+## 65. Straight-line float code: registers from local-alloc spans, then sched2 ties by sched1 order (func_00422710, MATCH 2026-12-15)
+
+A 50-instruction quaternion step (one basic block, all pseudos local) had every multiply and
+expression tree right and still 29 rows off. Three decisions stack up, each fed by the one before:
+
+1. **sched1** orders the block by priority, then INSN_REG_WEIGHT (sets minus inputs dying there,
+   computed by flow in *input* order, so it changes with statement order), then luid.
+2. **local-alloc** ties an output to its first dying input (the second if commutative), so each
+   `a - b + c` sum becomes one quantity from its first product to its store. Quantities go in
+   order of floor_log2(refs) * refs / (2 * span) (span in the scheduled order), ties by birth, and
+   each takes the lowest FP register free over its span. The four partial sums' order (py $f0,
+   px $f1, pw $f2, pz $f3 in the original) is just the order of their spans.
+3. **sched2** reorders with the allocated registers; among equal-priority insns the luid (sched1's
+   output order) decides, which fixed the order of the final `b*q` / `a*p` multiplies and adds.
+
+No statement or declaration order satisfied all three. The lever was a source shape: the `b*q`
+products written as their own locals before the product sums (`float bx = b * x; ...`), then
+`t.c.x = a * px + bx`. That moves the four `b*` multiplies in the input order independently of
+the `a*` ones. How it was found: replay sched1 with tools/schedsim.py, feed the order into a
+local-alloc model (build/work/422710/an/lalloc.py, exact on two real compiles), recompute the
+register weights for each candidate input order, and search orders for the original's registers
+plus the luid constraints sched2 needs. 198 model hits, 51 compiled to MATCH.
