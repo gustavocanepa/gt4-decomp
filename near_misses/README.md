@@ -46,7 +46,6 @@ This is a snapshot from 2026-12-05.
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [001CD5F8](func_001CD5F8.cpp) | 14 | 146 | ee-gcc2.96-no-strict-aliasing |
 | [004053A8](func_004053A8.cpp) | 14 | 50 | default |
-| [00549130](func_00549130.cpp) | 15 | 74 | ee-gcc2.96-no-strict-aliasing |
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
 | [00471550](func_00471550.c) | 3 | 122 | ee-gcc2.96-nsa-nogcse |
