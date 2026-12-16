@@ -1,37 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "render_context.h"
 #include "spr.h"
 
 typedef unsigned int u32;
-
-typedef unsigned long u64;
-
-// Partial view of the renderer's scratchpad at 0x70002000.
-// func_004AB350 emits the same context values with two sets of GS tags.
-struct RenderContext {
-    char prefix[0x120];
-    u64 commonRegisters[10];
-    u64 contextRegisters[13];
-    u64 dirtyRegisters;
-    u64 emittedRegisters;
-    u64 enabledRegisters;
-
-    // The command buffer grows from both ends. The cursor advances
-    // through VIF1 packets while GIF packets are reserved from the top.
-    u32 bufferStart;
-    int bufferSizeBytes;
-    u32 *cursor;
-    u32 *bufferTop;
-    int addressMode;
-    u32 addressMask;
-    u32 *chainLink;
-    u32 *mainList;
-    u32 *subList;
-
-    char gap[8];
-    void (*itemCallback)(unsigned short);
-    u32 readbackCallback;
-    u32 readbackArgument;
-};
 
 struct ReadbackChunk {
     enum { MaxQuadwords = 0xfff8, MoreChunks = 1 };

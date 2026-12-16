@@ -1,0 +1,42 @@
+{
+  "diagnostic_only": true,
+  "accepted_source_match": false,
+  "compiler_sha256": "560e6f276134d109e2b4c05ee9c72d4f9215ffc86d784eb4491a3dadf316bf9a",
+  "control": {
+    "text_bytes": 668,
+    "compared_words": 167,
+    "diff_count": 5,
+    "diff_indices": [
+      28,
+      30,
+      33,
+      34,
+      36
+    ],
+    "unresolved": [],
+    "text_sha256": "608b16c35118246f696192e0910f573faf274ebf37bd483ad3ff5112de29f3e9"
+  },
+  "control_equivalence": {
+    "text_equal": true,
+    "relocations_equal": true,
+    "functions_equal": true
+  },
+  "exclude": {
+    "text_bytes": 668,
+    "compared_words": 167,
+    "diff_count": 0,
+    "diff_indices": [],
+    "unresolved": [],
+    "text_sha256": "16e0580dfa7449103f5a9645839d1ee0b5748eeeb395bfef2ef9798a99f1536f"
+  },
+  "changed_final_homes": {
+    "108": {
+      "control": 2,
+      "exclude": 3
+    },
+    "109": {
+      "control": 3,
+      "exclude": 2
+    }
+  }
+}

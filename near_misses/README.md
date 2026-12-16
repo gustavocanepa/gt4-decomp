@@ -17,12 +17,12 @@ This is a snapshot from 2026-12-05.
 |---|---:|---:|---|
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
-| [003FEE08](func_003FEE08.cpp) | 2 | 86 | default |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 4 | 29 | ee-gcc2.96-nosched1 |
-| [004A4DE0](func_004A4DE0.cpp) | 4 | 89 | ee-gcc2.96-no-strict-aliasing |
+| [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
+| [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 4 | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
@@ -36,7 +36,7 @@ This is a snapshot from 2026-12-05.
 | [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
 | [00421828](func_00421828.cpp) | 9 | 45 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
-| [00549258](func_00549258.cpp) | 10 | 28 | default |
+| [00549258](func_00549258.cpp) | 3 | 28 | ee-gcc2.96-no-strict-aliasing |
 | [00425770](func_00425770.cpp) | 9 | 31 | ee-gcc2.96-nosched1 |
 | [00564B18](func_00564B18.c) | 6 | 35 | ee-gcc2.96-nosched1 |
 | [0055E948](func_0055E948.cpp) | 11 | 60 | ee-gcc2.96-no-strict-aliasing |
@@ -45,11 +45,9 @@ This is a snapshot from 2026-12-05.
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [001CD5F8](func_001CD5F8.cpp) | 14 | 146 | ee-gcc2.96-no-strict-aliasing |
 | [004053A8](func_004053A8.cpp) | 14 | 50 | default |
-| [00549130](func_00549130.cpp) | 15 | 74 | ee-gcc2.96-no-strict-aliasing |
-| [0010D080](func_0010D080.cpp) | 9 | 152 | ee-gcc2.96-no-strict-aliasing |
+| [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
 | [00471550](func_00471550.c) | 3 | 122 | ee-gcc2.96-nsa-nogcse |
-| [00534E18](func_00534E18.c) | 6 | 126 | ee-gcc2.96-as2004 |
 | [00336068](func_00336068.cpp) | 2 | 98 | ee-gcc2.96-no-strict-aliasing |
 | [0042C348](func_0042C348.cpp) | 15 | 81 | ee-gcc2.96-no-strict-aliasing |
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
@@ -58,9 +56,8 @@ This is a snapshot from 2026-12-05.
 | [003814A0](func_003814A0.cpp) | 13 | 458 | ee-gcc2.96-nsa-nogcse |
 | [004A6290](func_004A6290.cpp) | 12 | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
-| [0050E940](func_0050E940.c) | 10 | 36 | ee-gcc2.96-no-strict-aliasing |
 | [00531F40](func_00531F40.c) | 13 | 80 | ee-gcc2.96-as2004g |
-| [00548A80](func_00548A80.c) | 11 | 167 | default |
+| [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [00590978](func_00590978.c) | 9 | 58 | ee-gcc2.9-991111 |
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
 | [003CAAC8](func_003CAAC8.cpp) | 13 | 256 | ee-gcc2.96-no-strict-aliasing |
@@ -70,7 +67,9 @@ This is a snapshot from 2026-12-05.
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
-| [003FFD10](func_003FFD10.cpp) | 2 | 445 | ee-gcc2.96-no-strict-aliasing |
+| [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
+| [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
+| [0046D100](func_0046D100.cpp) | 169 (4 aligned) | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |

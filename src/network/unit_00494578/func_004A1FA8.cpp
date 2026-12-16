@@ -1,6 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Reserves a DMA packet header below c->top (32 more bytes with mode bit 0x20000, for an EOP
-   A+D GIF tag), patches the previous mark with its address and returns it. The tag stores sit in a
+#include "render_context.h"
+
+/* Reserves a DMA packet header below c->bufferTop (32 more bytes with mode bit 0x20000, for an EOP
+   A+D GIF tag), patches the previous chain link with its address and returns it. The tag stores sit in a
    do { } while (0) packet macro (sched1 barrier) and 'p -= 4' is its own statement, or the
    -0x10 / -0x20 adjustments fold into one -0x30. */
 typedef unsigned int u32;
@@ -10,21 +12,13 @@ typedef unsigned long u64;
     ((u64)(nloop) | ((u64)(eop) << 15) | ((u64)(pre) << 46) | ((u64)(prim) << 47) | \
      ((u64)(flg) << 58) | ((u64)(nreg) << 60))
 
-struct Ctx {
-    char pad[0x1FC];
-    u32 *top;
-    int x200;
-    int x204;
-    u32 *mark;
-};
-
-extern "C" u32 *func_004A1FA8(Ctx *c, u32 mode) {
+extern "C" u32 *func_004A1FA8(RenderContext *c, u32 mode) {
     u32 flag = mode & 0x20000;
-    u32 *p = c->top;
+    u32 *p = c->bufferTop;
     p -= 4;
     if (flag) p -= 8;
-    c->top = p;
-    *c->mark = (u32)p & 0x0FFFFFFF;
+    c->bufferTop = p;
+    *c->chainLink = (u32)p & 0x0FFFFFFF;
     if (flag) {
         p[0] = 0x10000001;
         do {
@@ -36,6 +30,6 @@ extern "C" u32 *func_004A1FA8(Ctx *c, u32 mode) {
     }
     p[0] = mode ? (mode | 0xA0000000) : 0x20000000;
     p[2] = 0;
-    c->mark = p + 1;
+    c->chainLink = p + 1;
     return p;
 }
