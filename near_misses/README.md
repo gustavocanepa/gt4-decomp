@@ -96,7 +96,6 @@ match in a form the original programmers would plausibly have written.
 | [0049BE10](func_0049BE10.cpp) | 130 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004A5688](func_004A5688.cpp) | 157 | 198 | ee-gcc2.96-nsa-as2004 |
 | [004A7FA8](func_004A7FA8.cpp) | 102 | 127 | ee-gcc2.96-no-strict-aliasing |
-| [004A81A8](func_004A81A8.cpp) | 607 | 608 | ee-gcc2.96-no-strict-aliasing |
 | [004C4218](func_004C4218.c) | 216 | 274 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 396 | 582 | ee-gcc2.96-no-strict-aliasing |
 | [004C7B38](func_004C7B38.c) | 258 | 360 | ee-gcc2.96-no-strict-aliasing |
@@ -105,10 +104,8 @@ match in a form the original programmers would plausibly have written.
 | [00528BA8](func_00528BA8.c) | 157 | 175 | default |
 | [003C1430](func_003C1430.cpp) | 180 | 186 | ee-gcc2.96-no-strict-aliasing |
 | [0036E4B8](func_0036E4B8.cpp) | 264 | 266 | ee-gcc2.96-no-strict-aliasing |
-| [0037C138](func_0037C138.cpp) | 506 | 515 | ee-gcc2.96-no-strict-aliasing |
 | [003834A0](func_003834A0.cpp) | 174 | 178 | ee-gcc2.96-no-strict-aliasing |
 | [0038E7F8](func_0038E7F8.cpp) | 400 | 441 | ee-gcc2.96-no-strict-aliasing |
-| [003B5438](func_003B5438.c) | 145 | 324 | ee-gcc2.96-no-strict-aliasing |
 | [003CE4A0](func_003CE4A0.cpp) | 230 | 288 | ee-gcc2.96-nsa-nogcse |
 | [003D03E0](func_003D03E0.cpp) | 397 | 447 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 536 | 604 | ee-gcc2.96-no-strict-aliasing |
