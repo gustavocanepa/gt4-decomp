@@ -4,10 +4,7 @@
    decrypts it in place (MT keyed with key + idx over the whole buffer, then a second MT
    keyed with key ^ hdr[0] combined with a one-word LCG seeded with hdr[1] over the
    payload), checks the payload checksum against hdr[1] and hands the payload to the
-   sink's slot-5 method. Returns 1 on a read failure, 2 on a checksum mismatch.
-   The one-word Rng is constructed by func_005792E8 (its only store is the seed); as a
-   one-word object it lives in a register until its address is needed, so its stack slot
-   is the one the inlined uninitialized_fill_n frame used before it (sp+0x80). */
+   sink's slot-5 method. Returns 1 on a read failure, 2 on a checksum mismatch. */
 #include <stl_algobase.h>
 #include <stl_alloc.h>
 #include <stl_construct.h>
