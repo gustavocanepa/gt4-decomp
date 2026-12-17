@@ -90,7 +90,6 @@ match in a form the original programmers would plausibly have written.
 |---|---|---|---|
 | [0045D0E0](func_0045D0E0.cpp) | 281 | 291 | ee-gcc2.96-no-strict-aliasing |
 | [0045F5F8](func_0045F5F8.cpp) | 165 | 204 | ee-gcc2.96-no-strict-aliasing |
-| [001CEEC0](func_001CEEC0.cpp) | 93 | 168 | ee-gcc2.96-stl |
 | [00497838](func_00497838.c) | 129 | 171 | ee-gcc2.96-no-strict-aliasing |
 | [0049B540](func_0049B540.cpp) | 159 | 193 | ee-gcc2.96-no-strict-aliasing |
 | [0049BE10](func_0049BE10.cpp) | 130 | 176 | ee-gcc2.96-no-strict-aliasing |
