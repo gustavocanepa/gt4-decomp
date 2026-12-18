@@ -81,14 +81,14 @@ struct Worker {
  ~Worker() throw() __asm__("func_001DAED0");
  char *get() const {return p+16;}
 };
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct Handle {
  void *p;
  Handle(void *) __asm__("func_002FE278");
  Handle(const Handle &);
  ~Handle() __asm__("func_002FC870");
- Handle &operator=(const Handle &o){if(this!=&o){void *v=o.p;if(v)func_003285A8(v);if(p)func_003285F8(p);p=v;}return *this;}
+ Handle &operator=(const Handle &o){if(this!=&o){void *v=o.p;if(v)RefCounter__retain(v);if(p)RefCounter__release(p);p=v;}return *this;}
 };
 struct Inflate {
  char data[0x3050];

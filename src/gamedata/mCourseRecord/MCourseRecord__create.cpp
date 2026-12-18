@@ -1,6 +1,6 @@
 /* Script native for MCourseRecord.create (inferred from the symbol name): asks the record table to create an entry for a course name and returns whether that worked.
  * The context handle (func_0015C710) holds an object with the table at +0x10; the name is args[0] read as a string through vtable slot 0x18.
- * func_00433AA0(table, name) != 0 gives the success flag, which func_002FE278 boxes into an int handle and stores into out with retain-new / release-old.
+ * func_00433AA0(table, name) != 0 gives the success flag, which adhoc__boxInt boxes into an int handle and stores into out with retain-new / release-old.
  * Needs argc > 0. The handle h is reused for the context first and for the boxed result afterwards, hence a single declaration. */
 #include "types.h"
 
@@ -40,13 +40,13 @@ extern char D_0068FFA0[];
 
 extern "C" void func_0015C710(void *out, void *arg);
 extern "C" void func_0015C6B8(void *arg0, int flags);
-extern "C" void func_002FE278(void *out, s32 value);
-extern "C" void func_002FC870(void *arg0, int flags);
+extern "C" void adhoc__boxInt(void *out, s32 value);
+extern "C" void HInt__dtor(void *arg0, int flags);
 extern "C" s32 func_00433AA0(s32 arg0, const char *ctx);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 static inline void str_release(Str *nameStr) {
     Rep *q = (Rep *)(nameStr->p - 0x10);
@@ -85,18 +85,18 @@ extern "C" void MCourseRecord__create(s32 *out, void *ctx, s32 argc, Obj **args)
 
         s32 newVal;
         s32 oldVal;
-        func_002FE278(&handle, created);
+        adhoc__boxInt(&handle, created);
         if (out != (s32 *)&handle) {
             newVal = (s32)handle.p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *out;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *out = newVal;
         }
-        func_002FC870(&handle, 2);
+        HInt__dtor(&handle, 2);
     }
 }

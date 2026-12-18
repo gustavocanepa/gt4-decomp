@@ -40,8 +40,8 @@ extern Rep D_00659FA8;
 extern char D_0068E7F8[];
 extern char D_0068E838[];
 
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
@@ -109,10 +109,10 @@ extern "C" void MCarData__GetCategory(void **arg0, s32 arg1, VObj **arg2) {
         if ((void *)arg0 != (void *)pu) {
             void *p = pu->s.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

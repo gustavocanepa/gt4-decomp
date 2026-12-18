@@ -56,8 +56,8 @@ extern char D_006976F8[];
 extern char D_00697708[];
 extern char D_00697718[];
 extern char D_00697720[];
-extern char D_0082AD88[];
-extern char D_0082AD80[];
+extern char HSymbol__special_new_0020C998[];
+extern char HSymbol__special_init_0020C998[];
 extern "C" void MFadeActor__script_new(void);
 extern "C" void MFadeActor__script_init(void);
 extern "C" void MFadeActor__warp(void);
@@ -98,8 +98,8 @@ extern "C" void mFadeActor__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_0082AD88, MFadeActor__script_new);
-    func_002F36E0(cls, D_0082AD80, MFadeActor__script_init);
+    func_00306780(cls, HSymbol__special_new_0020C998, MFadeActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_0020C998, MFadeActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_006976C8;

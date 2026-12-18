@@ -4,8 +4,8 @@ extern "C" void func_00174148(void *arg0, void *arg1);
 extern "C" void func_001740F0(void *arg0, int arg1);
 extern "C" void func_0017E588(void *arg0, void *arg1);
 extern "C" void func_0017D268(void *arg0, int arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" int __dynamic_cast_2(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, void *arg5);
 extern char D_005D1E70[];
 extern char D_005D1260[];
@@ -29,11 +29,11 @@ extern "C" void MMemoryCardFile__get_list(void **arg0, void *arg1) {
         if ((void *)arg0 != (void *)buf0) {
             void *newVal = (void *)buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             void *oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

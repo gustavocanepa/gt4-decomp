@@ -7,7 +7,7 @@ struct Obj { char pad[0x174]; s32 f174; s32 f178; char pad2[0x8]; s32 f184; };
 extern "C" {
 s32 func_00147D80(Obj *);
 void ShowRoomCar__structor_0(Car *);
-void ShowRoomCar__structor_1(Car *, s32);
+void ShowRoomCar__dtor(Car *, s32);
 void func_00364868(Car *, s32, s32);
 f32 func_00364E78(Car *, s32 *);
 f32 func_00364EB8(Car *, s32 *);
@@ -36,6 +36,6 @@ void func_00146648(Obj *arg0) {
         arg0->f184 = 0;
         arg0->f174 = 0;
     }
-    ShowRoomCar__structor_1(&car, 2);
+    ShowRoomCar__dtor(&car, 2);
 }
 }

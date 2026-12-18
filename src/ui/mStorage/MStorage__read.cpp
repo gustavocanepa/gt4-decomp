@@ -14,8 +14,8 @@ extern "C" void func_00312318(void *,int);
 extern "C" void func_00312370(void *,void *);
 extern "C" Str *func_00314920(void *);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" char *malloc(int) throw();
 extern "C" void free(void *) throw();
 extern "C" int func_0057F260(const char *) throw();
@@ -70,8 +70,8 @@ extern "C" void MStorage__read(Obj **dst,void *ctx,int n,void *args) {
     func_00314B20(ph,ps);
     if ((void *)dst != (void *)ph) {
      Obj *p = ph->p;
-     if (p) func_003285A8(p);
-     if (*dst) func_003285F8(*dst);
+     if (p) RefCounter__retain(p);
+     if (*dst) RefCounter__release(*dst);
      *dst = p;
     }
     func_00312318(ph,2);

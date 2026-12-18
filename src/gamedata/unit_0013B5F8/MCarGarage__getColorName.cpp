@@ -23,15 +23,15 @@ extern "C" s32 func_00441248(s32);
 extern "C" s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00445A50(s32, s32);
 extern "C" s32 func_00145E00(s32, s32);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(s32);
 extern "C" void func_005C2630(void *, s32, s32, s32, s32);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
@@ -65,7 +65,7 @@ extern "C" void MCarGarage__getColorName(s32 *arg0, void *arg1, s32 arg2, char *
         p_s4 = buf1;
         func_002FC8C8(p_s4, arg3);
         v_s1 = func_002FE250(*p_s4);
-        func_002FC870(p_s4, 0x2);
+        HInt__dtor(p_s4, 0x2);
     } else {
         p_s4 = buf1;
     }
@@ -88,11 +88,11 @@ extern "C" void MCarGarage__getColorName(s32 *arg0, void *arg1, s32 arg2, char *
     if (arg0 != p_s4) {
         newVal = *p_s4;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

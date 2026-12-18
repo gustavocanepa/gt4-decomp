@@ -9,7 +9,7 @@ struct Obj {
 extern "C" void func_004971A0(s32, s32, s32) throw();
 extern "C" s32 func_00497518(Obj *, s32) throw();
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A29A8(s32);
+extern "C" void pglDepthMask(s32);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void pglPushAttrib(s32);
 extern "C" void func_004A5688(void);
@@ -47,11 +47,11 @@ extern "C" int func_00497AF0(Obj *self, float f, s32 a1, s32 a2, s32 a3, s32 t0,
     func_004A4550(2, 1);
     func_004A4550(1, 0);
     func_004AB040(5);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004971A0(t2, t3, sp0);
     func_004AA1D8(1.0f, 0.0f, 0.0f, 0.0f);
     func_004A6140(0, 0, 1, 1);
-    func_004A29A8(1);
+    pglDepthMask(1);
     func_004A1638(5);
     func_004A5688();
 }

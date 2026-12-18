@@ -3,10 +3,10 @@ struct Entry {short delta,index; int (*fn)(void*);};
 struct Self {char pad[12];float alpha;int pad10;Entry *vt;float value,lo,hi;char pad24[12];float previous;signed char count;char pad35[19];float start,end,r0,r1;};
 extern float D_006A2918;
 extern "C" {
-void func_0049FD50(int,int,int,int,int,int);
+void pgluTriangleStrip3fv(int,int,int,int,int,int);
 void func_004A1638(int);
-void func_004A2808(int,float);
-void func_004A2B10(float,float);
+void pglBlendFunc(int,float);
+void pglPixelCenter(float,float);
 void func_004A2C58(int,int,float);
 void func_004A53F8();void func_004A5400();
 void func_004A7844(float,float,float);void func_004A7890(float,float,float);
@@ -19,7 +19,7 @@ static inline int virtual13(Self *s) {Entry *e=s->vt+13;return e->fn((char*)s+e-
 extern "C" void RaceRoundMeterBase__virtual_14(Self *s) {
  func_004AA168(0x800000c8);
  func_004A1638(6);
- func_004A2808(100,s->alpha*0x1.555554p-3f);
+ pglBlendFunc(100,s->alpha*0x1.555554p-3f);
  float ratio=(s->value-s->lo)/(s->hi-s->lo);
  float next=ratio*(s->end-s->start)+s->start;
  next=maxf(next,s->start);
@@ -38,9 +38,9 @@ extern "C" void RaceRoundMeterBase__virtual_14(Self *s) {
   func_004A7890(span,span,span);
   func_004A2C58(s->count,i,1.0f);
   i++;
-  func_0049FD50(6,a,0,b,0,0);
+  pgluTriangleStrip3fv(6,a,0,b,0,0);
   func_004A5400();
  }
- func_004A2B10(0.5f,0.5f);
- func_004A2808(0x44,1.0f);
+ pglPixelCenter(0.5f,0.5f);
+ pglBlendFunc(0x44,1.0f);
 }

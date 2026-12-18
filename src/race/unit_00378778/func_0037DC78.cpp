@@ -56,8 +56,8 @@ extern "C" f32 func_003448B8(void *, f32);
 extern "C" void func_00384A70(char *, s32, f32, f32);
 extern "C" f32 func_00384B28(char *);
 extern "C" void func_003FC698(char *, f32 *);
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7454();
@@ -95,12 +95,12 @@ extern "C" s32 func_0037DC78(char *self, char *owner, s32 unused, char *car) {
     if (!subject) {
         M2C_FIELD(self, f32 *, 8) = 100.0f;
         M2C_FIELD(self, f32 *, 0xC) = 60.0f;
-        func_004A0690();
+        pglLock();
         func_004A53F8();
         func_004A7454();
         func_004A7550(self + 0x100);
         func_004A5400();
-        func_004A06F0();
+        pglUnlock();
         return 1;
     }
     switch (M2C_FIELD(self, s32 *, 0x1B0)) {
@@ -193,7 +193,7 @@ extern "C" s32 func_0037DC78(char *self, char *owner, s32 unused, char *car) {
     M2C_FIELD(self, f32 *, 8) = nearDist;
     M2C_FIELD(self, f32 *, 0xC) = fov;
     M2C_FIELD(self, s64 *, 0x180) = (M2C_FIELD(self, s64 *, 0x180) & ~0xFFLL) | active;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     if (active) {
@@ -230,7 +230,7 @@ extern "C" s32 func_0037DC78(char *self, char *owner, s32 unused, char *car) {
     }
     func_004A7550(self + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     M2C_FIELD(self, s32 *, 0xEC) = 0;
     M2C_FIELD(self, s32 *, 0xE8) = 1;
     return 1;

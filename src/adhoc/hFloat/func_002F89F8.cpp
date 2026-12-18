@@ -9,11 +9,11 @@ static inline s32 vcall_58(char *o) {
 
 extern "C" void func_002FE2E0(void *arg0);
 extern "C" s32 func_002FC910(void *arg0, void *arg1);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_002F7B68(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void HFloat__dtor(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void func_002F89F8(s32 *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 buf0[4];
@@ -26,30 +26,30 @@ extern "C" void func_002F89F8(s32 *arg0, void *arg1, s32 arg2, s32 *arg3) {
     if (func_002FC910(buf0, arg3) != 0) {
         t1 = (f32)vcall_58((char *)buf0[0]);
         p_s1 = buf1;
-        func_002F9360(p_s1, t1);
+        adhoc__boxFloat(p_s1, t1);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s1, 0x2);
+        HFloat__dtor(p_s1, 0x2);
     }
     if (arg0 != arg3) {
         newVal = *arg3;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
 }

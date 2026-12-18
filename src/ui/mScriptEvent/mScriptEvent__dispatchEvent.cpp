@@ -22,8 +22,8 @@ extern "C" int HSymID__GetID(Str *);
 extern "C" void func_003069F8(void *,void *,void *);
 extern "C" Info *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_0030BB18(void *);
 extern "C" void func_00309378(void *,int);
 extern "C" void func_0022AC98(void *,void *);
@@ -39,7 +39,7 @@ static inline const char *cstr(Str *s) {
  return (char *)(((Rep *)s->p-1)+1);
 }
 static inline void release(Str *s) {Rep *r=((Rep **)s)[0]-1;if (--r->ref==0) {int n=r->cap+16;func_00326798(r,n,4,func_005C11A8()->name);}}
-static inline void assign(void **a,void **b) {if(a!=b) {void *p=*b;if(p)func_003285A8(p);if(*a)func_003285F8(*a);*a=p;}}
+static inline void assign(void **a,void **b) {if(a!=b) {void *p=*b;if(p)RefCounter__retain(p);if(*a)RefCounter__release(*a);*a=p;}}
 extern "C" int mScriptEvent__dispatchEvent(Obj *self) {
  void *fun[4];
  void *tmp[4];

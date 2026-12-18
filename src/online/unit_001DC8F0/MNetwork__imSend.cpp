@@ -46,11 +46,11 @@ extern "C" void func_001F84E0(void *, const char *);
 extern "C" void func_00227110(void *, void *);
 extern "C" void func_00227128(void *, int);
 extern "C" void func_00227BE0(void *, const char *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" void func_0057DA20(void *, const char *, ...);
 extern "C" struct S00659988 *func_005C11A8(void);
 
@@ -106,18 +106,18 @@ extern "C" void MNetwork__imSend(void **arg0, void *arg1, s32 arg2, VObj **arg3)
     Str *ph = &h;
     s32 r = func_001F2BB0(obj, name_of(ph, arg3[0]), *(s32 *)((char *)sp0.p + 0x1CC));
     str_release(ph);
-    func_002FE278(ph, r != 0);
+    adhoc__boxInt(ph, r != 0);
     if ((void *)arg0 != (void *)ph) {
         void *p = ph->p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }
-    func_002FC870(ph, 2);
+    HInt__dtor(ph, 2);
     if (r != 0) {
         s32 v = func_001F15A0(sp0.p);
         func_0057DA20(buf, D_00695AE0, v, name_of(ph, arg3[0]));

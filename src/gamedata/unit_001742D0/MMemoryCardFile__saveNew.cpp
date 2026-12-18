@@ -17,8 +17,8 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *,u32,u32,const char *,u32);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00312318(void *,int);
 extern "C" Type *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
@@ -34,7 +34,7 @@ struct Callback {void *vt;void (*fn)(int *);void *p;int pad;};
 extern char D_0065CDE0[],D_0065CE00[];
 extern "C" void func_001742F0(int *);
 static inline void assign(void **out,void **src) {
- if(out!=src) {void *v=src[0];if(v)func_003285A8(v);void *old=*out;if(old)func_003285F8(old);*out=v;}
+ if(out!=src) {void *v=src[0];if(v)RefCounter__retain(v);void *old=*out;if(old)RefCounter__release(old);*out=v;}
 }
 
 extern "C" void *func_00312370(void *,void *);

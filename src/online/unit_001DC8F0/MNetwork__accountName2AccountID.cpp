@@ -37,11 +37,11 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *arg0, int arg1);
 extern "C" void func_001DC650(void *arg0, void *arg1);
 extern "C" int func_001F61D8(void *ctx, const char *name);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -79,18 +79,18 @@ extern "C" void MNetwork__accountName2AccountID(void **arg0, void *arg1, s32 arg
             e = (VEntry *)(o->vtbl + 0x18);
             e->fn(ps, (char *)o + e->delta);
         }
-        func_002FE278(&res, func_001F61D8(hp, c_str(ps)));
+        adhoc__boxInt(&res, func_001F61D8(hp, c_str(ps)));
         if ((void *)arg0 != (void *)&res) {
             void *p = res.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(&res, 2);
+        HInt__dtor(&res, 2);
         str_release(ps);
         func_001DC5F8(pc, 2);
     }

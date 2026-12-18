@@ -15,8 +15,8 @@ extern "C" void func_002ECDE0(void *);
 extern "C" void func_003041B8(void *, int);
 extern "C" void *func_00306638(void *, s32, void *);
 extern "C" void func_00323B60(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern char D_00697970[];
 
 extern "C" void func_00219570(Self *self, s32 value) {
@@ -31,8 +31,8 @@ extern "C" void func_00219570(Self *self, s32 value) {
     handlePtr = (s32 *)&self->f20;
     if (handlePtr != &resolved.v) {
         s32 newHandle = resolved.v;
-        if (newHandle != 0) func_003285A8(newHandle);
-        if (*handlePtr != 0) func_003285F8(*handlePtr);
+        if (newHandle != 0) RefCounter__retain(newHandle);
+        if (*handlePtr != 0) RefCounter__release(*handlePtr);
         *handlePtr = newHandle;
     }
     func_0024E378(&resolved, 2);

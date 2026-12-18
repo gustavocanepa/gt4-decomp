@@ -15,16 +15,16 @@ struct S_001056A0 {
     s32 unk2C;
 };
 
-extern "C" void func_004A2478(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" void func_004A2D20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void pglColorBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void pglViewport(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void func_004A5FE0(s32 arg0);
 extern "C" void func_004A2A10(s32 arg0);
-extern "C" void func_004A2B10(f32 arg0, f32 arg1);
+extern "C" void pglPixelCenter(f32 arg0, f32 arg1);
 
 extern "C" void func_001056A0(S_001056A0 *arg0) {
-    func_004A2478(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC);
-    func_004A2D20(arg0->unk10, arg0->unk14, arg0->unk18, arg0->unk1C);
+    pglColorBuffer(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC);
+    pglViewport(arg0->unk10, arg0->unk14, arg0->unk18, arg0->unk1C);
     func_004A5FE0(arg0->unk2C);
     func_004A2A10(arg0->unk28);
-    func_004A2B10(arg0->unk20, arg0->unk24);
+    pglPixelCenter(arg0->unk20, arg0->unk24);
 }

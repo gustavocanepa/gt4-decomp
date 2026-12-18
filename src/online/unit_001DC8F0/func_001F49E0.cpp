@@ -14,15 +14,15 @@ extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
 extern "C" void func_002ED5A8(Handle *, Handle *);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 
 static inline void add_int(void *array, Handle *v, Handle *tmp, int value)
 {
-    func_002FE278(v, value);
+    adhoc__boxInt(v, value);
     func_002EEEB0(tmp, array, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 Handle *func_001F49E0(Handle *ret, void *ctx)

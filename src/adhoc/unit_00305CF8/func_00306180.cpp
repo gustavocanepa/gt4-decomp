@@ -9,8 +9,8 @@ extern "C" N **func_005EEFE8(N **, Tree *, u32 *);
 extern "C" void func_005EF030(void *, Tree *, It *, Pair *);
 extern "C" void func_00323B48(void *, void *);
 extern "C" void func_00323B60(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00305F80(void *, u32 *, s32 *) throw();
 
 static inline int ne(It *a, It *b) { return a->n != b->n; }
@@ -33,8 +33,8 @@ extern "C" void func_00306180(char *self, u32 *key, s32 *val) {
         s32 *s1 = &cur->val;
         if (s1 != val) {
             s32 s0 = *val;
-            if (s0 != 0) func_003285A8(s0);
-            if (*s1 != 0) func_003285F8(*s1);
+            if (s0 != 0) RefCounter__retain(s0);
+            if (*s1 != 0) RefCounter__release(*s1);
             *s1 = s0;
         }
     } else {

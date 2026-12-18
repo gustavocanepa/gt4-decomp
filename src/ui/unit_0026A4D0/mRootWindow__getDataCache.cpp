@@ -7,11 +7,11 @@ struct mRootWindowObj { char pad0[32]; Tree tree; };
 extern "C" Iter find(Tree *, Str *) __asm__("func_005DEDB0");
 extern "C" char D_0069A1F8[], D_0069A208[], D_0069A210[];
 extern "C" void func_005D4AD8(const char *, const char *);
-extern "C" void func_003285A8(void *), func_003285F8(void *);
+extern "C" void RefCounter__retain(void *), RefCounter__release(void *);
 
 inline bool different(const Iter &a, const Iter &b) { return a.p != b.p; }
 inline const char *text(Str *s) { int n = ((int *)s->p)[-4]; if (!n) return D_0069A208; s->p[n] = 0; return s->p; }
-inline void assign(void **to, void **from) { if (to != from) { void *p = *from; if (p) func_003285A8(p); if (*to) func_003285F8(*to); *to = p; } }
+inline void assign(void **to, void **from) { if (to != from) { void *p = *from; if (p) RefCounter__retain(p); if (*to) RefCounter__release(*to); *to = p; } }
 
 extern "C" int mRootWindow__getDataCache(mRootWindowObj *self, void **out, Str *key) {
     Tree *t = &self->tree;

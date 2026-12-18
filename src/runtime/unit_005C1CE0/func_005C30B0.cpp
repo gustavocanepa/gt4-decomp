@@ -10,8 +10,8 @@ extern "C" void func_001237E0(void *,int);
 extern "C" void func_00123838(void *,void *);
 extern "C" void func_00312318(void *,int);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" TI *func_005C11A8() throw();
 extern "C" void func_00326798(void *,int,int,const char *);
 static inline Obj *hget(Handle *h) { return h->p; }
@@ -35,8 +35,8 @@ extern "C" void func_005C30B0(void **arg0,void *arg1,int arg2,int arg3,PM pmf) {
  func_00314B20(ph,ps);
  if ((void *)arg0 != (void *)ph) {
   void *v=ph->p;
-  if(v) func_003285A8(v);
-  if(*arg0) func_003285F8(*arg0);
+  if(v) RefCounter__retain(v);
+  if(*arg0) RefCounter__release(*arg0);
   *arg0=v;
  }
  func_00312318(ph,2);

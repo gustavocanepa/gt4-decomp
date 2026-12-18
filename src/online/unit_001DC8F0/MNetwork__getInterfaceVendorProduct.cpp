@@ -26,7 +26,7 @@ extern "C" void func_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" void func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -73,7 +73,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 
@@ -85,8 +85,8 @@ extern "C" void func_002FC8C8(Handle *, void *);
 extern "C" int func_002FE250(void *);
 extern "C" int func_001F1518(void *, int, char *, int);
 extern "C" int func_001F1538(void *, int, char *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void MNetwork__getInterfaceVendorProduct(Handle *dst, void *arg1, int n, void *arg3) {
     Handle network;
     Handle id;
@@ -110,13 +110,13 @@ extern "C" void MNetwork__getInterfaceVendorProduct(Handle *dst, void *arg1, int
         { void *p = get(prow); construct(&s2, buf); add_str(p, &s2, &v2, ptmp); }
         if (dst != prow) {
             void *p = get(prow);
-            if (p) func_003285A8(p);
+            if (p) RefCounter__retain(p);
             void *old = get(dst);
-            if (old) func_003285F8(old);
+            if (old) RefCounter__release(old);
             dst->p = p;
         }
         func_002ED5C0(prow, 2);
-        func_002FC870(pid, 2);
+        HInt__dtor(pid, 2);
         func_001DC5F8(&network, 2);
     }
 }

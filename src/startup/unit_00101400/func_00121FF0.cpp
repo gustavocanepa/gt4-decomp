@@ -63,9 +63,9 @@ extern "C" f32 func_00490830(Font *);
 extern "C" f32 func_00490860(Font *);
 extern "C" void func_00490890(Font *, f32, f32);
 extern "C" void func_00490950(Font *, const char *, ...);
-extern "C" void func_0049FD50(s32, void *, s32, s32, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, s32, s32, s32, s32);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, f32);
+extern "C" void pglBlendFunc(s32, f32);
 extern "C" Vtx *func_004A5B70(s32);
 extern "C" void func_004A7288(f32, f32, f32, f32, f32, f32);
 extern "C" void func_004AB040(s32);
@@ -93,7 +93,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
     func_004A7288(w, h, 0.0f, w, lo, 0.0f);
     func_004A1638(9);
     func_004AB040(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     func_00490290(PDISTD__global_font_manager, fontHc20);
     setScale(PDISTD__global_font_manager, 0.7f, 0.7f);
     func_00490518(PDISTD__global_font_manager, 0.9f, 0.9f, 0.9f, 1.0f);
@@ -186,7 +186,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
     v[3].x = mid + inv;
     v[3].y = lo;
     v[3].z = 0.0f;
-    func_0049FD50(4, v, 0, 0, 0, 0);
+    pgluTriangleStrip3fv(4, v, 0, 0, 0, 0);
     func_00120540(mid, inv * 8.0f, yc + 11.0f, yc + 1.0f);
     func_004AB040(9);
 }

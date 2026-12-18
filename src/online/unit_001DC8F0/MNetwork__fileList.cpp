@@ -40,8 +40,8 @@ extern "C" void func_001DC5F8(void *, int);
 extern "C" void func_001DC650(void *, void *);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -96,10 +96,10 @@ extern "C" void MNetwork__fileList(void **arg0, void *arg1, s32 arg2, VObj **arg
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }

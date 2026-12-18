@@ -1,0 +1,9 @@
+extern "C" void func_00309378(void *arg0, int arg1);
+extern "C" void func_005C1628(void *arg0);
+
+extern "C" void HInt__dtor(void *self, int deleteFlags) {
+    func_00309378(self, 0);
+    if (deleteFlags & 1) {
+        return func_005C1628(self);
+    }
+}

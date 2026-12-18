@@ -28,10 +28,10 @@ static inline s32 vcall_58(char *o) {
 }
 extern "C" void func_0015F3E0(void *);
 extern "C" void func_0015F388(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void MGame__get_assist_tcs(s32 *ret, void *ctx, s32 argc, char **args) {
     s32 handle[4];
@@ -44,18 +44,18 @@ extern "C" void MGame__get_assist_tcs(s32 *ret, void *ctx, s32 argc, char **args
     if (argc > 0) {
         *(s32 *)((char *)assistBlock + 0x58) = vcall_58((char *)(*(s32 *)(char *)args)) != 0;
     } else {
-        func_002FE278(handle, *(s32 *)((char *)assistBlock + 0x58) != 0);
+        adhoc__boxInt(handle, *(s32 *)((char *)assistBlock + 0x58) != 0);
         if (ret != handle) {
             newVal = handle[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *ret = newVal;
         }
-        func_002FC870(handle, 0x2);
+        HInt__dtor(handle, 0x2);
     }
 }

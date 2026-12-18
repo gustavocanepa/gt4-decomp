@@ -5,25 +5,25 @@ static inline s32 toInt(char *o) {
     VEntry *e = (VEntry *)(((VObj *)o)->vtbl + 0x58);
     return e->fn(o + e->delta);
 }
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void hInt__op_mul(hInt *self, s32 *result, s32 *left, s32 argc, char **argv) {
     s32 boxedResult[4];
     s32 rightValue = toInt(*argv);
-    func_002FE278(boxedResult, self->value * rightValue);
+    adhoc__boxInt(boxedResult, self->value * rightValue);
     if (result != boxedResult) {
         s32 newObject = boxedResult[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         s32 oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }
-    func_002FC870(boxedResult, 2);
+    HInt__dtor(boxedResult, 2);
 }

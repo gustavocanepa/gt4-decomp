@@ -19,8 +19,8 @@ struct S00659988 {
 extern "C" void func_001792D8(void *);
 extern "C" void func_00179280(void *, s32);
 extern "C" void mMemoryCardFile__structor_0(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_001740F0(void *, s32);
 
 extern "C" void MMemoryCardManager__get_autoloadPlayList(s32 *arg0) {
@@ -36,11 +36,11 @@ extern "C" void MMemoryCardManager__get_autoloadPlayList(s32 *arg0) {
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

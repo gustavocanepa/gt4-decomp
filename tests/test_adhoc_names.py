@@ -56,15 +56,27 @@ class AdhocNameTests(unittest.TestCase):
     def test_registered_callbacks(self):
         # Each translation unit initializes its own copy of the built-in IDs.
         ids = {}
-        assign = re.compile(r"\b(?:ctor|construct|id_ctor)\(\s*&(\w+)\s*,\s*(0x[\da-fA-F]+|\d+)\s*\)")
-        for path in (ROOT / "src").rglob("*.cpp"):
-            text = path.read_text(errors="replace")
-            if "ctor(" not in text and "construct(" not in text:
-                continue
-            for name, value in assign.findall(text):
+        assign = re.compile(r"\binitBuiltinSymbol\(\s*&(\w+)\s*,\s*(0x[\da-fA-F]+|\d+)\s*\)")
+        copies = {}
+        for path in (ROOT / "src").rglob("adhocStatics_*__dispatch.cpp"):
+            tag = path.stem.split("_")[1]
+            rows = assign.findall(path.read_text())
+            self.assertEqual(len(rows), 72, path)
+            base = symbols.address_of(rows[0][0])
+            for i, (name, value) in enumerate(rows):
                 address = symbols.address_of(name)
-                if address is not None:
-                    self.assertEqual(ids.setdefault(address, int(value, 0)), int(value, 0))
+                self.assertEqual(int(value, 0), i)
+                self.assertEqual(address, base + i * 8)
+                self.assertNotIn(address, ids)
+                ids[address] = i
+                # The dispatch table uses the existing unsuffixed operator names.
+                key = name.removesuffix("_" + tag)
+                self.assertEqual(copies.setdefault(i, key), key)
+                if name == key:
+                    self.assertEqual(tag, "0030BB38")
+                    self.assertTrue(key.startswith("HSymbol__OP_"))
+        self.assertEqual(len(ids), 248 * 72)
+        self.assertEqual(len(set(copies.values())), 72)
 
         owners = {"func_002EE208": "Array", "func_00309D00": "Object"}
         methods = {1: "op_ne", 18: "op_eq", 29: "op_elem", 34: "script_init",

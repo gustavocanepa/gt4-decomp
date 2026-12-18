@@ -16,8 +16,8 @@ extern "C" {
 void func_00106710(void *p);
 void func_001063A8(void *p);
 void func_00106DA8(void *p, int a, int b, int c, int d);
-void func_004A2980(int a);
-void func_004A3040(float x, float y, float z, float w);
+void pglColorMask1ui(int a);
+void pglClearColor(float x, float y, float z, float w);
 void func_001009F0(void);
 void func_00574EE8(void *p);
 }
@@ -41,8 +41,8 @@ extern "C" void func_00100A40(func_00100A40_Obj *self) {
             func_00106DA8(D_006184D0, 2, 0x51, -1, -1);
             break;
         }
-        func_004A2980(-1);
-        func_004A3040(D_00617A90.x, D_00617A90.y, D_00617A90.z, 0.0f);
+        pglColorMask1ui(-1);
+        pglClearColor(D_00617A90.x, D_00617A90.y, D_00617A90.z, 0.0f);
         func_001009F0();
         func_00574EE8(self->x6c);
         self->pending = 0;

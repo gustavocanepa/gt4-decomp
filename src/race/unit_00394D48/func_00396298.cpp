@@ -9,7 +9,7 @@ extern "C" void func_003BEB58(int);
 extern "C" void func_00457E78(int);
 extern "C" void func_003BAD50(int);
 extern "C" void func_00498B28(int);
-extern "C" void func_00498AE0(int);
+extern "C" void pgluMapShape(int);
 extern "C" void func_003DDD70(int);
 extern "C" void func_003C65E8(int);
 extern "C" void func_00427698(int);
@@ -53,7 +53,7 @@ extern "C" void func_00396298(char *self) {
  R(0xBC, func_003BAD50)
  R(0x68, func_00498B28)
  { int *p = &F(self, 0x64); if (*p) *p += delta; }
- R(0x94, func_00498AE0)
+ R(0x94, pgluMapShape)
  R(0x98, func_00498B28)
  R(0x9C, func_00498B28)
  R(0xA0, func_00498B28)

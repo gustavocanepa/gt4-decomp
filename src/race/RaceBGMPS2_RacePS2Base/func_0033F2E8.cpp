@@ -201,20 +201,20 @@ int func_003EFEE8(void *);
 void func_00496638(int,int);
 void func_004A1638(int);
 void func_004A1AB0(int);
-void func_004A2808(int,float);
+void pglBlendFunc(int,float);
 void func_004A4550(int,int);
-void func_004A4810(int,int,int);
+void pgluTexRegion_SetClampSettings(int,int,int);
 void func_004A53F8();
 void func_004A5400();
 void func_004A6668(float,float,float,float,float,float,float,float);
 void func_004A74A0();
-void func_004A7D90(float,float,float,float,float,float,float);
+void pgluGammaCorrection(float,float,float,float,float,float,float);
 unsigned func_004AA0D0(float,float,float,float,float);
 void func_004AA168(int);
 void func_004AA1D8(float,float,float,float);
 void func_004AB040(int);
 }
-static inline void color(Color *c,float a) { func_004A7D90(c->v[0],c->v[1],c->v[2],c->v[3],c->v[4],c->v[5],a); }
+static inline void color(Color *c,float a) { pgluGammaCorrection(c->v[0],c->v[1],c->v[2],c->v[3],c->v[4],c->v[5],a); }
 extern "C" void func_0033F2E8(char *self, int *rs, void *tex) {
     char *course=P(P(P(self,0x6c),0x80),4);
     char *data=P(course,0x80);
@@ -232,10 +232,10 @@ extern "C" void func_0033F2E8(char *self, int *rs, void *tex) {
         func_001056A0(rs); func_00105728(state);
         func_004AB040(5); func_004AB040(4); func_004AB040(3);
         func_004A1638(6); func_004AB040(8);
-        func_004A2808(100,F(self,0xe328));
+        pglBlendFunc(100,F(self,0xe328));
         float f=F(data,0x38); func_004AA1D8(f,f,f,1.0f);
         func_004A4550(4,2); func_004A4550(5,2);
-        func_004A4810(0,0,(int)r.w-1); func_004A4810(1,0,(int)r.h-1);
+        pgluTexRegion_SetClampSettings(0,0,(int)r.w-1); pgluTexRegion_SetClampSettings(1,0,(int)r.h-1);
         func_004A4550(2,1); func_004A4550(3,1);
         func_004A6668(r.x,r.y,r.x+r.w,r.y+r.h,0,0.5f,r.w,r.h+0.5f);
         func_00105280(state,2);
@@ -260,7 +260,7 @@ extern "C" void func_0033F2E8(char *self, int *rs, void *tex) {
     else {
         if(((View *)view)->hasColor()) {
             color(((View *)view)->getColor(),220.0f);
-        } else if(I(data,0x10)&0x80) func_004A7D90(F(data,0x980),F(data,0x984),F(data,0x988),F(data,0x98c),F(data,0x990),F(data,0x994),235.0f);
+        } else if(I(data,0x10)&0x80) pgluGammaCorrection(F(data,0x980),F(data,0x984),F(data,0x988),F(data,0x98c),F(data,0x990),F(data,0x994),235.0f);
         else {
             Color c;
             if(!I(self,0xcc8)) func_003EFEA8(&c); else func_003EFEE8(&c);

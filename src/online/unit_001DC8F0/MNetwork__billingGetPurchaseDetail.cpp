@@ -13,8 +13,8 @@ extern "C" void func_001DC650(void *, s32) throw();
 extern "C" void func_001F9D88(void *, s32, const char *);
 extern "C" void func_002ED5C0(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 extern "C" S00659988 *func_005C11A8(void);
 
 static inline const char *cstr(Str *s) {
@@ -40,10 +40,10 @@ extern "C" void MNetwork__billingGetPurchaseDetail(s32 *dst, s32 a1, s32 n, Obj 
         if (dst != fr.h) {
             s32 x = fr.h[0];
             if (x != 0)
-                func_003285A8((RefCounter *)x);
+                RefCounter__retain((RefCounter *)x);
             s32 old = *dst;
             if (old != 0)
-                func_003285F8((RefCounter *)old);
+                RefCounter__release((RefCounter *)old);
             *dst = x;
         }
         func_002ED5C0(fr.h, 2);

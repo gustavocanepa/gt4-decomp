@@ -4,7 +4,7 @@ struct S { char pad[0x20]; int handle, width, height; };
 struct Spr { char pad[3]; char flag; char pad4[0x1d8-4]; unsigned long flags; char pad1e0[0x18]; int *cursor; };
 extern "C" void func_004971A0(int,int,int) throw();
 extern "C" void func_00497200(int,int,int) throw();
-extern "C" void func_0049FE28();
+extern "C" void pglFlush();
 extern "C" void func_004A4550(int,int);
 extern "C" void func_004A4910();
 extern "C" int *func_004A5B70(int);
@@ -17,7 +17,7 @@ static inline int *build_packet(S *p, int w, Spr *spr) {
     if (pw < w) w = pw;
     func_004971A0(p->handle, pw, ph);
     func_00497200(p->handle, pw, ph);
-    func_0049FE28();
+    pglFlush();
     int *start = spr->cursor;
     func_004AA1D8(1.0f,1.0f,1.0f,1.0f);
     func_004A4550(3,1);

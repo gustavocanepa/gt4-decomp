@@ -97,17 +97,17 @@ Text is stored in a single-byte/EUC-JP style encoding: numbers may appear as ful
 
 A **handle** is a one-word pointer to a `RefCounter`-derived object, with intrusive reference counting: object word
 `+0` is the count, `+4` the vptr. Handles are what native functions receive and return, and what the VM holds in
-variables. The matched code never shows the inner operations by name, only their addresses:
+variables. The [static lifetime notes](static-lifetime.md) cover the recovered names.
 
-- `func_003285A8(p)` retain (increment), `func_003285F8(p)` release (decrement, free through the object's own
-  virtual destructor when it reaches 0) - not yet matched, roles inferred from every use site.
+- `RefCounter__retain` increments the count and acquires a weak reference on the first strong reference.
+  `RefCounter__release` decrements it. The last release calls cleanup and releases the weak reference.
 - the **handle-assign idiom** (gt4.md): `if (dst != src) { new = *src; if (new) retain(new); old = *dst; if (old) release(old); *dst = new; }`
   - this is how every native writes its return value into the caller's slot (func_0012DC60 and 100+ other files).
-- constructors of typed handles: `func_002FE278(&h, int)` boxes an int into a new `hInt` (allocates 0x14 with tag
-  `"RefCounter"`, runs `hInt`'s constructor `func_002FE108`, wraps it); `func_00314B20(&h, &Str)` makes an `hString` handle from a
+- constructors of typed handles: `adhoc__boxInt(&h, int)` boxes an int into a new `hInt` (allocates 0x14 with tag
+  `"RefCounter"`, runs `hInt`'s constructor `hInt__ctor`, wraps it); `func_00314B20(&h, &Str)` makes an `hString` handle from a
   string; `func_00312370(&h, arg)` builds a handle to an argument (used to read script arguments as strings, **inferred**);
   `func_00309348(&h, &ptr)` is the generic "wrap raw pointer" constructor.
-- a handle destructor is called as `dtor(&h, 2)`: `func_002FC870`, `func_00312318`, `func_003038E0`... one per handle type.
+- a handle destructor is called as `dtor(&h, 2)`: `HInt__dtor`, `func_00312318`, `func_003038E0`... one per handle type.
   Handles sit in 16-byte stack slots (arrays of them are built with gcc's vec-init loops, see gt4.md rules 61-63).
 
 The base of the hierarchy, `RefCounter`, has 8 bytes (count, vptr); `hObject` adds two words (16 bytes); see
@@ -160,6 +160,5 @@ Global objects live in `.data/.bss` at 0x617A80-0x6D5DFC; the executable's own a
 
 - Field layouts: only the fields that matched sources touch are known (reference count/vptr, `hString.p` at +0x10, `hClass`
   name/parent/counter, native callback slots at `+0xC/+0x10`). Everything else in the objects is `unkNN`.
-- `func_003285A8` / `func_003285F8` / `func_00326750` are the roles described above by use; they are not decompiled yet.
 - Whether `sel` is exactly libstdc++'s `selfish` flag is inferred from the clone-on-copy branch; the layout of `len/cap/ref` matches the
   libstdc++ v2 `_Rep` and the observed arithmetic (`cap + 0x10`).

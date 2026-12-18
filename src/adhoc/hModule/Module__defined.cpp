@@ -80,11 +80,11 @@ extern "C" void func_00304210(void *arg0) throw();
 extern "C" void func_003041B8(void *arg0, int arg1) throw();
 extern "C" void func_00323D08(void *arg0);
 extern "C" void func_00323B60(void *arg0, int arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, int arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, int arg1);
 extern "C" s32 HSymID__GetID(void *arg0);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct H {
     void *p;
@@ -123,19 +123,19 @@ extern "C" void Module__defined(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
             Rep *q = ((Rep *)ps->p) - 1;
             q->release();
         }
-        func_002FE278(pv, po->p != 0);
+        adhoc__boxInt(pv, po->p != 0);
         if (arg0 != &pv->p) {
             newVal = pv->p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(pv, 2);
+        HInt__dtor(pv, 2);
         func_00323B60(po, 2);
         func_003041B8(&h, 2);
     }

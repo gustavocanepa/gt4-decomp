@@ -4,7 +4,7 @@ struct Scratch {
     char pad0[7]; unsigned char half;
     char pad8[0x280]; int x, y;
 };
-extern "C" void func_004A2E68(int, int, int, int) throw();
+extern "C" void pglScissor(int, int, int, int) throw();
 extern "C" void func_004A2DF8(float x, float y, float w, float h) {
     Scratch *p = (Scratch *)spr_base();
     if (p->half) {
@@ -14,5 +14,5 @@ extern "C" void func_004A2DF8(float x, float y, float w, float h) {
     int iw = (int)w;
     x += (float)p->x;
     y += (float)p->y;
-    return func_004A2E68((int)x, (int)y, iw, (int)h);
+    return pglScissor((int)x, (int)y, iw, (int)h);
 }

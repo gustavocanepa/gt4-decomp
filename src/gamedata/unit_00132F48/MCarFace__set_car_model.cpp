@@ -5,8 +5,8 @@ extern "C" void *func_00137DB8(void *arg0, void *arg1);
 extern "C" void func_00151800(void *arg0, void *arg1);
 extern "C" void func_00151830(void *arg0, int arg1);
 extern "C" void *func_00151888(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void MCarFace__set_car_model(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 buf0[4];
@@ -25,11 +25,11 @@ extern "C" void MCarFace__set_car_model(void *arg0, void *arg1, s32 arg2, s32 *a
             if (pf != p) {
                 newVal = *p;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *pf;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *pf = newVal;
             }
@@ -41,11 +41,11 @@ extern "C" void MCarFace__set_car_model(void *arg0, void *arg1, s32 arg2, s32 *a
             if (pf != p) {
                 newVal = *p;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *pf;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *pf = newVal;
             }

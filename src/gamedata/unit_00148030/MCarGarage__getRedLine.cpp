@@ -18,8 +18,8 @@ extern "C" s32 func_0057F260(const char*);
 extern "C" char*func_005C2560(Rep*);
 extern "C" void*func_005C2630(Str*,s32,s32,const char*,s32);
 extern "C" void func_00314B20(void*,Str*);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00312318(void*,s32);
 extern "C" Tag*func_005C11A8();
 extern "C" void func_00326798(void*,s32,s32,const char*);
@@ -46,6 +46,6 @@ extern "C" void MCarGarage__getRedLine(s32*out,void*self,s32 argc,Obj**argv){
  ps->p=d;
  func_005C2630(ps,0,-1,pt,func_0057F260(pt));
  func_00314B20(tmp.ref,ps);
- if(out!=tmp.ref){s32 v=tmp.ref[0];if(v)func_003285A8(v);s32 old=*out;if(old)func_003285F8(old);*out=v;}
+ if(out!=tmp.ref){s32 v=tmp.ref[0];if(v)RefCounter__retain(v);s32 old=*out;if(old)RefCounter__release(old);*out=v;}
  func_00312318(tmp.ref,2);release(ps);
 }

@@ -22,7 +22,7 @@ extern "C" void func_00229540(void *);
 extern "C" void func_0022EBD8(void *);
 extern "C" void *func_00326750(unsigned,int,const char *);
 extern "C" void mOSKeyboard__structor_0(void *);
-extern "C" void func_003285A8(void *);
+extern "C" void RefCounter__retain(void *);
 extern "C" int mOSKeyboard__initialize(void *,R *);
 extern "C" void func_002306D0(void *,int);
 extern "C" void mRenderContext__structor_0(R *p,int arg1) {
@@ -39,5 +39,5 @@ extern "C" void mRenderContext__structor_0(R *p,int arg1) {
  p->f1d38=0;p->f1d3c=0;p->f1d40=0;p->f1d44=0;p->f1d48=0;p->f1d50=1;p->f1d54=0;p->f1d58=0;
  func_0022EBD8(p);
  if(p->f1d08) {R *q=p->f1d08;E *e=(E *)((char *)q->vt+0x2d0);e->fn((char *)q+e->delta,p);}
- void *q=func_00326750(0x68,4,D_006984C0);mOSKeyboard__structor_0(q);p->f1d58=q;func_003285A8(q);mOSKeyboard__initialize(p->f1d58,p);func_002306D0(p,1);spare[0]=0;
+ void *q=func_00326750(0x68,4,D_006984C0);mOSKeyboard__structor_0(q);p->f1d58=q;RefCounter__retain(q);mOSKeyboard__initialize(p->f1d58,p);func_002306D0(p,1);spare[0]=0;
 }

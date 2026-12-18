@@ -12,8 +12,8 @@ extern "C" float mWidget__getWindowH(S *);   /* mWidget::getWindowH */
 extern "C" int func_004997B0(int, u32, u32, void *);
 extern "C" void func_004AB040(int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int, float);
-extern "C" void func_004A4810(int, u32, u32);
+extern "C" void pglBlendFunc(int, float);
+extern "C" void pgluTexRegion_SetClampSettings(int, u32, u32);
 extern "C" void func_004A4550(int, int);
 extern "C" void func_004AA1D8(float, float, float, float);
 
@@ -46,8 +46,8 @@ extern "C" void func_001BE458(S *self, char *ctx) {
             void *pixels = (void *)get(*image, 0x298);
             func_004997B0(0, width, height, pixels);
             func_004AB040(15); func_004AB040(17); func_004AB040(5); func_004AB040(4);
-            func_004A1638(2); func_004AB040(8); func_004A1638(6); func_004A2808(0x44, 1.0f);
-            func_004A4810(0, 0, width - 1); func_004A4810(1, 0, height - 1);
+            func_004A1638(2); func_004AB040(8); func_004A1638(6); pglBlendFunc(0x44, 1.0f);
+            pgluTexRegion_SetClampSettings(0, 0, width - 1); pgluTexRegion_SetClampSettings(1, 0, height - 1);
             func_004A4550(4, 2); func_004A4550(5, 2); func_004AA1D8(1, 1, 1, 1);
             E *e = (E *)(F(ctx, char *, 4) + 0x1b0);
             ((void (*)(char *, int, V2 *, V2 *, int))e->fn)(ctx + e->delta, 4, quad, tex, 0);

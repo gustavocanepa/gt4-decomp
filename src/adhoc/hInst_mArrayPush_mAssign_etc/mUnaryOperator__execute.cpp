@@ -8,8 +8,8 @@ typedef void (Thing::*PMF)(H *, s32 *, int, int);
 struct Self { char pad[0xC]; PMF pmf; };
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline s32 *pop(Stk *s) {
     s32 n = s->count - 1;
@@ -30,9 +30,9 @@ extern "C" void mUnaryOperator__execute(Self *self, Ctx *c) {
     s32 *p = s->arr + s->count;
     if (p != (s32 *)&h0) {
         s32 newVal = *(s32 *)&h0;
-        if (newVal != 0) func_003285A8(newVal);
+        if (newVal != 0) RefCounter__retain(newVal);
         s32 oldVal = *p;
-        if (oldVal != 0) func_003285F8(oldVal);
+        if (oldVal != 0) RefCounter__release(oldVal);
         *p = newVal;
     }
     s->count = s->count + 1;

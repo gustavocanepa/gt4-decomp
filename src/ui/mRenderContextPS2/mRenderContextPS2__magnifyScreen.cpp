@@ -6,7 +6,7 @@ extern "C" void func_00105728(void *);
 extern "C" int func_00105818(Entry *);
 extern "C" void func_004A1638(unsigned int);
 extern "C" void func_004AB040(unsigned int);
-extern "C" void func_004A2808(signed char, float);
+extern "C" void pglBlendFunc(signed char, float);
 extern "C" void func_004AA168(unsigned int);
 extern "C" int func_004A2A10(int);
 extern "C" void func_004A6668(float,float,float,float,float,float,float,float);
@@ -22,7 +22,7 @@ extern "C" void mRenderContextPS2__magnifyScreen(void *self, float x, float y, f
     func_004AB040(100);
     func_004AB040(8);
     func_004AB040(9);
-    func_004A2808(100, scale);
+    pglBlendFunc(100, scale);
     func_004AA168(color);
     func_004A2A10(0);
     int height = func_00105818(e);
@@ -32,5 +32,5 @@ extern "C" void mRenderContextPS2__magnifyScreen(void *self, float x, float y, f
     func_004A6668(0.0f, 0.0f, (float)width, (float)func_00105818(e),
                   border, border, right, bottom);
     func_004A2A10(t->e[t->m78].w[10]);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
 }

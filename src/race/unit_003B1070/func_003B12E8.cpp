@@ -20,7 +20,7 @@ extern "C" void func_004A7844(float,float,float);
 extern "C" void func_004A7988(float);
 extern "C" void func_004A79B0(float);
 extern "C" void func_004A79D8(float);
-extern "C" void func_004A7B60(char *,int);
+extern "C" void pglSaveSkinningMatrix(char *,int);
 extern "C" void func_003B12E8(char *self,char *matrices) {
  float a[16],b[16];
  if (*(int *)(self+0x6bc)==0) return;
@@ -50,7 +50,7 @@ extern "C" void func_003B12E8(char *self,char *matrices) {
  int i=0;
  float *ap=a;
  func_00486600(b,b+1,b+2,b+3,b+4,b+5,b+6,b+7,b+8,b+9,b+10,b+11,b+12,b+13,b+14,b+15,ap[0],ap[1],ap[2],ap[3],ap[4],ap[5],ap[6],ap[7],ap[8],ap[9],ap[10],ap[11],ap[12],ap[13],ap[14],ap[15]);
- func_003B1248(self,matrices,b);func_004A7B60(matrices,func_003B1850());func_004A53F8();func_004A7698(ap);
+ func_003B1248(self,matrices,b);pglSaveSkinningMatrix(matrices,func_003B1850());func_004A53F8();func_004A7698(ap);
  for(;i<*(short *)(self+0x762);i++) ModelSet2___render(*(void **)self,*(short *)(self+0x760)+i,*(void **)(self+0x6b0));
  func_004A5400();
  }

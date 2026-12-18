@@ -5,8 +5,8 @@ extern "C" void *func_00326750(unsigned int,int,const char *);
 extern "C" void mWindowEvent__structor_0(KeyPressEvent *,int,int);
 extern "C" void func_002A95E0(void *,KeyPressEvent **);
 extern "C" void func_002AA7B0(void *,int) throw();
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 extern "C" void MKeyPressEvent__script_new(int *result) {
     float zero = 0.0f;
     int eventHandle[4];
@@ -24,9 +24,9 @@ extern "C" void MKeyPressEvent__script_new(int *result) {
     func_002A95E0(eventHandle,instanceAddress);
     if (result != eventHandle) {
         int newObject = eventHandle[0];
-        if (newObject) func_003285A8(newObject);
+        if (newObject) RefCounter__retain(newObject);
         int oldObject = *result;
-        if (oldObject) func_003285F8(oldObject);
+        if (oldObject) RefCounter__release(oldObject);
         *result = newObject;
     }
     func_002AA7B0(eventHandle,2);

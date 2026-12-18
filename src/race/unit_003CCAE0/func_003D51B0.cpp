@@ -16,7 +16,7 @@ extern "C" void RaceEntryCar__update(int mode);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A60E0(float r, float g, float b, float a);
-extern "C" void func_004A6100(float r, float g, float b, float a);
+extern "C" void pglVariableColorOffset(float r, float g, float b, float a);
 extern "C" void func_004A7844(float x, float y, float z);
 extern "C" void func_004A79B0(float angle);
 
@@ -47,7 +47,7 @@ extern "C" void func_003D51B0(char *self, int index, int renderArg, int **table,
                         int model = *(int *)((char *)*table + off + 12);
                         a = a * 0.1f;
                         func_004A60E0(a, a, a, 1.0f);
-                        func_004A6100(0.079f, 0.079f, 0.079f, 0.0f);
+                        pglVariableColorOffset(0.079f, 0.079f, 0.079f, 0.0f);
                         func_003D49D0(p, renderArg, model, arg4, arg5, self + 0x1D0);
                         func_004A5400();
                     }

@@ -14,7 +14,7 @@ extern char *D_00622F4C;
 extern char D_0068D6C8[];
 extern "C" void func_0010F718(In *, B32 *);
 extern "C" void ShowRoomCar__structor_0(Car *);
-extern "C" void ShowRoomCar__structor_1(Car *, s32);
+extern "C" void ShowRoomCar__dtor(Car *, s32);
 extern "C" void func_00364868(Car *, char *, s32);
 extern "C" s32 func_00364E90(Car *, s32 *, s32, s32);
 extern "C" s32 func_00364FA8(Car *, s32);
@@ -56,5 +56,5 @@ extern "C" void func_001165B8(s32 arg0, W *arg1) {
     in.f28 = D_0068D6C8;
     func_0010F718(&in, &out);
     func_00433348(f, func_00433C78(D_00622F4C + 0x26640, 2), id, &out);
-    ShowRoomCar__structor_1(&car, 2);
+    ShowRoomCar__dtor(&car, 2);
 }

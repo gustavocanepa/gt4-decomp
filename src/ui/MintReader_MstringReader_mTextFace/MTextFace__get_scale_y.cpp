@@ -24,10 +24,10 @@ static inline f32 vcall_60(char *o) {
 }
 extern "C" void *func_002434C8(void *arg0, void *arg1);
 extern "C" void func_00243470(void *arg0, s32 arg1);
-extern "C" void func_002F7B68(void *arg0, s32 arg1);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void HFloat__dtor(void *arg0, s32 arg1);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 struct func_00244340_v_s0 {
     char pad0[0x30];
@@ -48,19 +48,19 @@ extern "C" void MTextFace__get_scale_y(s32 *arg0, void *arg1, s32 arg2, char **a
     if (arg2 <= 0) {
         p_s1 = buf1;
         func_002434C8(p_s1, arg1);
-        func_002F9360(buf0, *(f32 *)((char *)(*p_s1) + 0xd0));
+        adhoc__boxFloat(buf0, *(f32 *)((char *)(*p_s1) + 0xd0));
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(buf0, 0x2);
+        HFloat__dtor(buf0, 0x2);
         func_00243470(p_s1, 0x2);
     } else {
         func_002434C8(buf0, arg1);

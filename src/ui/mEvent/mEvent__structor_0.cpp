@@ -1,17 +1,17 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct RefCounter;
 
-extern "C" void func_00328660(RefCounter *p); /* retain */
-extern "C" void func_003286B8(RefCounter *p); /* release */
+extern "C" void RefCounter__retainWeak(RefCounter *p); /* retain */
+extern "C" void RefCounter__releaseWeak(RefCounter *p); /* release */
 
 struct Ref {
     RefCounter *p;
     Ref() : p(0) {}
     Ref &operator=(RefCounter *q) {
         if (q)
-            func_00328660(q);
+            RefCounter__retainWeak(q);
         if (p)
-            func_003286B8(p);
+            RefCounter__releaseWeak(p);
         p = q;
         return *this;
     }

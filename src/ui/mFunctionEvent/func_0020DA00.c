@@ -16,11 +16,11 @@ void func_0020DA00(struct func_0020DA00_arg0 *arg0, s32 arg1, s32 *arg2) {
     if (temp_s1 != arg2) {
         temp_s0 = *arg2;
         if (temp_s0 != 0) {
-            func_003285A8(temp_s0);
+            RefCounter__retain(temp_s0);
         }
         temp_v0 = *temp_s1;
         if (temp_v0 != 0) {
-            func_003285F8(temp_v0);
+            RefCounter__release(temp_v0);
         }
         *temp_s1 = temp_s0;
     }

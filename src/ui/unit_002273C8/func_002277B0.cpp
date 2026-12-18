@@ -48,7 +48,7 @@ extern char D_00698330[];
 extern char D_00698338[];
 extern char D_00698340[];
 extern char D_00698348[];
-extern char D_0082DD68[];
+extern char HSymbol__special_new_00227D10[];
 extern "C" void MPipe__script_new(void);
 extern "C" void MPipe__size(void);
 extern "C" void MPipe__put(void);
@@ -83,7 +83,7 @@ extern "C" void func_002277B0(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082DD68, MPipe__script_new);
+    func_00306780(cls, HSymbol__special_new_00227D10, MPipe__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698330;

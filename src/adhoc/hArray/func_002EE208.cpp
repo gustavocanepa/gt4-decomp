@@ -46,7 +46,7 @@ extern "C" void func_002F36E0(Obj *cls, void *symbol, void (*method)(void));
 extern "C" void func_002F3818(Obj *cls, Str *name, void (*method)(void));
 extern "C" void func_002F3860(Obj *cls, Str *name, void (*getter)(void), void (*setter)(void));
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
-extern char D_0083C738[];
+extern char HSymbol__Array_002F0648[];
 extern char D_0069D428[];
 extern char D_0069D430[];
 extern char D_0069D438[];
@@ -58,9 +58,9 @@ extern char D_0069D460[];
 extern char D_0069D468[];
 extern char D_0069D470[];
 extern char D_0069D478[];
-extern char D_0083C790[];
-extern char D_0083C788[];
-extern char D_0083C760[];
+extern char HSymbol__special_new_002F0648[];
+extern char HSymbol__special_init_002F0648[];
+extern char HSymbol__OP_ELEM_002F0648[];
 extern "C" void Array__script_new(void);
 extern "C" void Array__script_init(void);
 extern "C" void adhoc__get_size(void);
@@ -77,10 +77,10 @@ extern "C" void adhoc__erase(void);
 
 extern "C" void func_002EE208(Obj *cls) {
     Str name;
-    func_00305550(cls, D_0083C738);
+    func_00305550(cls, HSymbol__Array_002F0648);
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083C790, Array__script_new);
-    func_002F36E0(cls, D_0083C788, Array__script_init);
+    func_00306780(cls, HSymbol__special_new_002F0648, Array__script_new);
+    func_002F36E0(cls, HSymbol__special_init_002F0648, Array__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D428;
@@ -213,7 +213,7 @@ extern "C" void func_002EE208(Obj *cls) {
             }
         }
     }
-    func_002F36E0(cls, D_0083C760, 0);
+    func_002F36E0(cls, HSymbol__OP_ELEM_002F0648, 0);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D458;

@@ -34,8 +34,8 @@ extern "C" void func_0017D2C0(void *) throw();
 extern "C" s8 func_001CD860(void *);
 extern "C" void *func_001D1340(s32, int, void *);
 extern "C" char *func_001D3800(int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" char *func_005A609C(char *, const char *);
 
 extern "C" void MMemoryCardPlayList__getFile(Owned **out, int unused, int count, Obj **pobj) {
@@ -60,9 +60,9 @@ extern "C" void MMemoryCardPlayList__getFile(Owned **out, int unused, int count,
                 if (out != ps) {
                     Owned *nv = ps[0];
                     if (nv != 0)
-                        func_003285A8(nv);
+                        RefCounter__retain(nv);
                     if (*out != 0)
-                        func_003285F8(*out);
+                        RefCounter__release(*out);
                     *out = nv;
                 }
                 func_001740F0(ps, 2);

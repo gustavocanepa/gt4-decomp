@@ -15,13 +15,13 @@ extern "C" void func_0023DDF0(void *, s32);
 extern "C" void func_0023F8C8(s32, const char *);
 extern "C" void func_0023FB80(void *);
 extern "C" s32 func_00265D00(void *);
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00309348(void *, void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 
 extern char D_0069CF80[];
 
@@ -29,10 +29,10 @@ static inline void assign(s32 *dst, s32 *src) {
     if (dst != src) {
         s32 n = *src;
         if (n != 0)
-            func_003285A8((RefCounter *)n);
+            RefCounter__retain((RefCounter *)n);
         s32 old = *dst;
         if (old != 0)
-            func_003285F8((RefCounter *)old);
+            RefCounter__release((RefCounter *)old);
         *dst = n;
     }
 }
@@ -57,9 +57,9 @@ extern "C" void func_002DF3A0(Obj *self, s32 a1, s32 a2) {
         assign(&dst->p, d);
         func_00309378(d, 2);
         dst = &b[1];
-        func_002FE278(d, self->unkCC);
+        adhoc__boxInt(d, self->unkCC);
         assign(&dst->p, d);
-        func_002FC870(d, 2);
+        HInt__dtor(d, 2);
         Vt *o = *handle;
         VEntry *e = o->vtbl + 0xA8 / 8;
         e->fn((char *)o + e->delta, a, 2, b);

@@ -45,17 +45,17 @@ void func_00456850(float v);
 void func_004A79D8(float v);
 void func_004A7698(void *p);
 void func_00454110(func_00453698_Elem *e, int odd);
-void func_004A6100(float a, float b, float c, float d);
+void pglVariableColorOffset(float a, float b, float c, float d);
 void func_004A60E0(float a, float b, float c, float d);
 int func_004535A0(int odd, float a, float b);
 void func_004541A0(func_00453698_Elem *e);
 void func_004A1638(int n);
-void func_004A7900(float a, float b, float c);
+void pglObjectScale(float a, float b, float c);
 void func_004A79B0(float a);
 int func_00453248(func_00453698_Data *p, int k);
 void func_004A7890(float a, float b, float c);
 int func_004A7CD0(void);
-void func_004A19B0(int n);
+void pglCullFace(int n);
 void func_00453340(func_00453698_Data *p, int k);
 void func_00454038(void *p);
 }
@@ -98,7 +98,7 @@ extern "C" int func_00453698(func_00453698_Self *self, int req) {
         func_00453698_Elem *e = &self->p->elems[k];
         int odd = k & 1;
         func_00454110(e, odd);
-        func_004A6100(0.0f, 0.0f, 0.0f, 0.0f);
+        pglVariableColorOffset(0.0f, 0.0f, 0.0f, 0.0f);
         func_004A60E0(1.0f, 1.0f, 1.0f, e->f28);
         return func_004535A0(odd, e->f20, self->p->f84 * e->f1C) == 0;
     }
@@ -112,7 +112,7 @@ extern "C" int func_00453698(func_00453698_Self *self, int req) {
         func_004541A0(&self->p->elems[k]);
         func_004A1638(14);
         func_004A1638(19);
-        func_004A7900(s, s, s);
+        pglObjectScale(s, s, s);
         if (k & 1) func_004A79B0(180.0f);
         int r = func_00453248(self->p, k);
         if (r != 0 && self->p->elems[k].i2C != 0) func_004A7890(1.0f, 1.0f, -1.0f);
@@ -125,9 +125,9 @@ extern "C" int func_00453698(func_00453698_Self *self, int req) {
         int k = req - 36;
         int on = self->p->elems[k].i2C;
         int mode = func_004A7CD0();
-        if (on) func_004A19B0(mode == 1 ? 2 : 1);
+        if (on) pglCullFace(mode == 1 ? 2 : 1);
         func_00453340(self->p, k);
-        if (on) func_004A19B0(mode);
+        if (on) pglCullFace(mode);
         return 0;
     }
     case 46:

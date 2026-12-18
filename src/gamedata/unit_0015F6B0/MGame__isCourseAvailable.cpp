@@ -42,11 +42,11 @@ extern char D_006901F0[];
 
 extern "C" void func_0015F388(void *arg0, int arg1) throw();
 extern "C" void *func_0015F3E0(void *arg0, void *arg1) throw();
-extern "C" void func_002FC870(void *arg0, int arg1) throw();
-extern "C" void func_002FE278(void *arg0, void *arg1) throw();
+extern "C" void HInt__dtor(void *arg0, int arg1) throw();
+extern "C" void adhoc__boxInt(void *arg0, void *arg1) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" void func_003285A8(void *p) throw();
-extern "C" void func_003285F8(void *p) throw();
+extern "C" void RefCounter__retain(void *p) throw();
+extern "C" void RefCounter__release(void *p) throw();
 extern "C" int func_0042EAE8(void *arg0, void *arg1) throw();
 extern "C" s32 func_00447C78(s32 arg0) throw();
 extern "C" struct S00659988 *func_005C11A8(void) throw();
@@ -85,18 +85,18 @@ extern "C" void MGame__isCourseAvailable(void **out, void *object, s32 argCount,
             func_0015F3E0(gameHandle, object);
             Obj *gameData = *(Obj **)((char *)gameHandle->p + 0x10);
             int answer = func_0042EAE8((char *)gameData + 0x36550, (void *)courseIndex);
-            func_002FE278(&scratch.res, (void *)answer);
+            adhoc__boxInt(&scratch.res, (void *)answer);
             if ((void *)out != (void *)&scratch.res) {
                 void *p = scratch.res.p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*out != 0) {
-                    func_003285F8(*out);
+                    RefCounter__release(*out);
                 }
                 *out = p;
             }
-            func_002FC870(&scratch.res, 2);
+            HInt__dtor(&scratch.res, 2);
             func_0015F388(gameHandle, 2);
         }
     }

@@ -7,8 +7,8 @@ extern "C" void func_00309378(void *, s32) throw();
 extern "C" void *func_0030BA08(void *, s32);
 extern "C" int func_0030BB18(void *);
 extern "C" void *func_00326750(long, int, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" const char **HObject__tf(void);
 extern "C" s32 *func_005D84B0(s32 *, s32, void *, s32);
 
@@ -16,9 +16,9 @@ static inline void assign(s32 *dst, s32 *val) {
             if (dst != val) {
                 s32 nv = val[0];
                 if (nv != 0)
-                    func_003285A8(nv);
+                    RefCounter__retain(nv);
                 if (*dst != 0)
-                    func_003285F8(*dst);
+                    RefCounter__release(*dst);
                 *dst = nv;
             }
 }

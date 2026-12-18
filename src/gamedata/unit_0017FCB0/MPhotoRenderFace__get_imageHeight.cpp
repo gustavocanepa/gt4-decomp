@@ -14,10 +14,10 @@ struct Str {
 
 extern "C" void func_001978D0(void *);
 extern "C" void func_00197878(void *, s32);
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HFloat__dtor(void *, s32);
 
 struct MPhotoRenderFace__get_imageHeight_v_s0 {
     char pad0[0x14];
@@ -41,17 +41,17 @@ extern "C" void MPhotoRenderFace__get_imageHeight(s32 *arg0) {
         f = (f32)(((struct MPhotoRenderFace__get_imageHeight_v_s0 *)v_s0)->unk14 *
                   ((struct MPhotoRenderFace__get_imageHeight_v_s0 *)v_s0)->unk1C);
     }
-    func_002F9360(buf0, f);
+    adhoc__boxFloat(buf0, f);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002F7B68(buf0, 0x2);
+    HFloat__dtor(buf0, 0x2);
 }

@@ -58,8 +58,8 @@ extern char D_0068DCE0[];
 extern char D_0068DCF0[];
 extern char D_0068DD00[];
 extern char D_0068DD10[];
-extern char D_008212F0[];
-extern char D_008212E8[];
+extern char HSymbol__special_new_00123968[];
+extern char HSymbol__special_init_00123968[];
 extern "C" void MLoggerControl__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MLoggerControl__analyze_start(void);
@@ -115,8 +115,8 @@ extern "C" void func_0011F1E0(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_008212F0, MLoggerControl__script_new);
-    func_00306780(arg0, D_008212E8, adhoc__emptyInitializer);
+    func_00306780(arg0, HSymbol__special_new_00123968, MLoggerControl__script_new);
+    func_00306780(arg0, HSymbol__special_init_00123968, adhoc__emptyInitializer);
     {
         Str *ps = &s;
         const char *src = D_0068DC00;

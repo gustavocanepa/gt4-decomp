@@ -38,8 +38,8 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
-extern char D_00827600[];
-extern char D_008275F8[];
+extern char HSymbol__special_new_001B9D38[];
+extern char HSymbol__special_init_001B9D38[];
 extern "C" void MEyetoyImageProcessor__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
@@ -66,6 +66,6 @@ extern "C" void func_001B9A88(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00827600, MEyetoyImageProcessor__script_new);
-    func_00306780(cls, D_008275F8, adhoc__emptyInitializer);
+    func_00306780(cls, HSymbol__special_new_001B9D38, MEyetoyImageProcessor__script_new);
+    func_00306780(cls, HSymbol__special_init_001B9D38, adhoc__emptyInitializer);
 }

@@ -14,8 +14,8 @@ extern "C" int func_0057F260(const char *) throw();
 extern "C" int func_005C2630(void *,unsigned int,unsigned int,const char *,unsigned int);
 extern "C" void func_00314B20(void *,void *);
 extern "C" void func_00312318(void *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline Rep *rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *data(Rep *r) { return (char *)(r+1); }
 static inline int length(Str *s) { return rep(s)->len; }
@@ -52,7 +52,7 @@ extern "C" const char *func_00229D40(void *,void *,void *);
 extern "C" const char *func_00486028(void *,const char *,const char *);
 extern "C" void func_005DB110(const char *,const char *,int,const char *);
 static inline void assign(void **dst,void **src) {
- if(dst!=src) { void *v=*src; if(v)func_003285A8(v); if(*dst)func_003285F8(*dst); *dst=v; }
+ if(dst!=src) { void *v=*src; if(v)RefCounter__retain(v); if(*dst)RefCounter__release(*dst); *dst=v; }
 }
 extern "C" void MUpdateContext__translate(void **dst,int unused,int count,Obj **args) {
  struct Work { U u; Str a,b; char reserved[16]; Str d; char reserved2[16]; Str f; } w;

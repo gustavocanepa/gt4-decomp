@@ -3,8 +3,8 @@
 
 extern "C" void func_0030BB18(void *arg0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 struct Handle {
     void *p;
@@ -15,10 +15,10 @@ struct Handle {
         if (this != &rhs) {
             void *np = rhs.p;
             if (np != 0) {
-                func_003285A8(np);
+                RefCounter__retain(np);
             }
             if (p != 0) {
-                func_003285F8(p);
+                RefCounter__release(p);
             }
             p = np;
         }
@@ -53,8 +53,8 @@ extern "C" void *func_0025C300(void *arg0);
 extern "C" void free(void *arg0);
 extern "C" u8 *malloc(s32 arg0);
 extern "C" void func_00309348(struct Handle16 *arg0, void **arg1);
-extern "C" void func_002FE278(struct Handle16 *arg0, s32 arg1);
-extern "C" void func_002FC870(struct Handle16 *arg0, s32 arg1);
+extern "C" void adhoc__boxInt(struct Handle16 *arg0, s32 arg1);
+extern "C" void HInt__dtor(struct Handle16 *arg0, s32 arg1);
 extern "C" void func_002FE2E0(struct Handle16 *arg0);
 extern "C" s32 func_002FE250(void *arg0);
 
@@ -82,9 +82,9 @@ extern "C" void func_002D8100(struct Self *self, struct VObj **source) {
                 func_00309348(&result, &nodeRef);
                 args[0] = *(Handle *)&result;
                 func_00309378(&result, 2);
-                func_002FE278(&result, index);
+                adhoc__boxInt(&result, index);
                 args[1] = *(Handle *)&result;
-                func_002FC870(&result, 2);
+                HInt__dtor(&result, 2);
                 func_002FE2E0(&result);
                 {
                     struct VObj *object = *source;
@@ -92,7 +92,7 @@ extern "C" void func_002D8100(struct Self *self, struct VObj **source) {
                     slot->fn((char *)object + slot->delta, &result, 2, args);
                 }
                 self->flags[index] = func_002FE250(((Handle *)&result)->get()) != 0;
-                func_002FC870(&result, 2);
+                HInt__dtor(&result, 2);
             }
         }
     }

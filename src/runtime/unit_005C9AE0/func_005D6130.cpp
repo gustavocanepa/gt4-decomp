@@ -5,15 +5,15 @@
 #include <stl_uninitialized.h>
 extern "C" void func_00208F00(void *, const void *);
 extern "C" void func_00208F18(void *, int) throw();
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void *MDomNode__tf();
 extern "C" void *func_00326750(unsigned int, int, const char *);
 extern "C" void func_00326798(void *, int, int, const char *);
 struct Base {
  void *p;
  Base &operator=(const Base &o) {
-  if(this!=&o) {void *v=o.p;if(v)func_003285A8(v);void *old=p;if(old)func_003285F8(old);p=v;} return *this;
+  if(this!=&o) {void *v=o.p;if(v)RefCounter__retain(v);void *old=p;if(old)RefCounter__release(old);p=v;} return *this;
  }
 };
 struct HObject:Base {

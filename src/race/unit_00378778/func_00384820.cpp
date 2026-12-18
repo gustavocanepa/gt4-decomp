@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Obj { char pad[0x100]; char m[0x84]; float x,y,z,scale; };
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7454();
@@ -12,7 +12,7 @@ extern "C" void func_004A7988(float);
 extern "C" int func_00384820(Obj *p) {
  float one=1.0f;
  float s=p->scale;
- func_004A0690();
+ pglLock();
  func_004A53F8();
  func_004A7454();
  func_004A7890(s,s,one);
@@ -21,6 +21,6 @@ extern "C" int func_00384820(Obj *p) {
  func_004A7890(one,0.0f,one);
  func_004A7550(p->m);
  func_004A5400();
- func_004A06F0();
+ pglUnlock();
  return 1;
 }

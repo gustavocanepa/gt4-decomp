@@ -43,15 +43,15 @@ public:
     void destroy(T *p) { p->~T(); }
 };
 
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 struct Elem { int p;
  Elem() __asm__("func_0030BB18");
  Elem(int) __asm__("func_0030BA08");
  Elem(const Elem &);
  ~Elem() __asm__("func_00309378");
  Elem &operator=(const Elem &x) {
-  if (this != &x) { int q=x.p; if(q) func_003285A8(q); if(p) func_003285F8(p); p=q; } return *this;
+  if (this != &x) { int q=x.p; if(q) RefCounter__retain(q); if(p) RefCounter__release(p); p=q; } return *this;
  }
 };
 extern "C" void *func_005C1100(void);

@@ -35,14 +35,14 @@ extern Rep D_00659FA8;
 
 extern "C" void func_0015AA68(void *arg0, int arg1);
 extern "C" void *func_0015AAC0(void *arg0, void *arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void func_002FC8C8(void *arg0, void *arg1);
 extern "C" int func_002FE250(void *arg0);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" const char *func_004335C0(s32 arg0, s32 arg1);
 extern "C" void func_00433618(s32 arg0, char *buf, s32 arg2, s32 arg3);
 extern "C" s32 func_0057F260(const char *s);
@@ -69,7 +69,7 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
     if (arg2 > 0) {
         func_002FC8C8(&tmp, arg3);
         v = func_002FE250(tmp.p);
-        func_002FC870(&tmp, 2);
+        HInt__dtor(&tmp, 2);
     }
     func_0015AAC0(&tmp, arg1);
     if (arg2 >= 2) {
@@ -98,11 +98,11 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
         if (arg0 != pb) {
             newVal = *pb;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
@@ -114,7 +114,7 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
                 func_00326798(q, cap, 4, func_005C11A8()->name);
             }
         }
-        func_002FC870(ph2, 2);
+        HInt__dtor(ph2, 2);
     } else {
         const char *src;
         ps = &s2;
@@ -136,11 +136,11 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
         if (arg0 != pb) {
             newVal = *pb;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

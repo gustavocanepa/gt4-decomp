@@ -20,8 +20,8 @@ extern "C" void func_0015F3E0(void *);
 extern "C" s32 malloc(s32);
 extern "C" s32 func_00430878(s32);
 extern "C" void func_00200140(void *, s32, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_001FFF30(void *, s32);
 extern "C" void func_0015F388(void *, s32);
 
@@ -85,11 +85,11 @@ extern "C" void MGame__getBattleSettingEntry(s32 *arg0) {
     if (arg0 != p_s4) {
         newVal = *p_s4;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

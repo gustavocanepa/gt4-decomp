@@ -46,16 +46,16 @@ extern "C" void func_002D6D18(Obj *, int) throw();
 
 extern "C" void *func_002FA120(void *arg0);
 extern "C" void func_002F9B38(void *arg0, int arg1);
-extern "C" void func_002FC870(void *h, int flags);
-extern "C" void func_002FE278(void *h, s32 v);
+extern "C" void HInt__dtor(void *h, int flags);
+extern "C" void adhoc__boxInt(void *h, s32 v);
 extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
 extern "C" void func_00309348(void *h, s32 *val);
 extern "C" void func_00309378(void *h, int flags);
 extern "C" void func_0030BB18(void *h);
 extern "C" s32 HSymID__GetID(Str *s);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *r);
@@ -150,30 +150,30 @@ extern "C" int mSelectBar__onKeyPress(Obj *self, int arg1, Event *event) {
             if (dst != (Value *)p0) {
                 newVal = *p0;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = dst->p;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 dst->p = newVal;
             }
             func_00309378(p0, 2);
 
             dst = &args[1];
-            func_002FE278(p0, self->bc);
+            adhoc__boxInt(p0, self->bc);
             if (dst != (Value *)p0) {
                 newVal = *p0;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = dst->p;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 dst->p = newVal;
             }
-            func_002FC870(p0, 2);
+            HInt__dtor(p0, 2);
 
             vcall20((VObj *)h.p, pv, 2, args);
             DESTROY_ARGS();

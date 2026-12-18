@@ -10,7 +10,7 @@ float RaceCourse__getVPosition(void *,void *);
 int func_003FCB20(void *,Vec *);
 float func_003FE358(void *,Vec *,int *);
 int func_003FE7B0(void *,Vec *,Vec *,Vec *,int *,float);
-void func_004A0690(); void func_004A06F0(); void func_004A53F8(); void func_004A5400(); void func_004A7454();
+void pglLock(); void pglUnlock(); void func_004A53F8(); void func_004A5400(); void func_004A7454();
 void func_004A7550(void *); void func_004A7844(float,float,float); void func_004A7988(float); void func_004A79B0(float); void func_004A79D8(float);
 float func_00578598(void *); float func_005F5010(Vec *);
 void func_005F5040(Vec *,Vec *); void func_005F5230(Vec *,Vec *); void func_005F5268(Vec *,Vec *);
@@ -57,8 +57,8 @@ extern "C" int func_00381D88(Obj *self,void *car,void *path,float factor) {
  __asm__("sqrt.s %0,%1":"=f"(len):"f"(len));
  self->distance=len; self->range=range;
  func_005F5040(&pos,(Vec *)((char *)self+0x190));
- func_004A0690();func_004A53F8();func_004A7454();
+ pglLock();func_004A53F8();func_004A7454();
  func_004A79D8(angles.Z());func_004A7988(angles.Y());func_004A79B0(angles.X());
- func_004A7844(-pos.x,-pos.y,-pos.z);func_004A7550((char *)self+0x100);func_004A5400();func_004A06F0();
+ func_004A7844(-pos.x,-pos.y,-pos.z);func_004A7550((char *)self+0x100);func_004A5400();pglUnlock();
  return ok;
 }

@@ -33,8 +33,8 @@ struct mStringConst {
 
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void mStringConst__execute(mStringConst *self, Owner *arg1) {
     s32 buf0[4];
@@ -47,11 +47,11 @@ extern "C" void mStringConst__execute(mStringConst *self, Owner *arg1) {
     if (s1 != buf0) {
         s32 newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         s32 oldVal = *s1;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *s1 = newVal;
     }

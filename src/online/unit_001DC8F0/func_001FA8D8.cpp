@@ -57,8 +57,8 @@ extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" s32 func_004F8D50(void *, Info *);
 extern const char *D_00618DF0[];
 extern char D_00696E00[];
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, int);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, int);
 struct Pipe; extern "C" void func_00227110(void *, char *);
 extern "C" void func_002FA120(void *);
 extern "C" void func_002F9B38(void *, int);
@@ -74,8 +74,8 @@ extern "C" void func_0022AC98(void *, const s32 *);
 extern "C" void func_0022ACC8(void *, int);
 extern "C" void func_00314B20(s32 *, String *);
 extern "C" void func_00312318(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 
 static inline char *grab(StringRep *r) {
@@ -110,10 +110,10 @@ static inline void set_arg(s32 *dst, s32 *src) {
     if (dst != src) {
         s32 newVal = *src;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         s32 oldVal = *dst;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *dst = newVal;
     }
 }
@@ -162,16 +162,16 @@ extern "C" void func_001FA8D8(Self *self) {
         }
         {
             s32 *pa2 = &args[2].p;
-            func_002FE278(pt, info.a);
+            adhoc__boxInt(pt, info.a);
             set_arg(pa2, pt);
         }
-        func_002FC870(pt, 2);
+        HInt__dtor(pt, 2);
         {
             s32 *pa3 = &args[3].p;
-            func_002FE278(pt, info.b);
+            adhoc__boxInt(pt, info.b);
             set_arg(pa3, pt);
         }
-        func_002FC870(pt, 2);
+        HInt__dtor(pt, 2);
         {
             s32 *pa4 = &args[4].p;
             construct(&s3, info.name);

@@ -11,8 +11,8 @@
 #include <stl_tempbuf.h>
 #include <stl_heap.h>
 #include <stl_algo.h>
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct ScriptHandle_005C6868 {
     void *value;
     ScriptHandle_005C6868(const ScriptHandle_005C6868 &) __asm__("func_00309360");
@@ -21,8 +21,8 @@ struct ScriptHandle_005C6868 {
         if (this != &other) {
             /* Retain first: two handles can reference the same object. */
             void *incomingObject = other.value;
-            if (incomingObject) func_003285A8(incomingObject);
-            if (value) func_003285F8(value);
+            if (incomingObject) RefCounter__retain(incomingObject);
+            if (value) RefCounter__release(value);
             value = incomingObject;
         }
         return *this;

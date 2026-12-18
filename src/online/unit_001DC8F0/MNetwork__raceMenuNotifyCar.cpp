@@ -5,7 +5,7 @@ extern "C" void func_001DC5F8(void *, s32) throw();
 extern "C" void func_00312370(void *, void *);
 extern "C" void func_00312318(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" s32 func_002FE250(s32);
 extern "C" char **func_00314920(s32);
 extern "C" void func_001F6EF0(s32, const char *, s32);
@@ -29,7 +29,7 @@ extern "C" void MNetwork__raceMenuNotifyCar(void *self, void *arg1, s32 count, c
     char **slot = func_00314920(*pCode);
     const char *result = c_str(slot);
     func_001F6EF0(selected, result, func_002FE250(*pValue));
-    func_002FC870(pValue, 2);
+    HInt__dtor(pValue, 2);
     func_00312318(pCode, 2);
     func_001DC5F8(current, 2);
 }

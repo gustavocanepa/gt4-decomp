@@ -29,8 +29,8 @@ extern "C" void *func_00326750(s32, s32, void *);
 extern "C" void *mWindowEvent__structor_0(void *, s32, s32);
 extern "C" int func_0027F2F0(void *, void *);
 extern "C" void func_002811A0(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MButtonReleaseEvent__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -55,11 +55,11 @@ extern "C" void MButtonReleaseEvent__script_new(s32 *result) {
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }

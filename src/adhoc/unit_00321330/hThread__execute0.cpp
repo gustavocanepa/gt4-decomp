@@ -32,15 +32,15 @@ struct FrameStack {
     void pop_back() { --finish; }
 };
 struct RefCounter;
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 struct Ref {
     RefCounter *p;
     Ref &operator=(const Ref &o) {
         if (this != &o) {
             RefCounter *q = o.p;
-            if (q) func_003285A8(q);
-            if (p) func_003285F8(p);
+            if (q) RefCounter__retain(q);
+            if (p) RefCounter__release(p);
             p = q;
         }
         return *this;

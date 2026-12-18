@@ -6,8 +6,8 @@ struct Obj { char *vt0; char *vt; s32 pad8; Vec *vec; };
 extern "C" void func_00309378(void *, s32) throw();
 extern "C" int func_0030BB18(void *);
 extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" const char **HObject__tf(void);
 extern "C" s32 *func_005D84B0(s32 *, s32, void *, s32);
 extern "C" s32 func_002F3508(s32);
@@ -40,9 +40,9 @@ extern "C" void func_0030B678(Obj *self, s32 idx, s32 *val) {
     if (dst != val) {
         s32 nv = *val;
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*dst != 0)
-            func_003285F8(*dst);
+            RefCounter__release(*dst);
         *dst = nv;
     }
 }

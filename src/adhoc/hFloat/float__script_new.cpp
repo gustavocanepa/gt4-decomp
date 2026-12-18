@@ -1,7 +1,7 @@
-extern "C" void func_002F9360(void *v, float f);
-extern "C" void func_002F7B68(void *v, int in_chrg);
-extern "C" void func_003285A8(void *obj);
-extern "C" void func_003285F8(void *obj);
+extern "C" void adhoc__boxFloat(void *v, float f);
+extern "C" void HFloat__dtor(void *v, int in_chrg);
+extern "C" void RefCounter__retain(void *obj);
+extern "C" void RefCounter__release(void *obj);
 
 /* Reference-counted script float value handle. */
 struct Handle {
@@ -12,9 +12,9 @@ struct Handle {
         if (this != &o) {
             void *np = o.p;
             if (np)
-                func_003285A8(np);
+                RefCounter__retain(np);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = np;
         }
     }
@@ -23,7 +23,7 @@ struct Handle {
 extern "C" void float__script_new(Handle *h)
 {
     Handle tmp;
-    func_002F9360(&tmp, 0.0f);
+    adhoc__boxFloat(&tmp, 0.0f);
     h->assign(tmp);
-    func_002F7B68(&tmp, 2);
+    HFloat__dtor(&tmp, 2);
 }

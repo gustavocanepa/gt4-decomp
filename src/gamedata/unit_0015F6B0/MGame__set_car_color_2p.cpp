@@ -1,7 +1,7 @@
 extern "C" void * func_0015F3E0(void *);
 extern "C" void func_0015F388(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" int func_002FE250(int);
 
 struct Sub {
@@ -30,7 +30,7 @@ extern "C" void MGame__set_car_color_2p(void *arg0, void *arg1, int count, void 
         func_002FC8C8(&b, name);
         Sub *t = (Sub *)(a.p->q + 0x140);
         t->value = func_002FE250(get(&b));
-        func_002FC870(&b, 2);
+        HInt__dtor(&b, 2);
         func_0015F388(&a, 2);
     }
 }

@@ -14,11 +14,11 @@ extern char D_00692A98[];
 
 extern "C" void func_001A5CC8(void *, int) throw();
 extern "C" void *func_001A5D20(void *, void *) throw();
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" s32 func_004312B0(s32, const char *);
 extern "C" S00659988 *func_005C11A8(void);
 
@@ -50,14 +50,14 @@ extern "C" void MRaceRecord__isLicensePassed(void **arg0, void *arg1, s32 n, Obj
         release(&s);
         H *ph = &h;
         func_001A5D20(ph, arg1);
-        func_002FE278(&s, (void *)(func_004312B0(ph->p->i10, cs) != 0));
+        adhoc__boxInt(&s, (void *)(func_004312B0(ph->p->i10, cs) != 0));
         if ((void *)arg0 != (void *)&s) {
             void *nv = s.p;
-            if (nv != 0) func_003285A8(nv);
-            if (*arg0 != 0) func_003285F8(*arg0);
+            if (nv != 0) RefCounter__retain(nv);
+            if (*arg0 != 0) RefCounter__release(*arg0);
             *arg0 = nv;
         }
-        func_002FC870(&s, 2);
+        HInt__dtor(&s, 2);
         func_001A5CC8(ph, 2);
     }
 }

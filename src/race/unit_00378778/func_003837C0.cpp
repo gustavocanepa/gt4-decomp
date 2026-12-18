@@ -11,7 +11,7 @@ void func_00384928(void*,void*,float,float); float func_00384A20(void*);
 void func_00384E58(void*,void*,float,float,float); void func_00384EE8(void*,void*,int,float,float);
 void func_003FCE70(void*); void func_003FCEA8(void*,void*,void*,float);
 int func_003FE7B0(void*,void*,void*,void*,int*,float);
-void func_004A0690(); void func_004A06F0(); void func_004A53F8(); void func_004A5400(); void func_004A7454(); void func_004A7550(void*);
+void pglLock(); void pglUnlock(); void func_004A53F8(); void func_004A5400(); void func_004A7454(); void func_004A7550(void*);
 void func_004A7844(float,float,float); void func_004A7988(float); void func_004A79B0(float); void func_004A79D8(float);
 void func_005F5040(void*,void*); void func_005F5230(void*,void*); void func_005F5268(void*,void*);
 }
@@ -51,10 +51,10 @@ extern "C" int func_003837C0(Obj *self,int unused1,int unused2,Context *ctx){
   *pitch=*controller;
   controller=(float*)((char*)self+0x198);target=(Vec*)((char*)self+0x188);
   t=-1.0f;one=1.0f;func_00384928(target,rng,one,t);func_00384928(controller,rng,one,t);
-  func_004A0690();func_004A53F8();func_004A7454();
+  pglLock();func_004A53F8();func_004A7454();
   t=0x1.6666660000000p-1f;func_004A79B0(func_00384A20(controller)*t);func_004A7988(func_00384A20(target)*t);
   func_004A79D8(*roll);func_004A7988(angles.x);func_004A79B0(*pitch);func_004A7844(-hit.x,-hit.y,-hit.z);
-  func_004A7550(self->matrix);func_004A5400();func_004A06F0();
+  func_004A7550(self->matrix);func_004A5400();pglUnlock();
   self->flags&=0xffff00ffffffffffUL; 
  }
  return 1;

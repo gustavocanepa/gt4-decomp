@@ -1,7 +1,7 @@
 /*
  * HSystemModule::Get (GT HD name): builds the script engine's System module and returns a handle
  * to it (inferred from the calls; names are guesses). It stores two lists in the module's statics
- * (D_00840AD0, from the program arguments; D_00840AD8 holding "."), the constants PLATFORM
+ * (HSymbol__ARGV_00317510, from the program arguments; HSymbol__LOAD_PATH_00317510 holding "."), the constants PLATFORM
  * ("playstation") and HOME (func_00316E18's path), and the functions exit, SetDebugLevel and
  * MemoryBlockDump, then applies func_00306638 with a func_00317C80 value.
  *
@@ -17,7 +17,7 @@ struct Str { char *p; char pad[0xC]; };
 struct Slot { void *p; char pad[0xC]; };
 
 extern Rep D_00659FA8;
-extern char D_00840AE8[];
+extern char HSymbol__System_00317510[];
 extern char D_0069E1E8[];   /* "." */
 extern char D_0069E1F0[];   /* "playstation" */
 extern char D_0069E200[];   /* "PLATFORM" */
@@ -25,8 +25,8 @@ extern char D_0069E210[];   /* "HOME" */
 extern char D_0069E218[];   /* "exit" */
 extern char D_0069E220[];   /* "SetDebugLevel" */
 extern char D_0069E230[];   /* "MemoryBlockDump" */
-extern char D_00840AD0[];
-extern char D_00840AD8[];
+extern char HSymbol__ARGV_00317510[];
+extern char HSymbol__LOAD_PATH_00317510[];
 
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
@@ -93,11 +93,11 @@ extern "C" Slot *HSystemModule__Get(Slot *ret) {
     Slot x;
 
     func_002ECDE0(&args);
-    HModule__dynamicAssign(&module, D_00840AE8);
+    HModule__dynamicAssign(&module, HSymbol__System_00317510);
     {
         void *m = get(&module);
         func_002ECE20(&list, args.p);
-        func_00306800(m, D_00840AD0, &list);
+        func_00306800(m, HSymbol__ARGV_00317510, &list);
     }
     func_002ED5C0(&list, 2);
 
@@ -112,7 +112,7 @@ extern "C" Slot *HSystemModule__Get(Slot *ret) {
         func_00312318(&item, 2);
         release(&text);
     }
-    func_00306800(get(&module), D_00840AD8, &list);
+    func_00306800(get(&module), HSymbol__LOAD_PATH_00317510, &list);
 
     construct((Str *)&home, D_0069E1F0);
     func_00314B20(&platform, (Str *)&home);

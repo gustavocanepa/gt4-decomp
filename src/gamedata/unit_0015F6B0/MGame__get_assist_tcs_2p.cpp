@@ -1,6 +1,6 @@
 /* Script accessor MGame.get_assist_tcs_2p (inferred from the symbol name): second player's TCS flag, setter when an argument is given, getter otherwise.
  * Same block as the ASM accessor (state at +0x10 of the handle from func_0015F3E0, second-player assist block at state+0x140) but the word at +0x58
- * of the block (state+0x198), i.e. the next flag after ASM's +0x54. Setter: (args[0] via vtable slot 0x58) != 0 into the word; getter: func_002FE278 boxes (word != 0)
+ * of the block (state+0x198), i.e. the next flag after ASM's +0x54. Setter: (args[0] via vtable slot 0x58) != 0 into the word; getter: adhoc__boxInt boxes (word != 0)
  * and the result is assigned to ret with retain-new / release-old. TCS meaning inferred from the name. */
 #include "types.h"
 
@@ -28,10 +28,10 @@ static inline s32 vcall_58(char *o) {
 }
 extern "C" void func_0015F3E0(void *);
 extern "C" void func_0015F388(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void MGame__get_assist_tcs_2p(s32 *ret, void *ctx, s32 argc, char **args) {
     s32 handle[4];
@@ -44,18 +44,18 @@ extern "C" void MGame__get_assist_tcs_2p(s32 *ret, void *ctx, s32 argc, char **a
     if (argc > 0) {
         *(s32 *)((char *)assistBlock + 0x58) = vcall_58((char *)(*(s32 *)(char *)args)) != 0;
     } else {
-        func_002FE278(handle, *(s32 *)((char *)assistBlock + 0x58) != 0);
+        adhoc__boxInt(handle, *(s32 *)((char *)assistBlock + 0x58) != 0);
         if (ret != handle) {
             newVal = handle[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *ret = newVal;
         }
-        func_002FC870(handle, 0x2);
+        HInt__dtor(handle, 0x2);
     }
 }

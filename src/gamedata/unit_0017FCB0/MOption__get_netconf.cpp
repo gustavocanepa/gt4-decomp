@@ -33,8 +33,8 @@ extern "C" void *func_0017FB28(void *arg0, void *arg1);
 extern "C" void func_00221AD0(void *arg0, int arg1);
 extern "C" void func_00221B28(void *arg0, void *arg1);
 extern "C" void func_00221ED0(void *arg0, s32 arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 extern "C" void MOption__get_netconf(void **arg0, void *arg1, s32 arg2, void *arg3) {
     Handle buf;
@@ -56,10 +56,10 @@ extern "C" void MOption__get_netconf(void **arg0, void *arg1, s32 arg2, void *ar
         if ((void *)arg0 != (void *)ph) {
             void *p = ph->p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

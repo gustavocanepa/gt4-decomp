@@ -19,8 +19,8 @@ extern "C" void func_0029DF18(void *, s32, const char *);
 extern "C" void func_003122E8(void *, void *);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -64,9 +64,9 @@ extern "C" void MGpb__get(s32 *arg0, s32 arg1, s32 arg2, VObj **arg3) {
             func_003122E8(ph, &sp30);
             if (arg0 != ph->h) {
                 newVal = ph->h[0];
-                if (newVal != 0) func_003285A8(newVal);
+                if (newVal != 0) RefCounter__retain(newVal);
                 oldVal = *arg0;
-                if (oldVal != 0) func_003285F8(oldVal);
+                if (oldVal != 0) RefCounter__release(oldVal);
                 *arg0 = newVal;
             }
             func_00312318(ph, 2);
@@ -74,9 +74,9 @@ extern "C" void MGpb__get(s32 *arg0, s32 arg1, s32 arg2, VObj **arg3) {
             func_00314B20(ph, &sp0);
             if (arg0 != ph->h) {
                 newVal = ph->h[0];
-                if (newVal != 0) func_003285A8(newVal);
+                if (newVal != 0) RefCounter__retain(newVal);
                 oldVal = *arg0;
-                if (oldVal != 0) func_003285F8(oldVal);
+                if (oldVal != 0) RefCounter__release(oldVal);
                 *arg0 = newVal;
             }
             func_00312318(ph, 2);

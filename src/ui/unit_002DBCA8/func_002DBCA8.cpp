@@ -3,14 +3,14 @@ typedef short s16;
 typedef int s32;
 struct VEntry { s16 delta; s16 pad; void (*fn)(void *, void *, s32, void *); };
 struct Vt { char pad[4]; VEntry *vtbl; };
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(void *);
 extern "C" void func_00309348(void *, void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct Handle {
     void *p;
     Handle() __asm__("func_0030BB18");
@@ -18,8 +18,8 @@ struct Handle {
     Handle &operator=(const Handle &src) {
         if (this != &src) {
             void *n=src.p;
-            if(n) func_003285A8(n);
-            if(p) func_003285F8(p);
+            if(n) RefCounter__retain(n);
+            if(p) RefCounter__release(p);
             p=n;
         }
         return *this;
@@ -46,7 +46,7 @@ extern "C" s32 func_002DBCA8(Vt **self, void *a1, void *a2) {
         v->fn((char *)o+v->delta,&d,2,hs);
         func_002FC8C8(&e,&d);
         s32 r=func_002FE250(e.get());
-        func_002FC870(&e,2);
+        HInt__dtor(&e,2);
         func_00309378(&d,2);
         return r;
     }

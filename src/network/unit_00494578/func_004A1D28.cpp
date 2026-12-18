@@ -8,13 +8,13 @@ struct State {
     char p1fc[0xC]; u32 prev, last, out;
     char p214[0xAE]; unsigned char b2c2, b2c3;
 };
-extern "C" void func_0049FE28() throw();
+extern "C" void pglFlush() throw();
 extern "C" void func_004A1E08();
 inline bool active(State *s) { return s->b2c3 != 0; }
 extern "C" char *func_004A1D28() {
     State *s = (State *)spr_base();
     if (s->b2c3) func_004A1E08();
-    func_0049FE28();
+    pglFlush();
     char *p = (char *)s->cur;
     if (s->b2c2) {
         ((Packet *)p)->w[0] = 0x20000000;

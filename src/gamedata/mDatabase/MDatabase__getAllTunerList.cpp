@@ -15,8 +15,8 @@ extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" Ent *func_00448E10(s32 *);
 extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" s32 func_0057F260(const char *) throw();
@@ -74,9 +74,9 @@ extern "C" void MDatabase__getAllTunerList(s32 *arg0) {
     if (arg0 != p10) {
         s32 nv = p10[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_002ED5C0(p10, 2);

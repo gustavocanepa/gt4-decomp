@@ -54,8 +54,8 @@ struct String {
 };
 inline bool operator!=(const String &a, const String &b) { return a.compare(b) != 0; }
 
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 struct Node;
 struct NodeImpl {
@@ -73,8 +73,8 @@ struct Node {
     Node &operator=(const Node &rhs) {
         if (this != &rhs) {
             NodeImpl *n = rhs.p;
-            if (n) func_003285A8(n);
-            if (p) func_003285F8(p);
+            if (n) RefCounter__retain(n);
+            if (p) RefCounter__release(p);
             p = n;
         }
         return *this;

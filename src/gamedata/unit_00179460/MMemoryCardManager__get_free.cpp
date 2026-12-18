@@ -20,10 +20,10 @@ struct Outer_001D2810;
 
 extern "C" void *func_001792D8(void *);
 extern "C" s32 func_001D2810(struct Outer_001D2810 *);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00179280(void *, s32);
 
 extern "C" void MMemoryCardManager__get_free(s32 *arg0) {
@@ -41,18 +41,18 @@ extern "C" void MMemoryCardManager__get_free(s32 *arg0) {
         r = v;
     }
     p_s2 = buf1;
-    func_002FE278(p_s2, r);
+    adhoc__boxInt(p_s2, r);
     if (arg0 != p_s2) {
         newVal = *p_s2;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(p_s2, 0x2);
+    HInt__dtor(p_s2, 0x2);
     func_00179280(buf0, 0x2);
 }

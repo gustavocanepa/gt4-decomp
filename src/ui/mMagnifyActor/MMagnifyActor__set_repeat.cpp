@@ -1,7 +1,7 @@
 extern "C" void func_002B9830(void *);
 extern "C" void func_002B97D8(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" int func_002FE250(int);
 
 struct Target {
@@ -29,7 +29,7 @@ extern "C" void MMagnifyActor__set_repeat(void *arg0, void *arg1, int count, voi
         func_002FC8C8(&b, name);
         Target *t = a.p;
         t->value = func_002FE250(get(&b)) != 0;
-        func_002FC870(&b, 2);
+        HInt__dtor(&b, 2);
         func_002B97D8(&a, 2);
     }
 }

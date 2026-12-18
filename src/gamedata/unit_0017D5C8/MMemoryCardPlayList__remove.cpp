@@ -2,7 +2,7 @@
 /* Script native for MMemoryCardPlayList.remove (inferred from the symbol name): removes the playlist entry at an index and reports whether it did.
  * The context handle (func_0017D2C0) points to a node holding the list at +0x10 and a dirty flag at +0x18. With argc > 0 and args[0] (vtable slot 0x58) >= 0,
  * func_001D12D8(list, index) removes the entry, the dirty flag is set to 1 and the result is true; otherwise the result stays false.
- * The bool is boxed by func_002FE278 and assigned to ret with retain-new / release-old. */
+ * The bool is boxed by adhoc__boxInt and assigned to ret with retain-new / release-old. */
 struct Node { char pad[16]; void *list; int pad14; int dirty; };
 struct VE { short delta; short index; int (*fn)(void *); };
 struct VO { int x; VE *vt; };
@@ -13,10 +13,10 @@ static inline int vcall(VO *o) {
 extern "C" void func_0017D268(void *, int) throw();
 extern "C" void func_0017D2C0(void *, void *) throw();
 extern "C" void func_001D12D8(void *, int);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, int);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void MMemoryCardPlayList__remove(void **ret, void *ctx, int argc, VO **args) {
     Node *ctxHandle[4];
     void *resultHandle[4];
@@ -31,14 +31,14 @@ extern "C" void MMemoryCardPlayList__remove(void **ret, void *ctx, int argc, VO 
         }
     }
     void **resultPtr = resultHandle;
-    func_002FE278(resultPtr, result);
+    adhoc__boxInt(resultPtr, result);
     if (ret != resultPtr) {
         void *newVal = *resultPtr;
-        if (newVal != 0) func_003285A8(newVal);
+        if (newVal != 0) RefCounter__retain(newVal);
         void *oldVal = *ret;
-        if (oldVal != 0) func_003285F8(oldVal);
+        if (oldVal != 0) RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(resultPtr, 2);
+    HInt__dtor(resultPtr, 2);
     func_0017D268(ctxHandle, 2);
 }

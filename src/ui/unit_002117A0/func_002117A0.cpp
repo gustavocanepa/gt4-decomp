@@ -6,7 +6,7 @@ extern char D_005D9FA8[];
 extern char D_00697970[];
 extern "C" void *func_00326750(unsigned int, int, const char *);
 extern "C" void mManager__structor_0(void *) throw();
-extern "C" void func_003285A8(void *);
+extern "C" void RefCounter__retain(void *);
 extern "C" void func_002ECDE0(void *);
 extern "C" void func_002EAB90(void *, int, char *);
 extern "C" void func_002EA590(void *, int);
@@ -20,7 +20,7 @@ extern "C" void func_002117A0(void *arg0) {
         void *p = func_00326750(0x30, 4, D_00697970);
         mManager__structor_0(p);
         D_00619018 = (Obj *)p;
-        func_003285A8(p);
+        RefCounter__retain(p);
         func_002ECDE0(sp);
         Obj *o = D_00619018;
         void *s0 = sp[0];

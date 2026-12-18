@@ -42,8 +42,8 @@ extern "C" int mEvent__GetClassID(void);
 extern "C" void func_002F36E0(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 extern char D_0069A600[];
-extern char D_00832420[];
-extern char D_00832418[];
+extern char HSymbol__special_new_002779A8[];
+extern char HSymbol__special_init_002779A8[];
 extern "C" void MActivateEvent__script_new(void);
 extern "C" void MActivateEvent__script_init(void);
 
@@ -69,6 +69,6 @@ extern "C" void func_00277678(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, mEvent__GetClassID());
-    func_00306780(eventObj, D_00832420, MActivateEvent__script_new);
-    func_002F36E0(eventObj, D_00832418, MActivateEvent__script_init);
+    func_00306780(eventObj, HSymbol__special_new_002779A8, MActivateEvent__script_new);
+    func_002F36E0(eventObj, HSymbol__special_init_002779A8, MActivateEvent__script_init);
 }

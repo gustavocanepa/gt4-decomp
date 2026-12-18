@@ -29,8 +29,8 @@ extern "C" void func_00250CE0(void *, void *);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, void *, void *);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" s32 func_0057F260(const char *);
@@ -50,10 +50,10 @@ extern "C" void func_00193B10(void *arg0, void *arg1, void *arg2, s32 arg3) {
     {
         Obj16 *pa = &a;
         void *hp = h.p;
-        func_002FE278(pa, arg3 != 0);
+        adhoc__boxInt(pa, arg3 != 0);
         func_002EEEB0(pr, hp, pa);
         func_00309378(pr, 2);
-        func_002FC870(pa, 2);
+        HInt__dtor(pa, 2);
     }
     {
         Str *ps = &s;

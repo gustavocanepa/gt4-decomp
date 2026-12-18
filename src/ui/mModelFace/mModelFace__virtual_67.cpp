@@ -18,8 +18,8 @@ extern "C" void func_0025A7E0(void*,void*);
 extern "C" void func_0026A848(void*,void*,void*,int,int,int);
 extern "C" void func_0026A990(void*,void*,void*,int,int,int);
 extern "C" void func_0026AC20(void*,void*,void*,int,int,int);
-extern "C" void func_003285A8(void*);
-extern "C" void func_003285F8(void*);
+extern "C" void RefCounter__retain(void*);
+extern "C" void RefCounter__release(void*);
 extern "C" void func_0021B5D0(void*,int);
 extern "C" void func_00210710(void*,int);
 extern "C" void func_0021B340(void*,int);
@@ -34,7 +34,7 @@ extern "C" void func_0021A810(void*,int);
 extern "C" void func_0021A828(void*,Vec*);
 extern "C" void func_0021A858(void*,Vec*);
 static inline int vc(VObj *o,int off) { Entry *e=(Entry*)(o->vt+off); return e->fn((char*)o+e->delta); }
-static inline void assign(void **dst,Holder *src) { if(dst!=&src->p) { void *nv=src->p; if(nv)func_003285A8(nv); if(*dst)func_003285F8(*dst); *dst=nv; } }
+static inline void assign(void **dst,Holder *src) { if(dst!=&src->p) { void *nv=src->p; if(nv)RefCounter__retain(nv); if(*dst)RefCounter__release(*dst); *dst=nv; } }
 extern "C" void mModelFace__virtual_67(Self *self) {
  char *model=(char*)self+0xA0;
  char **np=&self->name;

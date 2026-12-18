@@ -52,8 +52,8 @@ extern char D_0069DC10[];
 extern char D_0069DC20[];
 extern char D_0069DC30[];
 extern char D_0069DC40[];
-extern char D_0083F010[];
-extern char D_0083F008[];
+extern char HSymbol__special_new_00306FB8[];
+extern char HSymbol__special_init_00306FB8[];
 extern "C" void Module__script_new(void);
 extern "C" void Module__script_init(void);
 extern "C" void Module__load(void);
@@ -91,8 +91,8 @@ extern "C" void func_00304D48(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083F010, Module__script_new);
-    func_002F36E0(cls, D_0083F008, Module__script_init);
+    func_00306780(cls, HSymbol__special_new_00306FB8, Module__script_new);
+    func_002F36E0(cls, HSymbol__special_init_00306FB8, Module__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069DC00;

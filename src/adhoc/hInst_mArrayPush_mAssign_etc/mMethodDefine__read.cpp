@@ -11,8 +11,8 @@ extern "C" void func_002F4A10(void *, void *);
 extern "C" void func_00309348(void *, void *);
 extern "C" void *func_00326750(unsigned, int, const char *);
 extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" Info *HSymID__tf();
 
 static inline void *make(Vec *v) {
@@ -42,9 +42,9 @@ static inline void read(char *self, void *arg) {
     func_00309348(&h0, ph);
     if (slot != (void **)&h0) {
         void *nv = h0.p;
-        if (nv != 0) func_003285A8(nv);
+        if (nv != 0) RefCounter__retain(nv);
         void *ov = *slot;
-        if (ov != 0) func_003285F8(ov);
+        if (ov != 0) RefCounter__release(ov);
         *slot = nv;
     }
     func_002F4210(&h0, 2);

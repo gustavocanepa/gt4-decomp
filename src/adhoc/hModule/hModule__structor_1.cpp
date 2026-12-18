@@ -5,7 +5,7 @@ extern char hModule__vtable[];
 extern "C" void *hObject__structor_1(void *, void *);
 extern "C" void *func_005EFEA0(void);
 extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00328660(void *);
+extern "C" void RefCounter__retainWeak(void *);
 extern "C" Node *func_005EEB70(Tree *, Node *, Node *);
 static inline Node *minimum(Node *x) {
     while (x->left != 0) x = x->left;
@@ -22,7 +22,7 @@ extern "C" int hModule__structor_1(char *self, char *arg1) {
     *(int *)(self + 0x10) = *(int *)(arg1 + 0x10);
     void *p = *(void **)(arg1 + 0x14);
     *(void **)(self + 0x14) = p;
-    if (p != 0) func_00328660(p);
+    if (p != 0) RefCounter__retainWeak(p);
     Tree *t = (Tree *)(self + 0x18);
     Tree *o = (Tree *)(arg1 + 0x18);
     t->head = 0;

@@ -80,7 +80,7 @@ extern "C" void RaceFreePractice__structor_0(Run *);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
 extern "C" void RaceSinglePlayerInformation__structor_0(Info *);
-extern "C" void RaceSinglePlayerInformation__structor_1(Info *, s32);
+extern "C" void RaceSinglePlayerInformation__dtor(Info *, s32);
 extern "C" void func_0042F448(char *, char *, int, unsigned char, unsigned char, int);
 extern "C" void func_0042FC98(char *, const char *);
 extern "C" void func_0044CA98(int, int, int, int);
@@ -98,7 +98,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceSinglePlayerInformation__structor_0(&i); }
-    ~InfoObj() { RaceSinglePlayerInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceSinglePlayerInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)

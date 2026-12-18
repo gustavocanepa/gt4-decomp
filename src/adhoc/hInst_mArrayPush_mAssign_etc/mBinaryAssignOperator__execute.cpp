@@ -11,8 +11,8 @@ typedef void (Thing::*PMF)(H *, H *, int, void *);
 struct Self { char pad[0xC]; PMF pmf; };
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline s32 *pop(Stk *s) {
     return s->arr + --s->count;
@@ -28,9 +28,9 @@ static inline Thing *deref(H *h) { return h->p; }
 static inline void assign(s32 *p, H *src) {
     if (p != (s32 *)src) {
         s32 newVal = *(s32 *)src;
-        if (newVal != 0) func_003285A8(newVal);
+        if (newVal != 0) RefCounter__retain(newVal);
         s32 oldVal = *p;
-        if (oldVal != 0) func_003285F8(oldVal);
+        if (oldVal != 0) RefCounter__release(oldVal);
         *p = newVal;
     }
 }

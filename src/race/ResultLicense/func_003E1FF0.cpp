@@ -6,11 +6,11 @@ struct Obj {
     void setB(int b) __asm__("func_001054A0");
 };
 
-extern "C" void func_004A7CA0(int *a, int *b, int *w, int *h);
+extern "C" void pglGetColorBuffer(int *a, int *b, int *w, int *h);
 
 extern "C" void func_003E1FF0(void *self, Obj *o) {
     int a, b, w, h;
-    func_004A7CA0(&a, &b, &w, &h);
+    pglGetColorBuffer(&a, &b, &w, &h);
     o->setA(a);
     o->f4 = b;
     o->setSize(w, h);

@@ -18,8 +18,8 @@ extern "C" void func_001740F0(void *, int) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" Type *func_005C11A8();
 extern "C" char *func_005C2560(Rep *);
@@ -34,7 +34,7 @@ static inline void release(Str *s) {
  if(--q->ref==0) { s32 cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); }
 }
 static inline void assign(s32 *dst,Handle *h) {
- if(dst!=&h->v) { s32 nv=h->v; if(nv) func_003285A8(nv); s32 ov=*dst; if(ov) func_003285F8(ov); *dst=nv; }
+ if(dst!=&h->v) { s32 nv=h->v; if(nv) RefCounter__retain(nv); s32 ov=*dst; if(ov) RefCounter__release(ov); *dst=nv; }
 }
 
 struct Cb { void *vtbl; void *fn; char *p; int pad; };

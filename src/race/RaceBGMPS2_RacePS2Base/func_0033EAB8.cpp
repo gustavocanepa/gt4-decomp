@@ -48,7 +48,7 @@ void func_003E5338(char *);
 void func_00456918(f32);
 void func_004A1638(s32);
 void func_004A3078(s32);
-void func_004A3088(f32);
+void pglClearDepth(f32);
 void func_004A3230(s32);
 void RaceEntryCar__update(s32);
 void func_004A53F8();
@@ -70,7 +70,7 @@ extern "C" void func_0033EAB8(char *self, void *buf, void *cur, void *aux, f32 t
     func_001056A0(buf);
     func_00105708(cur);
     func_004A3078(I(self, 0xCF64));
-    func_004A3088(one);
+    pglClearDepth(one);
     func_004A3230(3);
     func_0033EA30(self, buf);
     func_001056A0(buf);

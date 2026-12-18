@@ -21,8 +21,8 @@ struct func_0032CFA8_owner {
 
 extern "C" void func_0030BB18(void *a0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void hBuiltinFunction__call_const_2(void *arg0, void **arg1, s32 arg2, s32 arg3) {
     s32 buf0[4];
@@ -38,11 +38,11 @@ extern "C" void hBuiltinFunction__call_const_2(void *arg0, void **arg1, s32 arg2
     if (slot != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *slot;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *slot = newVal;
     }

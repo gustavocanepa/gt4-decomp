@@ -17,7 +17,7 @@ struct S00659988 {
 };
 
 extern "C" void func_004AA478(void);
-extern "C" s32 func_004AA570(s32, s32);
+extern "C" s32 pglTaggedAllocate(s32, s32);
 extern "C" void func_001053F8(void *, s32);
 extern "C" void func_00105460(void *, s32, s32);
 extern "C" void func_001054A0(void *, s32);
@@ -62,7 +62,7 @@ extern "C" void func_00106748(s32 *arg0) {
     v_s6 = 0x31;
     func_004AA478();
     ((struct func_00106748_v_s0 *)v_s0)->unk78 = 0;
-    v_s3 = func_004AA570(0x54000, 0);
+    v_s3 = pglTaggedAllocate(0x54000, 0);
     ((struct func_00106748_arg0 *)arg0)->unk170 = v_s3;
     v_s7 = 0x1c000;
     v_s7 = (v_s7 + v_s3);

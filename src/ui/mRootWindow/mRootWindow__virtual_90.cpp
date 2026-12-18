@@ -54,8 +54,8 @@ extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309348(void *h, s32 *val);
 extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -83,11 +83,11 @@ static inline void set_arg(Value *dst, s32 *p0, s32 *tv) {
     if (dst != (Value *)p0) {
         newVal = *p0;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = dst->p;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         dst->p = newVal;
     }

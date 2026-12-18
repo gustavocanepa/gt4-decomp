@@ -10,7 +10,7 @@ struct Chan { char pad[0x1D0]; s32 hidden; };
 
 extern "C" s32 func_001236A0(Self *, s32);
 extern "C" Chan *func_00123500(s32);
-extern "C" void func_0049FD50(s32, void *, void *, void *, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, void *, void *, s32, s32);
 extern "C" f32 *func_004A5B70(s32);
 extern "C" s32 func_004AA0D0(f32, f32, f32, f32, f32);
 
@@ -67,7 +67,7 @@ extern "C" void func_001218C0(Self *self, s32 ch, f32 (*fn)(Sample *), Color *co
                 c[n + 1] = col0;
                 n += 2;
                 if (n == 0x40) {
-                    func_0049FD50(n, v, 0, c, 0, 0);
+                    pgluTriangleStrip3fv(n, v, 0, c, 0, 0);
                     v = func_004A5B70(0x30);
                     c = (s32 *)func_004A5B70(0x10);
                     v[0] = x;
@@ -82,7 +82,7 @@ extern "C" void func_001218C0(Self *self, s32 ch, f32 (*fn)(Sample *), Color *co
                 }
                 x += step;
             }
-            if (n >= 4) func_0049FD50(n, v, 0, c, 0, 0);
+            if (n >= 4) pgluTriangleStrip3fv(n, v, 0, c, 0, 0);
         }
     }
 }

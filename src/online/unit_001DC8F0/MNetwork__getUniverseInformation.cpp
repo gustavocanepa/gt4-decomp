@@ -37,10 +37,10 @@ extern "C" s32 func_0057DA20(char *, const char *, ...);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(s32, const char *, const char *);
 extern "C" void func_0023B1D8(void *, s32);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -120,10 +120,10 @@ extern "C" void MNetwork__getUniverseInformation(s32 *ret, void *ctx, s32 argc, 
         if (ret != (s32 *)ps) {
             newVal = *(s32 *)ps;
             if (newVal != 0)
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             oldVal = *ret;
             if (oldVal != 0)
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             *ret = newVal;
         }
         func_002ED5C0(ps, 2);
@@ -174,17 +174,17 @@ extern "C" void MNetwork__showUniverseInformation(s32 *ret, void *ctx, s32 argc,
         }
         func_002ED5C0(h, 2);
     }
-    func_002FE278(h, 1);
+    adhoc__boxInt(h, 1);
     if (ret != h) {
         s32 newVal = h[0];
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(h, 2);
+    HInt__dtor(h, 2);
     func_002ED5C0(arr, 2);
 }

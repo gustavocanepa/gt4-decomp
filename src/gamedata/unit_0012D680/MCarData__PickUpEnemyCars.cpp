@@ -41,10 +41,10 @@ extern char D_0068E7F8[];
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
-extern "C" void *func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void *adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -230,10 +230,10 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
                 func_00312318(value, 2);
                 release(text);
                 s32 intHandle = list->h[0];
-                func_002FE278(value, weights[i]);
+                adhoc__boxInt(value, weights[i]);
                 func_002EEEB0(temp, intHandle, value);
                 func_00309378(temp, 2);
-                func_002FC870(value, 2);
+                HInt__dtor(value, 2);
                 func_002EEEB0(temp, result.h[0], list);
                 func_00309378(temp, 2);
                 func_002ED5C0(list, 2);
@@ -241,9 +241,9 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
         }
         s32 newVal = result.h[0];
         if (arg0 != result.h) {
-            if (newVal) func_003285A8(newVal);
+            if (newVal) RefCounter__retain(newVal);
             s32 oldVal = *arg0;
-            if (oldVal) func_003285F8(oldVal);
+            if (oldVal) RefCounter__release(oldVal);
             *arg0 = newVal;
         }
         free(entries);

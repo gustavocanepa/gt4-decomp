@@ -21,7 +21,7 @@ extern "C" s32 func_00326750(s32, s32, void *);
 extern "C" void hFloat__structor_1(s32, void *);
 extern "C" void func_002F7B38(void *, void *);
 extern "C" void func_00309360(void *, void *);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void HFloat__dtor(void *, s32);
 
 extern "C" void * hFloat__copyPrimitive(s32 *arg0, void *arg1) {
     s32 buf0[4];
@@ -34,6 +34,6 @@ extern "C" void * hFloat__copyPrimitive(s32 *arg0, void *arg1) {
     buf1[0] = v_s0;
     func_002F7B38(buf0, p_s1);
     func_00309360(arg0, buf0);
-    func_002F7B68(buf0, 0x2);
+    HFloat__dtor(buf0, 0x2);
     return arg0;
 }

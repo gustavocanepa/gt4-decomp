@@ -51,8 +51,8 @@ extern char D_0069D0C0[];
 extern char D_0069D0C8[];
 extern char D_0069D0D0[];
 extern char D_0069D0D8[];
-extern char D_0083B4F0[];
-extern char D_0083B4E8[];
+extern char HSymbol__special_new_002E3100[];
+extern char HSymbol__special_init_002E3100[];
 extern "C" void MSwitchActor__script_new(void);
 extern "C" void MSwitchActor__script_init(void);
 extern "C" void MSwitchActor__start(void);
@@ -89,8 +89,8 @@ extern "C" void func_002E2458(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_0083B4F0, MSwitchActor__script_new);
-    func_002F36E0(cls, D_0083B4E8, MSwitchActor__script_init);
+    func_00306780(cls, HSymbol__special_new_002E3100, MSwitchActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_002E3100, MSwitchActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D0C0;

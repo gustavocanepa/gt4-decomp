@@ -3,7 +3,7 @@ struct CM { char pad0[0x48]; char *vptr; s32 f4C; s32 f50; s32 f54; s32 f58; };
 struct VE { short delta; short idx; void (*fn)(void *, void *, void *); };
 extern char CompatibleModel__vtable[];
 extern "C" int MModel__structor_0(void *);
-extern "C" void MModel__structor_1(void *, s32);
+extern "C" void MModel__dtor(void *, s32);
 extern "C" void func_0021A768(void *, void *);
 extern "C" void func_0021A7A0(void *, s32);
 extern "C" void func_0021A7B0(void *, s32);
@@ -43,7 +43,7 @@ extern "C" void CompatibleModel__structor_0(char *self, s32 *p, void *a2, void *
         e->fn(self + e->delta, &A, (s18 != 0 && f1 >= 0.02f) ? &B : 0);
     }
     B.vptr = CompatibleModel__vtable;
-    MModel__structor_1(&B, 0);
+    MModel__dtor(&B, 0);
     A.vptr = CompatibleModel__vtable;
-    MModel__structor_1(&A, 0);
+    MModel__dtor(&A, 0);
 }

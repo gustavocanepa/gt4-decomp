@@ -11,8 +11,8 @@ static inline s32 vcall(char *o) {
 
 extern "C" void func_002F0DB8(void *arg0, int arg1);
 extern "C" void func_002F1410(void *arg0, void *arg1, void *arg2);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void hArray__op_elem(void *a0, s32 *result, s32 a2, s32 a3, char **other) {
     s32 buf[4];
@@ -21,11 +21,11 @@ extern "C" void hArray__op_elem(void *a0, s32 *result, s32 a2, s32 a3, char **ot
     if (result != buf) {
         s32 newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         s32 oldVal = *result;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *result = newVal;
     }

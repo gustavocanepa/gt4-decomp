@@ -14,10 +14,10 @@ struct H {
 
 extern "C" void func_0015F388(void *arg0, int arg1);
 extern "C" void *func_0015F3E0(void *arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" s32 func_00430830(S00430830 *arg0);
 
 static inline H *get(H **p) {
@@ -34,18 +34,18 @@ extern "C" void MGame__get_assist_type_2p(s32 *arg0) {
     func_0015F3E0(tmp);
     v = func_00430830((S00430830 *)get(tmp)->p10->mD8);
     pb = buf0;
-    func_002FE278(pb, v);
+    adhoc__boxInt(pb, v);
     if (arg0 != pb) {
         newVal = *pb;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(pb, 2);
+    HInt__dtor(pb, 2);
     func_0015F388(tmp, 2);
 }

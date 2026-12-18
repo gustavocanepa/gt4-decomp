@@ -8,10 +8,10 @@ struct VObj_328 { char pad0[4]; VEntry_328 *vtbl; };
 extern "C" void func_00312370(void *arg0, void *arg1);
 extern "C" void func_00221B28(void *arg0, void *arg1);
 extern "C" u8 *func_00314920(u8 *arg0);
-extern "C" void func_002FE278(void *arg0, void *arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
-extern "C" void func_002FC870(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void func_00221AD0(void *arg0, int arg1);
 extern "C" void func_00312318(void *arg0, int arg1);
 
@@ -44,19 +44,19 @@ extern "C" void MNetConf__GetProperties(s32 *arg0, void *arg1, s32 arg2, void *a
         t1 = e->fn(obj, r0, r1);
     }
     p_s1 = buf2;
-    func_002FE278(p_s1, t1);
+    adhoc__boxInt(p_s1, t1);
     if (arg0 != p_s1) {
         newVal = *p_s1;
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(p_s1, 0x2);
+    HInt__dtor(p_s1, 0x2);
     func_00221AD0(p_s4, 0x2);
     func_00312318(p_s5, 0x2);
     func_00312318(buf0, 0x2);

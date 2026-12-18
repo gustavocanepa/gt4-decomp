@@ -10,8 +10,8 @@ extern "C" void func_00323D08(void *a0);
 extern "C" void *func_0030BB18(void *a0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
 extern "C" void func_00323B60(void *arg0, int arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void func_003069F8(void *arg0, s32 *arg1, s32 arg2) {
     s32 buf0[4];
@@ -38,11 +38,11 @@ extern "C" void func_003069F8(void *arg0, s32 *arg1, s32 arg2) {
         if (arg1 != p_s1) {
             newVal = p_s1[0];
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *arg1;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *arg1 = newVal;
         }

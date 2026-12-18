@@ -8,8 +8,8 @@ extern "C" void func_001DC650(void *, s32) throw();
 extern "C" s32 func_001F1590(s32);
 extern "C" void func_001F5C10(void *, s32, s32);
 extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 
 extern "C" void MNetwork__getPlayerInfo(s32 *dst, s32 a1, s32 n, Obj **pobj) {
     struct F { s32 h[4]; s32 r[4]; s32 k[4]; } fr;
@@ -27,10 +27,10 @@ extern "C" void MNetwork__getPlayerInfo(s32 *dst, s32 a1, s32 n, Obj **pobj) {
     if (dst != pr) {
         s32 x = pr[0];
         if (x != 0)
-            func_003285A8((RefCounter *)x);
+            RefCounter__retain((RefCounter *)x);
         s32 old = *dst;
         if (old != 0)
-            func_003285F8((RefCounter *)old);
+            RefCounter__release((RefCounter *)old);
         *dst = x;
     }
     func_002ED5C0(pr, 2);

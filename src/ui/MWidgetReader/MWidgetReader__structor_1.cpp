@@ -18,7 +18,7 @@ extern "C" int MWidgetReader__structor_3(Reader *,Obj **);
 extern "C" bool func_00269290(Reader *,Str *);
 extern "C" void *func_00306638(Str *,void *,Obj **);
 extern "C" void func_00323B60(Str *,int);
-extern "C" void MReaderBase__structor_0(Reader *,int);
+extern "C" void MReaderBase__dtor(Reader *,int);
 #define RELEASE(s) { Rep *q=(Rep *)((s).p-16); if (--q->ref==0) { int cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); } }
 struct Handle { void *p; char pad[12]; };
 extern "C" void *func_002ECDE0(Handle *);
@@ -66,7 +66,7 @@ extern "C" bool MWidgetReader__structor_1(void *,Obj **obj,int arg2,Str *arg3) {
         func_002EA590(ph,2);
     }
     pr->vt=MWidgetReader__vtable;
-    MReaderBase__structor_0(pr,0);
+    MReaderBase__dtor(pr,0);
     RELEASE(name);
     return result;
 }

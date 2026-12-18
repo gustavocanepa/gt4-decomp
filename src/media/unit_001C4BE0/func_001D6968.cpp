@@ -17,8 +17,8 @@ void func_004523E8(float,float,float,float);
 void func_004567F0(int);
 void func_00459780(void *,void *);
 void func_004A1638(int);
-void func_004A2808(int,float);
-void func_004A2980(int);
+void pglBlendFunc(int,float);
+void pglColorMask1ui(int);
 void func_004A3078(int);
 void func_004A3230(int);
 void func_004A4550(int,int);
@@ -46,7 +46,7 @@ extern "C" void func_001D6968(Obj *self,void *unused,Tex *tex,int index,float x,
  float matrix[16]; float vec[4]; int render[24];
  for(int i=0;i<6;i++) {
  int i64=index*64;
- func_004A2980(0x01000000 << (7-i));
+ pglColorMask1ui(0x01000000 << (7-i));
  float fi=(float)(i+10);
  int o=offset+0x170;
  float f=*(float *)(base+o);
@@ -64,7 +64,7 @@ extern "C" void func_001D6968(Obj *self,void *unused,Tex *tex,int index,float x,
  }
  }
  func_004A4550(1,0);func_004AB040(5);func_004AB040(4);func_004A1638(6);
- func_004A2980(0xffffff);func_004A2808(0x44,1.0f);func_004A4550(3,1);func_004A4550(2,1);
+ pglColorMask1ui(0xffffff);pglBlendFunc(0x44,1.0f);func_004A4550(3,1);func_004A4550(2,1);
  Tex copy;
  func_00105378(&copy,tex);func_001054A0(&copy,0);func_001056A0(&copy);
  func_004AA1D8(0,0,0,opacity);func_00105728(&small);

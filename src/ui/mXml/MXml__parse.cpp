@@ -2,7 +2,7 @@
 extern "C" void func_0026C458(void *, int) throw();
 extern "C" void func_0026C4B0(void *, void *) throw();
 extern "C" int func_0026D320(void *, char *, int, int);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" int func_002FE250(void *);
 extern "C" void func_00312318(void *, int);
@@ -12,7 +12,7 @@ extern "C" int func_00314B10(void *);
 struct Value {
     void *obj; char pad[12];
     Value(void *src) { func_002FC8C8(this, src); }
-    ~Value() { func_002FC870(this, 2); }
+    ~Value() { HInt__dtor(this, 2); }
     void *get() const { return obj; }
 };
 struct Holder {

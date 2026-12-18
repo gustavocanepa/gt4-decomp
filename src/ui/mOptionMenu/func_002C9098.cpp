@@ -20,8 +20,8 @@ extern "C" s32 func_00265D00(void *);
 extern "C" void func_0030BB18(void *);
 extern "C" void func_00309348(void *,void *);
 extern "C" void func_00309378(void *,s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" float func_002C8FA8(void *) throw();
 extern "C" void *func_002C8180(void *) throw();
 extern "C" void mWidget__setWindowH(void *,float);
@@ -45,7 +45,7 @@ extern "C" void func_002C9098(S *self,s32 arg1) {
    func_0030BB18(u.h0);
    s32 *r = rbuf; func_0030BB18(r);
    s32 *t = tbuf; v = arg1; func_00309348(t,&v);
-   if (r != t) { s32 nv = t[0]; if (nv) func_003285A8(nv); if (r[0]) func_003285F8(r[0]); r[0] = nv; }
+   if (r != t) { s32 nv = t[0]; if (nv) RefCounter__retain(nv); if (r[0]) RefCounter__release(r[0]); r[0] = nv; }
    func_00309378(t,2);
    VObj *o = *hp; E *e = (E *)(o->vt+0xA8); e->fn((char *)o+e->d,u.h0,1,r);
    s32 *p = rbuf+1; while (r != p) { --p; func_00309378(p,2); }

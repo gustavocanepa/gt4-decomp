@@ -31,8 +31,8 @@ extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
 extern "C" void func_002ED5A8(Handle *, Handle *);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" Handle *func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -79,7 +79,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 
@@ -106,17 +106,17 @@ extern "C" Handle *func_001F3418(Handle *ret, void *ctx, s32 id) {
     char *e = func_004F5F28(D_00645570);
     func_002EFBF0(&row);
     Handle *ptmp = &tmp;
-    { void *p = get(&row); func_002FE278(&v, *(s32 *)(e + 0x20)); add_int(p, &v, ptmp); }
-    { void *p = get(&row); func_002FE278(&v2, *(s32 *)(e + 0x24)); add_int(p, &v2, ptmp); }
-    { void *p = get(&row); func_002FE278(&v3, *(s32 *)(e + 0x28)); add_int(p, &v3, ptmp); }
-    { void *p = get(&row); func_002FE278(&v4, *(s32 *)(e + 0x2C)); add_int(p, &v4, ptmp); }
-    { void *p = get(&row); func_002FE278(&v5, *(s32 *)(e + 0x30)); add_int(p, &v5, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x20)); add_int(p, &v, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v2, *(s32 *)(e + 0x24)); add_int(p, &v2, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v3, *(s32 *)(e + 0x28)); add_int(p, &v3, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v4, *(s32 *)(e + 0x2C)); add_int(p, &v4, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v5, *(s32 *)(e + 0x30)); add_int(p, &v5, ptmp); }
     { void *p = get(&row); construct(&s1, e + 0x34); add_str(p, &s1, &v6, ptmp); }
     { void *p = get(&row); construct(&s2, e + 0x134); add_str(p, &s2, &v, ptmp); }
-    { void *p = get(&row); func_002FE278(&v, *(s32 *)(e + 0x174)); add_int(p, &v, ptmp); }
-    { void *p = get(&row); func_002FE278(&v, *(s32 *)(e + 0x178)); add_int(p, &v, ptmp); }
-    { void *p = get(&row); func_002FE278(&v, *(s32 *)(e + 0x17C)); add_int(p, &v, ptmp); }
-    { void *p = get(&row); func_002FE278(&v, *(s32 *)(e + 0x180)); add_int(p, &v, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x174)); add_int(p, &v, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x178)); add_int(p, &v, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x17C)); add_int(p, &v, ptmp); }
+    { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x180)); add_int(p, &v, ptmp); }
     func_002ED5A8(ret, &row);
     func_002ED5C0(&row, 2);
     }

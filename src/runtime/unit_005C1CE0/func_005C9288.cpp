@@ -5,7 +5,7 @@ struct Elem {
     s32 f4;
 };
 
-extern "C" void func_003285A8(void *arg0), func_003285F8(void *arg0);
+extern "C" void RefCounter__retain(void *arg0), RefCounter__release(void *arg0);
 extern "C" void func_0013BD68(void *arg0, s32 arg1);
 extern "C" s32 func_0057F238(s32 arg0, s32 arg1);
 
@@ -17,11 +17,11 @@ extern "C" void func_005C9288(Elem *arg0, Elem *arg1, u8 arg2) {
         if (cur != prev) {
             void *a = prev->p;
             if (a != 0) {
-                func_003285A8(a);
+                RefCounter__retain(a);
             }
             void *b = cur->p;
             if (b != 0) {
-                func_003285F8(b);
+                RefCounter__release(b);
             }
             cur->p = a;
         }
@@ -32,11 +32,11 @@ extern "C" void func_005C9288(Elem *arg0, Elem *arg1, u8 arg2) {
     if (cur != arg1) {
         void *a = arg1->p;
         if (a != 0) {
-            func_003285A8(a);
+            RefCounter__retain(a);
         }
         void *b = cur->p;
         if (b != 0) {
-            func_003285F8(b);
+            RefCounter__release(b);
         }
         cur->p = a;
     }

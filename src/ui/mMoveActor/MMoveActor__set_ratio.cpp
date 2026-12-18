@@ -1,7 +1,7 @@
 extern "C" void func_002C03E0(void *);
 extern "C" void func_002C0388(void *, int);
 extern "C" void func_002F7BC0(void *, void *);
-extern "C" void func_002F7B68(void *, int);
+extern "C" void HFloat__dtor(void *, int);
 extern "C" float func_002F9158(int);
 
 struct Target {
@@ -29,7 +29,7 @@ extern "C" void MMoveActor__set_ratio(void *arg0, void *arg1, int count, void *n
         func_002F7BC0(&b, name);
         Target *t = a.p;
         t->value = func_002F9158(get(&b));
-        func_002F7B68(&b, 2);
+        HFloat__dtor(&b, 2);
         func_002C0388(&a, 2);
     }
 }

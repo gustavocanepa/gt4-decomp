@@ -7,8 +7,8 @@ s32 func_00206888(s32, s32, s32);               /* extern */
 s32 func_00206B80(s32, s32);                    /* extern */
 s32 func_0025C300(s32);                             /* extern */
 s32 func_002D7F98(s32 *, s32, s32, s32);            /* extern */
-s32 func_003285A8(s32);                         /* extern */
-s32 func_003285F8(s32);                         /* extern */
+s32 RefCounter__retain(s32);                         /* extern */
+s32 RefCounter__release(s32);                         /* extern */
 
 void func_002D8020(s32 arg0, s32 *arg1) {
     s32 temp_s3;
@@ -25,10 +25,10 @@ void func_002D8020(s32 arg0, s32 *arg1) {
                     temp_s3 = func_0025C300(var_s0);
                     temp_v0_2 = func_002D7F98(arg1, var_s0, func_00206868(arg0), var_s0);
                     if (temp_v0_2 != var_s0) {
-                        func_003285A8(var_s0);
+                        RefCounter__retain(var_s0);
                         func_00206B80(arg0, var_s0);
                         func_00206888(arg0, var_s0, temp_v0_2);
-                        func_003285F8(var_s0);
+                        RefCounter__release(var_s0);
                     }
                     var_s0 = temp_s3;
                 } while (var_s0 != 0);

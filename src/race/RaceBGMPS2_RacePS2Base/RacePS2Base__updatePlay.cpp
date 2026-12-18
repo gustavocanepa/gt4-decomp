@@ -13,12 +13,12 @@ static inline f32 maxf(f32 a,f32 b) { f32 r; __asm__("max.s %0, %1, %2":"=&f"(r)
 static inline f32 maxnormal(f32 a,f32 b) { f32 r; __asm__("max.s %0, %1, %2":"=f"(r):"f"(a),"f"(b));return r; }
 static inline f32 minf(f32 a,f32 b) { f32 r; __asm__("min.s %0, %1, %2":"=f"(r):"f"(a),"f"(b));return r; }
 extern "C" {
-s32 RaceBase__updatePlay(char *,f32); void func_004965D8(char *); void FlareClass__updateFlare(char *,f32); void RaceSmoke__update(char *,f32); void RigidBodyManager__Update(char *,f32);
+s32 RaceBase__updatePlay(char *,f32); void pgluShimmerMove(char *); void FlareClass__updateFlare(char *,f32); void RaceSmoke__update(char *,f32); void RigidBodyManager__Update(char *,f32);
 s32 ParticleManager__Update(char *,f32,s32); s32 RaceInput__getExtendButtonDown(s32); s32 func_00373DA0(char *,s32); void CourseData__render_course_for_renderer(char *,f32);
 }
 extern "C" void RacePS2Base__updatePlay(char *p,f32 dt) {
     RaceBase__updatePlay(p,dt);
-    func_004965D8(F(p,char *,0xD94));
+    pgluShimmerMove(F(p,char *,0xD94));
     FlareClass__updateFlare(p+0xDA0,dt); RaceSmoke__update(p+0x31D0,dt);RigidBodyManager__Update(p+0x35E8,dt);
     char *obj=get(p);
     EI *e=(EI *)(F(obj,char *,0)+0x138);

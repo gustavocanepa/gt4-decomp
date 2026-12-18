@@ -30,7 +30,7 @@ struct List {
 extern Rep D_00659FA8;
 extern char D_0082AA00[];
 
-extern "C" void func_003285A8(void *);
+extern "C" void RefCounter__retain(void *);
 extern "C" void func_005769F0(s32);
 extern "C" void func_00576A28(s32);
 extern "C" const char *hModule__getName(void *);
@@ -43,7 +43,7 @@ extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" void func_00206888(List *self, Node *node, Node *after) {
     if (node != 0) {
         Str str;
-        func_003285A8(node);
+        RefCounter__retain(node);
         func_005769F0((s32)D_0082AA00);
         Node *v = after ? after->prev : self->last;
         if (v != 0)

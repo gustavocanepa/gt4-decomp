@@ -1,5 +1,5 @@
 /* Purpose unknown. It is not a registration function although it sits in the script-registration unit: it creates a handle
- * object (func_002EFBF0), builds a 16-byte object from the float argument (func_002F9360 / func_002EEEB0), builds a refcounted
+ * object (func_002EFBF0), builds a 16-byte object from the float argument (adhoc__boxFloat / func_002EEEB0), builds a refcounted
  * string from the literal at D_00692250 and passes it, with the three object arguments, to func_0023A538 and func_00250CE0,
  * then destroys everything. The inline string block is the compiler expansion of the string constructor/destructor. */
 #include "types.h"
@@ -33,8 +33,8 @@ extern "C" void func_00250CE0(void *, void *);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, void *, void *);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_002F7B68(void *, int);
-extern "C" void func_002F9360(void *, float);
+extern "C" void HFloat__dtor(void *, int);
+extern "C" void adhoc__boxFloat(void *, float);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" s32 func_0057F260(const char *);
@@ -54,10 +54,10 @@ extern "C" void func_00193FC8(void *first, void *second, void *third, float amou
     {
         Obj16 *tempPtr = &temp;
         void *handleObj = handle.p;
-        func_002F9360(tempPtr, amount);
+        adhoc__boxFloat(tempPtr, amount);
         func_002EEEB0(resultPtr, handleObj, tempPtr);
         func_00309378(resultPtr, 2);
-        func_002F7B68(tempPtr, 2);
+        HFloat__dtor(tempPtr, 2);
     }
     {
         Str *textPtr = &text;

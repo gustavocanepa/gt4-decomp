@@ -24,11 +24,11 @@ s32 func_00325948(s32 arg0, s32 *arg1, u32 arg2, s32 *arg3) {
         if (arg1 != (temp_a0 + 0x38)) {
             temp_s0_2 = ((struct func_00325948_temp_a0 *)temp_a0)->unk38;
             if (temp_s0_2 != 0) {
-                func_003285A8(temp_s0_2);
+                RefCounter__retain(temp_s0_2);
             }
             temp_v0 = *arg1;
             if (temp_v0 != 0) {
-                func_003285F8(temp_v0);
+                RefCounter__release(temp_v0);
             }
             *arg1 = temp_s0_2;
         }

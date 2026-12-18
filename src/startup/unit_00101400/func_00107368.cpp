@@ -13,7 +13,7 @@ extern "C" void func_001063F0(void *);
 extern "C" void func_00106748(void *);
 extern "C" void func_00106EE8(void *, s32, s32, s32, s32);
 extern "C" void func_001072A8(void *);
-extern "C" void func_004A0808(s32, s32, s32);
+extern "C" void pglDisplayMode(s32, s32, s32);
 
 extern "C" void func_00107368(O *o) {
     if (o->f28 > 0) o->f28 = o->f28 - 1;
@@ -54,7 +54,7 @@ extern "C" void func_00107368(O *o) {
                 o->f24 = s1 * 2;
             }
         } else {
-            func_004A0808(o->f0, o->f4, o->f8);
+            pglDisplayMode(o->f0, o->f4, o->f8);
             func_001072A8(o);
             s1 = o->f24;
             o->f24 = s1 * 2;

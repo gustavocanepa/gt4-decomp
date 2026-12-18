@@ -13,8 +13,8 @@ extern char D_006A44F0[];
 extern "C" void func_0040AD10(float *, float, float, float) throw();
 extern "C" int func_0040B3C8(float *, int, float) throw();
 extern "C" void func_0049CC48(void *);
-extern "C" void func_0049FD50(int, void *, void *, void *, int, int);
-extern "C" void func_004A2808(int, float);
+extern "C" void pgluTriangleStrip3fv(int, void *, void *, void *, int, int);
+extern "C" void pglBlendFunc(int, float);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" int *func_004A5B70(int);
@@ -45,9 +45,9 @@ extern "C" void func_0040B4E0(Self *self) {
     s1[3] = c;
     Glob *g = D_00621B44;
     if (g) func_0049CC48(g->f18 + self->f4C->f0 * 0x28);
-    func_004A2808(0x64, 1.0f);
-    func_0049FD50(4, self->f4C->f34, D_006A44F0, s1, 0, 0);
+    pglBlendFunc(0x64, 1.0f);
+    pgluTriangleStrip3fv(4, self->f4C->f34, D_006A44F0, s1, 0, 0);
     func_004A5400();
     if (g) func_0049CC48(g->f18);
-    func_004A2808(0x68, 1.0f);
+    pglBlendFunc(0x68, 1.0f);
 }

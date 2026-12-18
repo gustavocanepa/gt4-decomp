@@ -18,9 +18,9 @@ extern "C" float func_00231420(void *);
 extern "C" float func_00231440(void *);
 extern "C" void mWidget__virtual_70(void *, void *, int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int, float);
-extern "C" void func_004A29A8(int);
-extern "C" void func_004A2D20(int, int, int, int);
+extern "C" void pglBlendFunc(int, float);
+extern "C" void pglDepthMask(int);
+extern "C" void pglViewport(int, int, int, int);
 extern "C" void RaceEntryCar__update(int);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
@@ -50,7 +50,7 @@ extern "C" void mPhotoMapWindow__virtual_70(void *self, Node *w, int flag)
             char buf[0x40];
             V *v = (V *)(w->vtbl + 0x1F8);
             v->fn((char *)w + v->d, &out, &in);
-            func_004A2D20((int)out.x, (int)out.y, (int)out.z, (int)out.w);
+            pglViewport((int)out.x, (int)out.y, (int)out.z, (int)out.w);
             func_00105338(buf, &D_0061850C.v[D_0061850C.cur], 0x3A);
             func_00105708(buf);
             RaceEntryCar__update(1);
@@ -65,11 +65,11 @@ extern "C" void mPhotoMapWindow__virtual_70(void *self, Node *w, int flag)
             func_004A5400();
             RaceEntryCar__update(0);
             func_004AB040(5);
-            func_004A29A8(0);
+            pglDepthMask(0);
             func_004AB040(0xF);
             func_004A1638(0x11);
             func_004A1638(6);
-            func_004A2808(0x44, 1.0f);
+            pglBlendFunc(0x44, 1.0f);
             func_004A5688();
             func_00105280(buf, 2);
         }

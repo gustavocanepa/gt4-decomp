@@ -8,8 +8,8 @@ struct Obj {
 extern "C" void func_00309348(void *arg0, s32 *arg1);
 extern "C" void func_00309378(void *arg0, int arg1);
 extern "C" void RefCounter__cleanup(Obj *self);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void hStaticValue__cleanup(Obj *self) {
     s32 buf[4];
@@ -24,11 +24,11 @@ extern "C" void hStaticValue__cleanup(Obj *self) {
     if (dst != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *dst = newVal;
     }

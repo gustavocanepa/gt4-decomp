@@ -15,8 +15,8 @@ void func_002ED5C0(void *, int);
 void *func_002EEEB0(void *, void *, void *);
 void func_002EFBF0(void *);
 void func_00309378(void *, s32);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 
 void MCarGarage__getAllColors(void **arg0) {
     void *obj;
@@ -49,8 +49,8 @@ void MCarGarage__getAllColors(void **arg0) {
     }
     if (arg0 != &ph->p) {
         void *p = ph->p;
-        if (p != 0) func_003285A8(p);
-        if (*arg0 != 0) func_003285F8(*arg0);
+        if (p != 0) RefCounter__retain(p);
+        if (*arg0 != 0) RefCounter__release(*arg0);
         *arg0 = p;
     }
     func_002ED5C0(ph, 2);

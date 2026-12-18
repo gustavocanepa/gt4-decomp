@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 extern "C" {
-void func_004AA6B8(s32); void free(s32) throw();
+void pglFree(s32); void free(s32) throw();
 struct func_00107B98_arg0 {
     s32 unk0;
     s32 unk4;
@@ -13,7 +13,7 @@ struct func_00107B98_arg0 {
 };
 
 void func_00107B98(struct func_00107B98_arg0 *arg0) {
-    func_004AA6B8(arg0->unk0);
+    pglFree(arg0->unk0);
     if (arg0->unk10 != 0) {
         free(arg0->unk8);
     }

@@ -10,8 +10,8 @@ struct A0 { char pad0[8]; s32 cnt; };
 
 extern "C" void func_002ED5C0(void *arg0, int arg1);
 extern "C" void *func_002EFC48(void *arg0, s32 arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 extern "C" void mArrayPush__execute(A0 *arg0, A1 *arg1) {
     Obj *h;
@@ -37,10 +37,10 @@ extern "C" void mArrayPush__execute(A0 *arg0, A1 *arg1) {
     if (d != &h) {
         Obj *p = h;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*d != 0) {
-            func_003285F8(*d);
+            RefCounter__release(*d);
         }
         *d = p;
     }

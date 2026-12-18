@@ -52,8 +52,8 @@ extern char D_0069AB88[];
 extern char D_0069AB90[];
 extern char D_0069AB98[];
 extern char D_0069ABB0[];
-extern char D_00833F20[];
-extern char D_00833F18[];
+extern char HSymbol__special_new_002843A8[];
+extern char HSymbol__special_init_002843A8[];
 extern "C" void MChaseActor__script_new(void);
 extern "C" void MChaseActor__script_init(void);
 extern "C" void MChaseActor__doStart(void);
@@ -90,8 +90,8 @@ extern "C" void mChaseActor__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_00833F20, MChaseActor__script_new);
-    func_002F36E0(cls, D_00833F18, MChaseActor__script_init);
+    func_00306780(cls, HSymbol__special_new_002843A8, MChaseActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_002843A8, MChaseActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069AB80;

@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00473638();                            /* extern */
-s32 func_0049C6C8(s32, void *, s32, s32, s32); /* extern */
+s32 pgluTriangleList2fv(s32, void *, s32, s32, s32); /* extern */
 void *func_004A5B70(s32);                       /* extern */
 
 struct func_00472EF8_arg0 {
@@ -44,5 +44,5 @@ void func_00472EF8(void *arg0, void *arg1, void *arg2, void *arg3) {
     ((struct func_00472EF8_temp_v0 *)temp_v0)->unkC = (f32) ((struct func_00472EF8_arg2 *)arg2)->unk4;
     ((struct func_00472EF8_temp_v0 *)temp_v0)->unk10 = (f32) ((struct func_00472EF8_arg3 *)arg3)->unk0;
     ((struct func_00472EF8_temp_v0 *)temp_v0)->unk14 = (f32) ((struct func_00472EF8_arg3 *)arg3)->unk4;
-    func_0049C6C8(1, temp_v0, 0, 0, 0);
+    pgluTriangleList2fv(1, temp_v0, 0, 0, 0);
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 
 extern "C" {
-extern s32 D_00841B80;                           /* extern */
+extern s32 HSymbol__nil_00325BD0;                           /* extern */
 void func_00576788(s32 a0);                      /* extern */
 void func_005767C0(s32 a0);                      /* extern */
 void func_00323B30(s32 *a0, s32 *a1);            /* extern */
 void func_00323B60(s32 *a0, s32 a1);             /* extern */
-void func_003285A8(s32 p);                       /* extern */
-void func_003285F8(s32 p);                       /* extern */
+void RefCounter__retain(s32 p);                       /* extern */
+void RefCounter__release(s32 p);                       /* extern */
 
 void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
     s32 buf[4];
@@ -28,8 +28,8 @@ void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
         pb = (s32 *)(temp + 0x34);
         if (*pb == key) {
             *pa = 0;
-            if (pb != &D_00841B80) {
-                *pb = D_00841B80;
+            if (pb != &HSymbol__nil_00325BD0) {
+                *pb = HSymbol__nil_00325BD0;
             }
             dst = (s32 *)(temp + 0x38);
             zero = 0;
@@ -37,11 +37,11 @@ void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
             if (dst != buf) {
                 newVal = buf[0];
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *dst;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *dst = newVal;
             }

@@ -11,7 +11,7 @@ extern char D_006883F8[];
 extern "C" void func_0044EEA8(void *self);
 extern "C" void func_0044F058(void *self, int firstArg, float paramId, float position, float lastArg, float arg5);
 extern "C" void func_0044E660(int self, void *firstArg, void *paramId, int position, int lastArg, int arg5);
-extern "C" void CameraBase__structor_1(void *self, int firstArg);
+extern "C" void CameraBase__dtor(void *self, int firstArg);
 
 extern "C" void func_0033E960(Self *self, int firstArg, int paramId, Vec3 *position, int lastArg, float value) {
     char cameraTemp[0x70];
@@ -20,5 +20,5 @@ extern "C" void func_0033E960(Self *self, int firstArg, int paramId, Vec3 *posit
     func_0044F058(cameraTemp, paramId, position->x, position->y, position->z, value);
     func_0044E660(firstArg, self->x6c->y80->p4, cameraTemp, lastArg, e330Value >> 1, e330Value);
     *(int *)cameraTemp = (int)D_006883F8;
-    CameraBase__structor_1(cameraTemp, 0);
+    CameraBase__dtor(cameraTemp, 0);
 }

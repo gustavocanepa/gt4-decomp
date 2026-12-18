@@ -35,10 +35,10 @@ extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_002EEEB0(void *arg0, void *arg1, void *arg2);
 extern "C" void func_00309378(void *arg0, s32 arg1);
 extern "C" void func_00312318(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 extern "C" void func_002ED5C0(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, s32 arg1);
 extern "C" void func_00221AD0(void *arg0, s32 arg1);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
@@ -107,16 +107,16 @@ extern "C" void MNetConf__GetDevListEntry(s32 *arg0, void *arg1, s32 arg2, void 
         if (arg0 != p_s6) {
             newVal = *p_s6;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
         func_002ED5C0(p_s6, 2);
-        func_002FC870(p_s7, 2);
+        HInt__dtor(p_s7, 2);
         func_00221AD0(b0, 2);
     }
 }

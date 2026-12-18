@@ -40,7 +40,7 @@ extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 extern char D_00695948[];
 extern char D_00695958[];
 extern char D_00695968[];
-extern char D_00829460[];
+extern char HSymbol__special_new_001DBE88[];
 extern "C" void MDnasInst__script_new(void);
 extern "C" void MDnasInst__Initialize(void);
 extern "C" void MDnasInst__Personalize(void);
@@ -75,7 +75,7 @@ extern "C" void func_001DBC18(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00829460, MDnasInst__script_new);
+    func_00306780(arg0, HSymbol__special_new_001DBE88, MDnasInst__script_new);
     {
         Str *ps = &s;
         const char *src = D_00695958;

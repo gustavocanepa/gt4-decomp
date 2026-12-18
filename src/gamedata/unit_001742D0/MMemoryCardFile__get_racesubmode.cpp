@@ -13,10 +13,10 @@ static inline s32 vcall_B0(char *o) {
 
 extern "C" void func_00174148(void *arg0, void *arg1);
 extern "C" void func_001740F0(void *arg0, int arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" int __dynamic_cast_2(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, void *arg5);
 extern char D_005D15A8[];
 extern char D_005D1260[];
@@ -41,17 +41,17 @@ extern "C" void MMemoryCardFile__get_racesubmode(void **arg0, void *arg1) {
     } else {
         r = -1;
     }
-    func_002FE278(buf0, (void *)r);
+    adhoc__boxInt(buf0, (void *)r);
     if ((void *)arg0 != (void *)buf0) {
         void *newVal = (void *)buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         void *oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf0, 2);
+    HInt__dtor(buf0, 2);
 }

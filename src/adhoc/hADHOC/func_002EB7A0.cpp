@@ -96,8 +96,8 @@ extern "C" u32 func_005DACE0(const String *,char,u32);
 extern "C" Heap *HSymID__tf();
 extern "C" Handle func_002EA7D0(Context *,String *) throw();
 extern "C" void func_002F4210(Handle *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct Value { int p; Value(const Value &); ~Value(); };
 extern "C" Value func_002EC430(Context *,Handle *,int *);
 extern "C" void func_00309378(Value *,int);
@@ -105,7 +105,7 @@ inline Value::~Value() {func_00309378(this,2);}
 
 inline Handle::~Handle() {func_002F4210(this,2);}
 inline Handle &Handle::operator=(const Handle &s) {
- if(this!=&s) { Code *q=s.p; if(q)func_003285A8(q); if(p)func_003285F8(p); p=q; } return *this;
+ if(this!=&s) { Code *q=s.p; if(q)RefCounter__retain(q); if(p)RefCounter__release(p); p=q; } return *this;
 }
 static inline Sym *value_type(Sym **) {return 0;}
 static inline void destroy_aux(Sym *p,Sym *last,Sym *) { for(;p!=last;++p) {p->~Sym();} }

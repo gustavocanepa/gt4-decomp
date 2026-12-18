@@ -93,7 +93,7 @@ extern "C" void RaceEntryBase__sortByRank(P60 *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void RaceLicense__structor_0(Run *);
 extern "C" void RaceMachineTestInformation__structor_0(Info *);
-extern "C" void RaceMachineTestInformation__structor_1(Info *, s32);
+extern "C" void RaceMachineTestInformation__dtor(Info *, s32);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
 extern "C" void func_003C08C0(Course *, int, int);
@@ -115,7 +115,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceMachineTestInformation__structor_0(&i); }
-    ~InfoObj() { RaceMachineTestInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceMachineTestInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)

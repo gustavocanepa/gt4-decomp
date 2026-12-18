@@ -80,8 +80,8 @@ extern "C" void func_00312318(void *arg0, int arg1) throw();
 extern "C" void func_00314B20(void *a, void *b);
 extern "C" void *func_005CB368(void *str, u32 pos, u32 n1, u32 n2, char c);
 extern "C" u32 func_005F00D0(const void *str, const char *s, u32 pos, u32 n);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct H {
     void *p;
@@ -111,11 +111,11 @@ extern "C" void hString__op_sub(void *self, s32 *out, void **objA, void *a3, voi
         if (out != (s32 *)objA) {
             newVal = *(s32 *)objA;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *out;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *out = newVal;
         }
@@ -127,11 +127,11 @@ extern "C" void hString__op_sub(void *self, s32 *out, void **objA, void *a3, voi
         if (out != &pt->p) {
             newVal = pt->p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *out;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *out = newVal;
         }

@@ -36,8 +36,8 @@ extern "C" void func_0029B9C8(void *, int);
 extern "C" void func_0029BAF8(void *);
 extern "C" void func_0029C9E8(void *, int);
 extern "C" void func_0029CA40(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 extern "C" void MGamePort__get_data(void **arg0) {
     Src *a[4];
@@ -54,9 +54,9 @@ extern "C" void MGamePort__get_data(void **arg0) {
     if (arg0 != (void **)pb) {
         Node *nv = pb[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_0029B9C8(pb, 2);

@@ -24,7 +24,7 @@ struct Node {
 };
 
 extern s32 D_00620178[];
-extern s32 D_0083C5D0;
+extern s32 HSymbol__main_002ECEB0;
 
 extern "C" s32 func_00324FF0(void *arg0);
 extern "C" s32 *HBuiltinModule__Get(s32 *arg0);
@@ -32,8 +32,8 @@ extern "C" void func_003041B8(void *arg0, int arg1);
 extern "C" void func_003069F8(void *arg0, void *arg1, s32 arg2);
 extern "C" void *func_0030D928(void *ret);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *r);
 
@@ -66,17 +66,17 @@ extern "C" void func_002EC530(void *arg0) {
         if ((void *)pslot != (void *)buf0) {
             s32 newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             s32 oldVal = *pslot;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *pslot = newVal;
         }
 
         func_003041B8(buf0, 2);
-        func_003069F8((void *)*pslot, (char *)arg0 + 0x3C, (s32)&D_0083C5D0);
+        func_003069F8((void *)*pslot, (char *)arg0 + 0x3C, (s32)&HSymbol__main_002ECEB0);
 
         func_0030D928(buf0);
 

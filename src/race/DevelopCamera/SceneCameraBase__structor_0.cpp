@@ -4,7 +4,7 @@ extern char D_0067A078[],SceneCameraBase__vtable[];
 extern "C" void func_003FF940(void *,int);
 extern "C" void func_00400720(void *,int);
 extern "C" void func_004009B8(void *,int);
-extern "C" void CameraBase__structor_1(void *,int);
+extern "C" void CameraBase__dtor(void *,int);
 extern "C" void func_005C1628(void *) throw();
 static inline void destroy(Obj *p) {
  if(p) {
@@ -39,6 +39,6 @@ extern "C" void SceneCameraBase__structor_0(char *self,int flags) {
  func_00400720(self+0xbc0,2);
  func_004009B8(self+0xb80,2);
  *(char **)self=SceneCameraBase__vtable;
- CameraBase__structor_1(self,0);
+ CameraBase__dtor(self,0);
  if(flags&1) return func_005C1628(self);
 }

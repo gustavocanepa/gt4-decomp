@@ -22,15 +22,15 @@ extern "C" void func_001740F0(void *arg0, int arg1) throw();
 extern "C" void func_00174148(void *arg0, void *arg1) throw();
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 __dynamic_cast_2(void *a, void *b, s32 c, void *d, void *e, void *f);
 
 static inline void assign(Ref *d, Ref *s) {
     if (d != s) {
         char *q = s->p;
-        if (q) func_003285A8(q);
-        if (d->p) func_003285F8(d->p);
+        if (q) RefCounter__retain(q);
+        if (d->p) RefCounter__release(d->p);
         d->p = q;
     }
 }

@@ -33,8 +33,8 @@ extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void func_005C2630(void *, s32, s32, void *, s32);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
@@ -81,11 +81,11 @@ extern "C" void MUtility__GetMoneyString(s32 *ret, void *argc, s32 args) {
         if (ret != resultPtr) {
             newVal = *resultPtr;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *ret = newVal;
         }

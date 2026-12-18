@@ -8,7 +8,7 @@ struct S {
 };
 
 extern "C" s32 func_0024DB78(S *obj, s32 reader);
-extern "C" void MReaderBase__structor_0(S *obj, s32 arg1);
+extern "C" void MReaderBase__dtor(S *obj, s32 arg1);
 
 extern "C" f32 MfloatReader__structor_5(s32 arg0) {
     s8 buf[0x10];
@@ -21,6 +21,6 @@ extern "C" f32 MfloatReader__structor_5(s32 arg0) {
     func_0024DB78(ps, arg0);
     r = *(f32 *)buf;
     ps->vtbl = MfloatReader__vtable;
-    MReaderBase__structor_0(ps, 0);
+    MReaderBase__dtor(ps, 0);
     return r;
 }

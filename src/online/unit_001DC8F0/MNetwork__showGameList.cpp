@@ -25,10 +25,10 @@ extern "C" void func_002ED5C0(void *, s32);
 extern "C" void func_002ED618(void *, void *);
 extern "C" s32 hArray__size(s32);
 extern "C" Obj **HArray__operator_index(void *, s32);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 
 static inline void str_release(Str *s) {
@@ -65,27 +65,27 @@ static inline void assign(s32 *ret, s32 *h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
 }
 
 static inline void set_bool(s32 *ret, s32 *h, s32 b) {
-    func_002FE278(h, b);
+    adhoc__boxInt(h, b);
     if (ret != h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(h, 2);
+    HInt__dtor(h, 2);
 }
 
 extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **args) {
@@ -100,9 +100,9 @@ extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **arg
     MNetwork__getGameList(ret, ctx, argc, args);
     func_002ED618(arr, ret);
     if (arr[0] == 0) {
-        func_002FE278(r.h, 0);
+        adhoc__boxInt(r.h, 0);
         assign(ret, r.h);
-        func_002FC870(r.h, 2);
+        HInt__dtor(r.h, 2);
         func_002ED5C0(arr, 2);
         return;
     }
@@ -140,8 +140,8 @@ extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **arg
         }
         func_002ED5C0(r.row, 2);
     }
-    func_002FE278(r.h, 1);
+    adhoc__boxInt(r.h, 1);
     assign(ret, r.h);
-    func_002FC870(r.h, 2);
+    HInt__dtor(r.h, 2);
     func_002ED5C0(arr, 2);
 }

@@ -37,7 +37,7 @@ extern "C" void func_004AB040(int);
 extern "C" void func_003C4F38(Self *) throw();
 extern "C" void func_004A3078(int);
 extern "C" void func_004A3230(int);
-extern "C" void func_004A29A8(int);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004A4550(int,int);
 extern "C" void func_003C5AB8(Self *,Buffer *,int);
 extern "C" void func_003C4EF8(Self *) throw();
@@ -83,7 +83,7 @@ extern "C" void func_003C5430(Self *self) {
   func_001056A0(&captureBuffer); func_00105708(&copyBuffer);
   func_004AB040(5); func_003C4F38(self); func_004A3078(0);
   func_001056A0(previousBuffer); func_004A3230(1); func_004AB040(6); func_004AB040(4);
-  func_004A29A8(0); func_004A4550(3,1); func_004A4550(2,1);
+  pglDepthMask(0); func_004A4550(3,1); func_004A4550(2,1);
   func_003C5AB8(self,&captureBuffer,flag); func_003C4EF8(self); func_001079C8(0,0);
   D_0061850C.a.flip(); D_0061850C.b.flip();
   func_003C3F98(self)->c=0;

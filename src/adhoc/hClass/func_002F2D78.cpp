@@ -6,7 +6,7 @@ struct Hold { Obj *p; s32 pad[3]; };
 struct VE { s16 delta; s16 index; void (*fn)(void *, void *, s32, s32); };
 
 static inline bool present(Hold *p) { return p->p != 0; }
-extern char D_0083CE50[];
+extern char HSymbol__special_new_002F3AA0[];
 extern "C" void func_002F2A60(Hold *, void *) throw();
 extern "C" void func_002F2A08(Hold *, s32) throw();
 extern "C" void *func_002F3A48(void *);
@@ -26,7 +26,7 @@ extern "C" void func_002F2D78(void **a0, void *a1_unused, void *a2) {
             Hold u;
             Hold *pu = &u;
             func_0030BB18(pu);
-            func_003069F8(s0, pu, D_0083CE50);
+            func_003069F8(s0, pu, HSymbol__special_new_002F3AA0);
             if (present(pu)) {
                 VE *e = (VE *)(pu->p->vtbl + 0xA8);
                 e->fn((char *)pu->p + e->delta, a0, 0, 0);

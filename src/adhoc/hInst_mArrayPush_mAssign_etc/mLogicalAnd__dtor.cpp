@@ -1,0 +1,19 @@
+#include "types.h"
+
+extern "C" void RefCounter__dtor(void *arg0, s32 arg1);
+extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+
+extern void *hInst__vtable;
+
+struct mLogicalAndDtorLayout {
+    char pad0[0x4];
+    void *unk4;
+};
+
+extern "C" void mLogicalAnd__dtor(struct mLogicalAndDtorLayout *self, s32 deleteFlags) {
+    self->unk4 = &hInst__vtable;
+    RefCounter__dtor(self, 0);
+    if (deleteFlags & 1) {
+        return func_00326798(self, 0xC, 4, "RefCounter");
+    }
+}

@@ -20,12 +20,12 @@ extern "C" void func_00289700(void *);
 extern "C" void func_002F7BC0(void *, void *);
 extern "C" f32 func_002F9158(s32);
 extern "C" void func_0028A968(s32, f32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void HFloat__dtor(void *, s32);
 extern "C" void func_002896A8(void *, s32);
 extern "C" f32 func_0028A938(s32);
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MCrossTransition__get_period(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -43,25 +43,25 @@ extern "C" void MCrossTransition__get_period(s32 *arg0, void *arg1, s32 arg2, ch
         func_002F7BC0(p_s1, arg3);
         v_s0 = buf0[0];
         func_0028A968(v_s0, func_002F9158(*p_s1));
-        func_002F7B68(p_s1, 0x2);
+        HFloat__dtor(p_s1, 0x2);
         func_002896A8(buf0, 0x2);
     } else {
         func_00289700(buf0);
         t1 = func_0028A938(buf0[0]);
         p_s2 = buf2;
-        func_002F9360(p_s2, t1);
+        adhoc__boxFloat(p_s2, t1);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s2, 0x2);
+        HFloat__dtor(p_s2, 0x2);
         func_002896A8(buf0, 0x2);
     }
 }

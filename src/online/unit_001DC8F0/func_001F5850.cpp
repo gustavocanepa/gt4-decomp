@@ -37,8 +37,8 @@ extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
 extern "C" void func_002ED5A8(Handle *, Handle *);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 /* Declared as returning its first argument (other sources of this unit declare it void): the call
  * is then a SET of $v0, so the next `$v0 = &value` reload depends on the call instead of on this
  * call's own `$v0 = &value` reload; that one keeps 2 dependents against 3 for the `$v1 = &text`
@@ -85,7 +85,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 /* Builds the list of table rows as script values: waits until the manager is ready, returns the
@@ -119,9 +119,9 @@ extern "C" Handle *func_001F5850(Handle *ret, void *ctx) {
         Item *it = func_004F4EB8(&D_00645570, i);
         func_002EFBF0(&row);
         Handle *ptmp = &tmp;
-        { void *a = get(&row); func_002FE278(&v, it->i1C); add_int(a, &v, &tmp); }
+        { void *a = get(&row); adhoc__boxInt(&v, it->i1C); add_int(a, &v, &tmp); }
         { void *a = get(&row); construct(&s, it->name); add_str(a, &s, &v2, ptmp); }
-        { void *a = get(&row); func_002FE278(&v3, it->i40); add_int(a, &v3, ptmp); }
+        { void *a = get(&row); adhoc__boxInt(&v3, it->i40); add_int(a, &v3, ptmp); }
         func_002EEEB0(ptmp, get(&list), &row);
         func_00309378(ptmp, 2);
         func_002ED5C0(&row, 2);

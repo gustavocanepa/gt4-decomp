@@ -6,7 +6,7 @@ struct Hdl { char p0[0x4C]; void *p4C; char p50[0x74 - 0x50]; s32 p74; char p78[
 
 extern "C" {
 void FileInstrumentStream__structor_0(void *o);
-void FileInstrumentStream__structor_1(void *o, int flags);
+void FileInstrumentStream__dtor(void *o, int flags);
 struct Hdl *func_004AE1F8(void *ws, const char *path);
 void func_004AEFF0(void *ws);
 void func_004AF0A0(void *ws, int flags);
@@ -37,7 +37,7 @@ extern "C" s32 func_0044D740(const char *arg0, s64 arg1, s32 arg2, s32 arg3)
         func_004AF3E8(h);
         ret = h->p94;
         func_004AF568(h);
-        FileInstrumentStream__structor_1(&o, 2);
+        FileInstrumentStream__dtor(&o, 2);
     }
     func_004AF0A0(ws, 2);
     return ret;

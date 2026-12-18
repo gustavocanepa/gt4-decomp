@@ -11,7 +11,7 @@ struct S {
     char p48[0x18];
     int *table;
 };
-extern "C" void func_00498CA0(void *, int);
+extern "C" void pgluApplyClutPatch(void *, int);
 
 extern "C" void func_004551D0(S *self, int idx)
 {
@@ -33,7 +33,7 @@ extern "C" void func_004551D0(S *self, int idx)
                                 ++col;
                                 void *e = *(void **)(inner + (unsigned)*(void ***)(off + (unsigned)self->grid));
                                 if (e) {
-                                    func_00498CA0(e, idx);
+                                    pgluApplyClutPatch(e, idx);
                                     cols = self->cols;
                                 }
                             } while (col < cols);

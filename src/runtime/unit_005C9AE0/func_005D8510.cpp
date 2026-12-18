@@ -5,8 +5,8 @@
 #include <stl_uninitialized.h>
 extern "C" void func_00309360(void *, const void *);
 extern "C" void func_00309378(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void *HObject__tf() throw();
 extern "C" void *func_00326750(unsigned int, int, const char *);
 extern "C" void func_00326798(void *, int, int, const char *);
@@ -15,7 +15,7 @@ struct HObject {
  HObject(const HObject &o) {func_00309360(this, &o);}
  ~HObject() {func_00309378(this, 2);}
  HObject &operator=(const HObject &o) {
-  if (this != &o) { void *v=o.p; if(v)func_003285A8(v); void *old=p; if(old)func_003285F8(old); p=v; } return *this;
+  if (this != &o) { void *v=o.p; if(v)RefCounter__retain(v); void *old=p; if(old)RefCounter__release(old); p=v; } return *this;
  }
 };
 template<> HObject *__uninitialized_copy_aux(HObject *,HObject *,HObject *,__false_type) __asm__("func_005D8870");

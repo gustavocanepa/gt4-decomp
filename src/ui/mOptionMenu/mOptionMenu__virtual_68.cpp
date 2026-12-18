@@ -38,13 +38,13 @@ extern "C" void func_002F9B08(void *,s32 *);
 extern "C" void func_002F9B38(void *,s32);
 extern "C" s32 func_00231F60(s32,s32);
 extern "C" void mTextFace__virtual_68(void *,s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 static inline void assign(s32 *dst,s32 *src) {
  if (dst!=src) {
   s32 nv=*src;
-  if (nv) func_003285A8(nv);
-  if (*dst) func_003285F8(*dst);
+  if (nv) RefCounter__retain(nv);
+  if (*dst) RefCounter__release(*dst);
   *dst=nv;
  }
 }

@@ -21,7 +21,7 @@ extern "C" void func_003EFEA8(Tmp *);
 extern "C" void func_00454C58(s32, s32, float);
 extern "C" void pglPushAttrib(s32);
 extern "C" void func_004A5688(void);
-extern "C" void func_004AA4A0(void);
+extern "C" void pglFlushCache(void);
 extern "C" void func_00105250(Buf *);
 extern "C" void func_00105280(Buf *, s32);
 extern "C" void func_003E1FF0(Obj *, Buf *);
@@ -56,7 +56,7 @@ extern "C" void func_003E0E38(Obj *self, s32 a1, s32 a2, Data *data) {
         pglPushAttrib(0x8C7);
         func_00105250(&buf);
         func_003E1FF0(self, &buf);
-        func_004AA4A0();
+        pglFlushCache();
         if (D_00622F4C->f3A360 == 0) func_003E0FF8(self, &buf);
         else func_003E13E8(self, &buf);
         func_00105280(&buf, 2);

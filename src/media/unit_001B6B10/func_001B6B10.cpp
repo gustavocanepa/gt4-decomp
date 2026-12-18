@@ -77,8 +77,8 @@ extern char D_00693658[];
 extern char D_00693668[];
 extern char D_00693678[];
 extern char D_00693680[];
-extern char D_00827180[];
-extern char D_00827178[];
+extern char HSymbol__special_new_001B8378[];
+extern char HSymbol__special_init_001B8378[];
 extern "C" void MEyetoy__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MEyetoy__initialize(void);
@@ -142,8 +142,8 @@ extern "C" void func_001B6B10(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00827180, MEyetoy__script_new);
-    func_00306780(cls, D_00827178, adhoc__emptyInitializer);
+    func_00306780(cls, HSymbol__special_new_001B8378, MEyetoy__script_new);
+    func_00306780(cls, HSymbol__special_init_001B8378, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_006934D0;

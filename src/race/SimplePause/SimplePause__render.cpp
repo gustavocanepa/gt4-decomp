@@ -26,14 +26,14 @@ extern "C" void func_00490290(void *, const char *);
 extern "C" void func_00490700(void *, s32, s32, s32, s32);
 extern "C" void func_004909E0(void *, const char *);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, float);
+extern "C" void pglBlendFunc(s32, float);
 extern "C" void func_004A6140(s32, s32, s32, s32);
 extern "C" void func_004AA168(u32);
 
 extern "C" void SimplePause__render(void *arg0, Arg *arg1) {
     func_004AA168(0x80000000);
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     s32 s1 = arg1->f8;
     s32 v = func_00105818(arg1);
     func_004A6140(0, v * 0x1B6 / 0x1E0, s1, v);

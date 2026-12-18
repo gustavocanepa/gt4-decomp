@@ -33,12 +33,12 @@ struct VEntry {
 
 extern Rep D_00659FA8;
 extern char D_0069D710[];
-extern char D_0083CE50[];
-extern char D_0083CE48[];
-extern char D_0083CDC8[];
-extern char D_0083CD40[];
-extern char D_0083CEE8[];
-extern char D_0083CD60[];
+extern char HSymbol__special_new_002F3AA0[];
+extern char HSymbol__special_init_002F3AA0[];
+extern char HSymbol__OP_EQ_002F3AA0[];
+extern char HSymbol__OP_NE_002F3AA0[];
+extern char HSymbol__new_002F3AA0[];
+extern char HSymbol__OP_CALL_002F3AA0[];
 
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
@@ -82,10 +82,10 @@ extern "C" void func_002F3188(Obj *cls) {
     void (*cb)(void);
     cb = func_002F2ED8;
     func_002F3A30(cls, hModule__GetClassID());
-    func_00306780(cls, D_0083CE50, func_002F3008);
-    func_002F36E0(cls, D_0083CE48, func_002F30A0);
-    func_002F36E0(cls, D_0083CDC8, func_002F2BE8);
-    func_002F36E0(cls, D_0083CD40, func_002F2CB0);
-    func_002F36E0(cls, D_0083CEE8, cb);
-    func_002F36E0(cls, D_0083CD60, cb);
+    func_00306780(cls, HSymbol__special_new_002F3AA0, func_002F3008);
+    func_002F36E0(cls, HSymbol__special_init_002F3AA0, func_002F30A0);
+    func_002F36E0(cls, HSymbol__OP_EQ_002F3AA0, func_002F2BE8);
+    func_002F36E0(cls, HSymbol__OP_NE_002F3AA0, func_002F2CB0);
+    func_002F36E0(cls, HSymbol__new_002F3AA0, cb);
+    func_002F36E0(cls, HSymbol__OP_CALL_002F3AA0, cb);
 }

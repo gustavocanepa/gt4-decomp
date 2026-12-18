@@ -6,8 +6,8 @@ extern "C" void func_00319268(void *arg0);
 extern "C" s32 hThread__execCode(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void func_00318538(void *arg0, int arg1);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 /* Layout backed by config/class_layout.json (size 0x10):
  *   0x00: ref_count
@@ -35,11 +35,11 @@ extern "C" void hScriptMethod__call_const(hScriptMethodLayout *arg0, s32 *arg1, 
     if (arg1 != p_s5) {
         newVal = *p_s5;
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *arg1;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *arg1 = newVal;
     }

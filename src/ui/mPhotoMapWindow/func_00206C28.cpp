@@ -6,7 +6,7 @@ extern "C" void func_005769F0(void *);
 extern "C" void func_00576A28(void *);
 extern "C" unsigned char *func_00305548(unsigned char *);
 extern "C" int func_00306130(S *,int);
-extern "C" void func_003285F8(N *);
+extern "C" void RefCounter__release(N *);
 extern "C" void func_00206C28(S *self,int first,N *last) {
  if (first) {
   func_005769F0(D_0082AA00);
@@ -28,7 +28,7 @@ extern "C" void func_00206C28(S *self,int first,N *last) {
    last->prev=0;
    last->next=0;
    func_00306130(self,(int)func_00305548((unsigned char *)last));
-   func_003285F8(last);
+   RefCounter__release(last);
    last=next;
   }
  }

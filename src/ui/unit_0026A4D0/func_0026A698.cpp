@@ -20,8 +20,8 @@ extern "C" void func_005DEEF8(void *ret, void *mid, void *a2, void *a3);
 extern "C" void func_0028BC08(void *a, s32 n);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void func_0026A698(char *arg0, s32 *arg1, s32 *arg2) {
     s32 sp0[4];   /* sp+0x00: out of func_005DEE78, later the out of func_005DEEF8 */
@@ -79,11 +79,11 @@ extern "C" void func_0026A698(char *arg0, s32 *arg1, s32 *arg2) {
     if (dst != (char *)arg2) {
         s32 newVal = arg2[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         s32 oldVal = *(s32 *)dst;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *(s32 *)dst = newVal;
     }

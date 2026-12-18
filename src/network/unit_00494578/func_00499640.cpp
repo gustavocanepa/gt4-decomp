@@ -5,12 +5,12 @@ extern "C" int func_004A0F08(int);
 extern "C" int func_004A0F38(int);
 extern "C" int func_004A0F68(int);
 extern "C" int func_004A1140(int, void *, int);
-extern "C" void func_004A20C8();
+extern "C" void pglFinish();
 extern "C" int func_004A4CA8(void *, void *, int, int, unsigned short, unsigned short);
 extern "C" void func_005ADF20(int);
 extern "C" void func_00499640(Obj *self) {
     char buf[0x60];
-    func_004A20C8();
+    pglFinish();
     for (int i = 0; i < self->count; i++) {
         Entry *e = &self->entries[i];
         int n = func_004A4CA8(buf, &e->desc, 0, 0, e->x, e->y);

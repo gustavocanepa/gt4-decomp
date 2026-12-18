@@ -31,19 +31,19 @@ extern "C" s32 func_00174148(void *, void *);
 extern "C" void func_0017D268(void *, int);
 extern "C" void func_0017D2C0(void *);
 extern "C" s32 func_001D13A0(s32, s32);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" s32 __dynamic_cast_2(void *, void *, int, void *, void *, void *);
 
 static inline void store(void **out, Inner **r) {
     if (out != (void **)r) {
         void *nv = r[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*out != 0)
-            func_003285F8(*out);
+            RefCounter__release(*out);
         *out = nv;
     }
 }
@@ -63,16 +63,16 @@ extern "C" void MMemoryCardPlayList__search(void **out, int unused, int count, v
         s32 cast = b ? __dynamic_cast_2(b->vt->fn, D_005D15A8, 0, (char *)b + b->vt->delta, D_005D1260, b) : 0;
         s32 res = func_001D13A0(v, cast);
         Inner **pr = r;
-        func_002FE278(pr, res);
+        adhoc__boxInt(pr, res);
         store(out, pr);
-        func_002FC870(pr, 2);
+        HInt__dtor(pr, 2);
         func_001740F0(ph, 2);
     } else {
         Inner *r[4];
         Inner **pr = r;
-        func_002FE278(pr, -1);
+        adhoc__boxInt(pr, -1);
         store(out, pr);
-        func_002FC870(pr, 2);
+        HInt__dtor(pr, 2);
     }
     func_0017D268(a, 2);
 }

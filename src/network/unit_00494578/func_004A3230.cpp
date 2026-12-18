@@ -15,14 +15,14 @@ struct ClearState {
     char secondaryRectangle[0x14];
     char rectangle[0x14];
 };
-extern "C" void func_0049FE28();
+extern "C" void pglFlush();
 extern "C" void func_004A3910(ClearState *);
 extern "C" void func_004A3308(ClearState *);
 extern "C" void func_004A30B0(ClearState *, u64, int, int, const void *);
 extern "C" void func_004A3230(int buffers) {
     ClearState *state = (ClearState *)spr_base();
     if (buffers) {
-        func_0049FE28();
+        pglFlush();
         if (buffers & 3) {
             u64 test = 0x32001;
             int depth = (int)(state->depth * state->depthScale);

@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(void *arg0);
-extern "C" void func_003285F8(void *arg0);
+extern "C" void RefCounter__retain(void *arg0);
+extern "C" void RefCounter__release(void *arg0);
 
 extern "C" void func_002F02E8(s32 arg0, u32 arg1) {
     s32 temp_s4;
@@ -32,11 +32,11 @@ extern "C" void func_002F02E8(s32 arg0, u32 arg1) {
                     if (var_s1 != var_s2) {
                         temp_s0 = *(s32 *)var_s2;
                         if (temp_s0 != 0) {
-                            func_003285A8((void *)temp_s0);
+                            RefCounter__retain((void *)temp_s0);
                         }
                         temp_v0_2 = *(s32 *)var_s1;
                         if (temp_v0_2 != 0) {
-                            func_003285F8((void *)temp_v0_2);
+                            RefCounter__release((void *)temp_v0_2);
                         }
                         *(s32 *)var_s1 = temp_s0;
                     }

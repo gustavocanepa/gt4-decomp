@@ -4,8 +4,8 @@
 #include "stl/stl_construct.h"
 #include "stl/stl_uninitialized.h"
 struct RefObject;
-extern "C" void func_003285A8(RefObject*),func_003285F8(RefObject*);
-struct Handle{RefObject*p;Handle(const Handle&) __asm__("func_0021B328");~Handle() __asm__("func_0021B340");Handle&operator=(const Handle&other){if(this!=&other){RefObject*next=other.p;if(next)func_003285A8(next);if(p)func_003285F8(p);p=next;}return *this;}};
+extern "C" void RefCounter__retain(RefObject*),RefCounter__release(RefObject*);
+struct Handle{RefObject*p;Handle(const Handle&) __asm__("func_0021B328");~Handle() __asm__("func_0021B340");Handle&operator=(const Handle&other){if(this!=&other){RefObject*next=other.p;if(next)RefCounter__retain(next);if(p)RefCounter__release(p);p=next;}return *this;}};
 struct Value { Handle h; int a,b,c; float f; };
 struct TypeInfo{const char*name;};
 extern "C" TypeInfo*func_005CA378();

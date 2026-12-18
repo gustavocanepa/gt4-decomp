@@ -64,7 +64,7 @@ extern char D_00692D20[];
 extern char D_00692D30[];
 extern char D_00692D40[];
 extern char D_00692D58[];
-extern char D_00825F80[];
+extern char HSymbol__special_new_001A9930[];
 extern "C" void MRunViewer__script_new(void);
 extern "C" void MRunViewer__getEntryCarCode(void);
 extern "C" void MRunViewer__setEntryCarCode(void);
@@ -114,7 +114,7 @@ extern "C" void func_001A8B98(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00825F80, MRunViewer__script_new);
+    func_00306780(cls, HSymbol__special_new_001A9930, MRunViewer__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00692C20;

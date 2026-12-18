@@ -12,19 +12,19 @@ extern "C" void func_0015F388(void *,int) throw();
 extern "C" void func_002EFC48(void *,int);
 extern "C" s32 *HArray__operator_index(void *,int);
 extern "C" void func_002ED5C0(void *,int);
-extern "C" void func_002FC870(void *,int);
-extern "C" void func_002FE278(void *,s32);
+extern "C" void HInt__dtor(void *,int);
+extern "C" void adhoc__boxInt(void *,s32);
 extern "C" void func_00312318(void *,int);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *,int,int,const char *,int);
 extern "C" Name *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
 static inline void assign(s32 *dst,s32 *src) {
-    if(dst!=src) { s32 n=*src; if(n) func_003285A8(n); s32 o=*dst; if(o) func_003285F8(o); *dst=n; }
+    if(dst!=src) { s32 n=*src; if(n) RefCounter__retain(n); s32 o=*dst; if(o) RefCounter__release(o); *dst=n; }
 }
 static inline void release(Str *s) {
     Rep *q=(Rep *)(s->p-16);
@@ -56,9 +56,9 @@ extern "C" void MGame__getEntryCarCode(s32 *out,void *object,int argCount,Obj **
         func_00312318(source,2);
         release(codeStrPtr);
         slot=HArray__operator_index(array,1);
-        func_002FE278(source,*(s32 *)(entryHeader+0x48));
+        adhoc__boxInt(source,*(s32 *)(entryHeader+0x48));
         assign(slot,(s32 *)source);
-        func_002FC870(source,2);
+        HInt__dtor(source,2);
         assign(out,array);
         func_002ED5C0(array,2);
     }

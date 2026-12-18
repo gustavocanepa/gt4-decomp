@@ -4,8 +4,8 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00227128(s32 *, s32);              /* extern */
-s32 func_003285A8(s32);                         /* extern */
-s32 func_003285F8(s32);                         /* extern */
+s32 RefCounter__retain(s32);                         /* extern */
+s32 RefCounter__release(s32);                         /* extern */
 
 struct func_005EAA38_arg0 {
     char pad0[0xBC];
@@ -19,11 +19,11 @@ void func_005EAA38(void *arg0, s32 *arg1) {
     if ((arg0 + 0xBC) != arg1) {
         temp_s0 = *arg1;
         if (temp_s0 != 0) {
-            func_003285A8(temp_s0);
+            RefCounter__retain(temp_s0);
         }
         temp_v0 = ((struct func_005EAA38_arg0 *)arg0)->unkBC;
         if (temp_v0 != 0) {
-            func_003285F8(temp_v0);
+            RefCounter__release(temp_v0);
         }
         ((struct func_005EAA38_arg0 *)arg0)->unkBC = temp_s0;
     }

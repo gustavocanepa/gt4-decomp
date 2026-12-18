@@ -8,15 +8,15 @@ struct Entry { short delta,idx; int (*fn)(void *); };
 extern Rep D_00659FA8;
 extern "C" void func_00312318(void *,int);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00326798(void *,int,int,const char *);
 extern "C" Heap *func_005C11A8();
 extern "C" char *func_005C2560(Rep *);
 extern "C" Str *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
 extern "C" int func_0057F260(const char *) throw();
 static inline void assign(H *d,H *s) {
- if(d!=s) { void *v=s->p; if(v)func_003285A8(v); if(d->p)func_003285F8(d->p); d->p=v; }
+ if(d!=s) { void *v=s->p; if(v)RefCounter__retain(v); if(d->p)RefCounter__release(d->p); d->p=v; }
 }
 static inline void init(Str *s,const char *text) {
  Rep *r=&D_00659FA8; char *q;
@@ -33,8 +33,8 @@ extern "C" int func_00460C18(int,const char **,const char **,const char **);
 extern "C" void func_002EEEB0(H *,void *,H *);
 extern "C" void func_00309378(H *,int);
 extern "C" void func_003122E8(H *,int *);
-extern "C" void func_002FE278(H *,int);
-extern "C" void func_002FC870(H *,int);
+extern "C" void adhoc__boxInt(H *,int);
+extern "C" void HInt__dtor(H *,int);
 extern "C" void func_002ED5C0(H *,int);
 extern "C" void MGame__getAllMusicList(H *out) {
  H list;
@@ -75,7 +75,7 @@ extern "C" void MGame__getAllMusicList(H *out) {
    } else {
     H *pr=&res; void *p=r->p; z3=0; func_003122E8(&value,&z3); func_002EEEB0(pr,p,&value); func_00309378(pr,2); func_00312318(&value,2);
    }
-   H *pr=&res; void *p=r->p; func_002FE278(&value,i); func_002EEEB0(pr,p,&value); func_00309378(&res,2); func_002FC870(&value,2);
+   H *pr=&res; void *p=r->p; adhoc__boxInt(&value,i); func_002EEEB0(pr,p,&value); func_00309378(&res,2); HInt__dtor(&value,2);
    func_002EEEB0(&res,list.p,r); func_00309378(&res,2); func_002ED5C0(r,2);
   }
  }

@@ -56,8 +56,8 @@ extern char D_00692688[];
 extern char D_00692698[];
 extern char D_006926A8[];
 extern char D_006926B8[];
-extern char D_00825440[];
-extern char D_00825438[];
+extern char HSymbol__special_new_0019DC90[];
+extern char HSymbol__special_init_0019DC90[];
 extern "C" void MPlayerStats__script_new(void);
 extern "C" void MPlayerStats__script_init(void);
 extern "C" void MPlayerStats__unpack(void);
@@ -105,8 +105,8 @@ extern "C" void func_0019D350(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00825440, MPlayerStats__script_new);
-    func_002F36E0(cls, D_00825438, MPlayerStats__script_init);
+    func_00306780(cls, HSymbol__special_new_0019DC90, MPlayerStats__script_new);
+    func_002F36E0(cls, HSymbol__special_init_0019DC90, MPlayerStats__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_00692660;

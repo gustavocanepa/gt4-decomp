@@ -4,8 +4,8 @@ struct RefCounter;
 
 extern "C" void func_0030BB18(void *a0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 struct VObj { char pad0[4]; char *vtbl; };
 struct ObjH { char pad0[4]; VObj *handler; };
@@ -42,11 +42,11 @@ extern "C" s32 IfScriptEvent__filter(ObjH *self, Value *arg1) {
         if (args != arg1) {
             newVal = arg1->p;
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = args[0].p;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             args[0].p = newVal;
         }

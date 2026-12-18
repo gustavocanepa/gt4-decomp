@@ -17,8 +17,8 @@ void func_003FCE70(void *);
 void func_003FCEA8(void *,void *,void *,float);
 float func_003FE358(void *,void *,int *);
 int func_003FE7B0(void *,void *,void *,void *,int *,float);
-void func_004A0690();
-void func_004A06F0();
+void pglLock();
+void pglUnlock();
 void func_004A53F8();
 void func_004A5400();
 void func_004A7454();
@@ -105,9 +105,9 @@ extern "C" int func_00382708(Obj *self, void *car) {
  float nx=-pos.X(),ny=-pos.Y(),nz=-*pz;
  self->angles.heading=rot.heading; self->angles.pitch=*ry; self->angles.roll=*rz;
  self->trans.X()=nx; self->trans.Y()=ny; self->trans.Z()=nz;
- func_004A0690();func_004A53F8();func_004A7454();
+ pglLock();func_004A53F8();func_004A7454();
  func_004A79D8(*rz);func_004A7988(*ry);func_004A79B0(rot.heading);
  func_004A7844(-pos.X(),-pos.Y(),-*pz);
- func_004A7550((char*)self+0x100);func_004A5400();func_004A06F0();
+ func_004A7550((char*)self+0x100);func_004A5400();pglUnlock();
  return ok;
 }

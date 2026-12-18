@@ -10,8 +10,8 @@ extern "C" float func_00344858(void *, float);
 extern "C" float func_00344888(void *, float);
 extern "C" float func_003448B8(void *, float);
 extern "C" float func_004575F8(void *, float *, float *);
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
@@ -28,7 +28,7 @@ extern "C" float func_003FD260(Obj *o, void *a)
     float w[4];
     void *s = o->m18;
     float r;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     func_004A7698(a);
@@ -47,6 +47,6 @@ extern "C" float func_003FD260(Obj *o, void *a)
         r = -w[2];
     }
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     return r;
 }

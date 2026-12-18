@@ -12,10 +12,10 @@ extern "C" void func_001DC5F8(void *, int);
 extern "C" void func_001DC650(void *, s32);
 extern "C" s32 func_001F2A28(char *, int, int, int, int, int, int);
 extern "C" int func_005A5AD8(const char *, const char *, ...);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 struct VE18 { s16 delta; s16 index; void (*fn)(void *, void *); };
 struct VEntry58 { s16 delta; s16 index; s32 (*fn)(void *); };
@@ -29,18 +29,18 @@ struct Obj {
 struct Obj2 { char *p; char pad[0xC]; char *get() { return p; } };
 
 static inline void set_bool(s32 *ret, s32 *h, s32 b) {
-    func_002FE278(h, b);
+    adhoc__boxInt(h, b);
     if (ret != h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(h, 2);
+    HInt__dtor(h, 2);
 }
 struct SS { char *p; char pad[0xC];
     const char *c_str() {

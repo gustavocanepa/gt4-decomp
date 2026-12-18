@@ -18,11 +18,11 @@ extern "C" Heap *func_005C11A8();
 extern "C" void func_00326798(void *,u32,u32,const char *);
 extern "C" int MfloatReader__structor_6(void *,void *);
 extern "C" int func_0020FD38(void *,String *,void *);
-extern "C" void MReaderBase__structor_0(void *,int);
+extern "C" void MReaderBase__dtor(void *,int);
 extern "C" String *func_0020FE28(String *,void *,String *);
 extern "C" void func_002A35F8(void *,String *);
 extern "C" int MVectorReader__structor_0(void *,void *);
-extern "C" void MVectorReader__structor_1(void *,int);
+extern "C" void MVectorReader__dtor(void *,int);
 extern "C" void func_002A39F0(void *,int,int);
 extern "C" void func_002A3A30(void *,int,int);
 extern "C" void func_00575DA0(void *) throw();
@@ -79,33 +79,33 @@ extern "C" int MboolReader__structor_11(Face *self, void *reader) {
 
  int result1;
  { construct(&f.a.s,D_0069B770); Cb *cb=&f.b.cb; cb->vtbl=MstringReader__vtable; cb->p=&f.path.s;
- result1=func_0020FD38(reader,&f.a.s,cb); cb->vtbl=MstringReader__vtable; MReaderBase__structor_0(cb,0); destroy(&f.a.s); }
+ result1=func_0020FD38(reader,&f.a.s,cb); cb->vtbl=MstringReader__vtable; MReaderBase__dtor(cb,0); destroy(&f.a.s); }
  if(result1) { String *p=&f.c.s; func_0020FE28(p,reader,&f.path.s); func_002A35F8(self,p); destroy(p); destroy(&f.path.s); return 1; }
  int result2;
  { construct(&f.a.s,D_0069B790); Cb *cb=&f.d.cb; cb->vtbl=MboolReader__vtable; cb->p=&f.flag.n;
- result2=func_0020FD38(reader,&f.a.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&f.a.s); }
+ result2=func_0020FD38(reader,&f.a.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&f.a.s); }
  if(result2) { setflag(self,f.flag.n!=0,0); destroy(&f.path.s); return 1; }
  int result3;
  { construct(&f.d.s,D_0069B798); Cb *cb=&f.a.cb; cb->vtbl=MboolReader__vtable; cb->p=&f.flag.n;
- result3=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&f.d.s); }
+ result3=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&f.d.s); }
  if(result3) { setflag(self,f.flag.n!=0,1); destroy(&f.path.s); return 1; }
  int result4;
  { construct(&f.d.s,D_0069B7A8); Cb *cb=&f.a.cb; cb->vtbl=MboolReader__vtable; cb->p=&f.flag.n;
- result4=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&f.d.s); }
+ result4=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&f.d.s); }
  if(result4) { setflag(self,f.flag.n!=0,2); destroy(&f.path.s); return 1; }
  Vec *v=&f.a.vec; v->start=0; v->finish=0; v->end=0;
  int result5;
  { construct(&f.d.s,D_0069B7F0); Cb *cb=&f.e.cb; cb->vtbl=D_0066CC48; cb->p=v;
- result5=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=D_0066CC48; MReaderBase__structor_0(cb,0); destroy(&f.d.s); }
+ result5=func_0020FD38(reader,&f.d.s,cb); cb->vtbl=D_0066CC48; MReaderBase__dtor(cb,0); destroy(&f.d.s); }
  if(result5) { assign_vec(&self->uv[0],f.a.vec.start[0].a[0],f.a.vec.start[0].a[1]); assign_vec(&self->uv[1],f.a.vec.start[1].a[0],f.a.vec.start[1].a[1]); assign_vec(&self->uv[2],f.a.vec.start[2].a[0],f.a.vec.start[2].a[1]); assign_vec(&self->uv[3],f.a.vec.start[3].a[0],f.a.vec.start[3].a[1]); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 
  int result6;
  { construct(&f.f.s,D_0069B800); Cb *cb=&f.g.cb; MVectorReader__structor_0(cb,&f.d.v);
- result6=func_0020FD38(reader,&f.f.s,cb); MVectorReader__structor_1(cb,2); destroy(&f.f.s); }
+ result6=func_0020FD38(reader,&f.f.s,cb); MVectorReader__dtor(cb,2); destroy(&f.f.s); }
  if(result6) { func_002A39F0(self,(int)get_x(&f.d.v),(int)get_y(&f.d.v)); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 
  int result7;
  { construct(&f.h.s,D_0069B810); Cb *cb=&f.i.cb; MVectorReader__structor_0(cb,&f.f.v);
- result7=func_0020FD38(reader,&f.h.s,cb); MVectorReader__structor_1(cb,2); destroy(&f.h.s); }
+ result7=func_0020FD38(reader,&f.h.s,cb); MVectorReader__dtor(cb,2); destroy(&f.h.s); }
  if(result7) { func_002A3A30(self,(int)get_x(&f.f.v),(int)get_y(&f.f.v)); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 destroy_vec(&f.a.vec); destroy(&f.path.s); return 0; }

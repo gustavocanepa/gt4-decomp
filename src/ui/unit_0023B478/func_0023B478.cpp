@@ -8,7 +8,7 @@ extern "C" char D_005DBF48[];
 extern "C" char D_00698C90[];
 extern "C" void *func_00326750(unsigned int, int, const char *);
 extern "C" void mShell__structor_0(void *) throw();
-extern "C" void func_003285A8(void *);
+extern "C" void RefCounter__retain(void *);
 extern "C" void func_002ECDE0(void *);
 extern "C" void func_002EAB90(void *, s32, void *);
 extern "C" void func_002EA590(void *, int);
@@ -23,7 +23,7 @@ extern "C" void func_0023B478(void *arg0) {
         void *p = func_00326750(0x14, 4, D_00698C90);
         mShell__structor_0(p);
         *gp = (Obj *)p;
-        func_003285A8(p);
+        RefCounter__retain(p);
         func_002ECDE0(sp);
         Obj *g = *gp;
         void *h = sp[0];

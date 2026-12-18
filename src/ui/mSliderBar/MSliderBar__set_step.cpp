@@ -1,7 +1,7 @@
 extern "C" void func_002DD698(void *);
 extern "C" void func_002DD640(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" int func_002FE250(int);
 
 struct Target {
@@ -28,6 +28,6 @@ extern "C" void MSliderBar__set_step(void *arg0, void *arg1, int count, void *na
     Target *t = a.p;
     func_002FC8C8(&b, name);
     t->value = func_002FE250(get(&b));
-    func_002FC870(&b, 2);
+    HInt__dtor(&b, 2);
     func_002DD640(&a, 2);
 }

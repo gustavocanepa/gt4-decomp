@@ -40,8 +40,8 @@ extern char D_00693040[];
 
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" f32 func_00472940(s32 *p, f32 x);
 extern "C" char *func_00472680(s32 *p);
 extern "C" void func_00490A40(void *a, void *b, const char *fmt, ...);
@@ -101,10 +101,10 @@ extern "C" void MUnit__GetVelocityString(void **out, s32 argCount, void **args) 
                 if ((void *)out != (void *)resultPtr) {
                     void *p = resultPtr->p;
                     if (p != 0) {
-                        func_003285A8(p);
+                        RefCounter__retain(p);
                     }
                     if (*out != 0) {
-                        func_003285F8(*out);
+                        RefCounter__release(*out);
                     }
                     *out = p;
                 }

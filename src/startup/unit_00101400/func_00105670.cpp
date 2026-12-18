@@ -7,8 +7,8 @@ struct Obj {
     s32 unkC;
 };
 
-extern "C" void func_004A2410(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void pglAccumBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern "C" void func_00105670(Obj *arg0) {
-    func_004A2410(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC);
+    pglAccumBuffer(arg0->unk0, arg0->unk4, arg0->unk8, arg0->unkC);
 }

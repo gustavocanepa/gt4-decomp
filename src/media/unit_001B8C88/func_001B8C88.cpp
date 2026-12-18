@@ -3,8 +3,8 @@
 extern "C" int func_001B9BB8(void *arg0, s32 *arg1);
 extern "C" void func_001B9BE8(void *arg0, s32 arg1);
 extern "C" void func_001B9C40(void *arg0, s32 *arg1);
-extern "C" void func_003285A8(s32 obj);
-extern "C" void func_003285F8(s32 obj);
+extern "C" void RefCounter__retain(s32 obj);
+extern "C" void RefCounter__release(s32 obj);
 
 extern "C" void func_001B8C88(void *arg0, s32 *arg1)
 {
@@ -21,10 +21,10 @@ extern "C" void func_001B8C88(void *arg0, s32 *arg1)
     if (ret != buf) {
         s32 obj = buf[0];
         if (obj != 0)
-            func_003285A8(obj);
+            RefCounter__retain(obj);
         s32 old = *ret;
         if (old != 0)
-            func_003285F8(old);
+            RefCounter__release(old);
         *ret = obj;
     }
     func_001B9BE8(buf, 2);

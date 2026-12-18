@@ -23,7 +23,7 @@ extern char D_0069D598[];
 extern "C" char *func_005C2560(Rep *);
 extern "C" s32 hArray__size(s32 arg0) throw();
 extern "C" s32 func_002EFFD0(s32 arg0, char *arg1, s32 arg2, s32 arg3);
-extern "C" void func_002FE278(s32 arg0, void *arg1);
+extern "C" void adhoc__boxInt(s32 arg0, void *arg1);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" struct S00659988 *func_005C11A8(void);
 
@@ -60,7 +60,7 @@ extern "C" s32 func_002EFED8(s32 arg0, s32 arg1, char **arg2) {
         *(*arg2 + temp_v1) = 0;
         var_a1_2 = *arg2;
     }
-    func_002FE278(arg0, (void *)(func_002EFFD0(arg1, var_a1_2, 0, temp_a3)));
+    adhoc__boxInt(arg0, (void *)(func_002EFFD0(arg1, var_a1_2, 0, temp_a3)));
     str_release(&sp);
     return arg0;
 }

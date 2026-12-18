@@ -67,7 +67,7 @@ extern char D_0068EDE0[];
 extern char D_0068EDF0[];
 extern char D_0068EE00[];
 extern char D_0068EE08[];
-extern char D_008224F8[];
+extern char HSymbol__special_new_0013B5F8[];
 extern "C" void MCarFace__script_new(void);
 extern "C" void MCarFace__getImagePath(void);
 extern "C" void MCarFace__setImagePath(void);
@@ -125,7 +125,7 @@ extern "C" void mCarFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_008224F8, MCarFace__script_new);
+    func_00306780(cls, HSymbol__special_new_0013B5F8, MCarFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0068ECE0;

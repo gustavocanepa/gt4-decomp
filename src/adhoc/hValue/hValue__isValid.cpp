@@ -5,8 +5,8 @@ struct Obj {
     s32 unk8;
 };
 
-extern s32 D_008414C0;
+extern s32 HSymbol__nil_00323D60;
 
 extern "C" s32 hValue__isValid(Obj *arg0) {
-    return arg0->unk8 != D_008414C0;
+    return arg0->unk8 != HSymbol__nil_00323D60;
 }

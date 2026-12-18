@@ -13,11 +13,11 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *, s32) throw();
 extern "C" void func_001DC650(void *, s32) throw();
 extern "C" s32 func_001F7648(s32, const char *);
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 extern "C" S00659988 *func_005C11A8(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
@@ -45,17 +45,17 @@ extern "C" void MNetwork__sayGame(s32 *dst, s32 a1, s32 n, Obj **pobj) {
         release(&fr.s);
         Str *ps = &fr.s;
         s32 v = func_001F7648(fr.h[0], c);
-        func_002FE278(ps, v != 0);
+        adhoc__boxInt(ps, v != 0);
         if (dst != (s32 *)ps) {
             s32 x = *(s32 *)ps;
             if (x != 0)
-                func_003285A8((RefCounter *)x);
+                RefCounter__retain((RefCounter *)x);
             s32 old = *dst;
             if (old != 0)
-                func_003285F8((RefCounter *)old);
+                RefCounter__release((RefCounter *)old);
             *dst = x;
         }
-        func_002FC870(ps, 2);
+        HInt__dtor(ps, 2);
         func_001DC5F8(fr.h, 2);
     }
 }

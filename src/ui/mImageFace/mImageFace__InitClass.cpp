@@ -58,7 +58,7 @@ extern char D_0069B7B0[];
 extern char D_0069B7C0[];
 extern char D_0069B7D0[];
 extern char D_0069B7E0[];
-extern char D_00836C30[];
+extern char HSymbol__special_new_002A3A58[];
 extern "C" void MImageFace__script_new(void);
 extern "C" void MImageFace__getImagePath(void);
 extern "C" void MImageFace__setImagePath(void);
@@ -103,7 +103,7 @@ extern "C" void mImageFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mColorFace__GetClassID());
-    func_00306780(cls, D_00836C30, MImageFace__script_new);
+    func_00306780(cls, HSymbol__special_new_002A3A58, MImageFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069B740;

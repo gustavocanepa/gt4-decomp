@@ -6,7 +6,7 @@ struct S {
     s32 fA4; s32 fA8; s32 fAC; s32 fB0; void *fB4;
 };
 extern "C" void func_001FDE68(S *, s32) throw();
-extern "C" s32 func_004A7C60(void);
+extern "C" s32 pglGetField(void);
 extern "C" s32 func_0054EDA0(void *);
 extern "C" s32 func_0054EF30(void *);
 extern "C" s32 func_0054EF70(void *);
@@ -15,7 +15,7 @@ extern "C" void func_0054F5E0(long long, long long);
 
 extern "C" void func_001FE018(S *self) {
     if (self->fB4 != 0 && self->fAC == 0) {
-        if (func_004A7C60() == 3) {
+        if (pglGetField() == 3) {
             if (func_0054EF30(self->fB4) >= 2) func_0054EFB0(self->fB4);
             long long s1 = self->fA4;
             s32 v = func_0054EF70(self->fB4);

@@ -10,10 +10,10 @@ struct Host { char pad[4]; char *vtbl; };
 
 extern "C" void func_00291880(void *, int) throw();
 extern "C" s32 func_002918D8(void *, void *) throw();
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MFlashFace__get_repeat(s32 *arg0, void *arg1, s32 arg2, Host **arg3) {
     s32 buf[4];
@@ -31,15 +31,15 @@ extern "C" void MFlashFace__get_repeat(s32 *arg0, void *arg1, s32 arg2, Host **a
     s32 *t = tmp;
     func_002918D8(t, arg1);
     Obj *q = (Obj *)t[0];
-    func_002FE278(buf, (q->b4 >> 6) & 1);
+    adhoc__boxInt(buf, (q->b4 >> 6) & 1);
     if (arg0 != buf) {
         s32 nv = buf[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
-    func_002FC870(buf, 2);
+    HInt__dtor(buf, 2);
     func_00291880(t, 2);
 }

@@ -2,15 +2,15 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-void func_00328660(s32);
-void func_003286B8(s32);
+void RefCounter__retainWeak(s32);
+void RefCounter__releaseWeak(s32);
 void func_00305678(s8 *arg0, s32 arg1) {
     s32 *h = (s32 *)(arg0 + 0x14);
     if (arg1 != 0) {
-        func_00328660(arg1);
+        RefCounter__retainWeak(arg1);
     }
     if (*h != 0) {
-        func_003286B8(*h);
+        RefCounter__releaseWeak(*h);
     }
     *h = arg1;
 }

@@ -58,8 +58,8 @@ extern "C" int func_0014D968(const char *arg0);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" int func_004409C8(int arg0, int arg1);
 extern "C" void func_00446E60(s32 arg0, void *arg1);
 extern "C" s32 func_0057F260(const char *s);
@@ -126,10 +126,10 @@ extern "C" void MCarGarage__getCurrentWheel(void **arg0, s32 arg1, s32 arg2, VOb
         if ((void *)arg0 != (void *)&u) {
             void *p = u.s.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

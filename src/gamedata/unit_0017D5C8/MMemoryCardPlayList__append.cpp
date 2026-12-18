@@ -31,10 +31,10 @@ extern "C" s32 func_00174148(void *, void *);
 extern "C" void func_0017D268(void *, int) throw();
 extern "C" void func_0017D2C0(void *, void *) throw();
 extern "C" Hdr *func_001D1280(s32, void *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, int);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void *__dynamic_cast_2(void *, void *, int, void *, void *, void *);
 
 extern "C" void MMemoryCardPlayList__append(void **out, void *input, int count, void *arg) {
@@ -62,15 +62,15 @@ extern "C" void MMemoryCardPlayList__append(void **out, void *input, int count, 
     }
     Inner *sp10[4];
     Inner **p=sp10;
-    func_002FE278(p, ok != 0);
+    adhoc__boxInt(p, ok != 0);
     if (out != (void **)p) {
         void *nv = p[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*out != 0)
-            func_003285F8(*out);
+            RefCounter__release(*out);
         *out = nv;
     }
-    func_002FC870(p, 2);
+    HInt__dtor(p, 2);
     func_0017D268(a, 2);
 }

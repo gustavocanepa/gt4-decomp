@@ -34,7 +34,7 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" void func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -81,7 +81,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 

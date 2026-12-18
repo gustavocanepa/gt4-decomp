@@ -15,10 +15,10 @@ struct OperandHandle {
     OperandObject *obj;
 };
 
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, s32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 static inline f32 toFloat(OperandObject *obj) {
     VEntry *e = obj->vtbl + 12;
@@ -28,13 +28,13 @@ extern "C" void hFloat__op_oror(hFloat *self, RefCounter **result, s32 *left, s3
     RefCounter *boxedResult[4];
     s32 v = 0;
     if (self->value != 0.0f || toFloat(argv->obj) != 0.0f) v = 1;
-    func_002FE278(boxedResult, v);
+    adhoc__boxInt(boxedResult, v);
     if (result != boxedResult) {
         RefCounter *newObject = boxedResult[0];
-        if (newObject != 0) func_003285A8(newObject);
+        if (newObject != 0) RefCounter__retain(newObject);
         RefCounter *oldObject = *result;
-        if (oldObject != 0) func_003285F8(oldObject);
+        if (oldObject != 0) RefCounter__release(oldObject);
         *result = newObject;
     }
-    func_002FC870(boxedResult, 2);
+    HInt__dtor(boxedResult, 2);
 }

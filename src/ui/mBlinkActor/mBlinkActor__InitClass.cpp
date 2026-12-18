@@ -53,8 +53,8 @@ extern char D_0069A6E8[];
 extern char D_0069A6F0[];
 extern char D_0069A700[];
 extern char D_0069A708[];
-extern char D_008328A0[];
-extern char D_00832898[];
+extern char HSymbol__special_new_00279A58[];
+extern char HSymbol__special_init_00279A58[];
 extern "C" void MBlinkActor__script_new(void);
 extern "C" void MBlinkActor__script_init(void);
 extern "C" void MBlinkActor__get_repeat(void);
@@ -100,8 +100,8 @@ extern "C" void mBlinkActor__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_008328A0, MBlinkActor__script_new);
-    func_002F36E0(cls, D_00832898, MBlinkActor__script_init);
+    func_00306780(cls, HSymbol__special_new_00279A58, MBlinkActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_00279A58, MBlinkActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069A6C0;

@@ -48,8 +48,8 @@ extern char D_006937C0[];
 extern char D_006937D0[];
 extern char D_006937D8[];
 extern char D_006937E8[];
-extern char D_008273C0[];
-extern char D_008273B8[];
+extern char HSymbol__special_new_001B91B8[];
+extern char HSymbol__special_init_001B91B8[];
 extern "C" void MEyetoyFace__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MEyetoyFace__get_device(void);
@@ -84,8 +84,8 @@ extern "C" void mEyetoyFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_008273C0, MEyetoyFace__script_new);
-    func_00306780(cls, D_008273B8, adhoc__emptyInitializer);
+    func_00306780(cls, HSymbol__special_new_001B91B8, MEyetoyFace__script_new);
+    func_00306780(cls, HSymbol__special_init_001B91B8, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_006937D0;

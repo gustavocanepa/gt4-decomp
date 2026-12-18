@@ -69,7 +69,7 @@ extern char func_002F1C98[];
 extern char func_002F1CA0[];
 extern char func_002F1CA8[];
 extern char adhoc__nilp[];
-extern char D_0083CC90[];
+extern char HSymbol__main_002F22F8[];
 
 #define STR_INIT(p, v)                                  \
     {                                                   \
@@ -165,7 +165,7 @@ extern "C" s32 *HBuiltinModule__Get(s32 *arg0) {
         func_003068A8(h, p, adhoc__nilp);
         str_release(p);
     }
-    HModule__dynamicAssign(&s, D_0083CC90);
+    HModule__dynamicAssign(&s, HSymbol__main_002F22F8);
     func_00306638(t4, buf0[0], &s);
     func_00323B60(t4, 2);
     func_003041A0(arg0, buf0);

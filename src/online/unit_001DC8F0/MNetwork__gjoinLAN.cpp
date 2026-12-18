@@ -7,15 +7,15 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *, s32) throw();
 extern "C" void func_001DC650(void *, s32) throw();
 extern "C" s32 func_001F6930(s32, s32, const char *);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" void func_00312370(void *, void *);
 extern "C" Str *func_00314920(s32);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 
 static inline const char *cstr(Str *s) {
     char *d = s->p;
@@ -39,19 +39,19 @@ extern "C" void MNetwork__gjoinLAN(s32 *dst, s32 a1, s32 n, s32 *obj) {
         Str *p = func_00314920(ps[0]);
         s32 v = func_001F6930(h0, sv, cstr(p));
         s32 *pr = fr.r;
-        func_002FE278(pr, v != 0);
+        adhoc__boxInt(pr, v != 0);
         if (dst != pr) {
             s32 x = pr[0];
             if (x != 0)
-                func_003285A8((RefCounter *)x);
+                RefCounter__retain((RefCounter *)x);
             s32 old = *dst;
             if (old != 0)
-                func_003285F8((RefCounter *)old);
+                RefCounter__release((RefCounter *)old);
             *dst = x;
         }
-        func_002FC870(pr, 2);
+        HInt__dtor(pr, 2);
         func_00312318(ps, 2);
-        func_002FC870(pk, 2);
+        HInt__dtor(pk, 2);
         func_001DC5F8(fr.h, 2);
     }
 }

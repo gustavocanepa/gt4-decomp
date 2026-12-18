@@ -38,7 +38,7 @@ struct VObj {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_002FC870(void *arg0, int arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void func_002FC8C8(void *arg0, void *arg1);
 extern "C" s32 func_002FE250(s32 arg0);
 extern "C" void func_002FEAB0(void *arg0, int arg1) throw();
@@ -48,8 +48,8 @@ extern "C" void func_0030BB18(void *a0);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C15B0(s32 n);
 extern "C" void func_005C1648(void *p);
@@ -100,11 +100,11 @@ extern "C" void IO__read(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
                 s32 newVal = ph->p;
                 s32 oldVal;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *arg0;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *arg0 = newVal;
             }
@@ -117,7 +117,7 @@ extern "C" void IO__read(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
                 func_00326798(q, size, 4, func_005C11A8()->name);
             }
         }
-        func_002FC870(pb, 2);
+        HInt__dtor(pb, 2);
         func_002FEAB0(&o, 2);
     } else {
         func_0030BB18(&o);
@@ -125,11 +125,11 @@ extern "C" void IO__read(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             s32 newVal = o.p;
             s32 oldVal;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

@@ -41,8 +41,8 @@ extern "C" int func_0020B4E8(void);
 extern "C" void func_002F36E0(Obj *cls, void *symbol, void (*method)(void));
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 extern char D_00690CD0[];
-extern char D_00824000[];
-extern char D_00823FF8[];
+extern char HSymbol__special_new_00173980[];
+extern char HSymbol__special_init_00173980[];
 extern "C" void MMCFileActor__script_new(void);
 extern "C" void MMCFileActor__script_init(void);
 
@@ -68,6 +68,6 @@ extern "C" void func_00173580(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_0020B4E8());
-    func_00306780(cls, D_00824000, MMCFileActor__script_new);
-    func_002F36E0(cls, D_00823FF8, MMCFileActor__script_init);
+    func_00306780(cls, HSymbol__special_new_00173980, MMCFileActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_00173980, MMCFileActor__script_init);
 }

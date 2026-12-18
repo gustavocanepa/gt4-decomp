@@ -17,7 +17,7 @@ struct ArgumentHandle {
 
 extern "C" void func_002FC8C8(s32 *buf);
 extern "C" void func_002FE258(s32 arg0, s32 arg1);
-extern "C" void func_002FC870(s32 *buf, s32 arg1);
+extern "C" void HInt__dtor(s32 *buf, s32 arg1);
 
 extern "C" void int__script_init(s32 returnSlot, s32 receiver, s32 argc, ArgumentHandle *argv) {
     s32 handle[4];
@@ -33,6 +33,6 @@ extern "C" void int__script_init(s32 returnSlot, s32 receiver, s32 argc, Argumen
         entry = obj->vtbl + 11;
         converted = entry->fn((char *)obj + entry->delta);
         func_002FE258(integer, converted);
-        func_002FC870(handle, 2);
+        HInt__dtor(handle, 2);
     }
 }

@@ -61,7 +61,7 @@ extern char D_00695890[];
 extern char D_00695898[];
 extern char D_006958A8[];
 extern char D_006958B8[];
-extern char D_00829220[];
+extern char HSymbol__special_new_001DA760[];
 extern "C" void MHttp__script_new(void);
 extern "C" void MHttp__GET(void);
 extern "C" void MHttp__POST(void);
@@ -114,7 +114,7 @@ extern "C" void func_001D8398(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00829220, MHttp__script_new);
+    func_00306780(arg0, HSymbol__special_new_001DA760, MHttp__script_new);
     {
         Str *ps = &s;
         const char *src = D_006957B8;

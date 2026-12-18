@@ -3,7 +3,7 @@
  * inner+0x18 and the target from func_00450FE0, and draws only when both exist. With useWrap set, func_00452418
  * (0.005, 0.02) runs first and func_00452480 last (meaning of both unknown). The draw is begin, then func_004A60E0
  * with 1, 1, 1 and the extra float argument (read as alpha, inferred from it being the only caller-supplied value
- * next to three ones), then func_004A6100 with four zeros, render with mode 3 (func_00452660 uses 2) and end. The
+ * next to three ones), then pglVariableColorOffset with four zeros, render with mode 3 (func_00452660 uses 2) and end. The
  * order of the two colour setters is reversed against func_00452660. */
 typedef int s32;
 
@@ -23,7 +23,7 @@ extern "C" void ModelSet2__begin(void *, void *);
 extern "C" void ModelSet2__end(void *);
 extern "C" void ModelSet2___render(void *, int, void *);
 extern "C" void func_004A60E0(float, float, float, float);
-extern "C" void func_004A6100(float, float, float, float);
+extern "C" void pglVariableColorOffset(float, float, float, float);
 
 extern "C" void func_00452998(Self *self, s32 useWrap, float alpha)
 {
@@ -38,7 +38,7 @@ extern "C" void func_00452998(Self *self, s32 useWrap, float alpha)
         }
         ModelSet2__begin(modelSet, target);
         func_004A60E0(1.0f, 1.0f, 1.0f, alpha);
-        func_004A6100(0.0f, 0.0f, 0.0f, 0.0f);
+        pglVariableColorOffset(0.0f, 0.0f, 0.0f, 0.0f);
         ModelSet2___render(modelSet, 3, target);
         ModelSet2__end(modelSet);
         if (useWrap != 0) {

@@ -25,8 +25,8 @@ void func_00312318(void *,int);
 TI *func_005C11A8();
 void func_00326798(void *,int,int,const char *);
 int func_004478F8(void *,int *,int);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 void func_002ED5C0(void *,int);
 }
 static inline void release(Str *s) {
@@ -34,7 +34,7 @@ static inline void release(Str *s) {
  if(--r->ref==0) {int size=r->cap+16;func_00326798(r,size,4,func_005C11A8()->name);}
 }
 static inline void assign(H *dst,H *src) {
- if(dst!=src) {void *p=src->p; if(p)func_003285A8(p); if(dst->p)func_003285F8(dst->p);dst->p=p;}
+ if(dst!=src) {void *p=src->p; if(p)RefCounter__retain(p); if(dst->p)RefCounter__release(dst->p);dst->p=p;}
 }
 extern "C" void MCarGarage__get_name(H *out,H *src) {
  struct Frame {H h;H sym;Str a;Str b;} f;

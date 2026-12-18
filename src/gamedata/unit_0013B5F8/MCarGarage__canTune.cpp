@@ -12,11 +12,11 @@ extern "C" {
 void func_0013BD68(void *,int) throw();
 void func_0013BDC0(void *,void *) throw();
 int func_00147D80(void *);
-void func_002FC870(void *,int);
-void func_002FE278(void *,int);
+void HInt__dtor(void *,int);
+void adhoc__boxInt(void *,int);
 void func_00326798(void *,int,int,const char *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 int func_00441248(int);
 int func_004454C0(int);
 int func_004478F8(int,int *,int);
@@ -35,14 +35,14 @@ static inline void release(Str *s) {
  if(--r->ref==0) { int cap=r->cap+16; func_00326798(r,cap,4,func_005C11A8()->name); }
 }
 static inline void publish(void **out,Handle *h,int value) {
- func_002FE278(h,value);
+ adhoc__boxInt(h,value);
  if((void *)out!=(void *)h) {
   void *p=h->p;
-  if(p) func_003285A8(p);
-  if(*out) func_003285F8(*out);
+  if(p) RefCounter__retain(p);
+  if(*out) RefCounter__release(*out);
   *out=p;
  }
- func_002FC870(h,2);
+ HInt__dtor(h,2);
 }
 extern "C" void MCarGarage__canTune(void **out,void *ctx,int count,VO **args) {
  union { Str s; Handle h; } tmp;

@@ -18,8 +18,8 @@ extern "C" void *func_002F41E0(Ref *, const s32 &);
 extern "C" void func_002F4210(Ref *, s32);
 extern "C" void func_002EA7D0(Ref *, s32, Str *);
 extern "C" void func_002EC430(void *, s32, Ref *, s32);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
@@ -32,8 +32,8 @@ static inline void str_release(Str *s) {
 static inline void assign(Ref *d, Ref *s) {
     if (d != s) {
         char *q = s->p;
-        if (q) func_003285A8(q);
-        if (d->p) func_003285F8(d->p);
+        if (q) RefCounter__retain(q);
+        if (d->p) RefCounter__release(d->p);
         d->p = q;
     }
 }

@@ -22,15 +22,15 @@ extern "C" void func_002EFBF0(void *);
 extern "C" void *func_002EFC48(void *, int);
 extern "C" void *func_00326750(unsigned, int, const char *);
 extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_003285A8(Obj *);
-extern "C" void func_003285F8(Obj *);
+extern "C" void RefCounter__retain(Obj *);
+extern "C" void RefCounter__release(Obj *);
 extern "C" Info *HObject__tf();
 extern "C" H *func_005D84B0(H *, int, H *, int);
 static inline Obj *deref(H *h) { return h->p; }
 static inline H *at(Vec *v,int i) { return v->begin+i; }
 static inline H *pop(Stk *s) { return s->arr + --s->count; }
 static inline void assign(H *d, H *s) {
-    if(d != s) { Obj *n=s->p; if(n)func_003285A8(n); Obj *o=d->p; if(o)func_003285F8(o); d->p=n; }
+    if(d != s) { Obj *n=s->p; if(n)RefCounter__retain(n); Obj *o=d->p; if(o)RefCounter__release(o); d->p=n; }
 }
 static inline void set(Obj *o,int i,H *h) { SetE *e=(SetE *)(o->vt+0x78); e->fn((char *)o+e->delta,i,h); }
 static inline void put(Obj *o,H *h) { VE *e=(VE *)(o->vt+0x90); e->fn((char *)o+e->delta,h); }

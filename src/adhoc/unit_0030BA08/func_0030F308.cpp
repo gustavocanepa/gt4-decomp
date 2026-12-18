@@ -48,20 +48,20 @@ extern "C" void *HSymID__tf(void);
 template <> struct TypeTag<Sym> { static void *tf() { return HSymID__tf(); } };
 typedef vector<Sym,GameAlloc<Sym> > Vec;
 template<> void Vec::insert(Vec::iterator,Vec::size_type,const Sym&) __asm__("func_005EDE90");
-extern Sym D_0083FC00;
+extern Sym HSymbol__nil_0030F918;
 extern "C" void func_0030F190(Vec*) throw();
 extern "C" void func_0030F308(Vec*self,Vec*src){
  int n=src->size();
  if(n>=2){
   int i;
-  if((*src)[0].id==D_0083FC00.id){
+  if((*src)[0].id==HSymbol__nil_0030F918.id){
    self->resize(n);
    for(i=0;i<n-1;i++)(*self)[i]=(*src)[i+1];
   }else{
    self->resize(n+1);
    for(i=0;i<n;i++)(*self)[i]=(*src)[i];
   }
-  (*self)[i]=D_0083FC00;
+  (*self)[i]=HSymbol__nil_0030F918;
  }else{
   self->resize(1);
   (*self)[0]=(*src)[0];

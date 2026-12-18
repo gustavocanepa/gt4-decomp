@@ -17,38 +17,38 @@ static inline s32 vcall58(VObj *o) {
 }
 
 extern "C" s32 func_005797A8(s32, s32, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00309348(void *, s32 *);
 extern "C" void func_00309378(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MCalendar__dateToDay(s32 *ret, s32 argc, VObj **args) {
     s32 result[4];
     if (argc >= 3) {
         s32 day = func_005797A8(vcall58(args[0]), vcall58(args[1]), vcall58(args[2]));
-        func_002FE278(result, day);
+        adhoc__boxInt(result, day);
         if (ret != result) {
             s32 newVal = result[0];
             if (newVal != 0)
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             s32 oldVal = *ret;
             if (oldVal != 0)
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             *ret = newVal;
         }
-        func_002FC870(result, 2);
+        HInt__dtor(result, 2);
     } else {
         s32 zero = 0;
         func_00309348(result, &zero);
         if (ret != result) {
             s32 newVal = result[0];
             if (newVal != 0)
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             s32 oldVal = *ret;
             if (oldVal != 0)
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             *ret = newVal;
         }
         func_00309378(result, 2);

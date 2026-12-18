@@ -1,6 +1,6 @@
 /* Same sequence as func_003C8808 (RacePhotoDevelop), found in the unit at 0x330800: it takes the two-entry table
  * of 0x3C-byte records at D_0061850C (current index in the word at +0x78), calls func_004A3078(0) and
- * func_004A2980(-1), runs func_001056A0 plus func_004A3230(1) on the current record and then on the other one (1 -
+ * pglColorMask1ui(-1), runs func_001056A0 plus func_004A3230(1) on the current record and then on the other one (1 -
  * current index), and clears the word at +0x30 in each. Treating the table as a pair of buffers is an inference
  * from the 1 - index pattern. The index * 60 address arithmetic is spelled as shift and subtract in the matched
  * source. The argument is unused. */
@@ -24,7 +24,7 @@ struct S00659988 {
 
 extern char D_0061850C[];
 extern "C" void func_004A3078(s32);
-extern "C" void func_004A2980(s32);
+extern "C" void pglColorMask1ui(s32);
 extern "C" void func_001056A0(void *);
 extern "C" void func_004A3230(s32);
 
@@ -39,7 +39,7 @@ extern "C" void func_00330CA8(s32 *unusedArg) {
     frames = (char *)&D_0061850C;
     func_004A3078(0);
     otherIndex = 0x1;
-    func_004A2980(-0x1);
+    pglColorMask1ui(-0x1);
     func_001056A0((char *)frames + (((((struct func_00330CA8_v_s0 *)frames)->currentIndex << 4) - ((struct func_00330CA8_v_s0 *)frames)->currentIndex) << 2));
     func_004A3230(0x1);
     func_001056A0((char *)frames + ((((otherIndex - ((struct func_00330CA8_v_s0 *)frames)->currentIndex) << 4) - (otherIndex - ((struct func_00330CA8_v_s0 *)frames)->currentIndex)) << 2));

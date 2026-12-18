@@ -119,7 +119,7 @@
 #define func_00591D28 func_00591D28
 #define func_00591F68 func_00591F68
 #define func_00596420 func_00596420
-#define __static_initialization_and_destruction_0 func_0054F670
+#define __static_initialization_and_destruction_0 unitStatics_0054F670__dispatch
 #define func_005949A8 func_005949A8
 #define func_005948D8 func_005948D8
 #define _ctype_ _ctype_

@@ -1,24 +1,24 @@
 #include "gt4/hInt.h"
 
-extern "C" void * func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void * adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void hInt__op_post_increment(hInt *self, s32 *result) {
     s32 boxedResult[4];
     s32 newObject;
-    func_002FE278(boxedResult, self->value);
+    adhoc__boxInt(boxedResult, self->value);
     self->value = self->value + 0x1;
     if (result != boxedResult) {
         newObject = boxedResult[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         if (*result != 0) {
-            func_003285F8(*result);
+            RefCounter__release(*result);
         }
         *result = newObject;
     }
-    func_002FC870(boxedResult, 0x2);
+    HInt__dtor(boxedResult, 0x2);
 }

@@ -7,5 +7,5 @@ void func_005E6598(void *arg0, s32 arg1, s32 arg2) {
     s8 sp[0x10];
     MVectorReader__structor_0(sp, M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4) + (arg2 * 8));
     func_0024DB78(sp, arg1);
-    MVectorReader__structor_1(sp, 2);
+    MVectorReader__dtor(sp, 2);
 }

@@ -18,8 +18,8 @@ extern "C" char *func_00314920(char *);
 extern "C" char *func_00314AD8(char *);
 extern "C" void func_00314B20(Slot *, Slot *);
 extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_003285A8(char *);
-extern "C" void func_003285F8(char *);
+extern "C" void RefCounter__retain(char *);
+extern "C" void RefCounter__release(char *);
 extern "C" char *func_00486028(char *, const char *, const char *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Info *func_005C11A8();
@@ -52,8 +52,8 @@ static inline char *c_str(Slot *s) {
 static inline void assign(char **out, char **in) {
     if (out != in) {
         char *p = *in;
-        if (p) func_003285A8(p);
-        if (*out) func_003285F8(*out);
+        if (p) RefCounter__retain(p);
+        if (*out) RefCounter__release(*out);
         *out = p;
     }
 }

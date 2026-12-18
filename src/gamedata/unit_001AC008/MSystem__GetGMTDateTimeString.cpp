@@ -14,8 +14,8 @@ extern Rep D_00659FA8;
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s64 func_005488F8(void);
 extern "C" void func_00579BD8(DT *, long);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
@@ -55,8 +55,8 @@ extern "C" void MSystem__GetGMTDateTimeString(s32 *arg0) {
     func_00314B20(ph, ps);
     if (arg0 != ph) {
         s32 nv = *ph;
-        if (nv != 0) func_003285A8(nv);
-        if (*arg0 != 0) func_003285F8(*arg0);
+        if (nv != 0) RefCounter__retain(nv);
+        if (*arg0 != 0) RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_00312318(ph, 2);

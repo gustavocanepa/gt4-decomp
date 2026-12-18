@@ -19,7 +19,7 @@ extern "C" s32 func_001052E0(void *, s32, s32, s32);
 extern "C" void func_001056A0(void *);
 extern "C" void func_00105728(void *);
 extern "C" void func_001059F8(void *, s32, s32);
-extern "C" void func_004A29A8(s32);
+extern "C" void pglDepthMask(s32);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void func_004A6668( f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004AA168(s32);
@@ -38,7 +38,7 @@ extern "C" void func_00330AE8(Obj *arg0, R *arg1, s32 arg2) {
     func_004A4550(2, 1);
     func_004AB040(5);
     func_004AB040(4);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004AB040(6);
     func_00105728(arg1);
     func_001056A0(&a);

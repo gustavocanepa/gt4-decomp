@@ -91,7 +91,7 @@ extern "C" u32 func_0035E3F0(Drv *);
 extern "C" void func_00387EF0(Run *, int, int);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void RaceMachineTestInformation__structor_0(Info *);
-extern "C" void RaceMachineTestInformation__structor_1(Info *, s32);
+extern "C" void RaceMachineTestInformation__dtor(Info *, s32);
 extern "C" void RaceMachineTest__structor_0(Run *);
 extern "C" void func_003BE128(Run *);
 extern "C" void func_003BFFE8(Course *);
@@ -116,7 +116,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceMachineTestInformation__structor_0(&i); }
-    ~InfoObj() { RaceMachineTestInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceMachineTestInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)

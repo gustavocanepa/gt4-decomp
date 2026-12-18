@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern "C" void func_00282D80(s32 *buf, s32 a, s32 b);
-extern "C" void func_003285A8(s32 obj);
-extern "C" void func_003285F8(s32 obj);
+extern "C" void RefCounter__retain(s32 obj);
+extern "C" void RefCounter__release(s32 obj);
 extern "C" void func_00282968(s32 *buf, s32 flags);
 
 extern "C" void MCancelEvent__script_new(s32 *ret)
@@ -13,10 +13,10 @@ extern "C" void MCancelEvent__script_new(s32 *ret)
     if (ret != buf) {
         s32 obj = buf[0];
         if (obj != 0)
-            func_003285A8(obj);
+            RefCounter__retain(obj);
         s32 old = *ret;
         if (old != 0)
-            func_003285F8(old);
+            RefCounter__release(old);
         *ret = obj;
     }
     func_00282968(buf, 2);

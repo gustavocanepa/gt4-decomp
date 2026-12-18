@@ -13,15 +13,15 @@ struct Str {
 extern "C" void func_0017FAD0(void *, int) throw();
 extern "C" void func_0017FB28(void *, void *) throw();
 extern "C" s32 func_0018FF68(void *, s32, const char *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" int func_002FE250(void *);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00312370(void *, void *);
 extern "C" Str *func_00314920(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 extern "C" void MOption__load(H *dst, void *a1, s32 n, char *args) {
     if (n >= 2) {
@@ -42,21 +42,21 @@ extern "C" void MOption__load(H *dst, void *a1, s32 n, char *args) {
             t->p[len] = 0;
             c = t->p;
         }
-        func_002FE278(&h3, func_0018FF68(o, v, c));
+        adhoc__boxInt(&h3, func_0018FF68(o, v, c));
         H *p3 = &h3;
         if (dst != p3) {
             void *s0 = p3->p;
             if (s0 != 0) {
-                func_003285A8(s0);
+                RefCounter__retain(s0);
             }
             if (dst->p != 0) {
-                func_003285F8(dst->p);
+                RefCounter__release(dst->p);
             }
             dst->p = s0;
         }
-        func_002FC870(p3, 2);
+        HInt__dtor(p3, 2);
         func_00312318(p2, 2);
-        func_002FC870(p1, 2);
+        HInt__dtor(p1, 2);
         func_0017FAD0(&o0, 2);
     }
 }

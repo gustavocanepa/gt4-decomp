@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern "C" void func_003D62A8(void *, s32);
-extern "C" void RaceInformation__structor_1(void *, s32);
+extern "C" void RaceInformation__dtor(void *, s32);
 extern "C" void func_005C1628(void *);
 
 extern "C" void func_005F2940(void *arg0, s32 arg1) {
@@ -18,7 +18,7 @@ extern "C" void func_005F2940(void *arg0, s32 arg1) {
             } while (temp_s1 != var_s0);
         }
     }
-    RaceInformation__structor_1(arg0, 0);
+    RaceInformation__dtor(arg0, 0);
     if ((arg1 & 0x1) != 0) {
         return func_005C1628(arg0);
     }

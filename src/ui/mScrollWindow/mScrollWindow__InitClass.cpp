@@ -44,7 +44,7 @@ extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 extern char D_0069CAE8[];
 extern char D_0069CAF8[];
 extern char D_0069CB08[];
-extern char D_0083A530[];
+extern char HSymbol__special_new_002D3C80[];
 extern "C" void MScrollWindow__script_new(void);
 extern "C" void MScrollWindow__updateGeometry(void);
 extern "C" void MScrollWindow__warp(void);
@@ -79,7 +79,7 @@ extern "C" void mScrollWindow__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mComposite__GetClassID());
-    func_00306780(arg0, D_0083A530, MScrollWindow__script_new);
+    func_00306780(arg0, HSymbol__special_new_002D3C80, MScrollWindow__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069CAF8;

@@ -1,5 +1,5 @@
 /* Checked downcast of a reference-counted handle to mGarage (inferred from the __tf type-info arguments: this is the shape of GCC 2.96's
- * dynamic_cast call). On success the new reference is added (func_003285A8) and the previous one released (func_003285F8,
+ * dynamic_cast call). On success the new reference is added (RefCounter__retain) and the previous one released (RefCounter__release,
  * inferred from the increment-before-replace order) and 1 is returned; otherwise the destination is left untouched and 0 is returned. */
 struct Unk64 {
     short unk0;
@@ -16,8 +16,8 @@ extern char mGarage__tf[];
 extern char RefCounter__tf[];
 
 extern void *__dynamic_cast_2(int, void *, int, void *, void *, void *);
-extern void func_003285A8(void *);
-extern void func_003285F8(void *);
+extern void RefCounter__retain(void *);
+extern void RefCounter__release(void *);
 
 int func_0016D890(void **dest, NodeB **source)
 {
@@ -34,9 +34,9 @@ int func_0016D890(void **dest, NodeB **source)
                                 RefCounter__tf, node);
     }
     if (casted != 0) {
-        func_003285A8(casted);
+        RefCounter__retain(casted);
         if (*dest != 0) {
-            func_003285F8(*dest);
+            RefCounter__release(*dest);
         }
         *dest = casted;
         succeeded = 1;

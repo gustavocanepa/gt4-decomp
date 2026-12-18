@@ -20,7 +20,7 @@ extern "C" void func_0017FB28(void *);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" void func_00312370(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" s32 func_00314AD8(s32);
 extern "C" void func_0018FD00(s32, s32, s32, s32);
 extern "C" void func_00312318(void *, s32);
@@ -48,13 +48,13 @@ extern "C" void MOption__setDeviceConfig(s32 *arg0, void *arg1, s32 arg2, char *
         if (!((arg2 < 0x3))) {
             func_002FC8C8(p_s0, (char **)(arg3 + 2));
             v_s4 = func_002FE250(*p_s0);
-            func_002FC870(p_s0, 0x2);
+            HInt__dtor(p_s0, 0x2);
         }
         v_s1 = buf0[0];
         v_s0 = func_002FE250(*p_s3);
         func_0018FD00(v_s1, v_s0, func_00314AD8(*p_s2), v_s4);
         func_00312318(p_s2, 0x2);
-        func_002FC870(p_s3, 0x2);
+        HInt__dtor(p_s3, 0x2);
         func_0017FAD0(buf0, 0x2);
     }
 }

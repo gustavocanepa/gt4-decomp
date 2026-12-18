@@ -25,7 +25,7 @@ struct Frame {
 };
 
 extern "C" void func_003C6B08(s32, void *);
-extern "C" void func_0049C6C8(s32, V *, s32, s32, s32);
+extern "C" void pgluTriangleList2fv(s32, V *, s32, s32, s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" V *func_004A5B70(s32);
@@ -57,7 +57,7 @@ extern "C" void func_003C6860(Src *src, f32 a, f32 b, f32 c, f32 d) {
     func_005FBFB0(&f, pv, 0x4000);
     func_004A53F8();
     func_004A7988(90.0f);
-    func_0049C6C8(((s32 *)f.v.end - (s32 *)f.v.begin) / 6, f.v.begin, 0, 0, 0);
+    pgluTriangleList2fv(((s32 *)f.v.end - (s32 *)f.v.begin) / 6, f.v.begin, 0, 0, 0);
     func_004A5400();
     f.s35D4 = f.owner;
     f.s35C4 = f.owner->fA8;

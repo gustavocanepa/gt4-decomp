@@ -23,8 +23,8 @@ extern "C" void func_002EA590(void *,int);
 extern "C" void *func_00305548(Obj *);
 extern "C" int func_00306130(Obj *,void *);
 extern "C" int func_0024E348(void *,Obj **);
-extern "C" void func_003285A8(Obj *);
-extern "C" void func_003285F8(Obj *);
+extern "C" void RefCounter__retain(Obj *);
+extern "C" void RefCounter__release(Obj *);
 extern "C" void func_0024E378(void *,int);
 extern "C" void func_003041B8(void *,int);
 struct Widget {
@@ -63,8 +63,8 @@ static inline void read(VE *e,Obj *o,Widget *w,const Object &obj) {
 static inline void assign(Obj **dst,const Update &u) {
  if(dst!=(Obj **)&u) {
   Obj *nv=u.p;
-  if(nv) func_003285A8(nv);
-  if(*dst) func_003285F8(*dst);
+  if(nv) RefCounter__retain(nv);
+  if(*dst) RefCounter__release(*dst);
   *dst=nv;
  }
 }

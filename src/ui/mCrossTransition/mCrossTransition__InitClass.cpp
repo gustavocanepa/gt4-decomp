@@ -51,8 +51,8 @@ extern char D_0069AEC8[];
 extern char D_0069AED0[];
 extern char D_0069AEE0[];
 extern char D_0069AEF0[];
-extern char D_00834820[];
-extern char D_00834818[];
+extern char HSymbol__special_new_0028A990[];
+extern char HSymbol__special_init_0028A990[];
 extern "C" void MCrossTransition__script_new(void);
 extern "C" void MCrossTransition__script_init(void);
 extern "C" void MCrossTransition__get_type(void);
@@ -89,8 +89,8 @@ extern "C" void mCrossTransition__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mTransition__GetClassID());
-    func_00306780(cls, D_00834820, MCrossTransition__script_new);
-    func_002F36E0(cls, D_00834818, MCrossTransition__script_init);
+    func_00306780(cls, HSymbol__special_new_0028A990, MCrossTransition__script_new);
+    func_002F36E0(cls, HSymbol__special_init_0028A990, MCrossTransition__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069AEC0;

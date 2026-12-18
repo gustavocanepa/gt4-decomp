@@ -17,8 +17,8 @@ extern "C" void func_00107788(void);
 extern "C" void func_001077F8(void);
 extern "C" void func_00107840(void);
 extern "C" s32 func_00107878(s32);
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_00576788(void *);
 extern "C" void func_005767C0(void *);
 extern "C" void func_00578B10(s32);
@@ -34,12 +34,12 @@ extern "C" void func_001016E8(void) {
     func_00107788();
     if (D_00617D84 == 0) {
         do {
-            func_004A0690();
+            pglLock();
             func_001077F8();
             if (v != 0) func_00578B10(1000);
             func_00101400();
             func_00107840();
-            func_004A06F0();
+            pglUnlock();
             func_00101430();
             func_001015B8();
             func_00576788(D_006D67B0);

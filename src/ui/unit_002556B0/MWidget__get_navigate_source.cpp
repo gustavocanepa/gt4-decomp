@@ -33,12 +33,12 @@ extern "C" void func_002ED5C0(void *arg0, int arg1);
 extern "C" void func_002ED618(void *arg0, void *arg1);
 extern "C" void func_002EFC48(void *arg0, s32 arg1);
 extern "C" s32 *HArray__operator_index(void *arg0, s32 arg1);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, float fparg0);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
-#define ASSIGN(dst, src)     if ((dst) != (src)) {         newVal = (src)[0];         if (newVal != 0) {             func_003285A8(newVal);         }         oldVal = *(dst);         if (oldVal != 0) {             func_003285F8(oldVal);         }         *(dst) = newVal;     }
+#define ASSIGN(dst, src)     if ((dst) != (src)) {         newVal = (src)[0];         if (newVal != 0) {             RefCounter__retain(newVal);         }         oldVal = *(dst);         if (oldVal != 0) {             RefCounter__release(oldVal);         }         *(dst) = newVal;     }
 
 static inline void init4(struct Dst *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
@@ -72,21 +72,21 @@ extern "C" void MWidget__get_navigate_source(s32 *arg0, void *arg1, s32 arg2, vo
         func_002EFC48(arr0, 4);
         e = HArray__operator_index(arr0, 0);
         buf0 = buf;
-        func_002F9360(buf0, u.v.x);
+        adhoc__boxFloat(buf0, u.v.x);
         ASSIGN(e, buf0);
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(buf0, 2);
         e = HArray__operator_index(arr0, 1);
-        func_002F9360(buf0, u.v.y);
+        adhoc__boxFloat(buf0, u.v.y);
         ASSIGN(e, buf0);
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(buf0, 2);
         e = HArray__operator_index(arr0, 2);
-        func_002F9360(buf0, u.v.z);
+        adhoc__boxFloat(buf0, u.v.z);
         ASSIGN(e, buf0);
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(buf0, 2);
         e = HArray__operator_index(arr0, 3);
-        func_002F9360(buf0, u.v.w);
+        adhoc__boxFloat(buf0, u.v.w);
         ASSIGN(e, buf0);
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(buf0, 2);
         ASSIGN(arg0, arr0);
         func_002ED5C0(arr0, 2);
     } else if (arg2 == 1) {

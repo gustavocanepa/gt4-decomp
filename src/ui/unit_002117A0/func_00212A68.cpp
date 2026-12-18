@@ -53,8 +53,8 @@ struct Obj { int a; char *vt; };
 extern "C" const char *hModule__getName(Obj *);
 extern "C" Obj *func_00206868(Obj *);
 extern "C" Obj *func_0025C300(Obj *);
-extern "C" void func_003285A8(Obj *);
-extern "C" void func_003285F8(Obj *);
+extern "C" void RefCounter__retain(Obj *);
+extern "C" void RefCounter__release(Obj *);
 struct H;
 extern "C" void func_002556B0(H *);
 extern "C" H *func_002550A0(H *, const H *);
@@ -69,8 +69,8 @@ struct H {
     H &operator=(const H &o) {
         if (this != &o) {
             Obj *p = o.p;
-            if (p) func_003285A8(p);
-            if (this->p) func_003285F8(this->p);
+            if (p) RefCounter__retain(p);
+            if (this->p) RefCounter__release(this->p);
             this->p = p;
         }
         return *this;

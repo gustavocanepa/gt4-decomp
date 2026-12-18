@@ -14,8 +14,8 @@ extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_00447CA0(s64, char *);
 extern "C" s32 func_00448CD0(s32, s64 *);
 extern "C" s32 func_0057F260(const char *) throw();
@@ -69,9 +69,9 @@ extern "C" void MRaceData__getAllowedCarList(s32 *arg0) {
         }
         if (arg0 != ph) {
             s32 t = *ph;
-            if (t != 0) func_003285A8(t);
+            if (t != 0) RefCounter__retain(t);
             s32 old = *arg0;
-            if (old != 0) func_003285F8(old);
+            if (old != 0) RefCounter__release(old);
             *arg0 = t;
         }
         func_002ED5C0(ph, 2);

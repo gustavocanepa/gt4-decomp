@@ -9,10 +9,10 @@ static inline f32 vcall_60(char *o) {
 
 extern "C" void *func_002AE9C0(void *, void *) throw();
 extern "C" void func_002AE968(void *, s32) throw();
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_002F7B68(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void HFloat__dtor(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 struct Ctx { char pad[0xFC]; f32 v; };
 
@@ -22,16 +22,16 @@ extern "C" void MListBox__get_alignment(s32 *arg0, void *arg1, s32 mode, s32 *ar
     if (mode == 0) {
         func_002AE9C0(buf0, arg1);
         s32 *p = h;
-        func_002F9360(p, ((Ctx *)buf0[0])->v);
+        adhoc__boxFloat(p, ((Ctx *)buf0[0])->v);
         if (arg0 != p) {
             s32 nv = p[0];
             if (nv != 0)
-                func_003285A8(nv);
+                RefCounter__retain(nv);
             if (arg0[0] != 0)
-                func_003285F8(arg0[0]);
+                RefCounter__release(arg0[0]);
             arg0[0] = nv;
         }
-        func_002F7B68(p, 2);
+        HFloat__dtor(p, 2);
         func_002AE968(buf0, 2);
     } else if (mode == 1) {
         func_002AE9C0(buf0, arg1);

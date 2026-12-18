@@ -22,10 +22,10 @@ extern "C" void func_00255110(void *arg0, void *arg1);
 extern "C" void func_002550B8(void *arg0, int arg1);
 extern "C" f32 func_00267DB0(Obj *arg0);
 extern "C" void mWidget__setOpacity(Obj *arg0, f32 fparg0);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, float fparg0);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void MWidget__get_opacity(s32 *arg0, void *arg1, s32 arg2, Obj **arg3) {
     s32 buf0[4];
@@ -38,19 +38,19 @@ extern "C" void MWidget__get_opacity(s32 *arg0, void *arg1, s32 arg2, Obj **arg3
     if (arg2 == 0) {
         t1 = func_00267DB0((Obj *)buf0[0]);
         p_s2 = buf1;
-        func_002F9360(p_s2, t1);
+        adhoc__boxFloat(p_s2, t1);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s2, 0x2);
+        HFloat__dtor(p_s2, 0x2);
     } else if (arg2 == 1) {
         Obj *o = *arg3;
         Obj *s0 = (Obj *)buf0[0];

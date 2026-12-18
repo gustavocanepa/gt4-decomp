@@ -19,8 +19,8 @@ extern "C" void func_004A5688();
 extern "C" void func_00105728(Texture *);
 extern "C" void func_004AB040(int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int, float);
-extern "C" void func_004A29A8(int);
+extern "C" void pglBlendFunc(int, float);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004AA1D8(float, float, float, float);
 extern "C" int GSBuffer__getBufferWidth(Texture *);
 extern "C" int func_00105818(Texture *);
@@ -55,11 +55,11 @@ extern "C" void func_003E7CC8(Self *self, Texture *tex, int arg2, int arg3) {
     func_004AB040(5);
     func_004AB040(8);
     func_004A1638(6);
-    func_004A2808(0x68, 1.0f);
-    func_004A29A8(0);
+    pglBlendFunc(0x68, 1.0f);
+    pglDepthMask(0);
     func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
     int bw = tex->width;
     int bh = func_00105818(tex);
     func_004A6498(0, 0, bw, bh, 0, 0, (b.a10 + b.a18) - (h >= 2), (b.a14 + b.a1c) - (w >= 2));
-    func_004A29A8(1);
+    pglDepthMask(1);
 }

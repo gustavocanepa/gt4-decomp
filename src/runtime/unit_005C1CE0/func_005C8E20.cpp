@@ -8,8 +8,8 @@ struct Node {
 };
 
 extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void func_005C8E20(Node *arg0, Node *arg1, s8 arg2) {
     volatile s8 tag;
@@ -25,11 +25,11 @@ extern "C" void func_005C8E20(Node *arg0, Node *arg1, s8 arg2) {
         if (s1 != s2) {
             s32 t = s2->p;
             if (t != 0) {
-                func_003285A8((RefCounter *)t);
+                RefCounter__retain((RefCounter *)t);
             }
             s32 old = s1->p;
             if (old != 0) {
-                func_003285F8((RefCounter *)old);
+                RefCounter__release((RefCounter *)old);
             }
             s1->p = t;
         }
@@ -42,11 +42,11 @@ extern "C" void func_005C8E20(Node *arg0, Node *arg1, s8 arg2) {
     if (s1 != arg1) {
         s32 t = arg1->p;
         if (t != 0) {
-            func_003285A8((RefCounter *)t);
+            RefCounter__retain((RefCounter *)t);
         }
         s32 old = s1->p;
         if (old != 0) {
-            func_003285F8((RefCounter *)old);
+            RefCounter__release((RefCounter *)old);
         }
         s1->p = t;
     }

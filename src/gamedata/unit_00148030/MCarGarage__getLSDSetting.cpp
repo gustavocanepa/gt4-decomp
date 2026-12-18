@@ -31,10 +31,10 @@ int func_0043F0E0(void *ctx);
 int func_0043F108(void *ctx);
 int func_0043F130(void *ctx);
 int func_0043F158(void *ctx);
-void func_002FE278(void *, s32);
-void func_003285A8(s32);
-void func_003285F8(s32);
-void func_002FC870(void *, s32);
+void adhoc__boxInt(void *, s32);
+void RefCounter__retain(s32);
+void RefCounter__release(s32);
+void HInt__dtor(void *, s32);
 }
 
 extern "C" void MCarGarage__getLSDSetting(s32 *ret, int a1, int a2, VObj **args) {
@@ -69,15 +69,15 @@ extern "C" void MCarGarage__getLSDSetting(s32 *ret, int a1, int a2, VObj **args)
         r = -1;
         break;
     }
-    func_002FE278(t.buf, r);
+    adhoc__boxInt(t.buf, r);
     if (ret != t.buf) {
         s32 newVal = t.buf[0];
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         s32 oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(t.buf, 2);
+    HInt__dtor(t.buf, 2);
 }

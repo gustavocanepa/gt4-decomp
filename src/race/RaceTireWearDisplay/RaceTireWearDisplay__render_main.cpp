@@ -9,17 +9,17 @@ extern "C" void func_001056A0(void*);
 extern "C" void func_00105728(void*);
 extern "C" void func_00105280(void*,int);
 extern "C" void func_004AA168(int);
-extern "C" void func_004A2980(int);
+extern "C" void pglColorMask1ui(int);
 extern "C" void func_004AB040(unsigned);
 extern "C" void func_004A4550(int,int);
-extern "C" int func_00499728(Texture*);
+extern "C" int pgluCacheTexSetPath3(Texture*);
 extern "C" void func_0049CC48(State*);
 extern "C" void func_004A6498(int,int,int,int,int,int,int,int);
 extern "C" int func_003AFEC8(int,float);
 extern "C" void func_004A6140(int,int,int,int);
 extern "C" void func_004AA1D8(float,float,float,float);
 extern "C" void func_004A1638(unsigned);
-extern "C" void func_004A2808(int,float);
+extern "C" void pglBlendFunc(int,float);
 extern "C" int func_003AFD78(int,int,int);
 extern "C" void func_003AF6E0(float,float,float,float,float,float,float,float);
 inline unsigned leadingSigns(unsigned x){unsigned r;asm("plzcw %0, %1":"=r"(r):"r"(x));return r;}
@@ -32,9 +32,9 @@ extern "C" void RaceTireWearDisplay__render_main(Obj*self,void*ctx){
  unsigned long bits=t->state->words[4];
  unsigned width=(bits>>14&1023)+1,height=(bits>>34&1023)+1;
  func_001052E0(buf,0,width,height);func_001056A0(buf);
- func_004AA168(self->color);func_004A2980(-1);func_004AB040(6);
+ func_004AA168(self->color);pglColorMask1ui(-1);func_004AB040(6);
  func_004A4550(2,0);func_004A4550(3,0);
- func_00499728(self->tex);func_0049CC48(self->tex->state);
+ pgluCacheTexSetPath3(self->tex);func_0049CC48(self->tex->state);
  func_004A6498(0,0,width,height,0,0,width,height);
  for(int i=0;i<4;i++){
  func_004AA168(func_003AFEC8(self->colors[i],self->alpha));
@@ -42,7 +42,7 @@ extern "C" void RaceTireWearDisplay__render_main(Obj*self,void*ctx){
  func_004A6140(x,y,x+6,y+11);
  }
  func_001056A0(ctx);func_00105728(buf);
- func_004AA1D8(1,1,1,self->alpha);func_004A1638(6);func_004A2808(0x44,0);
+ func_004AA1D8(1,1,1,self->alpha);func_004A1638(6);pglBlendFunc(0x44,0);
  func_004A4550(2,1);func_004A4550(3,1);
  float u=(float)width/(float)extentPower(width),v=(float)height/(float)extentPower(height);
  float x=func_003AFD78(self->x,self->w,self->xf);

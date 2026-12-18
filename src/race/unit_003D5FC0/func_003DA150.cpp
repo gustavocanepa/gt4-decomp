@@ -18,11 +18,11 @@ int RaceTooltipDisplay__render_main_2(void *);
 void func_003EC0B0(int, int, int, int);
 void func_0044E390(void *, float, float);
 void func_004A1638(int);
-void func_004A2980(int);
+void pglColorMask1ui(int);
 void func_004A3078(int);
 void func_004A3230(int);
 void RaceEntryCar__update(int);
-void func_004A5A90(float, float, float, float, float, float);
+void pglOrtho(float, float, float, float, float, float);
 void func_004A7454();
 void func_004AB040(int);
 }
@@ -48,7 +48,7 @@ extern "C" void func_003DA150(char *arg0) {
                 if (M2C_FIELD(D_00622F4C, s32 *, 0x3A360) == 0) {
                     func_004AB040(0x16);
                 }
-                func_004A2980(-1);
+                pglColorMask1ui(-1);
                 func_004A3078(0);
                 return func_004A3230(1);
             }
@@ -73,7 +73,7 @@ extern "C" void func_003DA150(char *arg0) {
                 RaceEntryCar__update(1);
                 func_004A7454();
                 var_f13 = width(&D_006184D0);
-                func_004A5A90(0.0f, var_f13, 480.0f, 0.0f, -1.0f, 1.0f);
+                pglOrtho(0.0f, var_f13, 480.0f, 0.0f, -1.0f, 1.0f);
                 RaceEntryCar__update(0);
                 func_004A7454();
                 var_f12 = scale(&D_006184D0);

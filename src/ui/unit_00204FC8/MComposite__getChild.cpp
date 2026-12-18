@@ -10,8 +10,8 @@ extern "C" void func_00204D88(void *, void *) throw();
 extern "C" int func_00208470(int, int);
 extern "C" void func_00255088(void *, void *);
 extern "C" void func_002550B8(void *, int);
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 extern "C" void MComposite__getChild(int *arg0, void *arg1, int arg2, VObj **arg3) {
     int buf0[4];
     int buf1[4];
@@ -25,9 +25,9 @@ extern "C" void MComposite__getChild(int *arg0, void *arg1, int arg2, VObj **arg
         func_00255088(p1, ptemp);
         if (arg0 != p1) {
             int newVal = *p1;
-            if (newVal != 0) func_003285A8(newVal);
+            if (newVal != 0) RefCounter__retain(newVal);
             int oldVal = *arg0;
-            if (oldVal != 0) func_003285F8(oldVal);
+            if (oldVal != 0) RefCounter__release(oldVal);
             *arg0 = newVal;
         }
         func_002550B8(p1, 2);

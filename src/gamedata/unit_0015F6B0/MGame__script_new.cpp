@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern s32 D_00622F4C;
 extern "C" void func_0015F6B0(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0015F388(void *, s32);
 
 extern "C" void MGame__script_new(s32 *result) {
@@ -30,11 +30,11 @@ extern "C" void MGame__script_new(s32 *result) {
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }

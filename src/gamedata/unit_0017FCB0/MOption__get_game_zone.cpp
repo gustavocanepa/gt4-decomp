@@ -46,8 +46,8 @@ extern "C" void *func_0017FB28(void *, void *);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" const char *func_00435E08(void *);
 extern "C" void func_00435E20(void *, const char *);
 extern "C" s32 func_0057F260(const char *);
@@ -110,10 +110,10 @@ extern "C" void MOption__get_game_zone(void **out, void *object, s32 argCount, V
         if ((void *)out != (void *)pr) {
             void *p = pr->p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*out != 0) {
-                func_003285F8(*out);
+                RefCounter__release(*out);
             }
             *out = p;
         }

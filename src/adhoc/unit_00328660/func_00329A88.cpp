@@ -42,7 +42,7 @@ extern "C" void func_002FE2E0(Handle16 *arg0);
 extern "C" s32 func_002EC3A0(Handle16 *arg0, s32 arg1);
 extern "C" void func_003069F8(void *obj, Handle16 *h, s32 *val);
 extern "C" void func_003041B8(Handle16 *arg0, s32 arg1);
-extern "C" void func_002FC870(Handle16 *arg0, s32 arg1);
+extern "C" void HInt__dtor(Handle16 *arg0, s32 arg1);
 extern "C" void func_002FE258(void *arg0, s32 arg1);
 
 extern "C" s32 func_00329A88(s32 value, const char *name) {
@@ -118,11 +118,11 @@ extern "C" s32 func_00329A88(s32 value, const char *name) {
         func_003041B8(moduleRef, 2);
         if (variable->p != 0) {
             func_002FE258(variable->p, value);
-            func_002FC870(variable, 2);
+            HInt__dtor(variable, 2);
             func_002EA590(&u.tmp, 2);
             return 1;
         }
-        func_002FC870(variable, 2);
+        HInt__dtor(variable, 2);
         func_002EA590(&u.tmp, 2);
         return 0;
     }

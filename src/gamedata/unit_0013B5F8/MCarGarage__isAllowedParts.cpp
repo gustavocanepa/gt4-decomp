@@ -9,10 +9,10 @@ extern "C" {
 void func_0013BD68(void *, int) throw();
 void func_0013BDC0(void *) throw();
 int func_00147D80(void *);
-void func_002FC870(void *, int);
-void func_002FE278(void *, int);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void HInt__dtor(void *, int);
+void adhoc__boxInt(void *, int);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 s32 func_0043F3E0(s32, s32, s32);
 s32 func_0044A190(s32, s32, s32);
 
@@ -31,32 +31,32 @@ void MCarGarage__isAllowedParts(void **arg0, s32 arg1, s32 arg2, Arg *arg3) {
         s32 r = func_0043F3E0(func_00147D80((void *)obj), s2, s0);
         if (r != 0 || (s0 > 0 && func_0044A190(obj + 0x18, s2, s0 - 1) == 0)) {
             void **ph = h;
-            func_002FE278(ph, 1);
+            adhoc__boxInt(ph, 1);
             if (arg0 != ph) {
                 void *p = ph[0];
-                if (p != 0) func_003285A8(p);
+                if (p != 0) RefCounter__retain(p);
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                     *arg0 = p;
                 } else {
                     *arg0 = p;
                 }
             }
-            func_002FC870(ph, 2);
+            HInt__dtor(ph, 2);
         } else {
             void **ph = h;
-            func_002FE278(ph, 0);
+            adhoc__boxInt(ph, 0);
             if (arg0 != ph) {
                 void *p = ph[0];
-                if (p != 0) func_003285A8(p);
+                if (p != 0) RefCounter__retain(p);
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                     *arg0 = p;
                 } else {
                     *arg0 = p;
                 }
             }
-            func_002FC870(ph, 2);
+            HInt__dtor(ph, 2);
         }
         func_0013BD68(&obj, 2);
     }

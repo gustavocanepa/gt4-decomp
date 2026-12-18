@@ -81,7 +81,7 @@ extern "C" void DynamicsConductorMission__structor_0(Run *);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
 extern "C" void RaceTrainingInformation__structor_0(Info *);
-extern "C" void RaceTrainingInformation__structor_1(Info *, s32);
+extern "C" void RaceTrainingInformation__dtor(Info *, s32);
 extern "C" void func_0042FC98(char *, const char *);
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
@@ -96,7 +96,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceTrainingInformation__structor_0(&i); }
-    ~InfoObj() { RaceTrainingInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceTrainingInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)

@@ -7,8 +7,8 @@ struct Obj { char pad0[4]; char *vtbl; char pad8[8]; void *f10; };
 
 extern "C" void func_002069E0(void *, void *, void *) throw();
 extern "C" void func_0025C2D8(void *, void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 static inline void vc(Obj *o, s32 off, void *a) {
     VE *e = (VE *)(o->vtbl + off);
@@ -23,12 +23,12 @@ extern "C" void mPhotoMapWindow__virtual_101(Obj *self, Obj *a1, Obj *a2, Obj *a
         vc(a2, 0x2C0, a1->f10);
         vc(a2, 0x2D0, a1);
     }
-    func_003285A8(a3);
+    RefCounter__retain(a3);
     func_002069E0(self, a2, a3);
     if (a1 != 0) {
         vc(a3, 0x2D8, a1);
         vc(a3, 0x2C8, a1->f10);
         vc(a3, 0x2B8, a1->f10);
     }
-    func_003285F8(a3);
+    RefCounter__release(a3);
 }

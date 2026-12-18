@@ -42,11 +42,11 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *arg0, int arg1);
 extern "C" void func_001DC650(void *arg0, void *arg1);
 extern "C" void *func_001FA370(void *arg0, const char *arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void vcall(void *ret, VObj *o) {
@@ -86,19 +86,19 @@ extern "C" void MNetwork__billingPurchaseProduct(s32 *arg0, void *arg1, s32 arg2
         func_001DC650(ph, arg1);
         hp = ph->p;
         vcall(&s, *arg3);
-        func_002FE278(&u, func_001FA370(hp, c_str(&s)) != 0);
+        adhoc__boxInt(&u, func_001FA370(hp, c_str(&s)) != 0);
         if (arg0 != u.h) {
             newVal = u.h[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(&u, 2);
+        HInt__dtor(&u, 2);
         release(&s);
         func_001DC5F8(ph, 2);
     }

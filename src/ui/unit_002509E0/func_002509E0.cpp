@@ -1,14 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void func_003285A8(void*);
-extern "C" void func_003285F8(void*);
+extern "C" void RefCounter__retain(void*);
+extern "C" void RefCounter__release(void*);
 struct Handle {
  void *p;
  ~Handle() __asm__("func_0028E378");
  Handle &operator=(const Handle &o) {
   if(this!=&o) {
    void *v=o.p;
-   if(v) func_003285A8(v);
-   if(p) func_003285F8(p);
+   if(v) RefCounter__retain(v);
+   if(p) RefCounter__release(p);
    p=v;
   }
   return *this;

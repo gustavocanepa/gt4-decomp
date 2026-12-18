@@ -19,8 +19,8 @@ struct S00659988 {
 extern "C" void pgluTexReset(void *);
 extern "C" s32 GSBuffer__getBufferWidth(void *);
 extern "C" void pgluTexImage(void *, s32, s32, s32, s32);
-extern "C" void func_0049AF00(void *, s32, s32);
-extern "C" void func_0049B148(void *, s32, s32, s32);
+extern "C" void pgluTexSize(void *, s32, s32);
+extern "C" void pglTexRegion(void *, s32, s32, s32);
 extern "C" void func_0049AFD0(void *, s32, s32);
 
 struct func_00105930_arg0 {
@@ -36,9 +36,9 @@ struct func_00105930_arg0 {
 extern "C" void GSBuffer__getTexture(s32 *arg0, void *arg1) {
     pgluTexReset(arg1);
     pgluTexImage(arg1, 0, *(s32 *)(char *)arg0, ((struct func_00105930_arg0 *)arg0)->unk4, GSBuffer__getBufferWidth(arg0));
-    func_0049AF00(arg1, ((struct func_00105930_arg0 *)arg0)->unk18, ((struct func_00105930_arg0 *)arg0)->unk1C);
-    func_0049B148(arg1, 0, ((struct func_00105930_arg0 *)arg0)->unk10, (((struct func_00105930_arg0 *)arg0)->unk10 + ((struct func_00105930_arg0 *)arg0)->unk18) - 0x1);
-    func_0049B148(arg1, 0x1, ((struct func_00105930_arg0 *)arg0)->unk14, (((struct func_00105930_arg0 *)arg0)->unk14 + ((struct func_00105930_arg0 *)arg0)->unk1C) - 0x1);
+    pgluTexSize(arg1, ((struct func_00105930_arg0 *)arg0)->unk18, ((struct func_00105930_arg0 *)arg0)->unk1C);
+    pglTexRegion(arg1, 0, ((struct func_00105930_arg0 *)arg0)->unk10, (((struct func_00105930_arg0 *)arg0)->unk10 + ((struct func_00105930_arg0 *)arg0)->unk18) - 0x1);
+    pglTexRegion(arg1, 0x1, ((struct func_00105930_arg0 *)arg0)->unk14, (((struct func_00105930_arg0 *)arg0)->unk14 + ((struct func_00105930_arg0 *)arg0)->unk1C) - 0x1);
     func_0049AFD0(arg1, 0x4, 0x2);
     func_0049AFD0(arg1, 0x5, 0x2);
 }

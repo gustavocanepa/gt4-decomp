@@ -13,14 +13,14 @@ extern "C" void func_00270F20(Handle *, void *) throw();
 extern "C" void func_00270EC8(Handle *, int) throw();
 extern "C" int func_00271D48(void *, char *, int, int *, int *);
 extern "C" void func_002EFBF0(Handle *);
-extern "C" void func_002FE278(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" Handle *func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" void func_00314B20(Handle *, Str *);
 extern "C" void func_00312318(Handle *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_002ED5C0(Handle *, int);
 static inline void init(Str *s) {
  Rep *r = &D_00659FA8; char *d;
@@ -66,16 +66,16 @@ extern "C" void MComm__receive(Handle *out, void *arg1) {
  func_002EFBF0(ph);
  if (ok == 0) {
    void *obj = ph->p;
-   func_002FE278(&u.h.value, 0);
+   adhoc__boxInt(&u.h.value, 0);
    func_002EEEB0(&u.h.ret, obj, &u.h.value);
    func_00309378(&u.h.ret, 2);
-   func_002FC870(&u.h.value, 2);
+   HInt__dtor(&u.h.value, 2);
  } else {
    void *obj = ph->p;
-   func_002FE278(&u.h.value, 1);
+   adhoc__boxInt(&u.h.value, 1);
    func_002EEEB0(&u.h.ret, obj, &u.h.value);
    func_00309378(&u.h.ret, 2);
-   func_002FC870(&u.h.value, 2);
+   HInt__dtor(&u.h.value, 2);
    obj = ph->p;
    func_00314B20(&u.h.value, ps);
    func_002EEEB0(&u.h.ret, obj, &u.h.value);
@@ -84,8 +84,8 @@ extern "C" void MComm__receive(Handle *out, void *arg1) {
  }
  if (out != ph) {
    void *p = ph->p;
-   if (p) func_003285A8(p);
-   if (out->p) func_003285F8(out->p);
+   if (p) RefCounter__retain(p);
+   if (out->p) RefCounter__release(out->p);
    out->p = p;
  }
  func_002ED5C0(ph, 2);

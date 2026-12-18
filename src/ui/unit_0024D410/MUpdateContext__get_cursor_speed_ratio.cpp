@@ -7,10 +7,10 @@ static inline float vcall_60(char *o) {
 }
 extern "C" void *func_0024E3D0(void *);
 extern "C" void func_0024E378(void *, s32);
-extern "C" void func_002F9360(void *, float);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void adhoc__boxFloat(void *, float);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HFloat__dtor(void *, s32);
 
 struct Target {
     char pad0[0xA0];
@@ -27,19 +27,19 @@ extern "C" void MUpdateContext__get_cursor_speed_ratio(s32 *arg0, void *arg1, s3
     if (arg2 == 0) {
         func_0024E3D0(&a);
         s32 *pb = b;
-        func_002F9360(pb, a.p->value);
+        adhoc__boxFloat(pb, a.p->value);
         if (arg0 != pb) {
             s32 newVal = pb[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             s32 oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(pb, 2);
+        HFloat__dtor(pb, 2);
         func_0024E378(&a, 2);
     } else if (arg2 == 1) {
         func_0024E3D0(&a);

@@ -10,7 +10,7 @@ extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7698(int);
 extern "C" void func_004A7844(float, float, float);
-extern "C" void func_004A7B60(int, int);
+extern "C" void pglSaveSkinningMatrix(int, int);
 
 extern "C" void func_003D0BD0(void *self, int arg1, int arg2, float *pos)
 {
@@ -44,7 +44,7 @@ extern "C" void func_003D0BD0(void *self, int arg1, int arg2, float *pos)
     if (m != 0) {
         func_004A53F8();
         func_004A7844(pos[0], pos[1], pos[2]);
-        func_004A7B60(arg2, 0x14);
+        pglSaveSkinningMatrix(arg2, 0x14);
         for (k = 0; k < count; k++)
             ModelSet2___render(self, m->data + k, 0);
         func_004A5400();

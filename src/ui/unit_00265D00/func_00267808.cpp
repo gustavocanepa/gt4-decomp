@@ -14,8 +14,8 @@ extern "C" void func_0024B230(void *, void *);
 extern "C" void func_0024B248(void *, s32);
 extern "C" void func_0024BDB8(void *);
 extern "C" void func_002679B0(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_005769F0(s32);
 extern "C" void func_00576A28(s32);
 
@@ -23,10 +23,10 @@ static inline void assign(s32 *dst, s32 *src) {
     if (dst != src) {
         s32 v = *src;
         if (v != 0) {
-            func_003285A8(v);
+            RefCounter__retain(v);
         }
         if (*dst != 0) {
-            func_003285F8(*dst);
+            RefCounter__release(*dst);
         }
         *dst = v;
     }

@@ -1,4 +1,4 @@
-/* Returns 1 when MfloatReader__structor_0(a0) is set; else passes basic_string<char>(D_0069D280) and a callback object (vtable MfloatReader__vtable, a0 + 0xC0; its destructor resets the vtable and calls the base dtor MReaderBase__structor_0(&cb, 0)) to func_0020FD38(a1, &s, &cb), returning whether it succeeded (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
+/* Returns 1 when MfloatReader__structor_0(a0) is set; else passes basic_string<char>(D_0069D280) and a callback object (vtable MfloatReader__vtable, a0 + 0xC0; its destructor resets the vtable and calls the base dtor MReaderBase__dtor(&cb, 0)) to func_0020FD38(a1, &s, &cb), returning whether it succeeded (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -18,7 +18,7 @@ extern void *MfloatReader__vtable[];
 struct Cb { void **vtbl; char *p; };
 extern "C" s32 MfloatReader__structor_0(void *a);
 extern "C" s32 func_0020FD38(void *a, String *s, Cb *cb);
-extern "C" void MReaderBase__structor_0(Cb *cb, s32 flags);
+extern "C" void MReaderBase__dtor(Cb *cb, s32 flags);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -73,7 +73,7 @@ extern "C" s32 MfloatReader__structor_14(char *a0, void *a1) {
     ((struct MfloatReader__structor_14_pcb *)pcb)->unk4 = p;
     s32 r = func_0020FD38(a1, s, pcb);
     pcb->vtbl = MfloatReader__vtable;
-    MReaderBase__structor_0(pcb, 0);
+    MReaderBase__dtor(pcb, 0);
     destroy(s);
     return r != 0;
 }

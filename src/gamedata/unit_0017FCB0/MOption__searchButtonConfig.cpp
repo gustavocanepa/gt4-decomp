@@ -64,8 +64,8 @@ extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_004382F8(const char *);
 extern "C" const char *func_004385E0(void *, s32);
 extern "C" s32 func_0057F260(const char *);
@@ -156,10 +156,10 @@ extern "C" void MOption__searchButtonConfig(void **arg0, s32 arg1, s32 arg2, Arg
             if ((void *)arg0 != (void *)&sp0) {
                 void *p = sp0.p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }

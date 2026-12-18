@@ -1,26 +1,26 @@
 #include "types.h"
 
 extern "C" s32 func_00448690(s32 *arg0);
-extern "C" void func_002FE278(s32 *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
-extern "C" void func_002FC870(s32 *arg0, s32 arg1);
+extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
+extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 
 extern "C" void MDatabase__getWingLabelCount(s32 *arg0) {
     s32 buf[4];
     s32 temp_v0;
 
-    func_002FE278(buf, func_00448690(arg0));
+    adhoc__boxInt(buf, func_00448690(arg0));
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {
-            func_003285A8(s0);
+            RefCounter__retain(s0);
         }
         temp_v0 = *arg0;
         if (temp_v0 != 0) {
-            func_003285F8(temp_v0);
+            RefCounter__release(temp_v0);
         }
         *arg0 = s0;
     }
-    func_002FC870(buf, 2);
+    HInt__dtor(buf, 2);
 }

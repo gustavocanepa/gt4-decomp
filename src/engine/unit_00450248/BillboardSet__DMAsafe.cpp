@@ -5,7 +5,7 @@ struct SomeStruct {
     s32 unk1C;
 };
 
-extern void func_00498F18(s32);
+extern void pgluApplyClutAnimation(s32);
 
 void BillboardSet__DMAsafe(struct SomeStruct *arg0) {
     s32 temp_v0;
@@ -13,7 +13,7 @@ void BillboardSet__DMAsafe(struct SomeStruct *arg0) {
     if (arg0 != 0) {
         temp_v0 = arg0->unk1C;
         if (temp_v0 != 0) {
-            func_00498F18(temp_v0);
+            pgluApplyClutAnimation(temp_v0);
         }
     }
 }

@@ -54,11 +54,11 @@ extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" void func_0013BDC0(void *arg0, void *arg1);
 extern "C" s32 func_00145AD8(void *arg0, const char *name);
 extern "C" s32 func_00147D80(void *arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_00441298(char *arg0, s32 arg1);
 extern "C" struct S00659988 *func_005C11A8(void);
 
@@ -103,18 +103,18 @@ extern "C" void MCarGarage__script_init(void **arg0, void *arg1, s32 arg2, ObjPa
             s32 v = e2->fn((char *)b + e2->delta);
             func_00441298((char *)k, v);
         }
-        func_002FE278(pu, res != 0);
+        adhoc__boxInt(pu, res != 0);
         if ((void *)arg0 != (void *)pu) {
             void *p = pu->s.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(pu, 2);
+        HInt__dtor(pu, 2);
         func_0013BD68(&h, 2);
     }
 }

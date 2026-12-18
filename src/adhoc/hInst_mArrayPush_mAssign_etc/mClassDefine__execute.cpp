@@ -3,7 +3,7 @@
 
 /* Class-define instruction of the script VM: resolves the class handle once
  * (name, then the super symbol), creating the class through the method named
- * by D_00841038 when only the super is found, and opens a frame on it.
+ * by HSymbol__new_00322068 when only the super is found, and opens a frame on it.
  *
  * The constructors and destructors are the real out-of-line ones (the old ABI
  * passes the in-charge flag 2 itself): with inline wrappers around them the
@@ -56,10 +56,10 @@ struct String {
     String &assign(const char *s) { return assign(s, func_0057F260(s)); }
 };
 
-extern "C" void func_003285A8(void *obj); /* strong reference ++ */
-extern "C" void func_003285F8(void *obj); /* strong reference -- */
-extern "C" void func_00328660(void *obj); /* weak reference ++ */
-extern "C" void func_003286B8(void *obj); /* weak reference -- */
+extern "C" void RefCounter__retain(void *obj); /* strong reference ++ */
+extern "C" void RefCounter__release(void *obj); /* strong reference -- */
+extern "C" void RefCounter__retainWeak(void *obj); /* weak reference ++ */
+extern "C" void RefCounter__releaseWeak(void *obj); /* weak reference -- */
 extern "C" int func_003284E8(void *obj);  /* still alive? */
 
 /* A string object made from a String. */
@@ -85,8 +85,8 @@ struct Value {
     void set(void **src) {
         if (&p != src) {
             void *n = *src;
-            if (n) func_003285A8(n);
-            if (p) func_003285F8(p);
+            if (n) RefCounter__retain(n);
+            if (p) RefCounter__release(p);
             p = n;
         }
     }
@@ -105,8 +105,8 @@ struct WeakClassRef {
     }
     WeakClassRef &operator=(const ClassRef &o) {
         void *n = o.p;
-        if (n) func_00328660(n);
-        if (p) func_003286B8(p);
+        if (n) RefCounter__retainWeak(n);
+        if (p) RefCounter__releaseWeak(p);
         p = n;
         return *this;
     }
@@ -127,7 +127,7 @@ struct ClassDefine {
     WeakClassRef cls;
 };
 
-extern const char D_00841038[];
+extern const char HSymbol__new_00322068[];
 
 extern "C" void *func_00322060(void *thread);
 extern "C" void func_003069F8(void *context, Value *out, s32 *sym);
@@ -152,7 +152,7 @@ extern "C" void mClassDefine__execute(ClassDefine *self, void *thread) {
                 Value args[2];
                 args[0] = StringRef(String(HSymID__GetName(self->name)));
                 args[1] = cls;
-                hObject__send(hClass__GetClassID(), &cls, D_00841038, 2, args);
+                hObject__send(hClass__GetClassID(), &cls, HSymbol__new_00322068, 2, args);
                 func_00306638(context, &cls);
             }
         }

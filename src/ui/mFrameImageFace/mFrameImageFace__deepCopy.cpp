@@ -39,17 +39,17 @@ static inline void str_assign(Str *d, const Str *s) {
 }
 extern "C" void func_002106E0(Handle *, s32 *);
 extern "C" void func_00210710(Handle *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline void assign(Handle *dst, Handle *src) {
     if (dst != src) {
         s32 v = src->p;
         if (v != 0) {
-            func_003285A8(v);
+            RefCounter__retain(v);
         }
         if (dst->p != 0) {
-            func_003285F8(dst->p);
+            RefCounter__release(dst->p);
         }
         dst->p = v;
     }

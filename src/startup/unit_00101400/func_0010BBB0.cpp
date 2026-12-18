@@ -50,7 +50,7 @@ extern "C" s32 func_001D1528(s32, Cfg *);
 extern "C" s32 func_003470A0(s32 *);
 extern "C" Ctl *func_003B7850(Info *);
 extern "C" void RaceReplayInformation__structor_0(Info *, Cfg *);
-extern "C" void RaceReplayInformation__structor_1(Info *, s32);
+extern "C" void RaceReplayInformation__dtor(Info *, s32);
 extern "C" Race *func_003DDA58(Info *, void *, s32);
 extern "C" void func_003DDAB8(Info *, Race *, s32);
 extern "C" void func_0044CA98(s32, s32, s32, s32);
@@ -100,7 +100,7 @@ extern "C" s32 func_0010BBB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (ctl != 0) ctl->v0(3);
         free(buf);
         ok = state == 2;
-        RaceReplayInformation__structor_1(&info, 2);
+        RaceReplayInformation__dtor(&info, 2);
     }
     func_0044CB10();
     free(cfg);

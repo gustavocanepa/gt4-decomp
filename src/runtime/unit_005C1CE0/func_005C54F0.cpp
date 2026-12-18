@@ -7,8 +7,8 @@
 #include <stl_construct.h>
 #include <stl_uninitialized.h>
 #include <stl_vector.h>
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct ScriptHandle_005C54F0 {
     void *value;
     ScriptHandle_005C54F0(const ScriptHandle_005C54F0 &) __asm__("func_00309360");
@@ -17,8 +17,8 @@ struct ScriptHandle_005C54F0 {
         if (this != &other) {
             /* Retain first: two handles can reference the same object. */
             void *incomingObject = other.value;
-            if (incomingObject) func_003285A8(incomingObject);
-            if (value) func_003285F8(value);
+            if (incomingObject) RefCounter__retain(incomingObject);
+            if (value) RefCounter__release(value);
             value = incomingObject;
         }
         return *this;

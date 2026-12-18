@@ -61,7 +61,7 @@ struct Info {
 extern Game *D_00622F4C;
 
 extern "C" Info *RaceSplitBattleInformation__structor_0(Info *);
-extern "C" void RaceSplitBattleInformation__structor_1(Info *, s32);
+extern "C" void RaceSplitBattleInformation__dtor(Info *, s32);
 extern "C" void RaceSplitBattle__structor_0(Run *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BB440(Info *, char *);
@@ -134,6 +134,6 @@ extern "C" void func_0010C0E8(void) {
         VEntryI *e = (VEntryI *)(course->vtbl + 8);
         e->fn((char *)course + e->delta, 3);
     }
-    RaceSplitBattleInformation__structor_1(&info, 2);
+    RaceSplitBattleInformation__dtor(&info, 2);
     func_0044CB10();
 }

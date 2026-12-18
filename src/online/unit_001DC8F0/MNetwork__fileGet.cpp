@@ -48,8 +48,8 @@ extern "C" s32 func_003122E8(void *, s32 *);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" void free(void *);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
@@ -106,10 +106,10 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }
@@ -123,10 +123,10 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }
@@ -148,10 +148,10 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
-                        func_003285A8(p);
+                        RefCounter__retain(p);
                     }
                     if (*arg0 != 0) {
-                        func_003285F8(*arg0);
+                        RefCounter__release(*arg0);
                     }
                     *arg0 = p;
                 }
@@ -178,10 +178,10 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
-                        func_003285A8(p);
+                        RefCounter__retain(p);
                     }
                     if (*arg0 != 0) {
-                        func_003285F8(*arg0);
+                        RefCounter__release(*arg0);
                     }
                     *arg0 = p;
                 }

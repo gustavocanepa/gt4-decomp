@@ -36,7 +36,7 @@ extern "C" void func_003AF108(s32 h, u8 b1, u8 b2, f32 a, f32 b, f32 c, f32 d);
 extern "C" void func_003AF6E0(f32 x0, f32 y0, f32 x1, f32 y1, f32 u0, f32 v0, f32 u1, f32 v1);
 extern "C" s32 func_003AFD78(s32 x, s32 w, s32 fl);
 extern "C" s32 func_003AFEC8(s32 c, f32 a);
-extern "C" s32 func_00499728(void *p);
+extern "C" s32 pgluCacheTexSetPath3(void *p);
 extern "C" void func_0049CC48(void *p);
 extern "C" void func_004AA168(s32 v);
 extern "C" void func_004AA1D8(f32 a, f32 b, f32 c, f32 d);
@@ -51,7 +51,7 @@ extern "C" void RaceFuelMeter__render_main(Self *a) {
     func_004AA1D8(1.0f, 1.0f, 1.0f, a->fC);
     func_003AF108(a->h18, a->b1, a->b2, (f32)a->x4, (f32)a->x6, (f32)a->w, (f32)a->h);
     func_004AA168(func_003AFEC8(a->h1C, a->fC));
-    func_00499728(a->h10);
+    pgluCacheTexSetPath3(a->h10);
     func_0049CC48(a->h10->m18);
     x0 = (f32)func_003AFD78(a->x4, a->w, a->b1);
     y0 = (f32)func_003AFD78(a->x6, a->h, a->b2);

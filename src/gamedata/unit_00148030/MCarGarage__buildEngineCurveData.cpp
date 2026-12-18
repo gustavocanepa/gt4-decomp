@@ -18,11 +18,11 @@ Curve *func_00575DC8(int) throw();
 Handle *HArray__operator_index(Handle *,int);
 void func_00200140(Handle *,Curve *,int);
 void func_001FFF30(Handle *,int);
-void func_002F9360(Handle *,float);
-void func_002F7B68(Handle *,int);
+void adhoc__boxFloat(Handle *,float);
+void HFloat__dtor(Handle *,int);
 void func_002ED5C0(Handle *,int);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 }
 static inline int geti(Value *p) { VE *e=(VE *)(p->vt+0x58); return e->fn((char *)p+e->delta); }
 static inline float getf(Value *p) { VF *e=(VF *)(p->vt+0x60); return e->fn((char *)p+e->delta); }
@@ -66,7 +66,7 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  dst=HArray__operator_index(ap,0);
  Handle *tp=&tmp;
  func_00200140(tp,c,1);
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
  func_001FFF30(tp,2);
  c=func_00575DC8(0x804);
  c->n=count;
@@ -81,24 +81,24 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  }
  dst=HArray__operator_index(ap,1);
  func_00200140(tp,c,1);
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
  func_001FFF30(tp,2);
  dst=HArray__operator_index(ap,2);
- func_002F9360(tp,d.a);
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
- func_002F7B68(tp,2);
+ adhoc__boxFloat(tp,d.a);
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
+ HFloat__dtor(tp,2);
  dst=HArray__operator_index(ap,3);
- func_002F9360(tp,d.b);
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
- func_002F7B68(tp,2);
+ adhoc__boxFloat(tp,d.b);
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
+ HFloat__dtor(tp,2);
  dst=HArray__operator_index(ap,4);
- func_002F9360(tp,count>0 ? float(d.x[0]) : 0.0f);
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
- func_002F7B68(tp,2);
+ adhoc__boxFloat(tp,count>0 ? float(d.x[0]) : 0.0f);
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
+ HFloat__dtor(tp,2);
  dst=HArray__operator_index(ap,5);
- func_002F9360(tp,float(d.end));
- if(dst!=tp) { newval=tp->p; if(newval) func_003285A8(newval); if(dst->p) func_003285F8(dst->p); dst->p=newval; }
- func_002F7B68(tp,2);
- if(ret!=ap) { newval=ap->p; if(newval) func_003285A8(newval); if(ret->p) func_003285F8(ret->p); ret->p=newval; }
+ adhoc__boxFloat(tp,float(d.end));
+ if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
+ HFloat__dtor(tp,2);
+ if(ret!=ap) { newval=ap->p; if(newval) RefCounter__retain(newval); if(ret->p) RefCounter__release(ret->p); ret->p=newval; }
  func_002ED5C0(ap,2);
 }

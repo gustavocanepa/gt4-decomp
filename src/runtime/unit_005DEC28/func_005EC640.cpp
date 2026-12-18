@@ -9,7 +9,7 @@ extern "C" void *func_00326750(int size, int align, const char *name);
 extern "C" void func_00326798(void *p, int size, int align, const char *name);
 extern "C" void *HObject__tf(void);
 struct RefObject;
-extern "C" void func_003285A8(RefObject *), func_003285F8(RefObject *);
+extern "C" void RefCounter__retain(RefObject *), RefCounter__release(RefObject *);
 struct Value {
     RefObject *p;
     Value(const Value &) __asm__("func_00309360");
@@ -17,8 +17,8 @@ struct Value {
     Value &operator=(const Value &other) {
         if (this != &other) {
             RefObject *next = other.p;
-            if (next) func_003285A8(next);
-            if (p) func_003285F8(p);
+            if (next) RefCounter__retain(next);
+            if (p) RefCounter__release(p);
             p = next;
         }
         return *this;

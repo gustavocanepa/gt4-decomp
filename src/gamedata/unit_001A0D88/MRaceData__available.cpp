@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 // MRaceData script adapter: a missing argument yields false; otherwise query by name.
 // Nontrivial handle copies preserve the original indirect class-return ABI.
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" long func_00447C50(const char *);
 extern "C" void func_00326798(void *, int, int, const char *);
 struct AllocationTag { const char *name; };
@@ -44,8 +44,8 @@ struct Handle {
     void operator=(const Handle &other) {
         if (this != &other) {
             void *next = other.object;
-            if (next) func_003285A8(next);
-            if (object) func_003285F8(object);
+            if (next) RefCounter__retain(next);
+            if (object) RefCounter__release(object);
             object = next;
         }
     }

@@ -6,7 +6,7 @@ extern "C" void func_004976D0(S *,int,int) throw();
 extern "C" void func_00497778(S *,float,int,int) throw();
 extern "C" void func_004A1638(int);
 extern "C" void func_004A2930(int,int,int,int);
-extern "C" void func_004A29A8(int);
+extern "C" void pglDepthMask(int);
 extern "C" void pglPushAttrib(int);
 extern "C" void func_004A5688();
 extern "C" void func_004A6140(int,int,int,int);
@@ -32,7 +32,7 @@ extern "C" int func_00497C48(S *s, unsigned char flag, float x,float y,float siz
 draw:
    if(right-left<3)right=left+2;
    if(bottom-top<3)bottom=top+2;
-   func_004A2930(0,0,0,1);func_004A29A8(0);func_004AA168(0);
+   func_004A2930(0,0,0,1);pglDepthMask(0);func_004AA168(0);
    func_004AB040(5);func_004AB040(6);
    func_004A6140(left,top,right+2,bottom+2);
    func_004A1638(5);func_004AA1D8(1.0f,1.0f,1.0f,2.0f);
@@ -48,7 +48,7 @@ draw:
    func_004976D0(s,width,height);
    func_004A2930(1,1,1,1);
    func_00497778(s,strength,width,height);
-   func_004A5688();func_004A29A8(1);
+   func_004A5688();pglDepthMask(1);
    s->count++;
    return 1;
 }

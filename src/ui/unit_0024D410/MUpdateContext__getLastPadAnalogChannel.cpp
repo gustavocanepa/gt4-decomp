@@ -24,10 +24,10 @@ static inline s32 vcall_58(char *o) {
 }
 extern "C" void func_0024E3D0(void *);
 extern "C" f32 func_00251020(s32, s32, s32);
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HFloat__dtor(void *, s32);
 extern "C" void func_0024E378(void *, s32);
 
 struct MUpdateContext__getLastPadAnalogChannel_arg3 {
@@ -50,19 +50,19 @@ extern "C" void MUpdateContext__getLastPadAnalogChannel(s32 *arg0, void *arg1, s
         v_s0 = vcall_58((char *)(*(s32 *)(char *)arg3));
         t1 = func_00251020(v_s1, v_s0, vcall_58((char *)(((struct MUpdateContext__getLastPadAnalogChannel_arg3 *)arg3)->unk4)));
         p_s1 = buf1;
-        func_002F9360(p_s1, t1);
+        adhoc__boxFloat(p_s1, t1);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s1, 0x2);
+        HFloat__dtor(p_s1, 0x2);
         func_0024E378(buf0, 0x2);
     }
 }

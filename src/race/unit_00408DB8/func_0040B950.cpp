@@ -7,7 +7,7 @@ struct V3 {
 };
 
 extern "C" V3 *func_004A5B70(s32);
-extern "C" void func_0049FD50(s32, V3 *, s32, s32, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, V3 *, s32, s32, s32, s32);
 
 extern "C" void func_0040B950(s32 a, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
     V3 *p = func_004A5B70(8);
@@ -22,5 +22,5 @@ extern "C" void func_0040B950(s32 a, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32
     p[7].x = x1; p[7].y = y1; p[7].z = z1 + e;
     p[8].x = x0 - e; p[8].y = y0; p[8].z = z0;
     p[9].x = x1 - e; p[9].y = y1; p[9].z = z1;
-    func_0049FD50(10, p, 0, a, 0, 0);
+    pgluTriangleStrip3fv(10, p, 0, a, 0, 0);
 }

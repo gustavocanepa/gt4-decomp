@@ -8,8 +8,8 @@ extern "C" void func_0030BB18(void *a0);
 extern "C" int func_0022AC98(void *a0, s32 *a1);
 extern "C" void func_0022ACC8(void *arg0, int arg1);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, s32 *args) {
     VEntryCall *e = (VEntryCall *)(o->vtbl + 0xA8);
@@ -38,11 +38,11 @@ extern "C" void mScriptWatcher__virtual_49(Obj *self) {
             if (dst != p0) {
                 newVal = *p0;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *dst;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *dst = newVal;
             }

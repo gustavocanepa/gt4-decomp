@@ -24,11 +24,11 @@ void func_00454110(float *, int);
 void ModelSet2__begin(void *, void *);
 void ModelSet2__end(void *);
 void ModelSet2___render(void *, int, void *);
-void func_004A29A8(int);
+void pglDepthMask(int);
 void func_004A53F8();
 void func_004A5400();
 void func_004A60E0(float, float, float, float);
-void func_004A6100(float, float, float, float);
+void pglVariableColorOffset(float, float, float, float);
 void func_004A7890(float, float, float);
 void func_004AB040(int);
 }
@@ -45,7 +45,7 @@ extern "C" void func_00452808(int selfAddr, Obj2 *other) {
     void *extra = func_00450FE0(self);
     if (obj != 0 && extra != 0) {
         ModelSet2__begin(obj, extra);
-        func_004A6100(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
+        pglVariableColorOffset(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
         func_004A60E0(1.0f, 1.0f, 1.0f, D_008465B0.d);
         ModelSet2___render(obj, 1, extra);
         ModelSet2__end(obj);
@@ -54,9 +54,9 @@ extern "C" void func_00452808(int selfAddr, Obj2 *other) {
             void *otherParam = other->f7C;
             int i = 0;
             ModelSet2__begin(other, otherParam);
-            func_004A6100(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
+            pglVariableColorOffset(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
             func_004A60E0(1.0f, 1.0f, 1.0f, D_008465B0.d);
-            func_004A29A8(0);
+            pglDepthMask(0);
             func_004AB040(5);
             for (; i < 4; i++) {
                 int flip = i & 1;

@@ -5,8 +5,8 @@ extern "C" float func_00344828(Obj *, float);
 extern "C" float func_00344858(Obj *, float);
 extern "C" float func_00344888(Obj *, float);
 extern "C" float func_003448B8(Obj *, float);
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
@@ -19,7 +19,7 @@ extern "C" void func_004A7AA8(void *, void *);
 extern "C" void func_003FD0A0(int *flags, float *pos, Obj *o, float t)
 {
     float v[4];
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     if ((*flags >> 2) & 1) func_004A79D8(func_00344888(o, t) * 0x1.ca5dc0p+5f);
@@ -43,5 +43,5 @@ extern "C" void func_003FD0A0(int *flags, float *pos, Obj *o, float t)
     *py = *vy;
     *pz = *vz;
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
 }

@@ -13,7 +13,7 @@ struct Handle {
 
 extern "C" void func_00278F38(void *arg0, int arg1);
 extern "C" void func_00278F90(void *arg0, void *arg1);
-extern "C" void func_002F7B68(void *arg0, int arg1);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void func_002F7BC0(void *arg0, void *arg1);
 extern "C" float func_002F9158(void *arg0);
 
@@ -33,7 +33,7 @@ extern "C" void func_005E3E70(void *arg0, void *arg1, s32 arg2, void *arg3, PM p
         func_00278F90(po, arg1);
         ph = &h;
         (hget(po)->*pmf)(chk(ph, arg3));
-        func_002F7B68(ph, 2);
+        HFloat__dtor(ph, 2);
         func_00278F38(po, 2);
     }
 }

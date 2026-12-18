@@ -10,10 +10,10 @@ static inline s32 vcall(char *o) {
 }
 extern "C" void *func_002918D8(void *) throw();
 extern "C" void func_00291880(void *, s32) throw();
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 struct Obj { char pad[0xB4]; unsigned low:7; unsigned disk:1; unsigned high:24; };
 extern "C" void MFlashFace__get_pause(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -32,15 +32,15 @@ extern "C" void MFlashFace__get_pause(s32 *arg0, void *arg1, s32 arg2, char **ar
     } else {
         p_s1 = buf1;
         func_002918D8(p_s1);
-        func_002FE278(buf0, ((Obj *)*p_s1)->disk);
+        adhoc__boxInt(buf0, ((Obj *)*p_s1)->disk);
         if (arg0 != buf0) {
             newVal = buf0[0];
-            if (newVal != 0) func_003285A8(newVal);
+            if (newVal != 0) RefCounter__retain(newVal);
             oldVal = *arg0;
-            if (oldVal != 0) func_003285F8(oldVal);
+            if (oldVal != 0) RefCounter__release(oldVal);
             *arg0 = newVal;
         }
-        func_002FC870(buf0, 2);
+        HInt__dtor(buf0, 2);
         func_00291880(p_s1, 2);
     }
 }

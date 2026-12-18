@@ -27,8 +27,8 @@ const char *func_00145E30(void *);
 int func_00147D80(void *);
 void func_00153B50(void *, void *);
 void func_00326798(void *, s32, s32, const char *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 s32 func_00441248(s32);
 s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 s32 func_0057F260(const char *) throw();
@@ -40,8 +40,8 @@ void func_0013A9E0(Obj *self, void **newHandle) {
     void **handleField = &self->h;
     if (handleField != newHandle) {
         void *retained = *newHandle;
-        if (retained != 0) func_003285A8(retained);
-        if (*handleField != 0) func_003285F8(*handleField);
+        if (retained != 0) RefCounter__retain(retained);
+        if (*handleField != 0) RefCounter__release(*handleField);
         *handleField = retained;
     }
     M **subObjField = &self->m;

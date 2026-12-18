@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 RaceEventQueue__structor_1(void *, s32);             /* extern */
+s32 RaceEventQueue__dtor(void *, s32);             /* extern */
 s32 func_003BFD90();                            /* extern */
 s32 func_003BFE10(void *);                      /* extern */
 s32 func_003BFF38(void *);                      /* extern */
@@ -19,7 +19,7 @@ void func_003BFC30(void *arg0, s32 arg1) {
     func_003BFD90();
     func_003BFE10(arg0);
     func_003BFF38(arg0);
-    RaceEventQueue__structor_1(arg0 + 0xF4, 2);
+    RaceEventQueue__dtor(arg0 + 0xF4, 2);
     if (arg1 & 1) {
         func_005C1628(arg0);
     }

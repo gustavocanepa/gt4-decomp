@@ -13,13 +13,13 @@ struct Image {
 };
 extern "C" {
 int func_004997B0(int, u32, u32, void *);
-void func_0049FD50(int, float *, float *, int, int, int);
+void pgluTriangleStrip3fv(int, float *, float *, int, int, int);
 void func_004A1638(int);
-void func_004A2808(int, float);
-void func_004A29A8(int);
+void pglBlendFunc(int, float);
+void pglDepthMask(int);
 void func_004A2C58(int, int, float);
 void func_004A4550(int, int);
-void func_004A4810(int, u32, u32);
+void pgluTexRegion_SetClampSettings(int, u32, u32);
 float *func_004A5B70(int);
 void func_004A7844(float, float, float);
 void func_004A7890(float, float, float);
@@ -66,15 +66,15 @@ extern "C" void func_00331E80(Image *img, int rotate, float width, float height,
     u32 tw = img->width, th = img->height;
     func_004A4550(4, 2);
     func_004A4550(5, 2);
-    func_004A4810(0, 0, tw - 1);
-    func_004A4810(1, 0, th - 1);
+    pgluTexRegion_SetClampSettings(0, 0, tw - 1);
+    pgluTexRegion_SetClampSettings(1, 0, th - 1);
     func_004A4550(3, 1);
     func_004A4550(2, 1);
     func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
     func_004AB040(5);
     func_004AB040(4);
     func_004A1638(6);
-    func_004A29A8(0);
+    pglDepthMask(0);
     float u = ratio(tw), v = ratio(th);
     int cols = img->cols, rows = img->rows;
     float dx = w / (float)cols, dy = h / (float)rows;
@@ -93,9 +93,9 @@ extern "C" void func_00331E80(Image *img, int rotate, float width, float height,
             q[0] = 0; q[1] = 0; q[2] = u; q[3] = 0;
             q[4] = 0; q[5] = v; q[6] = u; q[7] = v;
             for (int k = 0; k < passes; ++k) {
-                func_004A2808(100, 1.0f / ((float)k + 1.0f));
+                pglBlendFunc(100, 1.0f / ((float)k + 1.0f));
                 func_004A2C58(passes, k, 0.7f);
-                func_0049FD50(4, p, q, 0, 0, 0);
+                pgluTriangleStrip3fv(4, p, q, 0, 0, 0);
             }
         }
     }

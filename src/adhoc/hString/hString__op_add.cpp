@@ -3,8 +3,8 @@ typedef unsigned int u32;
 struct Heap { const char *name; };
 extern "C" Heap *func_005C11A8();
 extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00312318(void *, int) throw();
 extern "C" void func_00314B20(void *, void *);
 struct Rep { u32 len, cap, ref, selfish;
@@ -39,7 +39,7 @@ static inline int intcall(void *o) {
     return ((int (*)(void *))e->fn)((char *)o + e->delta);
 }
 static inline void assign(H *d, H *s) {
- if (d != s) { void *v=s->p; if(v)func_003285A8(v); if(d->p)func_003285F8(d->p); d->p=v; }
+ if (d != s) { void *v=s->p; if(v)RefCounter__retain(v); if(d->p)RefCounter__release(d->p); d->p=v; }
 }
 static inline void release(Str *s) {
  Rep *r=(Rep *)s->p-1; r->release();

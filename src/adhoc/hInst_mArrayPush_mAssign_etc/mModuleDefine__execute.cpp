@@ -14,13 +14,13 @@ extern "C" void *func_00306638(void *,void *,void *);
 extern "C" void func_00323B60(void *,int);
 extern "C" void func_00309378(void *,int);
 extern "C" void func_00321AE8(void *,void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
-extern "C" void func_00328660(void *);
-extern "C" void func_003286B8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
+extern "C" void RefCounter__retainWeak(void *);
+extern "C" void RefCounter__releaseWeak(void *);
 extern "C" void HModuleFrame__structor_0(void *,void *) throw();
 static inline void *get(void **p) { int bad=0; if(*p==0 || func_003284E8(*p)==0) bad=1; void *v=0; if(!bad)v=*p; return v; }
-static inline void assign(void **dst,void **src) { if(dst!=src) { void *p=*src; if(p)func_003285A8(p); if(*dst)func_003285F8(*dst); *dst=p; } }
+static inline void assign(void **dst,void **src) { if(dst!=src) { void *p=*src; if(p)RefCounter__retain(p); if(*dst)RefCounter__release(*dst); *dst=p; } }
 extern "C" void mModuleDefine__execute(Self *self,void *thread) {
  void **h=&self->handle;
  if(get(h)==0) {
@@ -51,8 +51,8 @@ extern "C" void mModuleDefine__execute(Self *self,void *thread) {
    func_003041B8(result,2);
   }
   void *p=module[0];
-  if(p)func_00328660(p);
-  if(*h)func_003286B8(*h);
+  if(p)RefCounter__retainWeak(p);
+  if(*h)RefCounter__releaseWeak(*h);
   *h=p;
   func_003041B8(module,2);
  }

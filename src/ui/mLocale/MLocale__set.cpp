@@ -6,10 +6,10 @@ extern u32 PDISTD__LOCALE[];
 extern "C" void func_00312370(void *, void *);
 extern "C" u8 *func_00314920(u8 *);
 extern "C" s32 func_0048EEB8(u32 *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00312318(void *, s32);
 
 extern "C" void MLocale__set(s32 *arg0, s32 arg1, void *arg2) {
@@ -33,19 +33,19 @@ extern "C" void MLocale__set(s32 *arg0, s32 arg1, void *arg2) {
         }
         t1 = func_0048EEB8(PDISTD__LOCALE, (s32)s);
         p_s1 = buf1;
-        func_002FE278(p_s1, t1);
+        adhoc__boxInt(p_s1, t1);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(p_s1, 0x2);
+        HInt__dtor(p_s1, 0x2);
         func_00312318(buf0, 0x2);
     }
 }

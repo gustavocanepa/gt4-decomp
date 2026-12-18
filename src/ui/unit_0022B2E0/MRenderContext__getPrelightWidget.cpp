@@ -4,8 +4,8 @@ extern "C" void func_0022AD20(void *, void *);
 extern "C" s32 func_0022F350(s32);
 extern "C" void func_0022ACC8(void *, s32);
 extern "C" void func_00255088(void *, s32 *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_002550B8(void *, s32);
 
 extern "C" void MRenderContext__getPrelightWidget(s32 *arg0, void *arg1) {
@@ -24,11 +24,11 @@ extern "C" void MRenderContext__getPrelightWidget(s32 *arg0, void *arg1) {
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

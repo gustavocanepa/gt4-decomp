@@ -3,8 +3,8 @@ extern "C" {
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004A0910(...) throw();
-s32 func_004A0B78(...) throw();
+s32 pglDisplayMask(...) throw();
+s32 pglDisplayViewport(...) throw();
 s32 func_004A0C10(...) throw();
 
 struct func_00105608_arg0 {
@@ -22,11 +22,11 @@ struct func_00105608_arg0 {
 
 void func_00105608(char *arg0) {
     if (((struct func_00105608_arg0 *)arg0)->unk30 != 0) {
-        func_004A0B78(((struct func_00105608_arg0 *)arg0)->unk10, ((struct func_00105608_arg0 *)arg0)->unk14, ((struct func_00105608_arg0 *)arg0)->unk18, ((struct func_00105608_arg0 *)arg0)->unk1C);
+        pglDisplayViewport(((struct func_00105608_arg0 *)arg0)->unk10, ((struct func_00105608_arg0 *)arg0)->unk14, ((struct func_00105608_arg0 *)arg0)->unk18, ((struct func_00105608_arg0 *)arg0)->unk1C);
         func_004A0C10(((struct func_00105608_arg0 *)arg0)->unk0, ((struct func_00105608_arg0 *)arg0)->unk4, ((struct func_00105608_arg0 *)arg0)->unk8, ((struct func_00105608_arg0 *)arg0)->unkC);
         return;
     }
-    func_004A0910(0);
+    pglDisplayMask(0);
 }
 
 }

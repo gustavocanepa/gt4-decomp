@@ -49,8 +49,8 @@ extern "C" s32 func_003EBC88(Track *track, void *motion);
 extern "C" void func_003EBCE8(Track *track, void *motion, s32 frame, PathSample *out);
 extern "C" void func_0036E950(f32 *, f32 *, f32 *);
 extern "C" void func_0036E9D8(f32 *) throw();
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7454();
@@ -167,7 +167,7 @@ extern "C" s32 func_0037D620(char *self) {
     func_0036E9D8(u);
     M2C_FIELD(self, f32 *, 8) = nearDist;
     M2C_FIELD(self, f32 *, 0xC) = fov;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     f32 (*pm)[4] = m;
@@ -204,7 +204,7 @@ extern "C" s32 func_0037D620(char *self) {
     }
     func_004A7550(self + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     M2C_FIELD(self, s32 *, 0xEC) = 0;
     if (stepChanged)
         M2C_FIELD(self, s64 *, 0x168) &= 0xFFFFFFFF00FFFFFFLL;

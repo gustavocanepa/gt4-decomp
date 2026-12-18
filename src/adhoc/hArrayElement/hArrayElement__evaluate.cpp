@@ -8,15 +8,15 @@ static inline s32 *vcall(char *o, s32 index) {
     VEntry *e = &((VObj *)o)->vtbl[13];
     return e->fn(o + e->delta, index);
 }
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void hArrayElement__evaluate(ArrayElement *arg0, s32 *arg1) {
     s32 *value = vcall((char *)arg0->object, arg0->index);
     if (arg1 != value) {
         s32 newVal = *value;
-        if (newVal != 0) func_003285A8(newVal);
+        if (newVal != 0) RefCounter__retain(newVal);
         s32 oldVal = *arg1;
-        if (oldVal != 0) func_003285F8(oldVal);
+        if (oldVal != 0) RefCounter__release(oldVal);
         *arg1 = newVal;
     }
 }

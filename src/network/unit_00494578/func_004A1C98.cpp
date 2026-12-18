@@ -2,11 +2,11 @@
 #include "spr.h"
 typedef unsigned int u32;
 struct Spr { char p0[0x1F8]; u32 *cur; u32 end; int mode; u32 p204; u32 *link; char p20C[0xB6]; unsigned char busy; };
-extern "C" void func_0049FE28() throw();
+extern "C" void pglFlush() throw();
 extern "C" void func_005ADF20(int);
 extern "C" void func_004A1C98() {
     Spr *s = (Spr *)spr_base();
-    func_0049FE28();
+    pglFlush();
     u32 *p = s->cur;
     p[0] = 0x70000000;
     p[1] = 0;

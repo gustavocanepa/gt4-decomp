@@ -180,7 +180,7 @@ extern char D_00692050[];
 extern char D_00692058[];
 extern char D_00692060[];
 extern char D_00692070[];
-extern char D_00824B40[];
+extern char HSymbol__special_new_00190180[];
 extern "C" void MOption__script_new(void);
 extern "C" void MOption__get_game_zone(void);
 extern "C" void MOption__get_language(void);
@@ -343,7 +343,7 @@ extern "C" void func_00189E38(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00824B40, MOption__script_new);
+    func_00306780(cls, HSymbol__special_new_00190180, MOption__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_006915E0;

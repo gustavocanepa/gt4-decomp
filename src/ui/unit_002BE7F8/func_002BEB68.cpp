@@ -14,8 +14,8 @@ extern "C" void func_0025A7E0(s32 *, Self *);
 extern "C" s32 func_0026A118(void *, int);
 extern "C" void func_0026AC20(s32 *, s32, Str *, s32, s32, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
 
@@ -52,8 +52,8 @@ extern "C" void func_002BEB68(Self *self, Str *src) {
         func_0026AC20(h, *ph, dst, 1, 0, 1);
         if (dh != h) {
             s32 nv = h[0];
-            if (nv != 0) func_003285A8(nv);
-            if (*dh != 0) func_003285F8(*dh);
+            if (nv != 0) RefCounter__retain(nv);
+            if (*dh != 0) RefCounter__release(*dh);
             *dh = nv;
         }
         func_0021B340(h, 2);

@@ -65,9 +65,9 @@ extern "C" s32 func_003470A0(s32 *);
 extern "C" void func_0038B850(Run *, Pause *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void PhotoPause__structor_0(Pause *, Run *);
-extern "C" void PhotoPause__structor_1(Pause *, s32);
+extern "C" void PhotoPause__dtor(Pause *, s32);
 extern "C" void RaceReplayInformation__structor_0(Info *, Buf *);
-extern "C" void RaceReplayInformation__structor_1(Info *, s32);
+extern "C" void RaceReplayInformation__dtor(Info *, s32);
 extern "C" Run *func_003DDA58(Info *, void *, s32);
 extern "C" void func_003DDAB8(Info *, Run *, s32);
 extern "C" void func_0042FC98(Self *, const char *);
@@ -170,8 +170,8 @@ extern "C" void func_0010CA50(Self *self) {
                 e->fn((char *)course + e->delta, 3);
             }
             free(mem);
-            PhotoPause__structor_1(&pp, 2);
-            RaceReplayInformation__structor_1(&info, 2);
+            PhotoPause__dtor(&pp, 2);
+            RaceReplayInformation__dtor(&info, 2);
             func_0044CB10();
         } while (cont);
     } else {

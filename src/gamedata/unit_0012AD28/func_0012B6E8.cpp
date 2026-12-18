@@ -38,7 +38,7 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
-extern char D_00821BF0[];
+extern char HSymbol__special_new_0012C250[];
 extern "C" void MSceneViewFace__script_new(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 
@@ -64,5 +64,5 @@ extern "C" void func_0012B6E8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00821BF0, MSceneViewFace__script_new);
+    func_00306780(cls, HSymbol__special_new_0012C250, MSceneViewFace__script_new);
 }

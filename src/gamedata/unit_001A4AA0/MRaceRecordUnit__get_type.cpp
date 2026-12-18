@@ -19,8 +19,8 @@ extern "C" int func_001A4860(void *, void *) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" const char *func_004309B0(s32 *);
 extern "C" void func_004309D0(s32 *, const char *);
 extern "C" s32 func_0057F260(const char *) throw();
@@ -85,8 +85,8 @@ extern "C" void MRaceRecordUnit__get_type(s32 *out, void *object, s32 argCount, 
         func_00314B20(h, ps);
         if (out != h) {
             s32 nv = h[0];
-            if (nv != 0) func_003285A8(nv);
-            if (*out != 0) func_003285F8(*out);
+            if (nv != 0) RefCounter__retain(nv);
+            if (*out != 0) RefCounter__release(*out);
             *out = nv;
         }
         func_00312318(h, 2);

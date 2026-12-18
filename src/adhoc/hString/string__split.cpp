@@ -82,8 +82,8 @@ extern "C" void func_00309378(void *arg0, s32 arg1);
 extern "C" void func_00312318(void *arg0, int arg1) throw();
 extern "C" void func_00312370(void *arg0) throw();
 extern "C" void func_00314B88(void *a, void *b, void *c);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct H {
     void *p;
@@ -117,11 +117,11 @@ extern "C" void string__split(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
         if (arg0 != &pv->p) {
             newVal = pv->p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
@@ -142,11 +142,11 @@ extern "C" void string__split(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
     if (arg0 != &w.p) {
         newVal = w.p;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

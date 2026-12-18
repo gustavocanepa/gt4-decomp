@@ -21,10 +21,10 @@ static inline f32 vcall60(VObj *o) {
 extern "C" void func_002550B8(void *arg0, int arg1);
 extern "C" void func_00255110(void *arg0, void *arg1);
 extern "C" s32 func_0025C0A0(s32 arg0, f32 fparg0, f32 fparg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, void *arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void MWidget__interpolateY(s32 *arg0, void *arg1, s32 arg2, VObj **arg3) {
     s32 buf0[4];
@@ -43,19 +43,19 @@ extern "C" void MWidget__interpolateY(s32 *arg0, void *arg1, s32 arg2, VObj **ar
         f13 = vcall60(arg3[1]);
         t1 = func_0025C0A0(v_s0, f20, f13);
         p_s1 = buf1;
-        func_002FE278(p_s1, (void *)(t1 != 0));
+        adhoc__boxInt(p_s1, (void *)(t1 != 0));
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(p_s1, 0x2);
+        HInt__dtor(p_s1, 0x2);
         func_002550B8(buf0, 0x2);
     }
 }

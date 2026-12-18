@@ -23,7 +23,7 @@ extern Rep D_00659FA8;
 
 extern "C" void func_002FC8C8(void *arg0, void *arg1);
 extern "C" s32 func_002FE250(void *arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void func_0015AAC0(void *arg0, void *arg1);
 extern "C" s64 func_00433708(char* arg0, unsigned arg1);
 extern "C" void func_004481B8(u64 code, char *dst);
@@ -31,8 +31,8 @@ extern "C" char *func_005C2560(Rep *src);
 extern "C" s32 func_0057F260(void *s);
 extern "C" void *func_005C2630(void *s, s32 pos, s32 n1, void *src, s32 n2);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
@@ -61,7 +61,7 @@ extern "C" void MCourseRecordUnit__getCarName(s32 *arg0, void *arg1, s32 arg2, v
     if (arg2 > 0) {
         func_002FC8C8(buf0, arg3);
         v_s0 = func_002FE250((void *)buf0[0]);
-        func_002FC870(buf0, 2);
+        HInt__dtor(buf0, 2);
     }
     func_0015AAC0(buf0, arg1);
     code = func_00433708(*(char **) ((char *)buf0[0] + 0x10), v_s0);
@@ -88,11 +88,11 @@ extern "C" void MCourseRecordUnit__getCarName(s32 *arg0, void *arg1, s32 arg2, v
     if (arg0 != p_s1) {
         newVal = *p_s1;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

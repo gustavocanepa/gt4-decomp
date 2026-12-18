@@ -14,8 +14,8 @@ extern "C" void func_00309348(void *, void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0022AC98(void *, void *);
 extern "C" void func_0022ACC8(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MListBox__getItemWidget(s32 *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 buf0[4];
@@ -34,9 +34,9 @@ extern "C" void MListBox__getItemWidget(s32 *arg0, void *arg1, s32 arg2, s32 *ar
         if (arg0 != p) {
             s32 nv = p[0];
             if (nv != 0)
-                func_003285A8(nv);
+                RefCounter__retain(nv);
             if (arg0[0] != 0)
-                func_003285F8(arg0[0]);
+                RefCounter__release(arg0[0]);
             arg0[0] = nv;
         }
         func_00309378(p, 2);
@@ -56,9 +56,9 @@ extern "C" void MListBox__getItemWidget(s32 *arg0, void *arg1, s32 arg2, s32 *ar
         if (arg0 != p) {
             s32 nv = p[0];
             if (nv != 0)
-                func_003285A8(nv);
+                RefCounter__retain(nv);
             if (arg0[0] != 0)
-                func_003285F8(arg0[0]);
+                RefCounter__release(arg0[0]);
             arg0[0] = nv;
         }
         func_00309378(p, 2);

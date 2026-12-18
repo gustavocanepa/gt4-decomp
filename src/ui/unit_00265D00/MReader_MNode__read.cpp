@@ -36,10 +36,10 @@ struct String {
 };
 struct VEntry {short delta,pad; int (*fn)(void *,void *);};
 struct Node {int x; VEntry *vt;};
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_002550B8(void *,int);
-struct Handle {Node *p; Handle &operator=(const Handle &s){if(this!=&s){Node *q=s.p;if(q)func_003285A8(q);if(p)func_003285F8(p);p=q;}return *this;} ~Handle(){func_002550B8(this,2);} };
+struct Handle {Node *p; Handle &operator=(const Handle &s){if(this!=&s){Node *q=s.p;if(q)RefCounter__retain(q);if(p)RefCounter__release(p);p=q;}return *this;} ~Handle(){func_002550B8(this,2);} };
 struct Obj {int x;Handle *p;};
 struct Reader {String str;int a,b;String current;};
 extern "C" int func_0020EEA0(void *,void *);

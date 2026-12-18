@@ -16,11 +16,11 @@ extern char D_0068F798[];
 extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" void func_0013BDC0(void *arg0, void *arg1);
 extern "C" int func_00147D80(void *arg0);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" int func_00440A10(int arg0, const char *arg1);
 extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" struct S00659988 *func_005C11A8(void);
@@ -52,8 +52,8 @@ struct Val {
 static inline void assign(void **dst, const Val &v) {
  if((void *)dst != (void *)&v) {
   void *p=v.p;
-  if(p) func_003285A8(p);
-  if(*dst) func_003285F8(*dst);
+  if(p) RefCounter__retain(p);
+  if(*dst) RefCounter__release(*dst);
   *dst=p;
  }
 }

@@ -58,8 +58,8 @@ static inline void release(Str *s) {
     if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
 }
 
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void func_002FEAB0(void *arg0, int arg1) throw();
 extern "C" void func_002FEB08(void *arg0) throw();
 extern "C" void func_00309378(void *arg0, s32 arg1);
@@ -68,8 +68,8 @@ extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00312370(void *arg0, void *arg1);
 extern "C" Str *func_00314920(s32 arg0);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -105,21 +105,21 @@ extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             const char *c = c_str(&s);
             s32 res = e->fn(self, c, str_length(&s));
             ph = &h;
-            func_002FE278(ph, res);
+            adhoc__boxInt(ph, res);
         }
         if ((void *)arg0 != (void *)ph) {
             s32 newVal = ph->p;
             s32 oldVal;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(ph, 2);
+        HInt__dtor(ph, 2);
         release(&s);
         func_00312318(px, 2);
         func_002FEAB0(&o, 2);
@@ -129,11 +129,11 @@ extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             s32 newVal = o.p;
             s32 oldVal;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

@@ -1,7 +1,7 @@
-/* Full-screen transition/blend step on the sprite base (spr_base): after the common set-up (func_004A4910, func_0049FE28) it picks, by passType 0..9, one of several fixed sequences of func_004A3620 (blend-pass) or func_004A3498 calls on the two buffers at +0x24C and +0x260, with blend codes 0x44..0xA9 and the strength 'strength' (negated when not positive in cases 0 and 2). Cases 8 and 9 additionally read the flags at +0x2C0/+0x2C1 to choose among three pass layouts with +-16 pixel offsets. Case 4 and 5 swap the two buffers. The meaning of each pass type is not decoded; names come from the call shapes only. */
+/* Full-screen transition/blend step on the sprite base (spr_base): after the common set-up (func_004A4910, pglFlush) it picks, by passType 0..9, one of several fixed sequences of func_004A3620 (blend-pass) or func_004A3498 calls on the two buffers at +0x24C and +0x260, with blend codes 0x44..0xA9 and the strength 'strength' (negated when not positive in cases 0 and 2). Cases 8 and 9 additionally read the flags at +0x2C0/+0x2C1 to choose among three pass layouts with +-16 pixel offsets. Case 4 and 5 swap the two buffers. The meaning of each pass type is not decoded; names come from the call shapes only. */
 #include "spr.h"
 extern "C" void func_004A4910(float);
-extern "C" void func_0049FE28() throw();
+extern "C" void pglFlush() throw();
 extern "C" void func_004A3308(char *) throw();
 extern "C" void func_004A3910(char *) throw();
 extern "C" void func_004A3498(char *, int, float) throw();
@@ -20,7 +20,7 @@ extern "C" void func_004A3998(unsigned int passType, float strength) {
     char *unused10;
 
     func_004A4910(strength);
-    func_0049FE28();
+    pglFlush();
     switch (passType) {                                 /* irregular */
     case 0:
         func_004A3308(spriteBase);

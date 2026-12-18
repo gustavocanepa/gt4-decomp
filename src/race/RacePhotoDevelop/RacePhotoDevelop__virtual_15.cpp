@@ -17,7 +17,7 @@ extern "C" void func_00106A68(void *, s32, s32, s32);
 extern "C" s32 func_00333A00(s32, s32);
 extern "C" s32 func_00333E50(s32, s32);
 extern "C" void func_003C8808(void);
-extern "C" void func_004A2980(s32);
+extern "C" void pglColorMask1ui(s32);
 extern "C" void func_004A3078(s32);
 extern "C" void func_004A3230(s32);
 
@@ -30,7 +30,7 @@ extern "C" void RacePhotoDevelop__virtual_15(Self *self, s32 arg1) {
     }
     if (self->f40 != 0) {
         func_004A3078(0);
-        func_004A2980(-1);
+        pglColorMask1ui(-1);
         func_001056A0(arg1);
         func_004A3230(1);
         self->f40 = self->f40 - 1;

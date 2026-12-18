@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 ShowRoomCar__structor_0(void *);                      /* extern */
-s32 ShowRoomCar__structor_1(void *, s32);             /* extern */
+s32 ShowRoomCar__dtor(void *, s32);             /* extern */
 s32 func_00364868(void *, s32, s32);        /* extern */
 f32 func_00364F00(void *);                          /* extern */
 
@@ -23,6 +23,6 @@ f32 func_00110A18(struct func_00110A18_arg0 *arg0) {
     ShowRoomCar__structor_0(sp);
     func_00364868(sp, *arg0->unk60->unk8 + 0x20, 0);
     temp_f20 = func_00364F00(sp);
-    ShowRoomCar__structor_1(sp, 2);
+    ShowRoomCar__dtor(sp, 2);
     return temp_f20;
 }

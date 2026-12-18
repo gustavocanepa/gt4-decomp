@@ -7,8 +7,8 @@ struct VEntryB { s16 delta; s16 index; s32 (*fn)(void *); };
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309348(void *h, s32 *val);
 extern "C" void func_00309378(void *h, s32 flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -50,11 +50,11 @@ extern "C" s32 func_002D7D28(VObj **arg0, s32 arg1, s32 arg2) {
         if (dst != (Value *)p0) {
             newVal = *p0;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }
@@ -66,11 +66,11 @@ extern "C" s32 func_002D7D28(VObj **arg0, s32 arg1, s32 arg2) {
         if (dst != (Value *)p0) {
             newVal = *p0;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }

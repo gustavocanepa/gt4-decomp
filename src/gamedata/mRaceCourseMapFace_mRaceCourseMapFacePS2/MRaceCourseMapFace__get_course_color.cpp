@@ -8,8 +8,8 @@ extern "C" Vec4 *func_002030E8(Vec4 *arg0, Vec4 *arg1);
 extern "C" void func_00203620(void *arg0, s32 arg1);
 extern "C" void func_00203678(void *arg0, void *arg1);
 extern "C" void func_00204558(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void MRaceCourseMapFace__get_course_color(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 buf0[4];
@@ -25,11 +25,11 @@ extern "C" void MRaceCourseMapFace__get_course_color(s32 *arg0, void *arg1, s32 
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

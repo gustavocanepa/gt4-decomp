@@ -76,8 +76,8 @@ struct String {
 };
 
 struct Object;
-extern "C" void func_003285A8(Object *p);
-extern "C" void func_003285F8(Object *p);
+extern "C" void RefCounter__retain(Object *p);
+extern "C" void RefCounter__release(Object *p);
 
 struct VEntry {
     short delta;
@@ -102,8 +102,8 @@ struct Value {
     Value &operator=(const Value &o) {
         if (this != &o) {
             Object *n = o.p;
-            if (n) func_003285A8(n);
-            if (p) func_003285F8(p);
+            if (n) RefCounter__retain(n);
+            if (p) RefCounter__release(p);
             p = n;
         }
         return *this;

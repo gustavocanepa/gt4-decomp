@@ -4,8 +4,8 @@ extern "C" void func_001237B0(void *arg0, s32 *arg1);
 extern "C" void func_00123838(void *arg0, s32 *arg1);
 extern "C" void func_001237E0(void *arg0, int arg1);
 extern "C" void func_0011FF38(char *arg0, s32 arg1, void *arg2);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void func_001BBF80(char *arg0, s32 *arg1) {
     s32 buf[4];
@@ -25,11 +25,11 @@ extern "C" void func_001BBF80(char *arg0, s32 *arg1) {
     if (dst != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *dst = newVal;
     }

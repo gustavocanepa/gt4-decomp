@@ -12,7 +12,7 @@ extern "C" void func_003AF108(Texture *,unsigned,unsigned,float,float,float,floa
 extern "C" void func_003AFB78(int,int,int,int);
 extern "C" int func_003AFD78(int,int,int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int,float);
+extern "C" void pglBlendFunc(int,float);
 extern "C" void func_004AA168(unsigned int);
 extern "C" void func_004AA1D8(float,float,float,float);
 extern "C" void RaceCapacityMonitor__render_main(Obj *o) {
@@ -29,7 +29,7 @@ extern "C" void RaceCapacityMonitor__render_main(Obj *o) {
   int len=(int)((float)(top-y-2)*o->level);
   func_004AA168(0x40000000);
   func_004A1638(6);
-  func_004A2808(0x44,one);
+  pglBlendFunc(0x44,one);
   func_003AFB78(x,y,o->w,o->h);
   func_004AA168(0x80202020);
   func_003AFB78(ix,y+2,o->w-4,o->h-4);

@@ -14,8 +14,8 @@ extern "C" int func_0057F260(const char *) throw();
 extern "C" void func_005C2630(void *,unsigned int,unsigned int,const char *,unsigned int);
 extern "C" void func_00314B20(void *,void *);
 extern "C" void func_00312318(void *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" int func_00448AD0(const char *,void *);
 extern "C" int func_00447CA0(long long,char *);
 static inline Rep *rep(Str *s) { return (Rep *)s->p - 1; }
@@ -43,7 +43,7 @@ static inline void empty(Str *s) {
 static inline void vcall(void *ret,Obj *o) {
  VEntry *e=(VEntry *)(o->vt+0x18); e->fn(ret,(char *)o+e->delta);
 }
-#define ASSIGN() if(dst!=u.h) { newVal=u.h[0]; if(newVal)func_003285A8(newVal); oldVal=*dst; if(oldVal)func_003285F8(oldVal); *dst=newVal; } func_00312318(&u,2)
+#define ASSIGN() if(dst!=u.h) { newVal=u.h[0]; if(newVal)RefCounter__retain(newVal); oldVal=*dst; if(oldVal)RefCounter__release(oldVal); *dst=newVal; } func_00312318(&u,2)
 extern "C" void MCarData__GetSnowCarCode(void **dst,int count,Obj **args) {
  U u; long long record[10];
  union Work { char buf[0x90]; struct { char spare[16]; Str s; } e; } work;

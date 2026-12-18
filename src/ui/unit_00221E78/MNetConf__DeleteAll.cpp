@@ -39,11 +39,11 @@ typedef s32 (*FnR)(void *, Str *);
 
 extern "C" void func_00221AD0(void *, s32) throw();
 extern "C" void func_00221B28(void *, s32) throw();
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 extern "C" void MNetConf__DeleteAll(s32 *arg0, s32 arg1, s32 count, Obj **arg3) {
@@ -62,19 +62,19 @@ extern "C" void MNetConf__DeleteAll(s32 *arg0, s32 arg1, s32 count, Obj **arg3) 
             void *this2 = (char *)ow + e2->delta;
             ps = &s;
             ((FnS)e->fn)(ps, (char *)o + e->delta);
-            func_002FE278(hv, ((FnR)e2->fn)(this2, ps));
+            adhoc__boxInt(hv, ((FnR)e2->fn)(this2, ps));
         }
         if (arg0 != hv) {
             s32 v = hv[0];
             if (v != 0) {
-                func_003285A8(v);
+                RefCounter__retain(v);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = v;
         }
-        func_002FC870(hv, 2);
+        HInt__dtor(hv, 2);
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {

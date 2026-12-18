@@ -39,8 +39,8 @@ extern "C" void func_00312370(void *arg0, void *arg1);
 extern "C" char *func_00314AD8(void *arg0);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_00447C78(s32 arg0);
 extern "C" bool func_00447F48(s32 id, Rec *out);
 extern "C" s32 func_0057F260(const char *s);
@@ -108,10 +108,10 @@ extern "C" void MCourseData__GetType(void **arg0, s32 arg1, void *arg2) {
         if ((void *)arg0 != (void *)&h0) {
             void *p = h0.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

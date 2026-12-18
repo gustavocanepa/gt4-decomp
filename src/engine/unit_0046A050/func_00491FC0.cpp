@@ -15,9 +15,9 @@ extern B *D_006D6184;
 extern G *PDISTD__global_font_manager;
 extern float D_0062498C;
 extern float D_00624990;
-extern "C" int func_00499728(B *);
+extern "C" int pgluCacheTexSetPath3(B *);
 extern "C" void func_0049CC48(char *);
-extern "C" void func_0049FE28(void);
+extern "C" void pglFlush(void);
 extern "C" void func_00499948(float, float, float, float, float, float, float, float);
 extern "C" void func_004A6668(float, float, float, float, float, float, float, float);
 
@@ -27,10 +27,10 @@ extern "C" void func_00491FC0(S *self, int a, int b, int c, int d, float f0, flo
         B *bb = self->b;
         if (D_006D6184 != bb) {
             D_006D6184 = bb;
-            func_00499728(bb);
+            pgluCacheTexSetPath3(bb);
         }
         func_0049CC48(bb->buf + PDISTD__global_font_manager->idx * 0x28);
-        func_0049FE28();
+        pglFlush();
         D_006D618C = 1;
     }
     float fa = (float)a;

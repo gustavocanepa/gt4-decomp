@@ -13,15 +13,15 @@ extern "C" {
 void mWidget__virtual_70(void *,View *,int);
 Race *func_001BD3C8(View *) throw();
 float func_002313E0(View *); float func_00231400(View *); float func_00231420(View *); float func_00231440(View *);
-void RaceEntryCar__update(int); void func_004A53F8(); void pglPushAttrib(int); void func_004A2980(int); void func_004A3078(int); void func_004A3088(float); void pglFrontFace(int);
+void RaceEntryCar__update(int); void func_004A53F8(); void pglPushAttrib(int); void pglColorMask1ui(int); void func_004A3078(int); void pglClearDepth(float); void pglFrontFace(int);
 void func_003C7DA8(Race *); int func_001052E0(void *,int,int,int); void func_00105338(void *,void *,int);
 void func_0033E368(Race *,void *,void *,float,int); void func_003C7A50(Race *,void *); int func_003C7838(Race *);
 float func_003784B8(Camera *,float,float,float,float);
 void func_0033E6E0(Race *,void *,void *,void *,float,float,float);
 void func_003C7BB0(Race *,void *); void func_001056A0(void *); void func_004AA1D8(float,float,float,float);
-void func_004A1638(int); void func_004AB040(int); void func_004A2808(int,float); void func_003C73C0(Race *);
-void func_004A5688(); void func_004A29A8(int); void func_004A4550(int,int); void func_00105728(void *);
-void func_004A4810(int,int,int); void func_004A6668(float,float,float,float,float,float,float,float);
+void func_004A1638(int); void func_004AB040(int); void pglBlendFunc(int,float); void func_003C73C0(Race *);
+void func_004A5688(); void pglDepthMask(int); void func_004A4550(int,int); void func_00105728(void *);
+void pgluTexRegion_SetClampSettings(int,int,int); void func_004A6668(float,float,float,float,float,float,float,float);
 void func_004A5400(); void func_00105280(void *,int);
 }
 extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) {
@@ -38,7 +38,7 @@ extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) 
  Rect r(0.0f,0.0f,0.0f,0.0f);
  project(view,&r,&input);
  RaceEntryCar__update(1);func_004A53F8();RaceEntryCar__update(0);func_004A53F8();
- pglPushAttrib(0xc1);func_004A2980(-1);func_004A3078(0);func_004A3088(1.0f);pglFrontFace(0);
+ pglPushAttrib(0xc1);pglColorMask1ui(-1);func_004A3078(0);pglClearDepth(1.0f);pglFrontFace(0);
  Camera *cam=camera(race);
  int *params=&cam->a;
  int width=((int)r.w+2)&~3;
@@ -60,18 +60,18 @@ extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) 
  func_0033E6E0(race,&b,&c,&b,35.0f,dist,fov);func_003C7BB0(race,&b);
  if(active(cam)) {
  func_001056A0(&b);func_004AA1D8(0.7999999523162841796875f,0.7999999523162841796875f,0.5f,1.0f);
- func_004A1638(6);func_004AB040(5);func_004A1638(9);func_004A2808(0x44,1.0f);func_003C73C0(race);func_004AB040(9);
+ func_004A1638(6);func_004AB040(5);func_004A1638(9);pglBlendFunc(0x44,1.0f);func_003C73C0(race);func_004AB040(9);
  }
- func_004A5688();func_004AB040(6);func_004AB040(4);func_004AB040(5);func_004A29A8(0);
+ func_004A5688();func_004AB040(6);func_004AB040(4);func_004AB040(5);pglDepthMask(0);
  func_004A4550(3,0);func_004A4550(2,0);func_00105728(&b);func_004AA1D8(1.0f,1.0f,1.0f,1.0f);
  float half=r.w*0.5f;
  float mid=r.x+half;
  float rad;
  if(*(int*)(D_00622F4C+0x38cc4)) rad=r.w*0.75f*0.5f; else rad=half;
- func_004A4810(0,0,b.a[4]+b.a[6]-1);func_004A4810(1,0,b.a[5]+b.a[7]-1);
+ pgluTexRegion_SetClampSettings(0,0,b.a[4]+b.a[6]-1);pgluTexRegion_SetClampSettings(1,0,b.a[5]+b.a[7]-1);
  func_004A6668(mid-rad,r.y,mid+rad,r.y+r.h,0.0f,0.0f,(float)width,(float)(height-1));
  func_004A5400();RaceEntryCar__update(1);func_004A5400();RaceEntryCar__update(0);
- func_004AB040(15);func_004A1638(17);func_004A1638(6);func_004A2808(0x44,1.0f);
+ func_004AB040(15);func_004A1638(17);func_004A1638(6);pglBlendFunc(0x44,1.0f);
  func_00105280(&c,2);func_00105280(&b,2);
  }
  }

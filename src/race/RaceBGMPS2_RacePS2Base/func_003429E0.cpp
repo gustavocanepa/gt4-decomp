@@ -21,8 +21,8 @@ struct GlobalGraphicsContext { char contextPadding[0x134]; s32 baseVramAddress; 
 extern char D_0061850C[];
 
 extern "C" void func_00105728(void *bufferPtr);
-extern "C" s32 func_004A7C60(void);
-extern "C" void func_004A9378(s32 buffer0, s32 buffer1, s32 buffer2, s32 width, s32 height);
+extern "C" s32 pglGetField(void);
+extern "C" void pgluCopyPixelsToAlpha(s32 buffer0, s32 buffer1, s32 buffer2, s32 width, s32 height);
 
 typedef s32 (*CameraCheckFn)(char *cameraObject);
 
@@ -37,8 +37,8 @@ extern "C" void func_003429E0(char *raceBaseContext) {
                 s32 vramOffset1 = vramBase + 0x23000;
                 s32 vramOffset2 = vramBase + 0x46000;
                 func_00105728(activeBuffer);
-                func_004A9378(vramBase, vramOffset1, vramOffset2, 0x280, 0xE0);
-                *(unsigned char *)(raceBaseContext + 0xCF59) = func_004A7C60();
+                pgluCopyPixelsToAlpha(vramBase, vramOffset1, vramOffset2, 0x280, 0xE0);
+                *(unsigned char *)(raceBaseContext + 0xCF59) = pglGetField();
                 *(float *)(raceBaseContext + 0xCF3C) = maxf(1.0f - 0x1.111110p-6f / *(float *)(raceBaseContext + 0xCF40), 0.0f);
             }
         }

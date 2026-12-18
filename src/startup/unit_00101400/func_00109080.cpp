@@ -17,11 +17,11 @@ struct Obj {
 };
 extern "C" void func_00101538(int);
 extern "C" void func_00109048(Obj *, s32, f32) throw();
-extern "C" s32 func_004A7C60(void);
+extern "C" s32 pglGetField(void);
 extern s32 D_006186F4;
 
 extern "C" void func_00109080(Obj *self) {
-    if (func_004A7C60() == 4) {
+    if (pglGetField() == 4) {
         if (self->n7C != 0) {
             self->n7C--;
             self->f74 = 1.0f - (f32)self->n7C / (f32)self->n78;

@@ -7,10 +7,10 @@ struct Obj { char pad[0x4c]; Entry *vt; };
 struct Holder { char pad[0x10]; Obj *obj; };
 extern "C" void func_00174148(void *) throw();
 extern "C" void func_001740F0(void *, int) throw();
-extern "C" void func_002FE278(void *, int);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(void *, int);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_005D15A8(char *);
 extern "C" s32 func_005D1260(char *);
 extern "C" Obj *__dynamic_cast_2(Fn, Fn, int, char *, Fn, Obj *);
@@ -33,13 +33,13 @@ extern "C" void MMemoryCardFile__get_portrait(s32 *arg0) {
     s32 flag;
     if (object == 0 || invoke(object) == 0) flag = 0;
     else flag = 1;
-    func_002FE278(buf, flag);
+    adhoc__boxInt(buf, flag);
     if (arg0 != buf) {
         newVal = buf[0];
-        if (newVal) func_003285A8(newVal);
+        if (newVal) RefCounter__retain(newVal);
         oldVal = *arg0;
-        if (oldVal) func_003285F8(oldVal);
+        if (oldVal) RefCounter__release(oldVal);
         *arg0 = newVal;
     }
-    func_002FC870(buf, 2);
+    HInt__dtor(buf, 2);
 }

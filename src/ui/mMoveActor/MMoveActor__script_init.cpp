@@ -15,7 +15,7 @@ extern "C" void func_002C03E0(void *, void *) throw();
 extern "C" void func_002C16E0(void *, void *);
 extern "C" void func_002C1718(void *, void *, float);
 extern "C" void func_002C1750(void *);
-extern "C" void func_002F7B68(void *, int);
+extern "C" void HFloat__dtor(void *, int);
 extern "C" void func_002F7BC0(void *, void *);
 extern "C" float func_002F9158(void *);
 
@@ -42,14 +42,14 @@ extern "C" void MMoveActor__script_init(void *self, void *arg1, s32 n, char *arg
         if (n >= 4) {
             func_002F7BC0(p4, args + 0xC);
             f21 = func_002F9158(p4->v);
-            func_002F7B68(p4, 2);
+            HFloat__dtor(p4, 2);
         }
         func_002C16E0(h.o, p1->v);
         h.o->set(V4(func_002F9158(p2->v), func_002F9158(p3->v), out[0], out[1]), f21);
         func_002C1750(h.o);
         h.o->f54 = 0;
-        func_002F7B68(p3, 2);
-        func_002F7B68(p2, 2);
+        HFloat__dtor(p3, 2);
+        HFloat__dtor(p2, 2);
         func_002550B8(p1, 2);
         func_002C0388(&h, 2);
     }

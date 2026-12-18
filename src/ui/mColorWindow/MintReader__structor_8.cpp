@@ -1,4 +1,4 @@
-/* Returns 1 when MWidgetReader__structor_0(a0) is set; else passes basic_string<char>(D_0069ADE0) and a callback object (vtable D_00669E18, a0 + 0xB0) to func_0020FD38(a1, &s, &cb) and returns 1 on success; else passes basic_string<char>(D_0069ADE8) and a callback object (vtable MintReader__vtable, pointing at a local value) and on success stores the value at a0 + 0xC0 and returns 1, else 0. Each callback destructor resets the vtable and calls the base dtor MReaderBase__structor_0(&cb, 0); the two blocks' locals overlap in one union (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
+/* Returns 1 when MWidgetReader__structor_0(a0) is set; else passes basic_string<char>(D_0069ADE0) and a callback object (vtable D_00669E18, a0 + 0xB0) to func_0020FD38(a1, &s, &cb) and returns 1 on success; else passes basic_string<char>(D_0069ADE8) and a callback object (vtable MintReader__vtable, pointing at a local value) and on success stores the value at a0 + 0xC0 and returns 1, else 0. Each callback destructor resets the vtable and calls the base dtor MReaderBase__dtor(&cb, 0); the two blocks' locals overlap in one union (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -20,7 +20,7 @@ extern void *MintReader__vtable[];
 struct Cb { void **vtbl; char *p; };
 extern "C" s32 MWidgetReader__structor_0(void *a);
 extern "C" s32 func_0020FD38(void *a, String *s, Cb *cb);
-extern "C" void MReaderBase__structor_0(Cb *cb, s32 flags);
+extern "C" void MReaderBase__dtor(Cb *cb, s32 flags);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -78,7 +78,7 @@ extern "C" s32 MintReader__structor_8(char *a0, void *a1) {
         ((struct MintReader__structor_8_pcb *)pcb)->unk4 = p;
         r = func_0020FD38(a1, u.a.s, pcb);
         pcb->vtbl = D_00669E18;
-        MReaderBase__structor_0(pcb, 0);
+        MReaderBase__dtor(pcb, 0);
         destroy(u.a.s);
     }
     if (r)
@@ -90,7 +90,7 @@ extern "C" s32 MintReader__structor_8(char *a0, void *a1) {
         u.b.cb.p = (char *)u.b.val;
         r = func_0020FD38(a1, ps, &u.b.cb);
         u.b.cb.vtbl = MintReader__vtable;
-        MReaderBase__structor_0(&u.b.cb, 0);
+        MReaderBase__dtor(&u.b.cb, 0);
         destroy(ps);
     }
     if (r) {

@@ -18,10 +18,10 @@ struct S00659988 {
 
 extern "C" void * func_001DC650(void *);
 extern "C" void * func_00227110(void *, s32);
-extern "C" void * func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void * adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00227128(void *, s32);
 extern "C" void func_001DC5F8(void *, s32);
 
@@ -38,19 +38,19 @@ extern "C" void MNetwork__imHaveMessage(s32 *arg0) {
     func_001DC650(p_s3);
     p_s2 = buf1;
     func_00227110(p_s2, *p_s3 + 0x1c4);
-    func_002FE278(buf0, *(s32 *)((char *)(*p_s2) + 0x18));
+    adhoc__boxInt(buf0, *(s32 *)((char *)(*p_s2) + 0x18));
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
     func_00227128(p_s2, 0x2);
     func_001DC5F8(p_s3, 0x2);
 }

@@ -8,8 +8,8 @@
 #include <stl_tempbuf.h>
 #include <stl_heap.h>
 #include <stl_algo.h>
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct Ref {
     void *value;
     Ref(const Ref &) __asm__("func_00309360");
@@ -17,8 +17,8 @@ struct Ref {
     Ref &operator=(const Ref &other) {
         if (this != &other) {
             void *p = other.value;
-            if (p) func_003285A8(p);
-            if (value) func_003285F8(value);
+            if (p) RefCounter__retain(p);
+            if (value) RefCounter__release(value);
             value = p;
         }
         return *this;

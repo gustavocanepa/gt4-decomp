@@ -14,8 +14,8 @@ extern "C" void func_00203148(void *arg0, f32 a, f32 b, f32 c, f32 d);
 extern "C" void func_00203620(void *arg0, int arg1);
 extern "C" void func_00203678(void *arg0, void *arg1);
 extern "C" void func_00204558(void *arg0, void *arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void MColorObject__interpolate(s32 *arg0, s32 arg1, char *arg2) {
     s32 buf0[4];
@@ -50,11 +50,11 @@ extern "C" void MColorObject__interpolate(s32 *arg0, s32 arg1, char *arg2) {
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *arg0 = newVal;
         }

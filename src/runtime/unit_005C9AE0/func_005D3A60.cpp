@@ -13,10 +13,10 @@ struct Handle {
 
 extern "C" void func_001DC5F8(void *arg0, int arg1);
 extern "C" void func_001DC650(void *arg0, void *arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 static inline Obj *hget(Handle *h) { return h->p; }
 
@@ -29,18 +29,18 @@ extern "C" void func_005D3A60(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
     {
         void *r = (hget(po)->*pmf)();
         Handle *ph = &h;
-        func_002FE278(ph, r);
+        adhoc__boxInt(ph, r);
         if ((void *)arg0 != (void *)ph) {
             void *p = ph->p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(ph, 2);
+        HInt__dtor(ph, 2);
     }
     func_001DC5F8(po, 2);
 }

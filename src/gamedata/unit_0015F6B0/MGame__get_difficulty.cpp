@@ -20,8 +20,8 @@ extern "C" void func_0015F388(void *, int) throw();
 extern "C" int func_0015F3E0(void *) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" const char *func_00430270(s32);
 extern "C" s32 func_00430298(const char *);
 
@@ -72,8 +72,8 @@ extern "C" void MGame__get_difficulty(s32 *out, s32 unused, s32 argCount, Obj **
         func_00314B20(&h, textPtr);
         if (out != (s32 *)&h) {
             s32 nv = (s32)h.p;
-            if (nv) func_003285A8(nv);
-            if (*out) func_003285F8(*out);
+            if (nv) RefCounter__retain(nv);
+            if (*out) RefCounter__release(*out);
             *out = nv;
         }
         func_00312318(&h, 2);

@@ -22,8 +22,8 @@ struct Obj {
 
 extern "C" f32 func_0036EA50(void *) throw();
 extern "C" f32 func_0036EA98(void *) throw();
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
@@ -54,7 +54,7 @@ extern "C" s32 func_00384200(Obj *self) {
     *pz = 0.0f;
     if ((f32)self->m140 / 60.0f >= 1.0f)
         self->mE8 = 3;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     func_004A79D8(*pz);
@@ -63,6 +63,6 @@ extern "C" s32 func_00384200(Obj *self) {
     func_004A7844(-*p184, -self->m188, -self->m18C);
     func_004A7550((char *)self + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     return 1;
 }

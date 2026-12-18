@@ -10,10 +10,10 @@ extern "C" void func_00236680(H *, s32);
 extern "C" void func_002366D8(H *, void *);
 extern "C" f32 func_00239018(void *);
 extern "C" void func_00239020(void *, f32);
-extern "C" void func_002FC870(H *, s32);
-extern "C" void func_002FE278(H *, s32);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(H *, s32);
+extern "C" void adhoc__boxInt(H *, s32);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 extern "C" void MScaleBar__get_index(H *self, void *a1, s32 mode, Obj **args) {
     H h;
@@ -33,14 +33,14 @@ extern "C" void MScaleBar__get_index(H *self, void *a1, s32 mode, Obj **args) {
             out = &h;
             r = f - 0.5f;
         }
-        func_002FE278(out, (s32)r);
+        adhoc__boxInt(out, (s32)r);
         if (self != &h) {
             void *n = h.p;
-            if (n != 0) func_003285A8(n);
-            if (self->p != 0) func_003285F8(self->p);
+            if (n != 0) RefCounter__retain(n);
+            if (self->p != 0) RefCounter__release(self->p);
             self->p = n;
         }
-        func_002FC870(&h, 2);
+        HInt__dtor(&h, 2);
     } else if (mode == 1) {
         func_002366D8(&h, a1);
         void *bar = h.p;

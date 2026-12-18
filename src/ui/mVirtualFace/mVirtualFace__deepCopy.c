@@ -5,8 +5,8 @@ void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
 M2C_UNK mWidget__deepCopy(void *);                            /* extern */
-M2C_UNK func_003285A8(s32);                         /* extern */
-M2C_UNK func_003285F8(s32);                         /* extern */
+M2C_UNK RefCounter__retain(s32);                         /* extern */
+M2C_UNK RefCounter__release(s32);                         /* extern */
 void *__dynamic_cast_2(s32, M2C_UNK, M2C_UNK, void *, M2C_UNK, void *); /* extern */
 
 extern char mVirtualFace__tf[];
@@ -27,11 +27,11 @@ void mVirtualFace__deepCopy(void *arg0, void *arg1) {
         if ((arg0 + 0xA0) != (var_v0 + 0xA0)) {
             temp_s0 = M2C_FIELD(var_v0, s32 *, 0xA0);
             if (temp_s0 != 0) {
-                func_003285A8(temp_s0);
+                RefCounter__retain(temp_s0);
             }
             temp_a0 = M2C_FIELD(arg0, s32 *, 0xA0);
             if (temp_a0 != 0) {
-                func_003285F8(temp_a0);
+                RefCounter__release(temp_a0);
             }
             M2C_FIELD(arg0, s32 *, 0xA0) = temp_s0;
         }

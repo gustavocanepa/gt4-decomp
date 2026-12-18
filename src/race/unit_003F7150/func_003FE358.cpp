@@ -1,6 +1,6 @@
 extern "C" void func_00395910(int, float *, int *, float *);
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
@@ -21,7 +21,7 @@ extern "C" float func_003FE358(int a, float *p, int *q)
     *vy = res;
     *vz = res;
     v[3] = 1.0f;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     float t1 = *(float *)((char *)p + o1) + 3.0f;
@@ -37,6 +37,6 @@ extern "C" float func_003FE358(int a, float *p, int *q)
     if (*q >= 0 && pl[1] != 0.0f)
         res = -(r[0] * pl[0] + r[2] * pl[2] + pl[3]) / pl[1];
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     return res;
 }

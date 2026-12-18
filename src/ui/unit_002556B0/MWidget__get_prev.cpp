@@ -3,8 +3,8 @@
 extern "C" void func_00255110(s32 *arg0);
 extern "C" s32 func_0025C2E8(s32 arg0);
 extern "C" void func_00309348(s32 *arg0, s32 *arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" void func_00309378(s32 *arg0, s32 arg1);
 extern "C" void func_002550B8(s32 *arg0, s32 arg1);
 
@@ -23,11 +23,11 @@ extern "C" void MWidget__get_prev(s32 *arg0) {
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

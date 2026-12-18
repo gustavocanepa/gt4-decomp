@@ -5,8 +5,8 @@ extern "C" void *func_00326750(unsigned int,int,const char *);
 extern "C" void mWindowEvent__structor_0(Obj *,int,int);
 extern "C" void func_002A95E0(void *,Obj **);
 extern "C" void func_002AB508(void *,int) throw();
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 extern "C" void MKeyReleaseEvent__script_new(int *dst) {
     float zero = 0.0f;
     int buf[4];
@@ -23,9 +23,9 @@ extern "C" void MKeyReleaseEvent__script_new(int *dst) {
     func_002A95E0(buf,pt);
     if (dst != buf) {
         int n = buf[0];
-        if (n) func_003285A8(n);
+        if (n) RefCounter__retain(n);
         int old = *dst;
-        if (old) func_003285F8(old);
+        if (old) RefCounter__release(old);
         *dst = n;
     }
     func_002AB508(buf,2);

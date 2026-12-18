@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 // Script adapter: obtain the players in the requested lobby, or the current lobby.
 // Reference-counted handles use nontrivial copies and indirect class returns.
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct Handle {
     void *object;
     Handle();
@@ -10,8 +10,8 @@ struct Handle {
     Handle &operator=(const Handle &other) {
         if (this != &other) {
             void *next = other.object;
-            if (next) func_003285A8(next);
-            if (object) func_003285F8(object);
+            if (next) RefCounter__retain(next);
+            if (object) RefCounter__release(object);
             object = next;
         }
         return *this;

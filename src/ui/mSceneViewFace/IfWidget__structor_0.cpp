@@ -3,8 +3,8 @@
 extern char IfWidget__vtable[];
 extern "C" void func_00250BF8(void *, void *);
 extern "C" void func_0024B218(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0024B248(void *, s32);
 extern "C" void func_005DD9C0(void *);
 
@@ -31,10 +31,10 @@ extern "C" void IfWidget__structor_0(IfWidget *arg0, void *arg1) {
     if (v_s1 != p_s3) {
         v_s0 = *p_s3;
         if (v_s0 != 0) {
-            func_003285A8(v_s0);
+            RefCounter__retain(v_s0);
         }
         if (*v_s1 != 0) {
-            func_003285F8(*v_s1);
+            RefCounter__release(*v_s1);
         }
         *v_s1 = v_s0;
     }

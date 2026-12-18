@@ -18,7 +18,7 @@ struct O {
 extern char MintReader__vtable[];
 
 extern "C" s32 func_0024DB78(struct S *arg0, s32 arg1);
-extern "C" void MReaderBase__structor_0(struct S *arg0, s32 arg1);
+extern "C" void MReaderBase__dtor(struct S *arg0, s32 arg1);
 
 extern "C" void MintReader__structor_21(struct O *arg0, s32 arg1, s32 arg2) {
     struct S s;
@@ -34,5 +34,5 @@ extern "C" void MintReader__structor_21(struct O *arg0, s32 arg1, s32 arg2) {
     s.w1 = v + arg2;
     func_0024DB78(&s, arg1);
     s.w0 = tag;
-    MReaderBase__structor_0(&s, 0);
+    MReaderBase__dtor(&s, 0);
 }

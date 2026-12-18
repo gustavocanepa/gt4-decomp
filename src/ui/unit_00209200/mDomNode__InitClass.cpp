@@ -51,7 +51,7 @@ extern char D_006974F0[];
 extern char D_00697500[];
 extern char D_00697508[];
 extern char D_00697510[];
-extern char D_0082AB18[];
+extern char HSymbol__OP_ELEM_0020AB78[];
 extern "C" void MDomNode__op_elem(void);
 extern "C" void MDomNode__hasAttribute(void);
 extern "C" void MDomNode__getAttribute(void);
@@ -88,7 +88,7 @@ extern "C" void mDomNode__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_002F36E0(cls, D_0082AB18, MDomNode__op_elem);
+    func_002F36E0(cls, HSymbol__OP_ELEM_0020AB78, MDomNode__op_elem);
     {
         Str *namePtr = &name;
         const char *literal = D_006974D0;

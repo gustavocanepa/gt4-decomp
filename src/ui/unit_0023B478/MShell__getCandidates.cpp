@@ -21,8 +21,8 @@ extern "C" void func_00312318(void *,int);
 extern "C" void func_00312370(void *,void *);
 extern "C" void func_00314B20(void *,void *);
 extern "C" void func_00326798(void *,int,int,const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" int func_00594470(const char *,const char *,unsigned);
 extern "C" void func_005A6AB0(void *,const void *,int) throw();
@@ -43,7 +43,7 @@ static inline void release(Str *s) {
     if (--q->ref == 0) { int size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
 }
 static inline void getstr(Str *s,void *p) {Obj *o=(Obj *)p;Ent *e=(Ent *)(o->vt+0x18);e->fn(s,(char *)o+e->d);}
-static inline void assign(void **a,void **b) {if(a!=b){void *p=*b;if(p)func_003285A8(p);if(*a)func_003285F8(*a);*a=p;}}
+static inline void assign(void **a,void **b) {if(a!=b){void *p=*b;if(p)RefCounter__retain(p);if(*a)RefCounter__release(*a);*a=p;}}
 extern "C" void MShell__getCandidates(void **out,void *arg1,int argc,void **args) {
  union {Str s; H h;} u0;
  H array;

@@ -40,7 +40,7 @@ extern char PDISTD__UNIT_MANAGER[];
 
 extern "C" {
 void ShowRoomCar__structor_0(char *);
-void ShowRoomCar__structor_1(char *, s32);
+void ShowRoomCar__dtor(char *, s32);
 void func_00364868(char *, char *, s32);
 f32 func_00364E78(char *, s32 *);
 void RaceMessageDisplay__setMessage(void *, const char *, f32, f32);
@@ -111,7 +111,7 @@ extern "C" void RaceDisplay__virtual_44(Self *self, f32 fparg0, f32 fparg1, f32 
     if (t2 != 0) {
         func_0057DA20(buf, t2, spC0, spE0, sp100);
     }
-    ShowRoomCar__structor_1(sa0, 2);
+    ShowRoomCar__dtor(sa0, 2);
     Msg *m2 = &self->m27CC;
     RaceMessageDisplay__setFont(m2, D_006A05B8, 1);
     m2->color = 0x80C8C8C8;

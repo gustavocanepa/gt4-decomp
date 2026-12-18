@@ -1,7 +1,7 @@
 extern "C" void func_00221B28(void *);
 extern "C" void func_00221AD0(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" int func_002FE250(int);
 
 struct VEntry { short delta; short index; void (*fn)(void *, int); };
@@ -28,7 +28,7 @@ extern "C" void MNetConf__set_use_auto_dns(void *arg0, void *arg1, int count, vo
         char *self = (char *)o + e->delta;
         int arg = func_002FE250(get(&b)) != 0;
         e->fn(self, arg);
-        func_002FC870(&b, 2);
+        HInt__dtor(&b, 2);
         func_00221AD0(&a, 2);
     }
 }

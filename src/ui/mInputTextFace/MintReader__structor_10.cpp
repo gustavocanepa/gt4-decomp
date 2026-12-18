@@ -69,21 +69,21 @@ extern "C" int func_002030A0(void *);
 extern "C" void *func_002030E8(void *,void *);
 extern "C" void func_00203118(void *,int);
 extern "C" int MColorReader__structor_0(void *,void *);
-extern "C" void MColorReader__structor_1(void *,int);
+extern "C" void MColorReader__dtor(void *,int);
 extern "C" int func_0020FD38(void *,Str *,Reader *);
-extern "C" void MReaderBase__structor_0(void *,int);
+extern "C" void MReaderBase__dtor(void *,int);
 extern "C" void func_002A6C98(void *,int) throw();
 extern char MintReader__vtable[];
 inline int readColor(void *node, Str *ps, Reader *pr, void *color) {
  MColorReader__structor_0(pr,color);
  int ok=func_0020FD38(node,ps,pr);
- MColorReader__structor_1(pr,2);
+ MColorReader__dtor(pr,2);
  return ok;
 }
 inline int readInt(void *node, Str *ps, Reader *pr, int *value) {
  pr->u.vtbl=MintReader__vtable; pr->dst=value;
  int ok=func_0020FD38(node,ps,pr);
- pr->u.vtbl=MintReader__vtable; MReaderBase__structor_0(pr,0);
+ pr->u.vtbl=MintReader__vtable; MReaderBase__dtor(pr,0);
  return ok;
 }
 extern "C" int MintReader__structor_10(char *self,void *node) {

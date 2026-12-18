@@ -26,8 +26,8 @@ extern "C" Handle *func_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" Handle *func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -74,7 +74,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 
@@ -83,8 +83,8 @@ extern "C" void func_001DC5F8(void *, int) throw();
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" int func_002FE250(void *);
 extern "C" long func_001F6A50(void *, int, char *, int *, int *, char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void MNetwork__getGameInfoLAN(void **dst, void *ctx, int n, void *args) {
     if (n > 0) {
         Handle h;
@@ -110,18 +110,18 @@ extern "C" void MNetwork__getGameInfoLAN(void **dst, void *ctx, int n, void *arg
             func_002EFBF0(pl);
             Handle *pt = &tmp;
             { void *p = get(pl); String *ps = &s; construct(ps, buf); add_str(p, ps, &v, pt); }
-            { void *p = get(pl); func_002FE278(&v2, num1); add_int(p, &v2, pt); }
-            { void *p = get(pl); func_002FE278(&v3, num2); add_int(p, &v3, pt); }
+            { void *p = get(pl); adhoc__boxInt(&v2, num1); add_int(p, &v2, pt); }
+            { void *p = get(pl); adhoc__boxInt(&v3, num2); add_int(p, &v3, pt); }
             { void *p = get(pl); String *ps = &s2; construct(ps, buf2); add_str(p, ps, &v4, pt); }
             if ((void *)dst != (void *)pl) {
                 void *p = pl->p;
-                if (p) func_003285A8(p);
-                if (*dst) func_003285F8(*dst);
+                if (p) RefCounter__retain(p);
+                if (*dst) RefCounter__release(*dst);
                 *dst = p;
             }
             func_002ED5C0(pl, 2);
         }
-        func_002FC870(pi, 2);
+        HInt__dtor(pi, 2);
         func_001DC5F8(&h, 2);
     }
 }

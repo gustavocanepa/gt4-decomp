@@ -4,25 +4,25 @@ struct Slot { short delta; short pad; int (*fn)(void *); };
 struct Obj { int pad; Slot *vt; };
 extern "C" void func_0022ACC8(void *, int) throw();
 extern "C" void *func_0022AD20(void *, void *) throw();
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, int);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void MRenderContext__get_clear(void **out, void *arg1, int n, Obj **args) {
     Owner *a[4];
     void *b[4];
     if (n == 0) {
         func_0022AD20(a, arg1);
         void **pb = b;
-        func_002FE278(pb, a[0]->target->flag != 0);
+        adhoc__boxInt(pb, a[0]->target->flag != 0);
         if (out != pb) {
             void *value = pb[0];
-            if (value) func_003285A8(value);
+            if (value) RefCounter__retain(value);
             void *old = out[0];
-            if (old) func_003285F8(old);
+            if (old) RefCounter__release(old);
             out[0] = value;
         }
-        func_002FC870(pb, 2);
+        HInt__dtor(pb, 2);
         func_0022ACC8(a, 2);
         return;
     }

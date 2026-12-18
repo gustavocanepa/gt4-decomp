@@ -39,8 +39,8 @@ extern "C" void func_00384BC8(char *);
 extern "C" void func_00384EE8(char *, s32, s32, f32, f32);
 extern "C" void func_003FC618(char *, f32 *);
 extern "C" void func_003FC698(char *, f32 *);
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7454();
@@ -153,7 +153,7 @@ extern "C" s32 func_00382E30(char *self, char *owner, s32 unused, char *car) {
     f32 px = -func_00344798(model, 0.0f);
     f32 py = 0.2f - func_003447F8(model, 0.0f);
     f32 pz = -func_00344828(model, 0.0f);
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     f32 *eye = M2C_FIELD(view, f32 **, 0x44);
@@ -175,7 +175,7 @@ extern "C" s32 func_00382E30(char *self, char *owner, s32 unused, char *car) {
     func_004A7844(px, py, pz);
     func_004A7550(self + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     M2C_FIELD(self, f32 *, 0x34) = -bank * 0x1.ca5dc0p+5f;
     M2C_FIELD(self, f32 *, 0x38) = -pitch * 0x1.ca5dc0p+5f;
     M2C_FIELD(self, f32 *, 0x3C) = heading * 0x1.ca5dc0p+5f;

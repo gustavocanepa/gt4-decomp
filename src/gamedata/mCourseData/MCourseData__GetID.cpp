@@ -2,7 +2,7 @@
 /* Script native for MCourseData.GetID (inferred from the symbol name): turns a course name string into an integer id.
  * args[0] is read as a string through vtable slot 0x18 (the union u holds the string, then is reused as an int handle buffer),
  * c_str() is taken (empty string falls back to D_00693270), the std::string is released, and func_00447C78(name) gives the id,
- * masked with 0xFFFFFFFF as the compiler wants a long truncated to 32 bits. func_002FE278 boxes the id into an int handle that is
+ * masked with 0xFFFFFFFF as the compiler wants a long truncated to 32 bits. adhoc__boxInt boxes the id into an int handle that is
  * stored into ret with retain-new / release-old. Skipped when argc <= 0. */
 typedef int s32;
 typedef unsigned char u8;
@@ -20,10 +20,10 @@ extern char D_00693270[];
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" long func_00447C78(const char *s);
-extern "C" void func_002FE278(void *ret, s32 argc);
-extern "C" void func_002FC870(void *ret, int argc);
-extern "C" void func_003285A8(s32 ret);
-extern "C" void func_003285F8(s32 ret);
+extern "C" void adhoc__boxInt(void *ret, s32 argc);
+extern "C" void HInt__dtor(void *ret, int argc);
+extern "C" void RefCounter__retain(s32 ret);
+extern "C" void RefCounter__release(s32 ret);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -56,18 +56,18 @@ extern "C" void MCourseData__GetID(s32 *ret, s32 argc, VObj **args) {
         nameText = c_str(&tmp.s);
         release(&tmp.s);
         courseId = func_00447C78(nameText) & 0xFFFFFFFFL;
-        func_002FE278(&tmp, courseId);
+        adhoc__boxInt(&tmp, courseId);
         if (ret != tmp.h) {
             newVal = tmp.h[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *ret = newVal;
         }
-        func_002FC870(&tmp, 2);
+        HInt__dtor(&tmp, 2);
     }
 }

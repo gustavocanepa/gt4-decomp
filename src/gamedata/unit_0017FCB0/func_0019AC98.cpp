@@ -32,8 +32,8 @@ extern "C" void *func_002EEEB0(void *, void *, void *);
 extern "C" void func_002EFBF0(void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, int);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" s32 func_0057F260(const char *);
@@ -81,10 +81,10 @@ extern "C" void func_0019AC98(void *arg0, void *arg1, void *arg2, const char *te
     {
         Obj16 *flagValuePtr = &flagValue;
         void *handleRaw = handle.p;
-        func_002FE278(flagValuePtr, flag != 0);
+        adhoc__boxInt(flagValuePtr, flag != 0);
         func_002EEEB0(resultPtr, handleRaw, flagValuePtr);
         func_00309378(resultPtr, 2);
-        func_002FC870(flagValuePtr, 2);
+        HInt__dtor(flagValuePtr, 2);
     }
     {
         Str *strPtr = &fixedName;

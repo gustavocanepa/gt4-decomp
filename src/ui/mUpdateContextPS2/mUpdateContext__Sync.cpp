@@ -1,6 +1,6 @@
-extern void func_004A22C0(void);
+extern void pglSyncV(void);
 
 void mUpdateContext__Sync(void)
 {
-    func_004A22C0();
+    pglSyncV();
 }

@@ -2,24 +2,24 @@
 extern "C" void func_001DC5F8(void *, int) throw();
 extern "C" void func_001DC650(void *, s32) throw();
 extern "C" s32 func_001F66F8(s32, s32, s32);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
 struct H { s32 p[4]; H(const H &); };
-extern "C" H func_002FE278(s32);
+extern "C" H adhoc__boxInt(s32);
 inline void *operator new(unsigned int, void *p) { return p; }
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline void assign(s32 *dst, s32 *src) { s32 newVal, oldVal;
             if (dst != src) {
                 newVal = *src;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *dst;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *dst = newVal;
             }
@@ -45,16 +45,16 @@ extern "C" void MNetwork__glistLAN(s32 *arg0, s32 arg1, s32 arg2, char *arg3) {
         s0 = func_002FE250(*p_s4);
         r = func_001F66F8(buf0[0], s0, func_002FE250(*p_s3));
         if (r == 0) {
-            new (buf3) H(func_002FE278(0));
+            new (buf3) H(adhoc__boxInt(0));
             assign(arg0, buf3);
-            func_002FC870(buf3, 2);
+            HInt__dtor(buf3, 2);
         } else {
-            new (buf3) H(func_002FE278(1));
+            new (buf3) H(adhoc__boxInt(1));
             assign(arg0, buf3);
-            func_002FC870(buf3, 2);
+            HInt__dtor(buf3, 2);
         }
-        func_002FC870(p_s3, 2);
-        func_002FC870(p_s4, 2);
+        HInt__dtor(p_s3, 2);
+        HInt__dtor(p_s4, 2);
         func_001DC5F8(buf0, 2);
     }
 }

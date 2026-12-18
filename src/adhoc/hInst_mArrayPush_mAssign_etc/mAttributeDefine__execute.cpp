@@ -19,8 +19,8 @@ struct S00659988 {
 extern "C" s32 HValue__isValid(void *);
 extern "C" s32 func_00322060(void *);
 extern "C" void func_0032BD38(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0032BA00(void *, s32);
 extern "C" void func_003065F0(s32, void *);
 
@@ -48,10 +48,10 @@ extern "C" void mAttributeDefine__execute(mAttributeDefineLayout *self, void *ar
         v_s0 = buf0[0];
         if (v_s1 != buf0) {
             if (v_s0 != 0) {
-                func_003285A8(v_s0);
+                RefCounter__retain(v_s0);
             }
             if (*v_s1 != 0) {
-                func_003285F8(*v_s1);
+                RefCounter__release(*v_s1);
             }
             *v_s1 = v_s0;
         }

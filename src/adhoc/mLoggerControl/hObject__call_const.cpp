@@ -7,8 +7,8 @@ struct State { char pad0[0x2C]; Store *store; };
 extern char HSymbol__OP_CALL[];
 extern "C" void func_0030BB18(void *);
 extern "C" void hObject__send(void *, void *, const void *, s32, const void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00309378(void *, s32) throw();
 extern "C" void hObject__call_const(void *self, State **arg1, s32 arg2, const void *arg3) {
     Handle h;
@@ -18,8 +18,8 @@ extern "C" void hObject__call_const(void *self, State **arg1, s32 arg2, const vo
     Obj **dst = s->data + s->count;
     if (dst != (Obj **)&h) {
         Obj *p = h.p;
-        if (p) func_003285A8(p);
-        if (*dst) func_003285F8(*dst);
+        if (p) RefCounter__retain(p);
+        if (*dst) RefCounter__release(*dst);
         *dst = p;
     }
     s->count++;

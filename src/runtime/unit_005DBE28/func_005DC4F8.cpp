@@ -7,20 +7,20 @@ extern "C" void func_002EA590(void *, int);
 extern "C" int func_002EAB90(int, int, void *);
 extern "C" void func_002ECDE0(void *);
 extern "C" void *func_00326750(unsigned, int, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 extern "C" Obj *func_005DC4F8(int flag) {
     if (flag) {
         if (D_006191C8) {
-            func_003285F8(D_006191C8);
+            RefCounter__release(D_006191C8);
         }
         D_006191C8 = 0;
     } else if (!D_006191C8) {
         Obj *p = (Obj *)func_00326750(0x18, 4, D_00698E08);
         mSound__structor_0(p);
         D_006191C8 = p;
-        func_003285A8(p);
+        RefCounter__retain(p);
 
         Obj *o = D_006191C8;
         Entry *e = (Entry *)(o->vtbl + 0x20);

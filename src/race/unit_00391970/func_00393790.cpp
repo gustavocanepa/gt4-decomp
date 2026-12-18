@@ -1,10 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern int D_006184F0;
 extern "C" int func_004997B0(int,unsigned,unsigned,void*);
-extern "C" int func_0049FD50(int,void*,void*,int,int,int);
+extern "C" int pgluTriangleStrip3fv(int,void*,void*,int,int,int);
 extern "C" void func_004A1638(unsigned);
 extern "C" void func_004A4550(int,int);
-extern "C" void func_004A4810(int,unsigned,unsigned);
+extern "C" void pgluTexRegion_SetClampSettings(int,unsigned,unsigned);
 extern "C" float *func_004A5B70(int);
 inline unsigned leadingSigns(unsigned x){unsigned r;asm("plzcw %0, %1":"=r"(r):"r"(x));return r;}
 inline unsigned extentPower(unsigned n){return 1U<<(31^(leadingSigns(n-1)&31));}
@@ -40,6 +40,6 @@ extern "C" void func_00393790(Obj *self,int mode,float x0,float y0,float x1,floa
  uv[4]=u0; uv[5]=1.0f; uv[6]=u1; uv[7]=1.0f;
  func_004997B0(2,w,h,self->tex[mode]);
  func_004A4550(4,2);func_004A4550(5,2);
- func_004A4810(0,0,w-1);func_004A4810(1,0,h-1);
- func_0049FD50(4,pos,uv,0,0,0);
+ pgluTexRegion_SetClampSettings(0,0,w-1);pgluTexRegion_SetClampSettings(1,0,h-1);
+ pgluTriangleStrip3fv(4,pos,uv,0,0,0);
 }

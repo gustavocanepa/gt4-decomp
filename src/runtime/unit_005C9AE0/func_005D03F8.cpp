@@ -7,8 +7,8 @@ struct Obj {
 extern "C" void func_001BC5F8(void *arg0, int arg1);
 extern "C" void *func_001BC650(void *arg0, void *arg1);
 extern "C" void func_00309378(void *arg0, int arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 struct Handle {
     void *p;
@@ -18,10 +18,10 @@ struct Handle {
         if (this != &o) {
             void *q = o.p;
             if (q != 0) {
-                func_003285A8(q);
+                RefCounter__retain(q);
             }
             if (p != 0) {
-                func_003285F8(p);
+                RefCounter__release(p);
             }
             p = q;
         }

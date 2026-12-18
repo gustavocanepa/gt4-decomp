@@ -25,8 +25,8 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_002F54A8(void *arg0, int arg1);
 extern "C" void func_002F5EC0(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void Exception__script_new(s32 *result) {
     s32 temporaryHandle[8];
@@ -49,11 +49,11 @@ extern "C" void Exception__script_new(s32 *result) {
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }

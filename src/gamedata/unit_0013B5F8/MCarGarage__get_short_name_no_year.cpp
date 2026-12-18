@@ -39,8 +39,8 @@ extern "C" void func_005C5028(Str *, char *, char *, const char *, const char *)
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *r);
@@ -74,10 +74,10 @@ static inline void assign(s32 *dst, Handle *h)
         s32 newVal = h->v;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *dst;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *dst = newVal;
     }
 }

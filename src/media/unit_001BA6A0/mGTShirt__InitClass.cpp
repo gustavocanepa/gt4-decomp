@@ -61,8 +61,8 @@ extern char D_00693960[];
 extern char D_00693970[];
 extern char D_00693978[];
 extern char D_00693988[];
-extern char D_00827840[];
-extern char D_00827838[];
+extern char HSymbol__special_new_001BB378[];
+extern char HSymbol__special_init_001BB378[];
 extern "C" void MGTShirt__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MGTShirt__clear(void);
@@ -116,8 +116,8 @@ extern "C" void mGTShirt__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mEyetoyImageProcessor__GetClassID());
-    func_00306780(cls, D_00827840, MGTShirt__script_new);
-    func_00306780(cls, D_00827838, adhoc__emptyInitializer);
+    func_00306780(cls, HSymbol__special_new_001BB378, MGTShirt__script_new);
+    func_00306780(cls, HSymbol__special_init_001BB378, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_006938A0;

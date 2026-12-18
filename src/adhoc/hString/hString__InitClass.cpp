@@ -50,17 +50,17 @@ extern char D_0069E178[];
 extern char D_0069E180[];
 extern char D_0069E188[];
 extern char D_0069E198[];
-extern char D_00840460[];
-extern char D_00840458[];
-extern char D_00840388[];
-extern char D_008403A0[];
-extern char D_008403D8[];
-extern char D_00840350[];
-extern char D_008403E0[];
-extern char D_008403E8[];
-extern char D_008403C0[];
-extern char D_008403D0[];
-extern char D_00840490[];
+extern char HSymbol__special_new_003151D8[];
+extern char HSymbol__special_init_003151D8[];
+extern char HSymbol__OP_ADD_003151D8[];
+extern char HSymbol__OP_SUB_003151D8[];
+extern char HSymbol__OP_EQ_003151D8[];
+extern char HSymbol__OP_NE_003151D8[];
+extern char HSymbol__OP_GT_003151D8[];
+extern char HSymbol__OP_GE_003151D8[];
+extern char HSymbol__OP_LT_003151D8[];
+extern char HSymbol__OP_LE_003151D8[];
+extern char HSymbol__coerce_003151D8[];
 extern "C" void string__script_new(void);
 extern "C" void string__script_init(void);
 extern "C" void string__get_value(void);
@@ -103,8 +103,8 @@ extern "C" void hString__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00840460, string__script_new);
-    func_002F36E0(arg0, D_00840458, string__script_init);
+    func_00306780(arg0, HSymbol__special_new_003151D8, string__script_new);
+    func_002F36E0(arg0, HSymbol__special_init_003151D8, string__script_init);
     {
         Str *ps = &s;
         const char *src = D_0069E150;
@@ -149,15 +149,15 @@ extern "C" void hString__InitClass(Obj *arg0) {
             }
         }
     }
-    func_002F36E0(arg0, D_00840388, 0);
-    func_002F36E0(arg0, D_008403A0, 0);
-    func_002F36E0(arg0, D_008403D8, 0);
-    func_002F36E0(arg0, D_00840350, 0);
-    func_002F36E0(arg0, D_008403E0, 0);
-    func_002F36E0(arg0, D_008403E8, 0);
-    func_002F36E0(arg0, D_008403C0, 0);
-    func_002F36E0(arg0, D_008403D0, 0);
-    func_002F36E0(arg0, D_00840490, string__coerce);
+    func_002F36E0(arg0, HSymbol__OP_ADD_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_SUB_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_EQ_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_NE_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_GT_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_GE_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_LT_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__OP_LE_003151D8, 0);
+    func_002F36E0(arg0, HSymbol__coerce_003151D8, string__coerce);
     {
         Str *ps = &s;
         const char *src = D_0069E160;

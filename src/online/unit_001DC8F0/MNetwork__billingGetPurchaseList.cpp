@@ -2,8 +2,8 @@
 
 extern "C" void func_001DC650(s32 *arg0);
 extern "C" void func_001F9760(s32 *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" void func_002ED5C0(s32 *arg0, s32 arg1);
 extern "C" void func_001DC5F8(s32 *arg0, s32 arg1);
 
@@ -19,11 +19,11 @@ extern "C" void MNetwork__billingGetPurchaseList(s32 *arg0) {
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

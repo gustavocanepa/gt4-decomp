@@ -25,10 +25,10 @@ static inline s32 vcall_58(char *o) {
 extern "C" void func_00192A58(void *);
 extern "C" void func_0022AD20(void *, void *);
 extern "C" f32 func_00195270(s32, s32, s32);
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HFloat__dtor(void *, s32);
 extern "C" void func_0022ACC8(void *, s32);
 extern "C" void func_00192A00(void *, s32);
 
@@ -56,19 +56,19 @@ extern "C" void MPhotoMapWindow__getAperture(s32 *arg0, void *arg1, s32 arg2, ch
         v_s0 = buf0[0];
         t1 = func_00195270(v_s0, v_s1, vcall_58((char *)(((struct MPhotoMapWindow__getAperture_arg3 *)arg3)->unk4)));
         p_s1 = buf2;
-        func_002F9360(p_s1, t1);
+        adhoc__boxFloat(p_s1, t1);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s1, 0x2);
+        HFloat__dtor(p_s1, 0x2);
         func_0022ACC8(p_s3, 0x2);
         func_00192A00(buf0, 0x2);
     }

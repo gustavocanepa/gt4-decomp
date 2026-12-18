@@ -13,7 +13,7 @@ struct Frame {
 extern char *D_00622F4C;
 extern "C" void func_0010F718(void *, void *);
 extern "C" void ShowRoomCar__structor_0(void *);
-extern "C" void ShowRoomCar__structor_1(void *, s32);
+extern "C" void ShowRoomCar__dtor(void *, s32);
 extern "C" void func_00364868(void *, void *, s32);
 extern "C" s32 func_00364E90(void *, void *, s32, s32);
 extern "C" s32 func_00364FA8(void *, s32);
@@ -53,5 +53,5 @@ extern "C" void func_00113320(W *arg0, s32 *arg1) {
     func_0010F718(&f.f30, o10b);
     char *o10 = f.o10;
     func_00433260(func_00433C10(D_00622F4C + 0x14A30, s1), *arg1, s3, o10);
-    ShowRoomCar__structor_1(&f, 2);
+    ShowRoomCar__dtor(&f, 2);
 }

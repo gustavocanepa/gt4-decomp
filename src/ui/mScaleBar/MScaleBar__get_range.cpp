@@ -56,8 +56,8 @@ struct Array : Object {
     Result push(const Value &v) __asm__("func_002EEEB0");
 };
 
-extern "C" void func_003285A8(Array *p);
-extern "C" void func_003285F8(Array *p);
+extern "C" void RefCounter__retain(Array *p);
+extern "C" void RefCounter__release(Array *p);
 
 struct List {
     Array *p;
@@ -70,9 +70,9 @@ struct List {
         if (this != &o) {
             Array *q = o.p;
             if (q)
-                func_003285A8(q);
+                RefCounter__retain(q);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = q;
         }
         return *this;

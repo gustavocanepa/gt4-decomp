@@ -45,8 +45,8 @@ extern char D_0069A7C8[];
 extern char D_0069A7E0[];
 extern char D_0069A7E8[];
 extern char D_0069A7F0[];
-extern char D_00832AE0[];
-extern char D_00832AD8[];
+extern char HSymbol__special_new_0027B458[];
+extern char HSymbol__special_init_0027B458[];
 extern "C" void MBlockTransition__script_new(void);
 extern "C" void MBlockTransition__script_init(void);
 extern "C" void MBlockTransition__get_range(void);
@@ -87,8 +87,8 @@ extern "C" void func_0027AAB8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mTransition__GetClassID());
-    func_00306780(cls, D_00832AE0, MBlockTransition__script_new);
-    func_002F36E0(cls, D_00832AD8, MBlockTransition__script_init);
+    func_00306780(cls, HSymbol__special_new_0027B458, MBlockTransition__script_new);
+    func_002F36E0(cls, HSymbol__special_init_0027B458, MBlockTransition__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069A7E0;

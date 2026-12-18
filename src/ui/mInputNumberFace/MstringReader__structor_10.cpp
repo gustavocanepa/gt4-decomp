@@ -18,7 +18,7 @@ extern "C" Str *func_005C2630(Str *,u32,u32,const char *,u32);
 extern "C" s32 mSlideShowFace__virtual_61(char *,void *);
 extern "C" s32 MboolReader__structor_7(char *,void *);
 extern "C" s32 func_0020FD38(void *,Str *,Cb *);
-extern "C" void MReaderBase__structor_0(Cb *,s32);
+extern "C" void MReaderBase__dtor(Cb *,s32);
 extern "C" void func_0057CD90(void *,s32,s32);
 static inline char *grab(Rep *r) { if(r->selfish) return func_005C2560(r); ++r->ref; return (char *)(r+1); }
 static inline Str &assign(Str *s,const char *p,u32 n) {return *func_005C2630(s,0,-1,p,n);}
@@ -40,7 +40,7 @@ extern "C" s32 MstringReader__structor_10(char *self,void *reader) {
  construct(&u.name0,D_0069B930);
  Cb *cb=&u.cb0;cb->vtbl=D_0066CF80;cb->p=&u.v;
  s32 r=func_0020FD38(reader,&u.name0,cb);
- cb->vtbl=D_0066CF80;MReaderBase__structor_0(cb,0);destroy(&u.name0);
+ cb->vtbl=D_0066CF80;MReaderBase__dtor(cb,0);destroy(&u.name0);
  if(r){func_0057CD90(self+0x108,u.v.start[0],u.v.start[1]);destroy(&u.v,&u.tmp);return 1;}
  }
  construct(&u.value);
@@ -48,7 +48,7 @@ extern "C" s32 MstringReader__structor_10(char *self,void *reader) {
  {
  Cb *cb=&u.cb1;cb->vtbl=MstringReader__vtable;cb->p=&u.value;
  s32 r=func_0020FD38(reader,&u.name1,cb);
- cb->vtbl=MstringReader__vtable;MReaderBase__structor_0(cb,0);destroy(&u.name1);
+ cb->vtbl=MstringReader__vtable;MReaderBase__dtor(cb,0);destroy(&u.name1);
  if(r){copy((Str *)(self+0x104),&u.value);destroy(&u.value);destroy(&u.v,&u.tmp);return 1;}
  }
  destroy(&u.value);destroy(&u.v,&u.tmp);return 0;

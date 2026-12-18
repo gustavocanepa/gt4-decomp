@@ -14,8 +14,8 @@ struct Obj {
 extern "C" void func_0025A810(char *arg0, s32 *arg1);
 extern "C" s32 func_00206868(char *arg0);
 extern "C" s32 func_0025C300(char *arg0);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void func_0025A810(char *arg0, s32 *arg1) {
     s32 *dst = (s32 *)(arg0 + 0x30);
@@ -27,11 +27,11 @@ extern "C" void func_0025A810(char *arg0, s32 *arg1) {
     if (dst != arg1) {
         newVal = *arg1;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *dst = newVal;
     }

@@ -12,8 +12,8 @@ extern "C" s32 func_0016D848(void *, s32) throw();
 extern "C" void func_0016D7F0(void *, s32) throw();
 extern "C" void func_001705E0(void *, s32, s32);
 extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_00448E28(const char *);
 extern "C" s32 func_0057F238(const char *, const char *) throw();
 extern "C" S00659988 *func_005C11A8(void);
@@ -48,8 +48,8 @@ extern "C" void MGarage__pickupTuner(s32 *out, s32 arg1, s32 n, Ob **arg3) {
     func_001705E0(&s, (s32)hp->p, s5);
     if (out != (s32 *)&s) {
         s32 nv = (s32)s.p;
-        if (nv) func_003285A8(nv);
-        if (*out) func_003285F8(*out);
+        if (nv) RefCounter__retain(nv);
+        if (*out) RefCounter__release(*out);
         *out = nv;
     }
     func_002ED5C0(&s, 2);

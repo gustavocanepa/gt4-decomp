@@ -30,8 +30,8 @@ struct R { s32 m0; R(const R &o); };
 inline void *operator new(unsigned int, void *p) { return p; }
 extern "C" R func_00218A60(s32);
 extern "C" void func_0021D828(void *, s32) throw();
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 
@@ -79,11 +79,11 @@ extern "C" void func_0021FC78(Obj *self, s32 unused, const char *text) {
     if (handleField != (s32 *)scratch) {
         s32 newVal = ((s32 *)scratch)[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         s32 oldVal = *handleField;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *handleField = newVal;
     }

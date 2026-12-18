@@ -14,7 +14,7 @@ extern "C" void func_001054A0(void *, s32);
 extern "C" void func_001060F8(T *, s32, s32, s32);
 extern "C" void func_00106258(T *, s32, s32);
 extern "C" void func_004AA478(void);
-extern "C" s32 func_004AA570(s32, s32);
+extern "C" s32 pglTaggedAllocate(s32, s32);
 
 #define E(g, k) ((Ent *)((char *)(g) + (k) * 0x3C))
 
@@ -30,7 +30,7 @@ extern "C" void func_00106A68(char *arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 mul;
     if (arg1 < 2U) mul = 2; else mul = 1;
     half = arg2 * arg3 * mul / 2;
-    buf = func_004AA570(half * 2, 0);
+    buf = pglTaggedAllocate(half * 2, 0);
     *(s32 *)(arg0 + 0x170) = buf;
     func_001053F8(E(g0, g0->cur), buf);
     { Ent *e = E(g0, g0->cur); e->f4 = arg1; }

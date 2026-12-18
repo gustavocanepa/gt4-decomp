@@ -6,18 +6,18 @@ struct O {
     Blk b;
 };
 extern "C" s32 func_001060A0(s32, s32, s32);
-extern "C" void func_004A0808(s32, s32, s32);
-extern "C" void func_004A0910(s32);
-extern "C" void func_004A22C0(s32);
+extern "C" void pglDisplayMode(s32, s32, s32);
+extern "C" void pglDisplayMask(s32);
+extern "C" void pglSyncV(s32);
 extern "C" void func_001060F8(O *o, s32 a, u32 b, s32 c) {
     if (o->u0 != a || o->u4 != b || o->u8 != c) {
         o->u0 = a;
         o->u4 = b;
         o->u8 = c;
         o->u30 = func_001060A0(a, b, c);
-        func_004A22C0(1);
-        func_004A0808(a, b, c);
-        func_004A0910(0);
+        pglSyncV(1);
+        pglDisplayMode(a, b, c);
+        pglDisplayMask(0);
         Blk *k = &o->b;
         float f = 1.0f;
         El *e = k->e;

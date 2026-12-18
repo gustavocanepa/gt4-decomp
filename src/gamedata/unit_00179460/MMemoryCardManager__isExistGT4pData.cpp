@@ -31,8 +31,8 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" void func_00179280(void *arg0, int arg1);
 extern "C" void *func_001792D8(void *arg0);
 extern "C" s32 func_001D4610(Obj *arg0);
@@ -71,11 +71,11 @@ extern "C" void MMemoryCardManager__isExistGT4pData(s32 *arg0) {
     if ((void *)arg0 != (void *)buf) {
         newVal = (s32)buf[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

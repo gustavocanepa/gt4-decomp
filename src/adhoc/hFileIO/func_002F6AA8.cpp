@@ -44,7 +44,7 @@ extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 extern char D_0069D7F0[];
 extern char D_0069D7F8[];
 extern char D_0069D800[];
-extern char D_0083D510[];
+extern char HSymbol__special_new_002F73F8[];
 extern "C" void FileIO__script_new(void);
 extern "C" void FileIO__open(void);
 extern "C" void FileIO__close(void);
@@ -79,7 +79,7 @@ extern "C" void func_002F6AA8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hIO__GetClassID());
-    func_00306780(cls, D_0083D510, FileIO__script_new);
+    func_00306780(cls, HSymbol__special_new_002F73F8, FileIO__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D7F8;

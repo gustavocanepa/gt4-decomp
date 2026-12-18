@@ -41,8 +41,8 @@ extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" int func_001FF0F8(void);
 extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 
-extern char D_008331A0[];
-extern char D_00833198[];
+extern char HSymbol__special_new_0027EB00[];
+extern char HSymbol__special_init_0027EB00[];
 extern "C" void MButtonActor__script_new(void);
 extern "C" void MButtonActor__script_init(void);
 extern "C" void MButtonActor__get_period(void);
@@ -79,8 +79,8 @@ extern "C" void func_0027E508(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, func_001FF0F8());
-    func_00306780(arg0, D_008331A0, MButtonActor__script_new);
-    func_002F36E0(arg0, D_00833198, MButtonActor__script_init);
+    func_00306780(arg0, HSymbol__special_new_0027EB00, MButtonActor__script_new);
+    func_002F36E0(arg0, HSymbol__special_init_0027EB00, MButtonActor__script_init);
     {
         Str *ps = &s;
         const char *src = "period";

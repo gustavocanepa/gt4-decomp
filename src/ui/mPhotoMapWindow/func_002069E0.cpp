@@ -30,8 +30,8 @@ struct List {
 extern Rep D_00659FA8;
 extern char D_0082AA00[];
 
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void *func_00305548(void *);
 extern "C" s32 func_00306130(void *, void *);
 extern "C" void func_005769F0(s32);
@@ -45,7 +45,7 @@ extern "C" void func_00326798(void *, s32, s32, const char *);
 
 extern "C" void func_002069E0(List *self, Node *node, Node *old) {
     Str str;
-    func_003285A8(node);
+    RefCounter__retain(node);
     func_005769F0((s32)D_0082AA00);
     Node *p = old->prev;
     Node *nx = old->next;
@@ -84,5 +84,5 @@ extern "C" void func_002069E0(List *self, Node *node, Node *old) {
         func_00326798(q, cap, 4, func_005C11A8()->name);
     }
     func_00306130(self, func_00305548(old));
-    func_003285F8(old);
+    RefCounter__release(old);
 }

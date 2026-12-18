@@ -31,9 +31,9 @@ static inline void destroy(Str *str) { release(rep(str)); }
 struct Cb { void **vtbl; void *p; };
 struct Color { char data[16]; };
 extern "C" s32 MColorReader__structor_0(Color *, void *);
-extern "C" void MColorReader__structor_1(void *, int);
+extern "C" void MColorReader__dtor(void *, int);
 extern "C" s32 func_0020FD38(void *, Str *, void *);
-extern "C" void MReaderBase__structor_0(Cb *, int);
+extern "C" void MReaderBase__dtor(Cb *, int);
 extern "C" int mSlideShowFace__virtual_61(void *, void *);
 extern char D_0068E708[], D_0068E718[], D_0068E728[], D_0068E738[];
 extern void *MboolReader__vtable[];
@@ -48,7 +48,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
         Color *cb = &u.b0.cb;
         MColorReader__structor_0(cb, self + 0xA0);
         int r = func_0020FD38(ev, &u.b0.t, cb);
-        MColorReader__structor_1(cb, 2);
+        MColorReader__dtor(cb, 2);
         destroy(&u.b0.t);
         if (r) return 1;
     }
@@ -57,7 +57,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
         Color *cb = &u.b1.cb;
         MColorReader__structor_0(cb, self + 0xB0);
         int r = func_0020FD38(ev, &u.b1.t, cb);
-        MColorReader__structor_1(cb, 2);
+        MColorReader__dtor(cb, 2);
         destroy(&u.b1.t);
         if (r) return 1;
     }
@@ -69,7 +69,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
         cb->p = p;
         int r = func_0020FD38(ev, &u.b2.t, cb);
         cb->vtbl = MboolReader__vtable;
-        MReaderBase__structor_0(cb, 0);
+        MReaderBase__dtor(cb, 0);
         destroy(&u.b2.t);
         if (r) return 1;
     }
@@ -81,7 +81,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
         cb->p = p;
         int r = func_0020FD38(ev, &u.b2.t, cb);
         cb->vtbl = MboolReader__vtable;
-        MReaderBase__structor_0(cb, 0);
+        MReaderBase__dtor(cb, 0);
         destroy(&u.b2.t);
         return r != 0;
     }

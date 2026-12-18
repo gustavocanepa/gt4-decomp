@@ -30,8 +30,8 @@ const char *func_00145E30(void *);
 int func_00147D80(void *);
 void func_00153B50(void *, void *);
 void func_00326798(void *, s32, s32, const char *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 s32 func_00441248(s32);
 s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 s32 func_0057F260(const char *) throw();
@@ -51,8 +51,8 @@ void func_0013A730(Obj *self, Str *name) {
     func_00148080(lookup.h, c_str(name));
     if (handleField != lookup.h) {
         void *found = lookup.h[0];
-        if (found != 0) func_003285A8(found);
-        if (*handleField != 0) func_003285F8(*handleField);
+        if (found != 0) RefCounter__retain(found);
+        if (*handleField != 0) RefCounter__release(*handleField);
         *handleField = found;
     }
     func_0013BD68(lookup.h, 2);

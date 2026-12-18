@@ -20,8 +20,8 @@ extern "C" void func_00312370(void *, void *);
 extern "C" void func_00208F70(void *, void *);
 extern "C" s32 func_00314920(s32);
 extern "C" void func_002098B8(void *, s32, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0020A4E0(void *, s32);
 extern "C" void func_00208F18(void *, s32);
 extern "C" void func_00312318(void *, s32);
@@ -45,11 +45,11 @@ extern "C" void MDomNode__op_elem(s32 *arg0, void *arg1, s32 arg2, char **arg3) 
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

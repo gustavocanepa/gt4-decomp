@@ -23,7 +23,7 @@ extern "C" s32 func_002FE250(s32);
 extern "C" s32 func_00314AD8(s32);
 extern "C" void func_0021F310(s32, s32, s32);
 extern "C" void func_00312318(void *, s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_0021D978(void *, s32);
 
 extern "C" void MMovieFace__setFrameHook(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -44,7 +44,7 @@ extern "C" void MMovieFace__setFrameHook(s32 *arg0, void *arg1, s32 arg2, char *
         v_s1 = func_002FE250(*p_s2);
         func_0021F310(v_s3, v_s1, func_00314AD8(*p_s0));
         func_00312318(p_s0, 0x2);
-        func_002FC870(p_s2, 0x2);
+        HInt__dtor(p_s2, 0x2);
         func_0021D978(buf0, 0x2);
     }
 }

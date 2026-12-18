@@ -20,8 +20,8 @@ extern "C" s32 HValue__isValid(void *);
 extern "C" s32 func_00322060(void *);
 extern "C" void func_0030BB18(void *);
 extern "C" void func_00311B90(void *, void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00311790(void *, s32);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_003065F0(s32, void *);
@@ -58,10 +58,10 @@ extern "C" void mStaticDefine__execute(mStaticDefineLayout *self, void *arg1) {
         v_s0 = buf0[0];
         if (v_s1 != buf0) {
             if (v_s0 != 0) {
-                func_003285A8(v_s0);
+                RefCounter__retain(v_s0);
             }
             if (*v_s1 != 0) {
-                func_003285F8(*v_s1);
+                RefCounter__release(*v_s1);
             }
             *v_s1 = v_s0;
         }

@@ -12,13 +12,13 @@ extern "C" void func_002ED618(Handle *, void *);
 extern "C" void *func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_002EFBF0(Handle *);
 extern "C" Value **HArray__operator_index(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002F7B68(Handle *, int);
-extern "C" void func_002F9360(Handle *, float);
+extern "C" void HInt__dtor(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HFloat__dtor(Handle *, int);
+extern "C" void adhoc__boxFloat(Handle *, float);
 extern "C" void func_00309378(Handle *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline int geti(Handle *h, int i) {
  Value *p = *HArray__operator_index(h,i); VE *v = (VE *)(p->vt+0x58);
  return v->fn((char *)p+v->delta);
@@ -59,75 +59,75 @@ extern "C" void MOption__get_physical_monitor_size(void **ret, void *input, int 
  Handle *dest=&u.h.b;
  Handle *temp=&u.h.c;
  { void *p=u.h.a.p;
- func_002FE278(temp,v->n);
+ adhoc__boxInt(temp,v->n);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002FC870(temp,2);
+ HInt__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[0]);
+ adhoc__boxFloat(temp,v->f[0]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[1]);
+ adhoc__boxFloat(temp,v->f[1]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[2]);
+ adhoc__boxFloat(temp,v->f[2]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[3]);
+ adhoc__boxFloat(temp,v->f[3]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[4]);
+ adhoc__boxFloat(temp,v->f[4]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,v->f[5]);
+ adhoc__boxFloat(temp,v->f[5]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,data->c.f[6]);
+ adhoc__boxFloat(temp,data->c.f[6]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,data->c.f[7]);
+ adhoc__boxFloat(temp,data->c.f[7]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,data->c.f[8]);
+ adhoc__boxFloat(temp,data->c.f[8]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  { void *p=u.h.a.p;
- func_002F9360(temp,data->c.f[9]);
+ adhoc__boxFloat(temp,data->c.f[9]);
  func_002EEEB0(dest,p,temp);
  func_00309378(dest,2);
- func_002F7B68(temp,2);
+ HFloat__dtor(temp,2);
  }
  if(ret != &u.h.a.p) {
   void *p=u.h.a.p;
-  if(p) func_003285A8(p);
-  if(*ret) func_003285F8(*ret);
+  if(p) RefCounter__retain(p);
+  if(*ret) RefCounter__release(*ret);
   *ret=p;
  }
  func_002ED5C0(&u.h.a,2);

@@ -19,7 +19,7 @@ struct Display {
 };
 struct Font { int m0,m4; char pad8[16]; float m18; };
 extern "C" Font D_00623838;
-extern "C" void func_004A2808(int,float);
+extern "C" void pglBlendFunc(int,float);
 extern "C" unsigned int func_003AFEC8(unsigned int,float);
 extern "C" void func_004AA168(unsigned int);
 extern "C" void func_003AF108(int,int,int,float,float,float,float);
@@ -39,7 +39,7 @@ extern "C" void RaceReplayModeDisplay__render_main(Display *self) {
  float a = self->opacity * alpha * self->alpha34;
  if (!(a <= 0.0f)) {
    if (self->back) {
-     func_004A2808(0x44,1.0f);
+     pglBlendFunc(0x44,1.0f);
      func_004AA168(func_003AFEC8(self->backcolor,a));
      func_003AF108(self->back,self->flagsx,self->flagsy,(float)self->x,(float)self->y,(float)self->w,(float)self->h);
    }

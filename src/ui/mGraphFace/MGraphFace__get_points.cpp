@@ -15,12 +15,12 @@ extern "C" void func_0029F798(Obj *,void *);
 extern "C" void *func_001FFF88(H *,H *);
 extern "C" void func_001FFF30(H *,int);
 extern "C" void func_002EFBF0(H *);
-extern "C" void func_002F9360(H *,float);
+extern "C" void adhoc__boxFloat(H *,float);
 extern "C" H *func_002EEEB0(H *,Obj *,H *);
 extern "C" void func_00309378(H *,int);
-extern "C" void func_002F7B68(H *,int);
-extern "C" void func_003285A8(Obj *);
-extern "C" void func_003285F8(Obj *);
+extern "C" void HFloat__dtor(H *,int);
+extern "C" void RefCounter__retain(Obj *);
+extern "C" void RefCounter__release(Obj *);
 static inline H *index(Obj *o,int i) {
  Entry *e = &((Entry *)o->vt)[14];
  return ((H *(*)(void *,int))e->fn)((char *)o+e->delta,i);
@@ -30,7 +30,7 @@ static inline float value(Obj *o) {
  return ((float (*)(void *))e->fn)((char *)o+e->delta);
 }
 static inline void assign(H *d,H *s) {
- if(d!=s) { Obj *p=s->p; if(p)func_003285A8(p); if(d->p)func_003285F8(d->p); d->p=p; }
+ if(d!=s) { Obj *p=s->p; if(p)RefCounter__retain(p); if(d->p)RefCounter__release(d->p); d->p=p; }
 }
 extern "C" void MGraphFace__get_points(H *out,H *ctx,int argc,H *args) {
  H self, a, row, b, result, x, y;
@@ -77,16 +77,16 @@ extern "C" void MGraphFace__get_points(H *out,H *ctx,int argc,H *args) {
    H *py=&y;
    func_002EFBF0(pb);
    Obj *o=pb->p;
-   func_002F9360(px,src[0]);
+   adhoc__boxFloat(px,src[0]);
    func_002EEEB0(res,o,px);
    func_00309378(res,2);
-   func_002F7B68(px,2);
+   HFloat__dtor(px,2);
    o=pb->p;
    float vy=src[1]; src+=2;
-   func_002F9360(py,vy);
+   adhoc__boxFloat(py,vy);
    func_002EEEB0(res,o,py);
    func_00309378(res,2);
-   func_002F7B68(py,2);
+   HFloat__dtor(py,2);
    func_002EEEB0(res,pa->p,pb);
    func_00309378(res,2);
    func_002ED5C0(pb,2);

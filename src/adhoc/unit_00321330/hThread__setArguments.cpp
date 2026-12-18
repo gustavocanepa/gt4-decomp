@@ -6,14 +6,14 @@ struct Value { int pad[4]; Value() __asm__("func_0030BB18"); ~Value() __asm__("f
 extern "C" {
 void func_00301228(void *,int);
 Temp *func_00301828(void *,void *,void *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 }
 static inline void assign(void **dst, void **src) {
  if(dst!=src) {
   void *p=*src;
-  if(p) func_003285A8(p);
-  if(*dst) func_003285F8(*dst);
+  if(p) RefCounter__retain(p);
+  if(*dst) RefCounter__release(*dst);
   *dst=p;
  }
 }

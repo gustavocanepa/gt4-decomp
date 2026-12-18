@@ -1,4 +1,4 @@
-/* Builds a result object from two float arguments and a fixed string (D_00692238): two 16-byte values are created from f1 and f2 (func_002F9360), combined with a handle (func_002EFBF0 default-constructed, then func_002EEEB0) and passed with arg0/arg2 to func_0023A538; the object it returns is handed to func_00250CE0 together with arg1 and then destroyed. What the objects are is unknown; the string temporary is destroyed inline (expanded basic_string destructor). */
+/* Builds a result object from two float arguments and a fixed string (D_00692238): two 16-byte values are created from f1 and f2 (adhoc__boxFloat), combined with a handle (func_002EFBF0 default-constructed, then func_002EEEB0) and passed with arg0/arg2 to func_0023A538; the object it returns is handed to func_00250CE0 together with arg1 and then destroyed. What the objects are is unknown; the string temporary is destroyed inline (expanded basic_string destructor). */
 #include "types.h"
 
 struct Rep {
@@ -30,8 +30,8 @@ extern "C" void func_00250CE0(void *, void *);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, void *, void *);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_002F7B68(void *, int);
-extern "C" void func_002F9360(void *, float);
+extern "C" void HFloat__dtor(void *, int);
+extern "C" void adhoc__boxFloat(void *, float);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" s32 func_0057F260(const char *);
@@ -52,18 +52,18 @@ extern "C" void func_00193E00(void *arg0, void *arg1, void *arg2, float firstFlo
     {
         Obj16 *valueAPtr = &valueA;
         void *handleRaw = handle.p;
-        func_002F9360(valueAPtr, firstFloat);
+        adhoc__boxFloat(valueAPtr, firstFloat);
         func_002EEEB0(resultPtr, handleRaw, valueAPtr);
         func_00309378(resultPtr, 2);
-        func_002F7B68(valueAPtr, 2);
+        HFloat__dtor(valueAPtr, 2);
     }
     {
         Obj16 *valueBPtr = &valueB;
         void *handleRaw = handle.p;
-        func_002F9360(valueBPtr, secondFloat);
+        adhoc__boxFloat(valueBPtr, secondFloat);
         func_002EEEB0(resultPtr, handleRaw, valueBPtr);
         func_00309378(resultPtr, 2);
-        func_002F7B68(valueBPtr, 2);
+        HFloat__dtor(valueBPtr, 2);
     }
     {
         Str *textPtr = &text;

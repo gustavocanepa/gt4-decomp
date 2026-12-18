@@ -4,7 +4,7 @@ struct Vec3 { float x, y, z; };
 extern char D_006A2A00[];
 extern "C" s32 *func_004A5B70(s32);
 extern "C" float *func_004A5B70_f(s32) __asm__("func_004A5B70");
-extern "C" void func_0049FD50(s32, float *, char *, s32 *, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, float *, char *, s32 *, s32, s32);
 
 static inline float rsqrt_s(float a, float b) {
     float r;
@@ -58,5 +58,5 @@ extern "C" void ThickLine2(Vec3 *a, Vec3 *b, s32 color, float w) {
         v[10] = f3 - dx;
         v[11] = bz;
     }
-    func_0049FD50(4, v, D_006A2A00, c, 0, 0);
+    pgluTriangleStrip3fv(4, v, D_006A2A00, c, 0, 0);
 }

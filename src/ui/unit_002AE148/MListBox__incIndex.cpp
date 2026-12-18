@@ -14,10 +14,10 @@ struct Obj {
 extern "C" void func_002AE968(void *arg0, int arg1);
 extern "C" void func_002AE9C0(void *arg0);
 extern "C" s32 func_002B3BC0(s32 arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, bool arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, bool arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void MListBox__incIndex(s32 *arg0, s32 arg1, s32 n, Obj **args) {
     s32 tmp[4];
@@ -35,19 +35,19 @@ extern "C" void MListBox__incIndex(s32 *arg0, s32 arg1, s32 n, Obj **args) {
         }
         r = func_002B3BC0(tmp[0], r);
         pb = buf0;
-        func_002FE278(pb, r != 0);
+        adhoc__boxInt(pb, r != 0);
         if (arg0 != pb) {
             newVal = *pb;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(pb, 2);
+        HInt__dtor(pb, 2);
         func_002AE968(tmp, 2);
     }
 }

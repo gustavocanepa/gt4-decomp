@@ -37,7 +37,7 @@ extern "C" void func_00105378(void *, void *);
 extern "C" void func_00105528(void *);
 extern "C" void func_001054A0(void *, s32);
 extern "C" void func_001056A0(void *);
-extern "C" void func_004A29A8(s32);
+extern "C" void pglDepthMask(s32);
 extern "C" void func_004A2930(s32, s32, s32, s32);
 extern "C" void func_002030C0(Color *, void *);
 extern "C" u32 func_00202EA8(Color *, float);
@@ -46,10 +46,10 @@ extern "C" void func_004A3078(u32);
 extern "C" void func_004A3230(s32);
 extern "C" void func_004AB040(s32);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, float);
+extern "C" void pglBlendFunc(s32, float);
 extern "C" void RaceEntryCar__update(s32);
 extern "C" void func_004A7454(void);
-extern "C" void func_004A5A90(float, float, float, float, float, float);
+extern "C" void pglOrtho(float, float, float, float, float, float);
 extern "C" void pglFrontFace(s32);
 extern "C" void mEnterEvent__structor_0(void *);
 extern "C" void func_00105C48(void *, void *, s32, s32, float, float, float, float);
@@ -83,7 +83,7 @@ extern "C" void mUpdateContextPS2__virtual_64(char *self)
     } else {
         func_001056A0(D_006184D0.ring.current());
     }
-    func_004A29A8(0);
+    pglDepthMask(0);
     if (*(s32 *)(self + 0x128) != 0) {
         Color c;
         u32 rgb;
@@ -102,10 +102,10 @@ extern "C" void mUpdateContextPS2__virtual_64(char *self)
     i = 0;
     func_004A1638(0x11);
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     RaceEntryCar__update(1);
     func_004A7454();
-    func_004A5A90(0.0f, 640.0f, 480.0f, 0.0f, 0.0f, 100.0f);
+    pglOrtho(0.0f, 640.0f, 480.0f, 0.0f, 0.0f, 100.0f);
     RaceEntryCar__update(0);
     func_004A7454();
     pglFrontFace(0);

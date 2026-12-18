@@ -43,8 +43,8 @@ public:
 };
 
 struct RefCounter;
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 extern "C" int func_002F47F0(RefCounter *p);
 extern "C" void *func_005D84B0(void *first, size_t n, const void *x, int);
 extern char D_0069E278[];
@@ -64,8 +64,8 @@ struct HObject {
     HObject &operator=(const HObject &o) {
         if (this != &o) {
             RefCounter *n = o.p;
-            if (n) func_003285A8(n);
-            if (p) func_003285F8(p);
+            if (n) RefCounter__retain(n);
+            if (p) RefCounter__release(p);
             p = n;
         }
         return *this;
@@ -117,7 +117,7 @@ void hThread::beginCodeFrame(const HObject &c) {
     HCodeFrame *f = new HCodeFrame(code, ref, data, stack);
     code = func_002F47F0(c.p);
     ref = c.p;
-    func_003285A8(ref);
+    RefCounter__retain(ref);
     data = ref ? ref->data : 0;
     stack = new HStack(ref->n1, ref->n2);
     handle = HObject();

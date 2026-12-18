@@ -62,10 +62,10 @@ void func_0044E390(Font *f, float sx, float sy);
 int func_0044E3B0(Font *f, int w, int h);
 void func_004A1638(int mode);
 void func_004A2750(int mode, float ref);
-void func_004A27C8(int mode);
-void func_004A2808(int mode, float ref);
-void func_004A2980(int mask);
-void func_004A29A8(int on);
+void pglAlphaFail(int mode);
+void pglBlendFunc(int mode, float ref);
+void pglColorMask1ui(int mask);
+void pglDepthMask(int on);
 void func_004A3078(int on);
 void func_004A3230(int on);
 void RaceEntryCar__update(int mode);
@@ -73,7 +73,7 @@ void func_004A53F8(void);
 void func_004A5400(void);
 void pglPushAttrib(int mask);
 void func_004A5688(void);
-void func_004A5A90(float l, float r, float b, float t, float n, float f);
+void pglOrtho(float l, float r, float b, float t, float n, float f);
 void func_004A7454(void);
 void func_004AA168(unsigned int color);
 void func_004AA1D8(float r, float g, float b, float a);
@@ -98,7 +98,7 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
         func_00105528(target);
     }
     func_001056A0(target);
-    func_004A2980(-1);
+    pglColorMask1ui(-1);
     func_004A3078(0);
     func_004A3230(1);
     if (!self->tex)
@@ -110,12 +110,12 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     func_004A1638(6);
     func_004AB040(15);
     func_004AB040(5);
-    func_004A29A8(0);
-    func_004A2808(0x44, 0.0f);
+    pglDepthMask(0);
+    pglBlendFunc(0x44, 0.0f);
     RaceEntryCar__update(1);
     func_004A53F8();
     func_004A7454();
-    func_004A5A90(0.0f, fw, fh, 0.0f, -1.0f, 1.0f);
+    pglOrtho(0.0f, fw, fh, 0.0f, -1.0f, 1.0f);
     RaceEntryCar__update(0);
     func_004A53F8();
     func_004A7454();
@@ -123,7 +123,7 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     func_003AF4F8(self->tex, 0.0f, 0.0f, fw, fh, 0, 0);
     func_004A1638(4);
     func_004A2750(6, self->fader.get() * 0.5f);
-    func_004A27C8(0);
+    pglAlphaFail(0);
 
     Font *font = &D_00623838;
     float sx = font->sx;

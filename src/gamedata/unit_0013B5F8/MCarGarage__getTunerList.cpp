@@ -25,8 +25,8 @@ void func_00312318(void *,int);
 TI *func_005C11A8();
 void func_00326798(void *,int,int,const char *);
 int func_004478F8(void *,int *,int);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 void func_002ED5C0(void *,int);
 }
 static inline void release(Str *s) {
@@ -77,8 +77,8 @@ extern "C" void MCarGarage__getTunerList(H *out,H *src) {
  }
  if(out != &f.h) {
  void *p=f.h.p;
- if(p)func_003285A8(p);
- if(out->p)func_003285F8(out->p);
+ if(p)RefCounter__retain(p);
+ if(out->p)RefCounter__release(out->p);
  out->p=p;
  }
  func_002ED5C0(&f.h,2);

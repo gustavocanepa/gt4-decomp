@@ -10,7 +10,7 @@ struct Self { char pad[0x70]; s32 idx; f32 scale; };
 extern Q *D_006186FC;
 
 extern "C" void func_001056A0(void *);
-extern "C" s32 func_00499728(void *);
+extern "C" s32 pgluCacheTexSetPath3(void *);
 extern "C" void func_0049CC48(void *);
 extern "C" void func_004A3078(s32);
 extern "C" void func_004A3230(s32);
@@ -20,7 +20,7 @@ extern "C" s32 func_004AB2E8(f32, f32, f32);
 
 extern "C" void func_001091B8(Self *self, void *arg1) {
     func_001056A0(arg1);
-    func_00499728(D_006186FC);
+    pgluCacheTexSetPath3(D_006186FC);
     func_004AB040(5);
     func_004AB040(4);
     func_004AB040(6);

@@ -8,8 +8,8 @@ struct TypeInfo{const char*name;};
 extern "C" TypeInfo*func_005F1BC0();
 extern "C" void *func_00326750(unsigned,int,const char*);
 extern "C" void func_00326798(void*,int,int,const char*);
-extern "C" void func_003285A8(void*);
-extern "C" void func_003285F8(void*);
+extern "C" void RefCounter__retain(void*);
+extern "C" void RefCounter__release(void*);
 extern "C" void func_00318520(void*,const void*);
 extern "C" void func_00318538(void*,int);
 extern "C" void func_0030BB18(void*);
@@ -22,7 +22,7 @@ struct Handle{Thread*p;
 Handle(){}
 Handle(const Handle&h){func_00318520(this,&h);}
 ~Handle(){func_00318538(this,2);}
-Handle&operator=(const Handle&h){if(this!=&h){Thread*q=h.p;if(q)func_003285A8(q);if(p)func_003285F8(p);p=q;}return *this;}
+Handle&operator=(const Handle&h){if(this!=&h){Thread*q=h.p;if(q)RefCounter__retain(q);if(p)RefCounter__release(p);p=q;}return *this;}
 };
 
 template <class T>
@@ -55,7 +55,7 @@ typedef list<Handle,GameAlloc<Handle> > List;
 struct Queue{List list; unsigned size()const{return list.size();}};
 struct Context{char pad[16];Handle current;Queue queue;};
 struct Result{void*p;char pad[12];};
-static inline void assignResult(Result*a,void**b){if((void*)a!=(void*)b){void*q=*b;if(q)func_003285A8(q);if(a->p)func_003285F8(a->p);a->p=q;}}
+static inline void assignResult(Result*a,void**b){if((void*)a!=(void*)b){void*q=*b;if(q)RefCounter__retain(q);if(a->p)RefCounter__release(a->p);a->p=q;}}
 extern "C" Result *func_00323110(Result*out,Context*self){
 Result ret;func_0030BB18(&ret);
 Handle *current=&self->current;

@@ -16,10 +16,10 @@ struct VEntry {
 extern "C" void func_0013BDC0(void *arg0, void *arg1);
 extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" s32 func_00147D80(s32 arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, u32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, u32 arg1);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 extern "C" void func_003434A8(u32 *arg0, u32 arg1);
 
 extern "C" void MCarGarage__get_odometer(s32 *arg0, void *arg1, s32 n, Obj **args) {
@@ -38,17 +38,17 @@ extern "C" void MCarGarage__get_odometer(s32 *arg0, void *arg1, s32 n, Obj **arg
         func_003434A8(s2, v);
         return;
     }
-    func_002FE278(buf, *s2);
+    adhoc__boxInt(buf, *s2);
     if (arg0 != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf, 2);
+    HInt__dtor(buf, 2);
 }

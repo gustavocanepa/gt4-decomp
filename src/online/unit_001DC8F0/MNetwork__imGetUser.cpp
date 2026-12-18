@@ -11,14 +11,14 @@ extern "C" void func_001DC650(void *, s32) throw();
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
@@ -69,10 +69,10 @@ extern "C" void MNetwork__imGetUser(s32 *arg0, s32 arg1) {
     h = buf0[0];
     p_s0 = buf40;
     p_s2 = buf30;
-    func_002FE278(p_s0, (*p_s5)->f1CC);
+    adhoc__boxInt(p_s0, (*p_s5)->f1CC);
     func_002EEEB0(p_s2, h, p_s0);
     func_00309378(p_s2, 2);
-    func_002FC870(p_s0, 2);
+    HInt__dtor(p_s0, 2);
     p_s0b = buf50;
     h2 = buf0[0];
     func_00314B20(p_s0b, p_s4);
@@ -82,11 +82,11 @@ extern "C" void MNetwork__imGetUser(s32 *arg0, s32 arg1) {
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

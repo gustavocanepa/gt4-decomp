@@ -213,7 +213,7 @@ extern char D_00696AF0[];
 extern char D_00696B10[];
 extern char D_00696B28[];
 extern char D_00696B40[];
-extern char D_008296B8[];
+extern char HSymbol__special_new_001FBC38[];
 extern "C" void MNetwork__script_new(void);
 extern "C" void MNetwork__get_pipe(void);
 extern "C" void MNetwork__get_language(void);
@@ -422,7 +422,7 @@ extern "C" void func_001E9A40(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_008296B8, MNetwork__script_new);
+    func_00306780(arg0, HSymbol__special_new_001FBC38, MNetwork__script_new);
     {
         Str *ps = &s;
         const char *src = D_00695F90;

@@ -24,10 +24,10 @@ extern "C" void func_00105528(Surface *);
 extern "C" void func_001056A0(Surface *);
 extern "C" void func_00105728(Surface *);
 extern "C" void func_00453A58(float angle, float size, float uvExtent, float yOffset);
-extern "C" void func_00499728(Image *);
+extern "C" void pgluCacheTexSetPath3(Image *);
 extern "C" void func_0049CC48(Tex0 *);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A29A8(s32);
+extern "C" void pglDepthMask(s32);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void func_004A4910();
 extern "C" void pglPushAttrib(s32);
@@ -52,13 +52,13 @@ extern "C" void func_00453BB0(Surface *surf, Image *img, s32 levels, float scale
     *(s32 *)((char *)surf + 4) = 0;
     func_00105528(surf);
     func_001056A0(surf);
-    func_00499728(img);
+    pgluCacheTexSetPath3(img);
     func_0049CC48(img->tex0);
     func_004AB040(6);
     func_004AB040(5);
     func_004AB040(4);
     func_004AB040(3);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
     func_004A4550(3, 1);
     func_004A4550(2, 1);
@@ -79,7 +79,7 @@ extern "C" void func_00453BB0(Surface *surf, Image *img, s32 levels, float scale
         func_004A4910();
     }
     func_004A5688();
-    func_004A29A8(1);
+    pglDepthMask(1);
     func_004A1638(5);
     func_00105450(surf, size);
 }

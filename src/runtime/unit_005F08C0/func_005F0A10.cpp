@@ -17,12 +17,12 @@ extern "C" int func_0030F648(void *);
 extern "C" void func_00321E38(void *, void *, void *);
 extern "C" void func_00323B60(void *, int);
 extern "C" void func_00323D08(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline int call98(Obj *o) { VEntry *e=(VEntry *)((char *)o->vt+0x98); return e->fn((char *)o+e->delta); }
 static inline int call58(Obj *o) { VEntry *e=(VEntry *)((char *)o->vt+0x58); return e->fn((char *)o+e->delta); }
 static inline int call50(Obj *o) { VEntry *e=(VEntry *)((char *)o->vt+0x50); return e->fn((char *)o+e->delta); }
-#define ASSIGN(dst,src) if ((void *)(dst)!=(void *)(src)) { value=(int)*(Obj **)(src); if(value) func_003285A8((void *)value); scratch=(int)*(Obj **)(dst); if(scratch) func_003285F8((void *)scratch); *(Obj **)(dst)=(Obj *)value; }
+#define ASSIGN(dst,src) if ((void *)(dst)!=(void *)(src)) { value=(int)*(Obj **)(src); if(value) RefCounter__retain((void *)value); scratch=(int)*(Obj **)(dst); if(scratch) RefCounter__release((void *)scratch); *(Obj **)(dst)=(Obj *)value; }
 extern "C" void func_005F0A10(Owner *self, Arg *arg) {
     Obj *buf[12], *h30[4], *h40[4], *h50[4], *h60[4], *h70[4];
     int value;

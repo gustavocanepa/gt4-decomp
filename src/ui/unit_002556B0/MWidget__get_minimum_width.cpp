@@ -17,10 +17,10 @@ struct VObj {
 extern "C" void func_00255110(void *arg0, void *arg1);
 extern "C" f32 *func_0025BF60(s32 arg0);
 extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, float fparg0);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void MWidget__get_minimum_width(s32 *arg0, void *arg1, s32 arg2, void **arg3) {
     s32 buf[4];
@@ -32,19 +32,19 @@ extern "C" void MWidget__get_minimum_width(s32 *arg0, void *arg1, s32 arg2, void
     s2 = func_0025BF60(buf[0]);
     func_002550B8(buf, 2);
     if (arg2 == 0) {
-        func_002F9360(buf, *s2);
+        adhoc__boxFloat(buf, *s2);
         if (arg0 != buf) {
             newVal = buf[0];
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(buf, 2);
+        HFloat__dtor(buf, 2);
     } else if (arg2 == 1) {
         VObj *o = (VObj *)arg3[0];
         VEntry *e = &o->vtbl[12];

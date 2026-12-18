@@ -15,7 +15,7 @@ extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *, u32, u32, const char *, u32);
 extern "C" s32 mSlideShowFace__virtual_61(char *, void *);
 extern "C" s32 func_0020FD38(void *, Str *, Cb *);
-extern "C" void MReaderBase__structor_0(Cb *, s32);
+extern "C" void MReaderBase__dtor(Cb *, s32);
 extern "C" void func_0020FE28(Str *, void *, Str *);
 extern "C" void func_0015A220(char *, Str *, s32);
 static inline char *grab(Rep *r) {
@@ -39,7 +39,7 @@ extern "C" s32 MstringReader__structor_0(char *self,void *reader) {
   Cb *cb=&u.cb0;
   cb->vtbl=MstringReader__vtable; cb->p=&u.value;
   s32 r=func_0020FD38(reader,&u.name,cb);
-  cb->vtbl=MstringReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.name);
+  cb->vtbl=MstringReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.name);
   if (r) {func_0020FE28(&u.result0,reader,&u.value);func_0015A220(self,&u.result0,0);destroy(&u.result0);destroy(&u.value);return 1;}
  }
  {
@@ -47,7 +47,7 @@ extern "C" s32 MstringReader__structor_0(char *self,void *reader) {
   Cb *cb=&u.cb1;
   cb->vtbl=MstringReader__vtable; cb->p=&u.value;
   s32 r=func_0020FD38(reader,&u.name,cb);
-  cb->vtbl=MstringReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.name);
+  cb->vtbl=MstringReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.name);
   if (r) {func_0020FE28(&u.result1,reader,&u.value);func_0015A220(self,&u.result1,1);destroy(&u.result1);destroy(&u.value);return 1;}
  }
  destroy(&u.value);return 0;

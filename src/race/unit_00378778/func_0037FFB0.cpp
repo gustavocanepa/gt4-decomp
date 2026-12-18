@@ -51,7 +51,7 @@ extern "C" f32 func_0057D1F0(f32);
 extern "C" void func_005F5040(void *src, void *dst);
 extern "C" void *func_005F5230(void *a, void *b);
 extern "C" void *func_005F5268(void *a, void *b);
-extern "C" void func_004A0690();
+extern "C" void pglLock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A7454();
 extern "C" void func_004A79D8(f32);
@@ -60,7 +60,7 @@ extern "C" void func_004A79B0(f32);
 extern "C" void func_004A7844(f32, f32, f32);
 extern "C" void func_004A7550(void *);
 extern "C" void func_004A5400();
-extern "C" void func_004A06F0();
+extern "C" void pglUnlock();
 
 struct CamLimits { char pad[0x1C0]; s32 held[4]; };
 static inline s32 same(s32 v) { return v; }
@@ -360,7 +360,7 @@ extern "C" s32 func_0037FFB0(char *self, s32 unused, char *pad, char *ctx, char 
     func_005F5230(&orbit, target + 0x10);
 
     setView(self, orbit, pos, tilt, lookX, lookY, px, py2, pz2);
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     func_004A79D8(tilt);
@@ -369,7 +369,7 @@ extern "C" s32 func_0037FFB0(char *self, s32 unused, char *pad, char *ctx, char 
     func_004A7844(-pos.X(), -pos.Y(), -pos.Z());
     func_004A7550(viewM);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     M2C_FIELD(self, s32 *, 0xEC) = 0x4000;
 
     if (M2C_FIELD(target, u8 *, 0x6F)) {

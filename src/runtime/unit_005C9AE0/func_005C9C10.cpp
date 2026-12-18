@@ -4,8 +4,8 @@
 #include "stl/stl_construct.h"
 #include "stl/stl_uninitialized.h"
 struct RefObject;
-extern "C" void func_003285A8(RefObject*),func_003285F8(RefObject*);
-struct Value{RefObject*p;Value(const Value&) __asm__("func_0021B5B8");~Value() __asm__("func_0021B5D0");Value&operator=(const Value&other){if(this!=&other){RefObject*next=other.p;if(next)func_003285A8(next);if(p)func_003285F8(p);p=next;}return *this;}};
+extern "C" void RefCounter__retain(RefObject*),RefCounter__release(RefObject*);
+struct Value{RefObject*p;Value(const Value&) __asm__("func_0021B5B8");~Value() __asm__("func_0021B5D0");Value&operator=(const Value&other){if(this!=&other){RefObject*next=other.p;if(next)RefCounter__retain(next);if(p)RefCounter__release(p);p=next;}return *this;}};
 struct TypeInfo{const char*name;};
 extern "C" TypeInfo*MModelSet__tf() throw();
 extern "C" void*func_00326750(unsigned,int,const char*);

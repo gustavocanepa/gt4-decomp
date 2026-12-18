@@ -42,8 +42,8 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
-extern char D_0083D2D0[];
-extern char D_0083D2C8[];
+extern char HSymbol__special_new_002F5F28[];
+extern char HSymbol__special_init_002F5F28[];
 extern "C" void Exception__script_new(void);
 extern "C" void Exception__script_init(void);
 extern "C" void Exception__get_message(void);
@@ -80,8 +80,8 @@ extern "C" void func_002F5AE0(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083D2D0, Exception__script_new);
-    func_002F36E0(cls, D_0083D2C8, Exception__script_init);
+    func_00306780(cls, HSymbol__special_new_002F5F28, Exception__script_new);
+    func_002F36E0(cls, HSymbol__special_init_002F5F28, Exception__script_init);
     {
         Str *namePtr = &name;
         const char *literal = "message";

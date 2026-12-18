@@ -45,7 +45,7 @@ extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 extern char D_0069D220[];
 extern char D_0069D230[];
 extern char D_0069D240[];
-extern char D_0083BE90[];
+extern char HSymbol__special_new_002E81B8[];
 extern "C" void MVirtualFace__script_new(void);
 extern "C" void MVirtualFace__get_callback(void);
 extern "C" void MVirtualFace__set_callback(void);
@@ -82,7 +82,7 @@ extern "C" void mVirtualFace__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mWidget__GetClassID());
-    func_00306780(arg0, D_0083BE90, MVirtualFace__script_new);
+    func_00306780(arg0, HSymbol__special_new_002E81B8, MVirtualFace__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069D230;

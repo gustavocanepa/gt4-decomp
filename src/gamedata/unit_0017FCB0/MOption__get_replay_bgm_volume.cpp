@@ -7,10 +7,10 @@ static inline float vcall_60(char *o) {
 }
 extern "C" void func_0017FB28(void *);
 extern "C" void func_0017FAD0(void *, s32);
-extern "C" void func_002F9360(void *, float);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void adhoc__boxFloat(void *, float);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HFloat__dtor(void *, s32);
 
 struct Inner {
     char pad0[0x80];
@@ -37,19 +37,19 @@ extern "C" void MOption__get_replay_bgm_volume(s32 *arg0, void *arg1, s32 arg2, 
     } else {
         func_0017FB28(&a);
         s32 *pb = b;
-        func_002F9360(pb, (float)a.p->inner->value * 0.0078125f);
+        adhoc__boxFloat(pb, (float)a.p->inner->value * 0.0078125f);
         if (arg0 != pb) {
             s32 newVal = pb[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             s32 oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(pb, 2);
+        HFloat__dtor(pb, 2);
         func_0017FAD0(&a, 2);
     }
 }

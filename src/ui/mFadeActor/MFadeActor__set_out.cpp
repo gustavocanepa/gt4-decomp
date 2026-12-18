@@ -20,7 +20,7 @@ extern "C" void func_0020B398(void *);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
 extern "C" void func_0020C300(s32, s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_0020B340(void *, s32);
 
 extern "C" void MFadeActor__set_out(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -32,7 +32,7 @@ extern "C" void MFadeActor__set_out(s32 *arg0, void *arg1, s32 arg2, char **arg3
         p_s0 = buf1;
         func_002FC8C8(p_s0, arg3);
         func_0020C300(buf0[0], func_002FE250(*p_s0) != 0);
-        func_002FC870(p_s0, 0x2);
+        HInt__dtor(p_s0, 0x2);
         func_0020B340(buf0, 0x2);
     }
 }

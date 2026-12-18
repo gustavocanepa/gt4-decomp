@@ -19,8 +19,8 @@ extern "C" void func_00291048(void *, int);
 extern "C" s32 func_00293AD0(void *);
 extern "C" s32 func_00293B00(void *);
 extern "C" s32 func_00293B30(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void mFlashFace__virtual_67(Obj *self) {
     s32 buf[4];
@@ -39,9 +39,9 @@ extern "C" void mFlashFace__virtual_67(Obj *self) {
         if (dst != buf) {
             s32 nv = buf[0];
             if (nv != 0)
-                func_003285A8(nv);
+                RefCounter__retain(nv);
             if (*dst != 0)
-                func_003285F8(*dst);
+                RefCounter__release(*dst);
             *dst = nv;
         }
         func_00291048(buf, 2);

@@ -140,8 +140,8 @@ extern char D_0068F498[];
 extern char D_0068F4A8[];
 extern char D_0068F4C0[];
 extern char D_0068F4D8[];
-extern char D_00822738[];
-extern char D_00822730[];
+extern char HSymbol__special_new_00148200[];
+extern char HSymbol__special_init_00148200[];
 extern "C" void MCarGarage__script_new(void);
 extern "C" void MCarGarage__script_init(void);
 extern "C" void MCarGarage__copyFrom(void);
@@ -262,8 +262,8 @@ extern "C" void func_00141B90(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00822738, MCarGarage__script_new);
-    func_002F36E0(cls, D_00822730, MCarGarage__script_init);
+    func_00306780(cls, HSymbol__special_new_00148200, MCarGarage__script_new);
+    func_002F36E0(cls, HSymbol__special_init_00148200, MCarGarage__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0068EEC8;

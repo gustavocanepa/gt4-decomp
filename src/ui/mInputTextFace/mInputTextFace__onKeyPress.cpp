@@ -93,8 +93,8 @@ void *func_002FA120(void *);
 void func_002F9B38(void *, s32);
 s32 HSymID__GetID(Str *);
 void func_00326798(void *, s32, s32, const char *);
-void func_003285A8(s32);
-void func_003285F8(s32);
+void RefCounter__retain(s32);
+void RefCounter__release(s32);
 s32 func_004B6C70(Editor *, s32);
 s32 func_004B6C80(Editor *, s32, s32);
 s32 func_004B6D90(Editor *);
@@ -197,9 +197,9 @@ struct CValue {
         if ((void *)this != (void *)&o) {
             s32 q = o.p;
             if (q)
-                func_003285A8(q);
+                RefCounter__retain(q);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = q;
         }
         return *this;
@@ -208,9 +208,9 @@ struct CValue {
         if ((void *)this != (void *)&o) {
             s32 q = o.p;
             if (q)
-                func_003285A8(q);
+                RefCounter__retain(q);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = q;
         }
         return *this;

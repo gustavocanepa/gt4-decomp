@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern "C" void func_0022AD20(void *);
 extern "C" void func_00229288(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_002292A0(void *, s32);
 extern "C" void func_0022ACC8(void *, s32);
 
@@ -36,11 +36,11 @@ extern "C" void MRenderContext__getCursorProject(s32 *arg0, void *arg1, s32 arg2
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

@@ -23,8 +23,8 @@ extern "C" s32 func_0057F260(void *);
 extern "C" void func_005C2630(void *, s32, s32, void *, s32);
 extern "C" void func_002EFBF0(void *);
 extern "C" void func_0023A538(void *, s32, s32, void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00239F08(void *, s32);
 extern "C" void func_002ED5C0(void *, s32);
 extern "C" struct S00659988 * func_005C11A8(void);
@@ -69,11 +69,11 @@ extern "C" void MScriptEvent__script_new(s32 *result) {
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }

@@ -65,7 +65,7 @@ struct MReader {
     String getToken() const { return token; }
 };
 
-extern "C" void MReaderBase__structor_0(void *, s32);
+extern "C" void MReaderBase__dtor(void *, s32);
 extern "C" void MWidgetReader__structor_3(void *, void *);
 extern char MboolReader__vtable[];
 extern char MWidgetReader__vtable[];
@@ -75,7 +75,7 @@ struct MFieldReader {
     void *vtable;
     void *target;
     MFieldReader(void *t) : vtable(MboolReader__vtable), target(t) {}
-    ~MFieldReader() { vtable = MboolReader__vtable; MReaderBase__structor_0(this, 0); }
+    ~MFieldReader() { vtable = MboolReader__vtable; MReaderBase__dtor(this, 0); }
 };
 
 struct H;
@@ -96,7 +96,7 @@ struct MWidgetReader {
        own, so the reader's address is evaluated before the handle's (the order of the two addresses
        hoisted in front of the loop). */
     MWidgetReader(H *h) { h->init(); MWidgetReader__structor_3(this, h); }
-    ~MWidgetReader() { vtable = MWidgetReader__vtable; MReaderBase__structor_0(this, 0); }
+    ~MWidgetReader() { vtable = MWidgetReader__vtable; MReaderBase__dtor(this, 0); }
 };
 
 extern "C" s32 mSlideShowFace__virtual_61(mComposite *, MReader *);

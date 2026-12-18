@@ -47,7 +47,7 @@ extern "C" void func_00306780(Obj *arg0, void *arg1, void (*arg2)(void));
 extern char D_0069A348[];
 extern char D_0069A350[];
 extern char D_0069A358[];
-extern char D_00831220[];
+extern char HSymbol__special_new_0026D348[];
 extern "C" void MXml__script_new(void);
 extern "C" void MXml__parse(void);
 extern "C" void MXml__get_result(void);
@@ -80,7 +80,7 @@ extern "C" void func_0026C830(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00831220, MXml__script_new);
+    func_00306780(arg0, HSymbol__special_new_0026D348, MXml__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069A350;

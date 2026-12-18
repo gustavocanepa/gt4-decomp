@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern "C" void hObject__cleanup(void);
 extern "C" void func_00318508(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00318538(void *, s32);
 extern "C" void func_005F1AE0(void *);
 
@@ -45,11 +45,11 @@ extern "C" void hThreadGroup__getClassID(hThreadGroupClean *arg0) {
     if ((char *)p_s1 != (char *)buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *p_s1;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *p_s1 = newVal;
     }

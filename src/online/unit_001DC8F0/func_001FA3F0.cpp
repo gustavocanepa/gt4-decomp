@@ -82,8 +82,8 @@ extern "C" void func_0022AC98(void *, const s32 *);
 extern "C" void func_0022ACC8(void *, int);
 extern "C" void func_00314B20(s32 *, String *);
 extern "C" void func_00312318(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 
 static inline char *grab(StringRep *r) {
@@ -118,10 +118,10 @@ static inline void set_arg(s32 *dst, s32 *src) {
     if (dst != src) {
         s32 newVal = *src;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         s32 oldVal = *dst;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *dst = newVal;
     }
 }

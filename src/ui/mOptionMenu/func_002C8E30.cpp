@@ -8,10 +8,10 @@ extern "C" s32 func_00265D00(Obj *arg0);
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309348(void *h, s32 *val);
 extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_002FE278(void *h, s32 val);
-extern "C" void func_002FC870(void *h, int flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void adhoc__boxInt(void *h, s32 val);
+extern "C" void HInt__dtor(void *h, int flags);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -52,30 +52,30 @@ extern "C" void func_002C8E30(void *arg0, s32 arg1) {
                 if (dst != (Value *)p0) {
                     newVal = *p0;
                     if (newVal != 0) {
-                        func_003285A8(newVal);
+                        RefCounter__retain(newVal);
                     }
                     oldVal = dst->p;
                     if (oldVal != 0) {
-                        func_003285F8(oldVal);
+                        RefCounter__release(oldVal);
                     }
                     dst->p = newVal;
                 }
                 func_00309378(p0, 2);
 
                 dst = &args[1];
-                func_002FE278(p0, self->f_d8);
+                adhoc__boxInt(p0, self->f_d8);
                 if (dst != (Value *)p0) {
                     newVal = *p0;
                     if (newVal != 0) {
-                        func_003285A8(newVal);
+                        RefCounter__retain(newVal);
                     }
                     oldVal = dst->p;
                     if (oldVal != 0) {
-                        func_003285F8(oldVal);
+                        RefCounter__release(oldVal);
                     }
                     dst->p = newVal;
                 }
-                func_002FC870(p0, 2);
+                HInt__dtor(p0, 2);
 
                 vcall_8C30(*ph, ret, 2, args);
                 {

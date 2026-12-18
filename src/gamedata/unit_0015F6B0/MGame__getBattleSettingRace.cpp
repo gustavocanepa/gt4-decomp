@@ -9,8 +9,8 @@ struct RefCounter;
 extern "C" void func_0015F3E0(void *ret, void *ctx);
 extern "C" s32 malloc(s32 ret);
 extern "C" void func_00200140(void *ret, void *ctx, void *arg2);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 extern "C" void func_001FFF30(void *ret, int ctx);
 extern "C" void func_0015F388(void *ret, int ctx);
 
@@ -57,11 +57,11 @@ extern "C" void MGame__getBattleSettingRace(s32 *ret, void *ctx) {
     if (ret != resultPtr) {
         newVal = *resultPtr;
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *ret;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *ret = newVal;
     }

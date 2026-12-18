@@ -6,8 +6,8 @@ extern "C" void func_001DC650(void *arg0, void *arg1);
 extern "C" void func_001DC5F8(void *arg0, s32 arg1);
 extern "C" void func_00227110(void *arg0, s32 arg1);
 extern "C" void func_00227128(void *arg0, s32 arg1);
-extern "C" void func_003285A8(struct RefCounter *p);
-extern "C" void func_003285F8(struct RefCounter *p);
+extern "C" void RefCounter__retain(struct RefCounter *p);
+extern "C" void RefCounter__release(struct RefCounter *p);
 
 extern "C" void MNetwork__imOpen(s32 *arg0, s32 arg1) {
     s32 buf[4];
@@ -24,11 +24,11 @@ extern "C" void MNetwork__imOpen(s32 *arg0, s32 arg1) {
     if (arg0 != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((struct RefCounter *)newVal);
+            RefCounter__retain((struct RefCounter *)newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8((struct RefCounter *)oldVal);
+            RefCounter__release((struct RefCounter *)oldVal);
         }
         *arg0 = newVal;
     }

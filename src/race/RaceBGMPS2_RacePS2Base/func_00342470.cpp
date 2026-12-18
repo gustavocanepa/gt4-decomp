@@ -16,7 +16,7 @@ extern "C" s32 func_00105818(void *);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A26F0(s32);
 extern "C" void func_004A2750(s32, float);
-extern "C" void func_004A2980(s32);
+extern "C" void pglColorMask1ui(s32);
 extern "C" void func_004A3230(s32);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void func_004A6788(float, float, float, float, float, float, float, float);
@@ -33,11 +33,11 @@ extern "C" void func_00342470(R *frame) {
     func_004A1638(4);
     func_004A26F0(1);
     func_004A2750(7, zero);
-    func_004A2980(0);
+    pglColorMask1ui(0);
     func_004A6F10(1, 0xFF);
     float w = (float)frame->w;
     func_004A6788(zero, zero, w, (float)func_00105818(frame), (float)frame->x, (float)frame->y, (float)(frame->x + frame->dx), (float)(frame->y + frame->dy));
     func_004AB040(4);
     func_004A26F0(3);
-    func_004A2980(0xFFFFFF);
+    pglColorMask1ui(0xFFFFFF);
 }

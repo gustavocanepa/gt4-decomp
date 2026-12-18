@@ -9,7 +9,7 @@ extern "C" void func_002ED5C0(void *a, s32 b);
 extern "C" void *HArray__operator_index(void *a, s32 b);
 extern "C" void func_002FC8C8(void *a, void *b);
 extern "C" s32 func_002FE250(void *a);
-extern "C" void func_002FC870(void *a, s32 b);
+extern "C" void HInt__dtor(void *a, s32 b);
 extern "C" s32 func_0032EE60(void *a, s32 b, void *c, s32 d, s32 e, s32 f);
 extern "C" void free(s32 a);
 
@@ -42,7 +42,7 @@ extern "C" s32 func_0028CF70(char *arg0, void **arg1, void *arg2, s32 arg3, s32 
     for (; i < 8; i++) {
         func_002FC8C8(ps, HArray__operator_index(arg2, i));
         pa[i] = func_002FE250(ps->p);
-        func_002FC870(ps, 2);
+        HInt__dtor(ps, 2);
     }
     res = func_0032EE60(arg0 + 0x10, val, pa, arg3, arg4, *(s32 *)(arg0 + 0x34));
     free(val);

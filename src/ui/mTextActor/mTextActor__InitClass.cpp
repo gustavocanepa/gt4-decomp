@@ -48,8 +48,8 @@ extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 extern char D_0069D138[];
 extern char D_0069D148[];
 extern char D_0069D158[];
-extern char D_0083B7D0[];
-extern char D_0083B7C8[];
+extern char HSymbol__special_new_002E4410[];
+extern char HSymbol__special_init_002E4410[];
 extern "C" void MTextActor__script_new(void);
 extern "C" void MTextActor__script_init(void);
 extern "C" void MTextActor__get_start_point(void);
@@ -85,8 +85,8 @@ extern "C" void mTextActor__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_0083B7D0, MTextActor__script_new);
-    func_002F36E0(cls, D_0083B7C8, MTextActor__script_init);
+    func_00306780(cls, HSymbol__special_new_002E4410, MTextActor__script_new);
+    func_002F36E0(cls, HSymbol__special_init_002E4410, MTextActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D148;

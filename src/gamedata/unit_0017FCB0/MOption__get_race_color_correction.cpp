@@ -11,11 +11,11 @@ extern "C" void func_002ED618(Handle *, void *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_002EFBF0(Handle *);
 extern "C" Value **HArray__operator_index(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
-extern "C" void func_002FE278(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" void func_00309378(Handle *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline int get(Handle *h, int i) {
     Value *p = *HArray__operator_index(h, i);
     VEntry *v = &p->vt[11];
@@ -46,33 +46,33 @@ extern "C" void MOption__get_race_color_correction(void **ret, void *input, int 
     Vec4 *v = &data->v;
     Handle *dest = &d;
     { void *p = a.h.p;
-    func_002FE278(&e, v->x);
+    adhoc__boxInt(&e, v->x);
     func_002EEEB0(dest, p, &e);
     func_00309378(dest, 2);
-    func_002FC870(&e, 2);
+    HInt__dtor(&e, 2);
     }
     { void *p = a.h.p;
-    func_002FE278(&f, v->y);
+    adhoc__boxInt(&f, v->y);
     func_002EEEB0(dest, p, &f);
     func_00309378(dest, 2);
-    func_002FC870(&f, 2);
+    HInt__dtor(&f, 2);
     }
     { void *p = a.h.p;
-    func_002FE278(&g, v->z);
+    adhoc__boxInt(&g, v->z);
     func_002EEEB0(dest, p, &g);
     func_00309378(dest, 2);
-    func_002FC870(&g, 2);
+    HInt__dtor(&g, 2);
     }
     { void *p = a.h.p;
-    func_002FE278(&h, v->w);
+    adhoc__boxInt(&h, v->w);
     func_002EEEB0(dest, p, &h);
     func_00309378(dest, 2);
-    func_002FC870(&h, 2);
+    HInt__dtor(&h, 2);
     }
     if (ret != &a.h.p) {
         void *p = a.h.p;
-        if (p) func_003285A8(p);
-        if (*ret) func_003285F8(*ret);
+        if (p) RefCounter__retain(p);
+        if (*ret) RefCounter__release(*ret);
         *ret = p;
     }
     func_002ED5C0(&a.h, 2);

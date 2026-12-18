@@ -3,7 +3,7 @@ struct Obj;
 struct Entry { short delta; short pad; void (*fn)(); };
 struct Obj { int word; Entry *vt; };
 struct Handle { Obj *p; char pad[12]; };
-extern char D_0083F6E0[];
+extern char HSymbol__special_new_0030BB38[];
 extern "C" void func_00309348(Handle*,int*) throw();
 extern "C" void func_00309360(Handle*,Handle*) throw();
 extern "C" void func_00309378(Handle*,int) throw();
@@ -18,7 +18,7 @@ extern "C" Handle *func_0030BA08(Handle*self,Obj*arg){
  func_0030BB18(&b);
  Entry*e=&arg->vt[10];
  void*r=((void*(*)(void*))e->fn)((char*)arg+e->delta);
- func_003069F8(r,&b,D_0083F6E0);
+ func_003069F8(r,&b,HSymbol__special_new_0030BB38);
  Handle*pb=&b;
  Obj*p=pb->p;
  if(p){

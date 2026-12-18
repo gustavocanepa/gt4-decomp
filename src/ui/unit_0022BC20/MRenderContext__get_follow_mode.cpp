@@ -1,6 +1,6 @@
 /* Script accessor MRenderContext.get_follow_mode (inferred from the symbol name): getter and setter of a follow-mode flag.
  * The render context object comes from the handle func_0022AD20 returns; the flag is the word at +0x1D50. Unlike the other accessors the setter is selected by argc == 1 (not argc > 0):
- * it stores (args[0] via vtable slot 0x58) != 0. Otherwise func_002FE278 boxes (flag != 0) and the handle is assigned to ret with retain-new / release-old.
+ * it stores (args[0] via vtable slot 0x58) != 0. Otherwise adhoc__boxInt boxes (flag != 0) and the handle is assigned to ret with retain-new / release-old.
  * The context handle is destroyed at the end in both paths (func_0022ACC8, 2). */
 #include "types.h"
 
@@ -27,10 +27,10 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 extern "C" void * func_0022AD20(void *);
-extern "C" void * func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void * adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_0022ACC8(void *, s32);
 
 extern "C" void MRenderContext__get_follow_mode(s32 *ret, void *ctx, s32 argc, char **args) {
@@ -46,19 +46,19 @@ extern "C" void MRenderContext__get_follow_mode(s32 *ret, void *ctx, s32 argc, c
         renderContext = ctxHandle[0];
         *(s32 *)((char *)renderContext + 0x1d50) = vcall_58((char *)(*(s32 *)(char *)args)) != 0;
     } else {
-        func_002FE278(resultPtr, *(s32 *)((char *)ctxHandle[0] + 0x1d50) != 0);
+        adhoc__boxInt(resultPtr, *(s32 *)((char *)ctxHandle[0] + 0x1d50) != 0);
         if (ret != resultPtr) {
             newVal = *resultPtr;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *ret = newVal;
         }
-        func_002FC870(resultPtr, 0x2);
+        HInt__dtor(resultPtr, 0x2);
     }
     func_0022ACC8(ctxHandle, 0x2);
 }

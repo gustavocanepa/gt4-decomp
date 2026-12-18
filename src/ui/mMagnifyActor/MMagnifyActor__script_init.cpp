@@ -8,7 +8,7 @@ extern "C" void func_002B97D8(void *, int) throw();
 extern "C" void func_002B9830(void *, void *) throw();
 extern "C" s32 func_002BA1E0(void *, s32);
 extern "C" void func_002BA248(void *, float);
-extern "C" void func_002F7B68(void *, int);
+extern "C" void HFloat__dtor(void *, int);
 extern "C" void func_002F7BC0(void *, void *);
 extern "C" float func_002F9158(void *);
 struct H0 {

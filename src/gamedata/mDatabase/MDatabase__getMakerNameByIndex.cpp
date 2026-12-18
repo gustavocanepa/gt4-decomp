@@ -19,14 +19,14 @@ struct S00659988 {
 extern Rep D_00659FA8;
 extern "C" void func_002FC8C8(void *, s32);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" s32 func_00448DA8(s32);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(s32);
 extern "C" void func_005C2630(void *, s32, s32, s32, s32);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
@@ -49,7 +49,7 @@ extern "C" void MDatabase__getMakerNameByIndex(s32 *arg0, void *arg1, s32 arg2) 
     s32 oldVal;
     func_002FC8C8(buf0, arg2);
     v_s0 = func_002FE250(buf0[0]);
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
     v_s0 = func_00448DA8(v_s0);
     if (v_s0 != 0) {
         p_s2 = &s2;
@@ -69,11 +69,11 @@ extern "C" void MDatabase__getMakerNameByIndex(s32 *arg0, void *arg1, s32 arg2) 
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

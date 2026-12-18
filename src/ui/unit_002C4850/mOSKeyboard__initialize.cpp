@@ -140,8 +140,8 @@ struct hObject {
     virtual HObject &getElement(u32 index);
 };
 
-extern "C" void func_003285A8(void *object);  /* retain */
-extern "C" void func_003285F8(void *object);  /* release */
+extern "C" void RefCounter__retain(void *object);  /* retain */
+extern "C" void RefCounter__release(void *object);  /* release */
 
 /* A handle that a module lookup fills in */
 struct Handle {
@@ -156,9 +156,9 @@ struct Handle {
         if (this != &o) {
             hObject *q = o.p;
             if (q)
-                func_003285A8(q);
+                RefCounter__retain(q);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = q;
         }
         return *this;
@@ -189,9 +189,9 @@ struct Module {
         if (this != &o) {
             hModule *q = o.p;
             if (q)
-                func_003285A8(q);
+                RefCounter__retain(q);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = q;
         }
         return *this;

@@ -4,8 +4,8 @@ s32 func_00496C28();
 void func_00497F48(s32, s32, f32, f32, f32);
 void func_00497F98(s32, s32, f32, f32, f32, f32);
 void func_004A1638(s32);
-void func_004A2808(s32, f32);
-void func_004A29A8(s32);
+void pglBlendFunc(s32, f32);
+void pglDepthMask(s32);
 void func_004A53F8();
 void func_004A5400();
 void func_004A7454();
@@ -27,9 +27,9 @@ void func_00498198(s32 arg0, s32 arg1, f32 *arg2, s32 arg3, f32 fparg0, f32 fpar
     }
     s = (z - fparg0) / z;
     tex = arg1 & 2;
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004A1638(6);
-    func_004A2808(0x48, 0.0f);
+    pglBlendFunc(0x48, 0.0f);
     func_004A7454();
     func_004A7844(arg2[0] * s, arg2[1] * s, arg2[2] * s);
     if (lit) {
@@ -49,5 +49,5 @@ void func_00498198(s32 arg0, s32 arg1, f32 *arg2, s32 arg3, f32 fparg0, f32 fpar
         func_004A1638(5);
         func_00497F98(arg0, func_00496C28(), fparg1, fparg2, fparg3, fparg6);
     }
-    func_004A29A8(1);
+    pglDepthMask(1);
 }

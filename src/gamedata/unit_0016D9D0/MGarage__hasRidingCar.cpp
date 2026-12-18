@@ -2,10 +2,10 @@
 
 extern "C" void func_0016D848(void *);
 extern "C" void func_0016D7F0(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void MGarage__hasRidingCar(s32 *arg0) {
     s32 buf0[4];
@@ -20,16 +20,16 @@ extern "C" void MGarage__hasRidingCar(s32 *arg0) {
     if (t < 0) {
         flag = 1;
     }
-    func_002FE278(buf0, flag);
+    adhoc__boxInt(buf0, flag);
     if ((char *)arg0 != (char *)buf0) {
         v_s0 = buf0[0];
         if (v_s0 != 0) {
-            func_003285A8(v_s0);
+            RefCounter__retain(v_s0);
         }
         if (*(s32 *)(char *)arg0 != 0) {
-            func_003285F8(*(s32 *)(char *)arg0);
+            RefCounter__release(*(s32 *)(char *)arg0);
         }
         *(s32 *)(char *)arg0 = v_s0;
     }
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
 }

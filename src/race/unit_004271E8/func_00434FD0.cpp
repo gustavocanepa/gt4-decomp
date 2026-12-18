@@ -5,7 +5,7 @@ struct Car {
 };
 struct SRC { char pad[0x10]; };
 extern "C" void ShowRoomCar__structor_0(SRC *);
-extern "C" void ShowRoomCar__structor_1(SRC *, int);
+extern "C" void ShowRoomCar__dtor(SRC *, int);
 extern "C" void func_00364868(SRC *, int, int);
 extern "C" float func_00364E78(SRC *, void *);
 extern "C" int func_00364FA8(SRC *, int);
@@ -35,5 +35,5 @@ extern "C" void func_00434FD0(Car *car, int arg1) {
     if (r != 0) {
         car->w = car->w & -134217217LL & 0xFFFFE000FFFFFFFFLL;
     }
-    ShowRoomCar__structor_1(&s, 2);
+    ShowRoomCar__dtor(&s, 2);
 }

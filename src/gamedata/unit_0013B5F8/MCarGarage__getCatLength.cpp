@@ -34,8 +34,8 @@ extern "C" s32 func_00445D90(s32 arg0);
 extern "C" void func_0057DA20(char *arg0, const char *arg1, ...);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
@@ -84,10 +84,10 @@ extern "C" void MCarGarage__getCatLength(void **arg0, void *arg1) {
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

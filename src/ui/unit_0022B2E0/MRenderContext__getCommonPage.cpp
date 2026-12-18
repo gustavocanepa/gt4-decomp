@@ -34,8 +34,8 @@ extern "C" s32 func_00231FC8(void *, const char *);
 extern "C" void func_00232BF0(void *, s32 *);
 extern "C" void func_00232C20(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline const char *c_str(Str *s) {
@@ -75,10 +75,10 @@ extern "C" void MRenderContext__getCommonPage(s32 *arg0, s32 arg1, s32 count, Ob
             if (arg0 != buf) {
                 s32 v = buf[0];
                 if (v != 0) {
-                    func_003285A8(v);
+                    RefCounter__retain(v);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = v;
             }

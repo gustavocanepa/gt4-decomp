@@ -5,7 +5,7 @@ struct Obj;
 extern "C" void func_002B97D8(void *arg0, int arg1);
 extern "C" void func_002B9830(void *arg0, void *arg1);
 extern "C" void func_002BA248(struct Obj *arg0, f32 fparg0);
-extern "C" void func_002F7B68(void *arg0, int arg1);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void func_002F7BC0(void *arg0, void *arg1);
 extern "C" float func_002F9158(struct Obj *arg0);
 
@@ -27,7 +27,7 @@ extern "C" void MMagnifyActor__set_period(s32 arg0, s32 arg1, s32 arg2, s32 arg3
             v = zero;
         }
         func_002BA248((struct Obj *)base0, v);
-        func_002F7B68(p1, 2);
+        HFloat__dtor(p1, 2);
         func_002B97D8(buf0, 2);
     }
 }

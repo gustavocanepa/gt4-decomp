@@ -9,15 +9,15 @@ extern Rep D_00659FA8;
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
 extern "C" s32 func_002EFBF0(void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_00448528(void);
 extern "C" void func_00448540(s32, void *, s32);
 extern "C" s32 func_00448738(void *, s32 *, s32 *);
@@ -37,7 +37,7 @@ extern "C" void MDatabase__getCarLabelListByMakerIndex(s32 *arg0, void *arg1, vo
     i = 0;
     func_002FC8C8(sp0, arg2);
     v150 = func_002FE250(sp0[0]);
-    func_002FC870(sp0, 2);
+    HInt__dtor(sp0, 2);
     n = func_00448528();
     func_002EFBF0(sp0);
     if (n > 0) {
@@ -80,9 +80,9 @@ extern "C" void MDatabase__getCarLabelListByMakerIndex(s32 *arg0, void *arg1, vo
     if (arg0 != sp0) {
         s32 nv = sp0[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_002ED5C0(sp0, 2);

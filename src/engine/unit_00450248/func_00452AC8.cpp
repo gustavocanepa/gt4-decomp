@@ -24,7 +24,7 @@ void func_00459610(Obj *,float);
 void func_004A53F8();
 void func_004A5400();
 void func_004A60E0(float,float,float,float);
-void func_004A6100(float,float,float,float);
+void pglVariableColorOffset(float,float,float,float);
 void func_004A7844(float,float,float);
 void func_004A7890(float,float,float);
 void func_004A7988(float);
@@ -74,7 +74,7 @@ extern "C" void func_00452AC8(void *self,Obj *obj,int flag,Model *model,float t)
     if(flag) func_00452418(self,0.005f,0.02f);
     ModelSet2__begin(model,render);
     func_004A60E0(D_008465C8[0],D_008465C8[1],D_008465C8[2],D_008465C8[3]);
-    func_004A6100(0.0f,0.0f,0.0f,0.0f);
+    pglVariableColorOffset(0.0f,0.0f,0.0f,0.0f);
     for(int i=0;i<data->count;i++) {
      Vec3 v=*(Vec3 *)&states[i&3];
      float alpha=v.x;

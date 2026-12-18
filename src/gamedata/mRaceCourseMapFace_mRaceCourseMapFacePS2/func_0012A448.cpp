@@ -49,8 +49,8 @@ extern char D_0068E708[];
 extern char D_0068E718[];
 extern char D_0068E728[];
 extern char D_0068E738[];
-extern char D_008219B0[];
-extern char D_008219A8[];
+extern char HSymbol__special_new_0012AD28[];
+extern char HSymbol__special_init_0012AD28[];
 extern "C" void MRaceCourseMapFace__script_new(void);
 extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MRaceCourseMapFace__get_course_color(void);
@@ -88,8 +88,8 @@ extern "C" void func_0012A448(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_008219B0, MRaceCourseMapFace__script_new);
-    func_00306780(cls, D_008219A8, adhoc__emptyInitializer);
+    func_00306780(cls, HSymbol__special_new_0012AD28, MRaceCourseMapFace__script_new);
+    func_00306780(cls, HSymbol__special_init_0012AD28, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_0068E708;

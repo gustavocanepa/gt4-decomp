@@ -48,7 +48,7 @@ extern "C" void func_00306780(Obj *arg0, void *arg1, void (*arg2)(void));
 extern char D_0069D198[];
 extern char D_0069D1A8[];
 extern char D_0069D1B0[];
-extern char D_0083BA10[];
+extern char HSymbol__special_new_002E63E8[];
 extern "C" void MTextBoxFace__script_new(void);
 extern "C" void MTextBoxFace__clear(void);
 extern "C" void MTextBoxFace__get_pipe(void);
@@ -82,7 +82,7 @@ extern "C" void func_002E51F8(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mScrollable__GetClassID());
-    func_00306780(arg0, D_0083BA10, MTextBoxFace__script_new);
+    func_00306780(arg0, HSymbol__special_new_002E63E8, MTextBoxFace__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069D1A8;

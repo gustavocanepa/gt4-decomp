@@ -21,8 +21,8 @@ extern "C" void func_00342B28(void *, void *);
 extern "C" void func_003B72F8(void *, void *);
 extern "C" void func_003B76F0(void *, s32, const char *, s32);
 extern "C" float func_003C0FB0(void *);
-extern "C" void func_004A2980(s32);
-extern "C" void func_004A29A8(s32);
+extern "C" void pglColorMask1ui(s32);
+extern "C" void pglDepthMask(s32);
 extern "C" void func_004A3998(s32, float);
 
 typedef char *(*GetFn)(char *, s32);
@@ -41,11 +41,11 @@ extern "C" void RacePS2Base__render_other(char *arg0, void *arg1) {
             if (((TestFn)e2->fn)(o + e2->delta, o) == 0 && *(float *)(arg0 + 0xCF38) > 0.0f) {
                 func_00105670(arg1);
                 func_001056A0(&D_0061850C.e[1 - D_0061850C.cur], &D_0061850C);
-                func_004A2980(0xFFFFFF);
-                func_004A29A8(0);
+                pglColorMask1ui(0xFFFFFF);
+                pglDepthMask(0);
                 func_004A3998(6, minf(*(float *)(arg0 + 0xCF38), 0.65f));
-                func_004A2980(-1);
-                func_004A29A8(1);
+                pglColorMask1ui(-1);
+                pglDepthMask(1);
             }
         }
     } else {

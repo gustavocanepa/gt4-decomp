@@ -10,9 +10,9 @@ extern "C" void func_001056A0(Tex *) throw();
 extern "C" void func_00105728(Rect *) throw();
 extern "C" s32 func_00105818(Rect *) throw();
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, f32);
+extern "C" void pglBlendFunc(s32, f32);
 extern "C" void func_004A4550(s32, s32);
-extern "C" void func_004A4810(s32, s32, s32);
+extern "C" void pgluTexRegion_SetClampSettings(s32, s32, s32);
 extern "C" void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004A6788(f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004AA1D8(f32, f32, f32, f32);
@@ -35,9 +35,9 @@ extern "C" void func_00216748(Tex *tex, Rect *r) {
     f32 fh = (f32)h;
     func_004A4550(5, 2);
     f32 zero = 0.0f;
-    func_004A4810(0, 0, w - 1);
+    pgluTexRegion_SetClampSettings(0, 0, w - 1);
     f32 weight = 3.0f;
-    func_004A4810(1, 0, h - 1);
+    pgluTexRegion_SetClampSettings(1, 0, h - 1);
     func_004AB040(5);
     func_004AB040(6);
     func_004AA1D8(one, one, one, one);
@@ -47,7 +47,7 @@ extern "C" void func_00216748(Tex *tex, Rect *r) {
     for (s32 i = 0; i < 4; i++) {
         f32 next = weight + 2.0f;
         weight = next;
-        func_004A2808(100, 2.0f / next);
+        pglBlendFunc(100, 2.0f / next);
         f32 x = D_00697B20[i].x;
         f32 y = D_00697B20[i].y;
         func_004A6788(x, y, (f32)(w + 1) + x, (f32)(h + 1) + y, 0.0f, 0.0f, (f32)(w + 1), (f32)(h + 1));

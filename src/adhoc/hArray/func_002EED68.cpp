@@ -6,8 +6,8 @@ struct Self { char pad[0x10]; Vec v; };
 extern "C" void func_00309360(void *, void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" H *func_002EED68(H *out, Self *self) {
     Vec *v = &self->v;
@@ -23,8 +23,8 @@ extern "C" H *func_002EED68(H *out, Self *self) {
             while (n > 0) {
                 if (d != s) {
                     s32 nv = *s;
-                    if (nv) func_003285A8(nv);
-                    if (*d) func_003285F8(*d);
+                    if (nv) RefCounter__retain(nv);
+                    if (*d) RefCounter__release(*d);
                     *d = nv;
                 }
                 n--;

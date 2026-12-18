@@ -19,18 +19,18 @@ extern "C" void func_004551D0(Self *, u16) throw();
 extern "C" void func_0049CC38(s32);
 extern "C" void func_0049CE40(s32);
 extern "C" void func_0049CEA0();
-extern "C" void func_0049F3C0(s32, f32);
+extern "C" void pglTexGenf(s32, f32);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A26F0(s32);
-extern "C" void func_004A27C8(s32);
-extern "C" void func_004A2808(s32, float);
-extern "C" void func_004A2858(s32, float);
-extern "C" void func_004A28B8(s32, s32);
-extern "C" void func_004A2980(int);
-extern "C" void func_004A29A8(int);
+extern "C" void pglAlphaFail(s32);
+extern "C" void pglBlendFunc(s32, float);
+extern "C" void pglDestinationAlphaFunc(s32, float);
+extern "C" void pglAlphaFunc1ub(s32, s32);
+extern "C" void pglColorMask1ui(int);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004A3020(float);
 extern "C" void func_004A60E0(f32, f32, f32, f32);
-extern "C" void func_004A6100(float, float, float, float);
+extern "C" void pglVariableColorOffset(float, float, float, float);
 extern "C" void func_004AB040(s32);
 
 extern s32 D_00623894;
@@ -54,22 +54,22 @@ extern "C" void ModelSet2__begin(Self *self, Arg1 *arg1) {
     func_004AB040(3);
     func_004A1638(0xF);
     func_004A1638(0x11);
-    func_004A2808(0x44, 0.0f);
+    pglBlendFunc(0x44, 0.0f);
     func_004A3020(0.0f);
     if (D_00623898 != 0) {
-        func_004A29A8(1);
+        pglDepthMask(1);
     }
     if (D_006238B8 != 0) {
-        func_004A2980(-1);
+        pglColorMask1ui(-1);
     }
     func_004A26F0(3);
-    func_004A28B8(6, 0x20);
-    func_004A2858(5, 0.5f);
-    func_004A27C8(0);
-    func_0049F3C0(3, D_0062389C);
-    func_0049F3C0(2, D_006238A0);
+    pglAlphaFunc1ub(6, 0x20);
+    pglDestinationAlphaFunc(5, 0.5f);
+    pglAlphaFail(0);
+    pglTexGenf(3, D_0062389C);
+    pglTexGenf(2, D_006238A0);
     func_004A60E0(1.0f, 1.0f, 1.0f, 1.0f);
-    func_004A6100(0.0f, 0.0f, 0.0f, 0.0f);
+    pglVariableColorOffset(0.0f, 0.0f, 0.0f, 0.0f);
     func_0049CE40(self->f40);
     func_0049CC38((s32)func_0049CEA0);
 }

@@ -45,8 +45,8 @@ extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 extern char D_0069E260[];
 extern char D_0069E268[];
 extern char D_0069E270[];
-extern char D_00840FA0[];
-extern char D_00840F98[];
+extern char HSymbol__special_new_00322068[];
+extern char HSymbol__special_init_00322068[];
 extern "C" void Thread__script_new(void);
 extern "C" void Thread__script_init(void);
 extern "C" void Thread__start(void);
@@ -84,8 +84,8 @@ extern "C" void func_003188E0(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00840FA0, Thread__script_new);
-    func_002F36E0(cls, D_00840F98, Thread__script_init);
+    func_00306780(cls, HSymbol__special_new_00322068, Thread__script_new);
+    func_002F36E0(cls, HSymbol__special_init_00322068, Thread__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069E268;

@@ -17,7 +17,7 @@ extern "C" void func_00397130(void *, f32, f32, f32, s32);  /* extern */
 extern "C" void func_00397DA0(void *, f32);             /* extern */
 extern "C" void func_00456918(f32);                     /* extern */
 extern "C" void func_004A1638(int);                     /* extern */
-extern "C" void func_004A2808(s32, f32);                /* extern */
+extern "C" void pglBlendFunc(s32, f32);                /* extern */
 extern "C" void func_004A3078(int);                     /* extern */
 extern "C" void func_004A3230(int);                     /* extern */
 extern "C" void func_004A4550(int, int);            /* extern */
@@ -131,7 +131,7 @@ extern "C" void RacePS2Base__render_reflection(char *arg0, void *arg1, s32 arg2,
         func_004AB040(4);
         func_004A1638(6);
         func_004AB040(8);
-        func_004A2808(M2C_FIELD(temp_s1, s32 *, 0xC20), 0);
+        pglBlendFunc(M2C_FIELD(temp_s1, s32 *, 0xC20), 0);
         temp_f0 = M2C_FIELD(temp_s1, f32 *, 0xC1C);
         func_004AA1D8(M2C_FIELD(temp_s1, f32 *, 0xC10) * temp_f0, M2C_FIELD(temp_s1, f32 *, 0xC14) * temp_f0, M2C_FIELD(temp_s1, f32 *, 0xC18) * temp_f0, 1.0f);
         var_f0 = (f32)M2C_FIELD(temp_s1, unsigned int *, 0xC2C);

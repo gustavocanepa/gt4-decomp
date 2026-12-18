@@ -6,8 +6,8 @@ extern "C" void func_0025A7E0(void *, void *);
 extern "C" void mTextFace__virtual_67(void);
 extern "C" void func_0026A118(void *, int);
 extern "C" void func_0026A990(void *, s32, void *, int, int, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void mColorChipFace__virtual_67(char *arg0) {
     s32 buf0[4];
@@ -26,8 +26,8 @@ extern "C" void mColorChipFace__virtual_67(char *arg0) {
             func_0026A990(buf0, *handle, src, 1, 0, 1);
             if (dst != buf0) {
                 s32 n = buf0[0];
-                if (n != 0) func_003285A8(n);
-                if (*dst != 0) func_003285F8(*dst);
+                if (n != 0) RefCounter__retain(n);
+                if (*dst != 0) RefCounter__release(*dst);
                 *dst = n;
             }
             func_00210710(buf0, 2);

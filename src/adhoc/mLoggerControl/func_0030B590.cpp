@@ -7,8 +7,8 @@ struct Handle { Obj *p; s32 pad[3]; };
 struct VGet { short delta, index; s32 (*fn)(void *); };
 extern "C" void func_0030BB18(void *);
 extern "C" void func_00309378(void *, s32) throw();
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_0030B590(Obj *self, Obj **dst, s32 index) {
     Obj *p;
     if (self->arr) {
@@ -17,8 +17,8 @@ extern "C" void func_0030B590(Obj *self, Obj **dst, s32 index) {
         Obj **src = self->arr->data + index;
         if (dst != src) {
             p = *src;
-            if (p) func_003285A8(p);
-            if (*dst) func_003285F8(*dst);
+            if (p) RefCounter__retain(p);
+            if (*dst) RefCounter__release(*dst);
             *dst = p;
         }
     } else {
@@ -26,8 +26,8 @@ extern "C" void func_0030B590(Obj *self, Obj **dst, s32 index) {
         func_0030BB18(&h);
         if (dst != (Obj **)&h) {
             p = h.p;
-            if (p) func_003285A8(p);
-            if (*dst) func_003285F8(*dst);
+            if (p) RefCounter__retain(p);
+            if (*dst) RefCounter__release(*dst);
             *dst = p;
         }
         func_00309378(&h, 2);

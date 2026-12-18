@@ -48,8 +48,8 @@ extern "C" s32 HSymID__GetID(Str *s);
 extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -76,10 +76,10 @@ extern "C" s32 func_00251BD8(s32,s32);
 extern "C" void func_00211408(s32 *,s32);
 extern "C" s32 func_0022AC98(s32 *,s32 *);
 extern "C" void func_0022ACC8(s32 *,s32) throw();
-extern "C" void func_002FE278(s32 *,s32);
-extern "C" void func_002FC870(s32 *,s32);
+extern "C" void adhoc__boxInt(s32 *,s32);
+extern "C" void HInt__dtor(s32 *,s32);
 static inline void copy(Value *dst,s32 *p0) {
- if(dst!=(Value *)p0){s32 n=*p0;if(n)func_003285A8(n);s32 o=dst->p;if(o)func_003285F8(o);dst->p=n;}
+ if(dst!=(Value *)p0){s32 n=*p0;if(n)RefCounter__retain(n);s32 o=dst->p;if(o)RefCounter__release(o);dst->p=n;}
 }
 extern "C" void func_002A4768(Obj *self,s32 active) {
  mWidget__setActive(self,active);
@@ -109,8 +109,8 @@ extern "C" void func_002A4768(Obj *self,s32 active) {
   val=v;func_0022AC98(p0,&val);
   copy(args,p0);func_0022ACC8(p0,2);
   Value *dst=args+1;
-  func_002FE278(p0,active!=0);
-  copy(dst,p0);func_002FC870(p0,2);
+  adhoc__boxInt(p0,active!=0);
+  copy(dst,p0);HInt__dtor(p0,2);
   vcall20((VObj *)h.p,pv,2,args);
   Value *q=args+2;
   while(args!=q){--q;func_00309378(q,2);}

@@ -11,8 +11,8 @@ void func_0024BEF8(void *, float);
 void func_0024BFA0(void *, float);
 void func_0024C000(void *, float);
 void mWidget__getWindowSize(void *, float *, float *) throw();
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 bool func_004899E8(void *, void *) throw();
 void func_005769F0(void *);
 void func_00576A28(void *);
@@ -30,9 +30,9 @@ static inline void identity(float *m, float z, float o) {
 static inline void assign(Handle *dst, Handle *src) {
  if(dst!=src) {
   char *n=src->p;
-  if(n) func_003285A8(n);
+  if(n) RefCounter__retain(n);
   char *o=dst->p;
-  if(o) func_003285F8(o);
+  if(o) RefCounter__release(o);
   dst->p=n;
  }
 }

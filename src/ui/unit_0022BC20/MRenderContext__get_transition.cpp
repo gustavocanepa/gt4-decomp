@@ -7,8 +7,8 @@ extern "C" void func_002310F0(void *arg0, s32 arg1);
 extern "C" void func_0024C7D8(void *arg0, void *arg1);
 extern "C" void func_0024C808(void *arg0, s32 arg1);
 extern "C" void func_0024C860(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void MRenderContext__get_transition(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 buf0[4];
@@ -31,11 +31,11 @@ extern "C" void MRenderContext__get_transition(s32 *arg0, void *arg1, s32 arg2, 
         if (arg0 != p1) {
             newVal = p1[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }

@@ -20,10 +20,10 @@ extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" void func_0013BDC0(void *arg0, void *arg1);
 extern "C" void *func_00147D80(void *arg0);
 extern "C" s32 func_0043F180(void *arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, int arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, int arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 static inline s32 vcall(Obj *o) {
     VEntry *e = (VEntry *)(o->vtbl + 0x58);
@@ -36,16 +36,16 @@ extern "C" void MCarGarage__getTCSCSetting(void **arg0, void *arg1, s32 n, Obj *
     func_0013BDC0(&h, arg1);
     o = func_00147D80(h.p);
     func_0013BD68(&h, 2);
-    func_002FE278(&h, vcall(*args) != 0 ? -1 : func_0043F180(o));
+    adhoc__boxInt(&h, vcall(*args) != 0 ? -1 : func_0043F180(o));
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }
-    func_002FC870(&h, 2);
+    HInt__dtor(&h, 2);
 }

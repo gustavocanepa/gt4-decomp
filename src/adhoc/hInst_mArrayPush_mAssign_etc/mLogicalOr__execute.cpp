@@ -18,10 +18,10 @@ static inline s32 vcall(void *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void mLogicalOr__execute(s32 *arg0, void *arg1) {
     s32 buf0[4];
@@ -45,38 +45,38 @@ extern "C" void mLogicalOr__execute(s32 *arg0, void *arg1) {
             v = 0;
         }
         self->out = v;
-        func_002FE278(buf0, 1);
+        adhoc__boxInt(buf0, 1);
         s2 = self->items;
         slot = &s2->list[s2->count];
         if (slot != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *slot;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *slot = newVal;
         }
         s2->count = s2->count + 1;
-        func_002FC870(buf0, 2);
+        HInt__dtor(buf0, 2);
         return;
     }
-    func_002FE278(buf0, 0);
+    adhoc__boxInt(buf0, 0);
     s2 = self->items;
     slot = &s2->list[s2->count];
     if (slot != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *slot;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *slot = newVal;
     }
     s2->count = s2->count + 1;
-    func_002FC870(buf0, 2);
+    HInt__dtor(buf0, 2);
 }

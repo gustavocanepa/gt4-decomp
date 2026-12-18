@@ -15,8 +15,8 @@ extern "C" int MWidgetReader__structor_1(s32, void *, void *, void *);
 extern "C" s32 func_00255088(void *, void *);
 extern "C" void func_002550B8(void *, s32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
@@ -64,9 +64,9 @@ extern "C" void MManager__loadWidget(s32 *arg0, s32 arg1, s32 arg2, Obj **arg3) 
     }
     if (arg0 != o) {
         s32 v = o[0];
-        if (v != 0) func_003285A8(v);
+        if (v != 0) RefCounter__retain(v);
         s32 old = *arg0;
-        if (old != 0) func_003285F8(old);
+        if (old != 0) RefCounter__release(old);
         *arg0 = v;
     }
     func_002550B8(o, 2);

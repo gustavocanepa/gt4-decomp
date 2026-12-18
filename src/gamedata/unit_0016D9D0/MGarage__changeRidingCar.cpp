@@ -20,15 +20,15 @@ extern "C" int func_001CEAA8(void *,void *,void *,int);
 extern "C" int func_001CED68(void *,void *,void *,int);
 extern "C" void func_00312318(void *,int);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00326798(void *,int,int,const char *);
 extern "C" Heap *func_005C11A8();
 extern "C" char *func_005C2560(Rep *);
 extern "C" Str *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
 extern "C" int func_0057F260(const char *) throw();
 static inline void assign(H *d,H *s) {
- if(d!=s) { void *v=s->p; if(v)func_003285A8(v); if(d->p)func_003285F8(d->p); d->p=v; }
+ if(d!=s) { void *v=s->p; if(v)RefCounter__retain(v); if(d->p)RefCounter__release(d->p); d->p=v; }
 }
 static inline void init(Str *s,const char *text) {
  Rep *r=&D_00659FA8; char *q;

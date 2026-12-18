@@ -70,7 +70,7 @@ extern "C" void func_003C8668(void *);
 extern "C" void func_003C8AA8(void *, void *);
 extern "C" void func_003C8B68(void *, void *);
 extern "C" s32 RaceSinglePlayerInformation__structor_0(void *);
-extern "C" void RaceSinglePlayerInformation__structor_1(void *, s32);
+extern "C" void RaceSinglePlayerInformation__dtor(void *, s32);
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10();
 extern "C" void *exception__structor_0(int);
@@ -106,7 +106,7 @@ struct Holder {
 struct Rspi {
     char pad[0x2C0];
     Rspi() { RaceSinglePlayerInformation__structor_0(this); }
-    ~Rspi() { RaceSinglePlayerInformation__structor_1(this, 2); }
+    ~Rspi() { RaceSinglePlayerInformation__dtor(this, 2); }
 };
 struct Local {
     char pad[0x170];

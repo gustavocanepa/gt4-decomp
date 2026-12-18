@@ -17,10 +17,10 @@ struct S00659988 {
 };
 
 extern "C" void * func_002B9830(void *);
-extern "C" void * func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void * adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_002B97D8(void *, s32);
 
 extern "C" void MMagnifyActor__get_repeat(s32 *arg0) {
@@ -31,18 +31,18 @@ extern "C" void MMagnifyActor__get_repeat(s32 *arg0) {
     s32 oldVal;
     func_002B9830(buf0);
     p_s2 = buf1;
-    func_002FE278(p_s2, *(s32 *)((char *)buf0[0] + 0x2c));
+    adhoc__boxInt(p_s2, *(s32 *)((char *)buf0[0] + 0x2c));
     if (arg0 != p_s2) {
         newVal = *p_s2;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(p_s2, 0x2);
+    HInt__dtor(p_s2, 0x2);
     func_002B97D8(buf0, 0x2);
 }

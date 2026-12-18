@@ -1,7 +1,7 @@
 // Reconstructed void callback contract follows the explicit output protocol and audited callers.
 // The spelling of the original stripped callback typedef is not claimed.
 struct Object;struct Str;struct Entry{short adjustment,unused;void(*call)();};struct Object{unsigned count;Entry*vtable;};
-extern "C" void func_003285A8(Object*),func_003285F8(Object*);
+extern "C" void RefCounter__retain(Object*),RefCounter__release(Object*);
 struct Handle{Object*p;Handle(){}Handle(const Handle&) asm("func_00309348");};
 struct Rep{int size,capacity,refs,unique;};
 extern "C" Rep D_00659FA8;
@@ -24,7 +24,7 @@ struct Shell{Object*p;Shell(const Shell&) asm("func_002009F8");Shell(const Handl
 struct StringHandle{Object*p;StringHandle(const StringHandle&) asm("func_00309348");StringHandle(const Str&) asm("func_00314B20");~StringHandle() asm("func_00312318");};
 extern "C" const char*D_00618AE8[];
 extern "C" int func_005CD320(const Str*,const char*,unsigned,unsigned);
-inline void assign(Handle*out,const StringHandle*from){if((void*)out!=(void*)from){Object*n=from->p;if(n)func_003285A8(n);if(out->p)func_003285F8(out->p);out->p=n;}}
+inline void assign(Handle*out,const StringHandle*from){if((void*)out!=(void*)from){Object*n=from->p;if(n)RefCounter__retain(n);if(out->p)RefCounter__release(out->p);out->p=n;}}
 inline void*operator new(unsigned,void*p){return p;}
 inline Str stringValue(Object*self){Entry*e=self->vtable+3;return ((Str(*)(Object*))e->call)((Object*)((char*)self+e->adjustment));}
 extern "C" void MPhotoMapWindow__get_color_filter(Handle*out,const Handle*context,int count,const Handle*args){

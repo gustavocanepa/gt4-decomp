@@ -2,7 +2,7 @@
 struct Builder { char data[0x990]; };
 struct V3 { float x,y,z; };
 extern "C" int PGLXshapeBuilder__structor_1(Builder *, void *);
-extern "C" void PGLXshapeBuilder__structor_2(Builder *, int);
+extern "C" void PGLXshapeBuilder__dtor(Builder *, int);
 extern "C" void func_004945F0(Builder *, int);
 extern "C" void func_00494640(Builder *, int);
 extern "C" void func_00494780(Builder *, V3 *, void *, void *, void *);
@@ -55,6 +55,6 @@ extern "C" void func_003EC608(char *self) {
   }
   func_004949A0(&b);
   *(void **)(self+0x860) = func_00494E50(&b,0,0);
-  PGLXshapeBuilder__structor_2(&b,2);
+  PGLXshapeBuilder__dtor(&b,2);
  }
 }

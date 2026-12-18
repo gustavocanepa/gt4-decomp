@@ -7,15 +7,15 @@ struct VEntry { short delta,index; int (*fn)(void *); };
 struct VObj { int data; VEntry *vtbl; };
 extern "C" int func_002434C8(Handle *,void *) throw();
 extern "C" void func_00243470(Handle *,int) throw();
-extern "C" void func_002FC870(Tmp *,int);
-extern "C" void func_002FE278(Tmp *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void HInt__dtor(Tmp *,int);
+extern "C" void adhoc__boxInt(Tmp *,int);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline void assign(Tmp *dst,Tmp *src) {
  if (dst != src) {
   void *p = src->p;
-  if (p) func_003285A8(p);
-  if (dst->p) func_003285F8(dst->p);
+  if (p) RefCounter__retain(p);
+  if (dst->p) RefCounter__release(dst->p);
   dst->p = p;
  }
 }
@@ -30,13 +30,13 @@ extern "C" void MTextFace__get_align(Tmp *dst,void *arg1,int n,VObj **reader) {
   func_002434C8(&h,arg1);
   Data *d = &h.p->d;
   if (d->valid != 0) {
-   func_002FE278(&t,d->value);
+   adhoc__boxInt(&t,d->value);
    assign(dst,&t);
-   func_002FC870(&t,2);
+   HInt__dtor(&t,2);
   } else {
-   func_002FE278(&t,-1);
+   adhoc__boxInt(&t,-1);
    assign(dst,&t);
-   func_002FC870(&t,2);
+   HInt__dtor(&t,2);
   }
   func_00243470(&h,2);
  } else if (n == 1) {

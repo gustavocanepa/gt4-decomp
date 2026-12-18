@@ -19,9 +19,9 @@ void *func_00496EE0();
 void func_00498198(Self *, int, void *, void *, float,float,float,float,float,float,float,float);
 void func_00498398(Self *, Entry *, Quad *, float,float,float,float,float);
 void func_004985F8(Self *, float *, void *, float,float,float,float);
-int func_00499728(void *);
+int pgluCacheTexSetPath3(void *);
 void func_004A1638(int);
-int func_004A2808(int,float);
+int pglBlendFunc(int,float);
 void func_004A53F8();
 void func_004A5400();
 void func_004AB040(int);
@@ -33,16 +33,16 @@ static inline float length2(float x,float y) { return x*x+y*y; }
 static inline bool near(const float &a,const float &b) { float d=a-b; if(d<0.0f) d=-d; return d<0.01f; }
 extern "C" void func_003B88C8(Self *s) {
  if(s->active || s->count || s->count2) {
-  func_004A1638(17); func_004AB040(5); func_004AB040(15); func_004AB040(4); func_004AB040(3); func_004A2808(72,0.0f);
+  func_004A1638(17); func_004AB040(5); func_004AB040(15); func_004AB040(4); func_004AB040(3); pglBlendFunc(72,0.0f);
   if(s->enabled) {
-   if(s->mode==0 && s->p7c) func_00499728(s->p7c);
+   if(s->mode==0 && s->p7c) pgluCacheTexSetPath3(s->p7c);
    if(s->enabled) {
     void *p=func_00496990();
     switch(s->mode) { case 1:p=func_00496EE0();break;case 2:p=func_00496C28();break; }
     func_004985F8(s,s->pos,p,s->n,s->r,s->g,s->b);
    }
   }
-  if(s->p84 && (s->count || s->count2)) func_00499728(s->p84);
+  if(s->p84 && (s->count || s->count2)) pgluCacheTexSetPath3(s->p84);
   int i=0;
   func_004A53F8();
   if (s->count>0) {

@@ -51,7 +51,7 @@ extern char D_00692DB8[];
 extern char D_00692DC0[];
 extern char D_00692DD0[];
 extern char D_00692DD8[];
-extern char D_008261C0[];
+extern char HSymbol__special_new_001AB6B8[];
 extern "C" void MSlideShowFace__script_new(void);
 extern "C" void MSlideShowFace__doPlay(void);
 extern "C" void MSlideShowFace__doStop(void);
@@ -87,7 +87,7 @@ extern "C" void func_001AA5B0(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_008261C0, MSlideShowFace__script_new);
+    func_00306780(cls, HSymbol__special_new_001AB6B8, MSlideShowFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00692DB0;

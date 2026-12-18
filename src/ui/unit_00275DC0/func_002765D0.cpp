@@ -13,8 +13,8 @@ extern char mStorageMC__tf[];
 extern char RefCounter__tf[];
 
 extern void *__dynamic_cast_2(int, void *, int, void *, void *, void *);
-extern void func_003285A8(void *);
-extern void func_003285F8(void *);
+extern void RefCounter__retain(void *);
+extern void RefCounter__release(void *);
 
 int func_002765D0(void **arg0, NodeB **arg1)
 {
@@ -31,9 +31,9 @@ int func_002765D0(void **arg0, NodeB **arg1)
                                 RefCounter__tf, temp_v1);
     }
     if (var_s0 != 0) {
-        func_003285A8(var_s0);
+        RefCounter__retain(var_s0);
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = var_s0;
         var_v0 = 1;

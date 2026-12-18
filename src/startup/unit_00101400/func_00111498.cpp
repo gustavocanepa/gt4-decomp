@@ -71,7 +71,7 @@ extern "C" void func_00127F70(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" s16 Automobile__GetImplicitCurrentLap(void *);
 extern "C" void RaceArcadeInformation__structor_0(Info *);
-extern "C" void RaceArcadeInformation__structor_1(Info *, s32);
+extern "C" void RaceArcadeInformation__dtor(Info *, s32);
 extern "C" void RaceArcadeSingle__structor_0(Run *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BFFE8(Course *);
@@ -91,7 +91,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceArcadeInformation__structor_0(&i); }
-    ~InfoObj() { RaceArcadeInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceArcadeInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)

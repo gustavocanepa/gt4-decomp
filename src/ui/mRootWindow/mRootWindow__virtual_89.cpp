@@ -81,8 +81,8 @@ extern "C" TypeInfo *func_005C11A8();
 extern "C" void func_0030BB18(void*);
 extern "C" void func_00309348(void*,void*);
 extern "C" void func_00309378(void*,int);
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 extern "C" void RebuildPropagate__structor_0(void*);
 extern "C" void func_0023FB80(void*);
 extern "C" void func_0023F8E8(int,const char*);
@@ -92,7 +92,7 @@ struct MethodHandle { int p; int pad[3]; MethodHandle(){func_002FA120(this);} ~M
 struct Value { int p; Value() {func_0030BB18(this);} };
 static inline void setarg(Value *dst,int *p0,int *tv) {
 func_00309348(p0,tv);
-if(dst!=(Value*)p0) {int nv=*p0;if(nv)func_003285A8(nv);int ov=dst->p;if(ov)func_003285F8(ov);dst->p=nv;}
+if(dst!=(Value*)p0) {int nv=*p0;if(nv)RefCounter__retain(nv);int ov=dst->p;if(ov)RefCounter__release(ov);dst->p=nv;}
 func_00309378(p0,2);
 }
 static inline void callmethod(VObj *o,void *ret,int n,void*args){VC*e=(VC*)(o->vt+0xA8);e->fn((char*)o+e->d,ret,n,args);}

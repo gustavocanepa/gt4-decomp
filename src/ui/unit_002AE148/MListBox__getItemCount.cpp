@@ -3,10 +3,10 @@
 extern "C" void func_002AE968(void *arg0, int arg1);
 extern "C" void func_002AE9C0(void *arg0, void *arg1);
 extern "C" s32 mListBox__get_total_item_count(char *arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void MListBox__getItemCount(s32 *arg0, void *arg1, s32 arg2) {
     char *h[4];
@@ -19,19 +19,19 @@ extern "C" void MListBox__getItemCount(s32 *arg0, void *arg1, s32 arg2) {
         func_002AE9C0(h, arg1);
         v = mListBox__get_total_item_count(h[0]);
         buf0 = buf;
-        func_002FE278(buf0, v);
+        adhoc__boxInt(buf0, v);
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(buf0, 2);
+        HInt__dtor(buf0, 2);
         func_002AE968(h, 2);
     }
 }

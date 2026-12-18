@@ -21,20 +21,20 @@ int func_004278B8(void *,int); int func_00427E18(void *,int);
 void func_00427A70(void *,int,float,int,float);
 void func_00427FE8(void *,int,int,float,float,float,float,float);
 void func_0044EB10(void *,void *,void (*)(),void *,int,int,int);
-void func_0044EEA8(void *); void func_0044EF18(void *,float,float,float); void CameraBase__structor_1(void *,int);
+void func_0044EEA8(void *); void func_0044EF18(void *,float,float,float); void CameraBase__dtor(void *,int);
 int ModelSet2__texLOD(int); void func_004568A0(float); void func_004568B0(float); void func_004568C0(void *); void func_00456918(float);
-void func_004A1638(int); void func_004A19B0(int); void pglFrontFace(int); void func_004A26F0(int);
-void func_004A2808(int,float); void func_004A2980(int); void func_004A29A8(int); void func_004A3078(int); void func_004A3088(float); void func_004A3230(int);
-void func_004A40B0(float,float); void func_004A4550(int,int); void RaceEntryCar__update(int); void func_004A53F8(); void func_004A5400(); void pglPushAttrib(int); void func_004A5688(); void func_004A7454(); void func_004AA4A0(); void func_004AB040(int);
+void func_004A1638(int); void pglCullFace(int); void pglFrontFace(int); void func_004A26F0(int);
+void pglBlendFunc(int,float); void pglColorMask1ui(int); void pglDepthMask(int); void func_004A3078(int); void pglClearDepth(float); void func_004A3230(int);
+void pglFog(float,float); void func_004A4550(int,int); void RaceEntryCar__update(int); void func_004A53F8(); void func_004A5400(); void pglPushAttrib(int); void func_004A5688(); void func_004A7454(); void pglFlushCache(); void func_004AB040(int);
 }
 extern "C" void func_001D5C00(Obj *o,int arg) {
  char root[0x40]; Temp u;
  void *sub=o->sub;
  pglPushAttrib(0x887);
  ModelSet2__texLOD(0); func_00456918(1.0f); func_004568B0(1.5f); func_004568A0(0.8f);
- func_004AB040(0x12); func_004A40B0(100.0f,1.0f); func_004AB040(8);
- func_004A1638(15); pglFrontFace(0); func_004A19B0(2); func_004A26F0(3); func_004A1638(100); func_004AB040(8);
- func_004A4550(1,0); func_004A2980(-1); func_004A29A8(1);
+ func_004AB040(0x12); pglFog(100.0f,1.0f); func_004AB040(8);
+ func_004A1638(15); pglFrontFace(0); pglCullFace(2); func_004A26F0(3); func_004A1638(100); func_004AB040(8);
+ func_004A4550(1,0); pglColorMask1ui(-1); pglDepthMask(1);
  Globals *g=&D_0061850C;
  Buf *view=&g->views[g->cur];
  Buf *other=&g->other;
@@ -55,22 +55,22 @@ extern "C" void func_001D5C00(Obj *o,int arg) {
   float zero=0.0f; c->a=zero; c->b=zero;
   func_0044EB10(root,c,func_001D5AE8,o,128,256,view->a);
   func_004A5400(); RaceEntryCar__update(1); func_004A5400(); RaceEntryCar__update(0);
-  c->vt=D_006883F8; CameraBase__structor_1(c,0);
+  c->vt=D_006883F8; CameraBase__dtor(c,0);
  }
  float total=0.0f;
- func_001056A0(view); func_00105708(other); func_004A3078(0x80000000); func_004A3088(1.0f); func_004A3230(3);
+ func_001056A0(view); func_00105708(other); func_004A3078(0x80000000); pglClearDepth(1.0f); func_004A3230(3);
  int i=0;
  if(i<o->n) { float zero=0.0f; float *p=o->weights; do { float v=*p++; if(v!=zero) {total+=v;func_001D5588(o->p,i,v/total);} i++; } while(i<o->n); }
  int w=view->w; func_001D5620(w,func_00105818(view),1.0f-total);
  func_001D56B0(view,0.6f,4.0f,2.5f);
  if(o->flag) {
   func_001D6C98(o);
-  void *tex=u.s.tex; GSBuffer__getTexture(root,tex);func_004568C0(tex);func_004AA4A0();
+  void *tex=u.s.tex; GSBuffer__getTexture(root,tex);func_004568C0(tex);pglFlushCache();
   void *b=u.s.b;func_00105338(b,view,0);
   void *c=u.s.c;func_00105338(c,view,0);
   func_001D6378(o,view,c,b,(arg+1)*2);
   func_00105280(c,2);func_00105280(b,2);
  }
- func_001D6220(o,view);func_004A5400();RaceEntryCar__update(1);func_004A5400();func_004A1638(6);func_004A2808(0x44,1.0f);
- func_004AB040(5);func_004AB040(4);func_004AB040(100);func_004A29A8(0);func_004AB040(15);func_004A5688();func_00105280(root,2);
+ func_001D6220(o,view);func_004A5400();RaceEntryCar__update(1);func_004A5400();func_004A1638(6);pglBlendFunc(0x44,1.0f);
+ func_004AB040(5);func_004AB040(4);func_004AB040(100);pglDepthMask(0);func_004AB040(15);func_004A5688();func_00105280(root,2);
 }

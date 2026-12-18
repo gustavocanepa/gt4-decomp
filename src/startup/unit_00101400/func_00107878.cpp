@@ -9,26 +9,26 @@ extern "C" void func_00105510(void *, s32);
 extern "C" void func_00105608(char *);
 extern "C" void func_00107368(void *);
 extern "C" void func_00107AD8(int);
-extern "C" void func_004A11F8(s32);
+extern "C" void pglExecute(s32);
 extern "C" void func_004A1C98(void);
-extern "C" void func_004A20C8(void);
-extern "C" s32 func_004A22C0(s32);
-extern "C" void func_004AA4A0(void);
+extern "C" void pglFinish(void);
+extern "C" s32 pglSyncV(s32);
+extern "C" void pglFlushCache(void);
 extern "C" s32 func_005ADB30(s32, s32);
 extern "C" s32 func_005ADB90(void);
 
 extern "C" s32 func_00107878(s32 arg0) {
     s32 r = 0;
-    func_004AA4A0();
+    pglFlushCache();
     func_004A1C98();
     func_00105510(D_0061850C.e + D_0061850C.cur, D_006186E0 ^ 1);
     s32 s2 = func_005ADB90();
     s32 s3 = func_005ADB30(s2, 1);
-    func_004A20C8();
+    pglFinish();
     if (D_006186DC != 0) {
-        func_004A22C0(-1);
+        pglSyncV(-1);
     } else {
-        r = func_004A22C0(-D_006186E4) != 0;
+        r = pglSyncV(-D_006186E4) != 0;
     }
     char *b = (char *)&D_006184D0;
     func_00107368(b);
@@ -39,7 +39,7 @@ extern "C" s32 func_00107878(s32 arg0) {
     b = b + 0xB8;
     func_00105608(v1 + t * 0x3C);
     *(s32 *)(b + 0x78) = 1 - *(s32 *)(b + 0x78);
-    if (arg0 == 0) func_004A11F8(0);
+    if (arg0 == 0) pglExecute(0);
     func_005ADB30(s2, s3);
     return r;
 }

@@ -80,8 +80,8 @@ extern char D_00691150[];
 extern char D_00691168[];
 extern char D_00691180[];
 extern char D_00691190[];
-extern char D_00824480[];
-extern char D_00824478[];
+extern char HSymbol__special_new_0017CAF8[];
+extern char HSymbol__special_init_0017CAF8[];
 extern "C" void MMemoryCardManager__script_new(void);
 extern "C" void MMemoryCardManager__script_init(void);
 extern "C" void MMemoryCardManager__test(void);
@@ -145,8 +145,8 @@ extern "C" void func_0017AC20(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00824480, MMemoryCardManager__script_new);
-    func_002F36E0(cls, D_00824478, MMemoryCardManager__script_init);
+    func_00306780(cls, HSymbol__special_new_0017CAF8, MMemoryCardManager__script_new);
+    func_002F36E0(cls, HSymbol__special_init_0017CAF8, MMemoryCardManager__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_00690FA8;

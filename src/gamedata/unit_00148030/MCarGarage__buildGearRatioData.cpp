@@ -11,8 +11,8 @@ extern "C" void func_0013BDC0(void *, void *);
 extern "C" void *func_00147D80(void *);
 extern "C" void func_001FFF30(void *, int);
 extern "C" void func_00200140(void *, void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_0034B8E8(void *, void *, int);
 extern "C" void *func_00441248(void *);
 extern "C" void func_004413C8(void *, void *);
@@ -41,7 +41,7 @@ extern "C" void MCarGarage__buildGearRatioData(void **dst, void *arg1, int count
    } while(n);
   }
   func_00200140(h,out,1);
-  if(dst!=h) { void *p=h[0]; if(p)func_003285A8(p); if(*dst)func_003285F8(*dst); *dst=p; }
+  if(dst!=h) { void *p=h[0]; if(p)RefCounter__retain(p); if(*dst)RefCounter__release(*dst); *dst=p; }
   func_001FFF30(h,2);
  }
 }

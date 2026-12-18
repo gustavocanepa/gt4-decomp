@@ -20,7 +20,7 @@ extern "C" void func_00254110(void *);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
 extern "C" void func_00254888(s32, s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_002540B8(void *, s32);
 
 extern "C" void MWatcher__set_interval(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -34,7 +34,7 @@ extern "C" void MWatcher__set_interval(s32 *arg0, void *arg1, s32 arg2, char **a
         func_002FC8C8(p_s1, arg3);
         v_s0 = buf0[0];
         func_00254888(v_s0, func_002FE250(*p_s1));
-        func_002FC870(p_s1, 0x2);
+        HInt__dtor(p_s1, 0x2);
         func_002540B8(buf0, 0x2);
     }
 }

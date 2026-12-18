@@ -34,12 +34,12 @@ extern "C" void func_001DC650(void *, void *);
 extern "C" void func_001F7CB8(void *, void *, const char *, s32, s32, s32, s32, s32);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" s32 hArray__size(void *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" s32 func_002FC840(void *, void *);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -82,32 +82,32 @@ extern "C" void MNetwork__fileExists(void **arg0, void *arg1, s32 arg2, VObj **a
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }
-            func_002FC870(ph, 2);
+            HInt__dtor(ph, 2);
             func_002ED5C0(pt, 2);
             func_001DC5F8(&sp0, 2);
         } else {
             Str *ph;
             s32 nz = hArray__size(pt->p) != 0;
             ph = &h;
-            func_002FE278(ph, nz);
+            adhoc__boxInt(ph, nz);
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }
-            func_002FC870(ph, 2);
+            HInt__dtor(ph, 2);
             func_002ED5C0(pt, 2);
             func_001DC5F8(&sp0, 2);
         }

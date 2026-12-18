@@ -39,10 +39,10 @@ extern "C" void MNetwork__get_language(void *arg0);
 extern "C" void func_0023B478(void *arg0);
 extern "C" void func_0023CA78(void *arg0, const char *arg1, const char *arg2);
 extern "C" void func_0023B1D8(void *arg0, int arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, int arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, int arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 
@@ -79,16 +79,16 @@ extern "C" void MNetwork__showLanguage(void **arg0) {
     }
     str_release(ps);
     func_0023B1D8(&h, 2);
-    func_002FE278(&h, 1);
+    adhoc__boxInt(&h, 1);
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }
-    func_002FC870(&h, 2);
+    HInt__dtor(&h, 2);
 }

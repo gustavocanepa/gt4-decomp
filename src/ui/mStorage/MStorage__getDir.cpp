@@ -17,8 +17,8 @@ extern "C" void func_00312318(void *,int);
 extern "C" void *func_00312370(void *,void *);
 extern "C" Str *func_00314920(void *);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *,int,int,const char *,int);
@@ -65,8 +65,8 @@ extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
    func_00312370(&ptmp->h,args + 4);
    if ((void *)pout != (void *)ptmp) {
     p = ptmp->h.p;
-    if (p) func_003285A8(p);
-    if (pout->p) func_003285F8(pout->p);
+    if (p) RefCounter__retain(p);
+    if (pout->p) RefCounter__release(pout->p);
     pout->p = p;
    }
    func_00312318(&ptmp->h,2);
@@ -81,8 +81,8 @@ extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
   }
   if ((void *)dst != (void *)ptmp) {
    p = ptmp->h.p;
-   if (p) func_003285A8(p);
-   if (*dst) func_003285F8(*dst);
+   if (p) RefCounter__retain(p);
+   if (*dst) RefCounter__release(*dst);
    *dst = p;
   }
   func_00309378(&ptmp->h,2);

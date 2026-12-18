@@ -3,8 +3,8 @@
 void *memcpy(void *, const void *, unsigned int);
 
 extern "C" {
-s32 func_003285A8(s32);                         /* extern */
-s32 func_003285F8(s32);                         /* extern */
+s32 RefCounter__retain(s32);                         /* extern */
+s32 RefCounter__release(s32);                         /* extern */
 s32 func_00576788();                            /* extern */
 s32 func_005767C0(s32);                         /* extern */
 
@@ -29,11 +29,11 @@ void func_00325A20(s32 arg0, u32 arg1, s32 *arg2, s32 *arg3) {
     if ((temp_v0 + 0x38) != (char *)arg3) {
         temp_s0 = *arg3;
         if (temp_s0 != 0) {
-            func_003285A8(temp_s0);
+            RefCounter__retain(temp_s0);
         }
         temp_v0_2 = ((struct func_00325A20_temp_v0 *)temp_v0)->unk38;
         if (temp_v0_2 != 0) {
-            func_003285F8(temp_v0_2);
+            RefCounter__release(temp_v0_2);
         }
         ((struct func_00325A20_temp_v0 *)temp_v0)->unk38 = temp_s0;
     }

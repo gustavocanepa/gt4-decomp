@@ -21,7 +21,7 @@ void ModelSet2___render(void *, int, Arg1 *);
 void func_004A53F8();
 void func_004A5400();
 void func_004A60E0(float, float, float, float);
-void func_004A6100(float, float, float, float);
+void pglVariableColorOffset(float, float, float, float);
 void func_004A7698(void *);
 void func_004A7A54();
 void func_004A7AA8(void *, void *);
@@ -67,7 +67,7 @@ extern "C" void func_004524B8(Self *self, int flag) {
     }
     func_004A7698(&m);
     ModelSet2__begin(obj, a);
-    func_004A6100(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
+    pglVariableColorOffset(D_008465B0.a, D_008465B0.b, D_008465B0.c, 0.0f);
     func_004A60E0(1.0f, 1.0f, 1.0f, D_008465C0 * D_008465B0.d);
     ModelSet2___render(obj, 1, a);
     ModelSet2__end(obj);

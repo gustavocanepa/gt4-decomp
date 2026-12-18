@@ -41,10 +41,10 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
 extern "C" s32 func_00448948(s32 *arg0);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -82,33 +82,33 @@ extern "C" void MCarData__IsStrange(s32 *arg0, s32 arg1, VObj **arg2) {
         r = func_004487D8(c_str(&pu->s), dest);
         release(&pu->s);
         if (r != 0) {
-            func_002FE278(pu, func_00448948(dest) != 0);
+            adhoc__boxInt(pu, func_00448948(dest) != 0);
             if (arg0 != pu->h) {
                 newVal = pu->h[0];
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *arg0;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *arg0 = newVal;
             }
-            func_002FC870(pu, 2);
+            HInt__dtor(pu, 2);
         } else {
-            func_002FE278(pu, 0);
+            adhoc__boxInt(pu, 0);
             if (arg0 != pu->h) {
                 newVal = pu->h[0];
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *arg0;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *arg0 = newVal;
             }
-            func_002FC870(pu, 2);
+            HInt__dtor(pu, 2);
         }
     }
 }

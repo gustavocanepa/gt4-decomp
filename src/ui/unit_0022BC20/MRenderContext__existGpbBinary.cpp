@@ -32,10 +32,10 @@ static inline s32 vcall_1D0(char *o, void *arg) {
 
 extern "C" void func_0022ACC8(void *, s32);
 extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 
@@ -62,20 +62,20 @@ extern "C" void MRenderContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, 
         vcall_18_ret((char *)p_s1, (char *)(*(s32 *)(char *)arg3));
         {
             s32 res = vcall_1D0(s0, p_s1);
-            func_002FE278(buf0, res != 0);
+            adhoc__boxInt(buf0, res != 0);
         }
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(buf0, 2);
+        HInt__dtor(buf0, 2);
         str_release(p_s1);
     }
 }

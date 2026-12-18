@@ -6,8 +6,8 @@ struct Obj { char pad0[0xFC]; VObj *handler; s32 f100; };
 
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -38,11 +38,11 @@ extern "C" s32 func_001D9D38(Obj *self, Value *arg1) {
         if (dst != arg1) {
             newVal = arg1->p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }
@@ -51,11 +51,11 @@ extern "C" s32 func_001D9D38(Obj *self, Value *arg1) {
         if (dst != (Value *)&self->f100) {
             newVal = ((Value *)&self->f100)->p;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }

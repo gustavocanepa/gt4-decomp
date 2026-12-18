@@ -14,16 +14,16 @@ extern "C" void mWidget__virtual_70(Self *,View *,int);
 extern "C" void func_00331E80(Image *,int,int,float,float,float,float,float);
 extern "C" void func_004A1638(int);
 extern "C" void pglFrontFace(int);
-extern "C" void func_004A2808(int,float);
-extern "C" void func_004A2980(int);
+extern "C" void pglBlendFunc(int,float);
+extern "C" void pglColorMask1ui(int);
 extern "C" void func_004A3078(int);
-extern "C" void func_004A3088(float);
+extern "C" void pglClearDepth(float);
 extern "C" void RaceEntryCar__update(int);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void pglPushAttrib(int);
 extern "C" void func_004A5688();
-extern "C" void func_004A5A90(float,float,float,float,float,float);
+extern "C" void pglOrtho(float,float,float,float,float,float);
 extern "C" void func_004A7454();
 extern "C" void func_004AB040(int);
 static inline void set(V4 *p,float x,float y,float z,float w) { p->x=x; p->y=y; p->z=z; p->w=w; }
@@ -51,14 +51,14 @@ extern "C" void mPhotoRenderFace__virtual_70(Self *self,View *view,int draw) {
         RaceEntryCar__update(1);
         func_004A53F8();
         func_004A7454();
-        func_004A5A90(zero,r.z,r.w,zero,-1.0f,one);
+        pglOrtho(zero,r.z,r.w,zero,-1.0f,one);
         RaceEntryCar__update(0);
         func_004A53F8();
         func_004A7454();
         pglPushAttrib(0x41);
-        func_004A2980(-1);
+        pglColorMask1ui(-1);
         func_004A3078(0);
-        func_004A3088(one);
+        pglClearDepth(one);
         pglFrontFace(0);
         func_00331E80(self->image,self->mode,4,r.z,r.w,self->x,self->y,self->z);
         func_004A5688();
@@ -69,6 +69,6 @@ extern "C" void mPhotoRenderFace__virtual_70(Self *self,View *view,int draw) {
         func_004AB040(15);
         func_004A1638(17);
         func_004A1638(6);
-        func_004A2808(0x44,one);
+        pglBlendFunc(0x44,one);
     }
 }

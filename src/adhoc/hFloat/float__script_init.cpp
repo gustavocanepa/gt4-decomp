@@ -18,12 +18,12 @@ struct ArgumentHandle {
 };
 
 extern "C" void func_002F7BC0(s32 *buf) throw();
-extern "C" void func_002F7B68(s32 *buf, s32 arg1) throw();
+extern "C" void HFloat__dtor(s32 *buf, s32 arg1) throw();
 extern "C" void func_002F9160(s32 arg0, f32 arg1);
 extern "C" void func_0030BB18(void *a0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void float__script_init(s32 *returnSlot, s32 receiver, s32 argc, ArgumentHandle *argv) {
     s32 handle[4];
@@ -36,17 +36,17 @@ extern "C" void float__script_init(s32 *returnSlot, s32 receiver, s32 argc, Argu
         ConversionEntry *entry = obj->vtbl + 12;
         f32 converted = entry->fn((char *)obj + entry->delta);
         func_002F9160(object, converted);
-        func_002F7B68(handle, 2);
+        HFloat__dtor(handle, 2);
     }
     func_0030BB18(handle);
     if (returnSlot != handle) {
         object = handle[0];
         if (object != 0) {
-            func_003285A8((RefCounter *)object);
+            RefCounter__retain((RefCounter *)object);
         }
         oldObject = *returnSlot;
         if (oldObject != 0) {
-            func_003285F8((RefCounter *)oldObject);
+            RefCounter__release((RefCounter *)oldObject);
         }
         *returnSlot = object;
     }

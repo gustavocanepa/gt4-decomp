@@ -20,8 +20,8 @@ extern char D_0069DDB8[];
 extern "C" s32 func_00326750(s32, s32, void *);
 extern "C" void hObject__structor_0(s32);
 extern "C" void func_00309348(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00309378(void *, s32);
 
 extern "C" void Object__script_new(s32 *result) {
@@ -39,11 +39,11 @@ extern "C" void Object__script_new(s32 *result) {
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
-            func_003285A8(newObject);
+            RefCounter__retain(newObject);
         }
         oldObject = *result;
         if (oldObject != 0) {
-            func_003285F8(oldObject);
+            RefCounter__release(oldObject);
         }
         *result = newObject;
     }

@@ -41,14 +41,14 @@ struct Owner { char pad[44]; Items *items; };
 struct Self { char pad[8]; int count; };
 extern "C" void func_00314B20(void *,void *);
 extern "C" void func_00312318(void *,int);
-extern "C" void func_003285A8(int);
-extern "C" void func_003285F8(int);
+extern "C" void RefCounter__retain(int);
+extern "C" void RefCounter__release(int);
 static inline void assign(int *dst, int *src) {
  if (dst != src) {
   int n = *src;
-  if (n) func_003285A8(n);
+  if (n) RefCounter__retain(n);
   int old = *dst;
-  if (old) func_003285F8(old);
+  if (old) RefCounter__release(old);
   *dst = n;
  }
 }

@@ -8,8 +8,8 @@ typedef unsigned int u32;
 struct Heap { const char *name; };
 extern "C" Heap *func_005C11A8();
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" u32 func_0057F260(const char *) throw();
 
 struct Rep {
@@ -57,9 +57,9 @@ struct Ref {
         if (this != &o) {
             void *v = o.p;
             if (v)
-                func_003285A8(v);
+                RefCounter__retain(v);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = v;
         }
         return *this;

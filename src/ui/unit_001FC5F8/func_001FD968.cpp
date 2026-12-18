@@ -8,7 +8,7 @@ extern "C" s32 func_00105528(S *);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void func_004A4910(void);
 extern "C" void func_004A4DE0(s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_004A7C60(void);
+extern "C" s32 pglGetField(void);
 
 extern "C" void func_001FD968(S *self) {
     if (self->fb4 != 0) {
@@ -18,7 +18,7 @@ extern "C" void func_001FD968(S *self) {
         self->f80 = 1;
         s32 p = self->f88;
         s32 lo, hi;
-        if (func_004A7C60() == 3 && self->f8c == 0) {
+        if (pglGetField() == 3 && self->f8c == 0) {
             lo = 0;
             hi = self->f94 / 2;
         } else {

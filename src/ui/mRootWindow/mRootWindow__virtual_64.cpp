@@ -1,4 +1,4 @@
-/* Calls IfWidget__structor_0(a0); when bit 0x10 of a0->0xE8 is set, passes basic_string<char>(hModule__getName(a0)) to virtual entry 0x38 of a1; then releases a0->0xC8 (func_003286B8) and clears it (bastring.h: default ctor = nilRep.grab(), (const char *) ctor = grab + assign(s, strlen(s)), copy ctor = rep()->grab(), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
+/* Calls IfWidget__structor_0(a0); when bit 0x10 of a0->0xE8 is set, passes basic_string<char>(hModule__getName(a0)) to virtual entry 0x38 of a1; then releases a0->0xC8 (RefCounter__releaseWeak) and clears it (bastring.h: default ctor = nilRep.grab(), (const char *) ctor = grab + assign(s, strlen(s)), copy ctor = rep()->grab(), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -17,7 +17,7 @@ struct VEntry { short delta; short index; void (*fn)(void *self, String *s); };
 struct Obj { s32 x; VEntry *vtbl; };
 extern "C" void IfWidget__structor_0(void *a);
 extern "C" const char *hModule__getName(void *a);
-extern "C" void func_003286B8(void *a);
+extern "C" void RefCounter__releaseWeak(void *a);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -66,6 +66,6 @@ extern "C" void mRootWindow__virtual_64(char *a0, Obj *a1) {
         destroy(&s);
     }
     if (*slot)
-        func_003286B8(*slot);
+        RefCounter__releaseWeak(*slot);
     *slot = 0;
 }

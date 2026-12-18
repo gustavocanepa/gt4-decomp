@@ -34,8 +34,8 @@ extern "C" void func_002ED5A8(void *, void *);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, void *, void *);
 extern "C" void *func_002EFBF0(void *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, void *);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, void *);
 extern "C" void func_00309378(void *, int);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
@@ -98,34 +98,34 @@ extern "C" void *func_001F7860(void *arg0, void *arg1) {
     {
         Str *q = &sp40;
         void *o = sp0.p;
-        func_002FE278(q, info->f94);
+        adhoc__boxInt(q, info->f94);
         func_002EEEB0(p10, o, q);
         func_00309378(p10, 2);
-        func_002FC870(q, 2);
+        HInt__dtor(q, 2);
     }
     {
         Str *q = &sp50;
         void *o = sp0.p;
-        func_002FE278(q, info->f98);
+        adhoc__boxInt(q, info->f98);
         func_002EEEB0(p10, o, q);
         func_00309378(p10, 2);
-        func_002FC870(q, 2);
+        HInt__dtor(q, 2);
     }
     {
         Str *q = &sp60;
         void *o = sp0.p;
-        func_002FE278(q, info->f9C);
+        adhoc__boxInt(q, info->f9C);
         func_002EEEB0(p10, o, q);
         func_00309378(p10, 2);
-        func_002FC870(q, 2);
+        HInt__dtor(q, 2);
     }
     {
         Str *q = &sp70;
         void *o = sp0.p;
-        func_002FE278(q, info->fA0);
+        adhoc__boxInt(q, info->fA0);
         func_002EEEB0(p10, o, q);
         func_00309378(p10, 2);
-        func_002FC870(q, 2);
+        HInt__dtor(q, 2);
     }
     func_002ED5A8(arg0, &sp0);
     func_002ED5C0(&sp0, 2);

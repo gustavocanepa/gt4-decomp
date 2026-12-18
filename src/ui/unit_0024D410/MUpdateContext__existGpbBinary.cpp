@@ -42,11 +42,11 @@ struct VObj {
 
 extern "C" void func_0024E378(void *arg0, int arg1) throw();
 extern "C" void func_0024E3D0(void *arg0, void *arg1) throw();
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 extern "C" void MUpdateContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, VObj **arg3) {
@@ -64,20 +64,20 @@ extern "C" void MUpdateContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, 
             Str s = e2->fn((char *)o + e2->delta);
             Str *ps = &s;
             s32 r = e->fn(adj, ps);
-            func_002FE278(&h, r != 0);
+            adhoc__boxInt(&h, r != 0);
             if ((void *)arg0 != (void *)&h) {
                 s32 newVal = h.p;
                 s32 oldVal;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *arg0;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *arg0 = newVal;
             }
-            func_002FC870(&h, 2);
+            HInt__dtor(&h, 2);
             {
                 Rep *q = (Rep *)(ps->p - 0x10);
                 if (--q->ref == 0) {

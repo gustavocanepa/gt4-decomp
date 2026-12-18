@@ -11,11 +11,11 @@ struct Data { Ob *f0; Ob *f4; };
 extern char D_00690A30[];
 extern "C" s32 func_0016D848(void *) throw();
 extern "C" void func_0016D7F0(void *, s32) throw();
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" s32 func_00435780(s32, const char *, s32, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 #define VE_AT(o, off) ((VE *)((o)->vt + (off)))
@@ -43,13 +43,13 @@ extern "C" void MGarage__addCar(s32 *out, s32 a1, s32 mode, Data *d) {
             s32 cap = q->cap + 0x10;
             func_00326798(q, cap, 4, func_005C11A8()->name);
         }
-        func_002FE278(&h, s2);
+        adhoc__boxInt(&h, s2);
         if (out != (s32 *)&h) {
             s32 nv = (s32)h.p;
-            if (nv) func_003285A8(nv);
-            if (*out) func_003285F8(*out);
+            if (nv) RefCounter__retain(nv);
+            if (*out) RefCounter__release(*out);
             *out = nv;
         }
-        func_002FC870(&h, 2);
+        HInt__dtor(&h, 2);
     }
 }

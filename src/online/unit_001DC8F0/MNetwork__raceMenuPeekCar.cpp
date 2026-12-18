@@ -34,8 +34,8 @@ extern "C" Handle *func_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" void func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -82,7 +82,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 
@@ -92,8 +92,8 @@ extern "C" void func_001DC5F8(Handle *, int) throw();
 extern "C" void func_002FC8C8(Handle *, void *);
 extern "C" int func_002FE250(void *);
 extern "C" void func_001F6F68(void *, int, char *, int *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void MNetwork__raceMenuPeekCar(Handle *ret, void *ctx, int n, void *args) {
     Handle hctx;
     Handle arg;
@@ -116,15 +116,15 @@ extern "C" void MNetwork__raceMenuPeekCar(Handle *ret, void *ctx, int n, void *a
         func_002EFBF0(prow);
         Handle *ptmp = &tmp;
         { void *a = get(prow); construct(&str, pname); add_str(a, &str, &v, ptmp); }
-        { void *a = get(prow); func_002FE278(&v2, value); add_int(a, &v2, ptmp); }
+        { void *a = get(prow); adhoc__boxInt(&v2, value); add_int(a, &v2, ptmp); }
         if (ret != prow) {
             void *p = prow->p;
-            if (p) func_003285A8(p);
-            if (ret->p) func_003285F8(ret->p);
+            if (p) RefCounter__retain(p);
+            if (ret->p) RefCounter__release(ret->p);
             ret->p = p;
         }
         func_002ED5C0(prow, 2);
-        func_002FC870(parg, 2);
+        HInt__dtor(parg, 2);
         func_001DC5F8(&hctx, 2);
     }
 }

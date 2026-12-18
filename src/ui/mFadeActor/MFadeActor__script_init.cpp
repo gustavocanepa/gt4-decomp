@@ -12,14 +12,14 @@ extern "C" void func_0020C300(void *, s32);
 extern "C" void func_0020C3E0(void *);
 extern "C" void func_002550B8(void *, int);
 extern "C" void func_00255110(void *, void *);
-extern "C" void func_002F7B68(void *, int);
+extern "C" void HFloat__dtor(void *, int);
 extern "C" void func_002F7BC0(void *, void *);
 extern "C" float func_002F9158(s32);
 
 struct Number {
     int v; char pad[12];
     Number(char *p) { func_002F7BC0(this, p); }
-    ~Number() { func_002F7B68(this, 2); }
+    ~Number() { HFloat__dtor(this, 2); }
     operator float() { return func_002F9158(v); }
 };
 

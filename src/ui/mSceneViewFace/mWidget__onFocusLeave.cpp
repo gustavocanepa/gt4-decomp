@@ -60,8 +60,8 @@ extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
 extern "C" void func_0030BB18(void *h);
 extern "C" void func_00309348(void *h, s32 *val);
 extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 extern "C" void func_005DB110(const char *fmt, const char *file, s32 line);
 
 struct Value {
@@ -146,11 +146,11 @@ extern "C" s32 mWidget__onFocusLeave(Obj *self, s32 arg1, s32 arg2) {
                 if (dst != (Value *)p0) {
                     newVal = *p0;
                     if (newVal != 0) {
-                        func_003285A8(newVal);
+                        RefCounter__retain(newVal);
                     }
                     oldVal = dst->p;
                     if (oldVal != 0) {
-                        func_003285F8(oldVal);
+                        RefCounter__release(oldVal);
                     }
                     dst->p = newVal;
                 }
@@ -162,11 +162,11 @@ extern "C" s32 mWidget__onFocusLeave(Obj *self, s32 arg1, s32 arg2) {
                 if (dst != (Value *)p0) {
                     newVal = *p0;
                     if (newVal != 0) {
-                        func_003285A8(newVal);
+                        RefCounter__retain(newVal);
                     }
                     oldVal = dst->p;
                     if (oldVal != 0) {
-                        func_003285F8(oldVal);
+                        RefCounter__release(oldVal);
                     }
                     dst->p = newVal;
                 }

@@ -2,7 +2,7 @@
 /* Script native for MNetConf.LoadFile (inferred from the symbol name): needs argc >= 3 and forwards one int and two strings to a virtual method.
  * args[0] is wrapped by func_002FC8C8 and unwrapped to an int with func_002FE250; args[1] and args[2] go through func_00312370 and func_00314920 to
  * become strings. The context object (func_00221B28) is called through vtable entry 94 (byte offset 0x2F0, one entry before AddFiles' 0x2F8) with
- * (this, int, text1, text2); the result is boxed by func_002FE278 and stored into ret. What the int selects is unknown. */
+ * (this, int, text1, text2); the result is boxed by adhoc__boxInt and stored into ret. What the int selects is unknown. */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -17,10 +17,10 @@ extern "C" void func_00221B28(void *ret, void *ctx) throw();
 extern "C" u8 *func_00314920(u8 *ret);
 extern "C" s32 func_002FE250(void *ret);
 extern "C" void func_002FC8C8(void *ret, void *ctx);
-extern "C" void func_002FE278(void *ret, void *ctx);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
-extern "C" void func_002FC870(void *ret, int ctx);
+extern "C" void adhoc__boxInt(void *ret, void *ctx);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
+extern "C" void HInt__dtor(void *ret, int ctx);
 extern "C" void func_00221AD0(void *ret, int ctx) throw();
 extern "C" void func_00312318(void *ret, int ctx);
 
@@ -59,22 +59,22 @@ extern "C" void MNetConf__LoadFile(s32 *ret, void *ctx, s32 argc, void *args) {
         text2 = func_00314920((u8 *)argHandle2Ptr[0]);
         callResult = e->fn(ctxObj, intArg, text1, text2);
         resultPtr = resultHandle;
-        func_002FE278(resultPtr, callResult);
+        adhoc__boxInt(resultPtr, callResult);
         if (ret != resultPtr) {
             newVal = *resultPtr;
             if (newVal != 0) {
-                func_003285A8((RefCounter *)newVal);
+                RefCounter__retain((RefCounter *)newVal);
             }
             oldVal = *ret;
             if (oldVal != 0) {
-                func_003285F8((RefCounter *)oldVal);
+                RefCounter__release((RefCounter *)oldVal);
             }
             *ret = newVal;
         }
-        func_002FC870(resultPtr, 2);
+        HInt__dtor(resultPtr, 2);
         func_00312318(argHandle2Ptr, 2);
         func_00312318(argHandle1Ptr, 2);
-        func_002FC870(argHandle0Ptr, 2);
+        HInt__dtor(argHandle0Ptr, 2);
         func_00221AD0(ctxHandle, 2);
     }
 }

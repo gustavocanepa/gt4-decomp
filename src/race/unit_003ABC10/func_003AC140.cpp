@@ -5,9 +5,9 @@ struct Obj { char pad[0x18]; void *p18; };
 struct V24 { f32 a, b, c, d, e, f; };
 struct V16 { f32 a, b, c, d; };
 
-extern "C" int func_00499728(Obj *);
+extern "C" int pgluCacheTexSetPath3(Obj *);
 extern "C" void func_0049CC48(void *);
-extern "C" void func_0049FD50(s32, void *, void *, s32, s32, s32);
+extern "C" void pgluTriangleStrip3fv(s32, void *, void *, s32, s32, s32);
 extern "C" void *func_004A5B70(s32);
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D2B8(f32) throw();
@@ -50,7 +50,7 @@ extern "C" void func_003AC140(s32 unused, Obj *obj, s32 n, f32 cx, f32 cy, f32 r
             tv++;
         } while (--i != 0);
     }
-    func_00499728(obj);
+    pgluCacheTexSetPath3(obj);
     func_0049CC48(obj->p18);
-    func_0049FD50(cnt, p, t, 0, 0, 0);
+    pgluTriangleStrip3fv(cnt, p, t, 0, 0, 0);
 }

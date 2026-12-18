@@ -24,9 +24,9 @@ static inline void vcall_18_ret(void *ret, char *o) {
 }
 extern "C" void func_002ED618(void *);
 extern "C" void func_002EFED8(void *, s32, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" void func_002ED5C0(void *, s32);
@@ -58,15 +58,15 @@ extern "C" void adhoc__bsearch(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(p_s2, 0x2);
+        HInt__dtor(p_s2, 0x2);
         str_release(p_s3);
         func_002ED5C0(buf0, 0x2);
     }

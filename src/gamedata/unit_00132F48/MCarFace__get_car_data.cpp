@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern "C" void func_00137DB8(void *);
 extern "C" void func_0013BD50(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0013BD68(void *, s32);
 extern "C" void func_00137D60(void *, s32);
 
@@ -35,11 +35,11 @@ extern "C" void MCarFace__get_car_data(s32 *arg0) {
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

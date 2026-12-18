@@ -25,10 +25,10 @@ extern "C" void func_002ED5C0(void *, s32);
 extern "C" void func_002ED618(void *, void *);
 extern "C" s32 hArray__size(s32);
 extern "C" Obj **HArray__operator_index(void *, s32);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 
 static inline void str_release(Str *s) {
@@ -61,42 +61,42 @@ static inline void assign(s32 *ret, s32 *h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
 }
 
 static inline void set_bool(s32 *ret, s32 *h, s32 b) {
-    func_002FE278(h, b);
+    adhoc__boxInt(h, b);
     if (ret != h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(h, 2);
+    HInt__dtor(h, 2);
 }
 
 #define SET_BOOL(ret, H, b) do { \
-    func_002FE278(H, b); \
+    adhoc__boxInt(H, b); \
     if ((ret) != (H)) { \
         s32 newVal = (H)[0]; \
         s32 oldVal; \
         if (newVal != 0) \
-            func_003285A8(newVal); \
+            RefCounter__retain(newVal); \
         oldVal = *(ret); \
         if (oldVal != 0) \
-            func_003285F8(oldVal); \
+            RefCounter__release(oldVal); \
         *(ret) = newVal; \
     } \
-    func_002FC870(H, 2); \
+    HInt__dtor(H, 2); \
 } while (0)
 
 extern "C" void MNetwork__showChannels(s32 *ret, void *ctx, s32 argc, char **args) {
@@ -110,9 +110,9 @@ extern "C" void MNetwork__showChannels(s32 *ret, void *ctx, s32 argc, char **arg
 
     MNetwork__getChannels(ret, ctx, argc, args);
     if (*ret == 0) {
-        func_002FE278(arr, 0);
+        adhoc__boxInt(arr, 0);
         assign(ret, arr);
-        func_002FC870(arr, 2);
+        HInt__dtor(arr, 2);
         return;
     }
     func_002ED618(arr, ret);
@@ -149,8 +149,8 @@ extern "C" void MNetwork__showChannels(s32 *ret, void *ctx, s32 argc, char **arg
         func_0023B1D8(ps, 2);
         func_002ED5C0(row, 2);
     }
-    func_002FE278(b.h, 1);
+    adhoc__boxInt(b.h, 1);
     assign(ret, b.h);
-    func_002FC870(b.h, 2);
+    HInt__dtor(b.h, 2);
     func_002ED5C0(arr, 2);
 }

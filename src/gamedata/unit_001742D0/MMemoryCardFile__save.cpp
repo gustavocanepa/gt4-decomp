@@ -17,8 +17,8 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *,u32,u32,const char *,u32);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00312318(void *,int);
 extern "C" Type *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
@@ -33,10 +33,10 @@ struct File {char pad[0x1c];void *a; char gap[8];void *b;};
 struct Callback {void *vt;void (*fn)(int *);void *p;int pad;};
 extern char D_0065CDE0[],D_0065CE00[];
 extern "C" void func_001742F0(int *);
-extern "C" void func_002FE278(void *,int);
-extern "C" void func_002FC870(void *,int);
+extern "C" void adhoc__boxInt(void *,int);
+extern "C" void HInt__dtor(void *,int);
 static inline void assign(void **out,void **src) {
- if(out!=src) {void *v=src[0];if(v)func_003285A8(v);void *old=*out;if(old)func_003285F8(old);*out=v;}
+ if(out!=src) {void *v=src[0];if(v)RefCounter__retain(v);void *old=*out;if(old)RefCounter__release(old);*out=v;}
 }
 extern "C" void MMemoryCardFile__save(void **out,void *arg1,int argc,void *args) {
  struct Stack {void *h[4];void *file[4];Callback cb;void *ret[4];Str str;} sp;
@@ -70,7 +70,7 @@ extern "C" void MMemoryCardFile__save(void **out,void *arg1,int argc,void *args)
  func_001740F0(sp.h,2);
  return;
  }
- func_002FE278(sp.h,0);
+ adhoc__boxInt(sp.h,0);
  assign(out,sp.h);
- func_002FC870(sp.h,2);
+ HInt__dtor(sp.h,2);
 }

@@ -12,8 +12,8 @@ extern "C" void func_002ED618(void *) throw();
 extern "C" void func_002EF1C8(Str *, s32, Str *);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void adhoc__pack(s32 *self, s32 unused, s32 flag, Obj **arg3) {
     if (flag == 1) {
@@ -33,8 +33,8 @@ extern "C" void adhoc__pack(s32 *self, s32 unused, s32 flag, Obj **arg3) {
         func_00314B20(ph, ps20);
         if (self != (s32 *)ph) {
             s32 nv = ph->p;
-            if (nv) func_003285A8(nv);
-            if (*self) func_003285F8(*self);
+            if (nv) RefCounter__retain(nv);
+            if (*self) RefCounter__release(*self);
             *self = nv;
         }
         func_00312318(ph, 2);

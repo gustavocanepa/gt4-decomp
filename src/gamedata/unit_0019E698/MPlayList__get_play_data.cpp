@@ -11,10 +11,10 @@ extern "C" void func_002ED5C0(void *,int);
 extern "C" int hArray__size(void *);
 extern "C" void func_002EFC48(void *,int);
 extern "C" Handle *HArray__operator_index(void *,int);
-extern "C" void func_002FE278(void *,int);
-extern "C" void func_002FC870(void *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void adhoc__boxInt(void *,int);
+extern "C" void HInt__dtor(void *,int);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00438150(void *,int);
 static inline int number(Handle *h) {
  Obj *obj=h->p;
@@ -22,7 +22,7 @@ static inline int number(Handle *h) {
  return v->fn((char*)obj+v->delta);
 }
 static inline void assign(Handle *dst,Handle *src) {
- if(dst!=src) { Obj *p=src->p; if(p)func_003285A8(p); if(dst->p)func_003285F8(dst->p); dst->p=p; }
+ if(dst!=src) { Obj *p=src->p; if(p)RefCounter__retain(p); if(dst->p)RefCounter__release(dst->p); dst->p=p; }
 }
 struct Slot { Handle h; char pad[12]; };
 struct Array : Handle {
@@ -33,8 +33,8 @@ struct Array : Handle {
 };
 struct Integer : Handle {
  char pad[12];
- Integer(int n) {func_002FE278(this,n);}
- ~Integer() {func_002FC870(this,2);}
+ Integer(int n) {adhoc__boxInt(this,n);}
+ ~Integer() {HInt__dtor(this,2);}
 };
 extern "C" void MPlayList__get_play_data(Handle *ret,void *arg,int mode,Handle *input) {
  Slot f[2];

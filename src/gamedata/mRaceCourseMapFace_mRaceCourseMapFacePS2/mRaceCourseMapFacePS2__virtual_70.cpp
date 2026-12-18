@@ -55,13 +55,13 @@ extern "C" {
 void mWidget__virtual_70(Obj *, Render *, int);
 void func_004AB040(u32);
 void func_004A1638(u32);
-void func_004A2808(signed char, f32);
+void pglBlendFunc(signed char, f32);
 void func_00129010(Obj *, Render *, f32, f32);
 f32 func_00231420(Render *);
 f32 func_00231440(Render *);
-int func_00499728(Surface *);
+int pgluCacheTexSetPath3(Surface *);
 void func_0049CC48(Tex *);
-void func_004A4810(int, unsigned int, unsigned int);
+void pgluTexRegion_SetClampSettings(int, unsigned int, unsigned int);
 void func_004A4550(unsigned, int);
 void func_004AA1D8(f32, f32, f32, f32);
 void RaceEntryCar__update(int);
@@ -70,7 +70,7 @@ void func_004A5400(void);
 void func_004A7844(f32, f32, f32);
 void func_001292E0(Obj *, Render *, f32, f32);
 void func_004A2750(int, f32);
-void func_004A27C8(unsigned);
+void pglAlphaFail(unsigned);
 }
 
 #define TEX_W(t) ((((t)->bits >> 14) & 0x3FF) + 1)
@@ -108,7 +108,7 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
     func_004AB040(4);
     func_004AB040(8);
     func_004A1638(6);
-    func_004A2808(0x44, zero);
+    pglBlendFunc(0x44, zero);
     func_00129010(self, r, cx, cy);
     f32 right = zero + func_00231420(r);
     f32 bottom = zero + func_00231440(r);
@@ -121,7 +121,7 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
     xy[2].y = bottom;
     xy[3].x = right;
     xy[3].y = bottom;
-    func_00499728(s);
+    pgluCacheTexSetPath3(s);
     func_0049CC48(t);
     f32 fw = w;
     u32 wm1 = w - 1;
@@ -141,9 +141,9 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
     puv[3].y = v;
     func_004A1638(2);
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
-    func_004A4810(0, 0, wm1);
-    func_004A4810(1, 0, hm1);
+    pglBlendFunc(0x44, 1.0f);
+    pgluTexRegion_SetClampSettings(0, 0, wm1);
+    pgluTexRegion_SetClampSettings(1, 0, hm1);
     func_004A4550(4, 2);
     func_004A4550(5, 2);
     setColor(&self->color);
@@ -186,9 +186,9 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
     func_004A5400();
     func_004A1638(4);
     func_004A2750(6, 0.5f);
-    func_004A27C8(0);
+    pglAlphaFail(0);
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     func_00129010(self, r, cx, cy);
     func_004AB040(4);
 }

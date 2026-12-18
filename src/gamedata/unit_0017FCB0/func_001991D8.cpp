@@ -75,7 +75,7 @@ extern char D_00692598[];
 extern char D_006925A8[];
 extern char D_006925B8[];
 extern char D_006925C8[];
-extern char D_00825200[];
+extern char HSymbol__special_new_0019BA10[];
 extern "C" void MPhotoRenderFace__script_new(void);
 extern "C" void MPhotoRenderFace__printout(void);
 extern "C" void MPhotoRenderFace__cleaning(void);
@@ -135,7 +135,7 @@ extern "C" void func_001991D8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00825200, MPhotoRenderFace__script_new);
+    func_00306780(cls, HSymbol__special_new_0019BA10, MPhotoRenderFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00692408;

@@ -25,7 +25,7 @@ struct Self {
  char *tooltip; int m90; char *tooltipkey;
  Flags flags; Flags2 flags2;
 };
-extern int D_00830950;
+extern int HSymbol__nil_00268A40;
 extern char mWidget__vtable[];
 extern Rep D_00659FA8;
 extern "C" void *hModule__structor_0(Self *, int *);
@@ -45,7 +45,7 @@ static inline void vec(V2 *v,float z) {v->x=z;v->y=z;}
 extern "C" int mWidget__structor_0(Self *self) {
  List *list=&self->list;
  char **ps=&self->tooltip;
- hModule__structor_0(self,&D_00830950);
+ hModule__structor_0(self,&HSymbol__nil_00268A40);
  self->vt=mWidget__vtable;
  self->m2c=0;
  float z=0.0f;

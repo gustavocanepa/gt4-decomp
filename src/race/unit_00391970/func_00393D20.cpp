@@ -79,7 +79,7 @@ void GSBuffer__getTexture(void *, void *);
 void func_00343490(char *);
 f32 func_00344C88(void *, s32);
 void ShowRoomCar__structor_0(void *);
-void ShowRoomCar__structor_1(void *, s32);
+void ShowRoomCar__dtor(void *, s32);
 void func_00364868(void *, void *, char *);
 f32 func_00364BB0(void *, s32, f32, f32);
 f32 func_00393CF0(f32);
@@ -95,23 +95,23 @@ void func_004567D0(s32);
 void func_004A1638(s32);
 void func_004A26F0(s32);
 void func_004A2750(s32, f32);
-void func_004A2858(s32, f32);
-void func_004A28B8(s32, s32);
-void func_004A2980(s32);
-void func_004A29A8(s32);
-void func_004A2D20(s32, s32, s32, s32);
-void func_004A3040(f32, f32, f32, f32);
+void pglDestinationAlphaFunc(s32, f32);
+void pglAlphaFunc1ub(s32, s32);
+void pglColorMask1ui(s32);
+void pglDepthMask(s32);
+void pglViewport(s32, s32, s32, s32);
+void pglClearColor(f32, f32, f32, f32);
 void func_004A3078(s32);
-void func_004A3088(f32);
+void pglClearDepth(f32);
 void func_004A3230(s32);
-void func_004A40B0(f32, f32);
+void pglFog(f32, f32);
 void func_004A4550(s32, s32);
 void func_004A4910(void);
 void RaceEntryCar__update(s32);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A59B8(f32, f32, f32, f32, f32, f32, f32);
-void func_004A5A90(f32, f32, f32, f32, f32, f32);
+void pglOrtho(f32, f32, f32, f32, f32, f32);
 void func_004A6140(s32, s32, s32, s32);
 void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
 void func_004A6788(f32, f32, f32, f32, f32, f32, f32, f32);
@@ -133,7 +133,7 @@ static inline f32 sqrtf_(f32 x) { f32 r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"
 extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h, s32 small) {
     ShowRoomCar car;
     char name[0x20];
-    func_004A2980(-1);
+    pglColorMask1ui(-1);
     Entry *e = self->f74->f60->items[index];
     Model *model = e->model;
     ShowRoomCar__structor_0(&car);
@@ -152,7 +152,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     GSBuffer *grad = &gradBuf;
     func_001052E0(grad, 0, 0x80, 0x80);
     func_001056A0(grad);
-    func_004A3040(0.0f, 0.0f, 0.0f, 1.0f);
+    pglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     func_004A3230(1);
     func_004AB040(4);
     func_004AB040(6);
@@ -176,20 +176,20 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     GSBuffer *depth = &depthBuf;
     func_00105338(depth, work, 0x31);
     func_00105708(depth);
-    func_004A3040(0.0f, 0.0f, 0.0f, 1.0f);
-    func_004A3088(1.0f);
-    func_004A29A8(1);
+    pglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    pglClearDepth(1.0f);
+    pglDepthMask(1);
     func_004A3230(3);
     s32 bw = workBuf.width;
     s32 bh = func_00105818(work);
-    func_004A2D20(0, 0, bw, bh);
+    pglViewport(0, 0, bw, bh);
     f32 cosv;
     if (small) {
         f32 fw = (f32)bw;
         RaceEntryCar__update(1);
         func_004A7454();
         f32 fh = (f32)bh;
-        func_004A5A90((f32)-bw * 0.5f, fw * 0.5f, (f32)-bh * 0.5f, fh * 0.5f, 0.0f, 20.0f);
+        pglOrtho((f32)-bw * 0.5f, fw * 0.5f, (f32)-bh * 0.5f, fh * 0.5f, 0.0f, 20.0f);
         RaceEntryCar__update(0);
         func_004A7454();
         f32 aspect = fw / fh;
@@ -241,7 +241,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     s32 w2 = w * 2;
     s32 h2 = h * 2;
     func_004A1638(5);
-    func_004A40B0(0.0f, 1.0f);
+    pglFog(0.0f, 1.0f);
     f32 fw2 = (f32)w2;
     f32 fh2 = (f32)h2;
     model->slot2();
@@ -254,7 +254,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004567D0(0);
     func_004523E8(0.0f, 0.0f, 0.0f, 1.0f);
     func_00452408(1.0f);
-    func_004A29A8(1);
+    pglDepthMask(1);
     func_004A1638(5);
     model->slot24(0, 1, 0, 0.0f);
     func_004567D0(1);
@@ -263,7 +263,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004A3078(0x80000000);
     func_004A3230(1);
     func_004A6F10(0, 0xFF);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004AA168(0);
     func_004A6140(0, 0, w2, h2);
     func_004A3230(2);
@@ -274,22 +274,22 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004A1638(4);
     func_004A26F0(1);
     func_004A2750(7, 0.0f);
-    func_004A2980(0);
+    pglColorMask1ui(0);
     func_004A6F10(1, 0xFF);
     f32 ww = (f32)workBuf.width;
     func_004A6788(0.0f, 0.0f, ww, (f32)func_00105818(work), (f32)workBuf.x, (f32)workBuf.y,
                   (f32)(workBuf.x + workBuf.w), (f32)(workBuf.y + workBuf.h));
     func_004AB040(4);
     func_004A26F0(3);
-    func_004A2980(0xFFFFFF);
-    func_004A2980(0xFF000000);
+    pglColorMask1ui(0xFFFFFF);
+    pglColorMask1ui(0xFF000000);
     func_004A3078(0x80000000);
     func_004A3230(1);
-    func_004A2980(-1);
+    pglColorMask1ui(-1);
     model->slot20(tex);
     model->slot22(0, 0.0f);
     func_004A6F10(0, 0xFF);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004AA168(0);
     func_004A6140(0, 0, w2, h2);
     func_004AB040(4);
@@ -298,7 +298,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004AB040(8);
     func_004AB040(3);
     func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
-    func_004A2980(0xFF000000);
+    pglColorMask1ui(0xFF000000);
     func_00105728(work);
     func_001056A0(work);
     func_004AB040(3);
@@ -311,24 +311,24 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
     func_00105728(work);
     func_004A1638(3);
-    func_004A2858(5, 0.5f);
-    func_004A2980(0xFF000000);
+    pglDestinationAlphaFunc(5, 0.5f);
+    pglColorMask1ui(0xFF000000);
     func_004A6140(0, 0, w2, h2);
     func_004AB040(3);
     if (small) {
-        func_004A2980(-1);
+        pglColorMask1ui(-1);
     } else {
         GSBuffer blurBuf;
         GSBuffer *blur = &blurBuf;
         func_00105338(blur, work, 0);
         func_001056A0(blur);
         func_00105728(work);
-        func_004A3040(0.0f, 0.0f, 0.0f, 0.0f);
+        pglClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         func_004A3230(1);
         func_004A4550(3, 0);
         func_004A4550(2, 0);
         func_004A1638(4);
-        func_004A28B8(6, 0x40);
+        pglAlphaFunc1ub(6, 0x40);
         for (s32 j = 0; j < 4; j += 2) {
             for (f32 t = 0.0f; t < 0x1.91eb84p+2f; t += 0x1.91eb84p-1f) {
                 f32 dx, dy;
@@ -341,7 +341,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
             }
         }
         func_004AB040(4);
-        func_004A2980(-1);
+        pglColorMask1ui(-1);
         func_001056A0(work);
         func_00105728(work);
         func_004A4550(3, 1);
@@ -353,10 +353,10 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
         func_00105728(blur);
         func_004A4550(3, 1);
         func_004A4550(2, 1);
-        func_004A2980(0xFF000000);
+        pglColorMask1ui(0xFF000000);
         f32 dw = (f32)dst->width;
         func_004A6668(0.0f, 0.0f, dw, (f32)func_00105818(dst), 0.5f, 0.5f, u, v);
-        func_004A2980(0xFFFFFF);
+        pglColorMask1ui(0xFFFFFF);
         func_00105280(blur, 2);
     }
     func_00105728(work);
@@ -365,9 +365,9 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     func_004A4550(2, 1);
     f32 dw = (f32)dst->width;
     func_004A6668(0.0f, 0.0f, dw, (f32)func_00105818(dst), 0.5f, 0.5f, (f32)w2 + 0.5f, (f32)h2 + 0.5f);
-    func_004A2980(-1);
+    pglColorMask1ui(-1);
     func_00105280(depth, 2);
     func_00105280(work, 2);
     func_00105280(grad, 2);
-    ShowRoomCar__structor_1(&car, 2);
+    ShowRoomCar__dtor(&car, 2);
 }

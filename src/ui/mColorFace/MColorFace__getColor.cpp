@@ -4,18 +4,18 @@ extern "C" void func_00284B70(void *, void *) throw();
 extern "C" void func_00284B18(void *, int) throw();
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" int func_002FE250(void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" int func_002861D8(void *, int);
 extern "C" void func_00204558(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00203620(void *, int);
 static inline void *get(Handle *h) { return h->p; }
 static inline void assign(Handle *out, const Handle *src) {
     if (out != src) {
         void *p = src->p;
-        if (p) func_003285A8(p);
-        if (out->p) func_003285F8(out->p);
+        if (p) RefCounter__retain(p);
+        if (out->p) RefCounter__release(out->p);
         out->p = p;
     }
 }
@@ -27,7 +27,7 @@ extern "C" void MColorFace__getColor(Handle *out, void *src, int n, void *arg) {
     if (n > 0) {
         func_002FC8C8(&temp, arg);
         index = func_002FE250(get(&temp));
-        func_002FC870(&temp, 2);
+        HInt__dtor(&temp, 2);
     }
     func_00204558(&temp, func_002861D8(copy.p, index));
     assign(out, &temp);

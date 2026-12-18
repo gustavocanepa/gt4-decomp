@@ -7,8 +7,8 @@ struct Items { int x; s32 *vars; char pad[12]; s32 *list; char pad2[8]; int coun
 struct Rhs { char pad[16]; Vec vec; };
 struct Owner { char pad[36]; Rhs *rhs; int x; Items *items; };
 struct Self { char pad[8]; Vec vec; int x; int idx; };
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0030F628(s32 *, void *, int);
 extern "C" int func_0030F648(void *);
 extern "C" void func_0030BB18(void *);
@@ -30,9 +30,9 @@ static inline int vcallref(s32 *p, int off) { return vcall(*p, off); }
 static inline void assign(s32 *dst, s32 *src) {
  if (dst != src) {
   s32 n = *src;
-  if (n) func_003285A8(n);
+  if (n) RefCounter__retain(n);
   s32 old = *dst;
-  if (old) func_003285F8(old);
+  if (old) RefCounter__release(old);
   *dst = n;
  }
 }

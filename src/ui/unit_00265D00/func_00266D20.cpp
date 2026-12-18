@@ -6,8 +6,8 @@ void func_001FEF50(void *,int);
 void *func_001FF1A0(void *);
 void *func_00326750(unsigned,int,const char *);
 void func_00326798(void *,int,int,const char *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 void func_005769F0(void *);
 void func_00576A28(void *);
 Type *func_005DEA88();
@@ -23,9 +23,9 @@ struct Handle {
  Handle &operator=(const Handle &v) {
   void *n=v.p;
   if(this!=&v) {
-   if(n) func_003285A8(n);
+   if(n) RefCounter__retain(n);
    void *o=p;
-   if(o) func_003285F8(o);
+   if(o) RefCounter__release(o);
    p=n;
   }
   return *this;

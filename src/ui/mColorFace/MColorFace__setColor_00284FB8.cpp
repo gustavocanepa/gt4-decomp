@@ -20,7 +20,7 @@ extern "C" void func_00284B70(void *);
 extern "C" void func_00203678(void *, void *);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00286210(s32, s32, s32);
 extern "C" void func_00203620(void *, s32);
 extern "C" void func_00284B18(void *, s32);
@@ -41,7 +41,7 @@ extern "C" void MColorFace__setColor(s32 *arg0, void *arg1, s32 arg2, char **arg
         if (!((arg2 < 0x2))) {
             func_002FC8C8(p_s0, (char **)(arg3 + 1));
             v_s3 = func_002FE250(*p_s0);
-            func_002FC870(p_s0, 0x2);
+            HInt__dtor(p_s0, 0x2);
         }
         func_00286210(buf0[0], *p_s2 + 0x10, v_s3);
         func_00203620(p_s2, 0x2);

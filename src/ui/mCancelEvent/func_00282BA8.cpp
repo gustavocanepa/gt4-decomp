@@ -42,8 +42,8 @@ extern "C" int mEvent__GetClassID(void);
 extern "C" void func_002F36E0(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 extern char D_0069AB08[];
-extern char D_00833CE0[];
-extern char D_00833CD8[];
+extern char HSymbol__special_new_00282ED8[];
+extern char HSymbol__special_init_00282ED8[];
 extern "C" void MCancelEvent__script_new(void);
 extern "C" void MCancelEvent__script_init(void);
 
@@ -69,6 +69,6 @@ extern "C" void func_00282BA8(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, mEvent__GetClassID());
-    func_00306780(eventObj, D_00833CE0, MCancelEvent__script_new);
-    func_002F36E0(eventObj, D_00833CD8, MCancelEvent__script_init);
+    func_00306780(eventObj, HSymbol__special_new_00282ED8, MCancelEvent__script_new);
+    func_002F36E0(eventObj, HSymbol__special_init_00282ED8, MCancelEvent__script_init);
 }

@@ -30,8 +30,8 @@ extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
 extern "C" void func_002ED5A8(Handle *, Handle *);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" Handle *func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -78,7 +78,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 
@@ -177,9 +177,9 @@ extern "C" Handle *func_001F8060(Handle *ret) {
         func_002EFBF0(&row);
         Record *r = &vec.start[i];
         { void *p = get(&row); construct(&s, r->name); add_str(p, &s, &v, ptmp); }
-        { void *p = get(&row); func_002FE278(&v2, r->a); add_int(p, &v2, ptmp); }
-        { void *p = get(&row); func_002FE278(&v3, r->b); add_int(p, &v3, ptmp); }
-        { void *p = get(&row); func_002FE278(&v4, r->key); add_int(p, &v4, ptmp); }
+        { void *p = get(&row); adhoc__boxInt(&v2, r->a); add_int(p, &v2, ptmp); }
+        { void *p = get(&row); adhoc__boxInt(&v3, r->b); add_int(p, &v3, ptmp); }
+        { void *p = get(&row); adhoc__boxInt(&v4, r->key); add_int(p, &v4, ptmp); }
         func_002EEEB0(ptmp, list.p, &row);
         func_00309378(ptmp, 2);
         func_002ED5C0(&row, 2);

@@ -5,8 +5,8 @@ extern "C" void func_002556B0(H *);
 extern "C" void func_002550A0(H *,const H *);
 extern "C" void func_002550B8(H *,int);
 extern "C" void *func_00263368(H *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 struct H {
  void *p;
  H() { func_002556B0(this); }
@@ -16,8 +16,8 @@ struct H {
  H &operator=(const H &h) {
   if (this != &h) {
    void *v=h.p;
-   if(v) func_003285A8(v);
-   if(p) func_003285F8(p);
+   if(v) RefCounter__retain(v);
+   if(p) RefCounter__release(p);
    p=v;
   }
   return *this;

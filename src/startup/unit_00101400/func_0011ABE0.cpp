@@ -79,9 +79,9 @@ extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
 extern "C" void PhotoPause__structor_0(Pause *, Run *);
-extern "C" void PhotoPause__structor_1(Pause *, s32);
+extern "C" void PhotoPause__dtor(Pause *, s32);
 extern "C" void RaceGTmodeInformation__structor_0(Info *);
-extern "C" void RaceGTmodeInformation__structor_1(Info *, s32);
+extern "C" void RaceGTmodeInformation__dtor(Info *, s32);
 extern "C" void RaceGTmode__structor_0(Run *);
 extern "C" void func_0042F448(char *, char *, int, u8, u8, int);
 extern "C" void func_0042FC98(char *, const char *);
@@ -102,7 +102,7 @@ struct Guard {
 struct InfoObj {
     Info i;
     InfoObj() { RaceGTmodeInformation__structor_0(&i); }
-    ~InfoObj() { RaceGTmodeInformation__structor_1(&i, 2); }
+    ~InfoObj() { RaceGTmodeInformation__dtor(&i, 2); }
 };
 
 #define CAR(c) ((c)->p60->p8->p0)
@@ -153,7 +153,7 @@ extern "C" void func_0011ABE0(void) {
             func_0038B850(run, &pp);
             VCALLI(run, 0x328, 2)
             func_0038B850(run, 0);
-            PhotoPause__structor_1(&pp, 2);
+            PhotoPause__dtor(&pp, 2);
             hud->f46C = 1;
             break;
         case 14:
@@ -170,7 +170,7 @@ extern "C" void func_0011ABE0(void) {
             func_0038B850(run, &pp);
             VCALLI(run, 0x328, 1)
             func_0038B850(run, 0);
-            PhotoPause__structor_1(&pp, 2);
+            PhotoPause__dtor(&pp, 2);
             func_00468AF0(CAR(course)->f18, view, dt);
             func_0010FA58(course, &guard.a, &guard.b);
             hud->f46C = 2;
@@ -184,7 +184,7 @@ extern "C" void func_0011ABE0(void) {
                 VCALLI(run, 0x328, 3)
             }
             func_0038B850(run, 0);
-            PhotoPause__structor_1(&pp, 2);
+            PhotoPause__dtor(&pp, 2);
             break;
         case 15:
             flag = 1;

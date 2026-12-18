@@ -6,7 +6,7 @@ void func_00102438(); void func_0033D080(char *); void func_0033DD18(char *); vo
 void func_00395B60(char *); s32 func_00395C68(char *); void func_00396A48(char *); void func_00398400(char *,s32); void func_00398A70(char *);
 void func_003B70C8(char *); void func_003C2070(char *); void func_003CEB90(char *,s32,s32,char *); void func_003E4DD0(char *);
 void func_003E7538(char *); void func_003E75E0(char *,s32); s32 func_00437260(s32); void func_0044E500(); void func_004635E0(s32);
-void func_00496008(s32); void func_00496488(s32,s32,s32);
+void func_00496008(s32); void pgluInitShimmer(s32,s32,s32);
 }
 struct VEntry { s16 delta; s16 index; void (*fn)(char *); };
 extern s32 D_00621B48,D_00621B44,RigidBodyManager__carCollision_,D_006D6054,D_00622F4C,D_00620200;
@@ -58,7 +58,7 @@ extern "C" void RacePS2Base__initialize(char *arg0) {
     func_00395B60(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80));
     temp_s0_2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), char **, 0x80);
     func_00496008(0x7F7F7F7F);
-    func_00496488(M2C_FIELD(arg0, s32 *, 0xD94), M2C_FIELD(arg0, s32 *, 0xD98), M2C_FIELD(temp_s0_2, s32 *, 0xB0));
+    pgluInitShimmer(M2C_FIELD(arg0, s32 *, 0xD94), M2C_FIELD(arg0, s32 *, 0xD98), M2C_FIELD(temp_s0_2, s32 *, 0xB0));
     func_00398400(temp_s0_2, M2C_FIELD(arg0, s32 *, 0xD94));
     temp_a1_3 = arg0 + 0xDA0;
     M2C_FIELD(temp_a1_3, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x98);

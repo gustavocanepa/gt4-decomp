@@ -14,8 +14,8 @@ extern "C" void func_00127AF0(s32, s32, void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void *func_005A48D8(void *, int, u32);
 extern "C" struct S00659988 *func_005C11A8(void);
@@ -50,9 +50,9 @@ extern "C" void MQuickWork__get_bronzeTime(s32 *arg0, void *arg1) {
     if (arg0 != p90) {
         s32 nv = p90[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_00312318(p90, 2);

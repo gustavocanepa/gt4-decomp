@@ -12,7 +12,7 @@ extern "C" void func_002C9B68(s32, s32, s32 *, s32);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void func_002ED618(void *, void *);
 extern "C" s32 hArray__size(void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, s32);
 extern "C" int func_002FE250(s32);
 extern "C" void free(void *) throw();
@@ -41,7 +41,7 @@ extern "C" void MOptionMenu__setInsensitive(void *arg0, s32 arg1, s32 n, char *l
             func_002FC8C8(lw, e->fn((char *)o + e->d, idx));
             *q = func_002FE250(lw->v) != 0;
             q++;
-            func_002FC870(lw, 2);
+            HInt__dtor(lw, 2);
         } while (i < cnt);
     } else {
         pw = &w;

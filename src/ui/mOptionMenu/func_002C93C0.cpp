@@ -31,8 +31,8 @@ extern "C" void func_002C8E30(void *, s32) throw();
 extern "C" void func_00309348(void *, void *);
 extern "C" void func_00309378(void *, s32);
 extern "C" void func_0030BB18(void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_0057CE40(void *, s32);
 extern "C" void func_002C93C0(S *self, s32 arg1, s32 arg2) {
     {
@@ -66,8 +66,8 @@ extern "C" void func_002C93C0(S *self, s32 arg1, s32 arg2) {
         func_00309348(t, &v);
         if (r != t) {
             s32 nv = t[0];
-            if (nv != 0) func_003285A8(nv);
-            if (r[0] != 0) func_003285F8(r[0]);
+            if (nv != 0) RefCounter__retain(nv);
+            if (r[0] != 0) RefCounter__release(r[0]);
             r[0] = nv;
         }
         func_00309378(t, 2);

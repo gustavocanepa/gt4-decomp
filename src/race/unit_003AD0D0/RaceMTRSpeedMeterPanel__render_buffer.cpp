@@ -7,8 +7,8 @@ struct Font {int unk,flags;float x,y;char pad10[8];float sx,sy;};
 extern Font D_00623838;extern char D_006A1460[],D_006A1430[],D_006A1438[];
 extern "C" void func_001055C0(void*),func_00105460(void*,int,int),func_001056A0(void*);
 extern "C" int func_00105528(void*);
-extern "C" void pglPushAttrib(int),func_004A2980(int),func_004A3078(int),func_004A3230(int),func_004A5688(),func_004AA168(unsigned),func_004A1638(int),func_004AB040(int),func_004A29A8(int),func_004A2808(int,float),RaceEntryCar__update(int),func_004A53F8(),func_004A7454(),func_004A5400();
-extern "C" void func_004A5A90(float,float,float,float,float,float),func_004AA1D8(float,float,float,float),func_003AF4F8(Tex*,float,float,float,float,int,int),func_004A2750(int,float),func_004A27C8(int);
+extern "C" void pglPushAttrib(int),pglColorMask1ui(int),func_004A3078(int),func_004A3230(int),func_004A5688(),func_004AA168(unsigned),func_004A1638(int),func_004AB040(int),pglDepthMask(int),pglBlendFunc(int,float),RaceEntryCar__update(int),func_004A53F8(),func_004A7454(),func_004A5400();
+extern "C" void pglOrtho(float,float,float,float,float,float),func_004AA1D8(float,float,float,float),func_003AF4F8(Tex*,float,float,float,float,int,int),func_004A2750(int,float),pglAlphaFail(int);
 extern "C" void func_0044E390(Font*,float,float),func_0044D9B8(Font*,const char*),func_0044D950(Font*),func_0044D988(Font*),func_0044DE80(Font*,unsigned),func_0044E088(Font*,const char*,...);
 extern "C" int func_0044E3B0(Font*,int,int);
 extern "C" float func_0044DFC8(Font*,const char*);
@@ -29,12 +29,12 @@ extern "C" void RaceMTRSpeedMeterPanel__render_buffer(Self *self,Buffer *buf) {
  int w=texW+self->tw;
  if(h<texH)h=texH;
  if(buf->id==-1){func_00105460(buf,w,h);buf->flags=0;func_00105528(buf);}
- func_001056A0(buf);func_004A2980(-1);func_004A3078(0);func_004A3230(1);
+ func_001056A0(buf);pglColorMask1ui(-1);func_004A3078(0);func_004A3230(1);
  float fw=(float)w;
- func_004AA168(0x80FFFFFF);func_004A1638(6);func_004A1638(4);func_004AB040(15);func_004AB040(5);func_004A29A8(0);
+ func_004AA168(0x80FFFFFF);func_004A1638(6);func_004A1638(4);func_004AB040(15);func_004AB040(5);pglDepthMask(0);
  float fh=(float)h;
- func_004A2750(6,0.0f);func_004A27C8(0);func_004A2808(0x44,0.0f);RaceEntryCar__update(1);func_004A53F8();func_004A7454();
- func_004A5A90(0.0f,fw,fh,0.0f,-1.0f,1.0f);RaceEntryCar__update(0);func_004A53F8();func_004A7454();
+ func_004A2750(6,0.0f);pglAlphaFail(0);pglBlendFunc(0x44,0.0f);RaceEntryCar__update(1);func_004A53F8();func_004A7454();
+ pglOrtho(0.0f,fw,fh,0.0f,-1.0f,1.0f);RaceEntryCar__update(0);func_004A53F8();func_004A7454();
  float x=(float)(w-texW),y=(float)(h-texH);
  func_003AF4F8(self->tex,x,y,fw,fh,0,0);
  float lit=self->flag?1.0f:0.0f;

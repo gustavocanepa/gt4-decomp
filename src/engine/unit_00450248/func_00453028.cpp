@@ -19,7 +19,7 @@ extern "C" void func_004A1638(s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7844(float, float, float);
-extern "C" void func_004A7900(float, float, float);
+extern "C" void pglObjectScale(float, float, float);
 extern "C" void func_004A79B0(float);
 extern "C" void func_004AB040(s32);
 
@@ -52,7 +52,7 @@ extern "C" void func_00453028(char *arg0, s32 arg1)
         func_004A1638(0xE);
         func_004A1638(0x13);
         float c = *(float *)(arg0 + arg1 * 0x38 + 0xB0);
-        func_004A7900(c, c, c);
+        pglObjectScale(c, c, c);
         if (s4 != 0) {
             func_004A79B0(180.0f);
         }

@@ -9,11 +9,11 @@ extern "C" int func_00491CB8(W *,int);
 extern "C" void *func_00490618(G *);
 extern "C" void func_004A4DE0(int,int,int,int,int,int,int,void *);
 extern "C" void func_00499B60(int,int,int,int,int,int,int);
-extern "C" void func_004A4B40(int,int);
+extern "C" void pglClutBuffer(int,int);
 extern "C" void func_004A4930(int);
 extern "C" void func_0049CC48(void *);
-extern "C" void func_004A4810(int,int,int);
-extern "C" void func_0049FE28();
+extern "C" void pgluTexRegion_SetClampSettings(int,int,int);
+extern "C" void pglFlush();
 extern "C" void func_00499C38(int);
 extern "C" void func_00499948(float,float,float,float,float,float,float,float);
 extern "C" void func_004A6668(float,float,float,float,float,float,float,float);
@@ -25,12 +25,12 @@ extern "C" void func_00492198(W *w,int code,float x,float y,float r,float b) {
    func_004A4DE0(D_006D6180,0,8,0,0,8,2,p);
    func_00499B60(D_006D6190,20,64,0,0,w->w,w->h);
   }
-  func_004A4B40(D_006D6180,0);
+  pglClutBuffer(D_006D6180,0);
   func_004A4930(3);
   func_0049CC48(D_0088FED0);
-  func_004A4810(0,0,w->w-1);
-  func_004A4810(1,0,w->h-1);
-  func_0049FE28();
+  pgluTexRegion_SetClampSettings(0,0,w->w-1);
+  pgluTexRegion_SetClampSettings(1,0,w->h-1);
+  pglFlush();
   D_006D618C=2;
  }
  if(D_006D6188!=texture) {

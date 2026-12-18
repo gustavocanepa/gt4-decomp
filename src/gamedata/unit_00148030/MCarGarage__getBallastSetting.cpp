@@ -14,10 +14,10 @@ struct Obj {
 extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" void func_0013BDC0(void *arg0);
 extern "C" s32 func_00147D80(s32 arg0);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" s32 func_0043F1F8(s32 arg0);
 extern "C" s32 func_0043F220(s32 arg0);
 
@@ -47,17 +47,17 @@ extern "C" void MCarGarage__getBallastSetting(s32 *arg0, s32 arg1, s32 n, Obj **
         v = -1;
         break;
     }
-    func_002FE278(buf, v);
+    adhoc__boxInt(buf, v);
     if (arg0 != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf, 2);
+    HInt__dtor(buf, 2);
 }

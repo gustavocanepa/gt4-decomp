@@ -15,7 +15,7 @@ extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *, u32, u32, const char *, u32);
 extern "C" s32 mSlideShowFace__virtual_61(char *, void *);
 extern "C" s32 func_0020FD38(void *, Str *, Cb *);
-extern "C" void MReaderBase__structor_0(Cb *, s32);
+extern "C" void MReaderBase__dtor(Cb *, s32);
 extern "C" Str *func_0020FE28(Str *, void *, Str *);
 static inline char *grab(Rep *r) {
  if (r->selfish) return func_005C2560(r);
@@ -46,7 +46,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.cb0;
  cb->vtbl=MstringReader__vtable; cb->p=&u.value;
  s32 r=func_0020FD38(reader,&u.a.name,cb);
- cb->vtbl=MstringReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.a.name);
+ cb->vtbl=MstringReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.a.name);
  if(r) {func_0020FE28(&u.result,reader,&u.value);func_002939D8(self,&u.result);destroy(&u.result);destroy(&u.value);return 1;}
  }
  {
@@ -54,7 +54,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.b.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.a.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.a.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.a.name);
  if(r) {func_00293AE0(self,u.flag);destroy(&u.value);return 1;}
  }
  {
@@ -62,7 +62,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.a.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.b.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.b.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.b.name);
  if(r) {func_00293B10(self,u.flag);destroy(&u.value);return 1;}
  }
  {
@@ -70,7 +70,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.a.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.b.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.b.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.b.name);
  if(r) {func_00293B40(self,u.flag);destroy(&u.value);return 1;}
  }
  {
@@ -78,7 +78,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.a.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.b.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.b.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.b.name);
  if(r) {func_00293B70(self,u.flag);destroy(&u.value);return 1;}
  }
  {
@@ -86,7 +86,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.a.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.b.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.b.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.b.name);
  if(r) {func_00293BA0(self,u.flag);destroy(&u.value);return 1;}
  }
  {
@@ -94,7 +94,7 @@ extern "C" s32 MboolReader__structor_10(char *self,void *reader) {
  Cb *cb=&u.a.cb;
  cb->vtbl=MboolReader__vtable; cb->p=&u.flag;
  s32 r=func_0020FD38(reader,&u.b.name,cb);
- cb->vtbl=MboolReader__vtable; MReaderBase__structor_0(cb,0); destroy(&u.b.name);
+ cb->vtbl=MboolReader__vtable; MReaderBase__dtor(cb,0); destroy(&u.b.name);
  if(r) {((Flags *)(self+0xB4))->repeat = u.flag != 0;destroy(&u.value);return 1;}
  }
  destroy(&u.value);return 0;

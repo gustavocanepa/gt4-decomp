@@ -19,8 +19,8 @@ extern "C" void func_001740F0(void *, int) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" Type *func_005C11A8();
 extern "C" char *func_005C2560(Rep *);
@@ -37,7 +37,7 @@ static inline void release(Str *s) {
  if(--q->ref==0) { s32 cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); }
 }
 static inline void assign(s32 *dst,Handle *h) {
- if(dst!=&h->v) { s32 nv=h->v; if(nv) func_003285A8(nv); s32 ov=*dst; if(ov) func_003285F8(ov); *dst=nv; }
+ if(dst!=&h->v) { s32 nv=h->v; if(nv) RefCounter__retain(nv); s32 ov=*dst; if(ov) RefCounter__release(ov); *dst=nv; }
 }
 
 struct Cb { void *vtbl; void *fn; char *p; int pad; };
@@ -48,8 +48,8 @@ extern "C" void func_00179280(void *,int);
 extern "C" const char *GT4MC__getFileResultString(int);
 
 extern char D_00690D28[],D_00690D30[],D_00690D40[];
-extern "C" void func_002FE278(void *,int);
-extern "C" void func_002FC870(void *,int);
+extern "C" void adhoc__boxInt(void *,int);
+extern "C" void HInt__dtor(void *,int);
 extern "C" void MMemoryCardFile__load(s32 *arg0,void *arg1,int count,void *arg3) {
  Obj a; Obj b; Cb c; Handle r; Str s;
  if(count>0) {
@@ -77,6 +77,6 @@ extern "C" void MMemoryCardFile__load(s32 *arg0,void *arg1,int count,void *arg3)
   func_00179280(pb,2); func_001740F0(&a,2);
  } else {
   Handle *ph=(Handle *)&a;
-  func_002FE278(ph,0); assign(arg0,ph); func_002FC870(ph,2);
+  adhoc__boxInt(ph,0); assign(arg0,ph); HInt__dtor(ph,2);
  }
 }

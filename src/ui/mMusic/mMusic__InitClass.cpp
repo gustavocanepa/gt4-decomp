@@ -54,7 +54,7 @@ extern char D_0069C528[];
 extern char D_0069C538[];
 extern char D_0069C540[];
 extern char D_0069C548[];
-extern char D_00839330[];
+extern char HSymbol__special_new_002C3E80[];
 extern "C" void MMusic__script_new(void);
 extern "C" void MMusic__load(void);
 extern "C" void MMusic__unload(void);
@@ -98,7 +98,7 @@ extern "C" void mMusic__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00839330, MMusic__script_new);
+    func_00306780(cls, HSymbol__special_new_002C3E80, MMusic__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069C500;

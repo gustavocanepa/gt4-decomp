@@ -41,8 +41,8 @@ extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" int mWatcher__GetClassID(void);
 extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 
-extern char D_0083A0B0[];
-extern char D_0083A0A8[];
+extern char HSymbol__special_new_002CEC80[];
+extern char HSymbol__special_init_002CEC80[];
 extern "C" void MScriptWatcher__script_new(void);
 extern "C" void MScriptWatcher__script_init(void);
 extern "C" void MScriptWatcher__get_count(void);
@@ -79,8 +79,8 @@ extern "C" void func_002CE8E0(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mWatcher__GetClassID());
-    func_00306780(arg0, D_0083A0B0, MScriptWatcher__script_new);
-    func_002F36E0(arg0, D_0083A0A8, MScriptWatcher__script_init);
+    func_00306780(arg0, HSymbol__special_new_002CEC80, MScriptWatcher__script_new);
+    func_002F36E0(arg0, HSymbol__special_init_002CEC80, MScriptWatcher__script_init);
     {
         Str *ps = &s;
         const char *src = "count";

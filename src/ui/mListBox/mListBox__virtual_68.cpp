@@ -14,8 +14,8 @@ void mListBox__setDragIcon(char *,int,int);
 void func_002B5E70(void *,int);
 void func_002F9B08(Handle *,void **);
 void func_002F9B38(void *,int);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 Heap *func_005C11A8();
 void func_00326798(void *,int,int,const char *);
 char *func_005C2560(Rep *);
@@ -40,8 +40,8 @@ static inline void clear(Vec *v) {erase_range(v,v->begin,v->end);}
 static inline void assign(Handle *s,Handle *t) {
  if(s!=t) {
   void *p=t->p;
-  if(p)func_003285A8(p);
-  if(s->p)func_003285F8(s->p);
+  if(p)RefCounter__retain(p);
+  if(s->p)RefCounter__release(s->p);
   s->p=p;
  }
 }

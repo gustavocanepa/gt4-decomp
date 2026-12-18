@@ -13,10 +13,10 @@ extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
 extern "C" int mSlideShowFace__virtual_61(void *, void *);
 extern "C" int func_0020FD38(void *, Str *, Reader *);
-extern "C" void MReaderBase__structor_0(Reader *, int);
+extern "C" void MReaderBase__dtor(Reader *, int);
 extern "C" Str *func_0020FE28(Str *, void *, Str *);
 extern "C" int MVector3Reader__structor_0(Reader *, void *);
-extern "C" void MVector3Reader__structor_1(Reader *, int);
+extern "C" void MVector3Reader__dtor(Reader *, int);
 extern "C" void func_0021A828(char *, Vec *);
 extern "C" void func_0021A858(char *, Vec *);
 extern "C" int MfloatReader__structor_1(char *, void *);
@@ -42,7 +42,7 @@ static inline void release(Str *s) {
 static inline int read(void *event, Str *key, Reader *r, void *dst, void *vt) {
     r->vt = vt; r->dst = dst;
     int found = func_0020FD38(event, key, r);
-    r->vt = vt; MReaderBase__structor_0(r, 0);
+    r->vt = vt; MReaderBase__dtor(r, 0);
     return found;
 }
 extern char D_0069C308[];
@@ -89,7 +89,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         first.dst = &value;
         int found = func_0020FD38(event, &pa->s, reader);
         reader->vt = MstringReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pa->s);
         if (found) {
             Str *p = &x;
@@ -109,7 +109,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         b.r.dst = flag;
         int found = func_0020FD38(event, &pa->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pa->s);
         if (found) {
             func_002BE908(self, flag[0]);
@@ -125,7 +125,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = flag;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             func_002BE938(self, flag[0]);
@@ -141,7 +141,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = flag;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             func_002BE968(self, flag[0]);
@@ -157,7 +157,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = &value;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MstringReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             Str *p = &y;
@@ -176,7 +176,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = flag;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             func_002BEAE0(self, flag[0]);
@@ -192,7 +192,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = flag;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             func_002BEB10(self, flag[0]);
@@ -208,7 +208,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = flag;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MboolReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             func_002BEB40(self, flag[0]);
@@ -224,7 +224,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = &value;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MstringReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             Str *p = &z;
@@ -244,7 +244,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         a.r.dst = quality;
         int found = func_0020FD38(event, &pb->s, reader);
         reader->vt = MintReader__vtable;
-        MReaderBase__structor_0(reader, 0);
+        MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
             release(&value);
@@ -257,7 +257,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         pc = &c;
         MVector3Reader__structor_0(&pc->r, &pb->v);
         int found = func_0020FD38(event, &pa->s, &pc->r);
-        MVector3Reader__structor_1(&pc->r, 2);
+        MVector3Reader__dtor(&pc->r, 2);
         release(&pa->s);
         if (found) {
             func_0021A828(self + 0xA0, &pb->v);
@@ -270,7 +270,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         key(&pc->s, D_0069C2B8);
         MVector3Reader__structor_0(&pa->r, &pb->v);
         int found = func_0020FD38(event, &pc->s, &pa->r);
-        MVector3Reader__structor_1(&pa->r, 2);
+        MVector3Reader__dtor(&pa->r, 2);
         release(&pc->s);
         if (found) {
             func_0021A858(self + 0xA0, &pb->v);
@@ -283,7 +283,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         key(&pc->s, D_0069C2D8);
         MVector3Reader__structor_0(&pa->r, self + 0x2FC);
         int found = func_0020FD38(event, &pc->s, &pa->r);
-        MVector3Reader__structor_1(&pa->r, 2);
+        MVector3Reader__dtor(&pa->r, 2);
         release(&pc->s);
         if (found) {
             release(&value);

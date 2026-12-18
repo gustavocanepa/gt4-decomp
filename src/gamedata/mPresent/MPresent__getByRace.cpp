@@ -24,10 +24,10 @@ static inline s32 vcall_58(char *o) {
 }
 extern "C" void * func_0019FA08(void *);
 extern "C" s32 func_00439DC8(s32, s32);
-extern "C" void * func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void * adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_0019F9B0(void *, s32);
 
 extern "C" void MPresent__getByRace(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -41,19 +41,19 @@ extern "C" void MPresent__getByRace(s32 *arg0, void *arg1, s32 arg2, char **arg3
         p_s2 = buf1;
         func_0019FA08(p_s2);
         v_s0 = *(s32 *)((char *)*p_s2 + 0x10);
-        func_002FE278(buf0, func_00439DC8(v_s0, vcall_58((char *)*(s32 *)arg3)) != 0);
+        adhoc__boxInt(buf0, func_00439DC8(v_s0, vcall_58((char *)*(s32 *)arg3)) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(buf0, 0x2);
+        HInt__dtor(buf0, 0x2);
         func_0019F9B0(p_s2, 0x2);
     }
 }

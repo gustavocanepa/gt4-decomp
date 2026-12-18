@@ -82,14 +82,14 @@ struct hThread {
     void *data;
     HStack *stack;
 };
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 
 // Dispose of the callee's stack and restore the caller's execution context.
 extern "C" void HCodeFrame__end(HCodeFrame *frame, hThread *thread) {
     delete thread->stack;
     thread->stack = frame->stack;
     thread->data = frame->data;
-    func_003285F8(thread->ref);
+    RefCounter__release(thread->ref);
     thread->ref = frame->ref;
     thread->code = frame->code;
 }

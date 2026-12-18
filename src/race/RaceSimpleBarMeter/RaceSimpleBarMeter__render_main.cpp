@@ -28,13 +28,13 @@ extern "C" void func_003AFB78(s32, s32, s32, s32);
 extern "C" s32 func_003AFD78(s32, s32, s32);
 extern "C" s32 func_003AFEC8(void *, f32);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, f32);
+extern "C" void pglBlendFunc(s32, f32);
 extern "C" void func_004AA168(s32);
 
 extern "C" void RaceSimpleBarMeter__render_main(Bar *self) {
     s32 x, y, w, h;
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     x = func_003AFD78(self->h4, self->h8, self->b1);
     y = func_003AFD78(self->h6, self->hA, self->b2);
     func_004AA168(func_003AFEC8(self->p24, self->fC));

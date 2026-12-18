@@ -16,15 +16,15 @@ extern "C" int HSymID__GetID(void *);
 extern "C" void func_00323B60(void *, int);
 extern "C" void func_00323D08(void *);
 extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" Type *func_005C11A8();
 static inline void assign(Handle *dst, Handle *src) {
     if (dst != src) {
         void *p = src->p;
-        if (p) func_003285A8(p);
+        if (p) RefCounter__retain(p);
         void *old = dst->p;
-        if (old) func_003285F8(old);
+        if (old) RefCounter__release(old);
         dst->p = p;
     }
 }

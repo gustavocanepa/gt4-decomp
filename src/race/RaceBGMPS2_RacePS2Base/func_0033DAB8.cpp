@@ -1,7 +1,7 @@
 #include "types.h"
 extern int D_0062020C;
 extern int D_008434F8[16];
-extern "C" void func_004A13C8(void *);
+extern "C" void pglDitherMatrix(void *);
 extern "C" int func_005A5600(void);
 
 extern "C" void func_0033DAB8(void) {
@@ -24,5 +24,5 @@ extern "C" void func_0033DAB8(void) {
         D_008434F8[i] = D_008434F8[k];
         D_008434F8[k] = t;
     }
-    func_004A13C8(D_008434F8);
+    pglDitherMatrix(D_008434F8);
 }

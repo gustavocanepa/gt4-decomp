@@ -9,13 +9,13 @@ typedef float f32;
 
 extern "C" void func_00287C88(void *, s32);
 extern "C" void func_00287CE0(void *, void *);
-extern "C" void func_002F7B68(void *, s32);
-extern "C" void func_002F9360(void *, f32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HFloat__dtor(void *, s32);
+extern "C" void adhoc__boxFloat(void *, f32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 struct VEntry_1C8 { s16 delta; s16 index; f32 (*fn)(void *, s32); };
 struct VObj_1C8 { char pad0[4]; VEntry_1C8 *vtbl; };
@@ -38,23 +38,23 @@ extern "C" void MColorWindow__get_alpha(s32 *arg0, void *arg1, s32 arg2, void *a
         p_s3 = buf1;
         func_002FC8C8(p_s3, arg3);
         channel = func_002FE250(p_s3[0]);
-        func_002FC870(p_s3, 0x2);
+        HInt__dtor(p_s3, 0x2);
     } else {
         p_s3 = buf1;
     }
     fv = vcall_1c8((char *)buf0[0], channel);
-    func_002F9360(p_s3, fv);
+    adhoc__boxFloat(p_s3, fv);
     if (arg0 != p_s3) {
         newVal = *p_s3;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002F7B68(p_s3, 0x2);
+    HFloat__dtor(p_s3, 0x2);
     func_00287C88(buf0, 0x2);
 }

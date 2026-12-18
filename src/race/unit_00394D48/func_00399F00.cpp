@@ -6,7 +6,7 @@ extern "C" void func_001054A0(View*,int);
 extern "C" void func_001056A0(View*);
 extern "C" void func_00105728(View*);
 extern "C" void func_004A4550(int,int);
-extern "C" void func_004A4810(int,int,int);
+extern "C" void pgluTexRegion_SetClampSettings(int,int,int);
 extern "C" void func_004A4910();
 extern "C" void func_004A6788(float,float,float,float,float,float,float,float);
 extern "C" void func_004AA1D8(float,float,float,float);
@@ -35,7 +35,7 @@ extern "C" void func_00399F00(Obj *o,View *v) {
   x=o->r[i].x; y=o->r[i].y;
   w=o->r[i].w;h=o->r[i].h;
   func_004A4550(4,2);func_004A4550(5,2);
-  func_004A4810(0,sx,sx+ex-1);func_004A4810(1,sy,sy+ey-1);
+  pgluTexRegion_SetClampSettings(0,sx,sx+ex-1);pgluTexRegion_SetClampSettings(1,sy,sy+ey-1);
   func_004A4550(2,1);
   func_004A6788((float)x,(float)y,(float)(x+w),(float)(y+h),(float)sx,(float)sy,(float)(sx+ex),(float)(sy+ey));
   func_004A4910();

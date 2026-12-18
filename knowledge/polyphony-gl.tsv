@@ -1,0 +1,72 @@
+GT4 address	Spec II address	Bytes	Comparison	Name
+00496488	00592320	192	jump targets	pgluInitShimmer
+00496548	005923E0	144	jump targets	pgluCustomizeShimmer
+004965D8	00592470	96	exact	pgluShimmerMove
+00498828	00595740	696	exact	pgluRelocateTexSet
+00498AE0	005959F8	72	exact	pgluMapShape
+00498CA0	00595BB8	344	exact	pgluApplyClutPatch
+00498F18	00595E30	112	jump targets	pgluApplyClutAnimation
+00499370	00596288	168	jump targets	pgluResetClutAnimation_0
+00499728	00596640	136	jump targets	pgluCacheTexSetPath3
+0049AA80	005979A8	216	jump targets	pgluReflection
+0049AB58	00597A80	168	jump targets	pgluDepthOffset
+0049AF00	00597E28	208	exact	pgluTexSize
+0049B148	00598070	216	exact	pglTexRegion
+0049C6C8	005995E0	192	jump targets	pgluTriangleList2fv
+0049CB68	00599A80	208	jump targets	pgluTriangleStrip2fv
+0049F3C0	0059BBC0	136	exact	pglTexGenf
+0049FD50	0059C570	80	jump targets	pgluTriangleStrip3fv
+0049FDA0	0059C5C0	80	jump targets	pglTriangleStrip_0
+0049FE28	0059C648	192	jump targets	pglFlush
+004A0398	0059CBB8	40	jump targets	pglInit
+004A0690	0059CEB0	96	jump targets	pglLock
+004A06F0	0059CF10	72	jump targets	pglUnlock
+004A0808	0059D028	136	jump targets	pglDisplayMode
+004A0910	0059D130	96	exact	pglDisplayMask
+004A0B78	0059D398	56	jump targets	pglDisplayViewport
+004A0BB0	0059D3D0	48	jump targets	pglDisplayResolution
+004A11F8	0059DA18	192	jump targets	pglExecute
+004A13C8	0059DBE8	624	exact	pglDitherMatrix
+004A19B0	0059E1D0	40	jump targets	pglCullFace
+004A1A00	0059E220	136	jump targets	pglDMABuffer
+004A1BB0	0059E3E0	232	exact	pglNewFrame
+004A20C8	0059E8F8	296	jump targets	pglFinish
+004A22C0	0059EAF0	304	jump targets	pglSyncV
+004A2410	0059EC40	104	exact	pglAccumBuffer
+004A2478	0059ECA8	224	jump targets	pglColorBuffer
+004A25F0	0059EE20	256	jump targets	pglDepthBuffer
+004A27C8	0059EFF8	64	exact	pglAlphaFail
+004A2808	0059F038	80	exact	pglBlendFunc
+004A2858	0059F088	96	exact	pglDestinationAlphaFunc
+004A28B8	0059F0E8	80	exact	pglAlphaFunc1ub
+004A2908	0059F138	40	exact	pglBlendFunc1ub
+004A2980	0059F1B0	40	exact	pglColorMask1ui
+004A29A8	0059F1D8	104	exact	pglDepthMask
+004A2B10	0059F340	72	jump targets	pglPixelCenter
+004A2B58	0059F388	112	jump targets	pglPixelDomain
+004A2D20	0059F550	64	jump targets	pglViewport
+004A2E68	0059F698	48	jump targets	pglScissor
+004A3040	0059F870	56	jump targets	pglClearColor
+004A3088	0059F8B8	40	exact	pglClearDepth
+004A3F98	005A0A10	184	jump targets	pglFogColor
+004A4050	005A0AC8	96	jump targets	pglFogColor1ui
+004A40B0	005A0B28	80	exact	pglFog
+004A4418	005A0E90	232	exact	pgluTexSize_setTW_TH
+004A4810	005A1288	256	exact	pgluTexRegion_SetClampSettings
+004A4B40	005A15B8	280	jump targets	pglClutBuffer
+004A4C58	005A16D0	80	exact	pglClutOffset
+004A50C0	005A1B28	184	jump targets	pglWritePixelsImm
+004A5A90	005A2600	224	jump targets	pglOrtho
+004A6100	005A2C70	64	exact	pglVariableColorOffset
+004A7900	005A4408	136	jump targets	pglObjectScale
+004A7B18	005A4620	40	jump targets	pglCounterMatrix
+004A7B60	005A4668	48	jump targets	pglSaveSkinningMatrix
+004A7C00	005A4708	40	exact	pglGetFogColor1ui
+004A7C60	005A4768	64	exact	pglGetField
+004A7CA0	005A47A8	48	exact	pglGetColorBuffer
+004A7D90	005A4898	536	jump targets	pgluGammaCorrection
+004A9378	005A5DC0	248	jump targets	pgluCopyPixelsToAlpha
+004AA4A0	005A6E58	184	jump targets	pglFlushCache
+004AA570	005A6F28	224	jump targets	pglTaggedAllocate
+004AA650	005A7008	104	jump targets	pgluCacheGetSize
+004AA6B8	005A7070	208	jump targets	pglFree

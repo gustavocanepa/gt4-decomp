@@ -11,14 +11,14 @@ extern "C" void func_002106E0(Ref *, const int &);
 extern "C" void func_00210710(Ref *, int);
 extern "C" void func_0021A828(void *, void *);
 extern "C" void func_0021A858(void *, void *);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 static inline void assign(Ref *d, Ref *s) {
     if (d != s) {
         char *q = s->p;
-        if (q) func_003285A8(q);
-        if (d->p) func_003285F8(d->p);
+        if (q) RefCounter__retain(q);
+        if (d->p) RefCounter__release(d->p);
         d->p = q;
     }
 }

@@ -23,10 +23,10 @@ extern "C" s32 func_00314920(s32);
 extern "C" s32 func_002FE250(s32);
 extern "C" s32 func_00271C88(void *, s32, s32);
 extern "C" void func_00270EC8(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00312318(void *, s32);
 
 extern "C" void MComm__connect(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -50,20 +50,20 @@ extern "C" void MComm__connect(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
         v_s1 = func_00314920(buf0[0]);
         v_s0_s32 = func_00271C88(v_s0, v_s1, func_002FE250(*p_s4));
         func_00270EC8(p_s2, 0x2);
-        func_002FE278(p_s2, v_s0_s32 != 0);
+        adhoc__boxInt(p_s2, v_s0_s32 != 0);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(p_s2, 0x2);
-        func_002FC870(p_s4, 0x2);
+        HInt__dtor(p_s2, 0x2);
+        HInt__dtor(p_s4, 0x2);
         func_00312318(buf0, 0x2);
     }
 }

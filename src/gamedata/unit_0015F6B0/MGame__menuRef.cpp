@@ -21,8 +21,8 @@ extern "C" void func_0015F388(void *, int) throw();
 extern "C" void func_0015F3E0(void *, void *) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" const char *func_0042FDF0(s32, const char *);
 
 extern "C" void MGame__menuRef(s32 *out, void *ctx, s32 argc, Obj **args) {
@@ -52,8 +52,8 @@ extern "C" void MGame__menuRef(s32 *out, void *ctx, s32 argc, Obj **args) {
         func_00314B20(&handle, str);
         if (out != (s32 *)&handle) {
             s32 newVal = (s32)handle.p;
-            if (newVal) func_003285A8(newVal);
-            if (*out) func_003285F8(*out);
+            if (newVal) RefCounter__retain(newVal);
+            if (*out) RefCounter__release(*out);
             *out = newVal;
         }
         func_00312318(&handle, 2);

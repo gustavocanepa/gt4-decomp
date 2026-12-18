@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern int D_00841B80;
+extern int HSymbol__nil_00325BD0;
 extern "C" void func_00323D08(void *);
 extern "C" int func_00325860(void *);
 extern "C" void func_00574D78(void *);
@@ -24,7 +24,7 @@ extern "C" int func_00325730(void *arg0) {
         p->a = 0;
         void *h = &p->c;
         --n;
-        p->b = D_00841B80;
+        p->b = HSymbol__nil_00325BD0;
         ++p;
         func_00323D08(h);
     } while (n != -1);

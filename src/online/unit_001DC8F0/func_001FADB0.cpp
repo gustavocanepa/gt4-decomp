@@ -49,12 +49,12 @@ extern "C" s32 func_00251BD8(s32, s32);
 extern "C" void func_00211408(void *, int);
 extern "C" void func_0022AC98(void *, const s32 *);
 extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, int);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, int);
 extern "C" void func_00314B20(s32 *, String *);
 extern "C" void func_00312318(void *, int);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" int func_004F23D8(NetworkState *);
 extern "C" int func_004F2308(NetworkState *, char *, int);
@@ -151,10 +151,10 @@ static inline void assign_value(int *dst, int *src) {
     if (dst != src) {
         int replacement = *src;
         if (replacement)
-            func_003285A8(replacement);
+            RefCounter__retain(replacement);
         int previous = *dst;
         if (previous)
-            func_003285F8(previous);
+            RefCounter__release(previous);
         *dst = replacement;
     }
 }
@@ -310,10 +310,10 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             }
             {
                 int *account = &((Value *)frame.request.workspace.args)[1].object;
-                func_002FE278(temporary, frame.request.info.account);
+                adhoc__boxInt(temporary, frame.request.info.account);
                 assign_value(account, temporary);
             }
-            func_002FC870(temporary, 2);
+            HInt__dtor(temporary, 2);
             {
                 int *nameArg = &((Value *)frame.request.workspace.args)[2].object;
                 construct_string(&frame.request.accountName, frame.request.info.name);
@@ -369,10 +369,10 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             }
             {
                 int *account = &((Value *)frame.response.workspace.args)[1].object;
-                func_002FE278(temporary, frame.response.info.account);
+                adhoc__boxInt(temporary, frame.response.info.account);
                 assign_value(account, temporary);
             }
-            func_002FC870(temporary, 2);
+            HInt__dtor(temporary, 2);
             {
                 int *nameArg = &((Value *)frame.response.workspace.args)[2].object;
                 construct_string(&frame.response.accountName, frame.response.info.name);

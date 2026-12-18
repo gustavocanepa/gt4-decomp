@@ -1,7 +1,7 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004AA6B8(s32);                         /* extern */
+s32 pglFree(s32);                         /* extern */
 
 struct func_001055C0_arg0 {
     s32 unk0;
@@ -12,7 +12,7 @@ struct func_001055C0_arg0 {
 
 void func_001055C0(struct func_001055C0_arg0 *arg0) {
     if (arg0->unk34 != 0) {
-        func_004AA6B8(arg0->unk0);
+        pglFree(arg0->unk0);
     }
     arg0->unk30 = 0;
     arg0->unk34 = 0;

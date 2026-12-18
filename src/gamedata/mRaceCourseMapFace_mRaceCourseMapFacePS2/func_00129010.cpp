@@ -19,11 +19,11 @@ struct CourseMapFace {
 };
 struct DrawEntry { short adjustment, index; void (*call)(void *, int, Point2 *, Point2 *, int); };
 struct Renderer { int unknown; DrawEntry *vtable; };
-extern "C" int func_00499728(Texture *);
+extern "C" int pgluCacheTexSetPath3(Texture *);
 extern "C" void func_0049CC48(TextureBuffer *);
 extern "C" void func_003BEBA0(View *, float *, float *, float, float);
 extern "C" void func_004A1638(unsigned);
-extern "C" void func_004A4810(int, unsigned, unsigned);
+extern "C" void pgluTexRegion_SetClampSettings(int, unsigned, unsigned);
 extern "C" void func_004A4550(unsigned, int);
 extern "C" void func_004AA1D8(float, float, float, float);
 static inline int leadingSignBits(int value) {
@@ -43,7 +43,7 @@ extern "C" void func_00129010(CourseMapFace *self, Renderer *renderer, float off
     Point2 texcoords[4];
     if (self->enabled && self->texture) {
         TextureBuffer *buffer = self->texture->buffer;
-        func_00499728(self->texture);
+        pgluCacheTexSetPath3(self->texture);
         func_0049CC48(buffer);
         int width = ((buffer->region >> 14) & 0x3FF) + 1;
         int height = ((buffer->region >> 34) & 0x3FF) + 1;
@@ -64,8 +64,8 @@ extern "C" void func_00129010(CourseMapFace *self, Renderer *renderer, float off
         texcoords[2].X() = 0.0f; texcoords[2].Y() = v;
         texcoords[3].X() = u; texcoords[3].Y() = v;
         func_004A1638(2);
-        func_004A4810(0, 0, width - 1);
-        func_004A4810(1, 0, height - 1);
+        pgluTexRegion_SetClampSettings(0, 0, width - 1);
+        pgluTexRegion_SetClampSettings(1, 0, height - 1);
         func_004A4550(4, 2);
         func_004A4550(5, 2);
         func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);

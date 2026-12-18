@@ -31,11 +31,11 @@ extern char D_006959D8[];
 
 extern "C" void func_001DC5F8(void *, int) throw();
 extern "C" void func_001DC650(void *, void *) throw();
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -65,14 +65,14 @@ extern "C" int func_001F77A0(void *, const char *, int);
 extern "C" int func_001F7810(void *);
 extern "C" void free(void *) throw();
 static inline void set_result(void **dst, Str *t, int value) {
-    func_002FE278(t, value);
+    adhoc__boxInt(t, value);
     if ((void *)dst != (void *)t) {
         void *p = t->p;
-        if (p) func_003285A8(p);
-        if (*dst) func_003285F8(*dst);
+        if (p) RefCounter__retain(p);
+        if (*dst) RefCounter__release(*dst);
         *dst = p;
     }
-    func_002FC870(t, 2);
+    HInt__dtor(t, 2);
 }
 extern "C" void MNetwork__filePut(void **arg0, void *ctx, int n, VObj **args) {
     Str h;

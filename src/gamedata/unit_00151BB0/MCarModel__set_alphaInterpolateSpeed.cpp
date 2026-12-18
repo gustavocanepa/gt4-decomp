@@ -20,7 +20,7 @@ extern "C" void func_00151888(void *);
 extern "C" void func_002F7BC0(void *, void *);
 extern "C" f32 func_002F9158(s32);
 extern "C" void func_00154370(s32, f32);
-extern "C" void func_002F7B68(void *, s32);
+extern "C" void HFloat__dtor(void *, s32);
 extern "C" void func_00151830(void *, s32);
 
 extern "C" void MCarModel__set_alphaInterpolateSpeed(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -34,6 +34,6 @@ extern "C" void MCarModel__set_alphaInterpolateSpeed(s32 *arg0, void *arg1, s32 
     v_s0 = buf0[0];
     func_002F7BC0(p_s1, arg3);
     func_00154370(v_s0, func_002F9158(*p_s1));
-    func_002F7B68(p_s1, 0x2);
+    HFloat__dtor(p_s1, 0x2);
     func_00151830(buf0, 0x2);
 }

@@ -13,8 +13,8 @@ extern "C" void func_00255088(void *h, s32 *val);
 extern "C" void func_002550B8(void *h, s32 flags);
 extern "C" void func_002556B0(void *h);
 extern "C" void func_00309378(void *h, s32 flags);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
@@ -51,11 +51,11 @@ extern "C" void mVirtualFace__virtual_70(void *arg0, s32 arg1, s32 arg2) {
         if (dst != (Value *)p0) {
             newVal = *p0;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }
@@ -67,11 +67,11 @@ extern "C" void mVirtualFace__virtual_70(void *arg0, s32 arg1, s32 arg2) {
         if (dst != (Value *)p0) {
             newVal = *p0;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = dst->p;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             dst->p = newVal;
         }

@@ -39,8 +39,8 @@ extern "C" void func_0015AD00(void *arg0, void *arg1) throw();
 extern "C" void func_0015C6B8(void *arg0, int arg1) throw();
 extern "C" void func_0015C710(void *arg0, void *arg1) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" void func_003285A8(void *p) throw();
-extern "C" void func_003285F8(void *p) throw();
+extern "C" void RefCounter__retain(void *p) throw();
+extern "C" void RefCounter__release(void *p) throw();
 extern "C" s32 func_00433C78(Obj *arg0, s32 arg1) throw();
 extern "C" s32 func_00433C98(const char *name) throw();
 extern "C" struct S00659988 *func_005C11A8(void) throw();
@@ -85,10 +85,10 @@ extern "C" void MCourseRecord__getMTUnit(void **arg0, void *arg1, s32 arg2, void
             if ((void *)arg0 != (void *)&h) {
                 void *p = h.p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }

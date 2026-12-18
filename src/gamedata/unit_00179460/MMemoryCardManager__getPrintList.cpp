@@ -1,5 +1,5 @@
-extern "C" void func_003285A8(void *obj);
-extern "C" void func_003285F8(void *obj);
+extern "C" void RefCounter__retain(void *obj);
+extern "C" void RefCounter__release(void *obj);
 
 struct Ref {
     void *p;
@@ -9,9 +9,9 @@ struct Ref {
         if (this != &o) {
             void *np = o.p;
             if (np)
-                func_003285A8(np);
+                RefCounter__retain(np);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = np;
         }
     }

@@ -20,8 +20,8 @@ int func_0030F648(void *);
 Obj *func_00322060(void *);
 void func_00323B60(void *,int);
 void func_00323D08(void *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 }
 static inline Obj *get(H *h) { return h->p; }
 static inline void invoke(Obj *p, void *out, T *tmp) {
@@ -29,7 +29,7 @@ static inline void invoke(Obj *p, void *out, T *tmp) {
  func_0030BB18(tmp); e->fn(p,out,tmp); func_00309378(tmp,2);
 }
 static inline void assign(H *a, H *b) {
- if(a != b) { Obj *p = b->p; if(p) func_003285A8(p); if(a->p) func_003285F8(a->p); a->p=p; }
+ if(a != b) { Obj *p = b->p; if(p) RefCounter__retain(p); if(a->p) RefCounter__release(a->p); a->p=p; }
 }
 extern "C" void *func_00321AE8(void *ret, void *arg1, void *arg2) {
  H h, h1, h2; T t3,t4,t5,t6,t7;

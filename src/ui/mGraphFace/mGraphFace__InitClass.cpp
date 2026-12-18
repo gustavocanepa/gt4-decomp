@@ -50,7 +50,7 @@ extern char D_0069B668[];
 extern char D_0069B670[];
 extern char D_0069B680[];
 extern char D_0069B688[];
-extern char D_008367A8[];
+extern char HSymbol__special_new_0029F998[];
 extern "C" void MGraphFace__script_new(void);
 extern "C" void MGraphFace__get_type(void);
 extern "C" void MGraphFace__get_line_width(void);
@@ -85,7 +85,7 @@ extern "C" void mGraphFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mColorFace__GetClassID());
-    func_00306780(cls, D_008367A8, MGraphFace__script_new);
+    func_00306780(cls, HSymbol__special_new_0029F998, MGraphFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069B668;

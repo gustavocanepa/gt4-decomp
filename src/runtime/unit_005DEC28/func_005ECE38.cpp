@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-stl */
 struct RefObject;
-extern "C" void func_003285A8(RefObject*),func_003285F8(RefObject*);
-struct Value{RefObject*p;Value(const Value&) __asm__("func_00309360");~Value() __asm__("func_00309378");Value&operator=(const Value&other){if(this!=&other){RefObject*next=other.p;if(next)func_003285A8(next);if(p)func_003285F8(p);p=next;}return *this;}};
+extern "C" void RefCounter__retain(RefObject*),RefCounter__release(RefObject*);
+struct Value{RefObject*p;Value(const Value&) __asm__("func_00309360");~Value() __asm__("func_00309378");Value&operator=(const Value&other){if(this!=&other){RefObject*next=other.p;if(next)RefCounter__retain(next);if(p)RefCounter__release(p);p=next;}return *this;}};
 struct Entry{short delta,index;int(*call)(void*,const Value*,const Value*);};
 struct CompareObject{Entry*table;};
 template<class A,class B,class R>struct BinaryFunction{typedef A first_argument_type;typedef B second_argument_type;typedef R result_type;};

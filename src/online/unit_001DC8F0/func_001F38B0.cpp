@@ -36,8 +36,8 @@ extern "C" void func_002EEEB0(Handle *, void *, Handle *);
 extern "C" void func_00309378(Handle *, int);
 extern "C" void func_002ED5C0(Handle *, int);
 extern "C" void func_002ED5A8(Handle *, Handle *);
-extern "C" void func_002FE278(Handle *, int);
-extern "C" void func_002FC870(Handle *, int);
+extern "C" void adhoc__boxInt(Handle *, int);
+extern "C" void HInt__dtor(Handle *, int);
 extern "C" Handle *func_00314B20(Handle *, String *);
 extern "C" void func_00312318(Handle *, int);
 
@@ -78,7 +78,7 @@ static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
     func_00309378(tmp, 2);
-    func_002FC870(v, 2);
+    HInt__dtor(v, 2);
 }
 
 #define FIELD(base, off) (*(s32 *)((char *)(base) + (off)))
@@ -102,17 +102,17 @@ extern "C" Handle func_001F38B0(void *ctx) return result {
         String name2;
         func_002EFBF0(&list);
         Handle *ptmp = &tmp;
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x180)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v2, FIELD(game, 0x17C)); add_int(p, &v2, ptmp); }
-        { void *p = get(&list); func_002FE278(&v3, FIELD(game, 0x188)); add_int(p, &v3, ptmp); }
-        { void *p = get(&list); func_002FE278(&v4, FIELD(game, 0x18C)); add_int(p, &v4, ptmp); }
-        { void *p = get(&list); func_002FE278(&v5, FIELD(game, 0x184)); add_int(p, &v5, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x180)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v2, FIELD(game, 0x17C)); add_int(p, &v2, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v3, FIELD(game, 0x188)); add_int(p, &v3, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v4, FIELD(game, 0x18C)); add_int(p, &v4, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v5, FIELD(game, 0x184)); add_int(p, &v5, ptmp); }
         { void *p = get(&list); construct(&name1, game + 0x55); add_str(p, &name1, &v6, ptmp); }
         { void *p = get(&list); construct(&name2, game + 0x15); add_str(p, &name2, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x190)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x194)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x198)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x19C)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x190)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x194)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x198)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x19C)); add_int(p, &v, ptmp); }
         func_002ED5A8(&result, &list);
         func_002ED5C0(&list, 2);
         return;
@@ -128,17 +128,17 @@ extern "C" Handle func_001F38B0(void *ctx) return result {
         String name2;
         func_002EFBF0(&list);
         Handle *ptmp = &tmp;
-        { void *p = get(&list); func_002FE278(&v2, FIELD(game, 0x15C)); add_int(p, &v2, ptmp); }
-        { void *p = get(&list); func_002FE278(&v3, FIELD(game, 0x160)); add_int(p, &v3, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x164)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x168)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x18)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v2, FIELD(game, 0x15C)); add_int(p, &v2, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v3, FIELD(game, 0x160)); add_int(p, &v3, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x164)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x168)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x18)); add_int(p, &v, ptmp); }
         { void *p = get(&list); construct(&name1, game + 0x5C); add_str(p, &name1, &v, ptmp); }
         { void *p = get(&list); construct(&name2, game + 0x1C); add_str(p, &name2, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x16C)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x170)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x174)); add_int(p, &v, ptmp); }
-        { void *p = get(&list); func_002FE278(&v, FIELD(game, 0x178)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x16C)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x170)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x174)); add_int(p, &v, ptmp); }
+        { void *p = get(&list); adhoc__boxInt(&v, FIELD(game, 0x178)); add_int(p, &v, ptmp); }
         func_002ED5A8(&result, &list);
         func_002ED5C0(&list, 2);
         return;

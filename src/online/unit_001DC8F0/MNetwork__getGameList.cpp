@@ -21,8 +21,8 @@ extern "C" void func_001DC650(void *, void *);
 extern "C" void func_001F4160(void *, void *, s32, s32);
 extern "C" void func_002ED5C0(void *, int);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 static inline s32 vcall58(VObj *o) {
     VEntryI *e = (VEntryI *)(o->vtbl + 0x58);
@@ -43,10 +43,10 @@ extern "C" void MNetwork__getGameList(void **arg0, void *arg1, s32 arg2, VObj **
     if ((void *)arg0 != (void *)pa) {
         void *p = pa->p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }
@@ -63,10 +63,10 @@ extern "C" void MNetwork__getGameList(void **arg0, void *arg1, s32 arg2, VObj **
     if ((void *)arg0 != (void *)pb) {
         void *p = pb->p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }

@@ -5,7 +5,7 @@ struct Rep { s32 len, cap, ref, sel; };
 extern "C" void func_001A7780(void *, void *);
 extern "C" void func_001A7728(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" s32 func_002FE250(s32);
 extern "C" void func_00312370(void *, void *);
 extern "C" void func_00312318(void *, s32);
@@ -35,6 +35,6 @@ extern "C" void MRunViewer__setEntryCarCode(void *self, void *arg1, s32 count, s
     }
     func_00427600(selected, value, (s32)result);
     func_00312318(pCode, 2);
-    func_002FC870(pEntry, 2);
+    HInt__dtor(pEntry, 2);
     func_001A7728(current, 2);
 }

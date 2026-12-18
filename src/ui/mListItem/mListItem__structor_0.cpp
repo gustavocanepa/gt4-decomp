@@ -80,8 +80,8 @@ struct mListItem : RefCounter {
     }
 };
 
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 /* plain pointer wrapper a counted reference is built from */
 struct ItemPtr {
@@ -98,8 +98,8 @@ struct ItemRef {
     ItemRef &operator=(const ItemRef &o) {
         if (this != &o) {
             mListItem *n = o.p;
-            if (n) func_003285A8(n);
-            if (p) func_003285F8(p);
+            if (n) RefCounter__retain(n);
+            if (p) RefCounter__release(p);
             p = n;
         }
         return *this;

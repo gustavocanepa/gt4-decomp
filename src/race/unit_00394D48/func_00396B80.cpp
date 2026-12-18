@@ -2,7 +2,7 @@
 struct Bound { char pad[8]; float size; };
 struct Obj { char pad[0x38]; Bound *bound; };
 extern "C" void func_00455598(void *,int,int);
-extern "C" void func_004A40B0(float,float);
+extern "C" void pglFog(float,float);
 extern "C" void RaceEntryCar__update(int);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
@@ -27,7 +27,7 @@ extern "C" void func_00396B80(void *self,Obj *obj,int n,float near,float far) {
     float mat[16];
     if(obj) {
         pglPushAttrib(0x40);
-        func_004A40B0(0.0f,1.0f);
+        pglFog(0.0f,1.0f);
         RaceEntryCar__update(1);
         func_004A53F8();
         func_004A7550(mat);

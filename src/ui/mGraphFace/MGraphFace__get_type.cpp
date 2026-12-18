@@ -46,8 +46,8 @@ extern "C" int func_0029EB10(int arg0);
 extern "C" int func_0029EB38(int arg0);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *r);
@@ -115,10 +115,10 @@ extern "C" void MGraphFace__get_type(void **arg0, void *arg1, s32 arg2, VObj **a
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }

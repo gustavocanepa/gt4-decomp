@@ -28,7 +28,7 @@ struct Info { char pad[0x120]; s32 f120; char pad2[0x2D0 - 0x124]; };
 extern "C" void func_0010AF40(int);
 extern "C" void func_0010B9C8(void *, int);
 extern "C" void RaceArcadeDemoInformation__structor_0(void *);
-extern "C" void RaceArcadeDemoInformation__structor_1(void *, s32);
+extern "C" void RaceArcadeDemoInformation__dtor(void *, s32);
 extern "C" void RaceArcadeDemo__structor_0(void *);
 extern "C" Ctl *func_003B7850(void *);
 extern "C" void func_003BB440(void *, int);
@@ -57,7 +57,7 @@ extern "C" s32 func_0010BA28(int arg0, int arg1, int arg2, int arg3) {
     r = *p == 6;
     if (d != 0) d->v0(3);
     if (c != 0) c->v0(3);
-    RaceArcadeDemoInformation__structor_1(&info, 2);
+    RaceArcadeDemoInformation__dtor(&info, 2);
     func_0044CB10();
     return r;
 }

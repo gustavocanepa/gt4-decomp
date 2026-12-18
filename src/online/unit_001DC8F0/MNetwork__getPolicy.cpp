@@ -33,10 +33,10 @@ extern char D_00695A18[];
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(s32, const char *, const char *);
 extern "C" void func_0023B1D8(void *, s32);
-extern "C" void func_002FE278(s32 *, s32);
-extern "C" void func_002FC870(s32 *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxInt(s32 *, s32);
+extern "C" void HInt__dtor(s32 *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -98,10 +98,10 @@ extern "C" void MNetwork__getPolicy(s32 *ret, void *ctx, s32 argc, Obj **args) {
         s32 newVal = *pv;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
     func_00312318(pv, 2);
@@ -118,10 +118,10 @@ struct Handle {
         s32 newVal = *(s32 *)(src); \
         s32 oldVal; \
         if (newVal != 0) \
-            func_003285A8(newVal); \
+            RefCounter__retain(newVal); \
         oldVal = *(ret); \
         if (oldVal != 0) \
-            func_003285F8(oldVal); \
+            RefCounter__release(oldVal); \
         *(ret) = newVal; } } while (0)
 
 extern "C" void MNetwork__showPolicy(s32 *ret, void *ctx, s32 argc, Obj **args) {
@@ -138,47 +138,47 @@ extern "C" void MNetwork__showPolicy(s32 *ret, void *ctx, s32 argc, Obj **args) 
         func_0023CA78(hp, c_str(pt), D_006959E0);
         str_release(pt);
         func_0023B1D8(&h, 2);
-        func_002FE278((s32 *)&h, 1);
+        adhoc__boxInt((s32 *)&h, 1);
         if ((void *)ret != (void *)&h) {
             s32 newVal = h.p;
             s32 oldVal;
             if (newVal != 0)
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             oldVal = *ret;
             if (oldVal != 0)
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             *ret = newVal;
         }
-        func_002FC870((s32 *)&h, 2);
+        HInt__dtor((s32 *)&h, 2);
     } else {
-        func_002FE278((s32 *)&h, 0);
+        adhoc__boxInt((s32 *)&h, 0);
         if ((void *)ret != (void *)&h) {
             s32 newVal = h.p;
             s32 oldVal;
             if (newVal != 0)
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             oldVal = *ret;
             if (oldVal != 0)
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             *ret = newVal;
         }
-        func_002FC870((s32 *)&h, 2);
+        HInt__dtor((s32 *)&h, 2);
     }
 }
 
 static inline void set_bool(s32 *ret, s32 *h, s32 b) {
-    func_002FE278(h, b);
+    adhoc__boxInt(h, b);
     if (ret != h) {
         s32 newVal = *h;
         s32 oldVal;
         if (newVal != 0)
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         oldVal = *ret;
         if (oldVal != 0)
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002FC870(h, 2);
+    HInt__dtor(h, 2);
 }
 
 extern "C" void MNetwork__setLobbyWorldFilter(s32 *ret, void *ctx, s32 argc, Obj **args) {

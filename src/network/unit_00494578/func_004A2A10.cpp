@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-nogcse */
 #include "spr.h"
 struct Scratch { char pad[7]; char mode; char pad8[0x2b8]; char alt; char flag; };
-extern "C" int func_004A2B58(float,float,float,float);
+extern "C" int pglPixelDomain(float,float,float,float);
 extern "C" int func_004A2A10(int type) {
     Scratch *s=(Scratch *)spr_base();
     int alt=s->alt;
@@ -23,5 +23,5 @@ extern "C" int func_004A2A10(int type) {
     case 9:
         y=mode==3 ? 0.0f : 0.5f; s->mode=0; s->flag=1; break;
     }
-    return func_004A2B58(x,y,1.0f,h);
+    return pglPixelDomain(x,y,1.0f,h);
 }

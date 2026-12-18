@@ -62,7 +62,7 @@ extern char D_00697428[];
 extern char D_00697438[];
 extern char D_00697448[];
 extern char D_00697458[];
-extern char D_0082A8D8[];
+extern char HSymbol__special_new_00208760[];
 extern "C" void MComposite__script_new(void);
 extern "C" void MComposite__get_first(void);
 extern "C" void MComposite__get_last(void);
@@ -109,7 +109,7 @@ extern "C" void mComposite__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_0082A8D8, MComposite__script_new);
+    func_00306780(cls, HSymbol__special_new_00208760, MComposite__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00697378;

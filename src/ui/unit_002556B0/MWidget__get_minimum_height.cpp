@@ -24,10 +24,10 @@ static inline f32 vcall_60(char *o) {
 extern "C" void func_00255110(void *arg0, void *arg1);
 extern "C" s32 func_0025BF60(s32 arg0);
 extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MWidget__get_minimum_height(s32 *arg0, void *arg1, s32 arg2, void **arg3) {
     s32 buf[4];
@@ -38,19 +38,19 @@ extern "C" void MWidget__get_minimum_height(s32 *arg0, void *arg1, s32 arg2, voi
     w = (W *)func_0025BF60(buf[0]);
     func_002550B8(buf, 2);
     if (arg2 == 0) {
-        func_002F9360(buf, w->f4);
+        adhoc__boxFloat(buf, w->f4);
         if (arg0 != buf) {
             newVal = buf[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(buf, 2);
+        HFloat__dtor(buf, 2);
     } else if (arg2 == 1) {
         w->f4 = vcall_60((char *)*arg3);
     }

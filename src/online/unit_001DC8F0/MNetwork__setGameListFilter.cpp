@@ -43,11 +43,11 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *arg0, int arg1);
 extern "C" void func_001DC650(void *arg0, void *arg1);
 extern "C" s32 func_001F4778(void *ctx, const char *kind_name, const char *type_name, int value);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, void *arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -103,17 +103,17 @@ extern "C" void MNetwork__setGameListFilter(void **arg0, void *arg1, s32 arg2, v
         str_release(&t);
         str_release(ps);
         func_001DC5F8(&h, 2);
-        func_002FE278(&h, (void *)res);
+        adhoc__boxInt(&h, (void *)res);
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(&h, 2);
+        HInt__dtor(&h, 2);
     }
 }

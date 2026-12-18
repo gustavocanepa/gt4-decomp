@@ -38,7 +38,7 @@ extern "C" void func_002ED5C0(void *, int);
 extern "C" int func_00322060(void *);
 extern "C" void func_00305DF8(int, void *, void *);
 extern "C" void func_002EA590(void *, int);
-extern char D_00840F68[], D_00840F58[], D_00840EB8[], D_0069E448[], D_0069E450[], D_0069E428[];
+extern char HSymbol__System_00322068[], HSymbol__LOAD_PATH_00322068[], HSymbol__OP_MUL_00322068[], D_0069E448[], D_0069E450[], D_0069E428[];
 static inline void stringify(Str *s, Obj *o) {
  SE *e = (SE *)(o->vt + 0x18);
  e->fn(s, (char *)o + e->delta);
@@ -66,10 +66,10 @@ extern "C" void mRequire__execute(void *unused, Owner *owner) {
   int n = 0;
   func_00306E80(&work);
   func_002EC370(&list, ctx[0]);
-  func_003069F8(list.get(), &work, D_00840F68);
+  func_003069F8(list.get(), &work, HSymbol__System_00322068);
   func_003041B8(&list, 2);
   func_002EFBF0(&list);
-  func_003069F8(work.get(), &list, D_00840F58);
+  func_003069F8(work.get(), &list, HSymbol__LOAD_PATH_00322068);
   func_005DB110(D_0069E448);
   int count = hArray__size((void *)list.get());
   for (; n < count;) {
@@ -85,7 +85,7 @@ extern "C" void mRequire__execute(void *unused, Owner *owner) {
   func_002ED5C0(&list, 2);
   func_003041B8(&work, 2);
  }
- func_00305DF8(func_00322060(owner), result, D_00840EB8);
+ func_00305DF8(func_00322060(owner), result, HSymbol__OP_MUL_00322068);
  func_003041B8(result, 2);
  func_002EA590(ctx, 2);
  release(&s);

@@ -5,7 +5,7 @@ extern char D_00618E40[];
 extern "C" void func_001FD370(void *, int, int);
 extern "C" void func_0022ACC8(void *, int);
 extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" int func_002FE250(void *);
 extern "C" void MMovieFace__initialize(void *unused, int count, char *args) {
@@ -19,8 +19,8 @@ extern "C" void MMovieFace__initialize(void *unused, int count, char *args) {
         int a = func_002FE250(buf0[0]);
         int b = func_002FE250(p[0]);
         func_001FD370(D_00618E40, a, b);
-        func_002FC870(p, 2);
-        func_002FC870(buf0, 2);
+        HInt__dtor(p, 2);
+        HInt__dtor(buf0, 2);
     } else if (count == 1) {
         func_0022AD20(buf0, args);
         Obj *o = (Obj *)buf0[0];

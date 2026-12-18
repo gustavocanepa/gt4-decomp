@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern "C" void func_002E4BD8(void *);
 extern "C" void func_00227180(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00227128(void *, s32);
 extern "C" void func_002E4B80(void *, s32);
 
@@ -37,10 +37,10 @@ extern "C" void MTextBoxFace__set_pipe(s32 *arg0, void *arg1, s32 arg2, char **a
         if ((char *)v_s1 != (char *)p_s2) {
             v_s0 = *p_s2;
             if (v_s0 != 0) {
-                func_003285A8(v_s0);
+                RefCounter__retain(v_s0);
             }
             if (*(s32 *)(char *)v_s1 != 0) {
-                func_003285F8(*(s32 *)(char *)v_s1);
+                RefCounter__release(*(s32 *)(char *)v_s1);
             }
             *(s32 *)(char *)v_s1 = v_s0;
         }

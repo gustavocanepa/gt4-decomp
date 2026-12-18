@@ -19,8 +19,8 @@ extern "C" s32 func_00227B70(s32, char *, s32);
 extern "C" void func_00312318(void *, s32);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
@@ -57,10 +57,10 @@ extern "C" void MPipe__get(s32 *arg0) {
     if (arg0 != ph) {
         s32 v = ph[0];
         if (v != 0) {
-            func_003285A8(v);
+            RefCounter__retain(v);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = v;
     }

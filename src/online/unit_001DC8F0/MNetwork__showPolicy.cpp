@@ -34,11 +34,11 @@ extern "C" void MNetwork__getPolicy(void);
 extern "C" void func_0023B1D8(void *, int);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(void *, const char *, const char *);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -78,30 +78,30 @@ extern "C" void MNetwork__showPolicy(void **arg0) {
         func_0023CA78(hp, c, D_006959E0);
         str_release(pt);
         func_0023B1D8(&sp0, 2);
-        func_002FE278(&sp0, 1);
+        adhoc__boxInt(&sp0, 1);
         if ((void *)arg0 != (void *)&sp0) {
             void *p = sp0.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(&sp0, 2);
+        HInt__dtor(&sp0, 2);
     } else {
-        func_002FE278(&sp0, 0);
+        adhoc__boxInt(&sp0, 0);
         if ((void *)arg0 != (void *)&sp0) {
             void *p = sp0.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(&sp0, 2);
+        HInt__dtor(&sp0, 2);
     }
 }

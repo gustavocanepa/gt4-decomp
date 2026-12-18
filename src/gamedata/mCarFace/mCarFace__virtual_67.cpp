@@ -42,8 +42,8 @@ extern "C" void mTextFace__virtual_67(void *arg0);
 extern "C" void func_0026A118(void *arg0, int arg1);
 extern "C" void func_0026A990(void *ret, s32 obj, Str *key, int cached, int a, int b);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline void assign(s32 *dst, Handle *src) {
@@ -51,11 +51,11 @@ static inline void assign(s32 *dst, Handle *src) {
         s32 newVal = src->p;
         s32 oldVal;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *dst = newVal;
     }

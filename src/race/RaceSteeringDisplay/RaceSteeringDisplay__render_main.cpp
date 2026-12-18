@@ -7,8 +7,8 @@ extern "C" {
 void *func_003A1E10(const char *);
 void func_003AEF18(Texture *,float,float,unsigned,unsigned);
 int func_003AFD78(int,int,int);
-void func_004A2808(int,float);
-void func_004A2B10(float,float);
+void pglBlendFunc(int,float);
+void pglPixelCenter(float,float);
 void func_004A2C58(int,int,float);
 void func_004A53F8();
 void func_004A5400();
@@ -26,7 +26,7 @@ extern "C" void RaceSteeringDisplay__render_main(Obj *o) {
  int i=0;
  func_004A53F8();
  func_004A7844(func_003AFD78(o->x,0,o->xf),o->y,0.0f);
- func_004A2808(0x44,1.0f);
+ pglBlendFunc(0x44,1.0f);
  func_004AA1D8(1.0f,1.0f,1.0f,o->alpha*0.4375f);
  func_004A53F8();
  short h=o->h;
@@ -43,7 +43,7 @@ extern "C" void RaceSteeringDisplay__render_main(Obj *o) {
   func_003AEF18(o->tex,0.0f,-85.0f,2,0);
   func_004A79D8(step);
  } while(i<4);
- func_004A2B10(0.5f,0.5f);
+ pglPixelCenter(0.5f,0.5f);
  func_004A5400();
  func_004A5400();
 }

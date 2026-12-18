@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern "C" void func_002FA0B8(s32 *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" void func_002F9B38(s32 *arg0, s32 arg1);
 
 extern "C" void hFunctionValue__virtual_08(s32 arg1, s32 *arg0) {
@@ -13,11 +13,11 @@ extern "C" void hFunctionValue__virtual_08(s32 arg1, s32 *arg0) {
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {
-            func_003285A8(s0);
+            RefCounter__retain(s0);
         }
         temp_v0 = *arg0;
         if (temp_v0 != 0) {
-            func_003285F8(temp_v0);
+            RefCounter__release(temp_v0);
         }
         *arg0 = s0;
     }

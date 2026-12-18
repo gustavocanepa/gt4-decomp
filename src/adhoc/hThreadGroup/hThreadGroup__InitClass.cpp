@@ -41,7 +41,7 @@ extern char D_0069E7E0[];
 extern char D_0069E7F0[];
 extern char D_0069E800[];
 extern char D_0069E808[];
-extern char D_008411E0[];
+extern char HSymbol__special_new_003233F0[];
 extern "C" void ThreadGroup__script_new(void);
 extern "C" void ThreadGroup__getCurrent(void);
 extern "C" void ThreadGroup__append(void);
@@ -77,7 +77,7 @@ extern "C" void hThreadGroup__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_008411E0, ThreadGroup__script_new);
+    func_00306780(arg0, HSymbol__special_new_003233F0, ThreadGroup__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069E7F0;

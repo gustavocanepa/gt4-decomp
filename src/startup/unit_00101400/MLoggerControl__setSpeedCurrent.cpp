@@ -19,7 +19,7 @@ struct S00659988 {
 extern "C" void func_00123838(void *);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_001237E0(void *, s32);
 
 struct MLoggerControl__setSpeedCurrent_v_s1 {
@@ -41,7 +41,7 @@ extern "C" void MLoggerControl__setSpeedCurrent(s32 *arg0, void *arg1, s32 arg2,
         p_s0 = buf1;
         func_002FC8C8(p_s0, arg3);
         v_s1 = func_002FE250(*p_s0);
-        func_002FC870(p_s0, 0x2);
+        HInt__dtor(p_s0, 0x2);
         v_s1 = (v_s1 << 2);
         v_s1 = (v_s1 + buf0[0]);
         ((struct MLoggerControl__setSpeedCurrent_v_s1 *)v_s1)->unk9C = ((struct MLoggerControl__setSpeedCurrent_arg3 *)arg3)->unk4;

@@ -9,8 +9,8 @@ extern "C" void *func_00208F70(void *, s32) throw();
 extern "C" void func_00312318(void *, s32);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 extern "C" S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);
 
@@ -31,10 +31,10 @@ extern "C" void MDomNode__get_value(s32 *dst, s32 a1) {
     if (dst != fr.h) {
         s32 n = fr.h[0];
         if (n != 0)
-            func_003285A8((RefCounter *)n);
+            RefCounter__retain((RefCounter *)n);
         s32 old = *dst;
         if (old != 0)
-            func_003285F8((RefCounter *)old);
+            RefCounter__release((RefCounter *)old);
         *dst = n;
     }
     func_00312318(fr.h, 2);

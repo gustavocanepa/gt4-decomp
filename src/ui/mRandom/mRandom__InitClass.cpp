@@ -45,8 +45,8 @@ extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 extern char D_0069C870[];
 extern char D_0069C878[];
 extern char D_0069C888[];
-extern char D_00839C30[];
-extern char D_00839C28[];
+extern char HSymbol__special_new_002CBF08[];
+extern char HSymbol__special_init_002CBF08[];
 extern "C" void MRandom__script_new(void);
 extern "C" void MRandom__script_init(void);
 extern "C" void MRandom__GetValue(void);
@@ -84,8 +84,8 @@ extern "C" void mRandom__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00839C30, MRandom__script_new);
-    func_002F36E0(arg0, D_00839C28, MRandom__script_init);
+    func_00306780(arg0, HSymbol__special_new_002CBF08, MRandom__script_new);
+    func_002F36E0(arg0, HSymbol__special_init_002CBF08, MRandom__script_init);
     {
         Str *ps = &s;
         const char *src = D_0069C878;

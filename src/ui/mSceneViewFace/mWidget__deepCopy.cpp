@@ -19,8 +19,8 @@ extern "C" void *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
 extern "C" Info *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
 extern "C" int func_003284E8(void *);
-extern "C" void func_00328660(void *);
-extern "C" void func_003286B8(void *);
+extern "C" void RefCounter__retainWeak(void *);
+extern "C" void RefCounter__releaseWeak(void *);
 extern "C" Ext *func_00254FD0() throw();
 extern char mWidget__tf[],hObject__tf[];
 extern Rep D_00659FA8;
@@ -30,7 +30,7 @@ static inline void assign(Str *d,const Str *s) { if(s!=d) { release(d); d->p=ret
 static inline void vec(V4 *d,const V4 *s) { if(d!=s) { d->x=s->x; d->y=s->y; d->z=s->z; d->w=s->w; } }
 static inline void vec2(V2 *d,float x,float y) { d->x=x; d->y=y; }
 static inline void construct(Str *d,const char *name) { d->p=retain(&D_00659FA8); func_005C2630(d,0,-1,name,func_0057F260(name)); }
-static inline void handle(void **d,void **s) { int empty=0; if(!*s || !func_003284E8(*s)) empty=1; void *p=0; if(!empty) p=*s; if(p) func_00328660(p); if(*d) func_003286B8(*d); *d=p; }
+static inline void handle(void **d,void **s) { int empty=0; if(!*s || !func_003284E8(*s)) empty=1; void *p=0; if(!empty) p=*s; if(p) RefCounter__retainWeak(p); if(*d) RefCounter__releaseWeak(*d); *d=p; }
 extern "C" void mWidget__deepCopy(Obj *self,Obj *src) {
     Obj *copy=0;
     hObject__deepCopy(self,src);

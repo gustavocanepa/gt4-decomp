@@ -20,8 +20,8 @@ extern "C" f32 func_00344798(void *, f32);
 extern "C" f32 func_003447F8(void *, f32);
 extern "C" f32 func_00344828(void *, f32);
 extern "C" float func_0036EAD8(float) throw();
-extern "C" void func_004A0690(void);
-extern "C" void func_004A06F0(void);
+extern "C" void pglLock(void);
+extern "C" void pglUnlock(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
@@ -33,7 +33,7 @@ extern "C" void func_004A79B0(float);
 extern "C" s32 func_0037CCA8(Obj *o) {
     void *t = o->m180->unk18;
     o->m184 = func_0036EAD8(o->m184 + 0.5f);
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     func_004A7844(0.0f, 0.0f, -D_006211FC);
@@ -44,7 +44,7 @@ extern "C" s32 func_0037CCA8(Obj *o) {
     func_004A7844(a, b, -func_00344828(t, 0.0f));
     func_004A7550((char *)o + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     o->m8 = D_006211FC;
     o->mC = D_006211F4;
     return 1;

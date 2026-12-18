@@ -56,7 +56,7 @@ extern "C" void func_00333560(void *, void *, s32, s32, s32, s32, f32, s32);
 extern "C" s32 func_00333A00(void *, s32);
 extern "C" void func_003355F0(void *);
 extern "C" void func_003C7D60(void *, s32);
-extern "C" void func_004A2980(s32);
+extern "C" void pglColorMask1ui(s32);
 extern "C" void func_004A3078(s32);
 extern "C" void func_004A3230(s32);
 
@@ -65,7 +65,7 @@ extern "C" void func_001C89F0(Self *job) {
         if (job->f218 == 0) {
             func_00106A68(&D_006184D0, 2, 0x100, 0x180);
             func_004A3078(0);
-            func_004A2980(-1);
+            pglColorMask1ui(-1);
             Tbl *displayTable = &D_006184D0.t;
             func_001056A0(&displayTable->items[displayTable->cur]);
             func_004A3230(1);

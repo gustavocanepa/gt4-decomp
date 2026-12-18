@@ -25,8 +25,8 @@
 /* Existing game helpers: copy/destroy a handle, then retain/release an object. */
 extern "C" void func_0013BD50(void *, const void *);
 extern "C" void func_0013BD68(void *, int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 struct RefCountedHandle_005C8950 {
     void *object;
@@ -38,8 +38,8 @@ struct RefCountedHandle_005C8950 {
         if (this != &other) {
             /* Retain first: distinct handles may refer to the same object. */
             void *incomingObject = other.object;
-            if (incomingObject) func_003285A8(incomingObject);
-            if (object) func_003285F8(object);
+            if (incomingObject) RefCounter__retain(incomingObject);
+            if (object) RefCounter__release(object);
             object = incomingObject;
         }
         return *this;

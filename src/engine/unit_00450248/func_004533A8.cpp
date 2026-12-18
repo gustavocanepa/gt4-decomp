@@ -29,7 +29,7 @@ extern "C" void func_004A1638(s32 a);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7844(f32 a, f32 b, f32 c);
-extern "C" void func_004A7900(f32 a, f32 b, f32 c);
+extern "C" void pglObjectScale(f32 a, f32 b, f32 c);
 extern "C" void func_004AB040(s32 a);
 extern "C" void func_004533A8(Obj *arg0) {
     Sub *m = arg0->f0;
@@ -50,7 +50,7 @@ extern "C" void func_004533A8(Obj *arg0) {
             f32 f20 = s0->fDC * 0.5f;
             Vec *vp = &s0->v;
             func_004A7844(vp->x, vp->y, vp->z);
-            func_004A7900(f20, f20, f20);
+            pglObjectScale(f20, f20, f20);
             func_004A1638(0xE);
             func_004A1638(0x13);
             ModelSet2__render(s1, 0);

@@ -11,8 +11,8 @@ extern "C" void func_0025A7E0(void *,void *);
 extern "C" void func_0026A118(void *,int);
 extern "C" void func_0026A990(void *,void *,void *,int,int,int);
 extern "C" void mImageFace__virtual_67(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline int vc58(VObj *o) {
     VEntry *e=(VEntry *)(o->vt+0x58);
     return e->fn((char *)o+e->delta);
@@ -20,8 +20,8 @@ static inline int vc58(VObj *o) {
 static inline void assign(Handle *d, Holder *s) {
     if((void *)d != (void *)s) {
         VObj *v=(VObj *)s->p;
-        if(v) func_003285A8(v);
-        if(d->p) func_003285F8(d->p);
+        if(v) RefCounter__retain(v);
+        if(d->p) RefCounter__release(d->p);
         d->p=v;
     }
 }

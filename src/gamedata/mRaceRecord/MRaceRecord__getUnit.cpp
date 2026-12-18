@@ -40,8 +40,8 @@ extern "C" void func_001A5CC8(void *arg0, int arg1) throw();
 extern "C" void func_001A5D20(void *arg0, void *arg1) throw();
 extern "C" s32 func_001A6E28(void *arg0, const char *name) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" void func_003285A8(void *p) throw();
-extern "C" void func_003285F8(void *p) throw();
+extern "C" void RefCounter__retain(void *p) throw();
+extern "C" void RefCounter__release(void *p) throw();
 extern "C" struct S00659988 *func_005C11A8(void) throw();
 
 static inline void str_release(Str *s) {
@@ -84,10 +84,10 @@ extern "C" void MRaceRecord__getUnit(void **arg0, void *arg1, s32 arg2, void **a
             if ((void *)arg0 != (void *)&h) {
                 void *p = h.p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*arg0 != 0) {
-                    func_003285F8(*arg0);
+                    RefCounter__release(*arg0);
                 }
                 *arg0 = p;
             }

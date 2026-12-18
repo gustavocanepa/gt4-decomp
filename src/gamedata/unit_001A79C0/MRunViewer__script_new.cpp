@@ -6,8 +6,8 @@ extern s32 D_00622D50;
 
 extern "C" void func_001A7728(void *arg0, int arg1);
 extern "C" void func_001A79C0(void *arg0, void *arg1);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void MRunViewer__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -18,11 +18,11 @@ extern "C" void MRunViewer__script_new(s32 *result) {
         if (result != temporaryHandle) {
             s32 newObject = temporaryHandle[0];
             if (newObject != 0) {
-                func_003285A8((RefCounter *)newObject);
+                RefCounter__retain((RefCounter *)newObject);
             }
             s32 oldObject = *result;
             if (oldObject != 0) {
-                func_003285F8((RefCounter *)oldObject);
+                RefCounter__release((RefCounter *)oldObject);
             }
             *result = newObject;
         }

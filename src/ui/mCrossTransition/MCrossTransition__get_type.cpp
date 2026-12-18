@@ -13,8 +13,8 @@ extern "C" void func_00289700(void *, void *) throw();
 extern "C" void func_002896A8(void *, int) throw();
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" int func_0057F260(const char *) throw();
 extern "C" char *func_005C2560(Rep *);
@@ -63,9 +63,9 @@ extern "C" void MCrossTransition__get_type(s32 *arg0, void *arg1, s32 arg2, VObj
         func_00314B20(ph, ps);
         if ((void *)arg0 != (void *)ph) {
             s32 newVal = (s32)ph->p;
-            if (newVal) func_003285A8(newVal);
+            if (newVal) RefCounter__retain(newVal);
             s32 oldVal = *arg0;
-            if (oldVal) func_003285F8(oldVal);
+            if (oldVal) RefCounter__release(oldVal);
             *arg0 = newVal;
         }
         func_00312318(ph, 2);

@@ -23,8 +23,8 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *,u32,u32,const char *,u32);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_00312318(void *,int);
 extern "C" Type *func_005C11A8();
 extern "C" void func_00326798(void *,int,int,const char *);
@@ -61,7 +61,7 @@ extern "C" void MGarage__pushRidingCar(void **out,void *arg1,int argc,void **arg
  s->p=d;
  func_005C2630(s,0,-1,text,func_0057F260(text));
  func_00314B20(sp.h,s);
- if(out!=sp.h) { void *v=sp.h[0]; if(v) func_003285A8(v); void *old=*out; if(old) func_003285F8(old); *out=v; }
+ if(out!=sp.h) { void *v=sp.h[0]; if(v) RefCounter__retain(v); void *old=*out; if(old) RefCounter__release(old); *out=v; }
  func_00312318(sp.h,2);
  release(s);
 }

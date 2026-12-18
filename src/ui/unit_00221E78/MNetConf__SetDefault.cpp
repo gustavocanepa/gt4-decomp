@@ -1,6 +1,6 @@
 /* Script native for MNetConf.SetDefault (inferred from the symbol name): takes two string arguments and forwards them to a virtual method.
  * The context handle (func_00221B28) wraps an object; its vtable slot 0x338 is called with (this adjusted by delta, firstText, secondText),
- * where both texts come from vtable slot 0x18 of args[0] and args[1]. The call result is boxed by func_002FE278 and stored into ret with
+ * where both texts come from vtable slot 0x18 of args[0] and args[1]. The call result is boxed by adhoc__boxInt and stored into ret with
  * retain-new / release-old; both strings and the context handle are then destroyed. What the slot 0x338 method does is unknown. */
 #include "types.h"
 
@@ -31,11 +31,11 @@ struct VEntry_338 { s16 delta; s16 index; void *(*fn)(void *, void *, void *); }
 
 extern "C" void func_00221B28(void *, void *);
 extern "C" void func_00221AD0(void *, s32);
-extern "C" void func_002FC870(void *, s32);
-extern "C" void func_002FE278(void *, void *);
+extern "C" void HInt__dtor(void *, s32);
+extern "C" void adhoc__boxInt(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" struct S00659988 * func_005C11A8(void);
 
 static inline void str_release(Str *s) {
@@ -75,19 +75,19 @@ extern "C" void MNetConf__SetDefault(s32 *ret, void *ctx, s32 argc, char **args)
     secondArg = *(char **)((char *)args + 4);
     vcall_18_ret((char *)&secondTextStr, secondArg);
     callResult = e->fn(target, firstText, &secondTextStr);
-    func_002FE278(resultHandle, callResult);
+    adhoc__boxInt(resultHandle, callResult);
     if (ret != resultHandle) {
         newVal = resultHandle[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *ret;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *ret = newVal;
     }
-    func_002FC870(resultHandle, 0x2);
+    HInt__dtor(resultHandle, 0x2);
     str_release(&secondTextStr);
     str_release(firstText);
     func_00221AD0(ctxHandle, 0x2);

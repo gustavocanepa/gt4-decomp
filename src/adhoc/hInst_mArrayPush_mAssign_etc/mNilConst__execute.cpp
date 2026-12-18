@@ -14,8 +14,8 @@ struct Owner {
 
 extern "C" void func_0030BB18(void *a0);
 extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void mNilConst__execute(void *arg0, Owner *arg1) {
     s32 buf[4];
@@ -28,11 +28,11 @@ extern "C" void mNilConst__execute(void *arg0, Owner *arg1) {
     if (s1 != buf) {
         s32 v = buf[0];
         if (v != 0) {
-            func_003285A8(v);
+            RefCounter__retain(v);
         }
         s32 old = *s1;
         if (old != 0) {
-            func_003285F8(old);
+            RefCounter__release(old);
         }
         *s1 = v;
     }

@@ -1,6 +1,6 @@
 struct Res;
-extern "C" void func_003285A8(Res *r); /* add a reference */
-extern "C" void func_003285F8(Res *r); /* drop a reference */
+extern "C" void RefCounter__retain(Res *r); /* add a reference */
+extern "C" void RefCounter__release(Res *r); /* drop a reference */
 
 /* A reference-counting pointer, named after its destructor (func_00302A80) so that
    _$_13func_00302A80 resolves. */
@@ -13,9 +13,9 @@ struct func_00302A80 {
         if (this != &o) {
             Res *np = o.p;
             if (np)
-                func_003285A8(np);
+                RefCounter__retain(np);
             if (p)
-                func_003285F8(p);
+                RefCounter__release(p);
             p = np;
         }
         return *this;

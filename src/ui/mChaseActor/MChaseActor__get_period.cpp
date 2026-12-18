@@ -15,10 +15,10 @@ extern "C" void func_002836B0(void *arg0, int arg1);
 extern "C" void func_00283708(void *arg0, void *arg1);
 extern "C" f32 func_00284218(s32 arg0);
 extern "C" void func_00284240(s32 arg0, f32 v);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, float fparg0);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void MChaseActor__get_period(s32 *arg0, void *arg1, s32 arg2, VObj **arg3) {
     s32 buf0[4];
@@ -38,19 +38,19 @@ extern "C" void MChaseActor__get_period(s32 *arg0, void *arg1, s32 arg2, VObj **
         s32 newVal;
         s32 oldVal;
         func_00283708(p1, arg1);
-        func_002F9360(buf0, func_00284218(*p1));
+        adhoc__boxFloat(buf0, func_00284218(*p1));
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(buf0, 2);
         func_002836B0(p1, 2);
     }
 }

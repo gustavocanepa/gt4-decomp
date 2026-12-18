@@ -18,14 +18,14 @@ extern "C" void func_00194CE0(Color *,float) throw();
 extern "C" float func_0036FD98(void *);
 extern "C" void func_003C66F0(Scene *,int,float,float,float,float);
 extern "C" void ModelSet2__render(void *,void *);
-extern "C" void func_0049FD50(int,void *,int,int,int,int);
+extern "C" void pgluTriangleStrip3fv(int,void *,int,int,int,int);
 extern "C" void func_004A1638(int);
 extern "C" void pglFrontFace(int);
-extern "C" void func_004A2808(int,float);
-extern "C" void func_004A2980(int);
-extern "C" void func_004A29A8(int);
+extern "C" void pglBlendFunc(int,float);
+extern "C" void pglColorMask1ui(int);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004A3078(int);
-extern "C" void func_004A3088(float);
+extern "C" void pglClearDepth(float);
 extern "C" void func_004A3230(int);
 extern "C" void RaceEntryCar__update(int);
 extern "C" Vec *func_004A5B70(int);
@@ -44,10 +44,10 @@ static inline void call(Target *t,int slot) {
  ((void (*)(void *))e->fn)((char *)t+e->delta);
 }
 extern "C" void func_00194DB0(Owner *self,Face *face) {
- func_004A2980(-1);
- func_004A29A8(1);
+ pglColorMask1ui(-1);
+ pglDepthMask(1);
  func_004A3078(0);
- func_004A3088(1.0f);
+ pglClearDepth(1.0f);
  func_004A3230(3);
  pglFrontFace(0);
  Scene *scene=face->next->next->next->scene;
@@ -61,7 +61,7 @@ extern "C" void func_00194DB0(Owner *self,Face *face) {
   call(t,0x210);
   RaceEntryCar__update(0);func_004A7454();call(t,0x218);
   ModelSet2__render(model,0);
-  func_004AB040(15);func_004AB040(4);func_004AB040(2);func_004A1638(6);func_004A2808(0x44,1.0f);
+  func_004AB040(15);func_004AB040(4);func_004AB040(2);func_004A1638(6);pglBlendFunc(0x44,1.0f);
   for (;i<scene->count;i++) {
    Item *item=scene->items+i;
    int id=item->id;
@@ -100,7 +100,7 @@ extern "C" void func_00194DB0(Owner *self,Face *face) {
    v[2].y=0;v[2].x=x+length*c;
    v[2].z=z+length*func_0057D2B8(b);
    func_004AA168(0x23ffffff);
-   func_0049FD50(3,v,0,0,0,0);
+   pgluTriangleStrip3fv(3,v,0,0,0,0);
    if (I(camera,0xBC)) {
     float angles[2]; Vec points[2];
     angles[0]=(F(camera,0xC4)-90.0f)*0x1.921fb4p+1f/180.0f;

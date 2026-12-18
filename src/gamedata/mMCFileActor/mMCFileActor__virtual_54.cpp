@@ -15,7 +15,7 @@ extern Buffers D_0061850C;
 extern "C" {
 void func_004A5400(void);
 void func_004A1638(int);
-void func_004A2808(int, float);
+void pglBlendFunc(int, float);
 void func_004AA1D8(float, float, float, float);
 float mWidget__getWindowX(Widget *);
 float mWidget__getWindowY(Widget *);
@@ -39,7 +39,7 @@ extern "C" void mMCFileActor__virtual_54(Actor *self) {
     func_004A5400();
     float alpha = opacity(self->root);
     func_004A1638(6);
-    func_004A2808(0x64, alpha);
+    pglBlendFunc(0x64, alpha);
     func_004AA1D8(one, one, one, one);
     float x = func_00173708(mWidget__getWindowX(item));
     float y = func_00173710(mWidget__getWindowY(item));
@@ -55,5 +55,5 @@ extern "C" void mMCFileActor__virtual_54(Actor *self) {
     func_004A6668(x, y, x + w, y + h, x, y, x + w, y + h);
     func_004A2A10(D_0061850C.buf[D_0061850C.current].id);
     func_001055C0(&self->texture);
-    func_004A2808(0x44, one);
+    pglBlendFunc(0x44, one);
 }

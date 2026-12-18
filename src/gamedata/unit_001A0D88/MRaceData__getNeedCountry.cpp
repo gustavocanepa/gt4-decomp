@@ -13,8 +13,8 @@ extern "C" void *func_002EEEB0(void *,void *,void *);
 extern "C" void func_00309378(void *,int);
 extern "C" void func_00312318(void *,int);
 extern "C" void func_00314B20(void *,void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
@@ -286,7 +286,7 @@ extern "C" void MRaceData__getNeedCountry(Handle *ret,void *arg) {
  }
  break;
  }
- if(ret!=list) { void *p=list->p; if(p)func_003285A8(p); if(ret->p)func_003285F8(ret->p); ret->p=p; }
+ if(ret!=list) { void *p=list->p; if(p)RefCounter__retain(p); if(ret->p)RefCounter__release(ret->p); ret->p=p; }
  func_002ED5C0(list,2);
  func_001A0AF8(&f.data.h,2);
 }

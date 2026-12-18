@@ -21,10 +21,10 @@ static inline s32 toInt(OperandHandle *a) {
     return e->fn((char *)obj + e->delta);
 }
 
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, s32 arg1) throw();
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, s32 arg1) throw();
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void hInt__op_oror(hInt *self, s32 *result, s32 *left, s32 argc, OperandHandle *argv) {
     s32 boxedResult[4];
@@ -32,17 +32,17 @@ extern "C" void hInt__op_oror(hInt *self, s32 *result, s32 *left, s32 argc, Oper
     if (self->value != 0 || toInt(argv)) {
         v = 1;
     }
-    func_002FE278(boxedResult, v);
+    adhoc__boxInt(boxedResult, v);
     if (result != boxedResult) {
         v = boxedResult[0];
         if (v != 0) {
-            func_003285A8((RefCounter *)v);
+            RefCounter__retain((RefCounter *)v);
         }
         s32 old = *result;
         if (old != 0) {
-            func_003285F8((RefCounter *)old);
+            RefCounter__release((RefCounter *)old);
         }
         *result = v;
     }
-    func_002FC870(boxedResult, 2);
+    HInt__dtor(boxedResult, 2);
 }

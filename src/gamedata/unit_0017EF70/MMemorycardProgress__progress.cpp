@@ -3,12 +3,12 @@
 extern f32 D_00618A38;
 extern f32 D_00618A3C;
 
-extern "C" void func_002F7B68(void *arg0, int arg1);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void func_002F7BC0(void *arg0, void *arg1);
 extern "C" f32 func_002F9158(void *arg0);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
 
 extern "C" void MMemorycardProgress__progress(s32 *arg0, s32 arg1, s32 arg2) {
     s32 buf0[4];
@@ -30,19 +30,19 @@ extern "C" void MMemorycardProgress__progress(s32 *arg0, s32 arg1, s32 arg2) {
         p_s2 = buf1;
         nxt = cur + ((*pb - cur) * r);
         *pg = nxt;
-        func_002F9360(p_s2, nxt);
+        adhoc__boxFloat(p_s2, nxt);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002F7B68(p_s2, 2);
-        func_002F7B68(buf0, 2);
+        HFloat__dtor(p_s2, 2);
+        HFloat__dtor(buf0, 2);
     }
 }

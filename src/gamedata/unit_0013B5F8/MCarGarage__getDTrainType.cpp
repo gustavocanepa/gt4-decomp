@@ -13,8 +13,8 @@ s32 func_00145EF0(void *);
 void func_00312318(void *, int);
 void func_00314B20(void *, void *);
 void func_00326798(void *, s32, s32, const char *);
-void func_003285A8(void *);
-void func_003285F8(void *);
+void RefCounter__retain(void *);
+void RefCounter__release(void *);
 s32 func_0057F260(const char *) throw();
 struct S00659988 *func_005C11A8(void);
 char *func_005C2560(void *);
@@ -41,8 +41,8 @@ void MCarGarage__getDTrainType(void **arg0, void *arg1) {
     func_00314B20(h, ps);
     if (arg0 != h) {
         void *p = h[0];
-        if (p != 0) func_003285A8(p);
-        if (*arg0 != 0) func_003285F8(*arg0);
+        if (p != 0) RefCounter__retain(p);
+        if (*arg0 != 0) RefCounter__release(*arg0);
         *arg0 = p;
     }
     func_00312318(h, 2);

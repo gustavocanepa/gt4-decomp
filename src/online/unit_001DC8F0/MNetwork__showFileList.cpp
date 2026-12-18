@@ -45,11 +45,11 @@ extern "C" void func_002ED5C0(void *, int);
 extern "C" void func_002ED618(void *, void *);
 extern "C" s32 hArray__size(void *);
 extern "C" VObj **HArray__operator_index(void *, s32);
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" int func_0057DA20(void *, const char *, ...);
 extern "C" struct S00659988 *func_005C11A8(void);
 
@@ -85,18 +85,18 @@ extern "C" void MNetwork__showFileList(void **arg0) {
     Str s;
     MNetwork__fileList(arg0);
     if (*arg0 == 0) {
-        func_002FE278(&sp0, 0);
+        adhoc__boxInt(&sp0, 0);
         if ((void *)arg0 != (void *)&sp0) {
             void *p = sp0.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(&sp0, 2);
+        HInt__dtor(&sp0, 2);
         return;
     }
     func_002ED618(&sp0, arg0);
@@ -121,17 +121,17 @@ extern "C" void MNetwork__showFileList(void **arg0) {
             func_002ED5C0(&h, 2);
         } while (i < n);
     }
-    func_002FE278(&h, 1);
+    adhoc__boxInt(&h, 1);
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
         if (p != 0) {
-            func_003285A8(p);
+            RefCounter__retain(p);
         }
         if (*arg0 != 0) {
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         }
         *arg0 = p;
     }
-    func_002FC870(&h, 2);
+    HInt__dtor(&h, 2);
     func_002ED5C0(&sp0, 2);
 }

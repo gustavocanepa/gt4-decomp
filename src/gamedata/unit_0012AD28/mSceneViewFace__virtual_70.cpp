@@ -25,7 +25,7 @@ extern "C" void func_001056A0(View *);
 extern "C" int func_00105818(View *);
 extern "C" void func_004AB040(int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int,float);
+extern "C" void pglBlendFunc(int,float);
 extern "C" void func_004AA1D8(float,float,float,float);
 extern "C" void func_004A6140(int,int,int,int);
 static inline void call(Root *r,Ent *e) { ((void (*)(void *))e->fn)((char *)r+e->delta); }
@@ -68,7 +68,7 @@ extern "C" void mSceneViewFace__virtual_70(Obj *self, void *arg, int enabled) {
             func_004AB040(2);
             func_004AB040(8);
             func_004A1638(6);
-            func_004A2808(0x44,1.0f);
+            pglBlendFunc(0x44,1.0f);
             func_004AA1D8(0.0f,0.0f,0.0f,self->b8);
             int c = v->c;
             func_004A6140(0,0,c,func_00105818(v));

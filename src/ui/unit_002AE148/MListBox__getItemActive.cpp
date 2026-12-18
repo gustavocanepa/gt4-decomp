@@ -19,10 +19,10 @@ struct VObj {
 extern "C" void func_002AE968(void *arg0, int arg1);
 extern "C" void func_002AE9C0(void *arg0, void *arg1);
 extern "C" s32 mListBox__getItemActive(void *a, s32 b);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, bool arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, bool arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 static inline s32 vcall(VObj *o) {
     VEntry *e = &o->vtbl[11];
@@ -40,18 +40,18 @@ extern "C" void MListBox__getItemActive(void **arg0, void *arg1, s32 arg2, VObj 
         op = o.p;
         b = mListBox__getItemActive(op, vcall(*arg3)) != 0;
         ph = &h;
-        func_002FE278(ph, b);
+        adhoc__boxInt(ph, b);
         if ((void *)arg0 != (void *)ph) {
             void *p = ph->p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(ph, 2);
+        HInt__dtor(ph, 2);
         func_002AE968(&o, 2);
     }
 }

@@ -16,26 +16,26 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void hNil__op_eq(s32 *arg0, void *arg1, s32 arg2, char **arg3, s32 *arg4) {
     s32 buf0[4];
     s32 newVal;
     s32 oldVal;
-    func_002FE278(buf0, ((unsigned)(*(s32 *)(char *)arg2 ^ *(s32 *)(char *)arg4) < 0x1));
+    adhoc__boxInt(buf0, ((unsigned)(*(s32 *)(char *)arg2 ^ *(s32 *)(char *)arg4) < 0x1));
     if (arg1 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *(s32 *)arg1;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *(s32 *)arg1 = newVal;
     }
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
 }

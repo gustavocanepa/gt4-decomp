@@ -22,10 +22,10 @@ static inline s32 vcall_58(char *o) {
 extern "C" void func_00132DB8(void *arg0, void *arg1);
 extern "C" void func_00132D60(void *arg0, s32 arg1);
 extern "C" s32 func_0042F530(s32 arg0);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_003285A8(s32 p);
-extern "C" void func_003285F8(s32 p);
-extern "C" void func_002FC870(void *arg0, s32 arg1);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void RefCounter__retain(s32 p);
+extern "C" void RefCounter__release(s32 p);
+extern "C" void HInt__dtor(void *arg0, s32 arg1);
 
 extern "C" void MCalendar__getElapsedWeek(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -39,17 +39,17 @@ extern "C" void MCalendar__getElapsedWeek(s32 *arg0, void *arg1, s32 arg2, char 
     if (arg2 > 0) {
         v_s1 = v_s1 % vcall_58(arg3[0]);
     }
-    func_002FE278(buf0, v_s1);
+    adhoc__boxInt(buf0, v_s1);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }
-    func_002FC870(buf0, 0x2);
+    HInt__dtor(buf0, 0x2);
 }

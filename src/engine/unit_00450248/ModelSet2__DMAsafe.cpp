@@ -1,6 +1,6 @@
 struct Obj;
 
-extern "C" void func_00498F18(Obj *o);
+extern "C" void pgluApplyClutAnimation(Obj *o);
 
 struct Obj {
     char pad0[0x1C];
@@ -18,7 +18,7 @@ extern "C" void ModelSet2__DMAsafe(Obj *arg0)
     for (i = 0; i < arg0->n1; i++) {
         if (arg0->tbl[i] != 0) {
             for (j = 0; j < arg0->n2; j++) {
-                func_00498F18(arg0->tbl[i][j]);
+                pgluApplyClutAnimation(arg0->tbl[i][j]);
             }
         }
     }

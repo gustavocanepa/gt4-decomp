@@ -26,8 +26,8 @@ extern "C" void func_003FC698(char *, f32 *);
 extern "C" float func_003FC948(f32, f32, f32, int *);
 extern "C" s32 func_003FD528(s32, int *, f32 *, f32 *);
 extern "C" f32 func_003FD7E0(f32, f32, f32, f32);
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A7454();
@@ -228,7 +228,7 @@ extern "C" s32 func_0037A458(char *arg0, char *arg1, s32 arg2, char *arg3) {
         var_f12 = 0x1.8000000000000p+1f;
     }
     func_00385098(arg0 + 0x190, var_f12);
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A7454();
     if (M2C_FIELD(arg0, u8 *, 0x264) != 0) {
@@ -255,6 +255,6 @@ extern "C" s32 func_0037A458(char *arg0, char *arg1, s32 arg2, char *arg3) {
     }
     func_004A7550(arg0 + 0x100);
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     return 1;
 }

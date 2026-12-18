@@ -11,15 +11,15 @@ extern "C" s32 hValue__isValid(s32);
 extern "C" void func_00323D08(void *);
 extern "C" s32 func_00325948(char *, s32 *, void *, u32 *);
 extern "C" void func_00325A20(char *, void *, u32 *, s32 *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" N *func_005EEDE0(Tree *, u32 *);
 
 static inline void assign(s32 *d, s32 *s) {
     if (d != s) {
         s32 v = *s;
-        if (v != 0) func_003285A8(v);
-        if (*d != 0) func_003285F8(*d);
+        if (v != 0) RefCounter__retain(v);
+        if (*d != 0) RefCounter__release(*d);
         *d = v;
     }
 }

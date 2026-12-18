@@ -16,8 +16,8 @@ extern void *D_00624984;
 extern "C" void func_00312318(void *, int);
 extern "C" void func_00314B20(void *, void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" char *func_004728D0(s32 *);
 extern "C" f32 func_00472C90(s32 *, f32);
 extern "C" void func_00490A40(void *, char *, const char *, int, const char *);
@@ -54,8 +54,8 @@ extern "C" void MUnit__GetCourseHeightString(s32 *out, s32 argCount, Obj **args)
         func_00314B20(resultPtr, textStrPtr);
         if (out != resultPtr) {
             s32 newHandle = *resultPtr;
-            if (newHandle != 0) func_003285A8(newHandle);
-            if (*out != 0) func_003285F8(*out);
+            if (newHandle != 0) RefCounter__retain(newHandle);
+            if (*out != 0) RefCounter__release(*out);
             *out = newHandle;
         }
         func_00312318(resultPtr, 2);

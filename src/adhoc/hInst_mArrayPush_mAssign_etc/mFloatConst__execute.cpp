@@ -17,10 +17,10 @@ struct func_0031B688_arg1 {
     struct func_0031B688_sub *sub;
 };
 
-extern "C" void func_002F7B68(void *arg0, s32 arg1);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void HFloat__dtor(void *arg0, s32 arg1);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void mFloatConst__execute(void *arg0, void *arg1) {
     s32 buf0[4];
@@ -29,20 +29,20 @@ extern "C" void mFloatConst__execute(void *arg0, void *arg1) {
     struct func_0031B688_sub *sub;
     s32 *slot;
 
-    func_002F9360(buf0, ((struct func_0031B688_arg0 *)arg0)->unk8);
+    adhoc__boxFloat(buf0, ((struct func_0031B688_arg0 *)arg0)->unk8);
     sub = ((struct func_0031B688_arg1 *)arg1)->sub;
     slot = sub->arr + sub->cnt;
     if (slot != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *slot;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *slot = newVal;
     }
     sub->cnt = sub->cnt + 1;
-    func_002F7B68(buf0, 2);
+    HFloat__dtor(buf0, 2);
 }

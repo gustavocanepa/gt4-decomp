@@ -1,4 +1,4 @@
-/* Returns 1 when mSlideShowFace__virtual_61(a0) is set; else tries 3 settings in turn, each passing basic_string<char>(name) and a callback object (vtable + a pointer into a0, or to a local value copied into a0 on success; its destructor resets the vtable and calls the base dtor MReaderBase__structor_0(&cb, 0)) to func_0020FD38(a1, &s, &cb), returning 1 at the first success. Each block's locals are one struct of a union laid out as in the original frame (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
+/* Returns 1 when mSlideShowFace__virtual_61(a0) is set; else tries 3 settings in turn, each passing basic_string<char>(name) and a callback object (vtable + a pointer into a0, or to a local value copied into a0 on success; its destructor resets the vtable and calls the base dtor MReaderBase__dtor(&cb, 0)) to func_0020FD38(a1, &s, &cb), returning 1 at the first success. Each block's locals are one struct of a union laid out as in the original frame (bastring.h: (const char *) ctor = nilRep.grab() + assign(s, strlen(s)), dtor = rep()->release() -> func_00326798(p, sizeof(Rep) + res, 4, heap name)) */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -22,7 +22,7 @@ extern void *MintReader__vtable[];
 struct Cb { void **vtbl; char *p; };
 extern "C" s32 mSlideShowFace__virtual_61(void *a);
 extern "C" s32 func_0020FD38(void *a, String *s, Cb *cb);
-extern "C" void MReaderBase__structor_0(Cb *cb, s32 flags);
+extern "C" void MReaderBase__dtor(Cb *cb, s32 flags);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -95,7 +95,7 @@ extern "C" s32 MfloatReader__structor_6(char *a0, void *a1) {
         ((struct MfloatReader__structor_6_pcb *)pcb)->unk4 = p;
         r = func_0020FD38(a1, &u.b0.s, pcb);
         pcb->vtbl = D_00669E18;
-        MReaderBase__structor_0(pcb, 0);
+        MReaderBase__dtor(pcb, 0);
         destroy(&u.b0.s);
     }
     if (r)
@@ -108,7 +108,7 @@ extern "C" s32 MfloatReader__structor_6(char *a0, void *a1) {
         ((struct MfloatReader__structor_6_pcb *)pcb)->unk4 = p;
         r = func_0020FD38(a1, &u.b1.s, pcb);
         pcb->vtbl = MfloatReader__vtable;
-        MReaderBase__structor_0(pcb, 0);
+        MReaderBase__dtor(pcb, 0);
         destroy(&u.b1.s);
     }
     if (r)
@@ -120,7 +120,7 @@ extern "C" s32 MfloatReader__structor_6(char *a0, void *a1) {
         pcb->p = (char *)&u.b2.val;
         r = func_0020FD38(a1, &u.b2.s, pcb);
         pcb->vtbl = MintReader__vtable;
-        MReaderBase__structor_0(pcb, 0);
+        MReaderBase__dtor(pcb, 0);
         destroy(&u.b2.s);
     }
     if (r) {

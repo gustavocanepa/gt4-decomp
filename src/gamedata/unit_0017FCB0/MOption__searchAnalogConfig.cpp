@@ -12,8 +12,8 @@ extern "C" Heap_00659988 *func_005C11A8();
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" char *func_005C2560(Rep_00659FA8 *);
 extern "C" u32 func_0057F260(const char *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" char D_00692090[];
 struct Rep_00659FA8 {
     s32 length_0, capacity_4, refs_8, selfish_c;
@@ -58,8 +58,8 @@ struct Ref_00309348 {
     Ref_00309348 &operator=(const Ref_00309348 &other) {
         if (this != &other) {
             void *value = other.field_0;
-            if (value) func_003285A8(value);
-            if (field_0) func_003285F8(field_0);
+            if (value) RefCounter__retain(value);
+            if (field_0) RefCounter__release(field_0);
             field_0 = value;
         }
         return *this;

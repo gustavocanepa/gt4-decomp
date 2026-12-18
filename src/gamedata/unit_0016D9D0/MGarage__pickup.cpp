@@ -18,8 +18,8 @@ extern "C" void func_0016D848(H *,void *) throw();
 extern "C" void func_0016D7F0(H *,int) throw();
 extern "C" H *func_00170088(H *,void *,int,int,int);
 extern "C" void func_002ED5C0(H *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
 static inline s32 str_length(Str *s) { return str_rep(s)->len; }
@@ -67,8 +67,8 @@ extern "C" void MGarage__pickup(H *ret,void *arg1,int n,Obj **args) {
  func_00170088(&u.h,pg->p,a,b,c);
  if(ret!=&u.h) {
   void *p=u.h.p;
-  if(p)func_003285A8(p);
-  if(ret->p)func_003285F8(ret->p);
+  if(p)RefCounter__retain(p);
+  if(ret->p)RefCounter__release(ret->p);
   ret->p=p;
  }
  func_002ED5C0(&u.h,2);

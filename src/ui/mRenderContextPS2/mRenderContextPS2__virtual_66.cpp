@@ -12,8 +12,8 @@ extern "C" void func_00105AD8(Rect *, Ctx *, int, int);
 extern "C" Rect *func_00214F80(int) throw();
 extern "C" int func_00215B80(void *) throw();
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int, float);
-extern "C" void func_004A29A8(int);
+extern "C" void pglBlendFunc(int, float);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004A2C58(int, int, float);
 extern "C" void func_004A4550(int, int);
 extern "C" void pglPushAttrib(int);
@@ -36,11 +36,11 @@ extern "C" void mRenderContextPS2__virtual_66(void *self, int n, float f) {
         func_004AB040(4);
         func_004AB040(5);
         func_004A1638(6);
-        func_004A29A8(0);
+        pglDepthMask(0);
         func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
         for (int i = 0; i < n; i++) {
             func_004A2C58(n, i, f);
-            func_004A2808(100, 1.0f / (float)(i + 1));
+            pglBlendFunc(100, 1.0f / (float)(i + 1));
             float w = (float)c.m18;
             func_004A6788(0.0f, 0.0f, w, (float)func_00105918(&c), (float)r->x, (float)r->y, (float)(r->x + r->dx), (float)(r->y + r->dy));
         }

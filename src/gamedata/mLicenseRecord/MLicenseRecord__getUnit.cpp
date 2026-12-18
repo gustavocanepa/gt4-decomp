@@ -44,8 +44,8 @@ extern "C" void func_00172498(void *ret, int ctx) throw();
 extern "C" void func_001724F0(void *ret, void *ctx) throw();
 extern "C" s32 func_004323D0(Obj *o, const char *name) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" void func_003285A8(void *p) throw();
-extern "C" void func_003285F8(void *p) throw();
+extern "C" void RefCounter__retain(void *p) throw();
+extern "C" void RefCounter__release(void *p) throw();
 extern "C" struct S00659988 *func_005C11A8(void) throw();
 
 static inline void str_release(Str *nameStr) {
@@ -87,10 +87,10 @@ extern "C" void MLicenseRecord__getUnit(void **ret, void *ctx, s32 argc, void **
             if ((void *)ret != (void *)&handle) {
                 void *p = handle.p;
                 if (p != 0) {
-                    func_003285A8(p);
+                    RefCounter__retain(p);
                 }
                 if (*ret != 0) {
-                    func_003285F8(*ret);
+                    RefCounter__release(*ret);
                 }
                 *ret = p;
             }

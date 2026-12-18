@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Allocates one block (func_004AA570) and carves it into a set of double-buffered image descriptors (shape inferred from the
+/* Allocates one block (pglTaggedAllocate) and carves it into a set of double-buffered image descriptors (shape inferred from the
  * alignment arithmetic and the cur / 1 - cur indexing): width is rounded up to a multiple of 64 and height to a multiple of 64/mul,
  * where mul is 2 for modes below 2 and 1 otherwise. Group 0 (+0x3C) and group 1 (+0xB8) each get two 0x3C-byte entries (the current one
  * and its partner) initialised with func_001053F8 (base address), sizes via func_00105460 (width, height) and func_001054A0
@@ -19,7 +19,7 @@ extern "C" void func_001053F8(void *, s32);
 extern "C" void func_00105460(void *, s32, s32);
 extern "C" void func_001054A0(void *, s32);
 extern "C" void func_004AA478(void);
-extern "C" s32 func_004AA570(s32, s32);
+extern "C" s32 pglTaggedAllocate(s32, s32);
 
 #define E(g, k) ((Ent *)((char *)(g) + (k) * 0x3C))
 
@@ -35,7 +35,7 @@ extern "C" void func_00106EE8(char *self, u32 mode, s32 width, s32 height, s32 s
     s32 unit = 64 / mul;
     s32 size = ((width + 63) & -64) * ((height + unit - 1) & -unit);
     half = (size * mul) >> 1;
-    buf = func_004AA570(half + size, 0);
+    buf = pglTaggedAllocate(half + size, 0);
     s32 end = buf + half;
     *(s32 *)(self + 0x170) = buf;
     func_001053F8(E(g0, g0->cur), buf);

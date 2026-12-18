@@ -97,8 +97,8 @@ extern "C" void *func_002ECDE0(void *);
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" int func_00327908(void);
 extern "C" void func_00327928(s32);
-extern "C" void func_003285A8(Proj *);
-extern "C" void func_003285F8(Proj *);
+extern "C" void RefCounter__retain(Proj *);
+extern "C" void RefCounter__release(Proj *);
 extern "C" void func_0042FCE0(G *, const char *);
 extern "C" void free(s32);
 extern "C" void func_00576788(void *);
@@ -143,10 +143,10 @@ struct Ref {
         if (this != &o) {
             Proj *n = o.p;
             if (n != 0)
-                func_003285A8(n);
+                RefCounter__retain(n);
             Proj *old = p;
             if (old != 0)
-                func_003285F8(old);
+                RefCounter__release(old);
             p = n;
         }
         return *this;

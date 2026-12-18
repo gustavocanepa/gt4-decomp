@@ -8,14 +8,14 @@ struct Tex2 { float x,y; };
 extern "C" void func_001C5DF0(Context *,Vec2 *);
 extern "C" int func_004997B0(int,int,int,void *);
 extern "C" void func_004A4550(int,int);
-extern "C" void func_004A4810(int,u32,u32);
+extern "C" void pgluTexRegion_SetClampSettings(int,u32,u32);
 extern "C" void func_004AB040(int);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A29A8(int);
+extern "C" void pglDepthMask(int);
 extern "C" void func_004AA1D8(float,float,float,float);
-extern "C" void func_004A2808(int,float);
+extern "C" void pglBlendFunc(int,float);
 extern "C" void *func_004A5B70(int);
-extern "C" void func_0049FD50(int,void *,void *,int,int,int);
+extern "C" void pgluTriangleStrip3fv(int,void *,void *,int,int,int);
 static inline u32 pow2(u32 n) {
     u32 z;
     __asm__("plzcw %0, %1" : "=r"(z) : "r"(n-1));
@@ -39,16 +39,16 @@ extern "C" void func_001AB110(char *base,Item *item,Context *ctx) {
     func_004997B0(1,w,h,base+item->off*3);
     func_004A4550(4,2);
     func_004A4550(5,2);
-    func_004A4810(0,0,w-1);
-    func_004A4810(1,0,h-1);
+    pgluTexRegion_SetClampSettings(0,0,w-1);
+    pgluTexRegion_SetClampSettings(1,0,h-1);
     func_004A4550(3,1);
     func_004A4550(2,1);
     func_004AB040(5);
     func_004AB040(4);
     func_004A1638(6);
-    func_004A29A8(0);
+    pglDepthMask(0);
     func_004AA1D8(1.0f,1.0f,1.0f,alpha);
-    func_004A2808(100,alpha);
+    pglBlendFunc(100,alpha);
     float y,x,x2,y2;
     x=a.x; y=a.y; x2=b.x; y2=b.y;
     float *v=(float *)func_004A5B70(3);
@@ -75,5 +75,5 @@ extern "C" void func_001AB110(char *base,Item *item,Context *ctx) {
     t[4]=0.0f;
     t[5]=tv;
     t[7]=tv;
-    func_0049FD50(4,v,t,0,0,0);
+    pgluTriangleStrip3fv(4,v,t,0,0,0);
 }

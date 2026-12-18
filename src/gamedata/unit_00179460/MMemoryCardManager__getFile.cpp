@@ -7,11 +7,11 @@ extern "C" void mMemoryCardFile__structor_0(void *, s32);
 extern "C" void func_00179280(void *, int) throw();
 extern "C" s32 func_001792D8(void *, s32) throw();
 extern "C" s32 func_001D27D0(s32, s32);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, s32);
 extern "C" s32 func_002FE250(s32);
-extern "C" void func_003285A8(RefCounter *);
-extern "C" void func_003285F8(RefCounter *);
+extern "C" void RefCounter__retain(RefCounter *);
+extern "C" void RefCounter__release(RefCounter *);
 
 extern "C" void MMemoryCardManager__getFile(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 b0[4];
@@ -29,17 +29,17 @@ extern "C" void MMemoryCardManager__getFile(s32 *arg0, s32 arg1, s32 arg2, s32 a
             if (arg0 != p2) {
                 s32 n = *p2;
                 if (n != 0) {
-                    func_003285A8((RefCounter *)n);
+                    RefCounter__retain((RefCounter *)n);
                 }
                 s32 old = *arg0;
                 if (old != 0) {
-                    func_003285F8((RefCounter *)old);
+                    RefCounter__release((RefCounter *)old);
                 }
                 *arg0 = n;
             }
             func_001740F0(p2, 2);
         }
         func_00179280(p1, 2);
-        func_002FC870(b0, 2);
+        HInt__dtor(b0, 2);
     }
 }

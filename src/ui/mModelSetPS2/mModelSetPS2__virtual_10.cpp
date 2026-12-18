@@ -34,7 +34,7 @@ extern "C" s32 ModelSet2__texLOD(s32);
 extern "C" s32 ModelSet2__texLevel(s32);
 extern "C" void func_00456918(f32);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A19B0(s32);
+extern "C" void pglCullFace(s32);
 extern "C" void pglFrontFace(s32);
 extern "C" void func_004AB040(s32);
 
@@ -59,7 +59,7 @@ extern "C" void mModelSetPS2__virtual_10(Self *self, Handle *h, s32 arg2) {
     ModelSet2__texLevel(0);
     func_004A1638(0xF);
     pglFrontFace(arg2 != 0);
-    func_004A19B0(2);
+    pglCullFace(2);
     func_00428AD8(buf, it->i8, 0, 0, it->f4, 0.0f);
     func_004AB040(0xF);
     func_0021B340(h, 2);

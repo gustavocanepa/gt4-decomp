@@ -11,22 +11,22 @@ extern char D_006959D8[];
 extern "C" void func_001DC5F8(void *, int) throw();
 extern "C" void func_001DC650(void *, void *) throw();
 extern "C" s32 func_001F6828(void *, Str *, void *, s32, const char *, s32);
-extern "C" void func_002FC870(void *, int);
+extern "C" void HInt__dtor(void *, int);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(void *);
-extern "C" void func_002FE278(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_00312318(void *, int);
 extern "C" void *func_00312370(void *, void *);
 extern "C" Str *func_00314920(void *);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 extern "C" void func_005A6AB0(void *, const char *, s32) throw();
 
 struct Handle {
     char *p;
     char pad[12];
     Handle(void *src) { func_002FC8C8(this, src); }
-    ~Handle() { func_002FC870(this, 2); }
+    ~Handle() { HInt__dtor(this, 2); }
     int get() { return func_002FE250(p); }
 };
 
@@ -66,20 +66,20 @@ extern "C" void MNetwork__gcreateLAN(void **arg0, void *arg1, s32 arg2, void **a
         void *obj = sp0.p;
         Str *a = func_00314920(p10->p);
         const char *name = c_str(func_00314920(p60->p));
-        func_002FE278(p70, func_001F6828(obj, a, b30, v, name, flag) != 0);
+        adhoc__boxInt(p70, func_001F6828(obj, a, b30, v, name, flag) != 0);
         if ((void *)arg0 != (void *)p70) {
             void *p = p70->p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*arg0 != 0) {
-                func_003285F8(*arg0);
+                RefCounter__release(*arg0);
             }
             *arg0 = p;
         }
-        func_002FC870(p70, 2);
+        HInt__dtor(p70, 2);
         func_00312318(p60, 2);
-        func_002FC870(p50, 2);
+        HInt__dtor(p50, 2);
         func_00312318(p20, 2);
         func_00312318(p10, 2);
         func_001DC5F8(&sp0, 2);

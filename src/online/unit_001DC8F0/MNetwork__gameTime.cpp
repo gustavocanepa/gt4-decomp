@@ -19,10 +19,10 @@ struct S00659988 {
 extern "C" void func_001DC650(void *);
 extern "C" s32 func_001F5258(s32);
 extern "C" void func_001DC5F8(void *, s32);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void MNetwork__gameTime(s32 *arg0) {
     s32 buf0[4];
@@ -33,18 +33,18 @@ extern "C" void MNetwork__gameTime(s32 *arg0) {
     v_s0 = func_001F5258(buf0[0]);
     func_001DC5F8(buf0, 0x2);
     if (v_s0 != -0x1) {
-        func_002FE278(buf0, v_s0);
+        adhoc__boxInt(buf0, v_s0);
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
-                func_003285A8(newVal);
+                RefCounter__retain(newVal);
             }
             oldVal = *arg0;
             if (oldVal != 0) {
-                func_003285F8(oldVal);
+                RefCounter__release(oldVal);
             }
             *arg0 = newVal;
         }
-        func_002FC870(buf0, 0x2);
+        HInt__dtor(buf0, 0x2);
     }
 }

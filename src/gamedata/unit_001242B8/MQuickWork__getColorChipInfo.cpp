@@ -16,8 +16,8 @@ extern "C" void func_002ED5C0(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
 extern "C" void func_002EFBF0(void *);
 extern "C" void func_00309378(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 
 extern "C" void MQuickWork__getColorChipInfo(s32 *arg0, void *arg1, s32 cnt, Host **pp) {
     s32 obj[4];
@@ -55,9 +55,9 @@ extern "C" void MQuickWork__getColorChipInfo(s32 *arg0, void *arg1, s32 cnt, Hos
     if (arg0 != p10) {
         s32 nv = p10[0];
         if (nv != 0)
-            func_003285A8(nv);
+            RefCounter__retain(nv);
         if (*arg0 != 0)
-            func_003285F8(*arg0);
+            RefCounter__release(*arg0);
         *arg0 = nv;
     }
     func_002ED5C0(p10, 2);

@@ -17,10 +17,10 @@ extern char D_0068E7F8[];
 
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
-extern "C" void func_002FE278(void *arg0, s32 arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
+extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void func_00444190(Equip *);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(Equip *, int);
 extern "C" s32 func_004443A8(Equip *, const char *);
@@ -55,16 +55,16 @@ extern "C" void MCarData__IsExist(s32 *arg0, s32 arg1, VObj **arg2) {
         release(&u.s);
         func_00444190(&eq);
         found = func_004443A8(&eq, c) != 0;
-        func_002FE278(&u, found);
+        adhoc__boxInt(&u, found);
         if (arg0 != u.h) {
             s32 newVal = u.h[0];
             s32 oldVal;
-            if (newVal != 0) func_003285A8(newVal);
+            if (newVal != 0) RefCounter__retain(newVal);
             oldVal = *arg0;
-            if (oldVal != 0) func_003285F8(oldVal);
+            if (oldVal != 0) RefCounter__release(oldVal);
             *arg0 = newVal;
         }
-        func_002FC870(&u, 2);
+        HInt__dtor(&u, 2);
         SPEC_DATABASE__CarEquipments__setVariationOrder(&eq, 2);
     }
 }

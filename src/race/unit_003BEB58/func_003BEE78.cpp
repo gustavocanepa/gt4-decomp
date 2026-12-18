@@ -12,8 +12,8 @@ void func_003BED80(void*) throw();
 void func_003BF150(Self*,Node*,int,int,float);
 void func_004A1638(int);
 void func_004A2750(int,float);
-void func_004A27C8(int);
-void func_004A2808(int,float);
+void pglAlphaFail(int);
+void pglBlendFunc(int,float);
 void func_004A53F8();
 void func_004A5400();
 void func_004A7844(float,float,float);
@@ -34,7 +34,7 @@ extern "C" void func_003BEE78(Self *s,void *ctx,int idx) {
   List *l=((Context*)ctx)->list;
   Node *selected=l->entries[idx];
   func_004A1638(6);
-  func_004A2808(0x44,0.0f);
+  pglBlendFunc(0x44,0.0f);
   if(!s->mode) func_003BF150(s,selected,1,func_003AFEC8(0x80000000,s->alpha),1.0f);
   func_004AA168(func_003AFEC8(0x80ffffff,s->alpha));
   func_003AED70(s->res->p28,0.0f,0.0f,1.0f);
@@ -48,7 +48,7 @@ extern "C" void func_003BEE78(Self *s,void *ctx,int idx) {
    if(!s->mode) {
     func_004A1638(4);
     func_004A2750(6,0.5f);
-    func_004A27C8(0);
+    pglAlphaFail(0);
     float pulse=s->pulse;
     func_003BF150(s,selected,1,func_003AFEC8(0x80ffffff,s->alpha*pulse*0x1.666666p-1f+0x1.333332p-2f),1.0f);
     func_004AB040(4);

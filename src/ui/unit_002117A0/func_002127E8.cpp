@@ -88,7 +88,7 @@ struct Map {
 };
 struct MManager { char pad0[0x10]; Map prototypes; };
 
-extern char D_0082B4E0[];
+extern char HSymbol__new_00219AB0[];
 
 /* Asks the module's root object for its widget prototype; when there is one, names it after the
    module (virtual slot 50, a `const String &` setter) and registers it in the manager's
@@ -99,7 +99,7 @@ extern char D_0082B4E0[];
    takes the fall-through's `lui` instead. */
 extern "C" void func_002127E8(MManager *self, Module *module) {
     H h;
-    hObject__send(module->object, &h, D_0082B4E0, 0, 0);
+    hObject__send(module->object, &h, HSymbol__new_00219AB0, 0, 0);
     if (h.isValid()) {
         Obj *o = h.p;
         VEnt *e = (VEnt *)(o->vtable + 0x190);

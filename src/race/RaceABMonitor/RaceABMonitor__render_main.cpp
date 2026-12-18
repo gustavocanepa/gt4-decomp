@@ -22,13 +22,13 @@ struct Panel {
 };
 extern "C" void func_003A5740(void *);
 extern "C" void func_004A1638(int);
-extern "C" void func_004A2808(int, float);
+extern "C" void pglBlendFunc(int, float);
 extern "C" void func_004AA1D8(float, float, float, float);
 extern "C" void func_003AF108(int, unsigned char, unsigned char, float, float, float, float);
 extern "C" void RaceABMonitor__render_main(Panel *p) {
     if (p->handle == 0) func_003A5740(p);
     func_004A1638(6);
-    func_004A2808(0x44, 1.0f);
+    pglBlendFunc(0x44, 1.0f);
     func_004AA1D8(1.0f, 1.0f, 1.0f, p->value);
     func_003AF108(p->handle, p->b1, p->b2, (float)p->h4, (float)p->h6, (float)p->h8, (float)p->hA);
     Item *item = p->items;

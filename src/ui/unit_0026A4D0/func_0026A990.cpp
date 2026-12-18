@@ -1,5 +1,5 @@
-extern "C" void func_003285A8(void*),func_003285F8(void*);
-struct Ref { void* p; Ref() asm("func_00210810"); Ref(const Ref&) asm("func_002106F8"); ~Ref() asm("func_00210710"); Ref& operator=(const Ref& o) {if(this!=&o){void* q=o.p;if(q)func_003285A8(q);if(p)func_003285F8(p);p=q;}return *this;} };
+extern "C" void RefCounter__retain(void*),RefCounter__release(void*);
+struct Ref { void* p; Ref() asm("func_00210810"); Ref(const Ref&) asm("func_002106F8"); ~Ref() asm("func_00210710"); Ref& operator=(const Ref& o) {if(this!=&o){void* q=o.p;if(q)RefCounter__retain(q);if(p)RefCounter__release(p);p=q;}return *this;} };
 struct Str {char* p;};
 struct Entry {short adjustment;short unused;Ref(*call)(void*,Str*,int,int);};
 struct Service {int unknown;Entry* table;};

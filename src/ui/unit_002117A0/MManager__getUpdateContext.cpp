@@ -5,8 +5,8 @@ extern "C" void func_00211460(void *arg0, void *arg1);
 extern "C" s32 func_00213158(s32 arg0);
 extern "C" void func_0024E348(s32 *arg0, s32 *arg1);
 extern "C" void func_0024E378(s32 *arg0, int arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 
 extern "C" void MManager__getUpdateContext(s32 *arg0, void *arg1) {
     s32 buf1[4];
@@ -23,11 +23,11 @@ extern "C" void MManager__getUpdateContext(s32 *arg0, void *arg1) {
     if (arg0 != p0) {
         newVal = *p0;
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *arg0 = newVal;
     }

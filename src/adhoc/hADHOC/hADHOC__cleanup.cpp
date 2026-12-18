@@ -7,8 +7,8 @@
 #undef private
 #undef protected
 extern "C" void RefCounter__cleanup();
-extern "C" void func_003285A8(void*);
-extern "C" void func_003285F8(void*);
+extern "C" void RefCounter__retain(void*);
+extern "C" void RefCounter__release(void*);
 extern "C" void func_002ED590(void*,const int&);
 extern "C" void func_002ED5C0(void*,int);
 extern "C" void func_00304188(void*,const int&);
@@ -48,7 +48,7 @@ typedef list<Fn,GameAlloc<Fn> > List;
 struct Obj { char pad[8]; Map m; List l; List l2; Map2 m2; void *h38,*h3c; char gap[0x34]; void *h74; };
 struct H { void *p; char pad[12]; };
 static inline void assign(void **d,H *s) {
- if((void*)d!=(void*)s) { void *n=s->p; if(n)func_003285A8(n); if(*d)func_003285F8(*d); *d=n; }
+ if((void*)d!=(void*)s) { void *n=s->p; if(n)RefCounter__retain(n); if(*d)RefCounter__release(*d); *d=n; }
 }
 extern "C" void hADHOC__cleanup(Obj *o) {
  RefCounter__cleanup();

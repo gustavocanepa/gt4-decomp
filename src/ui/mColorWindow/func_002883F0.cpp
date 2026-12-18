@@ -47,7 +47,7 @@ extern char D_0069ADA0[];
 extern char D_0069ADB0[];
 extern char D_0069ADC0[];
 extern char D_0069ADD0[];
-extern char D_008345E0[];
+extern char HSymbol__special_new_00288F38[];
 extern "C" void MColorWindow__script_new(void);
 extern "C" void MColorWindow__get_alpha(void);
 extern "C" void MColorWindow__set_alpha(void);
@@ -85,7 +85,7 @@ extern "C" void func_002883F0(Obj *cls) {
         }
     }
     func_002F3A30(cls, mComposite__GetClassID());
-    func_00306780(cls, D_008345E0, MColorWindow__script_new);
+    func_00306780(cls, HSymbol__special_new_00288F38, MColorWindow__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069AD98;

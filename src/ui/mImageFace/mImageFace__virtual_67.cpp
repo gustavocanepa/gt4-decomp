@@ -21,8 +21,8 @@ extern "C" void func_0025A7E0(void *, void *);
 extern "C" void mTextFace__virtual_67(void *);
 extern "C" void func_0026A118(void *, int);
 extern "C" void func_0026A990(void *, void *, void *, s32, s32, s32);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 
 static inline s32 vc58(VObj *o) {
     VEntryI *e = (VEntryI *)(o->vtbl + 0x58);
@@ -42,8 +42,8 @@ extern "C" void mImageFace__virtual_67(Self *self) {
     func_0026A990(&sp0, ph->p, np, self->flags & 1, (self->flags >> 1) & 1, (self->flags >> 2) & 1);
     if (dst != &sp0.p) {
         void *nv = sp0.p;
-        if (nv != 0) func_003285A8(nv);
-        if (*dst != 0) func_003285F8(*dst);
+        if (nv != 0) RefCounter__retain(nv);
+        if (*dst != 0) RefCounter__release(*dst);
         *dst = nv;
     }
     func_00210710(&sp0, 2);

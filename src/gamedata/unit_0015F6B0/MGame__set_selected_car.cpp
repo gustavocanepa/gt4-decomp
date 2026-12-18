@@ -16,7 +16,7 @@ struct Big {
     struct Sub sub;
 };
 
-extern "C" void func_002FC870(void *, s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_0015F388(void *, s32);
 
 extern "C" void MGame__set_selected_car(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -30,7 +30,7 @@ extern "C" void MGame__set_selected_car(s32 *arg0, void *arg1, s32 arg2, char **
         func_002FC8C8(p_s1, arg3);
         struct Big *b = *(struct Big **)((char *)buf0[0] + 0x10);
         b->sub.setD(func_002FE250(*p_s1));
-        func_002FC870(p_s1, 0x2);
+        HInt__dtor(p_s1, 0x2);
         func_0015F388(buf0, 0x2);
     }
 }

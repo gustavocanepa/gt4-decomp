@@ -17,7 +17,7 @@ extern "C" G *func_00123500(void *a);
 extern "C" char *func_00123540(void *a);
 struct Car { char p[0x10]; };
 extern "C" void ShowRoomCar__structor_0(Car *);
-extern "C" void ShowRoomCar__structor_1(Car *, s32);
+extern "C" void ShowRoomCar__dtor(Car *, s32);
 extern "C" void func_00364868(Car *, const char *, s32);
 extern "C" float func_00364E78(Car *, s32 *);
 extern "C" s64 func_004454C0(const char *);
@@ -73,7 +73,7 @@ extern "C" String *func_00120330(String *ret, void *a1, void *a2) {
             func_0057DA20(buf, D_0068DD48, v, func_004726B8(PDISTD__UNIT_MANAGER));
         }
         construct(ret, buf);
-        ShowRoomCar__structor_1(&car, 2);
+        ShowRoomCar__dtor(&car, 2);
     } else {
         construct(ret);
     }

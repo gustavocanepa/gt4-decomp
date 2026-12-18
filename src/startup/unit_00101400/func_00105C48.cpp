@@ -10,17 +10,17 @@ extern "C" void func_001056A0(Tex *) throw();
 extern "C" void func_00105728(Rect *) throw();
 extern "C" s32 func_00105918(Tex *) throw();
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(s32, f32);
-extern "C" void func_004A29A8(s32);
-extern "C" void func_004A2B10(f32, f32);
-extern "C" void func_004A2B58(f32, f32, f32, f32);
+extern "C" void pglBlendFunc(s32, f32);
+extern "C" void pglDepthMask(s32);
+extern "C" void pglPixelCenter(f32, f32);
+extern "C" void pglPixelDomain(f32, f32, f32, f32);
 extern "C" void func_004A4500(s32);
 extern "C" void func_004A4550(s32, s32);
 extern "C" void pglPushAttrib(s32);
 extern "C" void func_004A5688(void);
 extern "C" void func_004A5FE0(s32);
 extern "C" void func_004A6788(f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" s32 func_004A7C60(void);
+extern "C" s32 pglGetField(void);
 extern "C" void func_004AA1D8(f32, f32, f32, f32);
 extern "C" void func_004AB040(s32);
 
@@ -43,7 +43,7 @@ extern "C" void func_00105C48(Tex *tex, Rect *r, s32 interlace, s32 useOwn, f32 
     func_004AB040(3);
     func_004AB040(4);
     func_004AB040(8);
-    func_004A29A8(0);
+    pglDepthMask(0);
     f32 org = 0.0f;
     func_004AA1D8(cr, cg, cb, 1.0f);
     blend = 0.5f - a;
@@ -55,18 +55,18 @@ extern "C" void func_00105C48(Tex *tex, Rect *r, s32 interlace, s32 useOwn, f32 
         if (useOwn != 0) {
             field = tex->mode;
         } else {
-            field = func_004A7C60();
+            field = pglGetField();
         }
         ofs = 0.375f;
         if (field != 3) ofs = 0.625f;
     }
-    func_004A2B58(0.0f, 0.0f, 1.0f, 1.0f);
-    func_004A2B10(0.5f, ofs);
+    pglPixelDomain(0.0f, 0.0f, 1.0f, 1.0f);
+    pglPixelCenter(0.5f, ofs);
     func_004AB040(6);
     func_004A6788(org, org, w, h, u0, v0, u1, v1);
     if (0.0f < blend) {
         func_004A1638(6);
-        func_004A2808(100, blend);
+        pglBlendFunc(100, blend);
         func_004A6788(org, org, w, h, u0, v0 + 1.0f, u1, v1 + 1.0f);
         func_004AB040(6);
     }

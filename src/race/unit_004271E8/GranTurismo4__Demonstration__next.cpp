@@ -15,10 +15,10 @@ struct Demo {
     s32 f6C;
 };
 extern "C" void func_0030BB18(void *);
-extern "C" void func_002FE278(void *, s32);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
-extern "C" void func_002FC870(void *, s32);
+extern "C" void adhoc__boxInt(void *, s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
+extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00309378(void *, s32);
 extern "C" s32 func_00329CB0(void *, const char *, s32, void *);
 
@@ -34,14 +34,14 @@ extern "C" s32 GranTurismo4__Demonstration__next(Demo *self) {
     } else {
         func_0030BB18(buf0);
         s32 *p = buf1;
-        func_002FE278(p, self->f48);
+        adhoc__boxInt(p, self->f48);
         if (buf0 != p) {
             s32 nv = *p;
-            if (nv != 0) func_003285A8(nv);
-            if (buf0[0] != 0) func_003285F8(buf0[0]);
+            if (nv != 0) RefCounter__retain(nv);
+            if (buf0[0] != 0) RefCounter__release(buf0[0]);
             buf0[0] = nv;
         }
-        func_002FC870(p, 2);
+        HInt__dtor(p, 2);
         sp20 = 1;
         func_00329CB0(&sp20, D_006A5830, 1, buf0);
         s32 n = self->f48 + 1;

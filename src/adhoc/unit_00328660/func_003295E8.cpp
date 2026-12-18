@@ -54,7 +54,7 @@ extern "C" s32 func_002EC3A0(Handle16 *arg0, s32 arg1);
 extern "C" void func_002FE2E0(Handle16 *arg0);
 extern "C" void func_003069F8(void *obj, Handle16 *h, s32 *val);
 extern "C" void func_003041B8(Handle16 *arg0, s32 arg1);
-extern "C" void func_002FC870(Handle16 *arg0, s32 arg1);
+extern "C" void HInt__dtor(Handle16 *arg0, s32 arg1);
 extern "C" void func_002F9B38(Handle16 *arg0, s32 arg1);
 
 extern "C" s32 func_003295E8(const char *arg0, s32 arg1, s32 arg2) {
@@ -135,7 +135,7 @@ extern "C" s32 func_003295E8(const char *arg0, s32 arg1, s32 arg2) {
             o = (VObj *)ph1->p;
             e = (VEntry *)(o->vtbl + 0xA8);
             e->fn((char *)o + e->delta, ph2, arg1, arg2);
-            func_002FC870(ph2, 2);
+            HInt__dtor(ph2, 2);
             func_002F9B38(ph1, 2);
             func_002EA590(&u.tmp, 2);
             return 1;

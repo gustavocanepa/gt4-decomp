@@ -53,7 +53,7 @@ extern char D_00699288[];
 extern char D_00699290[];
 extern char D_00699298[];
 extern char D_006992A8[];
-extern char D_0082FD48[];
+extern char HSymbol__special_new_0024AAD8[];
 extern "C" void MToolTipFace__script_new(void);
 extern "C" void MToolTipFace__attach(void);
 extern "C" void MToolTipFace__remove(void);
@@ -93,7 +93,7 @@ extern "C" void func_00249598(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_0082FD48, MToolTipFace__script_new);
+    func_00306780(cls, HSymbol__special_new_0024AAD8, MToolTipFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00699270;

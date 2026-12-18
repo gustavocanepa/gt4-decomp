@@ -39,7 +39,7 @@ extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 MWidgetReader__structor_0(Obj *self, void *node);
 extern "C" s32 func_0020FD38(void *node, Str *name, Reader *r);
-extern "C" void MReaderBase__structor_0(Reader *r, s32 flags);
+extern "C" void MReaderBase__dtor(Reader *r, s32 flags);
 extern "C" void func_00200EB0(Obj *self, f32 v);
 extern "C" void func_00200EC0(Obj *self, f32 v);
 extern "C" void func_00200ED0(Obj *self, f32 v);
@@ -93,7 +93,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = &v.f;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
             func_00200EB0(self, v.f);
@@ -110,7 +110,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = &v.f;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
             func_00200ED0(self, v.f);
@@ -129,7 +129,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = dst;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
             return true;
@@ -146,7 +146,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = dst;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
             return true;
@@ -163,7 +163,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = dst;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
             return true;
@@ -180,7 +180,7 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         pr->dst = dst;
         ok = func_0020FD38(node, ps, pr);
         pr->u.vtbl = &MfloatReader__vtable;
-        MReaderBase__structor_0(pr, 0);
+        MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         return ok;
     }

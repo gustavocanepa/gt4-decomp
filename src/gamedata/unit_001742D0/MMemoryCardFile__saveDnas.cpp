@@ -17,16 +17,16 @@ extern "C" void func_001DAF28(void *arg0, void *arg1);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00312370(void *arg0, void *arg1);
 extern "C" void func_001742F0(void *);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, int arg1);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, int arg1);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 
 static inline void assign(Ref *d, Ref *s) {
     if (d != s) {
         char *q = s->p;
-        if (q) func_003285A8(q);
-        if (d->p) func_003285F8(d->p);
+        if (q) RefCounter__retain(q);
+        if (d->p) RefCounter__release(d->p);
         d->p = q;
     }
 }
@@ -61,9 +61,9 @@ extern "C" void MMemoryCardFile__saveDnas(Ref *out, void *a1, int count, char *a
         f.b = fb;
         char *obj = *(char **)(a.p + 0x10);
         VE *ve = (VE *)(*(char **)(obj + 0x4C) + 0x18);
-        func_002FE278(&r, ve->fn(obj + ve->delta, *(void **)(pb->p + 0x1C), pf, pc) == 0);
+        adhoc__boxInt(&r, ve->fn(obj + ve->delta, *(void **)(pb->p + 0x1C), pf, pc) == 0);
         assign(out, &r);
-        func_002FC870(&r, 2);
+        HInt__dtor(&r, 2);
         pc->vtbl = D_0065CE00;
         func_001DAED0(pe, 2);
         func_00312318(pd, 2);
@@ -71,8 +71,8 @@ extern "C" void MMemoryCardFile__saveDnas(Ref *out, void *a1, int count, char *a
         func_001740F0(&a, 2);
     } else {
         Ref r;
-        func_002FE278(&r, 0);
+        adhoc__boxInt(&r, 0);
         assign(out, &r);
-        func_002FC870(&r, 2);
+        HInt__dtor(&r, 2);
     }
 }

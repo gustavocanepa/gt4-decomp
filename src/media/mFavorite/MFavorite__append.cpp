@@ -11,11 +11,11 @@ struct Str { char *p; char pad[0xC]; };
 
 extern "C" void func_001BFE50(void *, int) throw();
 extern "C" void func_001BFEA8(void *, void *) throw();
-extern "C" void func_002FC870(void *, int);
-extern "C" void func_002FE278(void *, u32);
+extern "C" void HInt__dtor(void *, int);
+extern "C" void adhoc__boxInt(void *, u32);
 extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" s32 func_004303F8(void *, s64);
 extern "C" s32 func_00447BB8(const char *);
 extern "C" s32 func_00447C78(const char *);
@@ -51,13 +51,13 @@ extern "C" void MFavorite__append(s32 *arg0, void *arg1, s32 arg2, Obj **arg3) {
         func_001BFEA8(&s, arg1);
         r = func_004303F8(*(void **)(s.p + 0x10), id);
         func_001BFE50(&s, 2);
-        func_002FE278(&s, (u32)~r >> 31);
+        adhoc__boxInt(&s, (u32)~r >> 31);
         if (arg0 != (s32 *)&s) {
             s32 nv = *(s32 *)&s;
-            if (nv != 0) func_003285A8(nv);
-            if (*arg0 != 0) func_003285F8(*arg0);
+            if (nv != 0) RefCounter__retain(nv);
+            if (*arg0 != 0) RefCounter__release(*arg0);
             *arg0 = nv;
         }
-        func_002FC870(&s, 2);
+        HInt__dtor(&s, 2);
     }
 }

@@ -17,8 +17,8 @@ extern "C" void func_002F7390(void*,void*);
 extern "C" void func_00309348(void*,void*);
 extern "C" void *func_00326750(unsigned int,int,const char*);
 extern "C" void func_00326798(void*,int,int,const char*);
-extern "C" void func_003285A8(void*);
-extern "C" void func_003285F8(void*);
+extern "C" void RefCounter__retain(void*);
+extern "C" void RefCounter__release(void*);
 extern "C" int func_0057F238(const char*,const char*) throw();
 extern "C" Tag *HSymID__tf();
 static inline int read(H *h) { O *p=h->p; E *e=p->vt+55; return e->fn((char*)p+e->delta); }
@@ -54,8 +54,8 @@ extern "C" void *func_002EA7D0(void *out,void*,void *in) {
    func_00309348(pt,pr);
    if(&result!=pt) {
     O *n=pt->p;
-    if(n) func_003285A8(n);
-    if(result.p) func_003285F8(result.p);
+    if(n) RefCounter__retain(n);
+    if(result.p) RefCounter__release(result.p);
     result.p=n;
    }
    func_002F4210(pt,2);

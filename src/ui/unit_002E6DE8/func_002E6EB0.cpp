@@ -37,7 +37,7 @@ extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" int mDBox__GetClassID(void);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
-extern char D_0083BC50[];
+extern char HSymbol__special_new_002E6FC8[];
 extern "C" void MVBox__script_new(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 
@@ -63,5 +63,5 @@ extern "C" void func_002E6EB0(Obj *cls) {
         }
     }
     func_002F3A30(cls, mDBox__GetClassID());
-    func_00306780(cls, D_0083BC50, MVBox__script_new);
+    func_00306780(cls, HSymbol__special_new_002E6FC8, MVBox__script_new);
 }

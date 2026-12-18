@@ -46,7 +46,7 @@ extern "C" void func_002F3818(Obj *arg0, Str *arg1, void (*arg2)(void));
 extern "C" void func_00306780(Obj *arg0, void *arg1, void (*arg2)(void));
 extern char D_00697E78[];
 extern char D_00697E88[];
-extern char D_0082D428[];
+extern char HSymbol__special_new_0021D0A0[];
 extern "C" void MModelStream__script_new(void);
 extern "C" void MModelStream__load(void);
 
@@ -78,7 +78,7 @@ extern "C" void func_0021CD60(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mStream__GetClassID());
-    func_00306780(arg0, D_0082D428, MModelStream__script_new);
+    func_00306780(arg0, HSymbol__special_new_0021D0A0, MModelStream__script_new);
     {
         Str *ps = &s;
         const char *src = D_00697E88;

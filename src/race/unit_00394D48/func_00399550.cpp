@@ -10,8 +10,8 @@ void func_00399F00(void*,void*);
 void func_0039A2F0(void*,void*,int,float,float,float,float);
 void func_004A1638(int);
 int func_004A26F0(int);
-void func_004A2808(int,float);
-void func_004A29A8(int);
+void pglBlendFunc(int,float);
+void pglDepthMask(int);
 void func_004A6E20(float);
 void func_004A6F10(int,int);
 void func_004AB040(int);
@@ -20,7 +20,7 @@ float func_0057D488(float);
 extern "C" void func_00399550(Obj *o,void *tex,View *view,void *state,void *copy,float r,float g,float b) {
  int i=0;
  func_00105378(o->tex,copy);
- func_004A29A8(0);
+ pglDepthMask(0);
  func_00399F00(o,view);
  func_001056A0(tex);
  func_00105708(state);
@@ -28,7 +28,7 @@ extern "C" void func_00399550(Obj *o,void *tex,View *view,void *state,void *copy
  func_004A26F0(3);
  func_004AB040(8);
  func_004A1638(6);
- func_004A2808(0x44,1.0f);
+ pglBlendFunc(0x44,1.0f);
  float near=o->f14, far=o->f18;
  float range=near-far;
  float ratio=o->f4/(float)view->h;
@@ -53,7 +53,7 @@ extern "C" void func_00399550(Obj *o,void *tex,View *view,void *state,void *copy
  func_00105708(state);
  func_004A1638(5);
  func_004A1638(6);
- func_004A2808(0x44,1.0f);
+ pglBlendFunc(0x44,1.0f);
  for(i=0;;i++) {
   float e=func_0057D488((float)i*0x1.62e42ep-1f/(float)o->i28);
   if(o->f20<e) break;
@@ -67,7 +67,7 @@ extern "C" void func_00399550(Obj *o,void *tex,View *view,void *state,void *copy
   func_0039A2F0(o,tex,i/o->i28,fraction,r,g,b);
  }
  func_00399E70(o,state);
- func_004A29A8(1);
+ pglDepthMask(1);
  func_004A1638(5);
  func_004AB040(6);
 }

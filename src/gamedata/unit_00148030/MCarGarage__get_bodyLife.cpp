@@ -21,10 +21,10 @@ struct VEntry {
 extern "C" void func_0013BDC0(void *arg0, void *arg1);
 extern "C" void func_0013BD68(void *arg0, int arg1);
 extern "C" s32 func_00147D80(s32 arg0);
-extern "C" void func_002F7B68(void *arg0, int arg1);
-extern "C" void func_002F9360(void *arg0, f32 fparg0);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void HFloat__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 extern "C" void func_00343978(Obj *o, f32 v);
 
 static inline f32 vcall_60(Obj *o) {
@@ -48,17 +48,17 @@ extern "C" void MCarGarage__get_bodyLife(s32 *arg0, void *arg1, s32 n, Obj **arg
         func_00343978((Obj *)s2, v);
         return;
     }
-    func_002F9360(buf, s2->f16);
+    adhoc__boxFloat(buf, s2->f16);
     if (arg0 != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *arg0;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *arg0 = newVal;
     }
-    func_002F7B68(buf, 2);
+    HFloat__dtor(buf, 2);
 }

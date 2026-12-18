@@ -52,8 +52,8 @@ extern "C" void func_0017FAD0(void *arg0, int arg1);
 extern "C" void *func_0017FB28(void *arg0, void *arg1);
 extern "C" void func_00312318(void *arg0, int arg1);
 extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_003285A8(s32 arg0);
-extern "C" void func_003285F8(s32 arg0);
+extern "C" void RefCounter__retain(s32 arg0);
+extern "C" void RefCounter__release(s32 arg0);
 extern "C" const char *func_00437050(s32 arg0);
 extern "C" void func_00437078(s32 arg0, const char *arg1);
 extern "C" char *func_005C2560(Rep *r);
@@ -121,11 +121,11 @@ extern "C" void MOption__get_steering_assist_1p(s32 *arg0, void *arg1, s32 arg2,
             if ((void *)arg0 != (void *)ph) {
                 newVal = (s32)ph->p;
                 if (newVal != 0) {
-                    func_003285A8(newVal);
+                    RefCounter__retain(newVal);
                 }
                 oldVal = *arg0;
                 if (oldVal != 0) {
-                    func_003285F8(oldVal);
+                    RefCounter__release(oldVal);
                 }
                 *arg0 = newVal;
             }

@@ -13,8 +13,8 @@ struct V60 { s16 delta, index; void (*fn)(void *); };
 struct V90 { s16 delta, index; f32 (*fn)(void *,s32); };
 extern "C" s32 func_0036EC60(s32);
 extern "C" s32 func_003FDD60(void *, void *, void *);
-extern "C" void func_004A0690();
-extern "C" void func_004A06F0();
+extern "C" void pglLock();
+extern "C" void pglUnlock();
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A74B4(void *);
@@ -77,7 +77,7 @@ void func_00378F28(char *self, char *other, s32 param2, s32 param3, s32 param4) 
     V50 *e50 = (V50 *)(vtable + 0x50);
     sp_.sp20 = e50->fn(self + e50->delta, other, param2, param3, param4, 1);
     if (wasZero) sp_.sp20 = 0;
-    func_004A0690();
+    pglLock();
     func_004A53F8();
     func_004A74B4(self + 0x100);
     func_004A7A54();
@@ -89,7 +89,7 @@ void func_00378F28(char *self, char *other, s32 param2, s32 param3, s32 param4) 
     M2C_FIELD(self, f32 *, 0x14) = *p4;
     M2C_FIELD(self, f32 *, 0x18) = *p8;
     func_004A5400();
-    func_004A06F0();
+    pglUnlock();
     V60 *e60 = (V60 *)(M2C_FIELD(self, char **, 0) + 0x60);
     e60->fn(self + e60->delta);
     if (M2C_FIELD(self, u8 *, 0x16A) != 0) {

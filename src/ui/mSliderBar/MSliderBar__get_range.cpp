@@ -13,11 +13,11 @@ extern "C" void func_002ED5C0(void *,int);
 extern "C" void func_002ED618(void *,void *);
 extern "C" void *func_002EEEB0(void *,void *,void *);
 extern "C" void func_002EFBF0(void *);
-extern "C" void func_002FC870(void *,int);
-extern "C" void func_002FE278(void *,int);
+extern "C" void HInt__dtor(void *,int);
+extern "C" void adhoc__boxInt(void *,int);
 extern "C" void func_00309378(void *,int);
-extern "C" void func_003285A8(void *);
-extern "C" void func_003285F8(void *);
+extern "C" void RefCounter__retain(void *);
+extern "C" void RefCounter__release(void *);
 static inline int get(W *o,int i) {
  E70 *e=(E70 *)(o->vt+0x70);
  W *p=*e->fn((char *)o+e->d,i);
@@ -48,21 +48,21 @@ extern "C" void MSliderBar__get_range(H *out,void *arg1,int count,void *arg3) {
   Temp *pt=&t;
   int value=func_002DF940(h.p);
   Temp *pv=&v;
-  func_002FE278(pv,value);
+  adhoc__boxInt(pv,value);
   func_002EEEB0(pt,p,pv);
   func_00309378(pt,2);
-  func_002FC870(pv,2);
+  HInt__dtor(pv,2);
   W * p_2 = pr->p;
   value=func_002DF988(h.p);
   Temp *pw=&w;
-  func_002FE278(pw,value);
+  adhoc__boxInt(pw,value);
   func_002EEEB0(pt,p_2,pw);
   func_00309378(pt,2);
-  func_002FC870(pw,2);
+  HInt__dtor(pw,2);
   if(out!=pr) {
    W *q=pr->p;
-   if(q) func_003285A8(q);
-   if(out->p) func_003285F8(out->p);
+   if(q) RefCounter__retain(q);
+   if(out->p) RefCounter__release(out->p);
    out->p=q;
   }
   func_002ED5C0(pr,2);

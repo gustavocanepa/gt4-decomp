@@ -19,7 +19,7 @@ void func_0044E088(void *,const char *,...);
 unsigned char func_0044E3F8(void *);
 void func_0049E2D8(Vec *,Vec *);
 void func_004A1638(int);
-void func_004A2E68(int,int,int,int);
+void pglScissor(int,int,int,int);
 void func_004AA1D8(float,float,float,float);
 void func_004AB040(int);
 }
@@ -43,7 +43,7 @@ extern "C" void RaceRankDisplay__render_main(Self *s,Ctx *ctx) {
  func_0049E2D8(&a,&c); func_0049E2D8(&b,&d);
  int top=(int)c.y; int height=(int)d.y-top;
  if (ctx->half) { top>>=1; height>>=1; }
- func_004A2E68(0,top,640,height); func_004A1638(18);
+ pglScissor(0,top,640,height); func_004A1638(18);
  func_0044D920(&D_00623838,D_006A1400); D_00623838.flags=15;
  int lines=func_0044E3F8(&D_00623838);
  float factor=0.2f;

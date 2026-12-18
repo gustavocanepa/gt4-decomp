@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" void func_003285A8(void *p);
+extern "C" void RefCounter__retain(void *p);
 extern "C" void func_0025C2D8(void *arg0, void *arg1);
 
 struct VE2E {
@@ -18,7 +18,7 @@ extern "C" void func_002B4E78(void *arg0, void *arg1, void *arg2) {
     char *self = (char *)arg0;
     char *obj = (char *)arg2;
 
-    func_003285A8(arg2);
+    RefCounter__retain(arg2);
     vcall2(self, 0x2F8, (s32)arg2);
     func_0025C2D8(arg2, arg0);
     if (arg1 != 0) {

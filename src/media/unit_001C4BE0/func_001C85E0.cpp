@@ -18,7 +18,7 @@ extern "C" void func_003BB440(void *, void *);
 extern "C" void RaceInformation__setCourseCode(void *, s32);
 extern "C" void RaceInformation__setEntryCars(void *, s32);
 extern "C" s32 RaceMachineTestInformation__structor_0(void *);
-extern "C" void RaceMachineTestInformation__structor_1(void *, s32);
+extern "C" void RaceMachineTestInformation__dtor(void *, s32);
 extern "C" void RacePhotoMode__structor_0(void *);
 extern "C" void *func_00441248(void *);
 extern "C" s32 func_00444190(void *);
@@ -65,6 +65,6 @@ extern "C" void func_001C85E0(Obj *self) {
     func_003335F0(member, self->fA8);
     func_001D3AD0(func_001D3A60());
     func_001D3A60()->f1C = member;
-    RaceMachineTestInformation__structor_1(raceInfo, 2);
+    RaceMachineTestInformation__dtor(raceInfo, 2);
     SPEC_DATABASE__CarEquipments__setVariationOrder(carBuf, 2);
 }

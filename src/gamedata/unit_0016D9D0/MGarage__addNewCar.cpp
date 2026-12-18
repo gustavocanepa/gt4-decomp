@@ -39,11 +39,11 @@ extern void *D_00622F4C;
 
 extern "C" void func_0016D7F0(void *arg0, int arg1);
 extern "C" void func_0016D848(void *arg0, void *arg1);
-extern "C" void func_002FC870(void *arg0, int arg1);
-extern "C" void func_002FE278(void *arg0, void *arg1);
+extern "C" void HInt__dtor(void *arg0, int arg1);
+extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_003285A8(void *p);
-extern "C" void func_003285F8(void *p);
+extern "C" void RefCounter__retain(void *p);
+extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_00435800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" struct S00659988 *func_005C11A8(void);
 
@@ -91,17 +91,17 @@ extern "C" void MGarage__addNewCar(void **out, void *object, s32 argCount, void 
         }
         globalValue = func_00435800(garage, (s32)c_str(&scratch), secondArg, globalValue, optionalArg);
         str_release(&scratch);
-        func_002FE278(&scratch, (void *)globalValue);
+        adhoc__boxInt(&scratch, (void *)globalValue);
         if ((void *)out != (void *)&scratch) {
             void *p = scratch.p;
             if (p != 0) {
-                func_003285A8(p);
+                RefCounter__retain(p);
             }
             if (*out != 0) {
-                func_003285F8(*out);
+                RefCounter__release(*out);
             }
             *out = p;
         }
-        func_002FC870(&scratch, 2);
+        HInt__dtor(&scratch, 2);
     }
 }

@@ -19,8 +19,8 @@ extern "C" void func_002106E0(void *arg0, s32 *arg1);
 extern "C" void func_00210710(void *arg0, int arg1);
 extern "C" void func_0013A548(Struct_0013A548 *arg0);
 extern "C" void func_0013A650(Struct_0013A548 *arg0);
-extern "C" void func_003285A8(RefCounter *p);
-extern "C" void func_003285F8(RefCounter *p);
+extern "C" void RefCounter__retain(RefCounter *p);
+extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void mCarFace__virtual_68(Struct_0013A548 *self) {
     s32 buf[4];
@@ -37,11 +37,11 @@ extern "C" void mCarFace__virtual_68(Struct_0013A548 *self) {
     if (dst != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *dst = newVal;
     }
@@ -52,11 +52,11 @@ extern "C" void mCarFace__virtual_68(Struct_0013A548 *self) {
     if (dst != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *dst = newVal;
     }
@@ -67,11 +67,11 @@ extern "C" void mCarFace__virtual_68(Struct_0013A548 *self) {
     if (dst != buf) {
         newVal = buf[0];
         if (newVal != 0) {
-            func_003285A8((RefCounter *)newVal);
+            RefCounter__retain((RefCounter *)newVal);
         }
         oldVal = *dst;
         if (oldVal != 0) {
-            func_003285F8((RefCounter *)oldVal);
+            RefCounter__release((RefCounter *)oldVal);
         }
         *dst = newVal;
     }

@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern "C" void func_0021B790(void *);
 extern "C" void func_002106E0(void *, void *);
-extern "C" void func_003285A8(s32);
-extern "C" void func_003285F8(s32);
+extern "C" void RefCounter__retain(s32);
+extern "C" void RefCounter__release(s32);
 extern "C" void func_00210710(void *, s32);
 extern "C" void func_00265F48(void *, s32);
 
@@ -36,11 +36,11 @@ extern "C" void func_0013A3D8(s32 *arg0) {
     if ((char *)v_s1 != (char *)buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
-            func_003285A8(newVal);
+            RefCounter__retain(newVal);
         }
         oldVal = *(s32 *)(char *)v_s1;
         if (oldVal != 0) {
-            func_003285F8(oldVal);
+            RefCounter__release(oldVal);
         }
         *(s32 *)(char *)v_s1 = newVal;
     }

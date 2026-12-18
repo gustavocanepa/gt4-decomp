@@ -39,12 +39,12 @@ extern "C" {
 void func_0049AC00(float, float, float, float);
 void func_004A1638(s32);
 void func_004A26F0(s32);
-void func_004A2980(s32);
-void func_004A29A8(s32);
+void pglColorMask1ui(s32);
+void pglDepthMask(s32);
 void func_004A2A10(s32);
-void func_004A2B10(float, float);
+void pglPixelCenter(float, float);
 void func_004A2C58(s32, s32, float);
-void func_004A3088(float);
+void pglClearDepth(float);
 void func_004A3998(s32, float);
 void func_004A4550(s32, s32);
 void RaceEntryCar__update(s32);
@@ -97,9 +97,9 @@ void ResultLicense::renderTrophy(GSBuffer *target) {
     work.setMode(D_006184D0.interlace ? 9 : 0);
     work.bind();
     D_006184D0.frame.load();
-    func_004A29A8(1);
-    func_004A2980(-1);
-    func_004A3088(1.0f);
+    pglDepthMask(1);
+    pglColorMask1ui(-1);
+    pglClearDepth(1.0f);
     func_004AB040(4);
     RaceEntryCar__update(1);
     func_004A53F8();
@@ -128,7 +128,7 @@ void ResultLicense::renderTrophy(GSBuffer *target) {
         func_004A4550(2, 0);
         func_004AA1D8(1.0f, 1.0f, 1.0f, 1.0f);
         func_004A2A10(0);
-        func_004A2B10(0.5f, 0.5f);
+        pglPixelCenter(0.5f, 0.5f);
         float w = (float)work.width;
         float h = (float)work.height();
         func_004A6788(0.0f, 0.0f, w, h, (float)target->x, (float)target->y,
@@ -145,8 +145,8 @@ void ResultLicense::renderTrophy(GSBuffer *target) {
     RaceEntryCar__update(0);
     func_004AB040(5);
     func_004A1638(6);
-    func_004A2980(0xFFFFFF);
-    func_004A29A8(0);
+    pglColorMask1ui(0xFFFFFF);
+    pglDepthMask(0);
     func_004A4550(2, 1);
     func_004A4550(3, 1);
     func_004AA168(0x80FFFFFF);

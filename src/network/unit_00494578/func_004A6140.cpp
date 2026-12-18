@@ -11,7 +11,7 @@ struct Spr {
     unsigned short x26C; unsigned short y26E; char p270[0x288 - 0x270];
     int offX; int offY; char p290[0xC20 - 0x290]; u32 uC20;
 };
-extern "C" void func_0049FE28() throw();
+extern "C" void pglFlush() throw();
 extern "C" void func_004A6140(int x0, int w, int x1, int h) {
     Spr *s = (Spr *)spr_base();
     int ox = s->offX;
@@ -20,7 +20,7 @@ extern "C" void func_004A6140(int x0, int w, int x1, int h) {
     u32 lb = s->x26C + (x1 + ox) * 16;
     u32 a = (s->y26E + s->offY * 16 + (w << shift)) << 16 | la;
     u32 b = (s->y26E + s->offY * 16 + (h << shift)) << 16 | lb;
-    func_0049FE28();
+    pglFlush();
     u32 *p = (u32 *)s->cur;
     p[0] = 0x10000005;
     p[2] = 0x11000000;
