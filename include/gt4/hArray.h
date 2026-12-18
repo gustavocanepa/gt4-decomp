@@ -102,7 +102,7 @@ s32 hArray__deepCopy(struct hArray *, const struct hObject *);
  *  45: 0x0030B200
  *  46: 0x0030B228
  *  47: 0x0030B250
- *  48: 0x002EE9F0
+ *  48: 0x002EE9F0  hArray__op_elem [GT4 dispatch]
  */
 
 #endif /* GT4_hArray_H */

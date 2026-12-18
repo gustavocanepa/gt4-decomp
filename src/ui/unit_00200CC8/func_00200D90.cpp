@@ -38,7 +38,7 @@ extern "C" int mComposite__GetClassID(void);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
 extern char D_0082A218[];
-extern "C" void MBox__global_0082A218(void);
+extern "C" void MBox__script_new(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 
 extern "C" void func_00200D90(Obj *cls) {
@@ -63,5 +63,5 @@ extern "C" void func_00200D90(Obj *cls) {
         }
     }
     func_002F3A30(cls, mComposite__GetClassID());
-    func_00306780(cls, D_0082A218, MBox__global_0082A218);
+    func_00306780(cls, D_0082A218, MBox__script_new);
 }

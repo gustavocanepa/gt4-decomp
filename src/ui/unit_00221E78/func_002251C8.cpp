@@ -80,7 +80,7 @@ extern char D_006982C8[];
 extern char D_006982D8[];
 extern char D_006982E8[];
 extern char D_0082DB28[];
-extern "C" void MNetConf__global_0082DB28(void);
+extern "C" void MNetConf__script_new(void);
 extern "C" void MNetConf__get_nickname(void);
 extern "C" void MNetConf__set_nickname(void);
 extern "C" void MNetConf__get_use_dhcp(void);
@@ -160,7 +160,7 @@ extern "C" void func_002251C8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082DB28, MNetConf__global_0082DB28);
+    func_00306780(cls, D_0082DB28, MNetConf__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698108;

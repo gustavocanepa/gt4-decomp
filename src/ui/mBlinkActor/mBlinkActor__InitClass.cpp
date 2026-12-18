@@ -55,8 +55,8 @@ extern char D_0069A700[];
 extern char D_0069A708[];
 extern char D_008328A0[];
 extern char D_00832898[];
-extern "C" void MBlinkActor__global_008328A0(void);
-extern "C" void MBlinkActor__global_00832898(void);
+extern "C" void MBlinkActor__script_new(void);
+extern "C" void MBlinkActor__script_init(void);
 extern "C" void MBlinkActor__get_repeat(void);
 extern "C" void MBlinkActor__set_repeat(void);
 extern "C" void MBlinkActor__get_reverse_phase(void);
@@ -100,8 +100,8 @@ extern "C" void mBlinkActor__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_008328A0, MBlinkActor__global_008328A0);
-    func_002F36E0(cls, D_00832898, MBlinkActor__global_00832898);
+    func_00306780(cls, D_008328A0, MBlinkActor__script_new);
+    func_002F36E0(cls, D_00832898, MBlinkActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069A6C0;

@@ -6,13 +6,13 @@ void *memcpy(void *, const void *, unsigned int);
 s32 hObject__structor_1();                            /* extern */
 
 extern char hInt__vtable[];
-struct hInt__structor_1_arg1 {
+struct IntCopySource {
     u8 pad0[0x10];
-    s32 unk10;
+    s32 value;
 };
 
-s32 hInt__structor_1(struct hInt *arg0, struct hInt__structor_1_arg1 *arg1) {
+s32 hInt__structor_1(struct hInt *self, struct IntCopySource *source) {
     hObject__structor_1();
-    arg0->unk4_s32 = (s32)hInt__vtable;
-    arg0->unk10 = (s32) arg1->unk10;
+    self->unk4_s32 = (s32)hInt__vtable;
+    self->value = (s32) source->value;
 }

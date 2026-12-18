@@ -61,7 +61,7 @@ extern char D_00692330[];
 extern char D_00692338[];
 extern char D_00692348[];
 extern char D_00824FC0[];
-extern "C" void MPhotoMapWindow__global_00824FC0(void);
+extern "C" void MPhotoMapWindow__script_new(void);
 extern "C" void MPhotoMapWindow__get_wheel_angle(void);
 extern "C" void MPhotoMapWindow__get_lightness(void);
 extern "C" void MPhotoMapWindow__get_color_filter(void);
@@ -109,7 +109,7 @@ extern "C" void func_001965A0(Obj *cls) {
         }
     }
     func_002F3A30(cls, mBox__GetClassID());
-    func_00306780(cls, D_00824FC0, MPhotoMapWindow__global_00824FC0);
+    func_00306780(cls, D_00824FC0, MPhotoMapWindow__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00692288;

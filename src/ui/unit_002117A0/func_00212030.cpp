@@ -55,7 +55,7 @@ extern char D_00697A20[];
 extern char D_00697A30[];
 extern char D_00697A48[];
 extern char D_0082B448[];
-extern "C" void MManager__global_0082B448(void);
+extern "C" void MManager__script_new(void);
 extern "C" void MManager__registerClass(void);
 extern "C" void MManager__registerPrototype(void);
 extern "C" void MManager__registerPrototypes(void);
@@ -94,7 +94,7 @@ extern "C" void func_00212030(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082B448, MManager__global_0082B448);
+    func_00306780(cls, D_0082B448, MManager__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_006979A0;

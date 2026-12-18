@@ -49,7 +49,7 @@ extern char D_0069AC20[];
 extern char D_0069AC30[];
 extern char D_0069AC40[];
 extern char D_00834160[];
-extern "C" void MColorFace__global_00834160(void);
+extern "C" void MColorFace__script_new(void);
 extern "C" void MColorFace__get_alpha(void);
 extern "C" void MColorFace__set_alpha(void);
 extern "C" void MColorFace__getColor(void);
@@ -86,7 +86,7 @@ extern "C" void func_00285078(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00834160, MColorFace__global_00834160);
+    func_00306780(cls, D_00834160, MColorFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069AC08;

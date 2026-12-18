@@ -46,7 +46,7 @@ extern char D_0069A820[];
 extern char D_0069A830[];
 extern char D_0069A838[];
 extern char D_00832D20[];
-extern "C" void MBlurFace__global_00832D20(void);
+extern "C" void MBlurFace__script_new(void);
 extern "C" void MBlurFace__get_scale(void);
 extern "C" void MBlurFace__set_scale(void);
 extern "C" void MBlurFace__get_scale_target(void);
@@ -82,7 +82,7 @@ extern "C" void mBlurFace__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mWidget__GetClassID());
-    func_00306780(arg0, D_00832D20, MBlurFace__global_00832D20);
+    func_00306780(arg0, D_00832D20, MBlurFace__script_new);
     {
         Str *ps = &s;
         const char *src = D_0069A830;

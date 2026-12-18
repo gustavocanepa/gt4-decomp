@@ -107,7 +107,7 @@ s32 hModule__getModuleValue(struct hModule *, void *, const struct HSymID *);
  *  45: 0x0030B200
  *  46: 0x0030B228
  *  47: 0x0030B250
- *  48: 0x00304B18
+ *  48: 0x00304B18  hModule__op_elem [GT4 dispatch]
  *  49: 0x00305590  hModule::setName(std::basic_string<char, std::char_traits<char>, std_allocator<char> > const&) [high]
  *  50: 0x003069D8  hModule::getModuleValue(HValue&, HSymID const&) const [high]
  */

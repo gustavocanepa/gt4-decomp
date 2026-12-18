@@ -51,7 +51,7 @@ extern char D_006994F8[];
 extern char D_00699500[];
 extern char D_00699508[];
 extern char D_0082FF88[];
-extern "C" void MTransform__global_0082FF88(void);
+extern "C" void MTransform__script_new(void);
 extern "C" void MTransform__scale(void);
 extern "C" void MTransform__translate(void);
 extern "C" void MTransform__rotate(void);
@@ -87,7 +87,7 @@ extern "C" void mTransform__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082FF88, MTransform__global_0082FF88);
+    func_00306780(cls, D_0082FF88, MTransform__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_006994D8;

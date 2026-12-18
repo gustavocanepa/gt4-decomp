@@ -39,13 +39,11 @@ derived from them are).
   with a clear margin (tools/gthd_names.py's docstring has the rules).
 - Code sizes: GT HD's PPC function is 1.3-2x the EE one (log ratio ~N(0.4, 0.45) over agreeing
   slots), a usable signal for anything bigger than a stub.
-- GT HD's script-object operators are declared in alphabetical order (`op_add`, `op_and`,
-  `op_andand`, ... `op_xor`, vtable slots 24-52); GT4's are not: the bodies of hInt's overrides
-  (slots 21-47) read add, sub, mul, div, mod, (26: no ALU op), eq, ne, four `slt` compares, not,
-  andand, oror, uminus, ..., and, or, xor, lshift, rshift, invert, with `op_elem` last (48). Those
-  slots are left unnamed (their override pattern and sizes are all the same, the alignment cannot
-  tell them apart); the medium-confidence pairing the alignment proposes there is wrong, which is
-  why only high vtable names are applied.
+- GT HD declares the script-object operators in alphabetical order (slots 24–52).
+  GT4's [operator dispatch table](adhoc-names.md) gives the order for slots 21–48,
+  including logical OR before logical AND. The override patterns and code sizes alone
+  cannot distinguish these slots. The GT4 table also corrects the GT HD global
+  pairings at 0083F5C8 and 0083F5E8.
 
 ## What came out
 

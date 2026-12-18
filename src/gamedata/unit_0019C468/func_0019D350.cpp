@@ -58,8 +58,8 @@ extern char D_006926A8[];
 extern char D_006926B8[];
 extern char D_00825440[];
 extern char D_00825438[];
-extern "C" void MPlayerStats__global_00825440(void);
-extern "C" void MPlayerStats__global_00825438(void);
+extern "C" void MPlayerStats__script_new(void);
+extern "C" void MPlayerStats__script_init(void);
 extern "C" void MPlayerStats__unpack(void);
 extern "C" void MPlayerStats__pack(void);
 extern "C" void MPlayerStats__get_age(void);
@@ -105,8 +105,8 @@ extern "C" void func_0019D350(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00825440, MPlayerStats__global_00825440);
-    func_002F36E0(cls, D_00825438, MPlayerStats__global_00825438);
+    func_00306780(cls, D_00825440, MPlayerStats__script_new);
+    func_002F36E0(cls, D_00825438, MPlayerStats__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_00692660;

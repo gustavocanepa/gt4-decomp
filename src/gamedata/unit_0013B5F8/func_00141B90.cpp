@@ -142,8 +142,8 @@ extern char D_0068F4C0[];
 extern char D_0068F4D8[];
 extern char D_00822738[];
 extern char D_00822730[];
-extern "C" void MCarGarage__global_00822738(void);
-extern "C" void MCarGarage__global_00822730(void);
+extern "C" void MCarGarage__script_new(void);
+extern "C" void MCarGarage__script_init(void);
 extern "C" void MCarGarage__copyFrom(void);
 extern "C" void MCarGarage__dump(void);
 extern "C" void MCarGarage__getCarCode(void);
@@ -262,8 +262,8 @@ extern "C" void func_00141B90(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00822738, MCarGarage__global_00822738);
-    func_002F36E0(cls, D_00822730, MCarGarage__global_00822730);
+    func_00306780(cls, D_00822738, MCarGarage__script_new);
+    func_002F36E0(cls, D_00822730, MCarGarage__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0068EEC8;

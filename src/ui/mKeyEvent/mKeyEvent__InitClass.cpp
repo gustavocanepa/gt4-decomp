@@ -49,7 +49,7 @@ extern char D_0069BB88[];
 extern char D_0069BB90[];
 extern char D_0069BB98[];
 extern char D_00837318[];
-extern "C" void MKeyEvent__global_00837318(void);
+extern "C" void MKeyEvent__script_init(void);
 extern "C" void MKeyEvent__get_keysym(void);
 extern "C" void MKeyEvent__get_state(void);
 extern "C" void MKeyEvent__get_port(void);
@@ -82,7 +82,7 @@ extern "C" void mKeyEvent__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWindowEvent__GetClassID());
-    func_002F36E0(cls, D_00837318, MKeyEvent__global_00837318);
+    func_002F36E0(cls, D_00837318, MKeyEvent__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069BB88;

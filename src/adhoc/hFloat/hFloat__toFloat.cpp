@@ -3,6 +3,6 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-f32 hFloat__toFloat(void *arg0) {
-    return ((struct hFloat *)arg0)->unk10;
+f32 hFloat__toFloat(void *self) {
+    return ((struct hFloat *)self)->value;
 }

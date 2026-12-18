@@ -53,7 +53,7 @@ extern char D_0069C738[];
 extern char D_0069C740[];
 extern char D_0069C750[];
 extern char D_008397B0[];
-extern "C" void MOptionMenu__global_008397B0(void);
+extern "C" void MOptionMenu__script_new(void);
 extern "C" void MOptionMenu__get_index(void);
 extern "C" void MOptionMenu__setIndex(void);
 extern "C" void MOptionMenu__getItem(void);
@@ -89,7 +89,7 @@ extern "C" void func_002C7BE8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mFBox__GetClassID());
-    func_00306780(cls, D_008397B0, MOptionMenu__global_008397B0);
+    func_00306780(cls, D_008397B0, MOptionMenu__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069C718;

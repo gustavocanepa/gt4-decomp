@@ -1,0 +1,54 @@
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+typedef short s16;
+typedef int s32;
+typedef float f32;
+
+struct RefCounter;
+struct ConversionEntry {
+    s16 delta;
+    s16 pad;
+    f32 (*fn)(void *);
+};
+struct ArgumentObject {
+    char pad0[4];
+    ConversionEntry *vtbl;
+};
+struct ArgumentHandle {
+    ArgumentObject *obj;
+};
+
+extern "C" void func_002F7BC0(s32 *buf) throw();
+extern "C" void func_002F7B68(s32 *buf, s32 arg1) throw();
+extern "C" void func_002F9160(s32 arg0, f32 arg1);
+extern "C" void func_0030BB18(void *a0);
+extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void func_003285A8(RefCounter *p);
+extern "C" void func_003285F8(RefCounter *p);
+
+extern "C" void float__script_init(s32 *returnSlot, s32 receiver, s32 argc, ArgumentHandle *argv) {
+    s32 handle[4];
+    s32 object;
+    s32 oldObject;
+    if (argc == 1) {
+        func_002F7BC0(handle);
+        object = handle[0];
+        ArgumentObject *obj = argv->obj;
+        ConversionEntry *entry = obj->vtbl + 12;
+        f32 converted = entry->fn((char *)obj + entry->delta);
+        func_002F9160(object, converted);
+        func_002F7B68(handle, 2);
+    }
+    func_0030BB18(handle);
+    if (returnSlot != handle) {
+        object = handle[0];
+        if (object != 0) {
+            func_003285A8((RefCounter *)object);
+        }
+        oldObject = *returnSlot;
+        if (oldObject != 0) {
+            func_003285F8((RefCounter *)oldObject);
+        }
+        *returnSlot = object;
+    }
+    func_00309378(handle, 2);
+}

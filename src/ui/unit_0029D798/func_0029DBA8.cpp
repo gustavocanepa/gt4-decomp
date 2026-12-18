@@ -50,8 +50,8 @@ extern char D_0069B618[];
 extern char D_0069B620[];
 extern char D_00836568[];
 extern char D_00836560[];
-extern "C" void MGpb__global_00836568(void);
-extern "C" void MGpb__global_00836560(void);
+extern "C" void MGpb__script_new(void);
+extern "C" void MGpb__script_init(void);
 extern "C" void MGpb__unload(void);
 extern "C" void MGpb__get(void);
 
@@ -83,8 +83,8 @@ extern "C" void func_0029DBA8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00836568, MGpb__global_00836568);
-    func_002F36E0(cls, D_00836560, MGpb__global_00836560);
+    func_00306780(cls, D_00836568, MGpb__script_new);
+    func_002F36E0(cls, D_00836560, MGpb__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069B610;
@@ -98,7 +98,7 @@ extern "C" void func_0029DBA8(Obj *cls) {
         }
         namePtr->p = chars;
         func_005C2630(namePtr, 0, -1, literal, func_0057F260(literal));
-        func_002F3818(cls, &name, MGpb__global_00836560);
+        func_002F3818(cls, &name, MGpb__script_init);
         {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {

@@ -76,18 +76,18 @@ f32 hString__toFloat(struct hString *);
  *  18: 0x0030B350
  *  19: 0x0030ABF8
  *  20: 0x0030ACC0
- *  21: 0x003124F8
- *  22: 0x00312740
+ *  21: 0x003124F8  hString__op_add [GT4 dispatch]
+ *  22: 0x00312740  hString__op_sub [GT4 dispatch]
  *  23: 0x0030AE90
  *  24: 0x0030AEB8
  *  25: 0x0030AEE0
  *  26: 0x0030AF08
- *  27: 0x003128F8
- *  28: 0x00312A48
- *  29: 0x00312B98  hString::op_ge(HObject&, HObject const&, int, HObject const*) [medium]
- *  30: 0x00312CE8  hString::op_gt(HObject&, HObject const&, int, HObject const*) [medium]
- *  31: 0x00312E40  hString::op_le(HObject&, HObject const&, int, HObject const*) [medium]
- *  32: 0x00312F90  hString::op_lt(HObject&, HObject const&, int, HObject const*) [medium]
+ *  27: 0x003128F8  hString__op_eq [GT4 dispatch]
+ *  28: 0x00312A48  hString__op_ne [GT4 dispatch]
+ *  29: 0x00312B98  hString__op_gt [GT4 dispatch]
+ *  30: 0x00312CE8  hString__op_ge [GT4 dispatch]
+ *  31: 0x00312E40  hString__op_lt [GT4 dispatch]
+ *  32: 0x00312F90  hString__op_le [GT4 dispatch]
  *  33: 0x0030B020
  *  34: 0x0030B048
  *  35: 0x0030B070

@@ -50,7 +50,7 @@ extern char D_00698CC0[];
 extern char D_00698CD0[];
 extern char D_00698CD8[];
 extern char D_0082ED88[];
-extern "C" void MShell__global_0082ED88(void);
+extern "C" void MShell__script_new(void);
 extern "C" void MShell__get_pipe(void);
 extern "C" void MShell__putMessage(void);
 extern "C" void MShell__execute(void);
@@ -84,7 +84,7 @@ extern "C" void mShell__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082ED88, MShell__global_0082ED88);
+    func_00306780(cls, D_0082ED88, MShell__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698CB8;

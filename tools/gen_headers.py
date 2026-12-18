@@ -45,6 +45,7 @@ import re
 import sys
 
 import project
+import symbols
 
 ROOT = project.ROOT
 CLASSES = os.path.join(ROOT, "config", "classes.json")
@@ -230,11 +231,19 @@ def merged_fields(classes):
 MEMBER = re.compile(r"^\s+(.*\bunk([0-9A-F]+)(?:_\w+)?\b.*?);\s*$")
 
 
+# Key by class and normalized declaration: +0x10 also holds unrelated fields
+# in other objects, and hInt has a second, pointer-shaped view of the same word.
+FIELD_NAMES = {
+    "hInt": {(0x10, "s32 unk10"): "value"},
+    "hFloat": {(0x10, "f32 unk10"): "value"},
+}
+
+
 def header_names(cls):
     """{(offset, declaration with its name as unk<OFF>): name} of the fields the class's header has
     now: the names sources use, which a regenerated header keeps."""
     path = os.path.join(OUT, header_file(cls))
-    out = {}
+    out = dict(FIELD_NAMES.get(cls, {}))
     if not os.path.exists(path):
         return out
     for line in open(path, encoding="utf-8"):
@@ -243,7 +252,7 @@ def header_names(cls):
             continue
         decl, off = m.group(1), int(m.group(2), 16)
         name = re.search(r"\bunk%s(?:_\w+)?\b" % m.group(2), decl).group(0)
-        out[(off, normalize(decl.replace(name, f"unk{off:X}")))] = name
+        out.setdefault((off, normalize(decl.replace(name, f"unk{off:X}"))), name)
     return out
 
 
@@ -593,7 +602,14 @@ class Cxx:
             impls = self.slot_impls(cls, slot)
             m = p.get(slot)
             name, params, const, comment, used = None, None, False, "", set()
-            if m and m.get("confidence") == "high" and m.get("name", "").startswith("~"):
+            # GT4 dispatch order differs from GT HD. Keep the parameters inferred
+            # from GT4 even when the operator itself is known.
+            symbol = symbols.name_of(vt[slot]) or ""
+            if symbol.startswith(cls + "__op_"):
+                name = symbol[len(cls) + 2:]
+                params = self.code_params(impls)
+                comment = "GT4 operator dispatch"
+            elif m and m.get("confidence") == "high" and m.get("name", "").startswith("~"):
                 name, params, comment = "~" + cls, [], m.get("signature", "")  # (this, delete flag) in g++ 2.96
             elif m and m.get("confidence") == "high" and "params" in m:
                 gp, gu = self.gthd_params(m["params"])
@@ -718,7 +734,6 @@ def render_cxx(cls, cx, old):
 def render_decls(cls, cx):
     """C prototypes of the class's functions under their symbol names (`this` first), from the
     GT HD signatures checked against the code: what sources call them as."""
-    import symbols
     own = owners(cx.classes)
     rows, seen = [], set()
     for addr, g in sorted(cx.gthd.items()):
@@ -808,6 +823,9 @@ def render(cls, classes, fields, protos, memo=None, cx=None):
             sig = (m.get("signature") or m.get("name")) if m else None
             same = m and str(m.get("address", "")).lower() in (f"0x{addr:08x}", str(addr))
             gthd = f"  {sig} [{m.get('confidence', '?')}]" if sig and same else ""
+            symbol = symbols.name_of(addr) or ""
+            if symbol.startswith(cls + "__op_") or (gthd and "__op_" in symbol):
+                gthd = f"  {symbol} [GT4 dispatch]"
             lines.append(f" * {slot:3d}: 0x{addr:08X}{gthd}")
         lines.append(" */")
     lines += ["", f"#endif /* {guard} */", ""]
@@ -840,6 +858,9 @@ def test_headers(classes):
         for k, name in enumerate(sorted(set(re.findall(r"\b(unk([0-9A-F]+)(?:_\w+)?)\s*;", m.group(1))))):
             src.append(f'extern "C" int off_{cls}_{k}(void) {{ return (int)&(({cls} *)0)->{name[0]}; }}')
             expect[f"off_{cls}_{k}"] = int(name[1], 16)
+        for (off, _), name in FIELD_NAMES.get(cls, {}).items():
+            src.append(f'extern "C" int off_{cls}_{name}(void) {{ return (int)&(({cls} *)0)->{name}; }}')
+            expect[f"off_{cls}_{name}"] = off
         n = cls
         while n and not (cx.form(n) and cx.virtuals(n) if classes[n].get("vtables") else False):
             n = cx.base(n)
@@ -962,7 +983,6 @@ def convert(classes, targets, write=False, limit=0):
     declarations replaced by the headers' (convert_text); a source changes only on MATCH.
     Returns (matched, tried)."""
     import subprocess
-    import symbols
     decls = {n: c for n, c in header_decls(classes).items() if c in targets}
     srcs = project.sources(refresh=True)
     work = os.path.join(ROOT, "build", "convert")

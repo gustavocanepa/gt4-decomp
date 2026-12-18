@@ -17,7 +17,7 @@
 class hInt : public hObject {
 public:
     union {
-        s32 unk10;
+        s32 value;
         void *unk10_pvoid;
     };
     static s32 GetClassID();  /* 0x002FCA18 */
@@ -32,7 +32,7 @@ struct hInt {
     s32 unk8;
     s32 unkC;
     union {
-        s32 unk10;
+        s32 value;
         void *unk10_pvoid;
     };
 };
@@ -75,33 +75,33 @@ f32 hInt__toFloat(struct hInt *);
  *  18: 0x0030B350
  *  19: 0x0030ABF8
  *  20: 0x0030ACC0
- *  21: 0x002FCA50
- *  22: 0x002FCAE8
- *  23: 0x002FCB80
- *  24: 0x002FCC18
- *  25: 0x002FCCE0
- *  26: 0x002FCDA8
- *  27: 0x002FCE50
- *  28: 0x002FCEE8
- *  29: 0x002FCF80  hInt::op_ge(HObject&, HObject const&, int, HObject const*) [medium]
- *  30: 0x002FD018  hInt::op_gt(HObject&, HObject const&, int, HObject const*) [medium]
- *  31: 0x002FD0B0  hInt::op_le(HObject&, HObject const&, int, HObject const*) [medium]
- *  32: 0x002FD148  hInt::op_lt(HObject&, HObject const&, int, HObject const*) [medium]
- *  33: 0x002FD1E0  hInt::op_mod(HObject&, HObject const&, int, HObject const*) [medium]
- *  34: 0x002FD258  hInt::op_mul(HObject&, HObject const&, int, HObject const*) [medium]
- *  35: 0x002FD300  hInt::op_not(HObject&, HObject const&, int, HObject const*) [medium]
- *  36: 0x002FD398
- *  37: 0x002FD410
- *  38: 0x002FD468
- *  39: 0x002FD4D0
- *  40: 0x002FD538
- *  41: 0x002FD5B8
- *  42: 0x002FD638
- *  43: 0x002FD6D0
- *  44: 0x002FD768
- *  45: 0x002FD800
- *  46: 0x002FD898
- *  47: 0x002FD930
+ *  21: 0x002FCA50  hInt__op_add [GT4 dispatch]
+ *  22: 0x002FCAE8  hInt__op_sub [GT4 dispatch]
+ *  23: 0x002FCB80  hInt__op_mul [GT4 dispatch]
+ *  24: 0x002FCC18  hInt__op_div [GT4 dispatch]
+ *  25: 0x002FCCE0  hInt__op_mod [GT4 dispatch]
+ *  26: 0x002FCDA8  hInt__op_pow [GT4 dispatch]
+ *  27: 0x002FCE50  hInt__op_eq [GT4 dispatch]
+ *  28: 0x002FCEE8  hInt__op_ne [GT4 dispatch]
+ *  29: 0x002FCF80  hInt__op_gt [GT4 dispatch]
+ *  30: 0x002FD018  hInt__op_ge [GT4 dispatch]
+ *  31: 0x002FD0B0  hInt__op_lt [GT4 dispatch]
+ *  32: 0x002FD148  hInt__op_le [GT4 dispatch]
+ *  33: 0x002FD1E0  hInt__op_not [GT4 dispatch]
+ *  34: 0x002FD258  hInt__op_oror [GT4 dispatch]
+ *  35: 0x002FD300  hInt__op_andand [GT4 dispatch]
+ *  36: 0x002FD398  hInt__op_uminus [GT4 dispatch]
+ *  37: 0x002FD410  hInt__op_uplus [GT4 dispatch]
+ *  38: 0x002FD468  hInt__op_pre_increment [GT4 dispatch]
+ *  39: 0x002FD4D0  hInt__op_pre_decrement [GT4 dispatch]
+ *  40: 0x002FD538  hInt__op_post_increment [GT4 dispatch]
+ *  41: 0x002FD5B8  hInt__op_post_decrement [GT4 dispatch]
+ *  42: 0x002FD638  hInt__op_and [GT4 dispatch]
+ *  43: 0x002FD6D0  hInt__op_or [GT4 dispatch]
+ *  44: 0x002FD768  hInt__op_xor [GT4 dispatch]
+ *  45: 0x002FD800  hInt__op_lshift [GT4 dispatch]
+ *  46: 0x002FD898  hInt__op_rshift [GT4 dispatch]
+ *  47: 0x002FD930  hInt__op_invert [GT4 dispatch]
  *  48: 0x0030B278
  */
 

@@ -61,8 +61,8 @@ extern char D_0069D478[];
 extern char D_0083C790[];
 extern char D_0083C788[];
 extern char D_0083C760[];
-extern "C" void adhoc__global_0083C790(void);
-extern "C" void adhoc__global_0083C788(void);
+extern "C" void Array__script_new(void);
+extern "C" void Array__script_init(void);
 extern "C" void adhoc__get_size(void);
 extern "C" void adhoc__unshift(void);
 extern "C" void adhoc__shift(void);
@@ -79,8 +79,8 @@ extern "C" void func_002EE208(Obj *cls) {
     Str name;
     func_00305550(cls, D_0083C738);
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083C790, adhoc__global_0083C790);
-    func_002F36E0(cls, D_0083C788, adhoc__global_0083C788);
+    func_00306780(cls, D_0083C790, Array__script_new);
+    func_002F36E0(cls, D_0083C788, Array__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D428;

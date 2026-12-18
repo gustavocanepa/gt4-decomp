@@ -39,7 +39,7 @@ extern "C" int func_0027F2B8(void);
 extern "C" void func_002F3A30(EventObject *eventObj, s32 classId);
 
 extern char D_00833620[];
-extern "C" void MButtonPressEvent__global_00833620(void);
+extern "C" void MButtonPressEvent__script_new(void);
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 
 extern "C" void func_00280830(EventObject *eventObj) {
@@ -64,5 +64,5 @@ extern "C" void func_00280830(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, func_0027F2B8());
-    func_00306780(eventObj, D_00833620, MButtonPressEvent__global_00833620);
+    func_00306780(eventObj, D_00833620, MButtonPressEvent__script_new);
 }

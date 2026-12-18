@@ -71,8 +71,8 @@ s32 hNil__getClassID(struct hNil *);
  *  24: 0x0030AEB8
  *  25: 0x0030AEE0
  *  26: 0x0030AF08
- *  27: 0x003008B8
- *  28: 0x00300938
+ *  27: 0x003008B8  hNil__op_eq [GT4 dispatch]
+ *  28: 0x00300938  hNil__op_ne [GT4 dispatch]
  *  29: 0x0030AF80
  *  30: 0x0030AFA8
  *  31: 0x0030AFD0

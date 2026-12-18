@@ -65,7 +65,7 @@ extern char D_00697FC8[];
 extern char D_00697FD0[];
 extern char D_00697FE0[];
 extern char D_0082D668[];
-extern "C" void MMovieFace__global_0082D668(void);
+extern "C" void MMovieFace__script_new(void);
 extern "C" void MMovieFace__initialize(void);
 extern "C" void MMovieFace__terminate(void);
 extern "C" void MMovieFace__preload(void);
@@ -114,7 +114,7 @@ extern "C" void func_0021E6A8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mImageFace__GetClassID());
-    func_00306780(cls, D_0082D668, MMovieFace__global_0082D668);
+    func_00306780(cls, D_0082D668, MMovieFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00697F00;

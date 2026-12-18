@@ -53,8 +53,8 @@ extern char D_00697318[];
 extern char D_00697320[];
 extern char D_0082A698[];
 extern char D_0082A690[];
-extern "C" void MColorObject__global_0082A698(void);
-extern "C" void MColorObject__global_0082A690(void);
+extern "C" void MColorObject__script_new(void);
+extern "C" void MColorObject__script_init(void);
 extern "C" void MColorObject__interpolate(void);
 extern "C" void MColorObject__get_r(void);
 extern "C" void MColorObject__set_r(void);
@@ -93,8 +93,8 @@ extern "C" void mColorObject__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082A698, MColorObject__global_0082A698);
-    func_002F36E0(cls, D_0082A690, MColorObject__global_0082A690);
+    func_00306780(cls, D_0082A698, MColorObject__script_new);
+    func_002F36E0(cls, D_0082A690, MColorObject__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_006972F8;

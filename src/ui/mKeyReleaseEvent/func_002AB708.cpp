@@ -39,7 +39,7 @@ extern "C" int func_002A95A8(void);
 extern "C" void func_002F3A30(EventObject *eventObj, s32 classId);
 
 extern char D_008377A0[];
-extern "C" void MKeyReleaseEvent__global_008377A0(void);
+extern "C" void MKeyReleaseEvent__script_new(void);
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 
 extern "C" void func_002AB708(EventObject *eventObj) {
@@ -64,5 +64,5 @@ extern "C" void func_002AB708(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, func_002A95A8());
-    func_00306780(eventObj, D_008377A0, MKeyReleaseEvent__global_008377A0);
+    func_00306780(eventObj, D_008377A0, MKeyReleaseEvent__script_new);
 }

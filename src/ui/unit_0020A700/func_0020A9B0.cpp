@@ -46,7 +46,7 @@ extern "C" void func_002F3860(Obj *cls, Str *name, void (*getter)(void), void (*
 extern char D_00697528[];
 extern char D_00697538[];
 extern char D_0082AB18[];
-extern "C" void MDomNodeList__global_0082AB18(void);
+extern "C" void MDomNodeList__op_elem(void);
 extern "C" void MDomNodeList__get_size(void);
 
 extern "C" void func_0020A9B0(Obj *cls) {
@@ -77,7 +77,7 @@ extern "C" void func_0020A9B0(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_002F36E0(cls, D_0082AB18, MDomNodeList__global_0082AB18);
+    func_002F36E0(cls, D_0082AB18, MDomNodeList__op_elem);
     {
         Str *namePtr = &name;
         const char *literal = D_00697538;

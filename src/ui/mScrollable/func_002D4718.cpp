@@ -39,7 +39,7 @@ extern "C" int mComposite__GetClassID(void);
 extern "C" void func_002F3A30(EventObject *eventObj, s32 classId);
 
 extern char D_0083A770[];
-extern "C" void MScrollable__global_0083A770(void);
+extern "C" void MScrollable__script_new(void);
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 
 extern "C" void func_002D4718(EventObject *eventObj) {
@@ -64,5 +64,5 @@ extern "C" void func_002D4718(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, mComposite__GetClassID());
-    func_00306780(eventObj, D_0083A770, MScrollable__global_0083A770);
+    func_00306780(eventObj, D_0083A770, MScrollable__script_new);
 }

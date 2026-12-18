@@ -44,8 +44,8 @@ extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*han
 extern char D_0069A600[];
 extern char D_00832420[];
 extern char D_00832418[];
-extern "C" void MActivateEvent__global_00832420(void);
-extern "C" void MActivateEvent__global_00832418(void);
+extern "C" void MActivateEvent__script_new(void);
+extern "C" void MActivateEvent__script_init(void);
 
 extern "C" void func_00277678(EventObject *eventObj) {
     StringWrapper moduleNameStr;
@@ -69,6 +69,6 @@ extern "C" void func_00277678(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, mEvent__GetClassID());
-    func_00306780(eventObj, D_00832420, MActivateEvent__global_00832420);
-    func_002F36E0(eventObj, D_00832418, MActivateEvent__global_00832418);
+    func_00306780(eventObj, D_00832420, MActivateEvent__script_new);
+    func_002F36E0(eventObj, D_00832418, MActivateEvent__script_init);
 }

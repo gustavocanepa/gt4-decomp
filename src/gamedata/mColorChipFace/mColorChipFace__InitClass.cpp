@@ -51,7 +51,7 @@ extern char D_0068FED8[];
 extern char D_0068FEE8[];
 extern char D_0068FEF8[];
 extern char D_00823040[];
-extern "C" void MColorChipFace__global_00823040(void);
+extern "C" void MColorChipFace__script_new(void);
 extern "C" void MColorChipFace__setData(void);
 extern "C" void MColorChipFace__setColor(void);
 extern "C" void MColorChipFace__get_image_path0(void);
@@ -85,7 +85,7 @@ extern "C" void mColorChipFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00823040, MColorChipFace__global_00823040);
+    func_00306780(cls, D_00823040, MColorChipFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0068FED0;

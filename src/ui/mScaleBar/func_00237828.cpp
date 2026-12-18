@@ -61,7 +61,7 @@ extern char D_00698B60[];
 extern char D_00698B68[];
 extern char D_00698B78[];
 extern char D_0082E908[];
-extern "C" void MScaleBar__global_0082E908(void);
+extern "C" void MScaleBar__script_new(void);
 extern "C" void MScaleBar__get_value(void);
 extern "C" void MScaleBar__get_current_value(void);
 extern "C" void MScaleBar__get_index(void);
@@ -105,7 +105,7 @@ extern "C" void func_00237828(Obj *cls) {
         }
     }
     func_002F3A30(cls, mFBox__GetClassID());
-    func_00306780(cls, D_0082E908, MScaleBar__global_0082E908);
+    func_00306780(cls, D_0082E908, MScaleBar__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698AE8;

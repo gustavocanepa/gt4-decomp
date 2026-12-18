@@ -40,8 +40,8 @@ extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
 extern char D_00827600[];
 extern char D_008275F8[];
-extern "C" void MEyetoyImageProcessor__global_00827600(void);
-extern "C" void MLoggerControl__global_008212E8(void);
+extern "C" void MEyetoyImageProcessor__script_new(void);
+extern "C" void adhoc__emptyInitializer(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 
 extern "C" void func_001B9A88(Obj *cls) {
@@ -66,6 +66,6 @@ extern "C" void func_001B9A88(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00827600, MEyetoyImageProcessor__global_00827600);
-    func_00306780(cls, D_008275F8, MLoggerControl__global_008212E8);
+    func_00306780(cls, D_00827600, MEyetoyImageProcessor__script_new);
+    func_00306780(cls, D_008275F8, adhoc__emptyInitializer);
 }

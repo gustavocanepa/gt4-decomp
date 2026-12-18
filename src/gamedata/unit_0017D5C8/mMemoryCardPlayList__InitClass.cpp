@@ -57,8 +57,8 @@ extern char D_00691528[];
 extern char D_00691530[];
 extern char D_008246C0[];
 extern char D_008246B8[];
-extern "C" void MMemoryCardPlayList__global_008246C0(void);
-extern "C" void MMemoryCardPlayList__global_008246B8(void);
+extern "C" void MMemoryCardPlayList__script_new(void);
+extern "C" void MMemoryCardPlayList__script_init(void);
 extern "C" void MMemoryCardPlayList__get_size(void);
 extern "C" void MMemoryCardPlayList__append(void);
 extern "C" void MMemoryCardPlayList__remove(void);
@@ -97,8 +97,8 @@ extern "C" void mMemoryCardPlayList__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_008246C0, MMemoryCardPlayList__global_008246C0);
-    func_002F36E0(cls, D_008246B8, MMemoryCardPlayList__global_008246B8);
+    func_00306780(cls, D_008246C0, MMemoryCardPlayList__script_new);
+    func_002F36E0(cls, D_008246B8, MMemoryCardPlayList__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_006914E8;

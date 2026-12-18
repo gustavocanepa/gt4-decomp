@@ -46,7 +46,7 @@ extern char D_00698420[];
 extern char D_00698430[];
 extern char D_00698448[];
 extern char D_0082E1E8[];
-extern "C" void MProject__global_0082E1E8(void);
+extern "C" void MProject__script_new(void);
 extern "C" void MProject__findPage(void);
 extern "C" void MProject__exportRootWindow(void);
 extern "C" void MProject__getDir(void);
@@ -81,7 +81,7 @@ extern "C" void mProject__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mComposite__GetClassID());
-    func_00306780(cls, D_0082E1E8, MProject__global_0082E1E8);
+    func_00306780(cls, D_0082E1E8, MProject__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698420;

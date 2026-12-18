@@ -156,7 +156,7 @@ extern char D_00690958[];
 extern char D_00690968[];
 extern char D_00690980[];
 extern char D_00823700[];
-extern "C" void MGame__global_00823700(void);
+extern "C" void MGame__script_new(void);
 extern "C" void MGame__getConfigScriptFile(void);
 extern "C" void MGame__checkExistValidGameData(void);
 extern "C" void MGame__getOption(void);
@@ -320,7 +320,7 @@ extern "C" void func_00166D38(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00823700, MGame__global_00823700);
+    func_00306780(cls, D_00823700, MGame__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00690200;

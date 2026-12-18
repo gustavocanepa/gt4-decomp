@@ -60,8 +60,8 @@ extern char D_00698960[];
 extern char D_00698970[];
 extern char D_0082E698[];
 extern char D_0082E690[];
-extern "C" void MRootWindow__global_0082E698(void);
-extern "C" void MRootWindow__global_0082E690(void);
+extern "C" void MRootWindow__script_new(void);
+extern "C" void MRootWindow__script_init(void);
 extern "C" void MRootWindow__setFocus(void);
 extern "C" void MRootWindow__getFocusedWidget(void);
 extern "C" void MRootWindow__buildDefaultList(void);
@@ -99,8 +99,8 @@ extern "C" void func_00233498(Obj *cls) {
         }
     }
     func_002F3A30(cls, mFBox__GetClassID());
-    func_00306780(cls, D_0082E698, MRootWindow__global_0082E698);
-    func_002F36E0(cls, D_0082E690, MRootWindow__global_0082E690);
+    func_00306780(cls, D_0082E698, MRootWindow__script_new);
+    func_002F36E0(cls, D_0082E690, MRootWindow__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_006988D0;

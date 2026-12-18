@@ -49,7 +49,7 @@ extern char D_00693A80[];
 extern char D_00693A88[];
 extern char D_00693A98[];
 extern char D_00827A80[];
-extern "C" void MLoggerFace__global_00827A80(void);
+extern "C" void MLoggerFace__script_new(void);
 extern "C" void MLoggerFace__get_control(void);
 extern "C" void MLoggerFace__set_control(void);
 extern "C" void MLoggerFace__get_progress(void);
@@ -85,7 +85,7 @@ extern "C" void mLoggerFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00827A80, MLoggerFace__global_00827A80);
+    func_00306780(cls, D_00827A80, MLoggerFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00693A80;

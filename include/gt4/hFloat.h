@@ -16,7 +16,7 @@
 
 class hFloat : public hObject {
 public:
-    f32 unk10;
+    f32 value;
     static s32 GetClassID();  /* 0x002F7D10 */
 };
 #else
@@ -28,7 +28,7 @@ struct hFloat {
     };
     s32 unk8;
     s32 unkC;
-    f32 unk10;
+    f32 value;
 };
 #endif
 
@@ -69,27 +69,27 @@ f32 hFloat__toFloat(struct hFloat *);
  *  18: 0x0030B350
  *  19: 0x0030ABF8
  *  20: 0x0030ACC0
- *  21: 0x002F7D48
- *  22: 0x002F7DE0
- *  23: 0x002F7E78
- *  24: 0x002F7F10
- *  25: 0x002F7FD8
- *  26: 0x002F80A0
- *  27: 0x002F8140
- *  28: 0x002F81E8
- *  29: 0x002F8290  hFloat::op_ge(HObject&, HObject const&, int, HObject const*) [medium]
- *  30: 0x002F8338  hFloat::op_gt(HObject&, HObject const&, int, HObject const*) [medium]
- *  31: 0x002F83E0  hFloat::op_le(HObject&, HObject const&, int, HObject const*) [medium]
- *  32: 0x002F8488  hFloat::op_lt(HObject&, HObject const&, int, HObject const*) [medium]
- *  33: 0x002F8530  hFloat::op_mod(HObject&, HObject const&, int, HObject const*) [medium]
- *  34: 0x002F85B0  hFloat::op_mul(HObject&, HObject const&, int, HObject const*) [medium]
- *  35: 0x002F8668  hFloat::op_not(HObject&, HObject const&, int, HObject const*) [medium]
- *  36: 0x002F8720
- *  37: 0x002F8798
- *  38: 0x002F8808
- *  39: 0x002F8878
- *  40: 0x002F88E8
- *  41: 0x002F8970
+ *  21: 0x002F7D48  hFloat__op_add [GT4 dispatch]
+ *  22: 0x002F7DE0  hFloat__op_sub [GT4 dispatch]
+ *  23: 0x002F7E78  hFloat__op_mul [GT4 dispatch]
+ *  24: 0x002F7F10  hFloat__op_div [GT4 dispatch]
+ *  25: 0x002F7FD8  hFloat__op_mod [GT4 dispatch]
+ *  26: 0x002F80A0  hFloat__op_pow [GT4 dispatch]
+ *  27: 0x002F8140  hFloat__op_eq [GT4 dispatch]
+ *  28: 0x002F81E8  hFloat__op_ne [GT4 dispatch]
+ *  29: 0x002F8290  hFloat__op_gt [GT4 dispatch]
+ *  30: 0x002F8338  hFloat__op_ge [GT4 dispatch]
+ *  31: 0x002F83E0  hFloat__op_lt [GT4 dispatch]
+ *  32: 0x002F8488  hFloat__op_le [GT4 dispatch]
+ *  33: 0x002F8530  hFloat__op_not [GT4 dispatch]
+ *  34: 0x002F85B0  hFloat__op_oror [GT4 dispatch]
+ *  35: 0x002F8668  hFloat__op_andand [GT4 dispatch]
+ *  36: 0x002F8720  hFloat__op_uminus [GT4 dispatch]
+ *  37: 0x002F8798  hFloat__op_uplus [GT4 dispatch]
+ *  38: 0x002F8808  hFloat__op_pre_increment [GT4 dispatch]
+ *  39: 0x002F8878  hFloat__op_pre_decrement [GT4 dispatch]
+ *  40: 0x002F88E8  hFloat__op_post_increment [GT4 dispatch]
+ *  41: 0x002F8970  hFloat__op_post_decrement [GT4 dispatch]
  *  42: 0x0030B188
  *  43: 0x0030B1B0
  *  44: 0x0030B1D8

@@ -63,8 +63,8 @@ extern char D_00693978[];
 extern char D_00693988[];
 extern char D_00827840[];
 extern char D_00827838[];
-extern "C" void MGTShirt__global_00827840(void);
-extern "C" void MLoggerControl__global_008212E8(void);
+extern "C" void MGTShirt__script_new(void);
+extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MGTShirt__clear(void);
 extern "C" void MGTShirt__get_threshold(void);
 extern "C" void MGTShirt__set_threshold(void);
@@ -116,8 +116,8 @@ extern "C" void mGTShirt__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mEyetoyImageProcessor__GetClassID());
-    func_00306780(cls, D_00827840, MGTShirt__global_00827840);
-    func_00306780(cls, D_00827838, MLoggerControl__global_008212E8);
+    func_00306780(cls, D_00827840, MGTShirt__script_new);
+    func_00306780(cls, D_00827838, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_006938A0;

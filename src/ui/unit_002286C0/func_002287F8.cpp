@@ -46,7 +46,7 @@ extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 extern char D_006983C8[];
 extern char D_006983D8[];
 extern char D_0082DFA8[];
-extern "C" void MProgress__global_0082DFA8(void);
+extern "C" void MProgress__script_new(void);
 extern "C" void MProgress__set_value(void);
 
 extern "C" void func_002287F8(Obj *cls) {
@@ -77,7 +77,7 @@ extern "C" void func_002287F8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082DFA8, MProgress__global_0082DFA8);
+    func_00306780(cls, D_0082DFA8, MProgress__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_006983D8;

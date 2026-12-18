@@ -145,10 +145,10 @@ String helpers in the template (all in `knowledge/runtime-types.md`): `func_005C
 `config/adhoc_methods.txt` (`tools/registration.py names`, rebuilt from splat's listing of every registration function, matched or not) has 2,461
 rows: 1,067 methods and static functions (one callback: `002F3818` / `003068A8`), 1,222 attribute callbacks for 706 attributes (`get_X` = cb1,
 `set_X` = cb2 of `002F3860`; a null callback gives no row) and 172 registrations on a global symbol object (`global_ADDR`, `00306780` / `002F36E0`; the
-symbol's name is interned at static-initialisation time, so only its address is known). Largest: `MOption` 266, `MNetwork` 180, `MGame` 157,
+initializers identify all 172 keys by [built-in ID](adhoc-names.md)). Largest: `MOption` 266, `MNetwork` 180, `MGame` 157,
 `MCarGarage` 150 (with its continuation `func_0014EF00`), `MQuickWork` 89, `MWidget` 79. `MMusic play` is really registered twice (0x2C33D0, then
 0x2C3660); tools/symbols.py names the second `MMusic__play_002C3660`. One address may carry several names (a method and the attribute that uses the same
-callback, e.g. `MCarFace getImagePath` = `get_image_path` = 0x138550); the first row listed is the canonical name.
+callback, e.g. `MCarFace getImagePath` = `get_image_path` = 0x138550); the first row listed wins unless a reviewed name takes precedence.
 
 **Pairing rule (the bug of the first list).** A registration loads its callback either before the `jal` or in the `jal`'s delay slot (after it in
 the listing). The first generator (commit 306dccef) took "the last callback seen before the jal", so a callback in the delay slot went to the *next*

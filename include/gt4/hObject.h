@@ -34,34 +34,34 @@ public:
     virtual s32 isValid() const;  /* 18: hObject::isValid() const */
     virtual s32 call(void *, s32, const HObject *) const;  /* 19: hObject::call(HThread&, int, HObject const*) const */
     virtual s32 call(HObject &, s32, const HObject *) const;  /* 20: hObject::call(HObject&, int, HObject const*) const */
-    virtual s32 virtual_21(s32, s32, s32, s32);  /* 21: parameters from the code */
-    virtual s32 virtual_22(s32, s32, s32, s32);  /* 22: parameters from the code */
-    virtual s32 virtual_23(s32, s32, s32, s32);  /* 23: parameters from the code */
-    virtual s32 virtual_24(s32, s32, s32, s32);  /* 24: parameters from the code */
-    virtual s32 virtual_25(s32, s32, s32, s32);  /* 25: parameters from the code */
-    virtual s32 virtual_26(s32, s32, s32, s32);  /* 26: parameters from the code */
-    virtual s32 virtual_27(s32, s32, s32, s32);  /* 27: parameters from the code */
-    virtual s32 virtual_28(s32, s32, s32, s32);  /* 28: parameters from the code */
-    virtual s32 virtual_29(s32, s32, s32, s32);  /* 29: GT HD (medium): hObject::op_ge(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_30(s32, s32, s32, s32);  /* 30: GT HD (medium): hObject::op_gt(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_31(s32, s32, s32, s32);  /* 31: GT HD (medium): hObject::op_le(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_32(s32, s32, s32, s32);  /* 32: GT HD (medium): hObject::op_lt(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_33(s32, s32);  /* 33: GT HD (medium): hObject::op_mod(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_34(s32, s32, s32, s32);  /* 34: GT HD (medium): hObject::op_mul(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_35(s32, s32, s32, s32);  /* 35: GT HD (medium): hObject::op_not(HObject&, HObject const&, int, HObject const*); parameters from the code */
-    virtual s32 virtual_36(s32, s32);  /* 36: parameters from the code */
-    virtual s32 virtual_37(s32, s32);  /* 37: parameters from the code */
-    virtual s32 virtual_38(s32, s32);  /* 38: parameters from the code */
-    virtual s32 virtual_39(s32, s32);  /* 39: parameters from the code */
-    virtual s32 virtual_40(s32, s32);  /* 40: parameters from the code */
-    virtual s32 virtual_41(s32, s32);  /* 41: parameters from the code */
-    virtual s32 virtual_42(s32, s32, s32, s32);  /* 42: parameters from the code */
-    virtual s32 virtual_43(s32, s32, s32, s32);  /* 43: parameters from the code */
-    virtual s32 virtual_44(s32, s32, s32, s32);  /* 44: parameters from the code */
-    virtual s32 virtual_45(s32, s32, s32, s32);  /* 45: parameters from the code */
-    virtual s32 virtual_46(s32, s32, s32, s32);  /* 46: parameters from the code */
-    virtual s32 virtual_47(s32, s32);  /* 47: parameters from the code */
-    virtual s32 virtual_48(s32, s32, s32, s32);  /* 48: parameters from the code */
+    virtual s32 op_add(s32, s32, s32, s32);  /* 21: GT4 operator dispatch */
+    virtual s32 op_sub(s32, s32, s32, s32);  /* 22: GT4 operator dispatch */
+    virtual s32 op_mul(s32, s32, s32, s32);  /* 23: GT4 operator dispatch */
+    virtual s32 op_div(s32, s32, s32, s32);  /* 24: GT4 operator dispatch */
+    virtual s32 op_mod(s32, s32, s32, s32);  /* 25: GT4 operator dispatch */
+    virtual s32 op_pow(s32, s32, s32, s32);  /* 26: GT4 operator dispatch */
+    virtual s32 op_eq(s32, s32, s32, s32);  /* 27: GT4 operator dispatch */
+    virtual s32 op_ne(s32, s32, s32, s32);  /* 28: GT4 operator dispatch */
+    virtual s32 op_gt(s32, s32, s32, s32);  /* 29: GT4 operator dispatch */
+    virtual s32 op_ge(s32, s32, s32, s32);  /* 30: GT4 operator dispatch */
+    virtual s32 op_lt(s32, s32, s32, s32);  /* 31: GT4 operator dispatch */
+    virtual s32 op_le(s32, s32, s32, s32);  /* 32: GT4 operator dispatch */
+    virtual s32 op_not(s32, s32);  /* 33: GT4 operator dispatch */
+    virtual s32 op_oror(s32, s32, s32, s32);  /* 34: GT4 operator dispatch */
+    virtual s32 op_andand(s32, s32, s32, s32);  /* 35: GT4 operator dispatch */
+    virtual s32 op_uminus(s32, s32);  /* 36: GT4 operator dispatch */
+    virtual s32 op_uplus(s32, s32);  /* 37: GT4 operator dispatch */
+    virtual s32 op_pre_increment(s32, s32);  /* 38: GT4 operator dispatch */
+    virtual s32 op_pre_decrement(s32, s32);  /* 39: GT4 operator dispatch */
+    virtual s32 op_post_increment(s32, s32);  /* 40: GT4 operator dispatch */
+    virtual s32 op_post_decrement(s32, s32);  /* 41: GT4 operator dispatch */
+    virtual s32 op_and(s32, s32, s32, s32);  /* 42: GT4 operator dispatch */
+    virtual s32 op_or(s32, s32, s32, s32);  /* 43: GT4 operator dispatch */
+    virtual s32 op_xor(s32, s32, s32, s32);  /* 44: GT4 operator dispatch */
+    virtual s32 op_lshift(s32, s32, s32, s32);  /* 45: GT4 operator dispatch */
+    virtual s32 op_rshift(s32, s32, s32, s32);  /* 46: GT4 operator dispatch */
+    virtual s32 op_invert(s32, s32);  /* 47: GT4 operator dispatch */
+    virtual s32 op_elem(s32, s32, s32, s32);  /* 48: GT4 operator dispatch */
     static s32 GetClassID();  /* 0x00309CC0 */
     static s32 InitClass(hClass *);  /* 0x00309D00 */
     s32 isInstanceOf(hClass *) const;  /* 0x0030AA08 */
@@ -117,34 +117,34 @@ void hObject__send(struct hObject *, struct HObject *, const struct HSymID *, s3
  *  18: 0x0030B350  hObject::isValid() const [high]
  *  19: 0x0030ABF8  hObject::call(HThread&, int, HObject const*) const [high]
  *  20: 0x0030ACC0  hObject::call(HObject&, int, HObject const*) const [high]
- *  21: 0x0030AE40
- *  22: 0x0030AE68
- *  23: 0x0030AE90
- *  24: 0x0030AEB8
- *  25: 0x0030AEE0
- *  26: 0x0030AF08
- *  27: 0x0030AF30
- *  28: 0x0030AF58
- *  29: 0x0030AF80  hObject::op_ge(HObject&, HObject const&, int, HObject const*) [medium]
- *  30: 0x0030AFA8  hObject::op_gt(HObject&, HObject const&, int, HObject const*) [medium]
- *  31: 0x0030AFD0  hObject::op_le(HObject&, HObject const&, int, HObject const*) [medium]
- *  32: 0x0030AFF8  hObject::op_lt(HObject&, HObject const&, int, HObject const*) [medium]
- *  33: 0x0030B020  hObject::op_mod(HObject&, HObject const&, int, HObject const*) [medium]
- *  34: 0x0030B048  hObject::op_mul(HObject&, HObject const&, int, HObject const*) [medium]
- *  35: 0x0030B070  hObject::op_not(HObject&, HObject const&, int, HObject const*) [medium]
- *  36: 0x0030B098
- *  37: 0x0030B0C0
- *  38: 0x0030B0E8
- *  39: 0x0030B110
- *  40: 0x0030B138
- *  41: 0x0030B160
- *  42: 0x0030B188
- *  43: 0x0030B1B0
- *  44: 0x0030B1D8
- *  45: 0x0030B200
- *  46: 0x0030B228
- *  47: 0x0030B250
- *  48: 0x0030B278
+ *  21: 0x0030AE40  hObject__op_add [GT4 dispatch]
+ *  22: 0x0030AE68  hObject__op_sub [GT4 dispatch]
+ *  23: 0x0030AE90  hObject__op_mul [GT4 dispatch]
+ *  24: 0x0030AEB8  hObject__op_div [GT4 dispatch]
+ *  25: 0x0030AEE0  hObject__op_mod [GT4 dispatch]
+ *  26: 0x0030AF08  hObject__op_pow [GT4 dispatch]
+ *  27: 0x0030AF30  hObject__op_eq [GT4 dispatch]
+ *  28: 0x0030AF58  hObject__op_ne [GT4 dispatch]
+ *  29: 0x0030AF80  hObject__op_gt [GT4 dispatch]
+ *  30: 0x0030AFA8  hObject__op_ge [GT4 dispatch]
+ *  31: 0x0030AFD0  hObject__op_lt [GT4 dispatch]
+ *  32: 0x0030AFF8  hObject__op_le [GT4 dispatch]
+ *  33: 0x0030B020  hObject__op_not [GT4 dispatch]
+ *  34: 0x0030B048  hObject__op_oror [GT4 dispatch]
+ *  35: 0x0030B070  hObject__op_andand [GT4 dispatch]
+ *  36: 0x0030B098  hObject__op_uminus [GT4 dispatch]
+ *  37: 0x0030B0C0  hObject__op_uplus [GT4 dispatch]
+ *  38: 0x0030B0E8  hObject__op_pre_increment [GT4 dispatch]
+ *  39: 0x0030B110  hObject__op_pre_decrement [GT4 dispatch]
+ *  40: 0x0030B138  hObject__op_post_increment [GT4 dispatch]
+ *  41: 0x0030B160  hObject__op_post_decrement [GT4 dispatch]
+ *  42: 0x0030B188  hObject__op_and [GT4 dispatch]
+ *  43: 0x0030B1B0  hObject__op_or [GT4 dispatch]
+ *  44: 0x0030B1D8  hObject__op_xor [GT4 dispatch]
+ *  45: 0x0030B200  hObject__op_lshift [GT4 dispatch]
+ *  46: 0x0030B228  hObject__op_rshift [GT4 dispatch]
+ *  47: 0x0030B250  hObject__op_invert [GT4 dispatch]
+ *  48: 0x0030B278  hObject__op_elem [GT4 dispatch]
  */
 
 #endif /* GT4_hObject_H */

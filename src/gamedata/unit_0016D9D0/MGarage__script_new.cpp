@@ -1,0 +1,28 @@
+#include "types.h"
+
+struct RefCounter;
+
+extern s32 D_00622F4C;
+extern "C" void func_00170A18(void *, void *);
+extern "C" void func_0016D7F0(void *, s32);
+extern "C" void func_003285A8(RefCounter *p);
+extern "C" void func_003285F8(RefCounter *p);
+
+extern "C" void MGarage__script_new(s32 *result) {
+    s32 temporaryHandle[4];
+    s32 newObject;
+    s32 oldObject;
+    func_00170A18(temporaryHandle, (void *)(D_00622F4C + 0xBC30));
+    if (result != temporaryHandle) {
+        newObject = temporaryHandle[0];
+        if (newObject != 0) {
+            func_003285A8((RefCounter *)newObject);
+        }
+        oldObject = *result;
+        if (oldObject != 0) {
+            func_003285F8((RefCounter *)oldObject);
+        }
+        *result = newObject;
+    }
+    func_0016D7F0(temporaryHandle, 2);
+}

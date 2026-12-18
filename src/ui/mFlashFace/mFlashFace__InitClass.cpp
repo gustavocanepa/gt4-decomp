@@ -56,7 +56,7 @@ extern char D_0069B238[];
 extern char D_0069B240[];
 extern char D_0069B248[];
 extern char D_00835A20[];
-extern "C" void MFlashFace__global_00835A20(void);
+extern "C" void MFlashFace__script_new(void);
 extern "C" void MFlashFace__get_flash_path(void);
 extern "C" void MFlashFace__set_flash_path(void);
 extern "C" void MFlashFace__get_cache(void);
@@ -97,7 +97,7 @@ extern "C" void mFlashFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00835A20, MFlashFace__global_00835A20);
+    func_00306780(cls, D_00835A20, MFlashFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069B1E8;

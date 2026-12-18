@@ -1,9 +1,0 @@
-#include "types.h"
-
-extern char D_0083F5D0[];
-
-extern "C" void hObject__send(s32 arg0, void *arg1, void *arg2);
-
-extern "C" void mLoggerControl__virtual_28(void *arg0, void *arg1, s32 *arg2) {
-    hObject__send(*arg2, arg1, D_0083F5D0);
-}

@@ -44,8 +44,8 @@ extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*han
 extern char D_0069A680[];
 extern char D_00832660[];
 extern char D_00832658[];
-extern "C" void MAnchorActor__global_00832660(void);
-extern "C" void MAnchorActor__global_00832658(void);
+extern "C" void MAnchorActor__script_new(void);
+extern "C" void MAnchorActor__script_init(void);
 
 extern "C" void func_00278500(EventObject *eventObj) {
     StringWrapper moduleNameStr;
@@ -69,6 +69,6 @@ extern "C" void func_00278500(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, func_001FF0F8());
-    func_00306780(eventObj, D_00832660, MAnchorActor__global_00832660);
-    func_002F36E0(eventObj, D_00832658, MAnchorActor__global_00832658);
+    func_00306780(eventObj, D_00832660, MAnchorActor__script_new);
+    func_002F36E0(eventObj, D_00832658, MAnchorActor__script_init);
 }

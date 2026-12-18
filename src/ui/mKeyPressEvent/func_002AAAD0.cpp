@@ -49,8 +49,8 @@ extern char D_0069BC38[];
 extern char D_0069BC48[];
 extern char D_00837560[];
 extern char D_00837558[];
-extern "C" void MKeyPressEvent__global_00837560(void);
-extern "C" void MKeyPressEvent__global_00837558(void);
+extern "C" void MKeyPressEvent__script_new(void);
+extern "C" void MKeyPressEvent__script_init(void);
 extern "C" void MKeyPressEvent__get_repeat(void);
 
 extern "C" void func_002AAAD0(Obj *arg0) {
@@ -81,8 +81,8 @@ extern "C" void func_002AAAD0(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, func_002A95A8());
-    func_00306780(arg0, D_00837560, MKeyPressEvent__global_00837560);
-    func_002F36E0(arg0, D_00837558, MKeyPressEvent__global_00837558);
+    func_00306780(arg0, D_00837560, MKeyPressEvent__script_new);
+    func_002F36E0(arg0, D_00837558, MKeyPressEvent__script_init);
     {
         Str *ps = &s;
         const char *src = D_0069BC48;

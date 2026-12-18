@@ -60,8 +60,8 @@ extern char D_0068DD00[];
 extern char D_0068DD10[];
 extern char D_008212F0[];
 extern char D_008212E8[];
-extern "C" void MLoggerControl__global_008212F0(void);
-extern "C" void MLoggerControl__global_008212E8(void);
+extern "C" void MLoggerControl__script_new(void);
+extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MLoggerControl__analyze_start(void);
 extern "C" void MLoggerControl__analyze_stop(void);
 extern "C" void MLoggerControl__getCarName(void);
@@ -115,8 +115,8 @@ extern "C" void func_0011F1E0(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_008212F0, MLoggerControl__global_008212F0);
-    func_00306780(arg0, D_008212E8, MLoggerControl__global_008212E8);
+    func_00306780(arg0, D_008212F0, MLoggerControl__script_new);
+    func_00306780(arg0, D_008212E8, adhoc__emptyInitializer);
     {
         Str *ps = &s;
         const char *src = D_0068DC00;

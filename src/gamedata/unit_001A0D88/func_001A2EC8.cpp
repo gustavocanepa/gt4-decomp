@@ -74,8 +74,8 @@ extern char D_00692A48[];
 extern char D_00692A58[];
 extern char D_00825B00[];
 extern char D_00825AF8[];
-extern "C" void MRaceData__global_00825B00(void);
-extern "C" void MRaceData__global_00825AF8(void);
+extern "C" void MRaceData__script_new(void);
+extern "C" void MRaceData__script_init(void);
 extern "C" void MRaceData__get_gold_time(void);
 extern "C" void MRaceData__get_silver_time(void);
 extern "C" void MRaceData__get_bronze_time(void);
@@ -130,8 +130,8 @@ extern "C" void func_001A2EC8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00825B00, MRaceData__global_00825B00);
-    func_002F36E0(cls, D_00825AF8, MRaceData__global_00825AF8);
+    func_00306780(cls, D_00825B00, MRaceData__script_new);
+    func_002F36E0(cls, D_00825AF8, MRaceData__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_00692890;

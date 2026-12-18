@@ -70,8 +70,8 @@ extern char D_0083D680[];
 extern char D_0083D690[];
 extern char D_0083D6A0[];
 extern char D_0083D688[];
-extern "C" void float__global_0083D750(void);
-extern "C" void float__global_0083D748(void);
+extern "C" void float__script_new(void);
+extern "C" void float__script_init(void);
 extern "C" void float__get_value(void);
 extern "C" void float__set_value(void);
 
@@ -103,8 +103,8 @@ extern "C" void func_002F8D10(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083D750, float__global_0083D750);
-    func_002F36E0(cls, D_0083D748, float__global_0083D748);
+    func_00306780(cls, D_0083D750, float__script_new);
+    func_002F36E0(cls, D_0083D748, float__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069D848;

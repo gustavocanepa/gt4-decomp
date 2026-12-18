@@ -61,7 +61,7 @@ extern char D_0069CDE8[];
 extern char D_0069CDF8[];
 extern char D_0069CE00[];
 extern char D_0083ABF0[];
-extern "C" void MSelectBox__global_0083ABF0(void);
+extern "C" void MSelectBox__script_new(void);
 extern "C" void MSelectBox__get_index(void);
 extern "C" void MSelectBox__set_index(void);
 extern "C" void MSelectBox__moveIndex(void);
@@ -106,7 +106,7 @@ extern "C" void func_002D9858(Obj *cls) {
         }
     }
     func_002F3A30(cls, mScrollable__GetClassID());
-    func_00306780(cls, D_0083ABF0, MSelectBox__global_0083ABF0);
+    func_00306780(cls, D_0083ABF0, MSelectBox__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069CD40;

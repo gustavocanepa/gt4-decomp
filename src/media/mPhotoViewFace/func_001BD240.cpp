@@ -39,7 +39,7 @@ extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
 extern char D_00827CC0[];
-extern "C" void MPhotoViewFace__global_00827CC0(void);
+extern "C" void MPhotoViewFace__script_new(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
 
 extern "C" void func_001BD240(Obj *cls) {
@@ -64,5 +64,5 @@ extern "C" void func_001BD240(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_00827CC0, MPhotoViewFace__global_00827CC0);
+    func_00306780(cls, D_00827CC0, MPhotoViewFace__script_new);
 }

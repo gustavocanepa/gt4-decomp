@@ -109,7 +109,13 @@ def main():
         for k, s in enumerate(sorted(set(c["structors"]))):
             lines.append(f"{name}__structor_{k} = 0x{s:08X}; // type:func")
     os.makedirs(os.path.join(ROOT, "config"), exist_ok=True)
-    open(os.path.join(ROOT, "config", "symbol_addrs.txt"), "w", newline="\n").write("\n".join(lines) + "\n")
+    path = os.path.join(ROOT, "config", "symbol_addrs.txt")
+    # Keep names established independently of RTTI, including inherited operators.
+    if os.path.exists(path):
+        with open(path) as old:
+            lines.extend(line.rstrip() for line in old if re.search(r"type:(?:func|data) reviewed\b", line))
+    with open(path, "w", newline="\n") as out:
+        out.write("\n".join(lines) + "\n")
 
     named = sum(len(c["methods"]) + len(set(c["structors"])) + 1 for c in classes.values())
     print(f"{len(names)} class names, {len(classes)} classes with a type_info function, "

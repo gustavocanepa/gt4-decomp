@@ -53,7 +53,7 @@ extern char D_0069BA48[];
 extern char D_0069BA50[];
 extern char D_0069BA58[];
 extern char D_008370E0[];
-extern "C" void MInputTextFace__global_008370E0(void);
+extern "C" void MInputTextFace__script_new(void);
 extern "C" void MInputTextFace__putString(void);
 extern "C" void MInputTextFace__backspace(void);
 extern "C" void MInputTextFace__delete(void);
@@ -90,7 +90,7 @@ extern "C" void func_002A6670(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWidget__GetClassID());
-    func_00306780(cls, D_008370E0, MInputTextFace__global_008370E0);
+    func_00306780(cls, D_008370E0, MInputTextFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069BA20;

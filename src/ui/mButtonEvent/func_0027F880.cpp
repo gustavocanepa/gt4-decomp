@@ -51,7 +51,7 @@ extern char D_0069A950[];
 extern char D_0069A958[];
 extern char D_0069A960[];
 extern char D_008333D8[];
-extern "C" void MButtonEvent__global_008333D8(void);
+extern "C" void MButtonEvent__script_init(void);
 extern "C" void MButtonEvent__get_x(void);
 extern "C" void MButtonEvent__get_y(void);
 extern "C" void MButtonEvent__get_button(void);
@@ -86,7 +86,7 @@ extern "C" void func_0027F880(Obj *cls) {
         }
     }
     func_002F3A30(cls, mWindowEvent__GetClassID());
-    func_002F36E0(cls, D_008333D8, MButtonEvent__global_008333D8);
+    func_002F36E0(cls, D_008333D8, MButtonEvent__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069A940;

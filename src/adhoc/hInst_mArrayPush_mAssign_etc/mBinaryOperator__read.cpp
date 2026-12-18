@@ -1,13 +1,14 @@
 #include "types.h"
+#include "adhoc_operator.h"
 
 struct Rep {
     s32 len;
     s32 cap;
     s32 ref;
-    s32 sel;
+    s32 selfish;
 };
 
-struct S00659988 {
+struct HeapInfo {
     const char *name;
 };
 
@@ -16,65 +17,55 @@ struct Str {
     char pad[0xC];
 };
 
-struct W {
-    s32 v;
-};
-
-struct P8 {
-    s32 a;
-    s32 b;
-};
-
-struct Self {
+struct OperatorInstruction {
     char pad0[8];
-    W m8;
-    P8 mC;
+    OperatorSymbol symbol;
+    OperatorMethod op;
 };
 
-struct WTmp {
-    W w;
+struct SymbolTemp {
+    OperatorSymbol symbol;
     char pad[0xC];
 };
 
 extern Rep D_00659FA8;
 
-extern "C" void func_002FFA40(void *arg0, Str *s);
-extern "C" P8 func_0030B358(W *w);
-extern "C" s32 HSymID__GetID(Str *s);
-extern "C" char *func_005C2560(Rep *r);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void func_002FFA40(void *arg0, Str *operatorName);
+extern "C" s32 HSymID__GetID(Str *operatorName);
+extern "C" char *func_005C2560(Rep *emptyRep);
+extern "C" struct HeapInfo *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 
-extern "C" void mBinaryOperator__read(Self *self, void *arg1) {
-    Str s;
-    WTmp t;
-    W *dst = &self->m8;
-    W *pt;
+extern "C" void mBinaryOperator__read(OperatorInstruction *self, void *reader) {
+    Str operatorName;
+    SymbolTemp temporary;
+    OperatorSymbol *destination = &self->symbol;
+    OperatorSymbol *source;
     {
-        Rep *r = &D_00659FA8;
-        char *d = (char *)(r + 1);
-        if (r->sel != 0) {
-            d = func_005C2560(r);
+        Rep *emptyRep = &D_00659FA8;
+        char *text = (char *)(emptyRep + 1);
+        if (emptyRep->selfish != 0) {
+            text = func_005C2560(emptyRep);
         } else {
-            r->ref++;
+            emptyRep->ref++;
         }
-        s.p = d;
+        operatorName.p = text;
     }
-    func_002FFA40(arg1, &s);
-    pt = &t.w;
-    pt->v = HSymID__GetID(&s);
-    if (dst != pt) {
-        dst->v = pt->v;
-    }
-    {
-        P8 r = func_0030B358(dst);
-        self->mC = r;
+    func_002FFA40(reader, &operatorName);
+    source = &temporary.symbol;
+    source->id = HSymID__GetID(&operatorName);
+    if (destination != source) {
+        destination->id = source->id;
     }
     {
-        Rep *q = (Rep *)(s.p - 0x10);
-        if (--q->ref == 0) {
-            s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+        OperatorMethod method = lookupOperatorBySymbolId(destination);
+        self->op = method;
+    }
+    {
+        Rep *rep = (Rep *)(operatorName.p - 0x10);
+        if (--rep->ref == 0) {
+            s32 size = rep->cap + 0x10;
+            func_00326798(rep, size, 4, func_005C11A8()->name);
         }
     }
 }

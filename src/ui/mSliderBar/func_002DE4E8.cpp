@@ -57,7 +57,7 @@ extern char D_0069CF28[];
 extern char D_0069CF30[];
 extern char D_0069CF40[];
 extern char D_0083B070[];
-extern "C" void MSliderBar__global_0083B070(void);
+extern "C" void MSliderBar__script_new(void);
 extern "C" void MSliderBar__get_is_popuped(void);
 extern "C" void MSliderBar__get_index(void);
 extern "C" void MSliderBar__set_index(void);
@@ -103,7 +103,7 @@ extern "C" void func_002DE4E8(Obj *cls) {
         }
     }
     func_002F3A30(cls, mFBox__GetClassID());
-    func_00306780(cls, D_0083B070, MSliderBar__global_0083B070);
+    func_00306780(cls, D_0083B070, MSliderBar__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069CED8;

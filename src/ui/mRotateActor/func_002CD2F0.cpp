@@ -58,8 +58,8 @@ extern char D_0069C950[];
 extern char D_0069C958[];
 extern char D_00839E70[];
 extern char D_00839E68[];
-extern "C" void MRotateActor__global_00839E70(void);
-extern "C" void MRotateActor__global_00839E68(void);
+extern "C" void MRotateActor__script_new(void);
+extern "C" void MRotateActor__script_init(void);
 extern "C" void MRotateActor__warp(void);
 extern "C" void MRotateActor__doFlip(void);
 extern "C" void MRotateActor__get_destination(void);
@@ -99,8 +99,8 @@ extern "C" void func_002CD2F0(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_00839E70, MRotateActor__global_00839E70);
-    func_002F36E0(cls, D_00839E68, MRotateActor__global_00839E68);
+    func_00306780(cls, D_00839E70, MRotateActor__script_new);
+    func_002F36E0(cls, D_00839E68, MRotateActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069C908;

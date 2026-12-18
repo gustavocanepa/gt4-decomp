@@ -49,7 +49,7 @@ extern char D_0069C808[];
 extern char D_0069C818[];
 extern char D_0069C828[];
 extern char D_008399F0[];
-extern "C" void MProgressFace__global_008399F0(void);
+extern "C" void MProgressFace__script_new(void);
 extern "C" void MProgressFace__get_progress(void);
 extern "C" void MProgressFace__set_progress(void);
 extern "C" void MProgressFace__get_raw_mode(void);
@@ -84,7 +84,7 @@ extern "C" void mProgressFace__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, mImageFace__GetClassID());
-    func_00306780(cls, D_008399F0, MProgressFace__global_008399F0);
+    func_00306780(cls, D_008399F0, MProgressFace__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0069C808;

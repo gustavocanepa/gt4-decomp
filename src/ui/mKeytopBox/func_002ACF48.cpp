@@ -39,7 +39,7 @@ extern "C" int mComposite__GetClassID(void);
 extern "C" void func_002F3A30(EventObject *eventObj, s32 classId);
 
 extern char D_00837C20[];
-extern "C" void MKeytopBox__global_00837C20(void);
+extern "C" void MKeytopBox__script_new(void);
 extern "C" void func_00306780(EventObject *eventObj, void *tableData, void (*handlerFunc)(void));
 
 extern "C" void func_002ACF48(EventObject *eventObj) {
@@ -64,5 +64,5 @@ extern "C" void func_002ACF48(EventObject *eventObj) {
         }
     }
     func_002F3A30(eventObj, mComposite__GetClassID());
-    func_00306780(eventObj, D_00837C20, MKeytopBox__global_00837C20);
+    func_00306780(eventObj, D_00837C20, MKeytopBox__script_new);
 }

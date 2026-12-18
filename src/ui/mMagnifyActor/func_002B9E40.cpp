@@ -47,8 +47,8 @@ extern char D_0069C1B0[];
 extern char D_0069C1C0[];
 extern char D_00838A30[];
 extern char D_00838A28[];
-extern "C" void MMagnifyActor__global_00838A30(void);
-extern "C" void MMagnifyActor__global_00838A28(void);
+extern "C" void MMagnifyActor__script_new(void);
+extern "C" void MMagnifyActor__script_init(void);
 extern "C" void MMagnifyActor__get_repeat(void);
 extern "C" void MMagnifyActor__set_repeat(void);
 extern "C" void MMagnifyActor__get_reverse_phase(void);
@@ -87,8 +87,8 @@ extern "C" void func_002B9E40(Obj *cls) {
         }
     }
     func_002F3A30(cls, func_001FF0F8());
-    func_00306780(cls, D_00838A30, MMagnifyActor__global_00838A30);
-    func_002F36E0(cls, D_00838A28, MMagnifyActor__global_00838A28);
+    func_00306780(cls, D_00838A30, MMagnifyActor__script_new);
+    func_002F36E0(cls, D_00838A28, MMagnifyActor__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0069C1A8;

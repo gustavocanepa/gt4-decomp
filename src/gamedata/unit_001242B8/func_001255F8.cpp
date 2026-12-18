@@ -97,7 +97,7 @@ extern char D_0068E218[];
 extern char D_0068E228[];
 extern char D_0068E238[];
 extern char D_00821530[];
-extern "C" void MQuickWork__global_00821530(void);
+extern "C" void MQuickWork__script_new(void);
 extern "C" void MQuickWork__set_selectedCommand(void);
 extern "C" void MQuickWork__get_raceLabel(void);
 extern "C" void MQuickWork__set_raceLabel(void);
@@ -215,7 +215,7 @@ extern "C" void func_001255F8(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00821530, MQuickWork__global_00821530);
+    func_00306780(cls, D_00821530, MQuickWork__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_0068DED0;

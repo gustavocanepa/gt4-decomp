@@ -22,8 +22,9 @@ without a C++ mangling suffix. gcc 2.96 mangling is understood too: `name__F...`
 function), `method__NClass...` (member of Class, also Q2-nested names), `__NClass` and `_$_NClass`
 (constructor and destructor): they resolve through Class__method, Class__ctor, Class__dtor.
 
-The canonical name of an address (`name_of`) is the script-engine method name when there is one
-(what scripts call), else the RTTI name: a constructor/destructor over a GT HD name over a
+An explicit // type:func reviewed or // type:data reviewed entry takes precedence over
+inferred names and registration placeholders. Otherwise the script method wins when present. RTTI prefers
+a constructor/destructor over a GT HD name over a
 vtable slot over the type_info function, and when several classes claim the same function, the class that is an
 ancestor of the others (else the first by name). Addresses without a name stay func_ADDR / D_ADDR.
 
@@ -121,6 +122,7 @@ def _build():
         for cname, c in json.load(open(CLASSES)).items():
             bases[cname] = list(c.get("bases", []))
     rtti = {}
+    reviewed = {}
     gthd = set()  # names from Gran Turismo HD (tools/gthd_names.py): above Class__virtual_NN
     libs = sorted(os.path.join(LIB_SYMBOLS, f) for f in os.listdir(LIB_SYMBOLS)
                   if f.endswith("_symbols.txt")) if os.path.isdir(LIB_SYMBOLS) else []
@@ -131,6 +133,10 @@ def _build():
             m = re.match(r"\s*([A-Za-z_$][\w$]*)\s*=\s*0x([0-9A-Fa-f]+)\s*;.*type:(func|data)", line)
             if m:
                 addr, kind = int(m.group(2), 16), m.group(3)
+                if path == SYMBOL_ADDRS and re.search(r"type:(?:func|data) reviewed\b", line):
+                    if addr in reviewed or m.group(1) in t.names:
+                        raise ValueError(f"duplicate reviewed symbol: {line.strip()}")
+                    reviewed[addr] = m.group(1)
                 t.names[m.group(1)] = (addr, kind)
                 if path == RESOLVED:
                     t.keep.add(m.group(1))
@@ -198,6 +204,10 @@ def _build():
             if common:
                 top = [n for n in top if rank(n)[1] == common[0]]
         t.canonical[addr] = top[0]
+    for addr, name in reviewed.items():
+        if t.names[name][0] != addr:
+            raise ValueError(f"reviewed symbol {name} also maps to another address")
+        t.canonical[addr] = name
     return t
 
 

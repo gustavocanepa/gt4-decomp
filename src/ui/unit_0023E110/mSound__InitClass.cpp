@@ -61,7 +61,7 @@ extern char D_00698ED8[];
 extern char D_00698E20[];
 extern char D_00698EE8[];
 extern char D_0082F208[];
-extern "C" void MSound__global_0082F208(void);
+extern "C" void MSound__script_new(void);
 extern "C" void MSound__load(void);
 extern "C" void MSound__unload(void);
 extern "C" void MSound__play(void);
@@ -106,7 +106,7 @@ extern "C" void mSound__InitClass(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0082F208, MSound__global_0082F208);
+    func_00306780(cls, D_0082F208, MSound__script_new);
     {
         Str *namePtr = &name;
         const char *literal = D_00698E30;

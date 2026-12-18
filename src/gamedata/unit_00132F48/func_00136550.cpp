@@ -72,8 +72,8 @@ extern char D_0068EC78[];
 extern char D_0068EC88[];
 extern char D_008222B8[];
 extern char D_008222B0[];
-extern "C" void MCalendar__global_008222B8(void);
-extern "C" void MCalendar__global_008222B0(void);
+extern "C" void MCalendar__script_new(void);
+extern "C" void MCalendar__script_init(void);
 extern "C" void MCalendar__get_today(void);
 extern "C" void MCalendar__getElapsedWeek(void);
 extern "C" void MCalendar__getElapsedDate(void);
@@ -125,8 +125,8 @@ extern "C" void func_00136550(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_008222B8, MCalendar__global_008222B8);
-    func_002F36E0(cls, D_008222B0, MCalendar__global_008222B0);
+    func_00306780(cls, D_008222B8, MCalendar__script_new);
+    func_002F36E0(cls, D_008222B0, MCalendar__script_init);
     {
         Str *namePtr = &name;
         const char *literal = D_0068EAF0;

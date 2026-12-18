@@ -189,8 +189,8 @@
 0x006A42F0	RaceBoostmeter__get_needle_vertex__needleVertex0	medium	no	RaceBoostmeter::get_needle_vertex() const::needleVertex0	1 paired function(s) agree (used by 1 here, 1 there); .rodata, 72 bytes, boostmeter.cxx
 0x006D6050	RigidBodyManager__carCollision_	high	yes	RigidBodyManager::carCollision_	2 paired function(s) agree (used by 2 here, 2 there); .bss, 4 bytes, global
 0x0083B618	original_color	medium	no	original_color	1 paired function(s) agree (used by 1 here, 1 there); .bss, 20 bytes, MSwitchActor.cpp
-0x0083F5C8	HSymbol__OP_MOD	high	yes	HSymbol::OP_MOD	2 paired function(s) agree (used by 2 here, 2 there); .bss, 4 bytes, global
-0x0083F5E8	HSymbol__OP_NOT	high	yes	HSymbol::OP_NOT	2 paired function(s) agree (used by 2 here, 2 there); .bss, 4 bytes, global
+0x0083F5C8	HSymbol__OP_MOD	high	no	HSymbol::OP_MOD	2 paired function(s) agree (used by 2 here, 2 there); .bss, 4 bytes, global; rejected by GT4 operator dispatch
+0x0083F5E8	HSymbol__OP_NOT	high	no	HSymbol::OP_NOT	2 paired function(s) agree (used by 2 here, 2 there); .bss, 4 bytes, global; rejected by GT4 operator dispatch
 0x0083F5F0	HSymbol__OP_CALL	medium	no	HSymbol::OP_CALL	1 paired function(s) agree (used by 1 here, 1 there); .bss, 4 bytes, global
 0x00841E48	ADHOC__Default_allocator_	medium	no	ADHOC::Default_allocator_	1 paired function(s) agree (used by 1 here, 1 there); .bss, 1288 bytes, m_adhoc.cpp
 0x008442A8	NullLogger	medium	no	NullLogger	1 paired function(s) agree (used by 1 here, 1 there); .bss, 128 bytes, base.cxx

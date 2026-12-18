@@ -43,8 +43,8 @@ extern "C" void func_002F3A30(Obj *arg0, s32 arg1);
 
 extern char D_008343A0[];
 extern char D_00834398[];
-extern "C" void MColorTransition__global_008343A0(void);
-extern "C" void MColorTransition__global_00834398(void);
+extern "C" void MColorTransition__script_new(void);
+extern "C" void MColorTransition__script_init(void);
 extern "C" void MColorTransition__get_period(void);
 extern "C" void MColorTransition__set_period(void);
 extern "C" void func_00306780(Obj *arg0, void *arg1, void (*arg2)(void));
@@ -79,8 +79,8 @@ extern "C" void func_002870E0(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, mTransition__GetClassID());
-    func_00306780(arg0, D_008343A0, MColorTransition__global_008343A0);
-    func_002F36E0(arg0, D_00834398, MColorTransition__global_00834398);
+    func_00306780(arg0, D_008343A0, MColorTransition__script_new);
+    func_002F36E0(arg0, D_00834398, MColorTransition__script_init);
     {
         Str *ps = &s;
         const char *src = "period";

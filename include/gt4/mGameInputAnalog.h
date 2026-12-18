@@ -96,7 +96,7 @@ s32 mGameInputAnalog__InitClass(struct hClass *);
  *  45: 0x0030B200
  *  46: 0x0030B228
  *  47: 0x0030B250
- *  48: 0x0029AA08
+ *  48: 0x0029AA08  mGameInputAnalog__op_elem [GT4 dispatch]
  */
 
 #endif /* GT4_mGameInputAnalog_H */

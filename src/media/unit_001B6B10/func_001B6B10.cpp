@@ -79,8 +79,8 @@ extern char D_00693678[];
 extern char D_00693680[];
 extern char D_00827180[];
 extern char D_00827178[];
-extern "C" void MEyetoy__global_00827180(void);
-extern "C" void MLoggerControl__global_008212E8(void);
+extern "C" void MEyetoy__script_new(void);
+extern "C" void adhoc__emptyInitializer(void);
 extern "C" void MEyetoy__initialize(void);
 extern "C" void MEyetoy__finalize(void);
 extern "C" void MEyetoy__start_camera(void);
@@ -142,8 +142,8 @@ extern "C" void func_001B6B10(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_00827180, MEyetoy__global_00827180);
-    func_00306780(cls, D_00827178, MLoggerControl__global_008212E8);
+    func_00306780(cls, D_00827180, MEyetoy__script_new);
+    func_00306780(cls, D_00827178, adhoc__emptyInitializer);
     {
         Str *namePtr = &name;
         const char *literal = D_006934D0;

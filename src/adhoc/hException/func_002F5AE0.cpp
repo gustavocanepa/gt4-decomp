@@ -44,8 +44,8 @@ extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
 
 extern char D_0083D2D0[];
 extern char D_0083D2C8[];
-extern "C" void Exception__global_0083D2D0(void);
-extern "C" void Exception__global_0083D2C8(void);
+extern "C" void Exception__script_new(void);
+extern "C" void Exception__script_init(void);
 extern "C" void Exception__get_message(void);
 extern "C" void Exception__set_message(void);
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
@@ -80,8 +80,8 @@ extern "C" void func_002F5AE0(Obj *cls) {
         }
     }
     func_002F3A30(cls, hObject__GetClassID());
-    func_00306780(cls, D_0083D2D0, Exception__global_0083D2D0);
-    func_002F36E0(cls, D_0083D2C8, Exception__global_0083D2C8);
+    func_00306780(cls, D_0083D2D0, Exception__script_new);
+    func_002F36E0(cls, D_0083D2C8, Exception__script_init);
     {
         Str *namePtr = &name;
         const char *literal = "message";

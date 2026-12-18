@@ -61,12 +61,12 @@ extern char D_008403E8[];
 extern char D_008403C0[];
 extern char D_008403D0[];
 extern char D_00840490[];
-extern "C" void string__global_00840460(void);
-extern "C" void string__global_00840458(void);
+extern "C" void string__script_new(void);
+extern "C" void string__script_init(void);
 extern "C" void string__get_value(void);
 extern "C" void string__set_value(void);
 extern "C" void string__get_size(void);
-extern "C" void string__global_00840490(void);
+extern "C" void string__coerce(void);
 extern "C" void string__at(void);
 extern "C" void string__split(void);
 extern "C" void string__substr(void);
@@ -103,8 +103,8 @@ extern "C" void hString__InitClass(Obj *arg0) {
         }
     }
     func_002F3A30(arg0, hObject__GetClassID());
-    func_00306780(arg0, D_00840460, string__global_00840460);
-    func_002F36E0(arg0, D_00840458, string__global_00840458);
+    func_00306780(arg0, D_00840460, string__script_new);
+    func_002F36E0(arg0, D_00840458, string__script_init);
     {
         Str *ps = &s;
         const char *src = D_0069E150;
@@ -157,7 +157,7 @@ extern "C" void hString__InitClass(Obj *arg0) {
     func_002F36E0(arg0, D_008403E8, 0);
     func_002F36E0(arg0, D_008403C0, 0);
     func_002F36E0(arg0, D_008403D0, 0);
-    func_002F36E0(arg0, D_00840490, string__global_00840490);
+    func_002F36E0(arg0, D_00840490, string__coerce);
     {
         Str *ps = &s;
         const char *src = D_0069E160;
