@@ -22,7 +22,10 @@ include_into "$work"
 src="$(basename "$in")"
 (cd "$work" && eval "$*" "\"$src\"" -o out.o)
 # ee-as 2.96 can leave a load opcode on a %hi of .rodata; a checked retry repairs exactly that.
-(cd "$work" && "$py" "$tools/compiler_alignment.py" "$src" out.o --command "$*")
+# gen_headers.py test uses -S for layout checks and produces assembly, not an ELF object.
+if [[ " $* " != *" -S "* ]]; then
+    (cd "$work" && "$py" "$tools/compiler_alignment.py" "$src" out.o --command "$*")
+fi
 # Copy under a temporary name and rename: a reader never sees a half-written object.
 cp "$work/out.o" "$out.part.$$"
 mv -f "$out.part.$$" "$out"
