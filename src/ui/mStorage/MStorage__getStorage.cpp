@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002FC8C8(void *, s32);
-extern "C" s32 func_002FE250(s32);
+extern "C" void hInt__initHandleFromCast(void *, s32);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void func_002405A8(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002403C8(void *, s32);
+extern "C" void mStorageHandle__destroy(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void MStorage__getStorage(s32 *arg0, void *arg1, s32 arg2) {
@@ -32,8 +32,8 @@ extern "C" void MStorage__getStorage(s32 *arg0, void *arg1, s32 arg2) {
     s32 newVal;
     s32 oldVal;
     if ((s32)arg1 > 0) {
-        func_002FC8C8(buf0, arg2);
-        t1 = func_002FE250(buf0[0]);
+        hInt__initHandleFromCast(buf0, arg2);
+        t1 = adhoc__readWordAt0x10_002FE250(buf0[0]);
         p_s2 = buf1;
         func_002405A8(p_s2, t1);
         if (arg0 != p_s2) {
@@ -47,7 +47,7 @@ extern "C" void MStorage__getStorage(s32 *arg0, void *arg1, s32 arg2) {
             }
             *arg0 = newVal;
         }
-        func_002403C8(p_s2, 0x2);
+        mStorageHandle__destroy(p_s2, 0x2);
         HInt__dtor(buf0, 0x2);
     }
 }

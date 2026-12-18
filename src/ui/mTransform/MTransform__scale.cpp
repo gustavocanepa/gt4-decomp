@@ -11,14 +11,14 @@ struct VObj_0024B498 {
     char *vtbl;
 };
 
-extern "C" void func_0024B248(void *arg0, int arg1);
-extern "C" void func_0024B2A0(void *arg0, void *arg1);
+extern "C" void mTransformHandle__destroy(void *arg0, int arg1);
+extern "C" void mTransform__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0024BE78(void *arg0, f32 fparg0, f32 fparg1);
 
 extern "C" void MTransform__scale(s32 *arg0, void *arg1, s32 arg2, VObj_0024B498 **arg3) {
     void *buf0[4];
     if (arg2 == 2) {
-        func_0024B2A0(buf0, arg1);
+        mTransform__initHandleFromCast(buf0, arg1);
         {
             void *hv = buf0[0];
             VObj_0024B498 *o = arg3[0];
@@ -28,6 +28,6 @@ extern "C" void MTransform__scale(s32 *arg0, void *arg1, s32 arg2, VObj_0024B498
             VEntryF_0024B498 *e2 = (VEntryF_0024B498 *)(o2->vtbl + 0x60);
             func_0024BE78(hv, a, e2->fn((char *)o2 + e2->delta));
         }
-        func_0024B248(buf0, 2);
+        mTransformHandle__destroy(buf0, 2);
     }
 }

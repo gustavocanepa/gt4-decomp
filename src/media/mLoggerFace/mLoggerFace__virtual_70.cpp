@@ -5,14 +5,14 @@ struct Rect {
     Rect() { set(0.0f); }
 };
 struct VE { short delta, index; void (*fn)(void *, Rect *, Rect *); };
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" float func_002313E0(void *);
 extern "C" float func_00231400(void *);
 extern "C" void mWidget__getWindowSize(void *, float *, float *);
 extern "C" void func_00120CF0(void *, void *, Rect *);
 extern "C" void mLoggerFace__virtual_70(char *self, char *arg1, int arg2) {
     void **slot = (void **)(self + 0xA4);
-    mWidget__virtual_70(self, arg1, 0);
+    mWidget__noOp(self, arg1, 0);
     if (arg2 != 0 && __builtin_expect((int)*slot, 0)) {
         Rect rc;
         Rect out;

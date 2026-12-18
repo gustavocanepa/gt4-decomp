@@ -21,7 +21,7 @@ extern "C" void func_003D7700(void *);
 extern "C" void func_003DCA28(void *);
 extern "C" void func_003BAB90(void *);
 extern "C" void ResultArcade__structor_0(void *);
-extern "C" s32 func_0033CF48(void);
+extern "C" s32 race__readWordFromGlobal0x620208(void);
 extern "C" void func_003C31C8(void *, void *);
 extern "C" void func_003D8490(void *, void *);
 extern "C" void func_003DD4B8(void *, void *);
@@ -45,7 +45,7 @@ extern "C" int RaceGTmode__structor_0(Obj *self) {
     self->linkedBlockA = block23AB0;
     self->linkedBlockB = block23BB8;
     self->conductorPtr = (char *)self + 0x125C0;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         char *sharedBlock = (char *)self + 0xE350;
         pauseBlock->f2C = 1;
         func_003C31C8(pauseBlock, sharedBlock);

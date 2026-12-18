@@ -10,7 +10,7 @@ extern "C" unsigned func_001CE578() throw();
 extern "C" void *func_00575E60(int,unsigned);
 extern "C" void free(void*) throw();
 extern "C" unsigned char *func_005CDD50(unsigned char*,int,unsigned char*);
-extern "C" void func_005792E8(Rng*,int);
+extern "C" void libstream__writeWordAt0x0(Rng*,int);
 extern "C" unsigned func_00579330(Rng*);
 extern "C" int func_00579420(MT*,int);
 extern "C" unsigned func_005794C0(MT*);
@@ -35,7 +35,7 @@ extern "C" long func_001CE630(void *self,File *file) {
  unsigned i=0x40;unsigned char *start=v->begin;zero=0;
  rng.x[0]=(unsigned)start;
  v->end=func_005CDD50(start,n,&zero);
- Rng *r=&rng;func_005792E8(r,seed);
+ Rng *r=&rng;libstream__writeWordAt0x0(r,seed);
  MT *m=&mt;func_00579420(m,seed);
  for(;i<n;) { unsigned a=func_005794C0(m);unsigned char *p=vec.begin+i;i++;*p=func_00579330(r)^a; }
  unsigned char *data=vec.begin;

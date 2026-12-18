@@ -9,17 +9,17 @@ struct VE { short d; short i; void (*fn)(void *, void *); };
 struct Obj { char pad[4]; void *vt; };
 struct Str { char *p; char pad[0xC]; };
 
-extern "C" void func_001BFE50(void *, int) throw();
-extern "C" void func_001BFEA8(void *, void *) throw();
+extern "C" void mFavoriteHandle__destroy(void *, int) throw();
+extern "C" void mFavorite__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, u32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s32 func_004303F8(void *, s64);
 extern "C" s32 func_00447BB8(const char *);
 extern "C" s32 func_00447C78(const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern char D_00693BE8[];
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
@@ -33,7 +33,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 extern "C" void MFavorite__append(s32 *arg0, void *arg1, s32 arg2, Obj **arg3) {
     if (arg2 > 0) {
@@ -48,9 +48,9 @@ extern "C" void MFavorite__append(s32 *arg0, void *arg1, s32 arg2, Obj **arg3) {
         release(&s);
         id = func_00447BB8(name);
         if (id == -1) id = func_00447C78(name);
-        func_001BFEA8(&s, arg1);
+        mFavorite__initHandleFromCast(&s, arg1);
         r = func_004303F8(*(void **)(s.p + 0x10), id);
-        func_001BFE50(&s, 2);
+        mFavoriteHandle__destroy(&s, 2);
         adhoc__boxInt(&s, (u32)~r >> 31);
         if (arg0 != (s32 *)&s) {
             s32 nv = *(s32 *)&s;

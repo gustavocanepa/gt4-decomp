@@ -1,7 +1,7 @@
 struct Arg { int value; int status; };
 extern "C" {
-int func_0050AF68();
-int func_0050AF78();
+int network__readWordFromGlobal0x64A344();
+int network__readWordFromGlobal0x64A348();
 void func_0050E828();
 extern int D_0064A30C;
 extern short D_0064A310;
@@ -11,9 +11,9 @@ void func_0050AEC0(Arg *p) {
   D_0064A30C = p->value;
   if (D_0064A310 == status) func_0050E828();
  } else { D_0064A30C = p->value; }
- if (func_0050AF68()) {
-  int v = func_0050AF78();
-  ((void (*)(int,int))func_0050AF68())(D_0064A30C,v);
+ if (network__readWordFromGlobal0x64A344()) {
+  int v = network__readWordFromGlobal0x64A348();
+  ((void (*)(int,int))network__readWordFromGlobal0x64A344())(D_0064A30C,v);
  }
 }
 }

@@ -14,7 +14,7 @@ extern "C" void func_0038B8D8(void *, void *);
 extern "C" void RaceDisplay__setOrganization(void *, void *);
 extern "C" void RaceDisplay__virtual_06(void *, s32);
 extern "C" void RaceDisplay__virtual_07(void *, s32);
-extern "C" void func_003DF970(void *, void *);
+extern "C" void race__writeWordAt0x60(void *, void *);
 extern "C" void RaceSolitaire__initialize(void *, s32);
 
 extern "C" void RaceMachineTest__initialize(Obj *o, s32 arg1) {
@@ -31,7 +31,7 @@ extern "C" void RaceMachineTest__initialize(Obj *o, s32 arg1) {
         s2 = (char *)o + 0xF1A8;
         func_0038B7C0(o, (char *)o + 0xF170);
         func_0038B8D8(o, s2);
-        func_003DF970(s2, (char *)o + 0xF140);
+        race__writeWordAt0x60(s2, (char *)o + 0xF140);
     }
     RaceDisplay__setOrganization(s1, o->f6C);
     RaceDisplay__virtual_06(s1, 5);

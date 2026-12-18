@@ -1,6 +1,6 @@
 extern "C" void func_00104010(void);
-extern "C" void func_00576788(void *a0);
-extern "C" void func_005767C0(void *a0);
+extern "C" void acquireLock(void *a0);
+extern "C" void releaseLock(void *a0);
 
 struct VEntry {
     short delta;
@@ -18,7 +18,7 @@ struct Obj {
 
 extern "C" void func_0010ACC8(Obj *self) {
     char *lock = self->lock;
-    func_00576788(lock);
+    acquireLock(lock);
     int flag = 0;
     int r = self->refs + 1;
     self->refs = r;
@@ -27,7 +27,7 @@ extern "C" void func_0010ACC8(Obj *self) {
         VEntry *e = &self->vt[19];
         e->fn((char *)self + e->delta);
     }
-    func_005767C0(lock);
+    releaseLock(lock);
     if (flag) {
         func_00104010();
     }

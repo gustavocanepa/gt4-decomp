@@ -3,8 +3,8 @@ typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -14,7 +14,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -76,11 +76,11 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00304210(void *arg0) throw();
-extern "C" void func_003041B8(void *arg0, int arg1) throw();
+extern "C" void hModule__initHandleFromCast(void *arg0) throw();
+extern "C" void hModuleHandle__destroy(void *arg0, int arg1) throw();
 extern "C" void func_00306938(void *arg0, void *arg1, void *arg2);
-extern "C" void func_00309378(void *arg0, int arg1);
-extern "C" void func_0030BB18(void *arg0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, int arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *arg0);
 
 struct H {
     void *p;
@@ -97,7 +97,7 @@ struct Str {
 
 extern "C" void Module__defineStatic(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
     H h;
-    func_00304210(&h);
+    hModule__initHandleFromCast(&h);
     if (mode == 1) {
         Str s;
         Str *ps = &s;
@@ -107,9 +107,9 @@ extern "C" void Module__defineStatic(s32 *arg0, s32 arg1, s32 mode, void **arg3)
         void *hp = h.p;
         ((void (*)(Str *, void *))e1->fn)(ps, (char *)o + e1->delta);
         Val *pv = &v;
-        func_0030BB18(pv);
+        RefHandle__initEmpty_0030BB18(pv);
         func_00306938(hp, ps, pv);
-        func_00309378(pv, 2);
+        RefHandle__destroy_00309378(pv, 2);
         {
             Rep *q = ((Rep *)ps->p) - 1;
             q->release();
@@ -127,5 +127,5 @@ extern "C" void Module__defineStatic(s32 *arg0, s32 arg1, s32 mode, void **arg3)
             q->release();
         }
     }
-    func_003041B8(&h, 2);
+    hModuleHandle__destroy(&h, 2);
 }

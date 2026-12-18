@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0021CA08(void *buf);
+extern "C" void mModelStream__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0021CA90(void *handle, s32 flags);
+extern "C" void mModelStreamHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MModelStream__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0021CA08(temporaryHandle);
+    mModelStream__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MModelStream__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0021CA90(temporaryHandle, 2);
+    mModelStreamHandle__destroy(temporaryHandle, 2);
 }

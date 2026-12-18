@@ -5,7 +5,7 @@
 #include "types.h"
 
 extern void *D_00687F90;
-extern "C" void func_00438B18(void *, s32);
+extern "C" void race__destroyAndDeleteIfOwned_00438B18(void *, s32);
 extern "C" void func_005C1628(void *);
 struct VEntry_vcall_0 { short delta; short index; void (*fn)(void *, s32); };
 static inline void vcall_0(char *o, s32 a0) {
@@ -26,7 +26,7 @@ extern "C" void func_0043D978(void *self, s32 deleteFlags) {
             vcall_0((char *)member, 0x2);
         }
     }
-    func_00438B18(self, 0x0);
+    race__destroyAndDeleteIfOwned_00438B18(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
         return func_005C1628(self);
     }

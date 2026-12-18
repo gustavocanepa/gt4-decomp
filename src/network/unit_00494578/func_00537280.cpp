@@ -45,7 +45,7 @@ struct Handle {
 extern Mgr *D_0064B4B4;
 extern Cfg *D_0064B47C;
 extern "C" void func_005310D0(Obj *, int) throw();
-extern "C" void func_005316E8(int) throw();
+extern "C" void network__writeWordAt0x5CViaGlobal0x64B47C(int) throw();
 extern "C" int func_00534990(Obj *, int) throw();
 
 extern "C" int func_00537280(Obj *o, int unused, unsigned s6, Arg *s3) {
@@ -78,7 +78,7 @@ extern "C" int func_00537280(Obj *o, int unused, unsigned s6, Arg *s3) {
         D_0064B4B4->v44(o, s6);
         if (D_0064B4B4 != 0) D_0064B4B4->f108 = 1;
     }
-    func_005316E8(s3->w0);
+    network__writeWordAt0x5CViaGlobal0x64B47C(s3->w0);
     {
         Cfg *cfg = D_0064B47C;
         s1->w0 = cfg->w5C;

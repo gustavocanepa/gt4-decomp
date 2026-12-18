@@ -4,14 +4,14 @@ extern "C" {
 void func_0054F420(void *, int);
 void func_00574EB0(void *);
 void func_00574EE8(void *);
-void func_00576788(void *);
-void func_005767C0(void *);
+void acquireLock(void *);
+void releaseLock(void *);
 void func_0057B410(Ring *, int);
 }
 struct Guard {
     void *p;
-    Guard(void *q) : p(q) { func_00576788(q); }
-    ~Guard() { func_005767C0(p); }
+    Guard(void *q) : p(q) { acquireLock(q); }
+    ~Guard() { releaseLock(p); }
 };
 static inline bool empty(const Ring *r) { return r->write == r->read; }
 struct Obj { char pad[0x380]; Ring ring; char pad398[0x48]; int active; };

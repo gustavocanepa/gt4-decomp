@@ -29,11 +29,11 @@ struct Obj {
 
 extern char D_00698320[];
 
-extern "C" void func_00227128(void *arg0, int arg1);
-extern "C" void func_00227180(void *arg0, void *arg1);
+extern "C" void mPipeHandle__destroy(void *arg0, int arg1);
+extern "C" void mPipe__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00227BE0(s32 arg0, const char *arg1);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -46,7 +46,7 @@ extern "C" void MPipe__put(void *arg0, void *arg1, s32 arg2, Obj **arg3) {
     if (arg2 > 0) {
         s32 buf[8];
         Str s;
-        func_00227180(buf, arg1);
+        mPipe__initHandleFromCast(buf, arg1);
         Str *ps = &s;
         s32 h = buf[0];
         {
@@ -59,9 +59,9 @@ extern "C" void MPipe__put(void *arg0, void *arg1, s32 arg2, Obj **arg3) {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_00227128(buf, 2);
+        mPipeHandle__destroy(buf, 2);
     }
 }

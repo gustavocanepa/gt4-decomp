@@ -16,8 +16,8 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_002AE968(void *arg0, int arg1);
-extern "C" void func_002AE9C0(void *arg0, void *arg1);
+extern "C" void mListBoxHandle__destroy(void *arg0, int arg1);
+extern "C" void mListBox__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_002B52F8(void *a, s32 b);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, bool arg1);
@@ -36,7 +36,7 @@ extern "C" void MListBox__getItemVisible(void **arg0, void *arg1, s32 arg2, VObj
         Handle *ph;
         void *op;
         bool b;
-        func_002AE9C0(&o, arg1);
+        mListBox__initHandleFromCast(&o, arg1);
         op = o.p;
         b = func_002B52F8(op, vcall(*arg3)) != 0;
         ph = &h;
@@ -52,6 +52,6 @@ extern "C" void MListBox__getItemVisible(void **arg0, void *arg1, s32 arg2, VObj
             *arg0 = p;
         }
         HInt__dtor(ph, 2);
-        func_002AE968(&o, 2);
+        mListBoxHandle__destroy(&o, 2);
     }
 }

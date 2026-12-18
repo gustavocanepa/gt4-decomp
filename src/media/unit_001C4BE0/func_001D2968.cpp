@@ -34,7 +34,7 @@ struct S {
     s32 f6CC;
 };
 
-extern "C" void func_001D1438(S *arg0);
+extern "C" void media__clearWordAt0xC80(S *arg0);
 
 extern "C" void func_001D2968(S *self) {
     self->f680 = -1;
@@ -45,7 +45,7 @@ extern "C" void func_001D2968(S *self) {
     if (q != 0) {
         S *t = q->f50;
         if (t != 0) {
-            func_001D1438(t);
+            media__clearWordAt0xC80(t);
         }
     }
     s32 n = self->f674;

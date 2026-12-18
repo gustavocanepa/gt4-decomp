@@ -1,10 +1,10 @@
-extern "C" void func_00576788(void *mutex);
-extern "C" void func_005767C0(void *mutex);
+extern "C" void acquireLock(void *mutex);
+extern "C" void releaseLock(void *mutex);
 
 struct Lock {
     void *m;
-    Lock(void *mutex) : m(mutex) { func_00576788(m); }
-    ~Lock() { func_005767C0(m); }
+    Lock(void *mutex) : m(mutex) { acquireLock(m); }
+    ~Lock() { releaseLock(m); }
 };
 
 struct Stream {

@@ -4,24 +4,24 @@ typedef unsigned char u8;
 
 struct RefCounter;
 
-extern "C" void *func_0013BDC0(void *arg0, void *arg1);
-extern "C" void func_0013BD68(void *arg0, s32 arg1);
-extern "C" void func_002EFC48(void *arg0, s32 arg1);
+extern "C" void *mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hArray__allocateHandle_002EFC48(void *arg0, s32 arg1);
 extern "C" s32 *HArray__operator_index(void *h, s32 arg);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
-extern "C" void func_002ED5C0(void *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
 
 struct VEntry { short delta, index; int (*fn)(void *); };
 struct VObj { int pad; VEntry *vtbl; };
-extern "C" void *func_00147D80(void *);
-extern "C" void *func_00441248(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" void func_004413C8(void *, void *);
 extern "C" int func_00445780(void *);
-extern "C" unsigned char func_0043EBB8(void *);
+extern "C" unsigned char race__readU8At0x132ByIndexAt0x490(void *);
 extern "C" unsigned short func_0043EBE0(void *);
 extern "C" void func_003553A0(void *, int, short, short *, short *);
 extern "C" void *func_005A48D8(void *, int, unsigned);
@@ -34,10 +34,10 @@ extern "C" void MCarGarage__getGearRange(s32 *arg0, void *arg1, int arg2, VObj *
     s32 *p_s2;
     u8 *s3;
     s32 newVal, oldVal;
-    func_0013BDC0(buf0, arg1);
+    mCarGarage__initHandleFromCast(buf0, arg1);
     s3 = (u8 *)buf0[0] + 0x30;
-    func_0013BD68(buf0, 2);
-    func_002EFC48(buf0, 23);
+    mCarGarageHandle__destroy(buf0, 2);
+    hArray__allocateHandle_002EFC48(buf0, 23);
     {
     s32 *s1 = HArray__operator_index(buf0, 0);
     p_s2 = buf1;
@@ -87,18 +87,18 @@ extern "C" void MCarGarage__getGearRange(s32 *arg0, void *arg1, int arg2, VObj *
     }
     HInt__dtor(p_s2, 2);
     }
-    func_0013BDC0(p_s2, arg1);
-    void *ctx = func_00147D80((void *)*p_s2);
-    func_0013BD68(p_s2, 2);
-    func_004413C8(func_00441248(ctx), data);
-    int gear = func_00445780(func_00441248(ctx));
+    mCarGarage__initHandleFromCast(p_s2, arg1);
+    void *ctx = gamedata__readWordAt0x14_00147D80((void *)*p_s2);
+    mCarGarageHandle__destroy(p_s2, 2);
+    func_004413C8(race__passWordAt0x490AsSecondArg_00441248(ctx), data);
+    int gear = func_00445780(race__passWordAt0x490AsSecondArg_00441248(ctx));
     if (s3[0x32] < s3[0x33]) {
         if (arg2 > 0) {
             VObj *o = arg3[0];
             VEntry *e = &o->vtbl[11];
             data[0x156] = e->fn((char *)o + e->delta);
         }
-        int n = func_0043EBB8(ctx) * 10;
+        int n = race__readU8At0x132ByIndexAt0x490(ctx) * 10;
         short x = func_0043EBE0(ctx);
         func_003553A0(data, n, x, lo, hi);
     } else {
@@ -344,5 +344,5 @@ extern "C" void MCarGarage__getGearRange(s32 *arg0, void *arg1, int arg2, VObj *
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 2);
+    hArrayHandle__destroy(buf0, 2);
 }

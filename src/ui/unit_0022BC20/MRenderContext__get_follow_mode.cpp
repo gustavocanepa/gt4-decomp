@@ -1,7 +1,7 @@
 /* Script accessor MRenderContext.get_follow_mode (inferred from the symbol name): getter and setter of a follow-mode flag.
- * The render context object comes from the handle func_0022AD20 returns; the flag is the word at +0x1D50. Unlike the other accessors the setter is selected by argc == 1 (not argc > 0):
+ * The render context object comes from the handle mRenderContext__initHandleFromCast returns; the flag is the word at +0x1D50. Unlike the other accessors the setter is selected by argc == 1 (not argc > 0):
  * it stores (args[0] via vtable slot 0x58) != 0. Otherwise adhoc__boxInt boxes (flag != 0) and the handle is assigned to ret with retain-new / release-old.
- * The context handle is destroyed at the end in both paths (func_0022ACC8, 2). */
+ * The context handle is destroyed at the end in both paths (mRenderContextHandle__destroy, 2). */
 #include "types.h"
 
 struct Rep {
@@ -26,12 +26,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0022AD20(void *);
+extern "C" void * mRenderContext__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
 
 extern "C" void MRenderContext__get_follow_mode(s32 *ret, void *ctx, s32 argc, char **args) {
     s32 ctxHandle[4];
@@ -40,7 +40,7 @@ extern "C" void MRenderContext__get_follow_mode(s32 *ret, void *ctx, s32 argc, c
     s32 renderContext;
     s32 newVal;
     s32 oldVal;
-    func_0022AD20(ctxHandle);
+    mRenderContext__initHandleFromCast(ctxHandle);
     resultPtr = resultHandle;
     if (argc == 0x1) {
         renderContext = ctxHandle[0];
@@ -60,5 +60,5 @@ extern "C" void MRenderContext__get_follow_mode(s32 *ret, void *ctx, s32 argc, c
         }
         HInt__dtor(resultPtr, 0x2);
     }
-    func_0022ACC8(ctxHandle, 0x2);
+    mRenderContextHandle__destroy(ctxHandle, 0x2);
 }

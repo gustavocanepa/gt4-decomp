@@ -11,7 +11,7 @@ extern "C" int func_00343C20(u8 *);
 extern "C" int func_00354E38(u8 *);
 extern "C" float func_0034C780(u8 *, int);
 extern "C" float DynamicsConductor__GetCourseLength(u8 *);
-extern "C" float func_00354E60(u8 *);
+extern "C" float race__readFloatAt0x5D4(u8 *);
 extern "C" int TireWearParameters__isWearAvailable(u8 *);
 extern "C" int func_0035FA50(u8 *);
 
@@ -43,7 +43,7 @@ extern "C" void func_00353218(u8 *p)
             float t = DynamicsConductor__GetCourseLength(dc);
             t = (limit - *(float *)(s + 0x4A4) + t)
                 / (*(float *)(s + 0x4C8) / *(float *)(s + 0x4C4)) * 1.05f;
-            if (func_00354E60(p) < t)
+            if (race__readFloatAt0x5D4(p) < t)
                 flags = 1;
         }
     }

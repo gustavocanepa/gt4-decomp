@@ -15,12 +15,12 @@ extern char D_005D1260[];
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_001740F0(void *arg0, int arg1) throw();
-extern "C" void func_00174148(void *arg0, void *arg1) throw();
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mMemoryCardFileHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mMemoryCardFile__initHandleFromCast(void *arg0, void *arg1) throw();
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" s32 __dynamic_cast_2(void *a, void *b, s32 c, void *d, void *e, void *f);
@@ -41,7 +41,7 @@ extern "C" void MMemoryCardFile__get_time(Ref *out, void *a1) {
     Str s;
     char *obj;
     char *inst = 0;
-    func_00174148(&a, a1);
+    mMemoryCardFile__initHandleFromCast(&a, a1);
     obj = *(char **)(a.p + 0x10);
     if (obj) {
         char *desc = *(char **)(obj + 0x4C);
@@ -66,15 +66,15 @@ extern "C" void MMemoryCardFile__get_time(Ref *out, void *a1) {
         ps->p = d;
         func_005C2630(ps, 0, -1, buf, func_0057F260(buf));
     }
-    func_00314B20(&r, ps);
+    hString__allocateHandle(&r, ps);
     assign(out, &r);
-    func_00312318(&r, 2);
+    hStringHandle__destroy(&r, 2);
     {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
-    func_001740F0(&a, 2);
+    mMemoryCardFileHandle__destroy(&a, 2);
 }

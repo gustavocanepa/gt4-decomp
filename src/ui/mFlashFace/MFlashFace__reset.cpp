@@ -27,8 +27,8 @@ static inline void vcall60v(char *o, f32 v) {
     e->fn(o + e->delta, v);
 }
 
-extern "C" void func_002918D8(void *arg0, void *arg1);
-extern "C" void func_00291880(void *arg0, int arg1);
+extern "C" void mFlashFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mFlashFaceHandle__destroy(void *arg0, int arg1);
 
 extern "C" void MFlashFace__reset(void *arg0, void *arg1, s32 arg2, void **arg3) {
     s32 buf0[4];
@@ -36,11 +36,11 @@ extern "C" void MFlashFace__reset(void *arg0, void *arg1, s32 arg2, void **arg3)
     if (arg2 > 0) {
         v = vcall60((char *)*arg3);
     }
-    func_002918D8(buf0, arg1);
+    mFlashFace__initHandleFromCast(buf0, arg1);
     char *obj = *(char **)((char *)buf0[0] + 0xA4);
     if (obj != 0) {
         vcall60v(obj, v);
     }
     *(f32 *)((char *)buf0[0] + 0xB0) = v;
-    func_00291880(buf0, 2);
+    mFlashFaceHandle__destroy(buf0, 2);
 }

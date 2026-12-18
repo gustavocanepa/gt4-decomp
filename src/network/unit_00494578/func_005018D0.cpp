@@ -10,8 +10,8 @@ struct VEntry {
     void (*fn)(void *);
 };
 
-extern "C" void func_00576788(s32 a0);
-extern "C" void func_005767C0(s32 a0);
+extern "C" void acquireLock(s32 a0);
+extern "C" void releaseLock(s32 a0);
 extern "C" void func_0057CB00(List *arg0, Node *arg1);
 extern "C" s32 func_0057CC80(s32 arg0, void *arg1);
 extern "C" void func_00500EB0(Obj00500EB0 *arg0);
@@ -22,7 +22,7 @@ extern "C" void func_005018D0(void *arg0, void *arg1) {
     char *obj = (char *)arg1;
 
     sp[0] = (s32)(self + 8);
-    func_00576788(sp[0]);
+    acquireLock(sp[0]);
     if (func_0057CC80((s32)(self + 0x1D8), arg1) == 0 &&
         func_0057CC80((s32)(self + 0x1E4), arg1) == 0) {
         func_0057CC80((s32)(self + 0x1F0), arg1);
@@ -36,5 +36,5 @@ extern "C" void func_005018D0(void *arg0, void *arg1) {
         e->fn(obj + e->delta);
     }
     func_00500EB0((Obj00500EB0 *)arg1);
-    func_005767C0(sp[0]);
+    releaseLock(sp[0]);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" s32 func_0025C300(s32 arg0);
+extern "C" s32 ui__readWordAt0x5C_0025C300(s32 arg0);
 extern "C" s32 func_002DBCA8(s32 arg0, s32 arg1, s32 arg2);
 
 extern "C" s32 func_002DBE50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -14,13 +14,13 @@ extern "C" s32 func_002DBE50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 p = s2;
         do {
             n += 1;
-            p = func_0025C300(p);
+            p = ui__readWordAt0x5C_0025C300(p);
         } while (p != s3);
         s32 q = s2;
         if (n >= 2) {
             do {
                 n -= 2;
-                q = func_0025C300(q);
+                q = ui__readWordAt0x5C_0025C300(q);
             } while (n >= 2);
         }
         if (func_002DBCA8(arg0, arg1, q) != 0) {

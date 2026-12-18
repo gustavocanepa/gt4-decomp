@@ -8,8 +8,8 @@ struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *self, u32 pos, u32 n1, const char *s, u32 n2);
 
 static inline char *grab(Rep *r) {
@@ -23,7 +23,7 @@ static inline Str &assign(Str *str, const char *s) { return assign(str, s, func_
 static inline void construct(Str *str, const char *s) { str->dat = grab(&D_00659FA8); assign(str, s); }
 static inline void construct(Str *str) { str->dat = grab(&D_00659FA8); }
 static inline Rep *rep(const Str *str) { return (Rep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(Rep) + ((Rep *)ptr)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(Str *str) { release(rep(str)); }
@@ -38,23 +38,23 @@ extern Root *D_00618840;
 struct Thread { char pad[0x38]; void (*fn)(Obj *); Obj *arg; int flag; };
 struct ThreadConfig { int z, size; };
 struct Slot { int value; char pad[12]; };
-extern "C" void mColorChipFace__virtual_69(Obj *,void *,int);
+extern "C" void mColorChipFace__noOp(Obj *,void *,int);
 extern "C" Thread *func_005750C0(ThreadConfig *,int);
 extern "C" int func_005788B8(Thread *);
 extern "C" void func_0012B908(Obj *);
 extern "C" void func_00548228(int *,int *,int *);
 extern "C" int RaceInput__getButtonDown(void *);
-extern "C" void func_00323D08(Slot *);
+extern "C" void RefHandle__initEmpty_00323D08(Slot *);
 extern "C" int HSymID__GetID(Str *);
-extern "C" void *func_002EFBF0(Slot *);
+extern "C" void *hArray__allocateHandle_002EFBF0(Slot *);
 extern "C" void func_0023A538(Slot *,void *,Obj *,Str *,Slot *);
-extern "C" void func_002319A0(void *,Slot *);
-extern "C" void func_00239F08(Slot *,int);
-extern "C" void func_002ED5C0(Slot *,int);
-extern "C" void func_00323B60(Slot *,int);
+extern "C" void ui__forwardWordAt0x10_002319A0(void *,Slot *);
+extern "C" void mScriptEventHandle__destroy(Slot *,int);
+extern "C" void hArrayHandle__destroy(Slot *,int);
+extern "C" void RefHandle__destroy_00323B60(Slot *,int);
 extern char D_0068E7A8[];
 extern "C" void mSceneViewFace__virtual_69(Obj *self,void *arg,int enabled) {
-    mColorChipFace__virtual_69(self,arg,enabled);
+    mColorChipFace__noOp(self,arg,enabled);
     if (enabled) {
         union { ThreadConfig cfg; Str str; } u;
         Slot sig, h, cb, tmp;
@@ -89,20 +89,20 @@ extern "C" void mSceneViewFace__virtual_69(Obj *self,void *arg,int enabled) {
         if (sig.value) {
             construct(&u.str,D_0068E7A8);
             Slot *ph = &h;
-            func_00323D08(ph);
+            RefHandle__initEmpty_00323D08(ph);
             Slot *pc = &cb;
             pc->value = HSymID__GetID(&u.str);
             Ent *entry = &self->vt->emit;
             ((void (*)(void *, Slot *, Slot *))entry->fn)((char *)self + entry->delta,ph,pc);
             if (__builtin_expect(ph->value, 0)) {
                 Slot *pt = &tmp;
-                func_002EFBF0(pt);
+                hArray__allocateHandle_002EFBF0(pt);
                 func_0023A538(pc,arg,self,&u.str,pt);
-                func_002319A0(arg,pc);
-                func_00239F08(pc,2);
-                func_002ED5C0(pt,2);
+                ui__forwardWordAt0x10_002319A0(arg,pc);
+                mScriptEventHandle__destroy(pc,2);
+                hArrayHandle__destroy(pt,2);
             }
-            func_00323B60(ph,2);
+            RefHandle__destroy_00323B60(ph,2);
             destroy(&u.str);
         }
         float speed = self->b4;

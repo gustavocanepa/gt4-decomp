@@ -22,12 +22,12 @@ extern "C" void func_0033D928(void);
 extern "C" void func_004601A8(void);
 extern "C" void func_0033D110(void *, float);
 extern "C" void RaceBGMPS2__setVolumeRate(void *, float);
-extern "C" s32 RaceBGMBase__structor_0(void *);
+extern "C" s32 RaceBGMBase__storeAddress0x67D768At0x4(void *);
 extern "C" void GranTurismo4__BGMPlayList__setDefault(void *, s32);
 extern "C" void func_00460368(void *);
 
 extern "C" void RaceBGMPS2__structor_0(Obj *self) {
-    RaceBGMBase__structor_0(self);
+    RaceBGMBase__storeAddress0x67D768At0x4(self);
     self->vt = RaceBGMPS2__vtable;
     GranTurismo4__BGMPlayList__setDefault((char *)self + 0x1C8, 0);
     GranTurismo4__BGMPlayList__setDefault((char *)self + 0x9D8, 0);

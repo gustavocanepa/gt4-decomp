@@ -7,14 +7,14 @@ extern int D_0064A1F8,D_0064A214,D_0064A2C8;
 extern char D_0064A200[];
 extern "C" void func_00506FB8();
 extern void (*D_0064A2F8)();
-extern "C" int func_0050A968();
-extern "C" int func_0050A958();
+extern "C" int network__readWordFromGlobal0x64A308();
+extern "C" int network__readWordFromGlobal0x64A30C();
 extern "C" int func_0050B460(int,int,int,void *);
 extern "C" int func_005A6AB0(void *,void *,int) throw();
 extern "C" int func_00506DA8(Input *s,int arg1,int arg2) {
  int mode;
- if(D_00853538==0 || (mode=func_0050A968())!=1) return -5;
- if(func_0050A958()==0) return -6;
+ if(D_00853538==0 || (mode=network__readWordFromGlobal0x64A308())!=1) return -5;
+ if(network__readWordFromGlobal0x64A30C()==0) return -6;
  D_0064A214=s->a;
  char *text=s->text;
  func_005A6AB0(D_0064A200,text,20);

@@ -21,8 +21,8 @@ struct HString {
 extern char mActor__vtable[];
 extern char D_0069C8E8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void hObject__dtor(void *p, s32 flags);
 
 extern "C" void mRotateActor__dtor(struct HString *self, s32 flags) {
@@ -31,11 +31,11 @@ extern "C" void mRotateActor__dtor(struct HString *self, s32 flags) {
         Rep *q = (Rep *)(self->p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     hObject__dtor(self, 0);
     if (flags & 1) {
-        return func_00326798(self, 0x40, 4, D_0069C8E8);
+        return adhoc__deallocateAligned(self, 0x40, 4, D_0069C8E8);
     }
 }

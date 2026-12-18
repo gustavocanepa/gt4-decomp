@@ -1,7 +1,7 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00480638(void *, s32);                 /* extern */
+s32 engine__writeWordPairAt0x68And0x6C(void *, s32);                 /* extern */
 s32 func_00480FA0(s32, s32);                    /* extern */
 
 struct func_0047B238_arg1 {
@@ -13,7 +13,7 @@ struct func_0047B238_arg1 {
 
 s32 *func_0047B238(s32 *arg0, struct func_0047B238_arg1 *arg1, s32 arg2, s32 arg3) {
     func_00480FA0(arg3, arg2);
-    func_00480638(arg1, arg1->unk64 + 1);
+    engine__writeWordPairAt0x68And0x6C(arg1, arg1->unk64 + 1);
     arg1->unk70 = 1;
     *arg0 = 1;
     return arg0;

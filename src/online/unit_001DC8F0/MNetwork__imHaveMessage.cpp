@@ -16,14 +16,14 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_001DC650(void *);
-extern "C" void * func_00227110(void *, s32);
+extern "C" void * mNetwork__initHandleFromCast(void *);
+extern "C" void * mPipeHandle__copyRetained(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00227128(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void mPipeHandle__destroy(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 
 extern "C" void MNetwork__imHaveMessage(s32 *arg0) {
     s32 buf0[4];
@@ -35,9 +35,9 @@ extern "C" void MNetwork__imHaveMessage(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s3 = buf3;
-    func_001DC650(p_s3);
+    mNetwork__initHandleFromCast(p_s3);
     p_s2 = buf1;
-    func_00227110(p_s2, *p_s3 + 0x1c4);
+    mPipeHandle__copyRetained(p_s2, *p_s3 + 0x1c4);
     adhoc__boxInt(buf0, *(s32 *)((char *)(*p_s2) + 0x18));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -51,6 +51,6 @@ extern "C" void MNetwork__imHaveMessage(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_00227128(p_s2, 0x2);
-    func_001DC5F8(p_s3, 0x2);
+    mPipeHandle__destroy(p_s2, 0x2);
+    mNetworkHandle__destroy(p_s3, 0x2);
 }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" char *func_0038DC00(s32);
+extern "C" char *race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(s32);
 extern "C" void func_0057D8A0(f32 *, f32 *, f32);
 
 extern "C" void func_003B2370(s32 a0, f32 *arg1, f32 *arg2, f32 *arg3, f32 fparg0) {
     f32 sp[2];
-    char *o = func_0038DC00(a0);
+    char *o = race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(a0);
     func_0057D8A0(&sp[0], &sp[1], fparg0);
     f32 cosv = sp[1];
     f32 sinv = sp[0];

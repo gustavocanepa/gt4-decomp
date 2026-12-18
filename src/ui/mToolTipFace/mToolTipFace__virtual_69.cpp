@@ -31,11 +31,11 @@ struct Obj {
 };
 
 extern "C" void func_0024A2F8(Obj *) throw();
-extern "C" void mColorChipFace__virtual_69(Obj *, Arg1 *, s32);
+extern "C" void mColorChipFace__noOp(Obj *, Arg1 *, s32);
 
 extern "C" void mToolTipFace__virtual_69(Obj *self, Arg1 *arg1, s32 arg2) {
     s32 hit;
-    mColorChipFace__virtual_69(self, arg1, 0);
+    mColorChipFace__noOp(self, arg1, 0);
     if (arg2 != 0) {
         hit = 0;
         f32 a = self->f144;

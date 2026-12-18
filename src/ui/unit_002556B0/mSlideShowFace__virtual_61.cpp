@@ -10,8 +10,8 @@ struct Tree { int x; Node *end; };
 struct Info { const char *name; };
 extern Tree D_00830A08;
 extern "C" char *func_005C2560(Rep *);
-extern "C" Info *func_005C11A8(char *);
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char(char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" void func_005DDF68(Iter *, Tree *, Str *);
 static inline void grab(Str *dst, char *p) {
  Rep *r=(Rep *)(p-16);
@@ -23,7 +23,7 @@ static inline void release(Str *s) {
  Rep *r=(Rep *)(p-16);
  if(--r->ref==0) {
  int cap=r->cap+16;
- func_00326798(r,cap,4,func_005C11A8(p)->name);
+ adhoc__deallocateAligned(r,cap,4,typeInfo__Char(p)->name);
  }
 }
 extern "C" int mSlideShowFace__virtual_61(Obj *self, Event *ev) {

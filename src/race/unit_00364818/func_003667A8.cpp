@@ -45,8 +45,8 @@ struct Frame {
     T t;
 };
 
-extern "C" void func_00395C70(void *, void *, int);
-extern "C" void func_00395C98(void *, void *, Vec3 *);
+extern "C" void race__callWithNonzeroWordAt0x8(void *, void *, int);
+extern "C" void race__callWithNonzeroWordAt0x10(void *, void *, Vec3 *);
 
 extern "C" void func_003667A8(Car *self, int idx, Vec3 *pos, Vec3 *extraVec) {
     Frame record;
@@ -69,7 +69,7 @@ extern "C" void func_003667A8(Car *self, int idx, Vec3 *pos, Vec3 *extraVec) {
     record.t.f[10] = slot->f28;
     record.t.f[11] = slot->f20;
     record.t.f[7] = record.t.f[7] - record.t.f[5] * 0.05f;
-    func_00395C70(self->obj, &record, block104->b440);
+    race__callWithNonzeroWordAt0x8(self->obj, &record, block104->b440);
     if (entry->b33 & 0x20)
-        func_00395C98(self->obj, &record, extraVec);
+        race__callWithNonzeroWordAt0x10(self->obj, &record, extraVec);
 }

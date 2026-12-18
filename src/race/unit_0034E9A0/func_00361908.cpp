@@ -147,7 +147,7 @@ extern float D_00622308;
 extern "C" {
 void func_0034ACA8(Spec *, u8 *, char *, int);
 void func_0034EF30(char *, Spec *, int, int);
-u8 func_003594E0(Spec *);
+u8 race__readU8At0x2(Spec *);
 AxleCount *func_00359510(Car *);
 float func_00359568(Curve *, float);
 int func_00359A38(Curve *, int, float *, float *, int, int);
@@ -179,7 +179,7 @@ extern "C" int func_00361908(Car *car, Spec *spec, int mode, int variant, Setup 
     car->m10D3 = 0;
     if (spec->m210 >= 150) car->m10D3 = 1;
     car->m32 = spec->m1;
-    car->m30 = func_003594E0(spec);
+    car->m30 = race__readU8At0x2(spec);
     if (spec->m3 == 0) {
         u8 v = 1;
         switch (spec->m128) {

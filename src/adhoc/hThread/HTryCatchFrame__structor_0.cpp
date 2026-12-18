@@ -19,14 +19,14 @@ struct Item {
 extern char D_0069E278[];
 extern char HTryCatchFrame__vtable[];
 
-void *func_00326750(unsigned int size, int align, const char *name);
+void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
 extern "C" int func_00318E68(struct Obj *o, struct Item *item);
 
 extern "C" int HTryCatchFrame__structor_0(struct Obj *arg0, s32 arg1) {
     struct Item *temp_v0;
     s32 temp_a2;
 
-    temp_v0 = (struct Item *)func_00326750(0xC, 4, D_0069E278);
+    temp_v0 = (struct Item *)adhoc__allocateAligned(0xC, 4, D_0069E278);
     temp_a2 = arg0->unk2C->unk20;
     temp_v0->unk4 = arg1;
     temp_v0->unk0 = (s32)HTryCatchFrame__vtable;

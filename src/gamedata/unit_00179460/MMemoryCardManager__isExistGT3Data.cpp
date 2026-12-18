@@ -27,14 +27,14 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_00179280(void *arg0, int arg1);
-extern "C" void *func_001792D8(void *arg0);
+extern "C" void mMemoryCardManagerHandle__destroy(void *arg0, int arg1);
+extern "C" void *mMemoryCardManager__initHandleFromCast(void *arg0);
 extern "C" s32 func_001D4940(Obj *arg0);
 extern "C" const char *GT4MC__getFileResultString(s32 arg0);
 
@@ -50,9 +50,9 @@ extern "C" void MMemoryCardManager__isExistGT3Data(s32 *arg0) {
     s32 oldVal;
     s32 id;
     const char *src;
-    func_001792D8(buf);
+    mMemoryCardManager__initHandleFromCast(buf);
     id = func_001D4940(get(buf)->p1C);
-    func_00179280(buf, 2);
+    mMemoryCardManagerHandle__destroy(buf, 2);
     ps = &s;
     src = GT4MC__getFileResultString(id);
     {
@@ -67,7 +67,7 @@ extern "C" void MMemoryCardManager__isExistGT3Data(s32 *arg0) {
         ps->p = d;
     }
     func_005C2630(ps, 0, -1, src, func_0057F260(src));
-    func_00314B20(buf, ps);
+    hString__allocateHandle(buf, ps);
     if ((void *)arg0 != (void *)buf) {
         newVal = (s32)buf[0];
         if (newVal != 0) {
@@ -79,12 +79,12 @@ extern "C" void MMemoryCardManager__isExistGT3Data(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00312318(buf, 2);
+    hStringHandle__destroy(buf, 2);
     {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
 }

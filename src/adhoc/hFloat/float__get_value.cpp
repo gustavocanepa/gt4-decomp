@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" void func_002F7BC0(void *buf);
+extern "C" void hFloat__initHandleFromCast(void *buf);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HFloat__dtor(void *buf, s32 arg1);
@@ -8,7 +8,7 @@ extern "C" void HFloat__dtor(void *buf, s32 arg1);
 extern "C" void float__get_value(s32 *arg0) {
     s32 buf[4];
 
-    func_002F7BC0(buf);
+    hFloat__initHandleFromCast(buf);
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {

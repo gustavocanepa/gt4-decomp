@@ -16,21 +16,21 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00157D68(void *);
+extern "C" void mColorChipFace__initHandleFromCast(void *);
 extern "C" void func_0015A1B8(void *, s32, s32);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_00157D10(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void mColorChipFaceHandle__destroy(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -45,9 +45,9 @@ extern "C" void MColorChipFace__get_image_path1(s32 *arg0) {
     s32 oldVal;
     p_s3 = buf3;
     p_s2 = &s2;
-    func_00157D68(p_s3);
+    mColorChipFace__initHandleFromCast(p_s3);
     func_0015A1B8(p_s2, *p_s3, 0x1);
-    func_00314B20(buf0, p_s2);
+    hString__allocateHandle(buf0, p_s2);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -59,7 +59,7 @@ extern "C" void MColorChipFace__get_image_path1(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00312318(buf0, 0x2);
+    hStringHandle__destroy(buf0, 0x2);
     str_release(p_s2);
-    func_00157D10(p_s3, 0x2);
+    mColorChipFaceHandle__destroy(p_s3, 0x2);
 }

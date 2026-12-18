@@ -16,14 +16,14 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0029CA40(void *);
-extern "C" void func_0029B210(void *);
+extern "C" void mGamePort__initHandleFromCast(void *);
+extern "C" void mGameInputButton__allocateHandle(void *);
 extern "C" s32 func_0055F1E0(s32);
 extern "C" void func_0055F198(s32, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0029B0E0(void *, s32);
-extern "C" void func_0029C9E8(void *, s32);
+extern "C" void mGameInputButtonHandle__destroy(void *, s32);
+extern "C" void mGamePortHandle__destroy(void *, s32);
 
 extern "C" void MGamePort__get_button(s32 *arg0) {
     s32 buf0[4];
@@ -32,9 +32,9 @@ extern "C" void MGamePort__get_button(s32 *arg0) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_0029CA40(buf0);
+    mGamePort__initHandleFromCast(buf0);
     p_s2 = buf1;
-    func_0029B210(p_s2);
+    mGameInputButton__allocateHandle(p_s2);
     v_s0 = *p_s2;
     func_0055F198(v_s0 + 0x10, func_0055F1E0(buf0[0] + 0x14));
     if (arg0 != p_s2) {
@@ -48,6 +48,6 @@ extern "C" void MGamePort__get_button(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_0029B0E0(p_s2, 0x2);
-    func_0029C9E8(buf0, 0x2);
+    mGameInputButtonHandle__destroy(p_s2, 0x2);
+    mGamePortHandle__destroy(buf0, 0x2);
 }

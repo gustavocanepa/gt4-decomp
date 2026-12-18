@@ -6,11 +6,11 @@ typedef int s32;
  * string when the record is in use. */
 
 extern "C" s32 func_0057F260(const char *s) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 struct TypeName {
     const char *name;
 };
-extern "C" TypeName *func_005C11A8(void);
+extern "C" TypeName *typeInfo__Char(void);
 
 /* the game's string: libstdc++ v2 basic_string */
 struct Rep {
@@ -25,7 +25,7 @@ struct Rep {
     void release() {
         if (--ref == 0) {
             s32 size = res + 0x10;
-            func_00326798(this, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->name);
         }
     }
 };

@@ -16,13 +16,13 @@ struct Table {
     Slot *at(int i) { return &slots[i]; }
 };
 
-extern "C" void func_00576788(struct Table *t);
-extern "C" void func_005767C0(struct Table *t);
+extern "C" void acquireLock(struct Table *t);
+extern "C" void releaseLock(struct Table *t);
 extern "C" int func_00575620(struct Table *t, int key);
 
 extern "C" void func_00575540(struct Table *t, int key) {
     int i;
-    func_00576788(t);
+    acquireLock(t);
     i = func_00575620(t, key);
     if (i >= 0) {
         struct Res *r = t->at(i)->res;
@@ -32,5 +32,5 @@ extern "C" void func_00575540(struct Table *t, int key) {
             t->count--;
         }
     }
-    func_005767C0(t);
+    releaseLock(t);
 }

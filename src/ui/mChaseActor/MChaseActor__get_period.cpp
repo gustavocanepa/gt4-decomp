@@ -11,8 +11,8 @@ struct VObj {
     char *vtbl;
 };
 
-extern "C" void func_002836B0(void *arg0, int arg1);
-extern "C" void func_00283708(void *arg0, void *arg1);
+extern "C" void mChaseActorHandle__destroy(void *arg0, int arg1);
+extern "C" void mChaseActor__initHandleFromCast(void *arg0, void *arg1);
 extern "C" f32 func_00284218(s32 arg0);
 extern "C" void func_00284240(s32 arg0, f32 v);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
@@ -29,15 +29,15 @@ extern "C" void MChaseActor__get_period(s32 *arg0, void *arg1, s32 arg2, VObj **
             VEntry *e = (VEntry *)(o->vtbl + 0x60);
             f = e->fn((char *)o + e->delta);
         }
-        func_00283708(buf0, arg1);
+        mChaseActor__initHandleFromCast(buf0, arg1);
         func_00284240(buf0[0], f);
-        func_002836B0(buf0, 2);
+        mChaseActorHandle__destroy(buf0, 2);
     } else {
         s32 buf1[4];
         s32 *p1 = buf1;
         s32 newVal;
         s32 oldVal;
-        func_00283708(p1, arg1);
+        mChaseActor__initHandleFromCast(p1, arg1);
         adhoc__boxFloat(buf0, func_00284218(*p1));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -51,6 +51,6 @@ extern "C" void MChaseActor__get_period(s32 *arg0, void *arg1, s32 arg2, VObj **
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 2);
-        func_002836B0(p1, 2);
+        mChaseActorHandle__destroy(p1, 2);
     }
 }

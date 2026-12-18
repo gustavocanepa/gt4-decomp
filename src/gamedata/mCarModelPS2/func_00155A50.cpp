@@ -9,8 +9,8 @@ extern "C" void func_00450AB0(void *,s32 *);
 extern "C" s32 func_00450AD0(void *);
 extern "C" void func_00450CB8(void *,void *);
 extern "C" void func_00459780(void *,void *);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005ADF20(s32);
 extern "C" void func_00155A50(char *arg0, char *arg1) {
     s32 *temp_v1;
@@ -19,7 +19,7 @@ extern "C" void func_00155A50(char *arg0, char *arg1) {
     char *temp_s0;
 
     temp_s2 = arg0 + 0xEC;
-    func_00576788(temp_s2);
+    acquireLock(temp_s2);
     M2C_FIELD(arg0, s32 *, 0x150) = 0;
     if (M2C_FIELD(arg1, s32 *, 0x84) == 0) {
         temp_v1 = M2C_FIELD(M2C_FIELD(arg1, void **, 0x4C), s32 **, 0x30);
@@ -46,5 +46,5 @@ extern "C" void func_00155A50(char *arg0, char *arg1) {
             func_001564D8(arg0);
         }
     }
-    func_005767C0(temp_s2);
+    releaseLock(temp_s2);
 }

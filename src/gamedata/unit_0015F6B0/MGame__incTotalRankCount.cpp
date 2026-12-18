@@ -22,8 +22,8 @@ struct Out {
     s32 unk10;
 };
 
-extern "C" void func_0015F388(void *arg0, int selfRef);
-extern "C" void func_0015F3E0(void *arg0, void *selfRef);
+extern "C" void mGameHandle__destroy(void *arg0, int selfRef);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *selfRef);
 extern "C" void func_0043AFF0(char *arg0, u32 selfRef);
 
 extern "C" void MGame__incTotalRankCount(s32 arg0, void *selfRef, s32 argc, Arg3 *args) {
@@ -37,9 +37,9 @@ extern "C" void MGame__incTotalRankCount(s32 arg0, void *selfRef, s32 argc, Arg3
         value = args->value;
         slot = value->vtbl + 11;
         result = slot->fn((char *)value + slot->delta);
-        func_0015F3E0(handle, selfRef);
+        mGame__initHandleFromCast(handle, selfRef);
         game = (Out *)handle[0];
         func_0043AFF0((char *)(game->unk10 + 0x348), result);
-        func_0015F388(handle, 2);
+        mGameHandle__destroy(handle, 2);
     }
 }

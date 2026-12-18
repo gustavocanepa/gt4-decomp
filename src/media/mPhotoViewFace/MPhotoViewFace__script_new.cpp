@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_001BD178(void *buf);
+extern "C" void mPhotoViewFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_001BCEF0(void *handle, s32 flags);
+extern "C" void mPhotoViewFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MPhotoViewFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_001BD178(temporaryHandle);
+    mPhotoViewFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MPhotoViewFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_001BCEF0(temporaryHandle, 2);
+    mPhotoViewFaceHandle__destroy(temporaryHandle, 2);
 }

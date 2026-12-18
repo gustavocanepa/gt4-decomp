@@ -26,11 +26,11 @@ struct Self {
     Sub sub;
 };
 
-extern "C" s32 func_0024D1B0(Self *);
+extern "C" s32 ui__readWordAt0x10_0024D1B0(Self *);
 extern "C" void func_0024D2D8(Self *);
 
 extern "C" void mColorTransition__end(Self *self, Dev *dev) {
-    if (func_0024D1B0(self) != 0) {
+    if (ui__readWordAt0x10_0024D1B0(self) != 0) {
         switch (self->state) {
         case 0: {
             f32 f = self->m20 + self->m24;

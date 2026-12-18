@@ -15,8 +15,8 @@ struct Obj {
 
 extern "C" void func_0038CFD8(void *, void *, int);
 extern "C" void func_0038D088(void *, void *, int);
-extern "C" Info *func_0038DC18(Obj *);
-extern "C" void func_0038C108(void *, int);
+extern "C" Info *race__adjustArg0By0x10ToReadWordAt0x8(Obj *);
+extern "C" void race__writeWordAt0x4(void *, int);
 
 extern "C" void func_0038DC30(Obj *geometry, void *sourceA, void *sourceB, int param) {
     if (sourceA != 0) {
@@ -24,14 +24,14 @@ extern "C" void func_0038DC30(Obj *geometry, void *sourceA, void *sourceB, int p
     } else if (sourceB != 0) {
         func_0038D088(&geometry->implementation10, sourceB, param);
     }
-    unsigned char geometryKind = func_0038DC18(geometry)->geometryKind;
+    unsigned char geometryKind = race__adjustArg0By0x10ToReadWordAt0x8(geometry)->geometryKind;
     switch(geometryKind) {
     case 10:
         geometry->implementation = &geometry->implementation0C;
         break;
     case 15: {
         void *special = geometry->special;
-        func_0038C108(special, param);
+        race__writeWordAt0x4(special, param);
         geometry->implementation = special;
         break;
     }

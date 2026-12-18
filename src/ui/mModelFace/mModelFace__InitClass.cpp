@@ -39,9 +39,9 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__writeWordAt0x2C(Obj *cls, s32 parentClassId);
 extern "C" void func_002F3818(Obj *cls, Str *name, void (*method)(void));
 extern "C" void func_002F3860(Obj *cls, Str *name, void (*getter)(void), void (*setter)(void));
 extern "C" void func_00306780(Obj *cls, void *symbol, void (*function)(void));
@@ -100,11 +100,11 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
-    func_002F3A30(cls, mWidget__GetClassID());
+    adhoc__writeWordAt0x2C(cls, mWidget__GetClassID());
     func_00306780(cls, HSymbol__special_new_002BECC8, MModelFace__script_new);
     {
         Str *namePtr = &name;
@@ -124,7 +124,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -146,7 +146,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -168,7 +168,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -190,7 +190,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -212,7 +212,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -234,7 +234,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -256,7 +256,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -278,7 +278,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -300,7 +300,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -322,7 +322,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -344,7 +344,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -366,7 +366,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -388,7 +388,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -410,7 +410,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -432,7 +432,7 @@ extern "C" void mModelFace__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }

@@ -5,7 +5,7 @@ void *memcpy(void *, const void *, unsigned int);
 
 void *func_0034C190(s32, s32);
 void RaceDisplayEventBase__put(void *, void *);
-void RaceDisplayInformationEvent__structor_0(void *);
+void RaceDisplayInformationEvent__construct(void *);
 struct func_0035E000_arg0_unk84 {
     char pad0[0x70];
     s32 unk70;
@@ -20,7 +20,7 @@ struct func_0035E000_arg0 {
 void func_0035E000(struct func_0035E000_arg0 *arg0, s32 arg1, s32 arg2) {
     s32 sp[4];
     if ((M2C_FIELD(func_0034C190(arg0->unk84->unk70, arg1), u8 *, 0x736) == 0) && (arg0->unkDC == 0)) {
-        RaceDisplayInformationEvent__structor_0(sp);
+        RaceDisplayInformationEvent__construct(sp);
         sp[0] = arg1;
         sp[2] = arg2;
         RaceDisplayEventBase__put(sp, arg0);

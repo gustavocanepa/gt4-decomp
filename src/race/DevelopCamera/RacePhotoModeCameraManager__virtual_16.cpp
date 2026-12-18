@@ -18,10 +18,10 @@ struct Obj {
     s32 f9bc;
 };
 
-extern "C" float SceneCameraBase__virtual_16(void);
+extern "C" float SceneCameraBase__returnFloatBits0x45ABE000(void);
 
 extern "C" float RacePhotoModeCameraManager__virtual_16(Obj *arg0) {
-    float r = SceneCameraBase__virtual_16();
+    float r = SceneCameraBase__returnFloatBits0x45ABE000();
     Obj *self = arg0;
     s32 a = self->f9bc;
     VEntryA *e = (VEntryA *)(self->vtbl + 0xD8);

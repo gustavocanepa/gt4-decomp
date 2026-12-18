@@ -1,5 +1,5 @@
-extern "C" void *func_0023DE48(void *h);
-extern "C" void func_0023DDF0(void *h, int in_chrg);
+extern "C" void *mSound__initHandleFromCast(void *h);
+extern "C" void mSoundHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MSound__get_stream(Ref *out)
 {
     Handle h;
-    func_0023DE48(&h);
+    mSound__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_0023DDF0(&h, 2);
+    mSoundHandle__destroy(&h, 2);
 }

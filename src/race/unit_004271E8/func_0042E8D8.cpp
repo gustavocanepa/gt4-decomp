@@ -1,9 +1,9 @@
 typedef long long s64;
-struct func_0043A3F8 {
-    func_0043A3F8();
-    virtual ~func_0043A3F8();
+struct race__storeAddress0x687E10At0x0 {
+    race__storeAddress0x687E10At0x0();
+    virtual ~race__storeAddress0x687E10At0x0();
 };
-struct D_006878C8 : func_0043A3F8 {
+struct D_006878C8 : race__storeAddress0x687E10At0x0 {
     int m4;
     s64 a[1024];
     s64 b[128];

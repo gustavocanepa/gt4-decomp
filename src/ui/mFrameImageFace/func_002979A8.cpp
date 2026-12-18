@@ -2,7 +2,7 @@
 struct Obj { int base; char *vt; };
 extern "C" void func_002030A0(void *);
 extern "C" void *func_002030E8(void *,const void *);
-extern "C" void func_00203118(void *,int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *,int);
 extern "C" void func_00203148(void *,float,float,float,float);
 extern "C" float func_00231420(void *);
 extern "C" float func_00231440(void *);
@@ -14,7 +14,7 @@ struct Vec {
  Vec() {func_002030A0(this);}
  Vec(float a,float b,float c,float d) {func_00203148(this,a,b,c,d);}
  Vec(const Vec &);
- ~Vec() {func_00203118(this,2);}
+ ~Vec() {ui__destroyAndDeleteIfOwned(this,2);}
  Vec &operator=(const Vec &v) __asm__("func_002030E8");
  Vec operator*(float f) const {return Vec(x*f,y*f,z*f,w*f);}
  Vec operator+(const Vec &v) const {return Vec(x+v.x,y+v.y,z+v.z,w+v.w);}

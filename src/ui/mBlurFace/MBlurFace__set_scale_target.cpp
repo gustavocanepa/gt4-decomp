@@ -1,8 +1,8 @@
-extern "C" void func_0027BC20(void *);
-extern "C" void func_0027BBC8(void *, int);
-extern "C" void func_002F7BC0(void *, void *);
+extern "C" void mBlurFace__initHandleFromCast(void *);
+extern "C" void mBlurFaceHandle__destroy(void *, int);
+extern "C" void hFloat__initHandleFromCast(void *, void *);
 extern "C" void HFloat__dtor(void *, int);
-extern "C" float func_002F9158(int);
+extern "C" float adhoc__readFloatAt0x10(int);
 
 struct Target {
     char pad0[0xA8];
@@ -25,11 +25,11 @@ extern "C" void MBlurFace__set_scale_target(void *arg0, void *arg1, int count, v
     if (count > 0) {
         A a;
         B b;
-        func_0027BC20(&a);
-        func_002F7BC0(&b, name);
+        mBlurFace__initHandleFromCast(&a);
+        hFloat__initHandleFromCast(&b, name);
         Target *t = a.p;
-        t->value = func_002F9158(get(&b));
+        t->value = adhoc__readFloatAt0x10(get(&b));
         HFloat__dtor(&b, 2);
-        func_0027BBC8(&a, 2);
+        mBlurFaceHandle__destroy(&a, 2);
     }
 }

@@ -15,9 +15,9 @@ struct HeapName {
     const char *name;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name) throw();
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" int func_005C2A50(const void *self, const void *other, unsigned int pos, unsigned int n);
 extern char D_0069E910[];
 
@@ -37,7 +37,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     bool operator<(const Str &o) const { return func_005C2A50(this, &o, 0, (unsigned int)-1) < 0; }
@@ -65,10 +65,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -82,25 +82,25 @@ struct HString;
 struct HArrayObj;
 struct HArray;
 
-extern "C" void func_002EFBF0(HArray *self);
-extern "C" void func_002ED5A8(HArray *self, const HArray *other);
-extern "C" void func_002ED5C0(HArray *self, int in_charge);
-extern "C" void func_00309378(HObject *self, int in_charge);
-extern "C" void func_00312318(HString *self, int in_charge);
-extern "C" void func_00314B20(HString *self, const Str *s);
+extern "C" void hArray__allocateHandle_002EFBF0(HArray *self);
+extern "C" void hArrayHandle__copyRetained(HArray *self, const HArray *other);
+extern "C" void hArrayHandle__destroy(HArray *self, int in_charge);
+extern "C" void RefHandle__destroy_00309378(HObject *self, int in_charge);
+extern "C" void hStringHandle__destroy(HString *self, int in_charge);
+extern "C" void hString__allocateHandle(HString *self, const Str *s);
 
 /* a counted reference to a script object */
 struct HObject {
     void *p;
     HObject(const HObject &o);
-    ~HObject() { func_00309378(this, 2); }
+    ~HObject() { RefHandle__destroy_00309378(this, 2); }
 };
 
 struct HString {
     void *p;
-    HString(const Str &s) { func_00314B20(this, &s); }
+    HString(const Str &s) { hString__allocateHandle(this, &s); }
     HString(const HString &o);
-    ~HString() { func_00312318(this, 2); }
+    ~HString() { hStringHandle__destroy(this, 2); }
 };
 
 struct HArrayObj {
@@ -109,9 +109,9 @@ struct HArrayObj {
 
 struct HArray {
     HArrayObj *p;
-    HArray() { func_002EFBF0(this); }
-    HArray(const HArray &o) { func_002ED5A8(this, &o); }
-    ~HArray() { func_002ED5C0(this, 2); }
+    HArray() { hArray__allocateHandle_002EFBF0(this); }
+    HArray(const HArray &o) { hArrayHandle__copyRetained(this, &o); }
+    ~HArray() { hArrayHandle__destroy(this, 2); }
     HArrayObj *operator->() const { return p; }
 };
 

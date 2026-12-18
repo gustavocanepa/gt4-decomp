@@ -6,8 +6,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0015F3E0(void *, void *);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void * mGame__initHandleFromCast(void *, void *);
+extern "C" void mGameHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, u8);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -27,16 +27,16 @@ extern "C" void MGame__get_suspended_session(s32 *arg0, void *arg1, s32 arg2, ch
     s32 oldVal;
     struct func_001655A8_s *p;
     if (arg2 > 0) {
-        func_0015F3E0(buf0, arg1);
+        mGame__initHandleFromCast(buf0, arg1);
         v_s0 = *(s32 *)((char *)buf0[0] + 0x10);
         v_s0 = v_s0 + 0x38BF8;
         t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
         ((struct func_001655A8_s *)v_s0)->unk29 = (u8)t1;
-        func_0015F388(buf0, 0x2);
+        mGameHandle__destroy(buf0, 0x2);
     } else {
-        func_0015F3E0(buf0, arg1);
+        mGame__initHandleFromCast(buf0, arg1);
         p = (struct func_001655A8_s *)(*(s32 *)((char *)buf0[0] + 0x10) + 0x38BF8);
-        func_0015F388(buf0, 0x2);
+        mGameHandle__destroy(buf0, 0x2);
         if (p->unk28 != 0) {
             adhoc__boxInt(buf0, p->unk29);
             if (arg0 != buf0) {

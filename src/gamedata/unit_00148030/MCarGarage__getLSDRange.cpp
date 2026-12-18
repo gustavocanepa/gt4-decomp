@@ -4,13 +4,13 @@ typedef unsigned char u8;
 
 struct RefCounter;
 
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" void func_0013BD68(void *arg0, s32 arg1);
-extern "C" void func_002EFC48(void *arg0, s32 arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hArray__allocateHandle_002EFC48(void *arg0, s32 arg1);
 extern "C" s32 *HArray__operator_index(void *h, s32 arg);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
-extern "C" void func_002ED5C0(void *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -22,10 +22,10 @@ extern "C" void MCarGarage__getLSDRange(s32 *arg0, void *arg1) {
     s32 newVal;
     s32 oldVal;
 
-    func_0013BDC0(buf0, arg1);
+    mCarGarage__initHandleFromCast(buf0, arg1);
     s3 = (u8 *)buf0[0] + 0x30;
-    func_0013BD68(buf0, 2);
-    func_002EFC48(buf0, 0x12);
+    mCarGarageHandle__destroy(buf0, 2);
+    hArray__allocateHandle_002EFC48(buf0, 0x12);
     {
     s32 *s1 = HArray__operator_index(buf0, 0);
     p_s2 = buf1;
@@ -344,5 +344,5 @@ extern "C" void MCarGarage__getLSDRange(s32 *arg0, void *arg1) {
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 2);
+    hArrayHandle__destroy(buf0, 2);
 }

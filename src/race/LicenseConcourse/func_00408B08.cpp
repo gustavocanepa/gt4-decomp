@@ -6,7 +6,7 @@ extern "C" {
 float func_00344AA8(void*,int,float);
 float func_00344C08(void*,int,float);
 void CarGeometry__structor_0(Geo*,void*,int);
-int func_0038DC18(Geo*);
+int race__adjustArg0By0x10ToReadWordAt0x8(Geo*);
 float CarGeometry__GetSeatPosition_X(Geo*,float);
 float CarGeometry__GetSeatPosition_Z(Geo*,float);
 float CarGeometry__GetShiftPosition_X(Geo*,float);
@@ -18,7 +18,7 @@ extern "C" void func_00408B08(Self *self,int mode,int n,void *obj){
  Geo *g=&geo;
  CarGeometry__structor_0(g,obj,0);
  float x,z;float angle=0;
- if(func_0038DC18(g)==0){self->valid=0;return;}
+ if(race__adjustArg0By0x10ToReadWordAt0x8(g)==0){self->valid=0;return;}
  float seat=CarGeometry__GetSeatPosition_X(g,angle);
  angle=CarGeometry__GetShiftPosition_X(g,angle);int side=0;if(!(seat<angle))side=1;
 

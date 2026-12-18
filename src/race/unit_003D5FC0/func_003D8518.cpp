@@ -11,7 +11,7 @@ extern int D_006184F0;
 extern "C" {
 void func_003BECB0(void *,void *);
 void RaceDisplayObjectBase__setLocation(void *, short, short);
-void RaceMiniMap__virtual_07(void *, short, short);
+void RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(void *, short, short);
 void RaceDisplayObjectBase__setAlignment(void *, signed char, signed char);
 void func_003ADF00(void *);
 void func_003AE2B8(void *, int);
@@ -20,8 +20,8 @@ int func_003D8BE8(void *, void *);
 void func_003D92B0(void *);
 int func_00445AE8(void *, void *);
 void func_00474F38(void *, int, int, int);
-void func_00475D88(void *, void (*)(void *), void *);
-void func_003D7910(void *);
+void engine__writeWordPairAt0x3CAnd0x38(void *, void (*)(void *), void *);
+void race__forwardToRaceMonitor_renderCallback(void *);
 void *exception__structor_0(int);
 }
 extern "C" void func_003D8518(char *arg0, char *arg1, u32 arg2) {
@@ -95,16 +95,16 @@ extern "C" void func_003D8518(char *arg0, char *arg1, u32 arg2) {
     M2C_FIELD(temp_s2, s32 *, 0x40) = 1;
     M2C_FIELD(temp_s2, s32 *, 0x44) = 0;
     RaceDisplayObjectBase__setLocation(temp_s3, 0, 0);
-    RaceMiniMap__virtual_07(temp_s3, 0x56, 0xB);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(temp_s3, 0x56, 0xB);
     RaceDisplayObjectBase__setAlignment(temp_s3, 0, 2);
     RaceDisplayObjectBase__setLocation(temp_s4, 0, 0);
-    RaceMiniMap__virtual_07(temp_s4, 0x28, 0x44);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(temp_s4, 0x28, 0x44);
     RaceDisplayObjectBase__setAlignment(temp_s4, 0, 0);
     M2C_FIELD(temp_s4, s32 *, 0x18) = 1;
     func_003ADF00(temp_s1);
     M2C_FIELD(arg0, s32 *, 0x358) = (s32) (M2C_FIELD(arg0, s32 *, 0x358) & ~0xFF);
     RaceDisplayObjectBase__setLocation(temp_s1, 0, 0x1E0);
-    RaceMiniMap__virtual_07(temp_s1, D_006184F0 ? 0x356 : 0x280, 0x2A);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(temp_s1, D_006184F0 ? 0x356 : 0x280, 0x2A);
     func_003AE2B8(temp_s1, 1);
     RaceMessageDisplay__setMessage(temp_s6, 0, 0.0f, 0.0f);
     M2C_FIELD(temp_s1, f32 *, 0xC) = 1.0f;
@@ -167,7 +167,7 @@ extern "C" void func_003D8518(char *arg0, char *arg1, u32 arg2) {
         func_00474F38(temp_v0_2, M2C_FIELD(arg0, s32 *, 0), 0, M2C_FIELD(arg0, s32 *, 8));
         M2C_FIELD(arg0, void **, 4) = temp_v0_2;
         M2C_FIELD(temp_v0_2, s32 *, 0x10) = 0;
-        func_00475D88(M2C_FIELD(arg0, void **, 4), func_003D7910, arg0);
+        engine__writeWordPairAt0x3CAnd0x38(M2C_FIELD(arg0, void **, 4), race__forwardToRaceMonitor_renderCallback, arg0);
     }
     func_003D92B0(arg0);
 }

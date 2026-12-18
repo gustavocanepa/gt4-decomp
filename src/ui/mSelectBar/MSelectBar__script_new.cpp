@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002D5788(void *buf);
+extern "C" void mSelectBar__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002D5480(void *handle, s32 flags);
+extern "C" void mSelectBarHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MSelectBar__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002D5788(temporaryHandle);
+    mSelectBar__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MSelectBar__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002D5480(temporaryHandle, 2);
+    mSelectBarHandle__destroy(temporaryHandle, 2);
 }

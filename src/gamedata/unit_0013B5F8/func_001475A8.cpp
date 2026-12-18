@@ -59,10 +59,10 @@ struct ArrayRef : Ref {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005C9B90();
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, unsigned int, int, const char *);
 extern "C" unsigned int hArray__size(void *);
-extern "C" void *func_00147D80(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
 extern "C" float func_0043DDB0(void *);
 template<class T> struct Alloc {
     typedef size_t size_type;
@@ -78,10 +78,10 @@ template<class T> struct Alloc {
     ~Alloc() {}
     template<class U> Alloc(const Alloc<U> &) {}
     T *allocate(size_type count, const void * = 0) {
-        return (T *)func_00326750(count * sizeof(T), 4, func_005C9B90()->name);
+        return (T *)adhoc__allocateAligned(count * sizeof(T), 4, func_005C9B90()->name);
     }
     void deallocate(T *p, size_type count) {
-        if (p) func_00326798(p, count * sizeof(T), 4, func_005C9B90()->name);
+        if (p) adhoc__deallocateAligned(p, count * sizeof(T), 4, func_005C9B90()->name);
     }
     size_type max_size() const { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &value) { new(p) T(value); }
@@ -101,7 +101,7 @@ static inline Mid make_score(const Ref &object, const float &score) {
 extern "C" void func_001475A8(ArrayRef array, int descending) {
     Vec values(hArray__size(array.value));
     for (unsigned int i = 0; i < values.size(); ++i) {
-        values[i] = make_score(array[i], func_0043DDB0(func_00147D80(GarageRef(array[i]))));
+        values[i] = make_score(array[i], func_0043DDB0(gamedata__readWordAt0x14_00147D80(GarageRef(array[i]))));
     }
     sort(values.begin(), values.end(), Less());
     func_005C6428(array, values, descending);

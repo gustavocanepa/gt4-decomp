@@ -33,8 +33,8 @@ struct Self {
     EVec ev;
 };
 
-extern "C" s32 func_0021B328(void *dst, void *src);
-extern "C" void func_0021B340(void *r, int n);
+extern "C" s32 RefHandle__copyRetained_0021B328(void *dst, void *src);
+extern "C" void RefHandle__destroy_0021B340(void *r, int n);
 extern "C" void func_005C9E38(void *vec, void *pos, void *val);
 
 extern "C" void func_001540C8(Self *self, Ref *r, s32 idx, s32 a3, s32 a4, float f) {
@@ -46,8 +46,8 @@ extern "C" void func_001540C8(Self *self, Ref *r, s32 idx, s32 a3, s32 a4, float
     if (!(idx < n)) {
         idx = 0;
     }
-    func_0021B328(&tmp, r);
-    func_0021B328(&e.r, &tmp);
+    RefHandle__copyRetained_0021B328(&tmp, r);
+    RefHandle__copyRetained_0021B328(&e.r, &tmp);
     e.a = idx;
     e.b = a3;
     e.c = a4;
@@ -55,7 +55,7 @@ extern "C" void func_001540C8(Self *self, Ref *r, s32 idx, s32 a3, s32 a4, float
     if (ev->end != ev->cap) {
         Entry *dst = ev->end;
         if (dst != 0) {
-            func_0021B328(&dst->r, &e.r);
+            RefHandle__copyRetained_0021B328(&dst->r, &e.r);
             dst->a = e.a;
             dst->b = e.b;
             dst->c = e.c;
@@ -65,7 +65,7 @@ extern "C" void func_001540C8(Self *self, Ref *r, s32 idx, s32 a3, s32 a4, float
     } else {
         func_005C9E38(ev, ev->end, &e);
     }
-    func_0021B340(&e.r, 2);
-    func_0021B340(&tmp, 2);
-    func_0021B340(r, 2);
+    RefHandle__destroy_0021B340(&e.r, 2);
+    RefHandle__destroy_0021B340(&tmp, 2);
+    RefHandle__destroy_0021B340(r, 2);
 }

@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-void func_0043A408(s32 *, s32);              /* extern */
+void race__resetVptrAndDeleteIfOwned_0043A408(s32 *, s32);              /* extern */
 s32 SPEC_DATABASE__CarEquipments__setVariationOrder(void *, s32);             /* extern */
 s32 func_005C1628(s32 *);                       /* extern */
 
@@ -22,7 +22,7 @@ void func_00603230(s32 *arg0, s32 arg1) {
             } while (temp_s1 != var_s0);
         }
     }
-    func_0043A408(arg0, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(arg0, 0);
     if (arg1 & 1) {
         func_005C1628(arg0);
     }

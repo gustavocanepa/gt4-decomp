@@ -5,7 +5,7 @@ struct Obj;
 extern "C" s32 func_004510E0(Obj **arg0);
 extern "C" void func_0044F4A8(void);
 void func_003B0FD0(s32 *arg0, s32 arg1);
-extern "C" void func_003B1C98(s32 arg0, s32 *arg1);
+extern "C" void race__forwardSecondArgWordAt0x0(s32 arg0, s32 *arg1);
 
 extern "C" s32 func_0038FE30(s32 arg0, s32 arg1) {
     s32 self = arg0;
@@ -20,7 +20,7 @@ extern "C" s32 func_0038FE30(s32 arg0, s32 arg1) {
     func_0044F4A8();
     func_003B0FD0((s32 *)temp_s2, result);
     if (arg1 != 0) {
-        func_003B1C98(self + 0xE20, (s32 *)temp_s2);
+        race__forwardSecondArgWordAt0x0(self + 0xE20, (s32 *)temp_s2);
     }
     return 1;
 }

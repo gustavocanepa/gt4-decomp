@@ -11,8 +11,8 @@ static inline s32 vcall_B0(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_00174148(void *arg0, void *arg1);
-extern "C" void func_001740F0(void *arg0, int arg1);
+extern "C" void mMemoryCardFile__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mMemoryCardFileHandle__destroy(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -27,7 +27,7 @@ extern "C" void MMemoryCardFile__get_racesubmode(void **arg0, void *arg1) {
     void *obj;
     s32 r;
 
-    func_00174148(buf0, arg1);
+    mMemoryCardFile__initHandleFromCast(buf0, arg1);
     obj = *(void **)((char *)buf0[0] + 0x10);
     var = 0;
     if (obj != 0) {
@@ -35,7 +35,7 @@ extern "C" void MMemoryCardFile__get_racesubmode(void **arg0, void *arg1) {
         var = __dynamic_cast_2(*(void **)(desc + 4), D_005D15A8, 0,
                             (char *)obj + *(s16 *)desc, D_005D1260, obj);
     }
-    func_001740F0(buf0, 2);
+    mMemoryCardFileHandle__destroy(buf0, 2);
     if (var != 0) {
         r = vcall_B0((char *)var);
     } else {

@@ -3,8 +3,8 @@
 // own counted references. A push returns another owning handle, which is
 // destroyed at the end of the insertion expression.
 struct HeapTag { const char *name; };
-extern "C" HeapTag *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" HeapTag *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" unsigned func_0057F260(const char *) throw();
 
 struct StringRep {
@@ -14,7 +14,7 @@ struct StringRep {
     void release() {
         if (--references == 0) {
             int size = capacity + sizeof(StringRep);
-            func_00326798(this, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->name);
         }
     }
 };

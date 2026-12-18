@@ -1,16 +1,16 @@
 #include "types.h"
 
 extern "C" void RefCounter__releaseWeak(s32 arg0);
-extern "C" void func_0030F808(void *arg0, s32 arg1);
+extern "C" void stl__vector__dtor(void *arg0, s32 arg1);
 extern "C" void RefCounter__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *hInst__vtable;
 extern void *mClassDefine__vtable;
 
 /* Layout backed by config/class_layout.json (size 0x20) and config/class_fields.json:
  *   0x04: vptr
- *   0x0C: class name / symbol handle object (dtor func_0030F808)
+ *   0x0C: class name / symbol handle object (dtor stl__vector__dtor)
  *   0x1C: unk1C (released via RefCounter__releaseWeak)
  */
 struct mClassDefineLayout {
@@ -27,10 +27,10 @@ extern "C" void mClassDefine__dtor(mClassDefineLayout *self, s32 deleteFlags) {
     if (p != 0) {
         RefCounter__releaseWeak(p);
     }
-    func_0030F808(self->class_handle, 2);
+    stl__vector__dtor(self->class_handle, 2);
     self->vtable = &hInst__vtable;
     RefCounter__dtor(self, 0);
     if (deleteFlags & 1) {
-        return func_00326798(self, 0x20, 4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x20, 4, "RefCounter");
     }
 }

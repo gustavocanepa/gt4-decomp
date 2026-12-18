@@ -40,7 +40,7 @@ struct VE { short off; short pad; s32 (*fn)(void *, void *, void *, s32, s32); }
 struct VE0 { short off; short pad; s32 (*fn)(void *); };
 struct Stream { char *vtbl; };
 extern "C" char *func_001CF3C0(void *, char *);
-extern "C" s32 func_001CF7D0(void *);
+extern "C" s32 media__return256(void *);
 extern "C" s32 func_001D4E60(u8 *, s32, s32, s32, float, float);
 extern "C" void func_001CF1E8(void *, u8 *);
 extern "C" void func_001CC4D8(void *, s32);
@@ -48,7 +48,7 @@ extern "C" void func_001CC4D8(void *, s32);
 extern "C" s32 func_001CF628(void *arg0, Stream *st) {
     char buf[0x50];
     func_001CF3C0(arg0, buf);
-    s32 n = (func_001CF7D0(arg0) + 0x3F) & -0x40;
+    s32 n = (media__return256(arg0) + 0x3F) & -0x40;
     vector<u8, PlainAlloc<u8> > v((size_t)n);
     s32 i = 0;
     do {
@@ -60,7 +60,7 @@ extern "C" s32 func_001CF628(void *arg0, Stream *st) {
     } while (i < 3);
     if (i == 3) return 0;
     u8 *p = v.begin();
-    if (func_001D4E60(p, func_001CF7D0(arg0), 0, 1, 0x1.41b2f2p-2f, 0x1.dfe4p-2f) < 0) return 0;
+    if (func_001D4E60(p, media__return256(arg0), 0, 1, 0x1.41b2f2p-2f, 0x1.dfe4p-2f) < 0) return 0;
     func_001CF1E8(arg0, p + 8);
     func_001CC4D8(arg0, 1);
     return 1;

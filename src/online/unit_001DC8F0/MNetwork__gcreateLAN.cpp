@@ -8,16 +8,16 @@ struct Str {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, void *) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_001F6828(void *, Str *, void *, s32, const char *, s32);
 extern "C" void HInt__dtor(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(void *);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void *func_00312370(void *, void *);
-extern "C" Str *func_00314920(void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void *hString__initHandleFromCast(void *, void *);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" void func_005A6AB0(void *, const char *, s32) throw();
@@ -25,9 +25,9 @@ extern "C" void func_005A6AB0(void *, const char *, s32) throw();
 struct Handle {
     char *p;
     char pad[12];
-    Handle(void *src) { func_002FC8C8(this, src); }
+    Handle(void *src) { hInt__initHandleFromCast(this, src); }
     ~Handle() { HInt__dtor(this, 2); }
-    int get() { return func_002FE250(p); }
+    int get() { return adhoc__readWordAt0x10_002FE250(p); }
 };
 
 static inline const char *c_str(Str *t) {
@@ -46,26 +46,26 @@ extern "C" void MNetwork__gcreateLAN(void **arg0, void *arg1, s32 arg2, void **a
     Str o60;
     s32 flag;
     if (arg2 >= 4) {
-        func_001DC650(&sp0, arg1);
+        mNetwork__initHandleFromCast(&sp0, arg1);
         Str *p10 = &o10;
-        func_00312370(p10, arg3);
+        hString__initHandleFromCast(p10, arg3);
         Str *p20 = &o20;
-        func_00312370(p20, arg3 + 1);
-        func_005A6AB0(b30, c_str(func_00314920(p20->p)), 0x20);
+        hString__initHandleFromCast(p20, arg3 + 1);
+        func_005A6AB0(b30, c_str(adhoc__add0x10ToInput_00314920(p20->p)), 0x20);
         flag = 0;
         Str *p50 = &o50;
-        func_002FC8C8(p50, arg3 + 2);
-        s32 v = func_002FE250(p50->p);
+        hInt__initHandleFromCast(p50, arg3 + 2);
+        s32 v = adhoc__readWordAt0x10_002FE250(p50->p);
         Str *p60 = &o60;
-        func_00312370(p60, arg3 + 3);
+        hString__initHandleFromCast(p60, arg3 + 3);
         if (arg2 >= 5) {
             flag = Handle(arg3 + 4).get();
         }
         Str o70;
         Str *p70 = &o70;
         void *obj = sp0.p;
-        Str *a = func_00314920(p10->p);
-        const char *name = c_str(func_00314920(p60->p));
+        Str *a = adhoc__add0x10ToInput_00314920(p10->p);
+        const char *name = c_str(adhoc__add0x10ToInput_00314920(p60->p));
         adhoc__boxInt(p70, func_001F6828(obj, a, b30, v, name, flag) != 0);
         if ((void *)arg0 != (void *)p70) {
             void *p = p70->p;
@@ -78,10 +78,10 @@ extern "C" void MNetwork__gcreateLAN(void **arg0, void *arg1, s32 arg2, void **a
             *arg0 = p;
         }
         HInt__dtor(p70, 2);
-        func_00312318(p60, 2);
+        hStringHandle__destroy(p60, 2);
         HInt__dtor(p50, 2);
-        func_00312318(p20, 2);
-        func_00312318(p10, 2);
-        func_001DC5F8(&sp0, 2);
+        hStringHandle__destroy(p20, 2);
+        hStringHandle__destroy(p10, 2);
+        mNetworkHandle__destroy(&sp0, 2);
     }
 }

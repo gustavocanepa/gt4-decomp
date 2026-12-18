@@ -10,8 +10,8 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_00132DB8(void *arg0, void *arg1);
-extern "C" void func_00132D60(void *arg0, s32 arg1);
+extern "C" void mCalendar__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mCalendarHandle__destroy(void *arg0, s32 arg1);
 extern "C" s32 func_0042F4F0(struct func_0042F4F0_arg0 *arg0);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
@@ -24,9 +24,9 @@ extern "C" void MCalendar__getElapsedDate(s32 *arg0, void *arg1, s32 arg2, char 
     s32 newVal;
     s32 oldVal;
 
-    func_00132DB8(buf0, arg1);
+    mCalendar__initHandleFromCast(buf0, arg1);
     v_s1 = *(s32 *)((char *)buf0[0] + 0x10);
-    func_00132D60(buf0, 2);
+    mCalendarHandle__destroy(buf0, 2);
     v_s1 = func_0042F4F0((struct func_0042F4F0_arg0 *)v_s1);
     if (arg2 > 0) {
         v_s1 = v_s1 % vcall_58((char *)(*(s32 *)(char *)arg3));

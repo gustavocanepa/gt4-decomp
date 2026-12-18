@@ -3,7 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-extern "C" void mWidget__virtual_70(void *arg0, void *arg1, s32 arg2);
+extern "C" void mWidget__noOp(void *arg0, void *arg1, s32 arg2);
 extern "C" void func_002854F8(void *arg0, void *arg1) throw();
 extern "C" void func_002857C0(void *arg0, void *arg1) throw();
 
@@ -29,7 +29,7 @@ extern "C" void mColorFace__virtual_70(char *arg0, char *arg1, s32 arg2) {
     VEntry285BE0A *e3;
     s32 n;
 
-    mWidget__virtual_70(arg0, arg1, 0);
+    mWidget__noOp(arg0, arg1, 0);
     if (arg2 != 0) {
         e1 = (VEntry285BE0A *)(*(char **)(arg1 + 4) + 0x1D8);
         e1->fn(arg1 + e1->delta);

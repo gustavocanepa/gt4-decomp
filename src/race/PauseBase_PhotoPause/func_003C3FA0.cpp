@@ -11,10 +11,10 @@ struct Obj {
     VEntry *vtbl;
 };
 
-extern "C" Obj *func_003C3F98(void);
+extern "C" Obj *race__readWordAt0x20_003C3F98(void);
 
 extern "C" s32 func_003C3FA0(void) {
-    Obj *o = func_003C3F98();
+    Obj *o = race__readWordAt0x20_003C3F98();
     VEntry *e = o->vtbl + 26;
     return e->fn((char *)o + e->delta, 0);
 }

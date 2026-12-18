@@ -8,7 +8,7 @@ extern "C" char D_00682F98[];
 extern "C" void func_00343490(void *);
 extern "C" void *RaceCarModel__structor_0(void *);
 extern "C" void func_00391FD0(void *);
-extern "C" void RaceEntryInformation__structor_0(void *) throw();
+extern "C" void RaceEntryInformation__construct(void *) throw();
 extern "C" void func_003B52E8(void *);
 extern "C" void func_003BB840(void *);
 extern "C" void RaceLapTime__structor_0(void *);
@@ -25,7 +25,7 @@ struct Sub { s32 vt, i4, i8; char pad[0x5C]; char b68[1]; };
 extern "C" void *RaceEntryCar__structor_0(char *self) {
     Sub *sub = (Sub *)(self + 0x2890);
     I(0x35CC) = (s32)RaceEntryCar__vtable;
-    RaceEntryInformation__structor_0(self + 0x20);
+    RaceEntryInformation__construct(self + 0x20);
     RaceLapTime__structor_0(self + 0x1A0);
     func_003BB840(self + 0x1158);
     func_003BB840(self + 0x119C);

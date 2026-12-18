@@ -12,12 +12,12 @@ struct GG { char pad[0x13938]; char x[1]; };
 struct Dst { char pad[0x13DD8]; B32 blk; };
 
 extern Dst *D_00622F4C;
-extern "C" s32 func_00441248(void *);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" f32 Automobile__getTripMeter(void *, s32);
 
 extern "C" void func_0010FA58(A0 *arg0, u32 *arg1, u32 *arg2) {
     Dst *d = D_00622F4C;
-    func_00441248((char *)d + 0x13938);
+    race__passWordAt0x490AsSecondArg_00441248((char *)d + 0x13938);
     Tail *t = ((N60 *)arg0->p60)->p8->p0->p18;
     d->blk = t->blk;
     *arg1 = (u32)Automobile__getTripMeter(((N60 *)arg0->p60)->p8->p0->p18, 0);

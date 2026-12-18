@@ -26,11 +26,11 @@ struct NetworkUtility {
 
 extern struct NetworkUtility *D_0064B4B0;
 extern char D_00863778[];
-extern s32 func_0051E020(void);
+extern s32 network__return29(void);
 extern void func_00520280(s8 *, s8 *, s8 *);
 extern s32 func_00538F70(void *, u32);
 extern s32 func_00539068(void *, u32);
-extern s32 func_00530F88(void);
+extern s32 network__readWordAt0x0ViaGlobal0x64B47C(void);
 extern s32 func_0051E158(struct MessageOwner *, u32, s32, const void *, u32, s32);
 extern void func_0053A860(void *);
 
@@ -47,7 +47,7 @@ s32 func_0051E028(struct MessageRequest *arg, struct MessageOwner *owner) {
     if (*requestId != owner->id) {
         return 2;
     }
-    if (func_0051E020() != 0x1D) {
+    if (network__return29() != 0x1D) {
         return 0xCB20;
     }
     func_00520280(&header[0], &header[1], &header[2]);
@@ -58,7 +58,7 @@ s32 func_0051E028(struct MessageRequest *arg, struct MessageOwner *owner) {
     cursor += 3;
     func_00538F70(cursor, *sequence);
     cursor += 2;
-    func_00539068(cursor, func_00530F88());
+    func_00539068(cursor, network__readWordAt0x0ViaGlobal0x64B47C());
     cursor += 4;
     D_0064B4B0->format(cursor, arg->address);
     cursor += 16;

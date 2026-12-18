@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_002550B8(void *arg0, s32 arg1);
-extern "C" void func_00255110(void *arg0);
+extern "C" void mWidgetHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0);
 extern "C" f32 func_0025B9D8(s32 arg0);
 extern "C" void HFloat__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(s32 *arg0, f32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MWidget__get_sy(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_00255110(sp);
+    mWidget__initHandleFromCast(sp);
     {
         f32 t = func_0025B9D8(sp[0]);
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MWidget__get_sy(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HFloat__dtor(p1, 2);
-    func_002550B8(sp, 2);
+    mWidgetHandle__destroy(sp, 2);
 }

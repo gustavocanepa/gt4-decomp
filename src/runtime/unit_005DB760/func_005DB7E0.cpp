@@ -11,11 +11,11 @@ struct Elem {
 };
 struct TypeInfo { const char *name; };
 extern "C" TypeInfo *HSymID__tf();
-extern "C" void *func_00326750(unsigned,int,const char *);
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" void *adhoc__allocateAligned(unsigned,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 template<> Elem *__uninitialized_copy_aux(Elem *,Elem *,Elem *,__false_type) __asm__("func_005DB9A8");
 struct Vec { int alloc; Elem *start,*finish,*end; };
-static inline void deallocate(Elem *p,unsigned n) { if(p) func_00326798(p,n*4,4,HSymID__tf()->name); }
+static inline void deallocate(Elem *p,unsigned n) { if(p) adhoc__deallocateAligned(p,n*4,4,HSymID__tf()->name); }
 extern "C" void func_005DB7E0(Vec *self,Elem *position,const Elem &x) {
  if(self->finish!=self->end) {
   construct(self->finish,*(self->finish-1));
@@ -26,7 +26,7 @@ extern "C" void func_005DB7E0(Vec *self,Elem *position,const Elem &x) {
  } else {
   const unsigned oldsize=self->finish-self->start;
   const unsigned len=oldsize!=0?2*oldsize:1;
-  Elem *newstart=(Elem *)func_00326750(len*4,4,HSymID__tf()->name);
+  Elem *newstart=(Elem *)adhoc__allocateAligned(len*4,4,HSymID__tf()->name);
   Elem *newfinish=newstart;
   newfinish=uninitialized_copy(self->start,position,newstart);
   construct(newfinish,x);

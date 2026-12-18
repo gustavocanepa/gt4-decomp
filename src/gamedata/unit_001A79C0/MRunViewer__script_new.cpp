@@ -4,7 +4,7 @@ struct RefCounter;
 
 extern s32 D_00622D50;
 
-extern "C" void func_001A7728(void *arg0, int arg1);
+extern "C" void mRunViewerHandle__destroy(void *arg0, int arg1);
 extern "C" void func_001A79C0(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
@@ -26,6 +26,6 @@ extern "C" void MRunViewer__script_new(s32 *result) {
             }
             *result = newObject;
         }
-        func_001A7728(temporaryHandle, 2);
+        mRunViewerHandle__destroy(temporaryHandle, 2);
     }
 }

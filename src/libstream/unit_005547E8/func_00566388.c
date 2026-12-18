@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0055F4B0();                            /* extern */
+s32 libstream__storeAddress0x689BD8At0x0();                            /* extern */
 s32 func_00574D78(s32);                         /* extern */
 s32 func_005A48D8(void *, s32, s32);    /* extern */
 
@@ -17,7 +17,7 @@ struct func_00566388_arg0 {
 };
 
 void func_00566388(void *arg0, s32 arg1) {
-    func_0055F4B0();
+    libstream__storeAddress0x689BD8At0x0();
     ((struct func_00566388_arg0 *)arg0)->unk0 = (s32)D_00689CA8;
     func_00574D78(arg0 + 4);
     ((struct func_00566388_arg0 *)arg0)->unk34 = arg1;

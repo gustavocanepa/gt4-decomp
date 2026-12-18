@@ -6,7 +6,7 @@ s32 func_003D9838(void *, s32);                 /* extern */
 s32 func_003D9C20(void *, s32);             /* extern */
 s32 func_003D9FB8(void *);                      /* extern */
 s32 func_003DA008(void *);                      /* extern */
-s32 func_00426AF0(s32);                             /* extern */
+s32 race__readWordAt0x18C(s32);                             /* extern */
 s32 func_00426AF8(s32);                             /* extern */
 
 struct func_003D95F0_arg0 {
@@ -35,7 +35,7 @@ void func_003D95F0(void *arg0, s32 arg1) {
         if (temp_v0 & 1) {
             func_003D9C20(arg0, (((struct func_003D95F0_arg0 *)arg0)->unk44 == 0) ? 0 : 2);
         }
-        if (func_00426AF0(arg1) & 0x80) {
+        if (race__readWordAt0x18C(arg1) & 0x80) {
             if (temp_v0 & 0x80) {
                 ((struct func_003D95F0_arg0 *)arg0)->unk90 = 0;
                 ((struct func_003D95F0_arg0 *)arg0)->unk9C = 2;

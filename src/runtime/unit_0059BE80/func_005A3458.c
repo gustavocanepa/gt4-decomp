@@ -42,8 +42,8 @@ typedef struct __sFILE {
 } FILE;
 
 extern int func_005A5B80(void *, char *, int);        /* __sread */
-extern int func_005A5BE8(void *, const char *, int);  /* __swrite */
-extern long func_005A5C68(void *, long, int);         /* __sseek */
+extern int newlib___swrite(void *, const char *, int);  /* __swrite */
+extern long newlib___sseek(void *, long, int);         /* __sseek */
 extern int func_005A5CD0(void *);                     /* __sclose */
 
 void func_005A3458(FILE *ptr, int flags, int file, struct _reent *data)
@@ -58,8 +58,8 @@ void func_005A3458(FILE *ptr, int flags, int file, struct _reent *data)
     ptr->_lbfsize = 0;
     ptr->_cookie = ptr;
     ptr->_read = func_005A5B80;
-    ptr->_write = func_005A5BE8;
-    ptr->_seek = func_005A5C68;
+    ptr->_write = newlib___swrite;
+    ptr->_seek = newlib___sseek;
     ptr->_close = func_005A5CD0;
     ptr->_data = data;
 }

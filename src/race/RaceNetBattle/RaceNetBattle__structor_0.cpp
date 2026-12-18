@@ -25,10 +25,10 @@ extern "C" int func_00393700(void *);
 extern "C" int ResultArcade__structor_0(void *);
 extern "C" void RacePause__structor_0(void *);
 extern "C" void RaceDisplay__structor_0(void *);
-extern "C" void func_0038BB50(void *, void *);
+extern "C" void race__writeWordAt0xE420(void *, void *);
 extern "C" int func_0055F420(char *);
-extern "C" void func_00109A28(void *, void *);
-extern "C" void func_00346808(void *, int);
+extern "C" void startup__callWithNonzeroWordAt0x58(void *, void *);
+extern "C" void race__passResultAsSecondArgument_00346808(void *, int);
 extern "C" int func_003DF898(void *, void *);
 
 extern "C" int RaceNetBattle__structor_0(Obj *o) {
@@ -58,7 +58,7 @@ extern "C" int RaceNetBattle__structor_0(Obj *o) {
     *(int *)((char *)o + 0x22C4C) = 0;
     *(int *)((char *)o + 0x22C50) = 0;
     o->f70 = (char *)o + 0xE660;
-    func_0038BB50(o, s1);
+    race__writeWordAt0xE420(o, s1);
     *(int *)s0 = func_0055F420(D_0064C6F0);
     {
         VObj *a = (VObj *)(D_00622F4C + 0x39E80);
@@ -66,11 +66,11 @@ extern "C" int RaceNetBattle__structor_0(Obj *o) {
         *(int *)(s0 + 0x194) = e->fn((char *)a + e->delta, 0);
     }
     o->f58 = (char *)o + 0xE440;
-    func_00109A28(o, s0);
+    startup__callWithNonzeroWordAt0x58(o, s0);
     {
         char *q = (char *)o + 0xE554;
         *(int *)(q + 4) = 0;
-        func_00346808(q, 0);
+        race__passResultAsSecondArgument_00346808(q, 0);
     }
     return func_003DF898(s2, (char *)o + 0xE350);
 }

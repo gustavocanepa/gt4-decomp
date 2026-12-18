@@ -5,8 +5,8 @@ struct Obj {
     s32 h;
 };
 
-extern "C" void func_0021D7F8(void *arg0, s32 *arg1);
-extern "C" void func_0021D828(void *arg0, int arg1);
+extern "C" void RefHandle__initRetained_0021D7F8(void *arg0, s32 *arg1);
+extern "C" void RefHandle__destroy_0021D828(void *arg0, int arg1);
 extern "C" void mImageFace__virtual_68(Obj *self);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -19,7 +19,7 @@ extern "C" void mMovieFace__virtual_68(Obj *self) {
     s32 oldVal;
     mImageFace__virtual_68(self);
     zero = 0;
-    func_0021D7F8(buf, &zero);
+    RefHandle__initRetained_0021D7F8(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -32,5 +32,5 @@ extern "C" void mMovieFace__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_0021D828(buf, 2);
+    RefHandle__destroy_0021D828(buf, 2);
 }

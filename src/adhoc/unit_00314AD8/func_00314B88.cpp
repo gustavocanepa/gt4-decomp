@@ -1,9 +1,9 @@
 /*
  * Splits the string held by `src` (read through func_00314AD8) at every occurrence of `sep`
  * and returns the pieces as a list, by value in `result` (inferred: the names are guesses).
- * func_005A6DC8 is strstr; each piece is a basic_string<char> built in place from [p, q)
+ * newlib__strstr is strstr; each piece is a basic_string<char> built in place from [p, q)
  * (bastring.h's nilRep.grab() then the iterator replace, func_005C5028), wrapped as a list
- * item (func_00314B20) and inserted at the list's end (func_002EEEB0); the text after the last
+ * item (hString__allocateHandle) and inserted at the list's end (func_002EEEB0); the text after the last
  * separator becomes the final piece (replace(0, npos, p, strlen(p)), func_005C2630).
  *
  * Every piece is placement-new'd into one buffer: retail keeps one stack slot for all of them,
@@ -27,19 +27,19 @@ struct ListValue { void *p; char pad[0xC]; };
 extern Rep D_00659FA8;              /* basic_string<char>::nilRep */
 extern "C" char D_0069E1B0[];       /* "" */
 
-extern "C" void func_002EFBF0(List *list);
-extern "C" void func_002ED5A8(ListValue *result, List *list);
-extern "C" void func_002ED5C0(List *list, s32 flags);
-extern "C" void func_00309378(Iterator *it, s32 flags);
-extern "C" void func_00312318(Item *item, s32 flags);
-extern "C" void func_00314B20(Item *item, Str *s);
+extern "C" void hArray__allocateHandle_002EFBF0(List *list);
+extern "C" void hArrayHandle__copyRetained(ListValue *result, List *list);
+extern "C" void hArrayHandle__destroy(List *list, s32 flags);
+extern "C" void RefHandle__destroy_00309378(Iterator *it, s32 flags);
+extern "C" void hStringHandle__destroy(Item *item, s32 flags);
+extern "C" void hString__allocateHandle(Item *item, Str *s);
 extern "C" const char *func_00314AD8(Source *src);
-extern "C" const char *func_005A6DC8(const char *s, const char *find);
+extern "C" const char *newlib__strstr(const char *s, const char *find);
 extern "C" void func_005C5028(Str *s, char *i1, char *i2, const char *j1, const char *j2);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n1, const char *src, s32 n2);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
@@ -66,7 +66,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -85,14 +85,14 @@ struct String : Str {
 struct Item {
     void *p;
     char pad[0xC];
-    Item(const String &s) { func_00314B20(this, (Str *)&s); }
-    ~Item() { func_00312318(this, 2); }
+    Item(const String &s) { hString__allocateHandle(this, (Str *)&s); }
+    ~Item() { hStringHandle__destroy(this, 2); }
 };
 
 struct Iterator {
     void *p;
     char pad[0xC];
-    ~Iterator() { func_00309378(this, 2); }
+    ~Iterator() { RefHandle__destroy_00309378(this, 2); }
 };
 
 struct ListObject {
@@ -108,22 +108,22 @@ struct List {
 extern "C" ListValue *func_00314B88(ListValue *result, Source *src, Str *sep) {
     List list;
     Str buffer;
-    func_002EFBF0(&list);
+    hArray__allocateHandle_002EFBF0(&list);
     const char *separator = c_str(sep);
     s32 separatorLength = str_length(sep);
     const char *p = func_00314AD8(src);
-    const char *found = func_005A6DC8(p, separator);
+    const char *found = newlib__strstr(p, separator);
     while (found != 0) {
         String *piece = new (&buffer) String(p, found);
         p = found + separatorLength;
         list->insert(Item(*piece));
-        found = func_005A6DC8(p, separator);
+        found = newlib__strstr(p, separator);
         piece->~String();
     }
     String *rest = new (&buffer) String(p);
     list->insert(Item(*rest));
-    func_002ED5A8(result, &list);
+    hArrayHandle__copyRetained(result, &list);
     rest->~String();
-    func_002ED5C0(&list, 2);
+    hArrayHandle__destroy(&list, 2);
     return result;
 }

@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0012BF58(void *buf);
+extern "C" void mSceneViewFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0012B498(void *handle, s32 flags);
+extern "C" void mSceneViewFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MSceneViewFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0012BF58(temporaryHandle);
+    mSceneViewFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MSceneViewFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0012B498(temporaryHandle, 2);
+    mSceneViewFaceHandle__destroy(temporaryHandle, 2);
 }

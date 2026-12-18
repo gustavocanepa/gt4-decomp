@@ -11,11 +11,11 @@ struct VEntF { s16 delta; s16 pad; f32 (*fn)(void *); };
 struct VT { char pad[0x18]; VEntS e18; char pad1[0x58 - 0x18 - 8]; VEntI e58; VEntF e60; };
 struct VO { char pad[4]; VT *vt; };
 extern "C" {
-void func_00137D60(void *, int) throw();
-void func_00137DB8(void *, s32) throw();
+void mCarFaceHandle__destroy(void *, int) throw();
+void mCarFace__initHandleFromCast(void *, s32) throw();
 void func_0013A570(void *, void *, s32, s32, s32, f32);
-void func_00326798(void *, s32, s32, const char *);
-struct S00659988 *func_005C11A8(void);
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
+struct S00659988 *typeInfo__Char(void);
 
 void MCarFace__loadModelMotion(void *arg0, s32 arg1, s32 arg2, VO **arg3) {
     if (arg2 >= 2) {
@@ -48,13 +48,13 @@ void MCarFace__loadModelMotion(void *arg0, s32 arg1, s32 arg2, VO **arg3) {
         e0->fn(&st, (char *)o0 + e0->delta);
         void *h[4];
         void **ph = h;
-        func_00137DB8(ph, arg1);
+        mCarFace__initHandleFromCast(ph, arg1);
         func_0013A570(ph[0], &st, s1, s3, s4, f20);
-        func_00137D60(ph, 2);
+        mCarFaceHandle__destroy(ph, 2);
         Rep *q = (Rep *)st.p - 1;
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 }

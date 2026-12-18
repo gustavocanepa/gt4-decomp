@@ -6,18 +6,18 @@ struct Str { char *p; };
 struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" {
-void mTextFace__virtual_68(char *,int);
+void mTextFace__noOp(char *,int);
 int mListBox__get_total_item_count(char *);
 void func_002B4FD8(char *,int,int,int);
 void func_002B50F8(char *,int,int);
 void mListBox__setDragIcon(char *,int,int);
-void func_002B5E70(void *,int);
-void func_002F9B08(Handle *,void **);
-void func_002F9B38(void *,int);
+void RefHandle__destroy_002B5E70(void *,int);
+void hFunctionObjectHandle__initRetained(Handle *,void **);
+void hFunctionObjectHandle__destroy(void *,int);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
-Heap *func_005C11A8();
-void func_00326798(void *,int,int,const char *);
+Heap *typeInfo__Char();
+void adhoc__deallocateAligned(void *,int,int,const char *);
 char *func_005C2560(Rep *);
 }
 static inline void assign(Handle *,Handle *);
@@ -47,7 +47,7 @@ static inline void assign(Handle *s,Handle *t) {
 }
 static inline void release(Str *s) {
  Rep *r=(Rep *)s->p-1;
- if(--r->ref==0) {int cap=r->cap+16;func_00326798(r,cap,4,func_005C11A8()->name);}
+ if(--r->ref==0) {int cap=r->cap+16;adhoc__deallocateAligned(r,cap,4,typeInfo__Char()->name);}
 }
 static inline void assign_str(Str *s,Str *other) {
  if(other!=s) {
@@ -60,7 +60,7 @@ static inline void assign_str(Str *s,Str *other) {
  }
 }
 extern "C" void mListBox__virtual_68(char *self,int arg) {
- mTextFace__virtual_68(self,arg);
+ mTextFace__noOp(self,arg);
  *(int *)(self+0x130)=*(int *)(self+0x124);
  int n=mListBox__get_total_item_count(self);
  for(int i=0;i<n;i++)func_002B4FD8(self,i,arg,0);
@@ -72,19 +72,19 @@ extern "C" void mListBox__virtual_68(char *self,int arg) {
  Handle *temp=(Handle *)&frame[0];
  Handle *dest=(Handle *)(self+0x110);
  frame[4]=0;
- func_002F9B08(temp,&frame[4]);
+ hFunctionObjectHandle__initRetained(temp,&frame[4]);
  assign(dest,temp);
- func_002F9B38(temp,2);
+ hFunctionObjectHandle__destroy(temp,2);
  dest=(Handle *)(self+0x114);
  frame[5]=0;
- func_002F9B08(temp,&frame[5]);
+ hFunctionObjectHandle__initRetained(temp,&frame[5]);
  assign(dest,temp);
- func_002F9B38(temp,2);
+ hFunctionObjectHandle__destroy(temp,2);
  dest=(Handle *)(self+0x118);
  frame[6]=0;
- func_002F9B08(temp,&frame[6]);
+ hFunctionObjectHandle__initRetained(temp,&frame[6]);
  assign(dest,temp);
- func_002F9B38(temp,2);
+ hFunctionObjectHandle__destroy(temp,2);
  Str *str=(Str *)temp;
  Str *destStr=(Str *)(self+0x154);
  Rep *r=&D_00659FA8;

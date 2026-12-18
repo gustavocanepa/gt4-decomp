@@ -10,8 +10,8 @@ extern "C" void func_00378CB8(void *) throw();
 extern "C" void func_00384908(void *,float);
 extern "C" float func_003F3708(void *);
 extern "C" float func_003F3720(void *);
-extern "C" float func_003F3738(void *);
-extern "C" float func_003F3748(void *);
+extern "C" float race__readFloatAt0x8Via0x10_003F3738(void *);
+extern "C" float race__readFloatAt0xCVia0x10(void *);
 extern "C" float func_00578598(void *);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
 static inline void enable(char *p, int value) {
@@ -118,8 +118,8 @@ extern "C" void func_00380E48(char *arg0, s32 arg1, char *arg2, s32 arg3, f32 fp
         M2C_FIELD(arg0, float *, 0x1FC) = (f32) (func_00578598(temp_s5) * 0x1.6800000000000p+8f);
         temp_f21_2 = func_003F3708(temp_s0);
         temp_f20 = func_003F3720(temp_s0);
-        temp_f22_2 = func_003F3738(temp_s0);
-        temp_f23_2 = func_003F3748(temp_s0);
+        temp_f22_2 = race__readFloatAt0x8Via0x10_003F3738(temp_s0);
+        temp_f23_2 = race__readFloatAt0xCVia0x10(temp_s0);
         var_f24 = root(temp_f21_2 * temp_f21_2 + temp_f22_2 * temp_f22_2);
         temp_f1 = root(temp_f20 * temp_f20 + temp_f22_2 * temp_f22_2);
         if (var_f24 < temp_f1) {

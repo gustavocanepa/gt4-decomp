@@ -113,7 +113,7 @@ extern "C" s32 func_005055B8(void);
 extern "C" s32 func_005051A8(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_00505040(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_00505D40(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_004F5F28(Net *self);
+extern "C" s32 network__readWordAt0x5A8Plus0x1D8_004F5F28(Net *self);
 extern "C" void func_004FB2F8(Net *self, s32 a, s32 b);
 extern "C" void func_004FB3C0(Net *self, s32 a, s32 b);
 extern "C" void func_004FB230(Net *self, Ctx *ctx, s32 id);
@@ -218,43 +218,43 @@ extern "C" s32 func_0050C300(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050C480(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050C508(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050C600(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C680(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C780(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C800(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C880(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C900(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050C980(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x29_0x30(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x2D_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x2F_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x31_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x33_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x35_0x2C(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050CA00(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050CA80(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CC48(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CCC8(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x3F_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x41_0x2C(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050CD48(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CE28(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CEA8(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CF28(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050CFA8(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D150(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D1D0(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D250(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D2D0(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D350(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D790(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050D9A0(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050DC58(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050DCD8(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050DE58(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050E048(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050E1B0(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xC0_0x26(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xC2_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xC4_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x47_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x4B_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x4C_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x4E_0x34(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x50_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x52_0x26(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x8E_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x96_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x9B_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0x9D_0x2C(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xA3_0x30(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xD6_0x15(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xEA_0x1A(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050E228(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050E6E8(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050E8C8(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xA5_0x1D8(Ctx *ctx, void *cb, Net *self);
 extern "C" s32 func_0050E940(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050E9D0(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050EA48(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050EB38(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050EBD8(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050ECF0(Ctx *ctx, void *cb, Net *self);
-extern "C" s32 func_0050EF10(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xAA_0xC4(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xAC_0xC4(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xB0_0xC4(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xB2_0xB0(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xB6_0xC4(Ctx *ctx, void *cb, Net *self);
+extern "C" s32 network__submitCommand0xBE_0xC4(Ctx *ctx, void *cb, Net *self);
 
 static inline void begin(Net *self, void *ctx) {
     func_004F0A20(self, ctx);
@@ -329,7 +329,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D790(ctx, (void *)func_004F1AE0, self));
+        func_004F87B0(self, network__submitCommand0x8E_0x2C(ctx, (void *)func_004F1AE0, self));
         poll(self);
         break;
     }
@@ -342,7 +342,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CFA8(ctx, (void *)func_004F1DA0, self));
+        func_004F87B0(self, network__submitCommand0x47_0x2C(ctx, (void *)func_004F1DA0, self));
         poll(self);
         break;
     }
@@ -350,7 +350,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D1D0(ctx, (void *)func_004F20F0, self));
+        func_004F87B0(self, network__submitCommand0x4C_0x2C(ctx, (void *)func_004F20F0, self));
         poll(self);
         break;
     }
@@ -358,7 +358,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D150(ctx, (void *)func_004F20F0, self));
+        func_004F87B0(self, network__submitCommand0x4B_0x2C(ctx, (void *)func_004F20F0, self));
         poll(self);
         break;
     }
@@ -403,10 +403,10 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C900(ctx, (void *)func_004F5DB0, self));
+        func_004F87B0(self, network__submitCommand0x33_0x2C(ctx, (void *)func_004F5DB0, self));
         poll(self);
         if (func_004F0D48(self) == 1)
-            func_004FB2F8(self, func_004F5F28(self), ctx->f28);
+            func_004FB2F8(self, network__readWordAt0x5A8Plus0x1D8_004F5F28(self), ctx->f28);
         break;
     }
     case 0x14:
@@ -484,7 +484,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050DCD8(ctx, (void *)func_004F2598, self));
+        func_004F87B0(self, network__submitCommand0x9D_0x2C(ctx, (void *)func_004F2598, self));
         poll(self);
         break;
     }
@@ -520,7 +520,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D9A0(ctx, (void *)func_004F7E38, self));
+        func_004F87B0(self, network__submitCommand0x96_0x2C(ctx, (void *)func_004F7E38, self));
         poll(self);
         break;
     }
@@ -528,7 +528,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C780(ctx, (void *)func_004F2D68, self));
+        func_004F87B0(self, network__submitCommand0x2D_0x2C(ctx, (void *)func_004F2D68, self));
         poll(self);
         break;
     }
@@ -536,7 +536,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C980(ctx, (void *)func_004F2FD8, self));
+        func_004F87B0(self, network__submitCommand0x35_0x2C(ctx, (void *)func_004F2FD8, self));
         poll(self);
         break;
     }
@@ -614,7 +614,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C880(ctx, (void *)func_004F3AB8, self));
+        func_004F87B0(self, network__submitCommand0x31_0x2C(ctx, (void *)func_004F3AB8, self));
         poll(self);
         if (func_004F0D48(self) == 1 && ctx->f28 == self->fFDC)
             *(Table *)((char *)self + 0x60C) = *(Table *)((char *)self->ctx + 0x220);
@@ -638,7 +638,7 @@ extern "C" void func_004FB698(Net *self) {
     }
     case 0x40:
         begin(self, self->ctx);
-        func_004F87B0(self, func_0050E048(self->ctx, (void *)func_004F4230, self));
+        func_004F87B0(self, network__submitCommand0xD6_0x15(self->ctx, (void *)func_004F4230, self));
         poll(self);
         break;
     case 0x41:
@@ -648,7 +648,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CC48(ctx, (void *)func_004F4680, self));
+        func_004F87B0(self, network__submitCommand0x3F_0x2C(ctx, (void *)func_004F4680, self));
         poll(self);
         break;
     }
@@ -656,7 +656,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CCC8(ctx, (void *)func_004F47F0, self));
+        func_004F87B0(self, network__submitCommand0x41_0x2C(ctx, (void *)func_004F47F0, self));
         poll(self);
         break;
     }
@@ -667,7 +667,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CE28(ctx, (void *)func_004F4CD8, self));
+        func_004F87B0(self, network__submitCommand0xC0_0x26(ctx, (void *)func_004F4CD8, self));
         poll(self);
         break;
     }
@@ -675,7 +675,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CEA8(ctx, (void *)func_004F4F68, self));
+        func_004F87B0(self, network__submitCommand0xC2_0x2C(ctx, (void *)func_004F4F68, self));
         poll(self);
         break;
     }
@@ -683,7 +683,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050CF28(ctx, (void *)func_004F50D8, self));
+        func_004F87B0(self, network__submitCommand0xC4_0x2C(ctx, (void *)func_004F50D8, self));
         poll(self);
         break;
     }
@@ -691,7 +691,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050DC58(ctx, (void *)func_004F5228, self));
+        func_004F87B0(self, network__submitCommand0x9B_0x2C(ctx, (void *)func_004F5228, self));
         poll(self);
         break;
     }
@@ -699,7 +699,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C680(ctx, (void *)func_004F53F0, self));
+        func_004F87B0(self, network__submitCommand0x29_0x30(ctx, (void *)func_004F53F0, self));
         poll(self);
         break;
     }
@@ -707,7 +707,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050E1B0(ctx, (void *)func_004F5698, self));
+        func_004F87B0(self, network__submitCommand0xEA_0x1A(ctx, (void *)func_004F5698, self));
         poll(self);
         break;
     }
@@ -715,7 +715,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D250(ctx, (void *)func_004F5928, self));
+        func_004F87B0(self, network__submitCommand0x4E_0x34(ctx, (void *)func_004F5928, self));
         poll(self);
         break;
     }
@@ -723,7 +723,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D2D0(ctx, (void *)func_004F5A60, self));
+        func_004F87B0(self, network__submitCommand0x50_0x2C(ctx, (void *)func_004F5A60, self));
         poll(self);
         break;
     }
@@ -731,7 +731,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050D350(ctx, (void *)func_004F5B78, self));
+        func_004F87B0(self, network__submitCommand0x52_0x26(ctx, (void *)func_004F5B78, self));
         poll(self);
         break;
     }
@@ -739,10 +739,10 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C900(ctx, (void *)func_004F5DB0, self));
+        func_004F87B0(self, network__submitCommand0x33_0x2C(ctx, (void *)func_004F5DB0, self));
         poll(self);
         if (func_004F0D48(self) == 1)
-            func_004FB3C0(self, func_004F5F28(self), ctx->f28);
+            func_004FB3C0(self, network__readWordAt0x5A8Plus0x1D8_004F5F28(self), ctx->f28);
         break;
     }
     case 0x2E:
@@ -803,7 +803,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050C800(ctx, (void *)func_004F6988, self));
+        func_004F87B0(self, network__submitCommand0x2F_0x2C(ctx, (void *)func_004F6988, self));
         poll(self);
         break;
     }
@@ -811,7 +811,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F87B0(self, func_0050DE58(ctx, (void *)func_004F6C40, self));
+        func_004F87B0(self, network__submitCommand0xA3_0x30(ctx, (void *)func_004F6C40, self));
         poll(self);
         break;
     }
@@ -819,7 +819,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0x1C0);
-        func_004F87B0(self, func_0050E8C8(ctx, (void *)func_004FD778, self));
+        func_004F87B0(self, network__submitCommand0xA5_0x1D8(ctx, (void *)func_004FD778, self));
         poll(self);
         break;
     }
@@ -835,7 +835,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0xAC);
-        func_004F87B0(self, func_0050E9D0(ctx, (void *)func_004FDE18, self));
+        func_004F87B0(self, network__submitCommand0xAA_0xC4(ctx, (void *)func_004FDE18, self));
         poll(self);
         break;
     }
@@ -843,7 +843,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0xAC);
-        func_004F87B0(self, func_0050EA48(ctx, (void *)func_004FE0D0, self));
+        func_004F87B0(self, network__submitCommand0xAC_0xC4(ctx, (void *)func_004FE0D0, self));
         poll(self);
         break;
     }
@@ -851,7 +851,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0xAC);
-        func_004F87B0(self, func_0050EB38(ctx, (void *)func_004FE3D0, self));
+        func_004F87B0(self, network__submitCommand0xB0_0xC4(ctx, (void *)func_004FE3D0, self));
         poll(self);
         break;
     }
@@ -859,7 +859,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0x98);
-        func_004F87B0(self, func_0050EBD8(ctx, (void *)func_004FE5F0, self));
+        func_004F87B0(self, network__submitCommand0xB2_0xB0(ctx, (void *)func_004FE5F0, self));
         poll(self);
         break;
     }
@@ -867,7 +867,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0xAC);
-        func_004F87B0(self, func_0050ECF0(ctx, (void *)func_004FE9E8, self));
+        func_004F87B0(self, network__submitCommand0xB6_0xC4(ctx, (void *)func_004FE9E8, self));
         poll(self);
         break;
     }
@@ -875,7 +875,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, (char *)ctx + 0xAC);
-        func_004F87B0(self, func_0050EF10(ctx, (void *)func_004FED70, self));
+        func_004F87B0(self, network__submitCommand0xBE_0xC4(ctx, (void *)func_004FED70, self));
         poll(self);
         break;
     }

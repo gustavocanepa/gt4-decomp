@@ -9,8 +9,8 @@ static inline int active(volatile Flag *const p) { return p->v; }
 extern Port D_0086FC80[];
 extern "C" void func_00551568(State *) throw();
 extern "C" void func_00551D08();
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" int func_0058EF08(int, void *);
 extern "C" int func_0058EFE0(int, void *);
 extern "C" unsigned char func_0058F0B0(int);
@@ -21,7 +21,7 @@ extern "C" int func_005ADB30(int,int);
 extern "C" int func_005ADB90();
 extern "C" void func_00551580() {
  if (active(&D_0064C714)) {
-  func_00576788(D_0086F940);
+  acquireLock(D_0086F940);
   int th=func_005ADB90();
   int prev=func_005ADB30(th,1);
   for (int i=0; i<2; ++i) {
@@ -51,7 +51,7 @@ extern "C" void func_00551580() {
    }
   }
   func_005ADB30(th,prev);
-  func_005767C0(D_0086F940);
+  releaseLock(D_0086F940);
   func_00551D08();
  }
 }

@@ -31,28 +31,28 @@ extern char HSymbol__LOAD_PATH_00317510[];
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n1, const char *src, s32 n2);
-extern "C" HeapName *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" HeapName *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" void func_002ECDE0(Slot *args);
 extern "C" void HModule__dynamicAssign(Slot *module, void *id);
-extern "C" void func_002ECE20(Slot *list, void *args);
+extern "C" void adhoc__adjustArg1By0x74ToRefHandle_copyRetained(Slot *list, void *args);
 extern "C" void func_00306800(void *module, void *id, Slot *value);
-extern "C" void func_002ED5C0(Slot *list, s32 flags);
-extern "C" void func_002EFBF0(Slot *list);
-extern "C" void func_00314B20(Slot *item, Str *s);
+extern "C" void hArrayHandle__destroy(Slot *list, s32 flags);
+extern "C" void hArray__allocateHandle_002EFBF0(Slot *list);
+extern "C" void hString__allocateHandle(Slot *item, Str *s);
 extern "C" void func_002EEEB0(Slot *it, void *list, Slot *item);
-extern "C" void func_00309378(Slot *it, s32 flags);
-extern "C" void func_00312318(Slot *item, s32 flags);
+extern "C" void RefHandle__destroy_00309378(Slot *it, s32 flags);
+extern "C" void hStringHandle__destroy(Slot *item, s32 flags);
 extern "C" void func_00316E18(Str *path);
 extern "C" void func_00306938(void *module, Str *name, Slot *value);
 extern "C" void func_003068A8(void *module, Str *name, void (*fn)(void));
 extern "C" void func_00317C80(Slot *x);
 extern "C" void func_00306638(Slot *ret, void *module, Slot *x);
-extern "C" void func_00323B60(Slot *s, s32 flags);
-extern "C" void func_003041B8(Slot *h, s32 flags);
-extern "C" void func_003041A0(Slot *ret, Slot *src);
-extern "C" void func_002EA590(Slot *args, s32 flags);
+extern "C" void RefHandle__destroy_00323B60(Slot *s, s32 flags);
+extern "C" void hModuleHandle__destroy(Slot *h, s32 flags);
+extern "C" void hModuleHandle__copyRetained(Slot *ret, Slot *src);
+extern "C" void RefHandle__destroy_002EA590(Slot *args, s32 flags);
 extern "C" void adhoc__exit(void);
 extern "C" void func_00316E08(void);
 extern "C" void adhoc__MemoryBlockDump(void);
@@ -77,7 +77,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -96,29 +96,29 @@ extern "C" Slot *HSystemModule__Get(Slot *ret) {
     HModule__dynamicAssign(&module, HSymbol__System_00317510);
     {
         void *m = get(&module);
-        func_002ECE20(&list, args.p);
+        adhoc__adjustArg1By0x74ToRefHandle_copyRetained(&list, args.p);
         func_00306800(m, HSymbol__ARGV_00317510, &list);
     }
-    func_002ED5C0(&list, 2);
+    hArrayHandle__destroy(&list, 2);
 
-    func_002EFBF0(&list);
+    hArray__allocateHandle_002EFBF0(&list);
     {
         Slot *it = &platform;
         void *l = get(&list);
         construct(&text, D_0069E1E8);
-        func_00314B20(&item, &text);
+        hString__allocateHandle(&item, &text);
         func_002EEEB0(it, l, &item);
-        func_00309378(it, 2);
-        func_00312318(&item, 2);
+        RefHandle__destroy_00309378(it, 2);
+        hStringHandle__destroy(&item, 2);
         release(&text);
     }
     func_00306800(get(&module), HSymbol__LOAD_PATH_00317510, &list);
 
     construct((Str *)&home, D_0069E1F0);
-    func_00314B20(&platform, (Str *)&home);
+    hString__allocateHandle(&platform, (Str *)&home);
     release((Str *)&home);
     func_00316E18(&name);
-    func_00314B20(&home, &name);
+    hString__allocateHandle(&home, &name);
     release(&name);
 
     { void *m = get(&module); construct(&name, D_0069E200); func_00306938(m, &name, &platform); release(&name); }
@@ -131,15 +131,15 @@ extern "C" Slot *HSystemModule__Get(Slot *ret) {
         void *m = get(&module);
         func_00317C80(&x);
         func_00306638((Slot *)&name, m, &x);
-        func_00323B60((Slot *)&name, 2);
-        func_003041B8(&x, 2);
+        RefHandle__destroy_00323B60((Slot *)&name, 2);
+        hModuleHandle__destroy(&x, 2);
     }
 
-    func_003041A0(ret, &module);
-    func_00312318(&home, 2);
-    func_00312318(&platform, 2);
-    func_002ED5C0(&list, 2);
-    func_003041B8(&module, 2);
-    func_002EA590(&args, 2);
+    hModuleHandle__copyRetained(ret, &module);
+    hStringHandle__destroy(&home, 2);
+    hStringHandle__destroy(&platform, 2);
+    hArrayHandle__destroy(&list, 2);
+    hModuleHandle__destroy(&module, 2);
+    RefHandle__destroy_002EA590(&args, 2);
     return ret;
 }

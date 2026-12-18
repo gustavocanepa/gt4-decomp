@@ -64,16 +64,16 @@ extern StringRep D_00659FA8;
 extern GPtr D_00622F4C;
 
 extern "C" void func_00109348(void);
-extern "C" int func_00109398(void);
+extern "C" int startup__readWordFromGlobal0x6186F4(void);
 extern "C" void func_00109C40(void);
 extern "C" void func_00109C70(void);
 extern "C" void func_00109CB8(Self *);
-extern "C" void func_00109CE0(Self *);
+extern "C" void startup__adjustArg0By0x74(Self *);
 extern "C" void func_0010AF10(s32);
 extern "C" void func_0010AF40(int);
-extern "C" void func_00211408(void *, int);
+extern "C" void mManagerHandle__destroy(void *, int);
 extern "C" void *func_002117A0(void *);
-extern "C" Proj *func_00213158(s32);
+extern "C" Proj *ui__readWordAt0x20_00213158(s32);
 struct String;
 extern "C" void MWidgetReader__structor_2(s32, void *, const String &, s32);
 extern "C" void func_00219030(s32, void *, s32);
@@ -81,33 +81,33 @@ extern "C" void mManager__setupMemory(s32, s32);
 extern "C" void func_00219420(s32);
 extern "C" void func_00219570(s32, s32);
 extern "C" void func_00219678(s32);
-extern "C" void *func_00229270(void *, const s32 *);
-extern "C" void func_002292A0(void *, int);
+extern "C" void *mProjectHandle__initRetained(void *, const s32 *);
+extern "C" void mProjectHandle__destroy(void *, int);
 extern "C" s32 func_0022EFB8(s32);
 extern "C" void func_0022F990(s32, s32);
-extern "C" void func_0023DDF0(void *, int);
+extern "C" void mSoundHandle__destroy(void *, int);
 extern "C" void *func_0023FB80(void *);
 extern "C" void func_00251998(Proj *, s32);
-extern "C" s32 func_00251BD0(Proj *);
-extern "C" s32 func_00251BD8(Proj *, s32);
-extern "C" s32 func_00251BE8(Proj *, s32);
-extern "C" void func_00251BF8(Proj *, s32, s32);
-extern "C" void func_002EA590(void *, int);
+extern "C" s32 ui__readWordAt0xB8(Proj *);
+extern "C" s32 ui__readWordIndexedAt0xBCStride4(Proj *, s32);
+extern "C" s32 ui__readWordIndexedAt0xC4Stride4(Proj *, s32);
+extern "C" void ui__writeWordIndexedAt0xC4Stride4(Proj *, s32, s32);
+extern "C" void RefHandle__destroy_002EA590(void *, int);
 extern "C" void *func_002ECDE0(void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" int func_00327908(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" int adhoc__passAddress0x61A100AsArg0ToReadWordAt0x40(void);
 extern "C" void func_00327928(s32);
 extern "C" void RefCounter__retain(Proj *);
 extern "C" void RefCounter__release(Proj *);
-extern "C" void func_0042FCE0(G *, const char *);
+extern "C" void race__adjustArg0By0xB4(G *, const char *);
 extern "C" void free(s32);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" s32 func_00578CB0(s32);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" int func_0057F238(const char *, const char *);
 extern "C" u32 func_0057F260(const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(StringRep *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -129,7 +129,7 @@ struct String {
         StringRep *q = (StringRep *)(dat - 0x10);
         if (--q->ref == 0) {
             s32 size = q->res + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -137,8 +137,8 @@ struct String {
 struct Ref {
     Proj *p;
     char pad[0xC];
-    Ref(const s32 &v) { func_00229270(this, &v); }
-    ~Ref() { func_002292A0(this, 2); }
+    Ref(const s32 &v) { mProjectHandle__initRetained(this, &v); }
+    ~Ref() { mProjectHandle__destroy(this, 2); }
     Ref &operator=(const Ref &o) {
         if (this != &o) {
             Proj *n = o.p;
@@ -153,15 +153,15 @@ struct Ref {
     }
 };
 
-struct Ctx { s32 a[4]; Ctx() { func_002ECDE0(this); } ~Ctx() { func_002EA590(this, 2); } };
-struct Mgr { s32 p; s32 a[3]; Mgr() { func_002117A0(this); } ~Mgr() { func_00211408(this, 2); } };
-struct Scr { s32 a[4]; Scr() { func_0023FB80(this); } ~Scr() { func_0023DDF0(this, 2); } };
+struct Ctx { s32 a[4]; Ctx() { func_002ECDE0(this); } ~Ctx() { RefHandle__destroy_002EA590(this, 2); } };
+struct Mgr { s32 p; s32 a[3]; Mgr() { func_002117A0(this); } ~Mgr() { mManagerHandle__destroy(this, 2); } };
+struct Scr { s32 a[4]; Scr() { func_0023FB80(this); } ~Scr() { mSoundHandle__destroy(this, 2); } };
 
 static inline G *game(GPtr *g) { return (G *)(g->p + 0x3A368); }
 
 extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char *name, s32 arg2) {
-    func_0042FCE0(game(&D_00622F4C), emptyProjectName);
-    int was = func_00109398();
+    race__adjustArg0By0xB4(game(&D_00622F4C), emptyProjectName);
+    int was = startup__readWordFromGlobal0x6186F4();
     if (!was)
         func_0010AF40(0);
     Ctx ctx;
@@ -225,9 +225,9 @@ extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char
     }
     if (was)
         func_00109348();
-    Proj *proj = func_00213158(pm->p);
+    Proj *proj = ui__readWordAt0x20_00213158(pm->p);
     do {
-        s32 saved = func_00327908();
+        s32 saved = adhoc__passAddress0x61A100AsArg0ToReadWordAt0x40();
         {
             VEntry *e = (VEntry *)(proj->vtbl + 0x210);
             e->fn((char *)proj + e->delta);
@@ -247,18 +247,18 @@ extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char
         }
         proj->fD8 = (s32)func_00109C40;
         proj->fDC = (s32)func_00109C70;
-        if (func_00251BD0(proj) <= 0)
+        if (ui__readWordAt0xB8(proj) <= 0)
             func_00251998(proj, 1);
-        s32 page = func_00251BD8(proj, 0);
-        s32 focus = func_00251BE8(proj, 0);
+        s32 page = ui__readWordIndexedAt0xBCStride4(proj, 0);
+        s32 focus = ui__readWordIndexedAt0xC4Stride4(proj, 0);
         if (focus) {
             func_0022F990(page, focus);
-            func_00251BF8(proj, 0, 0);
+            ui__writeWordIndexedAt0xC4Stride4(proj, 0, 0);
         }
         if (func_0022EFB8(page) > 0) {
-            func_00576788(self->f74);
+            acquireLock(self->f74);
             self->f70 = (s32)proj;
-            func_005767C0(self->f74);
+            releaseLock(self->f74);
         }
         bool has = self->f70 != 0;
         func_0010AF10(1);
@@ -269,7 +269,7 @@ extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char
                 e->fn((char *)o + e->delta, buf, 0x8000);
             }
             while (((Proj *)self->f70)->fE4 == 0)
-                func_00109CE0(self);
+                startup__adjustArg0By0x74(self);
             {
                 Proj *o = (Proj *)self->f70;
                 VEntry *e = (VEntry *)(o->vtbl + 0x198);
@@ -281,9 +281,9 @@ extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char
             ((Proj *)self->f70)->fD8 = 0;
             ((Proj *)self->f70)->fDC = 0;
         }
-        func_00576788(self->f74);
+        acquireLock(self->f74);
         self->f70 = 0;
-        func_005767C0(self->f74);
+        releaseLock(self->f74);
         {
             Ref *pr = &root;
             {
@@ -302,7 +302,7 @@ extern "C" s32 GranTurismo4__MenuGameObject__startProject(Self *self, const char
             e->fn((char *)proj + e->delta);
         }
         func_00327928(saved);
-    } while (func_00251BE8(proj, 0));
+    } while (ui__readWordIndexedAt0xC4Stride4(proj, 0));
     func_00219030(pm->p, &root, 0);
     root = Ref(0);
     func_00219678(pm->p);

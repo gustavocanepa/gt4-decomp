@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00291C10(void *buf);
+extern "C" void mFlashFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00291880(void *handle, s32 flags);
+extern "C" void mFlashFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MFlashFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_00291C10(temporaryHandle);
+    mFlashFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MFlashFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00291880(temporaryHandle, 2);
+    mFlashFaceHandle__destroy(temporaryHandle, 2);
 }

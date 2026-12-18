@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0029BA20(void *);
-extern "C" void func_0029AC08(void *);
+extern "C" void mGameInputData__initHandleFromCast(void *);
+extern "C" void mGameInputAnalog__allocateHandle(void *);
 extern "C" void func_0055EF80(s32, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0029AAD8(void *, s32);
-extern "C" void func_0029B9C8(void *, s32);
+extern "C" void mGameInputAnalogHandle__destroy(void *, s32);
+extern "C" void mGameInputDataHandle__destroy(void *, s32);
 
 extern "C" void MGameInputData__get_analog(s32 *arg0) {
     s32 buf0[4];
@@ -30,9 +30,9 @@ extern "C" void MGameInputData__get_analog(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_0029BA20(buf0);
+    mGameInputData__initHandleFromCast(buf0);
     p_s2 = buf1;
-    func_0029AC08(p_s2);
+    mGameInputAnalog__allocateHandle(p_s2);
     func_0055EF80(*p_s2 + 0x10, buf0[0] + 0x18);
     if (arg0 != p_s2) {
         newVal = *p_s2;
@@ -45,6 +45,6 @@ extern "C" void MGameInputData__get_analog(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_0029AAD8(p_s2, 0x2);
-    func_0029B9C8(buf0, 0x2);
+    mGameInputAnalogHandle__destroy(p_s2, 0x2);
+    mGameInputDataHandle__destroy(buf0, 0x2);
 }

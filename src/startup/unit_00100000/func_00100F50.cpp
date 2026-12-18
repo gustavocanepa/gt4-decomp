@@ -1,6 +1,6 @@
 /* dynamic_cast<D &>(*o).method(): func_005C0F40 (__dynamic_cast_2) with the type_info functions
-   func_005C1F98 / func_005C24C8, bad_cast (exception__structor_2) when it fails, then the virtual call
-   at slot 0x68 of the result. Written out by hand like func_002F67E8. */
+   typeInfo__GranTurismo4__GameObjectPS2 / typeInfo__GranTurismo4__GameObjectBase, bad_cast (exception__structor_2) when it fails, then the virtual call
+   at slot 0x68 of the result. Written out by hand like hFileIO__tryAssignHandle. */
 struct VEntry {
     short delta;
     short index;
@@ -12,14 +12,14 @@ struct Obj {
     VEntry *vtbl;
 };
 
-extern "C" char func_005C1F98[];
-extern "C" char func_005C24C8[];
+extern "C" char typeInfo__GranTurismo4__GameObjectPS2[];
+extern "C" char typeInfo__GranTurismo4__GameObjectBase[];
 extern "C" Obj *__dynamic_cast_2(void *tf, void *target, int boff, void *top, void *src, Obj *o);
 extern "C" void exception__structor_2(void) __attribute__((noreturn));
 
 extern "C" void func_00100F50(Obj *o) {
     VEntry *e = o->vtbl;
-    Obj *d = __dynamic_cast_2(e->fn, func_005C1F98, 0, (char *)o + e->delta, func_005C24C8, o);
+    Obj *d = __dynamic_cast_2(e->fn, typeInfo__GranTurismo4__GameObjectPS2, 0, (char *)o + e->delta, typeInfo__GranTurismo4__GameObjectBase, o);
     if (d == 0)
         exception__structor_2();
     VEntry *v = &d->vtbl[13];

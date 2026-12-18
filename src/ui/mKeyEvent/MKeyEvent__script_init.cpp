@@ -10,14 +10,14 @@ struct VObjI { char pad0[4]; VEntryI *vtbl; };
 struct VObjF { char pad0[4]; VEntryF *vtbl; };
 struct Args { void *a0; void *a4; VObjI *o8; VObjI *oC; VObjF *o10; VObjF *o14; };
 
-extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_002550B8(void *, int);
-extern "C" void func_00255110(void *, void *);
-extern "C" void func_0028EA10(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, int);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
+extern "C" void mWidgetHandle__destroy(void *, int);
+extern "C" void mWidget__initHandleFromCast(void *, void *);
+extern "C" void ui__writeWordAt0x18_0028EA10(void *, s32);
 extern "C" void func_0028EA70(void *, s32);
-extern "C" void func_002A9610(void *, int) throw();
-extern "C" void func_002A9668(void *) throw();
+extern "C" void mKeyEventHandle__destroy(void *, int) throw();
+extern "C" void mKeyEvent__initHandleFromCast(void *) throw();
 
 static inline s32 vc58(VObjI *o) {
     VEntryI *e = &o->vtbl[11];
@@ -33,19 +33,19 @@ extern "C" void MKeyEvent__script_init(void *arg0, void *arg1, s32 arg2, Args *a
         Holder sp0;
         Holder a;
         Holder b;
-        func_002A9668(&sp0);
+        mKeyEvent__initHandleFromCast(&sp0);
         Holder *pa = &a;
-        func_0022AD20(pa, arg3);
+        mRenderContext__initHandleFromCast(pa, arg3);
         Holder *pb = &b;
-        func_00255110(pb, &arg3->a4);
-        func_0028EA10(sp0.p, *(s32 *)pa);
+        mWidget__initHandleFromCast(pb, &arg3->a4);
+        ui__writeWordAt0x18_0028EA10(sp0.p, *(s32 *)pa);
         func_0028EA70(sp0.p, *(s32 *)pb);
         sp0.p->f20 = vc58(arg3->o8);
         sp0.p->f24 = vc58(arg3->oC);
         sp0.p->f28 = vc60(arg3->o10);
         sp0.p->f2C = vc60(arg3->o14);
-        func_002550B8(pb, 2);
-        func_0022ACC8(pa, 2);
-        func_002A9610(&sp0, 2);
+        mWidgetHandle__destroy(pb, 2);
+        mRenderContextHandle__destroy(pa, 2);
+        mKeyEventHandle__destroy(&sp0, 2);
     }
 }

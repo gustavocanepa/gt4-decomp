@@ -13,8 +13,8 @@ struct Vec {
 
 extern "C" void *memmove(void *dst, const void *src, s32 n);
 extern "C" Name *func_005EE2B0(void);
-extern "C" void *func_00326750(s32 size, s32 align, const char *name);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void *adhoc__allocateAligned(s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline T *value_type(T *const *) { return 0; }
 
@@ -42,7 +42,7 @@ static inline void construct(T *p, const T &v) {
 
 static inline void deallocate(T *p, s32 n) {
     if (p != 0) {
-        func_00326798(p, n * sizeof(T), 4, func_005EE2B0()->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, func_005EE2B0()->name);
     }
 }
 
@@ -62,7 +62,7 @@ extern "C" void func_005EDD28(Vec *v, T *pos, const T *x) {
     } else {
         s32 old_size = v->finish - v->start;
         s32 len = old_size != 0 ? 2 * old_size : 1;
-        T *new_start = (T *)func_00326750(len * sizeof(T), 4, func_005EE2B0()->name);
+        T *new_start = (T *)adhoc__allocateAligned(len * sizeof(T), 4, func_005EE2B0()->name);
         T *new_finish = ucopy(v->start, pos, new_start);
         construct(new_finish, *x);
         ++new_finish;

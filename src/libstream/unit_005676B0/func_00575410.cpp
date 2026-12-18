@@ -20,11 +20,11 @@ struct Table {
     s32 count;            /* 0x54 */
 };
 
-extern "C" void func_00576788(void *);
+extern "C" void acquireLock(void *);
 extern "C" s32 func_00575620(struct Table *t, u32 key);
 extern "C" void func_00575720(struct Table *t, void *slot);
 extern "C" void func_005758B0(struct Table *t, void *res);
-extern "C" void func_005767C0(void *);
+extern "C" void releaseLock(void *);
 
 extern "C" void func_00575410(struct Table *t, u32 key) {
     struct Slot *slot;
@@ -32,7 +32,7 @@ extern "C" void func_00575410(struct Table *t, u32 key) {
     s32 n;
     s32 i;
 
-    func_00576788(t);
+    acquireLock(t);
     i = func_00575620(t, key);
     if (i >= 0) {
         slot = &t->slots[i];
@@ -48,5 +48,5 @@ extern "C" void func_00575410(struct Table *t, u32 key) {
         func_00575720(t, slot);
         func_005758B0(t, res);
     }
-    func_005767C0(t);
+    releaseLock(t);
 }

@@ -6,7 +6,7 @@ struct Vec { char pad[4]; Elem *begin; Elem *end; };
 extern "C" void free(void *) throw();
 extern "C" void func_005C1628(void *) throw();
 extern "C" void func_004768C0(Elem *);
-extern "C" void func_00398A00(void *, s32);
+extern "C" void race__destroyAndDeleteIfOwned_00398A00(void *, s32);
 extern "C" void RaceBGMPS2__dtor(void *, s32);
 extern "C" void ErrorEventView__dtor(void *, s32);
 extern "C" void func_003CC750(void *, s32);
@@ -39,7 +39,7 @@ extern "C" void RacePS2Base__dtor(char *self, s32 deleteFlags) {
         } while (e != end);
     }
     if (v->begin) free(v->begin);
-    func_00398A00(self + 0xE170, 2);
+    race__destroyAndDeleteIfOwned_00398A00(self + 0xE170, 2);
     RaceBGMPS2__dtor(self + 0xCF88, 2);
     ErrorEventView__dtor(self + 0xCF68, 2);
     func_003CC750(self + 0x3628, 2);

@@ -23,8 +23,8 @@ struct Obj {
 };
 
 extern "C" char D_0068DBC8[];
-extern "C" void func_0012BFC0(void *);
-extern "C" void func_0012BFD0(int);
+extern "C" void gamedata__writeWordAtGlobal0x618840(void *);
+extern "C" void gamedata__writeWordAtGlobal0x618844(int);
 extern "C" void func_0010FE40(char *);
 extern "C" void func_00387EF0(void *, int, int);
 extern "C" void func_003BC5A8(void *, int);
@@ -39,10 +39,10 @@ extern "C" void func_0011D270(Obj *o) {
     i->fF0 = 1;
     func_003BC5A8(o, 1);
     func_00387EF0(o, 4, 1);
-    func_0012BFC0(o);
-    func_0012BFD0(1);
+    gamedata__writeWordAtGlobal0x618840(o);
+    gamedata__writeWordAtGlobal0x618844(1);
     func_0010FE40(D_0068DBC8);
-    func_0012BFC0(0);
+    gamedata__writeWordAtGlobal0x618840(0);
     VEntry *e = (VEntry *)(o->vtbl + 0x2C0);
     e->fn(base + e->delta);
     func_003BC5A8(o, 0);

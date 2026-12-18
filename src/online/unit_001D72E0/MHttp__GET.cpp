@@ -16,16 +16,16 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00312370(void *, void *);
-extern "C" void func_001D6ED8(void *, void *);
-extern "C" s32 func_00314920(s32);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" void mHttp__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__add0x10ToInput_00314920(s32);
 extern "C" s32 func_001D93C0(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001D6E80(void *, s32);
-extern "C" void func_00312318(void *, s32);
+extern "C" void mHttpHandle__destroy(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
 
 extern "C" void MHttp__GET(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -38,11 +38,11 @@ extern "C" void MHttp__GET(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_00312370(buf0, arg3);
+        hString__initHandleFromCast(buf0, arg3);
         p_s3 = buf2;
-        func_001D6ED8(p_s3, arg1);
+        mHttp__initHandleFromCast(p_s3, arg1);
         v_s0 = *p_s3;
-        t1 = func_001D93C0(v_s0, func_00314920(buf0[0]));
+        t1 = func_001D93C0(v_s0, adhoc__add0x10ToInput_00314920(buf0[0]));
         p_s1 = buf1;
         adhoc__boxInt(p_s1, t1 != 0);
         if (arg0 != p_s1) {
@@ -57,7 +57,7 @@ extern "C" void MHttp__GET(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_001D6E80(p_s3, 0x2);
-        func_00312318(buf0, 0x2);
+        mHttpHandle__destroy(p_s3, 0x2);
+        hStringHandle__destroy(buf0, 0x2);
     }
 }

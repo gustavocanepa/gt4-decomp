@@ -10,9 +10,9 @@ struct Heap { const char *name; };
 struct StringRep { u32 len; u32 res; u32 ref; u32 selfish; };
 struct String { char *dat; };
 
-extern "C" struct Heap *func_005C11A8(void);
-extern "C" void *func_00326750(int size, int align, const char *name);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" struct Heap *typeInfo__Char(void);
+extern "C" void *adhoc__allocateAligned(int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" void *memcpy(void *dst, const void *src, u32 n);
 extern "C" void *memmove(void *dst, const void *src, u32 n);
 
@@ -27,11 +27,11 @@ static inline u32 frob_size(u32 s) {
 }
 
 static inline void *rep_new(u32 n) {
-    return func_00326750(n, 4, func_005C11A8()->name);
+    return adhoc__allocateAligned(n, 4, typeInfo__Char()->name);
 }
 
 static inline void rep_delete(struct StringRep *p, u32 n) {
-    func_00326798(p, n, 4, func_005C11A8()->name);
+    adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name);
 }
 
 static inline struct StringRep *create(u32 extra) {

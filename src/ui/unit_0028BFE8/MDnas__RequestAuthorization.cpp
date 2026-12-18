@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_0028BD50(void *arg0, int arg1);
-extern "C" void func_0028BDA8(void *arg0, void *arg1);
+extern "C" void mDnasHandle__destroy(void *arg0, int arg1);
+extern "C" void mDnas__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" s32 func_0032EE68(char *arg0);
+extern "C" s32 adhoc__return1_0032EE68(char *arg0);
 
 extern "C" void MDnas__RequestAuthorization(s32 *arg0, void *arg1) {
     s32 buf0[4];
@@ -14,8 +14,8 @@ extern "C" void MDnas__RequestAuthorization(s32 *arg0, void *arg1) {
     char **p1 = buf1;
     s32 newVal;
     s32 oldVal;
-    func_0028BDA8(p1, arg1);
-    adhoc__boxInt(buf0, func_0032EE68(*p1 + 0x10) != 0);
+    mDnas__initHandleFromCast(p1, arg1);
+    adhoc__boxInt(buf0, adhoc__return1_0032EE68(*p1 + 0x10) != 0);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -28,5 +28,5 @@ extern "C" void MDnas__RequestAuthorization(s32 *arg0, void *arg1) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_0028BD50(p1, 2);
+    mDnasHandle__destroy(p1, 2);
 }

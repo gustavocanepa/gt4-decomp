@@ -4,7 +4,7 @@
  * before it is read as an argument index (virtual slot 11 of the value), and when the index is
  * below the size of `args` that argument's string (slot 13 of the list, slot 3 of the value) is
  * appended, then the text after the "}" if there is any. The result is returned as a value built
- * from the string (func_00314B20). hArray__size is a list's size.
+ * from the string (hString__allocateHandle). hArray__size is a list's size.
  *
  * The strings are placement-new'd into reused buffers, as in func_00314B88: retail keeps one
  * stack slot for the "{" separator and the result, and one for the "}" separator and each
@@ -32,12 +32,12 @@ extern "C" u32 hArray__size(VObj *list);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n1, const char *src, s32 n2);
 extern "C" void *func_005CE388(Str *s, s32 pos, s32 n1, const Str *str, s32 pos2, s32 n2);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
-extern "C" void func_00314B20(Item *item, const Str *s);
-extern "C" void func_00312318(void *value, s32 flags);
-extern "C" void func_002ED5C0(void *list, s32 flags);
+extern "C" void hString__allocateHandle(Item *item, const Str *s);
+extern "C" void hStringHandle__destroy(void *value, s32 flags);
+extern "C" void hArrayHandle__destroy(void *list, s32 flags);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline s32 str_length(Str *s) { return str_rep(s)->len; }
@@ -53,7 +53,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -69,14 +69,14 @@ struct List {
     VObj *p;
     char pad[0xC];
     VObj *get() const { return p; }
-    ~List() { func_002ED5C0(this, 2); }
+    ~List() { hArrayHandle__destroy(this, 2); }
 };
 
 struct Value {
     VObj *p;
     char pad[0xC];
     Value(Handle *h) __asm__("func_00312370");
-    ~Value() { func_00312318(this, 2); }
+    ~Value() { hStringHandle__destroy(this, 2); }
     VObj *get() const { return p; }
 };
 
@@ -132,7 +132,7 @@ extern "C" Item *func_00315B78(Item *ret, VObj *format, Handle *args) {
         }
         parts->~List();
     }
-    func_00314B20(ret, (String *)&text);
+    hString__allocateHandle(ret, (String *)&text);
     ((String *)&text)->~String();
     return ret;
 }

@@ -2,7 +2,7 @@
 
 struct Obj;
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
 extern "C" void func_001DC8F0(void *arg0);
 extern "C" void func_001FA3D0(struct Obj *arg0);
 
@@ -17,6 +17,6 @@ extern "C" void func_00109C70(s32 arg0) {
     if (arg0 == 0xFF1B) {
         func_001DC8F0(&buf);
         func_001FA3D0(buf.ptr);
-        func_001DC5F8(&buf, 2);
+        mNetworkHandle__destroy(&buf, 2);
     }
 }

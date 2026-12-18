@@ -16,7 +16,7 @@ struct SettingSerialize {
 s32 func_00444190(s32 *);                   /* extern */
 
 void SettingSerialize__structor_2(struct SettingSerialize *arg0) {
-    func_0044CF80(arg0);
+    race__storeAddress0x688380At0x0(arg0);
     arg0->unk0 = (void *)(s32)SettingSerialize__vtable;
     func_00444190(&arg0->unk8);
 }

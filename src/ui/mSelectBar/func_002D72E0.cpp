@@ -18,7 +18,7 @@ struct S00659988 {
 
 extern "C" void func_0057CE40(void *, s32);
 extern "C" void func_002D73C8(void *, s32, s32);
-extern "C" s32 func_00265D00(void *);
+extern "C" s32 ui__testBit12At0x98(void *);
 extern "C" void func_002D6D18(void *, void *);
 
 extern "C" void func_002D72E0(s32 *arg0, void *arg1, s32 arg2) {
@@ -28,7 +28,7 @@ extern "C" void func_002D72E0(s32 *arg0, void *arg1, s32 arg2) {
     v_s2 = *(s32 *)(char *)v_s0;
     func_0057CE40(v_s0, arg2);
     func_002D73C8(arg0, v_s2, *(s32 *)(char *)v_s0);
-    if (func_00265D00(arg0) != 0) {
+    if (ui__testBit12At0x98(arg0) != 0) {
         func_002D6D18(arg0, arg1);
     }
 }

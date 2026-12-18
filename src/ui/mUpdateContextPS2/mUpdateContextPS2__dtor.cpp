@@ -4,7 +4,7 @@ typedef int s32;
 extern void *mUpdateContextPS2__vtable;
 extern "C" void func_005D90F8(void *, void *);
 extern "C" void *func_005DA140(void);
-extern "C" void func_00326798(void *, s32, s32, const void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const void *);
 extern "C" void func_00105280(void *, s32);
 extern "C" void func_0055FA30(void *, s32);
 extern "C" void func_00574DA8(void *, s32);
@@ -24,7 +24,7 @@ static inline void member_0(char *m) {
     }
     void *p0 = *(void **)(m + 0x4);
     void *r1 = func_005DA140();
-    func_00326798(p0, 0x1c, 0x4, *(void **)(r1));
+    adhoc__deallocateAligned(p0, 0x1c, 0x4, *(void **)(r1));
 }
 
 extern "C" void mUpdateContextPS2__dtor(void *self, s32 deleteFlags) {
@@ -42,6 +42,6 @@ extern "C" void mUpdateContextPS2__dtor(void *self, s32 deleteFlags) {
     func_00574DA8((char *)self + 0x130, 0x2);
     mUpdateContext__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0x434, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x434, 0x4, "RefCounter");
     }
 }

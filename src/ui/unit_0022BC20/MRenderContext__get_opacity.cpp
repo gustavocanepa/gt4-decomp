@@ -15,8 +15,8 @@ struct Obj {
     char pad0[4];
 };
 
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_0022AD20(void *arg0, void *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void mRenderContext__initHandleFromCast(void *arg0, void *arg1);
 extern "C" f32 func_002317C8(Obj *arg0);
 extern "C" void func_002317E8(Obj *arg0, f32 v);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
@@ -32,7 +32,7 @@ extern "C" void MRenderContext__get_opacity(s32 *arg0, void *arg1, s32 arg2, VOb
         s32 newVal;
         s32 oldVal;
         f32 f;
-        func_0022AD20(h, arg1);
+        mRenderContext__initHandleFromCast(h, arg1);
         f = func_002317C8(h[0]);
         buf0 = buf;
         adhoc__boxFloat(buf0, f);
@@ -48,15 +48,15 @@ extern "C" void MRenderContext__get_opacity(s32 *arg0, void *arg1, s32 arg2, VOb
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 2);
-        func_0022ACC8(h, 2);
+        mRenderContextHandle__destroy(h, 2);
     } else if (arg2 == 1) {
-        func_0022AD20(h, arg1);
+        mRenderContext__initHandleFromCast(h, arg1);
         {
             Obj *hv = h[0];
             VObj *o = *arg3;
             VEntry *e = (VEntry *)(o->vtbl + 0x60);
             func_002317E8(hv, e->fn((char *)o + e->delta));
         }
-        func_0022ACC8(h, 2);
+        mRenderContextHandle__destroy(h, 2);
     }
 }

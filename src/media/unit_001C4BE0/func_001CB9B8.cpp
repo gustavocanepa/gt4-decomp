@@ -5,7 +5,7 @@ struct func_001CB9B8_arg0 {
     s32 unk3C;
 };
 
-extern "C" void func_005792E8(s32 *arg0, s32 arg1);
+extern "C" void libstream__writeWordAt0x0(s32 *arg0, s32 arg1);
 extern "C" u32 func_00579330(u32 *arg0);
 extern "C" void func_00579420(void *arg0, s32 arg1);
 extern "C" void func_001D4BA0(void *arg0, s32 arg1, void *arg2);
@@ -20,7 +20,7 @@ extern "C" void func_001CB9B8(void *arg0, s32 arg1) {
     u32 r;
     s32 t;
 
-    func_005792E8(mt0, arg1);
+    libstream__writeWordAt0x0(mt0, arg1);
     r = func_00579330((u32 *)mt0);
     func_00579420(mt1, (s32)func_00579330((u32 *)mt0));
     func_001D4BA0(arg0, 0x40, mt1);

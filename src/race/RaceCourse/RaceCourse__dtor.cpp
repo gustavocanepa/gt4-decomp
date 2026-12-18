@@ -3,7 +3,7 @@
 extern "C" void RaceCourse__clearData(char *arg0);
 extern "C" void PitmenData__dtor(char *arg0, s32 arg1);
 extern "C" void func_004072F0(char *arg0, s32 arg1);
-extern "C" void func_004574A0(void *arg0, s32 arg1);
+extern "C" void engine__resetVptrAndDeleteIfOwned_004574A0(void *arg0, s32 arg1);
 extern "C" void func_005C1628(char *arg0);
 
 extern char RaceCourse__vtable[];
@@ -25,7 +25,7 @@ void RaceCourse__dtor(char *self, s32 deleteFlags) {
     RaceCourse__clearData(self);
     temp = (struct func_00394CB0_b *)(self + 0x94);
     temp->unk0 = (s32)D_0067E1F0;
-    func_004574A0(temp, 0);
+    engine__resetVptrAndDeleteIfOwned_004574A0(temp, 0);
     func_004072F0(self + 0x8C, 2);
     PitmenData__dtor(self + 0x1C, 2);
     if (deleteFlags & 1) {

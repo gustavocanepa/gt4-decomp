@@ -9,12 +9,12 @@ struct Node {
     Node *next;
 };
 
-extern "C" void func_005769F0(Node *head);
-extern "C" void func_00576A28(Node *head);
+extern "C" void libstream__pass1AsArg1_005769F0(Node *head);
+extern "C" void libstream__pass1AsArg1_00576A28(Node *head);
 
 extern "C" s32 func_00572A68(char *arg0) {
     Node *head = (Node *)(arg0 + 0x4C);
-    func_005769F0(head);
+    libstream__pass1AsArg1_005769F0(head);
     s32 min = 0x10;
     char *cursor = arg0 + 0x48;
     s32 i = 0xF;
@@ -33,6 +33,6 @@ extern "C" s32 func_00572A68(char *arg0) {
         i--;
         cursor -= 4;
     } while (i >= 0);
-    func_00576A28(head);
+    libstream__pass1AsArg1_00576A28(head);
     return min - 0x10;
 }

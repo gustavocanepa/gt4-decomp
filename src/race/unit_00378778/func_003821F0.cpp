@@ -14,7 +14,7 @@ float func_00344828(void *,float);
 float func_0036EA98(void *) throw();
 float func_003F3708(void *);
 float func_003F3720(void *);
-float func_003F3738(void *);
+float race__readFloatAt0x8Via0x10_003F3738(void *);
 void func_003FCE70(void *);
 void func_003FCEA8(void *,void *,void *,float);
 float func_003FE358(void *,void *,int *);

@@ -4,14 +4,14 @@
    releases the buffer. */
 #include "spr.h"
 struct Spr { char pad0[0x172]; unsigned char mode; char pad173[0x4D]; unsigned long frame; };
-extern "C" int func_004AA558(int);
+extern "C" int network__passZeroAsArg1ToPglTaggedAllocate(int);
 extern "C" void func_004A9228(int);
 extern "C" void func_004A8F78(int);
 extern "C" void func_004A9470(int, int, int, int, int, int, int, long, int);
 extern "C" int pglFree(int);
 extern "C" int pgluCopyPixelsToAlpha(int a, int b, int c, int w, int h) {
     Spr *s = (Spr *)spr_base();
-    int buf = func_004AA558(0x2000);
+    int buf = network__passZeroAsArg1ToPglTaggedAllocate(0x2000);
     long scissor = (((long)h - 1) << 48) | (((long)w - 1) << 16);
     int fbp = (int)(s->frame & 0x3FFF) << 6;
     int mode = s->mode;

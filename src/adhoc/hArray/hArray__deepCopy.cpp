@@ -6,8 +6,8 @@
 #include <stl_uninitialized.h>
 #include <stl_vector.h>
 
-extern "C" void *func_00326750(int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 
 /* gcc 2.96's type_info: the name first, the vtable pointer after it */
 struct TypeInfo {
@@ -33,10 +33,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -54,8 +54,8 @@ struct Elem { int p;
   if (this != &x) { int q=x.p; if(q) RefCounter__retain(q); if(p) RefCounter__release(p); p=q; } return *this;
  }
 };
-extern "C" void *func_005C1100(void);
-template <> struct TypeTag<Elem> { static void *tf() { return func_005C1100(); } };
+extern "C" void *typeInfo__Int(void);
+template <> struct TypeTag<Elem> { static void *tf() { return typeInfo__Int(); } };
 typedef vector<Elem, GameAlloc<Elem> > Vec;
 extern "C" void func_005D8510(Vec *, Elem *, unsigned, const Elem &);
 template <> inline void Vec::insert(Elem *p, size_type n, const Elem &x) { func_005D8510(this,p,n,x); }

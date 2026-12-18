@@ -1,7 +1,7 @@
-extern "C" void func_00157D68(void *);
-extern "C" void func_00157D10(void *, int);
-extern "C" void func_002ED618(void *, void *);
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void mColorChipFace__initHandleFromCast(void *);
+extern "C" void mColorChipFaceHandle__destroy(void *, int);
+extern "C" void hArray__initHandleFromCast(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, int);
 
 struct Target;
 
@@ -21,11 +21,11 @@ extern "C" void MColorChipFace__setColor(void *arg0, void *arg1, int count, void
     if (count > 0) {
         A a;
         B b;
-        func_00157D68(&a);
+        mColorChipFace__initHandleFromCast(&a);
         Target *t = a.p;
-        func_002ED618(&b, name);
+        hArray__initHandleFromCast(&b, name);
         func_001588C8(t, &b);
-        func_002ED5C0(&b, 2);
-        func_00157D10(&a, 2);
+        hArrayHandle__destroy(&b, 2);
+        mColorChipFaceHandle__destroy(&a, 2);
     }
 }

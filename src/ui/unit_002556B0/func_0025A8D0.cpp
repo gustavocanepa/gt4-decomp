@@ -4,11 +4,11 @@ struct Str { char *p; char pad[12]; };
 struct Info { const char *name; };
 extern Rep D_00659FA8;
 extern char D_00699BB8[];
-extern "C" void *func_0025C298(void *);
+extern "C" void *ui__readWordAt0x54_0025C298(void *);
 extern "C" const char *hModule__getName(void *);
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" int func_0057F260(const char *) throw();
-extern "C" Info *func_005C11A8();
+extern "C" Info *typeInfo__Char();
 extern "C" char *func_005C2560(Rep *);
 extern "C" Str *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
 static inline void init(Str *s) {
@@ -24,7 +24,7 @@ static inline void copy(Str *d,Str *s) {
 }
 static inline void release(Str *s) {
  Rep *r=(Rep *)s->p-1;
- if(--r->ref==0) {int n=r->cap+16;func_00326798(r,n,4,func_005C11A8()->name);}
+ if(--r->ref==0) {int n=r->cap+16;adhoc__deallocateAligned(r,n,4,typeInfo__Char()->name);}
 }
 static inline void append(Str *s,const char *p) {
  int n=func_0057F260(p);
@@ -35,13 +35,13 @@ extern "C" void recurse(Str *,void *) __asm__("func_0025A8D0");
 extern "C" Str *func_0025A8D0(Str *out,void *obj) {
  Str str,tmp1,tmp2,parent,work;
  init(&str);
- if(func_0025C298(obj)==0) {
+ if(ui__readWordAt0x54_0025C298(obj)==0) {
   const char *name=hModule__getName(obj);
   func_005C2630(&str,0,-1,name,func_0057F260(name));
  } else {
   Str *p=&parent;
   Str *s=&str;
-  recurse(p,func_0025C298(obj));
+  recurse(p,ui__readWordAt0x54_0025C298(obj));
   const char *sep=D_00699BB8;
   Str *w=&work;
   copy(w,p);

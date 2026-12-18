@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002CF688(void *buf);
+extern "C" void mScrollBox__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002CF3F0(void *handle, s32 flags);
+extern "C" void mScrollBoxHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MScrollBox__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002CF688(temporaryHandle);
+    mScrollBox__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MScrollBox__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002CF3F0(temporaryHandle, 2);
+    mScrollBoxHandle__destroy(temporaryHandle, 2);
 }

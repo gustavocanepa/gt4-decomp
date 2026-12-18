@@ -1,5 +1,5 @@
-extern "C" void *func_00137DB8(void *h);
-extern "C" void func_00137D60(void *h, int in_chrg);
+extern "C" void *mCarFace__initHandleFromCast(void *h);
+extern "C" void mCarFaceHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MCarFace__get_stream(Ref *out)
 {
     Handle h;
-    func_00137DB8(&h);
+    mCarFace__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_00137D60(&h, 2);
+    mCarFaceHandle__destroy(&h, 2);
 }

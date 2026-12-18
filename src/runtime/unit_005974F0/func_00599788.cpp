@@ -53,8 +53,8 @@ struct Bigint {
 };
 #define Sign_Extend(a,b)
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)b, ((unsigned short *)a)[0] = (unsigned short)c, a++)
-extern "C" int func_005981C0(Bigint *, Bigint *) throw();
-#define cmp func_005981C0
+extern "C" int libio__cmp_005981C0(Bigint *, Bigint *) throw();
+#define cmp libio__cmp_005981C0
 extern "C" int func_00599788(Bigint *b, Bigint *S)
 {
         int n;

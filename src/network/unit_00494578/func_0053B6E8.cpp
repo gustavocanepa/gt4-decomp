@@ -4,7 +4,7 @@ extern char D_006C3B40[];
 extern "C" char *func_0053B538(char **, const char *) throw();
 extern "C" unsigned int func_0057F260(const char *) throw();
 extern "C" void func_005A6AB0(void *, void *, int) throw();
-extern "C" long func_005A7170(const char *, char **, int) throw();
+extern "C" long newlib__strtoul_005A7170(const char *, char **, int) throw();
 
 extern "C" int func_0053B6E8(char *arg0, char *arg1, int arg2, int *arg3) {
     int n = 0;
@@ -24,7 +24,7 @@ extern "C" int func_0053B6E8(char *arg0, char *arg1, int arg2, int *arg3) {
             char *t = func_0053B538(&sp0, D_006C3B40);
             if ((unsigned)((unsigned char)*t - '0') >= 10) return 0xD6DC;
             D_0064B4B0->f80(arg2, t);
-            if (sp0 != 0) *arg3 = (int)func_005A7170(sp0, 0, 10);
+            if (sp0 != 0) *arg3 = (int)newlib__strtoul_005A7170(sp0, 0, 10);
             else *arg3 = 0x50;
         }
     }

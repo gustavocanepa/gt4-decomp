@@ -1,4 +1,4 @@
-/* Returns the current RacePhotoMode instance, or 0: takes the holder returned by func_00192E10 and downcasts the RacePS2Base inside it to
+/* Returns the current RacePhotoMode instance, or 0: takes the holder returned by gamedata__readWordAt0xD4Via0x10_00192E10 and downcasts the RacePS2Base inside it to
  * RacePhotoMode (GCC 2.96 dynamic_cast shape, inferred from the __tf arguments). */
 struct Unk64 {
     short unk0;
@@ -15,7 +15,7 @@ struct Node {
 extern char RacePhotoMode__tf[];
 extern char RacePS2Base__tf[];
 
-extern Node **func_00192E10(void);
+extern Node **gamedata__readWordAt0xD4Via0x10_00192E10(void);
 extern int __dynamic_cast_2(int, void *, int, void *, void *, void *);
 
 int func_00192E20(void)
@@ -25,7 +25,7 @@ int func_00192E20(void)
     int result;
     int casted;
 
-    holder = func_00192E10();
+    holder = gamedata__readWordAt0xD4Via0x10_00192E10();
     result = 0;
     if (holder != 0) {
         node = *holder;

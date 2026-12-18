@@ -8,7 +8,7 @@ struct VEntry {
     void (*fn)(char *);
 };
 
-extern "C" void func_00456828(float);
+extern "C" void engine__writeFloatAtGlobal0x6238AC(float);
 extern "C" void pglColorMask1ui(s32);
 extern "C" void pglDepthMask(s32);
 extern "C" void pglFlushCache(void);
@@ -18,7 +18,7 @@ extern "C" void func_0033E8E0(char *arg0) {
     *(s32 *)(arg0 + 0xE32C) = *(s32 *)(arg0 + 0xE32C) + 1;
     VEntry *e = (VEntry *)(*(char **)(arg0 + 0x64) + 0x3D0);
     e->fn(arg0 + e->delta);
-    func_00456828(*(float *)(s0 + 0x50));
+    engine__writeFloatAtGlobal0x6238AC(*(float *)(s0 + 0x50));
     pglColorMask1ui(-1);
     pglDepthMask(1);
     pglFlushCache();

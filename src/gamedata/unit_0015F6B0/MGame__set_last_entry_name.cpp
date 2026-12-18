@@ -18,12 +18,12 @@ struct Obj {
 
 extern char D_006901F0[];
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void func_0015F3E0(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" Str *func_00314920(s32 arg0);
-extern "C" void func_0043AF48(char *arg0, const char *arg1);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Str *adhoc__add0x10ToInput_00314920(s32 arg0);
+extern "C" void race__adjustArg0By0x30(char *arg0, const char *arg1);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -33,7 +33,7 @@ static inline const char *c_str(Str *s) {
 }
 
 static inline void call(char *p, const char *t) {
-    func_0043AF48(p, t);
+    race__adjustArg0By0x30(p, t);
 }
 
 extern "C" void MGame__set_last_entry_name(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -41,11 +41,11 @@ extern "C" void MGame__set_last_entry_name(void *arg0, void *arg1, s32 arg2, voi
     s32 buf[4];
     s32 *pb;
     char *base;
-    func_0015F3E0(tmp, arg1);
+    mGame__initHandleFromCast(tmp, arg1);
     pb = buf;
-    func_00312370(pb, arg3);
+    hString__initHandleFromCast(pb, arg3);
     base = tmp[0]->p10;
-    call(base + 0x348, c_str(func_00314920(*pb)));
-    func_00312318(pb, 2);
-    func_0015F388(tmp, 2);
+    call(base + 0x348, c_str(adhoc__add0x10ToInput_00314920(*pb)));
+    hStringHandle__destroy(pb, 2);
+    mGameHandle__destroy(tmp, 2);
 }

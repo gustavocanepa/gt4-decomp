@@ -17,13 +17,13 @@ struct S00659988 {
 };
 
 extern "C" s32 HValue__isValid(void *);
-extern "C" s32 func_00322060(void *);
-extern "C" void func_0030BB18(void *);
-extern "C" void func_00311B90(void *, void *, void *);
+extern "C" s32 adhoc__readWordAt0x20_00322060(void *);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" void hStaticValue__allocateHandle(void *, void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00311790(void *, s32);
-extern "C" void func_00309378(void *, s32);
+extern "C" void RefHandle__destroy_00311790(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
 extern "C" void func_003065F0(s32, void *);
 
 /* Layout backed by config/class_layout.json (size 0x10, 16 bytes), mDefine base, and class hierarchy:
@@ -50,11 +50,11 @@ extern "C" void mStaticDefine__execute(mStaticDefineLayout *self, void *arg1) {
     s32 v_s4;
     s32 v_s0;
     if (HValue__isValid(v_s1) == 0) {
-        t1 = func_00322060(arg1);
+        t1 = adhoc__readWordAt0x20_00322060(arg1);
         p_s2 = buf2;
         v_s4 = t1;
-        func_0030BB18(p_s2);
-        func_00311B90(buf0, v_s3, p_s2);
+        RefHandle__initEmpty_0030BB18(p_s2);
+        hStaticValue__allocateHandle(buf0, v_s3, p_s2);
         v_s0 = buf0[0];
         if (v_s1 != buf0) {
             if (v_s0 != 0) {
@@ -65,8 +65,8 @@ extern "C" void mStaticDefine__execute(mStaticDefineLayout *self, void *arg1) {
             }
             *v_s1 = v_s0;
         }
-        func_00311790(buf0, 0x2);
-        func_00309378(p_s2, 0x2);
+        RefHandle__destroy_00311790(buf0, 0x2);
+        RefHandle__destroy_00309378(p_s2, 0x2);
         func_003065F0(v_s4, v_s1);
     }
 }

@@ -18,9 +18,9 @@ static inline s32 vcall_58(char *o) {
 
 struct S00293B10;
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
-extern "C" void func_001F7118(struct S00293B10 *arg0, s32 arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void online__pass56AsArg1(struct S00293B10 *arg0, s32 arg1);
 
 struct A {
     void *p;
@@ -31,8 +31,8 @@ extern "C" void MNetwork__raceMenuNotifyReadyToRace(void *arg0, void *arg1, s32 
     A a;
     if (arg2 > 0) {
         s32 v = vcall_58((char *)*arg3) != 0;
-        func_001DC650(&a, arg1);
-        func_001F7118((S00293B10 *)a.p, v);
-        func_001DC5F8(&a, 2);
+        mNetwork__initHandleFromCast(&a, arg1);
+        online__pass56AsArg1((S00293B10 *)a.p, v);
+        mNetworkHandle__destroy(&a, 2);
     }
 }

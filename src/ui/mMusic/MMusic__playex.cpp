@@ -12,10 +12,10 @@ struct VEntry { s16 delta; s16 index; void (*fn)(); };
 
 extern char D_0069C550[];
 
-extern "C" TypeInfo *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_002C2878(void *arg0, int arg1);
-extern "C" void func_002C28D0(void *arg0, void *arg1);
+extern "C" TypeInfo *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mMusicHandle__destroy(void *arg0, int arg1);
+extern "C" void mMusic__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_002C3CF8(s32 handle, const char *name, s32 number, s32 loop, f32 volume);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
@@ -31,7 +31,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -76,7 +76,7 @@ extern "C" void MMusic__playex(void *self, void *owner, s32 n, Obj **args) {
        below the call, and the a2 copy becomes the first insn the call
        releases (retail: a2, a0, a1, a3). */
     title = name;
-    func_002C28D0(&u.h, owner);
+    mMusic__initHandleFromCast(&u.h, owner);
     func_002C3CF8(u.h.id, title, number, loop, volume);
-    func_002C2878(&u.h, 2);
+    mMusicHandle__destroy(&u.h, 2);
 }

@@ -34,8 +34,8 @@ struct GarageRef : Ref {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005C9B50();
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, unsigned int, int, const char *);
 extern "C" unsigned int hArray__size(void *);
 
 template<class T> struct Alloc {
@@ -52,31 +52,31 @@ template<class T> struct Alloc {
     ~Alloc() {}
     template<class U> Alloc(const Alloc<U> &) {}
     T *allocate(size_type count, const void * = 0) {
-        return (T *)func_00326750(count * sizeof(T), 4, func_005C9B50()->name);
+        return (T *)adhoc__allocateAligned(count * sizeof(T), 4, func_005C9B50()->name);
     }
     void deallocate(T *p, size_type count) {
-        if (p) func_00326798(p, count * sizeof(T), 4, func_005C9B50()->name);
+        if (p) adhoc__deallocateAligned(p, count * sizeof(T), 4, func_005C9B50()->name);
     }
     size_type max_size() const { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &value) { new(p) T(value); }
     void destroy(T *p) { p->~T(); }
 };
-extern "C" Heap *func_005C1368();
+extern "C" Heap *typeInfo__UnsignedShort();
 template<> inline short *Alloc<short>::allocate(size_t count, const void *) {
-    return (short *)func_00326750(count * sizeof(short), 4, func_005C1368()->name);
+    return (short *)adhoc__allocateAligned(count * sizeof(short), 4, typeInfo__UnsignedShort()->name);
 }
 template<> inline void Alloc<short>::deallocate(short *p, size_t count) {
-    if (p) func_00326798(p, count * sizeof(short), 4, func_005C1368()->name);
+    if (p) adhoc__deallocateAligned(p, count * sizeof(short), 4, typeInfo__UnsignedShort()->name);
 }
 typedef vector<short, Alloc<short> > WordVec;
-extern "C" WordVec *func_005C5790(WordVec *, const WordVec *);
+extern "C" WordVec *stl__vector__assign_op_005C5790(WordVec *, const WordVec *);
 struct Score : WordVec {
     void set_name(const char *) __asm__("func_00146CE8");
     void normalize() __asm__("func_00146BD0");
-    Score &operator=(const Score &other) { if (this != &other) func_005C5790(this, &other); return *this; }
+    Score &operator=(const Score &other) { if (this != &other) stl__vector__assign_op_005C5790(this, &other); return *this; }
 };
-extern "C" void *func_00147D80(void *);
-extern "C" void *func_00441248(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" const char *func_00445450(void *);
 struct Elem;
 struct Mid {
@@ -120,7 +120,7 @@ extern "C" void func_00146F38(ArrayRef array, int descending) {
         Score score;
         {
             GarageRef car(array[i]);
-            score.set_name(func_00445450(func_00441248(func_00147D80(car))));
+            score.set_name(func_00445450(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(car))));
         }
         score.normalize();
         values[i] = make_score(array[i], score);

@@ -34,7 +34,7 @@ extern char mImageFace__tf[];
 extern char hObject__tf[];
 extern "C" void mColorFace__deepCopy(void *, void *);
 extern "C" void *__dynamic_cast_2(void *, void *, int, void *, void *, void *);
-extern "C" void *func_002A35F0(void *);
+extern "C" void *ui__add0xB8ToInput(void *);
 extern "C" void func_002A35F8(void *, void *);
 
 extern "C" void mImageFace__deepCopy(Face *self, void *src) {
@@ -45,7 +45,7 @@ extern "C" void mImageFace__deepCopy(Face *self, void *src) {
         copy = (Face *)__dynamic_cast_2(e->fn, mImageFace__tf, 0, (char *)src + e->delta, hObject__tf, src);
     }
     if (copy != 0) {
-        func_002A35F8(self, func_002A35F0(copy));
+        func_002A35F8(self, ui__add0xB8ToInput(copy));
         self->f0 = copy->f0;
         self->f1 = copy->f1;
         self->f2 = copy->f2;

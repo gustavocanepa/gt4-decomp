@@ -22,10 +22,10 @@ struct Self {
     s32 unk8;
 };
 
-extern "C" void func_0021B340(void *, s32);
+extern "C" void RefHandle__destroy_0021B340(void *, s32);
 extern "C" void func_0021B528(void *, f32, f32);
 extern "C" void func_00427698(s32);
-extern "C" void func_00427820(void *);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(void *, s32, s32);
 extern "C" void func_00428AD8(void *, s32, s32, s32, f32, f32);
 extern "C" f32 func_0042A100(void *, s32);
@@ -45,11 +45,11 @@ extern "C" void mModelSetPS2__virtual_10(Self *self, Handle *h, s32 arg2) {
     f32 f20;
     s0 = h->obj->h8;
     if (self->unk8 == 0 || s0 == 0) {
-        func_0021B340(h, 2);
+        RefHandle__destroy_0021B340(h, 2);
         return;
     }
     func_00427698(s0);
-    func_00427820(buf);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(buf);
     GT4_Motion__MotionSetPlayer__set(buf, self->unk8, s0);
     it = (Item *)((char *)h->obj + 0x10);
     f20 = func_0042A100(buf, it->i8);
@@ -62,5 +62,5 @@ extern "C" void mModelSetPS2__virtual_10(Self *self, Handle *h, s32 arg2) {
     pglCullFace(2);
     func_00428AD8(buf, it->i8, 0, 0, it->f4, 0.0f);
     func_004AB040(0xF);
-    func_0021B340(h, 2);
+    RefHandle__destroy_0021B340(h, 2);
 }

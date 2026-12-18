@@ -41,10 +41,10 @@ extern "C" void func_004076E0(void *s, s32 a);
 extern "C" void func_004078D0(void *s, s32 a, s32 b);
 extern "C" s32 func_00407BC0(void *s, s32 a);
 extern "C" s32 func_00407C40(void *s, s32 a);
-extern "C" s32 func_004462E0(s32 a);
-extern "C" s32 func_00446320(s32 a);
+extern "C" s32 database__readD_006235A8RowByteAt0x3A(s32 a);
+extern "C" s32 database__readRowByteAt0x38(s32 a);
 extern "C" void func_00474F38(void *p, s32 a, s32 b, s32 c);
-extern "C" void func_00475D78(void *p, void (*fn)(void), Obj *o);
+extern "C" void engine__writeWordPairAt0x34And0x30(void *p, void (*fn)(void), Obj *o);
 extern "C" void *exception__structor_0(s32 size);
 extern "C" void func_003DCC28(void);
 
@@ -59,8 +59,8 @@ extern "C" void func_003DCC50(Obj *self, s32 baseId, s32 extraFlag) {
     if (extraFlag != 0) {
         func_004078D0(subObject, adjustedId, D_00622F4C + 0x13938);
     }
-    self->fF0 = func_00407BC0(subObject, func_004462E0(adjustedId));
-    self->fF4 = func_00407C40(subObject, func_00446320(adjustedId));
+    self->fF0 = func_00407BC0(subObject, database__readD_006235A8RowByteAt0x3A(adjustedId));
+    self->fF4 = func_00407C40(subObject, database__readRowByteAt0x38(adjustedId));
     if (self->fF0 < 0) {
         self->fF0 = subObject->f44;
     }
@@ -72,7 +72,7 @@ extern "C" void func_003DCC50(Obj *self, s32 baseId, s32 extraFlag) {
         Node *node = (Node *)exception__structor_0(0x19C);
         func_00474F38(node, self->f00, 0, self->f08);
         self->f04 = node;
-        func_00475D78(node, func_003DCC28, self);
+        engine__writeWordPairAt0x34And0x30(node, func_003DCC28, self);
         *(volatile s32 *)&((Node *)self->f04)->f10 = 1;
         {
             Node *nodeAgain = *(Node * volatile *)&self->f04;

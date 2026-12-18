@@ -17,16 +17,16 @@ typedef union {
 #define GET_LOW_WORD(i,d) do { ieee_double_shape_type gl_u; gl_u.value = (d); (i) = gl_u.parts.lsw; } while (0)
 #define SET_LOW_WORD(d,v) do { ieee_double_shape_type sl_u; sl_u.value = (d); sl_u.parts.lsw = (v); (d) = sl_u.value; } while (0)
 
-int func_005A2E48(double);
+int newlib__finite(double);
 double func_0059CC60(double,int);
-int *func_005A3130(void);
-#define errno (*func_005A3130())
+int *runtime__readWordFromimpure_ptr(void);
+#define errno (*runtime__readWordFromimpure_ptr())
 #define ERANGE 34
 
 	double func_0059CA20(double value, int exp)
 {
-	if(!func_005A2E48(value)||value==0.0) return value;
+	if(!newlib__finite(value)||value==0.0) return value;
 	value = func_0059CC60(value,exp);
-	if(!func_005A2E48(value)||value==0.0) errno = ERANGE;
+	if(!newlib__finite(value)||value==0.0) errno = ERANGE;
 	return value;
 }

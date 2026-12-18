@@ -1,5 +1,5 @@
-extern "C" void *func_001DC650(void *h);
-extern "C" void func_001DC5F8(void *h, int in_chrg);
+extern "C" void *mNetwork__initHandleFromCast(void *h);
+extern "C" void mNetworkHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MNetwork__get_pipe(Ref *out)
 {
     Handle h;
-    func_001DC650(&h);
+    mNetwork__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_001DC5F8(&h, 2);
+    mNetworkHandle__destroy(&h, 2);
 }

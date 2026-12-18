@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern "C" void func_0024E3D0(void *, void *);
-extern "C" void func_0024E378(void *, int);
-extern "C" void func_00312370(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" u8 *func_00314920(u8 *);
+extern "C" void mUpdateContext__initHandleFromCast(void *, void *);
+extern "C" void mUpdateContextHandle__destroy(void *, int);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *);
 
 struct VEntry { short delta; short index; void (*fn)(void *, u8 *); };
 struct VObj { char pad0[4]; char *vtbl; };
@@ -23,12 +23,12 @@ extern "C" void MUpdateContext__unloadGpb(void *arg0, void *arg1, int arg2, void
     A a;
     B b;
     A *pa = &a;
-    func_0024E3D0(pa, arg1);
+    mUpdateContext__initHandleFromCast(pa, arg1);
     VObj *o = pa->p;
     VEntry *e = (VEntry *)(o->vtbl + 0x1C0);
     char *self = (char *)o + e->delta;
-    func_00312370(&b, arg3);
-    e->fn(self, func_00314920(get(&b)));
-    func_00312318(&b, 2);
-    func_0024E378(pa, 2);
+    hString__initHandleFromCast(&b, arg3);
+    e->fn(self, adhoc__add0x10ToInput_00314920(get(&b)));
+    hStringHandle__destroy(&b, 2);
+    mUpdateContextHandle__destroy(pa, 2);
 }

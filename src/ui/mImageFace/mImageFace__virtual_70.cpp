@@ -4,7 +4,7 @@ struct Face { char pad[0xB4]; int b4; void *b8; Obj *image; char p[12]; float cc
 extern "C" void func_002030A0(void *);
 extern "C" void func_002030C0(void *,void *);
 extern "C" void func_002030E8(void *,void *);
-extern "C" void func_00203118(void *,int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *,int);
 extern "C" float func_00231420(void *);
 extern "C" float func_00231440(void *);
 extern "C" void mColorFace__virtual_70(void *,void *,int);
@@ -12,10 +12,10 @@ extern "C" int func_00286060(void *);
 extern "C" void *func_002861D8(void *,int);
 extern "C" float func_002A3820(void *,int);
 extern "C" float func_002A3860(void *,int);
-extern "C" void func_005769F0(void *);
-extern "C" void func_00576A28(void *);
+extern "C" void libstream__pass1AsArg1_005769F0(void *);
+extern "C" void libstream__pass1AsArg1_00576A28(void *);
 extern "C" char D_00836D58[];
-struct Vec { float v[4]; Vec() { func_002030A0(this); } Vec(void *p) { func_002030C0(this,p); } ~Vec() {func_00203118(this,2);} };
+struct Vec { float v[4]; Vec() { func_002030A0(this); } Vec(void *p) { func_002030C0(this,p); } ~Vec() {ui__destroyAndDeleteIfOwned(this,2);} };
 static inline void *copy_colors(Vec *c, Face *self) {
    void *value=func_002861D8(self,0);
    func_002030E8(c,value);
@@ -53,13 +53,13 @@ extern "C" void mImageFace__virtual_70(Face *self,Obj *ctx,int active) {
   float iw=vf(self->image,0x70),ih=vf(self->image,0x78);
   float sx=func_002A3820(self,vi(self->image,0x48));
   float sy=func_002A3860(self,vi(self->image,0x50));
-  func_005769F0(D_00836D58);
+  libstream__pass1AsArg1_005769F0(D_00836D58);
   P uv[4]; P *puv=uv;
   puv[0].x=self->cc*iw; puv[0].y=self->d0*ih;
   puv[1].x=self->d4*iw*sx; puv[1].y=self->d8*ih;
   puv[2].x=self->e4*iw; puv[2].y=self->e8*ih*sy;
   puv[3].x=self->dc*iw*sx; puv[3].y=self->e0*ih*sy;
-  func_00576A28(D_00836D58);
+  libstream__pass1AsArg1_00576A28(D_00836D58);
   vv(ctx,0x1D0); vv1(ctx,0x1C0,(void *)self->b4); vv(self->image,0x68);
   EDraw *e=(EDraw *)(ctx->vt+0x1B0); e->fn((char *)ctx+e->d,4,pos,puv,colors);
   vv(ctx,0x1C8); vv(ctx,0x1D8);

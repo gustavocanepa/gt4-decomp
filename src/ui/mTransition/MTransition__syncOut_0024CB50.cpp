@@ -22,21 +22,21 @@ struct T {
     int pad[3];
 };
 
-extern "C" void func_0024C860(H *h, void *a);
-extern "C" void func_0024C808(H *h, int in_chrg);
-extern "C" void func_0022AD20(T *t, void *a);
-extern "C" void func_0022ACC8(T *t, int in_chrg);
+extern "C" void mTransition__initHandleFromCast(H *h, void *a);
+extern "C" void mTransitionHandle__destroy(H *h, int in_chrg);
+extern "C" void mRenderContext__initHandleFromCast(T *t, void *a);
+extern "C" void mRenderContextHandle__destroy(T *t, int in_chrg);
 
 extern "C" void MTransition__syncOut(void *self, void *a1, int count, void *arg) {
     if (count > 0) {
         H h;
-        func_0024C860(&h, a1);
+        mTransition__initHandleFromCast(&h, a1);
         T t;
-        func_0022AD20(&t, arg);
+        mRenderContext__initHandleFromCast(&t, arg);
         Target *o = h.p;
         VEntry *e = (VEntry *)(o->vtbl + 0x1A8);
         e->fn((char *)o + e->delta, t.get());
-        func_0022ACC8(&t, 2);
-        func_0024C808(&h, 2);
+        mRenderContextHandle__destroy(&t, 2);
+        mTransitionHandle__destroy(&h, 2);
     }
 }

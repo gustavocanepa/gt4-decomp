@@ -1,5 +1,5 @@
-extern "C" void *func_002E7790(void *h);
-extern "C" void func_002E7738(void *h, int in_chrg);
+extern "C" void *mVirtualFace__initHandleFromCast(void *h);
+extern "C" void mVirtualFaceHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MVirtualFace__get_parameter(Ref *out)
 {
     Handle h;
-    func_002E7790(&h);
+    mVirtualFace__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_002E7738(&h, 2);
+    mVirtualFaceHandle__destroy(&h, 2);
 }

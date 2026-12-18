@@ -10,7 +10,7 @@ int GT4_Motion__MotionSetPlayer__getSkinningBufferSize(Self*);
 void *func_00575E60(int,int);
 void free(void*) throw();
 void func_0042A868(Context*,Model*,void*,unsigned short*);
-void func_0042A8A0(Context*,int);
+void race__destroyAndDeleteIfOwned_0042A8A0(Context*,int);
 float func_0042D430(void*,float);
 float func_0042A4A8(void*,float);
 int func_0042A828(Context*,unsigned short);
@@ -39,7 +39,7 @@ void func_00428828(Self *self,int index,int a,int b,void *buffer,void *render,fl
   ctx.buffer=work;
   int mode;
   if(a>=0) { b=a; mode=1; }
-  else { mode=0; if(b<0) { func_0042A8A0(&ctx,2); return; } }
+  else { mode=0; if(b<0) { race__destroyAndDeleteIfOwned_0042A8A0(&ctx,2); return; } }
   Elem *elem=self->data->elems+index;
   if(mode) time=func_0042D430(elem->loops+b*32,time);
   else time=func_0042A4A8(elem->motions+b*32,time);
@@ -63,7 +63,7 @@ void func_00428828(Self *self,int index,int a,int b,void *buffer,void *render,fl
   }
   ModelSet2__end(self->model);
   if(!buffer) free(work);
-  func_0042A8A0(&ctx,2);
+  race__destroyAndDeleteIfOwned_0042A8A0(&ctx,2);
  }
 }
 }

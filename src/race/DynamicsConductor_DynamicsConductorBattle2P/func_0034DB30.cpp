@@ -104,7 +104,7 @@ void func_003F28B8(Entrant *);
 void func_003F3368(Entrant *);
 void func_003F38D8(Entrant *);
 void func_003F4638(Conductor *);
-void func_003F71C8(Entrant *);
+void race__adjustArg0By0x9A0(Entrant *);
 void func_003F79A0(Entrant *);
 void func_003F7EA8(Entrant *);
 void func_004146E8(char *);
@@ -311,7 +311,7 @@ extern "C" void func_0034DB30(Conductor *self, int solitary) {
             if (self->race->course->xCC8 == 0 && steps == 1)
                 func_0035F658(self);
             for (i = first; i < total; i++)
-                func_003F71C8(func_0034C190(self, i));
+                race__adjustArg0By0x9A0(func_0034C190(self, i));
             for (i = first; i < total; i++) {
                 Entrant *car = func_0034C190(self, i);
                 if (car->state->type == 3)

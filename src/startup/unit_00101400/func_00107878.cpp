@@ -8,7 +8,7 @@ extern s32 D_006186E0, D_006186DC, D_006186E4;
 extern "C" void func_00105510(void *, s32);
 extern "C" void func_00105608(char *);
 extern "C" void func_00107368(void *);
-extern "C" void func_00107AD8(int);
+extern "C" void startup__writeWordAtGlobal0x6186E0(int);
 extern "C" void pglExecute(s32);
 extern "C" void func_004A1C98(void);
 extern "C" void pglFinish(void);
@@ -32,7 +32,7 @@ extern "C" s32 func_00107878(s32 arg0) {
     }
     char *b = (char *)&D_006184D0;
     func_00107368(b);
-    func_00107AD8(*(s32 *)(b + 0x28) > 0);
+    startup__writeWordAtGlobal0x6186E0(*(s32 *)(b + 0x28) > 0);
     char *v1 = b + 0x3C;
     s32 t = 1 - *(s32 *)(v1 + 0x78);
     *(s32 *)(v1 + 0x78) = t;

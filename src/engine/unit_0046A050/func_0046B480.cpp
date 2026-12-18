@@ -1,7 +1,7 @@
 struct E { unsigned char flag; char pad1[3]; float a; float b; float c; short sh; char pad12[2]; float f; float rad; char pad1c[8]; float ang; };
 struct O { int a; int cnt; int b, c; };
 struct S { int first; };
-extern "C" float func_0046A0B0(struct S *s);
+extern "C" float engine__forwardWordAt0x0ToRaceCourse_getCourseLength(struct S *s);
 extern "C" void func_00469F08(struct O *o, struct S *s, int n);
 extern "C" struct E *func_00469FC8(struct O *o, int i);
 extern "C" int func_0046B310(struct O *o, int start, float t, int *outA, int *outB);
@@ -17,7 +17,7 @@ extern "C" int func_0046B480(struct S *s, int key, int start, float *ox, float *
     struct E *e0, *e1;
     float a, b, c, d;
 
-    f = func_0046A0B0(s);
+    f = engine__forwardWordAt0x0ToRaceCourse_getCourseLength(s);
     frac = 0.0f;
     i0 = 0;
     i1 = 0;

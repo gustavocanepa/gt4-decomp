@@ -1,5 +1,5 @@
 extern "C" void *func_001CBFE0(void *);
-extern "C" void func_001CC060(void *, int);
+extern "C" void media__resetVptrAndDeleteIfOwned_001CC060(void *, int);
 extern "C" int func_001CC528(void *, void *);
 extern "C" int func_001CFFF8(void *, void *, void *, int);
 extern "C" void free(int);
@@ -25,7 +25,7 @@ struct Args { int a, b; };
     o.vptr = v1; \
     if (o.f54 != 0) free(o.f54); \
     o.vptr = v2; \
-    func_001CC060(&o, 0); \
+    media__resetVptrAndDeleteIfOwned_001CC060(&o, 0); \
 } while (0)
 
 extern "C" int func_001D1598(void *arg0, void *arg1, int arg2) {

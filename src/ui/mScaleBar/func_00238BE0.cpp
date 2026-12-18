@@ -18,8 +18,8 @@ struct S00659988 {
 
 extern char D_00698BB8[];
 extern "C" void func_0023FB80(void *);
-extern "C" void func_0023F8C8(s32, void *);
-extern "C" void func_0023DDF0(void *, s32);
+extern "C" void ui__forwardSecondArgument(s32, void *);
+extern "C" void mSoundHandle__destroy(void *, s32);
 extern "C" void func_002306D0(void *, s32);
 extern "C" void func_00231F60(void *, s32);
 
@@ -37,8 +37,8 @@ struct func_00238BE0_arg0 {
 extern "C" void func_00238BE0(s32 *arg0, void *arg1) {
     s32 buf0[4];
     func_0023FB80(buf0);
-    func_0023F8C8(buf0[0], &D_00698BB8);
-    func_0023DDF0(buf0, 0x2);
+    ui__forwardSecondArgument(buf0[0], &D_00698BB8);
+    mSoundHandle__destroy(buf0, 0x2);
     ((struct func_00238BE0_arg0 *)arg0)->unk100 = 0x1;
     ((struct func_00238BE0_arg0 *)arg0)->unk104 = 0;
     func_002306D0(arg1, 0);

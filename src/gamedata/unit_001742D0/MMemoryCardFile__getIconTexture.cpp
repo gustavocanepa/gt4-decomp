@@ -14,15 +14,15 @@ struct Tex { u32 magic; Tex *self; u32 a,b; u16 c,w,d,e; void *gs,*img; u32 f,g,
 struct Image { u16 *data; u16 a; unsigned char b,c; u16 w,h; };
 extern Rep D_00659FA8;
 extern char D_00690D18[];
-extern "C" void *func_00174148(void *) throw();
-extern "C" void func_001740F0(void *, int) throw();
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void *mMemoryCardFile__initHandleFromCast(void *) throw();
+extern "C" void mMemoryCardFileHandle__destroy(void *, int) throw();
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" Type *func_005C11A8();
+extern "C" Type *typeInfo__Char();
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *,u32,u32,const char *,u32);
 extern "C" Str *func_005CB368(Str *,u32,u32,u32,char);
@@ -34,7 +34,7 @@ static inline void init(Str *s) {
 }
 static inline void release(Str *s) {
  Rep *q=(Rep *)(s->p-16);
- if(--q->ref==0) { s32 cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); }
+ if(--q->ref==0) { s32 cap=q->cap+16; adhoc__deallocateAligned(q,cap,4,typeInfo__Char()->name); }
 }
 static inline void assign(s32 *dst,Handle *h) {
  if(dst!=&h->v) { s32 nv=h->v; if(nv) RefCounter__retain(nv); s32 ov=*dst; if(ov) RefCounter__release(ov); *dst=nv; }
@@ -47,7 +47,7 @@ static inline char *data(Str *s) {
 }
 extern "C" void MMemoryCardFile__getIconTexture(s32 *arg0) {
  Obj h0; Str s1; Handle tmp; Str s2;
- func_00174148(&h0);
+ mMemoryCardFile__initHandleFromCast(&h0);
  Inner *in=((Outer *)h0.p)->in;
  Vt *e=(Vt *)((char *)in->tab+0x58);
  u16 *src=((u16 *(*)(void *))e->fn)((char *)in+e->delta);
@@ -68,12 +68,12 @@ extern "C" void MMemoryCardFile__getIconTexture(s32 *arg0) {
   u32 i=0;
   do { u16 val=*cur++; i++; *out++=val|0x8000; } while(i<0x1000);
   Handle *ph=&tmp;
-  func_00314B20(ph,ps); assign(arg0,ph); func_00312318(ph,2); release(ps);
+  hString__allocateHandle(ph,ps); assign(arg0,ph); hStringHandle__destroy(ph,2); release(ps);
  } else {
   const char *lit=D_00690D18; Str *ps=&s2;
   init(ps); func_005C2630(ps,0,-1,lit,func_0057F260(lit));
   Handle *ph=(Handle *)&s1;
-  func_00314B20(ph,ps); assign(arg0,ph); func_00312318(ph,2); release(ps);
+  hString__allocateHandle(ph,ps); assign(arg0,ph); hStringHandle__destroy(ph,2); release(ps);
  }
- func_001740F0(&h0,2);
+ mMemoryCardFileHandle__destroy(&h0,2);
 }

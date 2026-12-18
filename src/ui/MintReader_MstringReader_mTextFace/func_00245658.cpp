@@ -14,8 +14,8 @@ extern "C" int func_0048F790(void *, char *, int, const char *, float);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" char *func_005C2560(Rep *);
 extern "C" Str *func_005C2630(Str *, unsigned int, unsigned int, const char *, unsigned int);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 static inline const char *c_str(Str *s) {
     Rep *r = (Rep *)s->p - 1;
     int n = r->len;
@@ -27,7 +27,7 @@ static inline void release(Str *s) {
     Rep *r = (Rep *)s->p - 1;
     if (--r->ref == 0) {
         int size = r->cap + 16;
-        func_00326798(r, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(r, size, 4, typeInfo__Char()->name);
     }
 }
 extern "C" int func_00245658(Obj *o) {

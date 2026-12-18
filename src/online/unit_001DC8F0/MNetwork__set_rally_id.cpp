@@ -7,14 +7,14 @@ static inline s32 vcall_1E(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_001DC650(void *arg0, void *arg1);
-extern "C" void func_001DC5F8(void *arg0, s32 arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, s32 arg1);
 
 extern "C" void MNetwork__set_rally_id(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
     s32 v_s1;
-    func_001DC650(buf0, arg1);
+    mNetwork__initHandleFromCast(buf0, arg1);
     v_s1 = buf0[0];
     *(s32 *)((char *)v_s1 + 0x1F4) = vcall_1E((char *)(*(s32 *)(char *)arg3));
-    func_001DC5F8(buf0, 0x2);
+    mNetworkHandle__destroy(buf0, 0x2);
 }

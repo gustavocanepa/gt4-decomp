@@ -9,13 +9,13 @@ extern "C" void func_00453488(void *,void *);
 extern "C" void func_00454410(void *);
 extern "C" void func_004AFD50(void *);
 extern "C" void free(void *) throw();
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005ADF20(s32);
 extern "C" void func_00155C90(char *self, Arg *arg) {
     char *lock = self + 0xEC;
     void *old = 0;
-    func_00576788(lock);
+    acquireLock(lock);
     *(s32 *)(self + 0x150) = 0;
     Sub *sub = arg->f4C;
     if (arg->f84 == 0) {
@@ -33,7 +33,7 @@ extern "C" void func_00155C90(char *self, Arg *arg) {
     } else {
         func_004AFD50(sub);
     }
-    func_005767C0(lock);
+    releaseLock(lock);
     if (old) {
         if (*(s32 *)(self + 0x160) == 0) func_00154C18(self + 0x1B4);
         free(old);

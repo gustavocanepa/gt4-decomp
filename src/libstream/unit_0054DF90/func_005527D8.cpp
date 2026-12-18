@@ -5,7 +5,7 @@ extern "C" void *func_005A48D8(void *, int, unsigned);
 extern "C" void *exception__structor_0(int);
 extern "C" void rbuf__structor_0(void *, int);
 extern "C" void func_005547E8(void *);
-extern "C" void func_00552AC8(void *, int, int);
+extern "C" void libstream__writeWordPairAt0x10CAnd0x108(void *, int, int);
 extern "C" void func_00552AD8(int);
 extern "C" void func_00565A78(void *);
 extern "C" void func_00565798(void *, int);
@@ -22,7 +22,7 @@ extern "C" void func_005527D8(S *self) {
     rbuf__structor_0(p, 0x80);
     *buffer = p;
     func_005547E8(p);
-    func_00552AC8(self, 0x14, 5);
+    libstream__writeWordPairAt0x10CAnd0x108(self, 0x14, 5);
     self->state = 0;
     func_00552AD8(2);
     func_00565A78(self);

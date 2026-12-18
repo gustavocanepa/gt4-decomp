@@ -2,7 +2,7 @@ typedef void (*Fn)(void);
 struct Table { Fn f[31]; };
 extern Table D_00867F78;
 extern Table *D_0064B4BC;
-extern "C" void func_00528B98(void);
+extern "C" void network__addressOfGlobal0x64B460(void);
 extern "C" void func_00528BA8(void);
 extern "C" void func_00528E38(void);
 extern "C" void func_00528F38(void);
@@ -64,5 +64,5 @@ extern "C" void func_00528998(void) {
     p->f[28] = func_0052D200;
     p->f[29] = func_0052D2F8;
     p->f[30] = func_0052D390;
-    p->f[0] = func_00528B98;
+    p->f[0] = network__addressOfGlobal0x64B460;
 }

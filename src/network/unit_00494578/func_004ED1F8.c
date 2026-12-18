@@ -2,10 +2,10 @@
 int func_005B68D0(const char *);
 void func_00577340(void *, const char *, int, void *, void *);
 int func_00577198(void *);
-int func_00577878(void *, void *, int, int);
-void func_005778F8(void *, void *);
+int libstream__writeWordTripleAt0x8_0x0_0x4(void *, void *, int, int);
+void libstream__initWordAt0x0AndPointerAt0x4(void *, void *);
 void func_00577948(void *);
-void func_00577910(void *, int);
+void libstream__resetVptrAndDeleteIfOwned_00577910(void *, int);
 void func_00578148(void *, int);
 
 extern char D_006C0238[];   /* "PDI_NETCNF" */
@@ -33,13 +33,13 @@ void func_004ED1F8(Netcnf *n) {
             D_00645434 = 1;
         }
         if (!D_00645438) {
-            func_00577878(D_008511E0, D_00851190, D_006182B4, D_006182B8);
-            func_00577878(D_008511E0 + 0xC, 0, 0, 0);
+            libstream__writeWordTripleAt0x8_0x0_0x4(D_008511E0, D_00851190, D_006182B4, D_006182B8);
+            libstream__writeWordTripleAt0x8_0x0_0x4(D_008511E0 + 0xC, 0, 0, 0);
             D_00645438 = 1;
         }
-        func_005778F8(loader, D_008511E0);
+        libstream__initWordAt0x0AndPointerAt0x4(loader, D_008511E0);
         func_00577948(loader);
-        func_00577910(loader, 2);
+        libstream__resetVptrAndDeleteIfOwned_00577910(loader, 2);
     }
     func_00578148(n, 0x504E4346);
     n->opened = 1;

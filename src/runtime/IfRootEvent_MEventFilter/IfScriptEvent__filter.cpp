@@ -2,8 +2,8 @@
 
 struct RefCounter;
 
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -14,7 +14,7 @@ struct VEntryB { s16 delta; s16 index; s32 (*fn)(void *); };
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
@@ -52,16 +52,16 @@ extern "C" s32 IfScriptEvent__filter(ObjH *self, Value *arg1) {
         }
 
         pr = ret;
-        func_0030BB18(pr);
+        RefHandle__initEmpty_0030BB18(pr);
         vcall20(self->handler, pr, 1, args);
         r = vcall58((char *)pr[0]) != 0;
-        func_00309378(pr, 2);
+        RefHandle__destroy_00309378(pr, 2);
 
         {
             Value *q = args + 1;
             while (args != q) {
                 --q;
-                func_00309378(q, 2);
+                RefHandle__destroy_00309378(q, 2);
             }
         }
     }

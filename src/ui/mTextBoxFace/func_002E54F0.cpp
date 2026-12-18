@@ -13,18 +13,18 @@ struct O {
     int i3AC; int i3B0; int i3B4; int i3B8; int i3BC; int i3C0; int i3C4;
 };
 extern Rep D_00659FA8;
-extern "C" s32 func_00265E40();
-extern "C" void func_00265E50(void *, s32);
+extern "C" s32 ui__testBit14At0x98();
+extern "C" void ui__setBit14At0x98(void *, s32);
 extern "C" void func_00265FB8(void *, int);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 static inline void str_release(char *p) {
     Rep *q = (Rep *)(p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 static inline char *str_copy(Rep *r) {
@@ -43,8 +43,8 @@ extern "C" void func_002E54F0(O *o)
     char *sp0;
     char **p = &o->strs[0];
     int n = 0x7F;
-    s32 s7 = func_00265E40();
-    func_00265E50(o, 0);
+    s32 s7 = ui__testBit14At0x98();
+    ui__setBit14At0x98(o, 0);
     char *v = (char *)o + 0xC0;
     o->i124 = 0;
     o->i128 = 0;
@@ -75,5 +75,5 @@ extern "C" void func_002E54F0(O *o)
         n--;
         p++;
     } while (n >= 0);
-    func_00265E50(o, s7);
+    ui__setBit14At0x98(o, s7);
 }

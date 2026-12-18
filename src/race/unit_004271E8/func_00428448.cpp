@@ -7,7 +7,7 @@ extern "C" f32 func_0042A4A8(void *a0, s32 a1, s32 a2);
 extern "C" void func_0042CEA8(void *a0, s32 a1);
 extern "C" void func_0042C300(void *a0, s32 a1, void *a2, f32 f12);
 extern "C" void func_0042C348(void *a0, s32 a1, void *a2, f32 f12, f32 f13);
-extern "C" void func_0042CF10(void *a0, s32 a1);
+extern "C" void race__destroyAndDeleteIfOwned_0042CF10(void *a0, s32 a1);
 
 extern "C" void func_00428448(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 *out, f32 u12, f32 f13) {
     struct Buf sp;
@@ -41,6 +41,6 @@ extern "C" void func_00428448(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
         } else {
             func_0042C348(s0, s1, &sp, r, f13);
         }
-        func_0042CF10(&sp, 2);
+        race__destroyAndDeleteIfOwned_0042CF10(&sp, 2);
     }
 }

@@ -12,10 +12,10 @@ struct ObjA { char pad0[4]; char *vtbl; };
 
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 hArray__size(void *) throw();
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void func_005CE388(Str *dst, s32 a, s32 b, Str *src, s32 c, s32 d);
 
 extern "C" void *func_002EFD10(void *arg0, ObjA *arg1, Str *arg2) {
@@ -51,17 +51,17 @@ extern "C" void *func_002EFD10(void *arg0, ObjA *arg1, Str *arg2) {
                 Rep *q = (Rep *)pt->p - 1;
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
         } while (i < n);
     }
-    func_00314B20(arg0, &s);
+    hString__allocateHandle(arg0, &s);
     {
         Rep *q = (Rep *)s.p - 1;
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     return arg0;

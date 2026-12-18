@@ -10,16 +10,16 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" s32 func_0017FB28(struct Buf00109C40 *arg0);
+extern "C" s32 mOption__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_00436640(s32 arg0);
-extern "C" void func_0017FAD0(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mOptionHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MOption__applyRaceDisplayMode(void) {
     struct Buf00109C40 buf;
     struct Inner *p;
 
-    func_0017FB28(&buf);
+    mOption__initHandleFromCast(&buf);
     p = buf.ptr;
     func_00436640(p->unk10);
-    func_0017FAD0(&buf, 2);
+    mOptionHandle__destroy(&buf, 2);
 }

@@ -5,8 +5,8 @@ struct Obj {
     s32 h;
 };
 
-extern "C" void func_0024C7D8(void *arg0, s32 *arg1);
-extern "C" void func_0024C808(void *arg0, int arg1);
+extern "C" void mTransitionHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void mTransitionHandle__destroy(void *arg0, int arg1);
 extern "C" void func_0022F6A0(Obj *self);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -19,7 +19,7 @@ extern "C" void func_0022FB60(Obj *self) {
     s32 oldVal;
     func_0022F6A0(self);
     zero = 0;
-    func_0024C7D8(buf, &zero);
+    mTransitionHandle__initRetained(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -32,5 +32,5 @@ extern "C" void func_0022FB60(Obj *self) {
         }
         *dst = newVal;
     }
-    func_0024C808(buf, 2);
+    mTransitionHandle__destroy(buf, 2);
 }

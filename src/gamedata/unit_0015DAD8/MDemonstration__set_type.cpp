@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0015D898(void *);
-extern "C" void func_00312370(void *, void *);
+extern "C" void mDemonstration__initHandleFromCast(void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" s32 func_00314AD8(s32);
 extern "C" void func_00434690(s32, s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_0015D840(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mDemonstrationHandle__destroy(void *, s32);
 
 extern "C" void MDemonstration__set_type(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -29,12 +29,12 @@ extern "C" void MDemonstration__set_type(s32 *arg0, void *arg1, s32 arg2, char *
     s32 *p_s0;
     s32 v_s1;
     if (arg2 > 0) {
-        func_0015D898(buf0);
+        mDemonstration__initHandleFromCast(buf0);
         p_s0 = buf1;
-        func_00312370(p_s0, arg3);
+        hString__initHandleFromCast(p_s0, arg3);
         v_s1 = *(s32 *)((char *)buf0[0] + 0x10);
         func_00434690(v_s1, func_00314AD8(*p_s0));
-        func_00312318(p_s0, 0x2);
-        func_0015D840(buf0, 0x2);
+        hStringHandle__destroy(p_s0, 0x2);
+        mDemonstrationHandle__destroy(buf0, 0x2);
     }
 }

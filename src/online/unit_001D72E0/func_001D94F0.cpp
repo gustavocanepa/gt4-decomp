@@ -8,8 +8,8 @@ extern char D_006957A8[], D_006958C8[], D_006958D8[], D_006958E8[];
 extern "C" void func_001D93A8();
 extern "C" char *func_001D9700(const char *,const char *,const char *,char *) throw();
 extern "C" int hArray__size(void *);
-extern "C" void func_00312318(void *,int);
-extern "C" void func_00312370(void *,void *);
+extern "C" void hStringHandle__destroy(void *,int);
+extern "C" void hString__initHandleFromCast(void *,void *);
 extern "C" char *func_00314AD8(void *);
 extern "C" void func_004E7600(void *,const char *,const char *);
 extern "C" void func_004E7E50(void *,const char *,const char *);
@@ -55,13 +55,13 @@ extern "C" int func_001D94F0(char *self,Str *url,Array **array) {
     int count=hArray__size(*array);
     for(int i=0;i<count;i+=2) {
         int *ph1=h1;
-        func_00312370(h0,get(*array,i));
-        func_00312370(ph1,get(*array,i+1));
+        hString__initHandleFromCast(h0,get(*array,i));
+        hString__initHandleFromCast(ph1,get(*array,i+1));
         const char *x=func_00314AD8((void *)h0[0]);
         const char *y=func_00314AD8((void *)ph1[0]);
         func_004E7E50(http,x,y);
-        func_00312318(ph1,2);
-        func_00312318(h0,2);
+        hStringHandle__destroy(ph1,2);
+        hStringHandle__destroy(h0,2);
     }
     int result=func_004EA1B0(http);
     if(result) {

@@ -11,8 +11,8 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_001240D8(void *arg0, int arg1);
-extern "C" void func_00124130(void *arg0, s32 arg1);
+extern "C" void mQuickWorkHandle__destroy(void *arg0, int arg1);
+extern "C" void mQuickWork__initHandleFromCast(void *arg0, s32 arg1);
 extern "C" s32 func_00127BD8(s32 arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
@@ -26,7 +26,7 @@ extern "C" void MQuickWork__getWeight(s32 *arg0, s32 arg1, s32 n, Obj **args) {
     s32 newVal;
     s32 oldVal;
     s32 v;
-    func_00124130(tmp, arg1);
+    mQuickWork__initHandleFromCast(tmp, arg1);
     v = 0;
     if (n > 0) {
         Obj *o = *args;
@@ -48,5 +48,5 @@ extern "C" void MQuickWork__getWeight(s32 *arg0, s32 arg1, s32 n, Obj **args) {
         *arg0 = newVal;
     }
     HInt__dtor(pb, 2);
-    func_001240D8(tmp, 2);
+    mQuickWorkHandle__destroy(tmp, 2);
 }

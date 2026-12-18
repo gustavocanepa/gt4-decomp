@@ -32,13 +32,13 @@ struct VEntry {
 
 extern char D_00698F10[];
 
-extern "C" void func_002403C8(void *arg0, int arg1);
-extern "C" void func_00240420(void *arg0, void *arg1);
+extern "C" void mStorageHandle__destroy(void *arg0, int arg1);
+extern "C" void mStorage__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -63,11 +63,11 @@ extern "C" void MStorage__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 oldVal;
 
     if (arg2 >= 0x2) {
-        func_00240420(buf0, arg1);
+        mStorage__initHandleFromCast(buf0, arg1);
         p_s6 = buf1;
-        func_00312370(p_s6, arg3);
+        hString__initHandleFromCast(p_s6, arg3);
         p_s5 = buf2;
-        func_00312370(p_s5, (char *)arg3 + 0x4);
+        hString__initHandleFromCast(p_s5, (char *)arg3 + 0x4);
         {
             char *obj;
             VEntry *e;
@@ -77,12 +77,12 @@ extern "C" void MStorage__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             s32 len;
             s32 t1;
 
-            k = (Str *)func_00314920((u8 *)p_s5[0]);
+            k = (Str *)adhoc__add0x10ToInput_00314920((u8 *)p_s5[0]);
             len = ((Rep *)k->p)[-1].len;
             obj = (char *)buf0[0];
             e = (VEntry *)(((Obj *)obj)->vt + 0x1C8);
             self = obj + e->delta;
-            r = (Str *)func_00314920((u8 *)p_s6[0]);
+            r = (Str *)adhoc__add0x10ToInput_00314920((u8 *)p_s6[0]);
             t1 = e->fn(self, c_str(r), c_str(k), len);
             if (t1 >= 0) {
                 p_s1 = buf3;
@@ -116,8 +116,8 @@ extern "C" void MStorage__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
                 HInt__dtor(p_s1, 0x2);
             }
         }
-        func_00312318(p_s5, 0x2);
-        func_00312318(p_s6, 0x2);
-        func_002403C8(buf0, 0x2);
+        hStringHandle__destroy(p_s5, 0x2);
+        hStringHandle__destroy(p_s6, 0x2);
+        mStorageHandle__destroy(buf0, 0x2);
     }
 }

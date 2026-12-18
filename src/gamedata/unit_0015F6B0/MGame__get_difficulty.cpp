@@ -14,12 +14,12 @@ extern char D_006901F0[];
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_0015F388(void *, int) throw();
-extern "C" int func_0015F3E0(void *) throw();
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mGameHandle__destroy(void *, int) throw();
+extern "C" int mGame__initHandleFromCast(void *) throw();
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" const char *func_00430270(s32);
@@ -29,7 +29,7 @@ extern "C" void MGame__get_difficulty(s32 *out, s32 unused, s32 argCount, Obj **
     H h;
     Str2 argText;
     if (argCount > 0) {
-        func_0015F3E0(&h);
+        mGame__initHandleFromCast(&h);
         Obj *o = *args;
         Str *textPtr = (Str *)&argText;
         char *t = h.p->f10 + 4;
@@ -48,16 +48,16 @@ extern "C" void MGame__get_difficulty(s32 *out, s32 unused, s32 argCount, Obj **
             Rep *q = (Rep *)textPtr->p - 1;
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_0015F388(&h, 2);
+        mGameHandle__destroy(&h, 2);
     } else {
         Str resultText;
         H recordCopy;
         Str *textPtr = &resultText;
         H *recordPtr = &recordCopy;
-        func_0015F3E0(recordPtr);
+        mGame__initHandleFromCast(recordPtr);
         const char *name = func_00430270(*(s32 *)(recordPtr->p->f10 + 0xCC));
         Rep *r = &D_00659FA8;
         char *d;
@@ -69,21 +69,21 @@ extern "C" void MGame__get_difficulty(s32 *out, s32 unused, s32 argCount, Obj **
         }
         textPtr->p = d;
         func_005C2630(textPtr, 0, -1, name, func_0057F260(name));
-        func_00314B20(&h, textPtr);
+        hString__allocateHandle(&h, textPtr);
         if (out != (s32 *)&h) {
             s32 nv = (s32)h.p;
             if (nv) RefCounter__retain(nv);
             if (*out) RefCounter__release(*out);
             *out = nv;
         }
-        func_00312318(&h, 2);
+        hStringHandle__destroy(&h, 2);
         {
             Rep *q = (Rep *)textPtr->p - 1;
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_0015F388(recordPtr, 2);
+        mGameHandle__destroy(recordPtr, 2);
     }
 }

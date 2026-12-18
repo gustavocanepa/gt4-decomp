@@ -16,9 +16,9 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_002CC8C8(void *arg0, int arg1);
-extern "C" void func_002CC920(void *arg0, void *arg1);
-extern "C" void func_002CDA98(void *arg0, s32 arg1);
+extern "C" void mRotateActorHandle__destroy(void *arg0, int arg1);
+extern "C" void mRotateActor__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void ui__writeWordAt0x30(void *arg0, s32 arg1);
 
 struct A {
     void *p;
@@ -31,7 +31,7 @@ extern "C" void MRotateActor__set_cw(void *arg0, void *arg1, s32 arg2, void **ar
     if (arg2 > 0) {
         v = vcall_58((char *)*arg3) != 0;
     }
-    func_002CC920(&a, arg1);
-    func_002CDA98(a.p, v);
-    func_002CC8C8(&a, 2);
+    mRotateActor__initHandleFromCast(&a, arg1);
+    ui__writeWordAt0x30(a.p, v);
+    mRotateActorHandle__destroy(&a, 2);
 }

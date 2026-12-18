@@ -7,9 +7,9 @@ struct Obj_001C5220 {
     s32 unk278;
 };
 
-extern "C" s64 func_0058C320(s32 arg0);
+extern "C" s64 libstream__returnZero_0058C320(s32 arg0);
 
 extern "C" void func_001C5220(Obj_001C5220 *arg0) {
-    func_0058C320(arg0->unk10);
+    libstream__returnZero_0058C320(arg0->unk10);
     arg0->unk278 = 0;
 }

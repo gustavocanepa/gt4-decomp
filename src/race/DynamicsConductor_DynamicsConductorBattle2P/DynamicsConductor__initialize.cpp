@@ -135,7 +135,7 @@ void func_00343AB8(Entrant *, Conductor *, Owner *, CarData *) throw();
 void func_00343ED0(Entrant *) throw();
 void func_00344040(Entrant *) throw();
 ADPSource *GetADPsource(Conductor *, int, unsigned int);
-void func_00414658(char *, Conductor *);
+void race__writeWordAt0x0_00414658(char *, Conductor *);
 void func_0046B0A8(char *, Course *);
 int func_0046B9F0(char *);
 void func_00360348(Conductor *);
@@ -146,9 +146,9 @@ I128 func_003952C0(Course *, int);
 f32 func_00395228(Course *, int);
 int func_00363B10(Entrant *, char *, int, f32, f32, f32, f32, int, int, int, int, int, int, int, char *);
 void func_003F2560(Entrant *);
-int func_004462A0(char *);
+int database__readD_006235A8RowByteAt0x22(char *);
 void func_00385410(char *, char *);
-void func_0035DCF0(Entrant *);
+void race__clearWordPairAt0x7B0And0x6D4(Entrant *);
 void func_003F1E60(Conductor *);
 void func_003F71A0(Entrant *, int);
 }
@@ -196,7 +196,7 @@ extern "C" void DynamicsConductor__initialize(Conductor *self, int mode) {
     self->xCBE4 = 0;
     self->xCBE3 = 0;
     self->xCBF4 = 0;
-    func_00414658(self->grid, self);
+    race__writeWordAt0x0_00414658(self->grid, self);
     func_0046B0A8(self->xDA50, self->course);
     func_0046B9F0(self->xDA50);
     func_00360348(self);
@@ -254,13 +254,13 @@ extern "C" void DynamicsConductor__initialize(Conductor *self, int mode) {
         {
             CarState *st = car->state;
             st->x10D1 = 0;
-            if (func_004462A0(spec))
+            if (database__readD_006235A8RowByteAt0x22(spec))
                 st->x10D1 = 1;
             else if (st->type == 2)
                 st->x10D1 = 1;
         }
         func_00385410(spec, car->x9A0);
-        func_0035DCF0(car);
+        race__clearWordPairAt0x7B0And0x6D4(car);
         func_00343ED0(car);
         func_00344040(car);
     }

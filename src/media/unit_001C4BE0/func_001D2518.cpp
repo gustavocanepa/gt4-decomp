@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern "C" void func_001D26A8(void *);
-extern "C" void func_00578AF0(s32);
+extern "C" void libstream__passZeroAsArg1_00578AF0(s32);
 extern "C" void func_00574DA8(void *, s32);
 extern "C" void func_005C1628(void *);
 
@@ -14,7 +14,7 @@ static inline void vcall_3(char *o, s32 a1) {
 extern "C" void func_001D2518(void *arg0, s32 arg1) {
     if (*(s32 *)((char *)arg0 + 0x6E0) != 0) {
         func_001D26A8(arg0);
-        func_00578AF0(*(s32 *)((char *)arg0 + 0x6E0));
+        libstream__passZeroAsArg1_00578AF0(*(s32 *)((char *)arg0 + 0x6E0));
     }
     if ((char *)arg0 != (char *)-0x34) {
         char *p0 = (char *)arg0 + 0x674;

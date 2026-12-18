@@ -4,7 +4,7 @@
 #define MINS(d, a, b) __asm__("min.s %0, %1, %2" : "=f"(d) : "f"(a), "f"(b))
 static inline float minf(float a, float b) { float r; MINS(r, a, b); return r; }
 static inline float maxf(float a, float b) { float r; MAXS(r, a, b); return r; }
-extern "C" int func_004AA558(int);
+extern "C" int network__passZeroAsArg1ToPglTaggedAllocate(int);
 extern "C" void func_004A8CB8(int, float, float, float, float, float, float);
 extern "C" void func_004A8F78(int);
 extern "C" void func_004A81A8(int, int, int, int, int, int, long, int, int, int);
@@ -13,7 +13,7 @@ struct Buf { unsigned short fbp; unsigned char psm; unsigned char pad; int w; in
 struct Spr { char p0[0x170]; unsigned short a; unsigned char b; char p173[0x1C0 - 0x173]; long c; char p1c8[0x260 - 0x1C8]; Buf buf; };
 extern "C" int pgluGammaCorrection(float a, float b, float c, float d, float e, float x, float f)
 {
-    int buf = func_004AA558(0x1000);
+    int buf = network__passZeroAsArg1ToPglTaggedAllocate(0x1000);
     int p = buf + 0x800;
     int q = buf + 0x900;
     func_004A8CB8(p, a, b, c, d, e, f);

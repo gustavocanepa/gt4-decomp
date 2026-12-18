@@ -7,7 +7,7 @@ struct Obj {
     s32 error;
 };
 
-extern "C" bool func_0057CE78(Obj *, s32);
+extern "C" bool libstream__return1_0057CE78(Obj *, s32);
 
 extern "C" bool func_0057CE80(Obj *o) {
     if (o->error != 0)
@@ -15,5 +15,5 @@ extern "C" bool func_0057CE80(Obj *o) {
     s32 n = o->count;
     if (o->pos >= n)
         return true;
-    return !func_0057CE78(o, n - 1);
+    return !libstream__return1_0057CE78(o, n - 1);
 }

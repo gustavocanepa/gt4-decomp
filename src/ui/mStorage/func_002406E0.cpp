@@ -12,9 +12,9 @@ struct VObj {
 };
 
 extern "C" void *func_002405A8(s32 *arg0, void *arg1);
-extern "C" void func_002403B0(void *arg0, s32 *arg1);
-extern "C" void func_002403C8(void *arg0, int arg1);
-extern "C" void func_00240398(void *arg0, s32 *arg1);
+extern "C" void mStorageHandle__copyRetained(void *arg0, s32 *arg1);
+extern "C" void mStorageHandle__destroy(void *arg0, int arg1);
+extern "C" void mStorageHandle__initRetained(void *arg0, s32 *arg1);
 
 extern "C" void *func_002406E0(void *arg0) {
     s32 sp[8];
@@ -26,13 +26,13 @@ extern "C" void *func_002406E0(void *arg0) {
         VEntry *e = (VEntry *)(o->vtbl + 0x198);
         s32 r = e->fn((char *)o + e->delta);
         if (r != 0) {
-            func_002403B0(arg0, sp);
-            func_002403C8(sp, 2);
+            mStorageHandle__copyRetained(arg0, sp);
+            mStorageHandle__destroy(sp, 2);
             return arg0;
         }
-        func_002403C8(sp, 2);
+        mStorageHandle__destroy(sp, 2);
     } while (i < 3);
     sp[4] = 0;
-    func_00240398(arg0, &sp[4]);
+    mStorageHandle__initRetained(arg0, &sp[4]);
     return arg0;
 }

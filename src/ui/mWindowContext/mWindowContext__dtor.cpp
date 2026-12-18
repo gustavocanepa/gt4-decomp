@@ -8,7 +8,7 @@ typedef int s32;
 extern void *mWindowContext__vtable;
 extern "C" void func_005DECE0(void *, void *);
 extern "C" void *func_005DF780(void);
-extern "C" void func_00326798(void *, s32, s32, const void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const void *);
 extern "C" void hObject__dtor(void *, s32);
 static inline void member_0(char *tree) {
     if (*(void **)(tree + 0x8) != 0) {
@@ -20,7 +20,7 @@ static inline void member_0(char *tree) {
     }
     void *headerNode = *(void **)(tree + 0x4);
     void *allocName = func_005DF780();
-    func_00326798(headerNode, 0x18, 0x4, *(void **)(allocName));
+    adhoc__deallocateAligned(headerNode, 0x18, 0x4, *(void **)(allocName));
 }
 
 extern "C" void mWindowContext__dtor(void *self, s32 flags) {
@@ -28,6 +28,6 @@ extern "C" void mWindowContext__dtor(void *self, s32 flags) {
     member_0((char *)self + 0x20);
     hObject__dtor(self, 0x0);
     if ((flags & 0x1) != 0) {
-        return func_00326798(self, 0x34, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x34, 0x4, "RefCounter");
     }
 }

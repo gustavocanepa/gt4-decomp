@@ -6,7 +6,7 @@ extern void *mMoviePS2__vtable;
 extern "C" void func_001FE510(void *);
 extern "C" void func_001FD5E8(void *);
 extern "C" void mMovie__dtor(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 extern "C" void mMoviePS2__dtor(struct mMoviePS2 *self, s32 deleteFlags) {
     self->unk4_pvoid = &mMoviePS2__vtable;
@@ -14,6 +14,6 @@ extern "C" void mMoviePS2__dtor(struct mMoviePS2 *self, s32 deleteFlags) {
     func_001FD5E8(&D_00618E40);
     mMovie__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0x14, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x14, 0x4, "RefCounter");
     }
 }

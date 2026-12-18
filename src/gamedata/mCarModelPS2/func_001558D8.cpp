@@ -2,8 +2,8 @@
 
 struct func_004AF568_arg0;
 
-extern "C" void func_00576788(s32 a0);
-extern "C" void func_005767C0(s32 a0);
+extern "C" void acquireLock(s32 a0);
+extern "C" void releaseLock(s32 a0);
 extern "C" void func_004AF568(struct func_004AF568_arg0 *arg0);
 
 struct VEntry {
@@ -27,7 +27,7 @@ struct Obj {
 
 extern "C" void func_001558D8(Obj *o)
 {
-    func_00576788((s32)o->lock);
+    acquireLock((s32)o->lock);
     if (o->f150 != 0) {
         Sub *s = o->sub;
         VEntry *e = (VEntry *)(s->vt + 0x18);
@@ -36,12 +36,12 @@ extern "C" void func_001558D8(Obj *o)
     if (o->f154 != 0) {
         Sub *s = o->sub;
         o->sub = 0;
-        func_005767C0((s32)o->lock);
+        releaseLock((s32)o->lock);
         VEntry *e = (VEntry *)(s->vt + 0x20);
         e->fn((char *)s + e->delta);
-        func_00576788((s32)o->lock);
+        acquireLock((s32)o->lock);
         func_004AF568((struct func_004AF568_arg0 *)s);
         o->f154 = 0;
     }
-    func_005767C0((s32)o->lock);
+    releaseLock((s32)o->lock);
 }

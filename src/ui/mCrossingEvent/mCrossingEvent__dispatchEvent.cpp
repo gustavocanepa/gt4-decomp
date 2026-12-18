@@ -24,7 +24,7 @@ extern char D_0069AF58[];
 
 extern "C" void func_005D4AD8(const char *fmt, ...);
 extern "C" const char *hModule__getName(struct S00305570 *arg0);
-extern "C" s32 func_0028EA08(void *arg0);
+extern "C" s32 ui__readWordAt0x18_0028EA08(void *arg0);
 extern "C" s32 func_0028EA18(void *arg0);
 extern "C" s32 mEvent__propagateEvent(void *arg0, s32 arg1, s32 arg2);
 
@@ -42,7 +42,7 @@ extern "C" s32 mCrossingEvent__dispatchEvent(char *arg0) {
     name = hModule__getName((struct S00305570 *)vcall_50(arg0));
     func_005D4AD8(D_0069AF40, name, o->f14, o->f10);
     if (func_0028EA18(arg0) != 0) {
-        s32 t1 = func_0028EA08(arg0);
+        s32 t1 = ui__readWordAt0x18_0028EA08(arg0);
         r = mEvent__propagateEvent(arg0, t1, func_0028EA18(arg0));
     }
     func_005D4AD8(D_0069AF58);

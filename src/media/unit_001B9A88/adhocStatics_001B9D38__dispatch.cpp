@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_001B9D38;
 extern BuiltinSymbol HSymbol__OP_INVERT_001B9D38;
 extern char D_00618C98[];
 extern char D_00693818[];
-extern "C" void func_001B9910(void);
-extern "C" void func_001B9938(void);
-extern "C" void func_001B9960(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mEyetoyImageProcessor__createScriptClass(void);
+extern "C" void mEyetoyImageProcessor__registerScriptClass(void);
+extern "C" void mEyetoyImageProcessor__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_001B9D38__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_001B9D38__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_001B9D38, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_001B9D38, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_001B9D38, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618C98, D_00693818, 0x10, func_001B9910, func_001B9938, func_001B9960);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618C98, D_00693818, 0x10, mEyetoyImageProcessor__createScriptClass, mEyetoyImageProcessor__registerScriptClass, mEyetoyImageProcessor__clearScriptClass);
 }

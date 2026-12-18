@@ -21,17 +21,17 @@
 #include <stl_algo.h>
 
 /* Existing game helpers: copy/destroy a handle, then retain/release an object. */
-extern "C" void func_0013BD50(void *, const void *);
-extern "C" void func_0013BD68(void *, int);
+extern "C" void mCarGarageHandle__copyRetained(void *, const void *);
+extern "C" void mCarGarageHandle__destroy(void *, int);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 
 struct RefCountedHandle_005C65E0 {
     void *object;
     RefCountedHandle_005C65E0(const RefCountedHandle_005C65E0 &other) {
-        func_0013BD50(this, &other);
+        mCarGarageHandle__copyRetained(this, &other);
     }
-    ~RefCountedHandle_005C65E0() { func_0013BD68(this, 2); }
+    ~RefCountedHandle_005C65E0() { mCarGarageHandle__destroy(this, 2); }
     RefCountedHandle_005C65E0 &operator=(const RefCountedHandle_005C65E0 &other) {
         if (this != &other) {
             /* Retain first: distinct handles may refer to the same object. */

@@ -10,20 +10,20 @@ struct Type { const char *name; };
 extern Rep D_00659FA8;
 extern char D_00698F10[];
 extern char D_00698F18[];
-extern "C" void func_00309378(void *,int);
-extern "C" void func_002403C8(void *,int) throw();
-extern "C" void func_00240420(void *,void *) throw();
-extern "C" void func_00312318(void *,int);
-extern "C" void *func_00312370(void *,void *);
-extern "C" Str *func_00314920(void *);
-extern "C" void func_00314B20(void *,void *);
+extern "C" void RefHandle__destroy_00309378(void *,int);
+extern "C" void mStorageHandle__destroy(void *,int) throw();
+extern "C" void mStorage__initHandleFromCast(void *,void *) throw();
+extern "C" void hStringHandle__destroy(void *,int);
+extern "C" void *hString__initHandleFromCast(void *,void *);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *);
+extern "C" void hString__allocateHandle(void *,void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *,int,int,const char *,int);
-extern "C" Type *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Type *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 static inline const char *c_str(Str *t) {
  int len = ((Rep *)t->p)[-1].len;
  if (len == 0) return D_00698F10;
@@ -34,7 +34,7 @@ static inline void release(Str *s) {
  Rep *q = (Rep *)(s->p - 0x10);
  if (--q->ref == 0) {
   int cap = q->cap + 0x10;
-  func_00326798(q,cap,4,func_005C11A8()->name);
+  adhoc__deallocateAligned(q,cap,4,typeInfo__Char()->name);
  }
 }
 extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
@@ -45,9 +45,9 @@ extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
   Handle *pout;
   Tmp *ptmp;
   Obj *p;
-  func_00240420(&h,ctx);
+  mStorage__initHandleFromCast(&h,ctx);
   psrc = &src;
-  func_00312370(psrc,args);
+  hString__initHandleFromCast(psrc,args);
   {
    const char *text = D_00698F18;
    Rep *r = &D_00659FA8;
@@ -58,25 +58,25 @@ extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
    ptmp->s.p = d;
    func_005C2630(&ptmp->s,0,-1,text,func_0057F260(text));
    pout = &out;
-   func_00314B20(pout,&ptmp->s);
+   hString__allocateHandle(pout,&ptmp->s);
    release(&ptmp->s);
   }
   if (n >= 2) {
-   func_00312370(&ptmp->h,args + 4);
+   hString__initHandleFromCast(&ptmp->h,args + 4);
    if ((void *)pout != (void *)ptmp) {
     p = ptmp->h.p;
     if (p) RefCounter__retain(p);
     if (pout->p) RefCounter__release(pout->p);
     pout->p = p;
    }
-   func_00312318(&ptmp->h,2);
+   hStringHandle__destroy(&ptmp->h,2);
   }
   {
    Obj *o = h.p;
    E3 *e = (E3 *)(o->vtbl + 0x1D0);
    void *self = (char *)o + e->delta;
-   const char *a = c_str(func_00314920(psrc->p));
-   const char *b = c_str(func_00314920(pout->p));
+   const char *a = c_str(adhoc__add0x10ToInput_00314920(psrc->p));
+   const char *b = c_str(adhoc__add0x10ToInput_00314920(pout->p));
    e->fn(&ptmp->h,self,a,b);
   }
   if ((void *)dst != (void *)ptmp) {
@@ -85,9 +85,9 @@ extern "C" void MStorage__getDir(Obj **dst,void *ctx,int n,char *args) {
    if (*dst) RefCounter__release(*dst);
    *dst = p;
   }
-  func_00309378(&ptmp->h,2);
-  func_00312318(pout,2);
-  func_00312318(psrc,2);
-  func_002403C8(&h,2);
+  RefHandle__destroy_00309378(&ptmp->h,2);
+  hStringHandle__destroy(pout,2);
+  hStringHandle__destroy(psrc,2);
+  mStorageHandle__destroy(&h,2);
  }
 }

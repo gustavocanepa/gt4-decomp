@@ -7,15 +7,15 @@ extern char D_006C8478[];
 extern "C" int func_0054AA70(int, char *);
 extern "C" int func_0054AB88(int, char *);
 extern "C" int func_0054AC90(int, char *, int, int, int);
-extern "C" void func_00576788(char *);
-extern "C" void func_005767C0(char *);
+extern "C" void acquireLock(char *);
+extern "C" void releaseLock(char *);
 extern "C" int func_0057F260(char *);
 extern "C" void func_005A5DC8(char *, char *);
 extern "C" char *func_005A609C(char *, const char *);
 
 extern "C" int func_0054BCE8(int arg0, Args *arg1) {
     struct { int r; char pad[12]; char path[64]; } L;
-    func_00576788(D_0064C3E4 + 0x34);
+    acquireLock(D_0064C3E4 + 0x34);
     char *p = L.path;
     L.path[0] = 0x2F;
     func_005A609C(p + 1, *(char **)arg1);
@@ -41,6 +41,6 @@ extern "C" int func_0054BCE8(int arg0, Args *arg1) {
         }
     }
 done:
-    func_005767C0(D_0064C3E4 + 0x34);
+    releaseLock(D_0064C3E4 + 0x34);
     return L.r;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_002E1FE0(void *arg0, s32 arg1);
-extern "C" void func_002E2038(void *arg0);
+extern "C" void mSwitchActorHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mSwitchActor__initHandleFromCast(void *arg0);
 extern "C" f32 func_002E2838(s32 arg0);
 extern "C" void HFloat__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(s32 *arg0, f32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MSwitchActor__get_period(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_002E2038(sp);
+    mSwitchActor__initHandleFromCast(sp);
     {
         f32 t = func_002E2838(sp[0]);
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MSwitchActor__get_period(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HFloat__dtor(p1, 2);
-    func_002E1FE0(sp, 2);
+    mSwitchActorHandle__destroy(sp, 2);
 }

@@ -126,7 +126,7 @@ struct Debug { char pad[0x100]; Vec poleL; Vec poleR; };
 extern "C" {
 void func_00421C58(Mat3 *out, const Quat *q);
 Vec func_004187A0(Xform *xf, const Vec *v);
-f32 func_0041B9D8(Joint *j);
+f32 race__readFloatAt0x40_0041B9D8(Joint *j);
 Vec func_0041B898(Joint *j);
 Vec func_0041B9E0(Joint *j);
 void func_0041BAC0(Joint *j, const Angle *angle);
@@ -183,14 +183,14 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
         b->shoulderL.pos = func_004187A0(&xf, &b->shoulderOfsL);
         b->shoulderR.pos = func_004187A0(&xf, &b->shoulderOfsR);
         if (p->autoShoulder) {
-            Vec a = b->shoulderOfsL + Vec(func_0041B9D8(&b->shoulderL), 0.0f, 0.0f);
-            Vec c = b->shoulderOfsR + Vec(-func_0041B9D8(&b->shoulderR), 0.0f, 0.0f);
+            Vec a = b->shoulderOfsL + Vec(race__readFloatAt0x40_0041B9D8(&b->shoulderL), 0.0f, 0.0f);
+            Vec c = b->shoulderOfsR + Vec(-race__readFloatAt0x40_0041B9D8(&b->shoulderR), 0.0f, 0.0f);
             a = func_004187A0(&xf, &a);
             c = func_004187A0(&xf, &c);
             a = g->targetL - a;
             c = g->targetR - c;
-            f32 lenL = func_0041B9D8(&b->upperL) + func_0041B9D8(&b->foreL) + func_0041B9D8(&b->handL);
-            f32 lenR = func_0041B9D8(&b->upperR) + func_0041B9D8(&b->foreR) + func_0041B9D8(&b->handR);
+            f32 lenL = race__readFloatAt0x40_0041B9D8(&b->upperL) + race__readFloatAt0x40_0041B9D8(&b->foreL) + race__readFloatAt0x40_0041B9D8(&b->handL);
+            f32 lenR = race__readFloatAt0x40_0041B9D8(&b->upperR) + race__readFloatAt0x40_0041B9D8(&b->foreR) + race__readFloatAt0x40_0041B9D8(&b->handR);
             f32 rL = clampf(a.lengthSq() / (lenL * lenL), 0.0f, 1.0f);
             f32 rR = clampf(c.lengthSq() / (lenR * lenR), 0.0f, 1.0f);
             if (rL < 0.5f) rL = 0.0f;
@@ -242,13 +242,13 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
 
     {
         Angle minAngle(Degree(5.0f));
-        func_00420510(&flag, &b->upperL, &b->foreL, func_0041B9D8(&b->upperL), func_0041B9D8(&b->foreL) + func_0041B9D8(&b->handL), &poleL,
+        func_00420510(&flag, &b->upperL, &b->foreL, race__readFloatAt0x40_0041B9D8(&b->upperL), race__readFloatAt0x40_0041B9D8(&b->foreL) + race__readFloatAt0x40_0041B9D8(&b->handL), &poleL,
                       &endL, &g->targetL, &D_00622B00, &D_00622B40, 0.0f,
                       minAngle, 0);
     }
     {
         Angle minAngle(Degree(5.0f));
-        func_00420510(&flag, &b->upperR, &b->foreR, func_0041B9D8(&b->upperR), func_0041B9D8(&b->foreR) + func_0041B9D8(&b->handR), &poleR,
+        func_00420510(&flag, &b->upperR, &b->foreR, race__readFloatAt0x40_0041B9D8(&b->upperR), race__readFloatAt0x40_0041B9D8(&b->foreR) + race__readFloatAt0x40_0041B9D8(&b->handR), &poleR,
                       &endR, &g->targetR, &D_00622B30, &D_00622B40, 0.0f,
                       minAngle, 0);
     }
@@ -281,7 +281,7 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
         func_0041C458(p, &b->handL, &b->foreL, &g->dirL, &g->handDirL, +Angle(-bendL), p->wristL);
         {
             Angle minAngle(Degree(5.0f));
-            func_00420510(&flag, &b->upperL, &b->foreL, func_0041B9D8(&b->upperL), func_0041B9D8(&b->foreL), &poleL,
+            func_00420510(&flag, &b->upperL, &b->foreL, race__readFloatAt0x40_0041B9D8(&b->upperL), race__readFloatAt0x40_0041B9D8(&b->foreL), &poleL,
                           &endL, &b->handL.pos, &D_00622B00, &D_00622B40, 0x1.47ae14p-6f,
                           minAngle, 0);
         }
@@ -291,7 +291,7 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
         func_0041C458(p, &b->handR, &b->foreR, &g->dirR, &g->handDirR, +Angle(-bendR), p->wristR);
         {
             Angle minAngle(Degree(5.0f));
-            func_00420510(&flag, &b->upperR, &b->foreR, func_0041B9D8(&b->upperR), func_0041B9D8(&b->foreR), &poleR,
+            func_00420510(&flag, &b->upperR, &b->foreR, race__readFloatAt0x40_0041B9D8(&b->upperR), race__readFloatAt0x40_0041B9D8(&b->foreR), &poleR,
                           &endR, &b->handR.pos, &D_00622B30, &D_00622B40, 0x1.47ae14p-6f,
                           minAngle, 0);
         }
@@ -311,7 +311,7 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
         pos = pos - end + b->handL.pos;
         {
             Angle minAngle(Degree(5.0f));
-            func_00420510(&flag, &b->upperL, &b->foreL, func_0041B9D8(&b->upperL), func_0041B9D8(&b->foreL), &poleL,
+            func_00420510(&flag, &b->upperL, &b->foreL, race__readFloatAt0x40_0041B9D8(&b->upperL), race__readFloatAt0x40_0041B9D8(&b->foreL), &poleL,
                           &endL, &pos, &D_00622B00, &D_00622B40, 0x1.47ae14p-6f,
                           minAngle, 0);
         }
@@ -331,7 +331,7 @@ extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *re
         pos = pos - end + b->handR.pos;
         {
             Angle minAngle(Degree(5.0f));
-            func_00420510(&flag, &b->upperR, &b->foreR, func_0041B9D8(&b->upperR), func_0041B9D8(&b->foreR), &poleR,
+            func_00420510(&flag, &b->upperR, &b->foreR, race__readFloatAt0x40_0041B9D8(&b->upperR), race__readFloatAt0x40_0041B9D8(&b->foreR), &poleR,
                           &endR, &pos, &D_00622B30, &D_00622B40, 0x1.47ae14p-6f,
                           minAngle, 0);
         }

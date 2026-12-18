@@ -8,8 +8,8 @@ extern "C" void func_004A7454(void);
 extern "C" void func_0042C300(void *a0, s32 a1, void *a2, f32 f12);
 extern "C" void func_0042C348(void *a0, s32 a1, void *a2, f32 f12, f32 f13);
 extern "C" void func_004A5400(void);
-extern "C" void func_0042B078(void *a0);
-extern "C" void func_0042ADF8(void *a0, s32 a1);
+extern "C" void race__adjustArg0By0x10(void *a0);
+extern "C" void race__destroyAndDeleteIfOwned_0042ADF8(void *a0, s32 a1);
 
 extern "C" void func_00427930(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 *out, f32 unused, f32 fparg1) {
     struct Val { s32 a, b, c, d; char pad[0x40]; } sp;
@@ -47,8 +47,8 @@ extern "C" void func_00427930(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 *out
         }
         func_004A5400();
         if (sp.d != 0) {
-            func_0042B078(&sp);
+            race__adjustArg0By0x10(&sp);
         }
-        func_0042ADF8(&sp, 2);
+        race__destroyAndDeleteIfOwned_0042ADF8(&sp, 2);
     }
 }

@@ -2,10 +2,10 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 (*func_0050AFF0())(s32);                    /* extern */
+s32 (*network__readWordFromGlobal0x64A34C())(s32);                    /* extern */
 
 void func_0050AFA0(s32 arg0) {
-    if (func_0050AFF0() != NULL) {
-        func_0050AFF0()(arg0);
+    if (network__readWordFromGlobal0x64A34C() != NULL) {
+        network__readWordFromGlobal0x64A34C()(arg0);
     }
 }

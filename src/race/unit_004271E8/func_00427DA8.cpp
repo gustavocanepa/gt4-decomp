@@ -9,7 +9,7 @@ struct S {
 };
 
 f32 func_0042C300(s32 arg0, s32 arg1, f32 arg2, s32 arg3);  /* extern */
-void func_0042D7C8(struct S *arg0, int arg1);                /* extern */
+void race__resetVptrAndDeleteIfOwned_0042D7C8(struct S *arg0, int arg1);                /* extern */
 
 extern char D_006877A0[];
 
@@ -34,7 +34,7 @@ s32 func_00427DA8(struct func_00427DA8_arg0 *arg0, s32 arg1) {
         tmp.c = 0;
         func_0042C300((s32)(arg0->unk4->unk10 + arg1 * 0x10), 0, 0.0f, (s32)&tmp);
         s0 = tmp.c;
-        func_0042D7C8(&tmp, 2);
+        race__resetVptrAndDeleteIfOwned_0042D7C8(&tmp, 2);
         ret = s0;
     }
     return ret;

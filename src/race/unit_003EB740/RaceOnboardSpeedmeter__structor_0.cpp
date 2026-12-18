@@ -5,14 +5,14 @@ struct Self {
 };
 extern char RaceOnboardSpeedmeter__vtable[];
 extern "C" void *RaceRoundMeterBase__structor_0(Self *);
-extern "C" void func_003BE808(Self *, float, float);
+extern "C" void race__writeFloatPairAt0x3CAnd0x38(Self *, float, float);
 extern "C" void func_003BE818(Self *, float, float);
 extern "C" void func_003BE828(Self *, float, float);
 extern "C" int RaceOnboardSpeedmeter__structor_0(Self *self) {
  RaceRoundMeterBase__structor_0(self);
  self->vt = RaceOnboardSpeedmeter__vtable;
  float one = 1.0f;
- func_003BE808(self, one, 15.0f);
+ race__writeFloatPairAt0x3CAnd0x38(self, one, 15.0f);
  func_003BE818(self, 60.0f, one);
  func_003BE828(self, 56.0f, 276.0f);
  self->f50 = -0x1.3d21fep-2f;

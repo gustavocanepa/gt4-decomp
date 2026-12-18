@@ -3,15 +3,15 @@ struct Value { short data[87]; };
 struct HeaderA { unsigned short len, count, data[38]; };
 struct HeaderB { unsigned short len, count; unsigned char n, data[43]; };
 struct Self { char pad[0x44]; int state; unsigned short count; char pad4a[2]; int mode; unsigned char flags; char pad51[15]; int bytes; unsigned char bits[4]; char pad68[4]; unsigned char data[64]; };
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_0055F250(Value *, int, HeaderA *, HeaderB *, void *);
 extern "C" Value func_00551ED0(Self *s) {
  Value result;
  HeaderA a;
  HeaderB b;
  void *lock=(char *)s+0x10;
- func_00576788(lock);
+ acquireLock(lock);
  int id=0;
  a.count=0;
  b.count=0;
@@ -54,6 +54,6 @@ extern "C" Value func_00551ED0(Self *s) {
  default: break;
  }
  func_0055F250(&result,id,&a,&b,0);
- func_005767C0(lock);
+ releaseLock(lock);
  return result;
 }

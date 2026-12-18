@@ -16,20 +16,20 @@ static inline void vcall_1C0(char *o, void *a) {
     e->fn(o + e->delta, a);
 }
 
-extern "C" void func_0022AD20(void *arg0, void *arg1);
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
+extern "C" void mRenderContext__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
 
 extern "C" void MRenderContext__unloadGpb(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 buf0[4];
     char *s1;
 
-    func_0022AD20(buf0, arg1);
+    mRenderContext__initHandleFromCast(buf0, arg1);
     s1 = *(char **)((char *)buf0[0] + 0x10);
-    func_0022ACC8(buf0, 2);
-    func_00312370(buf0, arg3);
-    vcall_1C0(s1, func_00314920((u8 *)buf0[0]));
-    func_00312318(buf0, 2);
+    mRenderContextHandle__destroy(buf0, 2);
+    hString__initHandleFromCast(buf0, arg3);
+    vcall_1C0(s1, adhoc__add0x10ToInput_00314920((u8 *)buf0[0]));
+    hStringHandle__destroy(buf0, 2);
 }

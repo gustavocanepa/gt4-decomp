@@ -4,8 +4,8 @@ void *memcpy(void *, const void *, unsigned int);
 
 s32 func_001C5178(void *);                      /* extern */
 s32 func_001C5320(void *);                      /* extern */
-s32 func_00576788(s32);                     /* extern */
-s32 func_005767C0(s32);                     /* extern */
+s32 acquireLock(s32);                     /* extern */
+s32 releaseLock(s32);                     /* extern */
 
 extern char D_008286F0[];
 struct func_001C4D20_arg0 {
@@ -17,7 +17,7 @@ struct func_001C4D20_arg0 {
 };
 
 void func_001C4D20(void *arg0) {
-    func_00576788((s32)D_008286F0);
+    acquireLock((s32)D_008286F0);
     if (((struct func_001C4D20_arg0 *)arg0)->unk274 == 0) {
         ((struct func_001C4D20_arg0 *)arg0)->unk28C = 0;
         ((struct func_001C4D20_arg0 *)arg0)->unk274 = 1;
@@ -26,5 +26,5 @@ void func_001C4D20(void *arg0) {
             func_001C5320(arg0);
         }
     }
-    func_005767C0((s32)D_008286F0);
+    releaseLock((s32)D_008286F0);
 }

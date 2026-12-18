@@ -21,7 +21,7 @@ extern "C" void RaceInput__setRunMode(void *, void *);
 extern "C" void func_0038B7C0(void *, void *);
 extern "C" void func_0038B8D8(void *, void *);
 extern "C" void func_0033CC88(void *);
-extern "C" void func_00398B48(void *);
+extern "C" void race__clearWordPairAt0x6CAnd0x90(void *);
 
 extern "C" void RaceSplitBattleBase__initialize(Self *self, void *arg1) {
     char *p = (char *)self + 0x1E5C8;
@@ -45,5 +45,5 @@ extern "C" void RaceSplitBattleBase__initialize(Self *self, void *arg1) {
     VObj *o = e->fn((char *)self + e->delta);
     VEntry *e2 = &o->vtbl[9];
     e2->fn((char *)o + e2->delta);
-    func_00398B48((char *)self + 0xE170);
+    race__clearWordPairAt0x6CAnd0x90((char *)self + 0xE170);
 }

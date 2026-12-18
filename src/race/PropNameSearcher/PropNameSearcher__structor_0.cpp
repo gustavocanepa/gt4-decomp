@@ -33,7 +33,7 @@ struct Owner {
     Slot slots[6];
 };
 
-extern "C" void func_00427820(Key *key);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(Key *key);
 extern "C" void GT4_Motion__MotionSetPlayer__set(Key *key, int motionSet, int b);
 extern "C" int func_003CC8E8(Owner *owner);
 extern "C" int Pitmen__getMotion(Owner *owner);
@@ -42,7 +42,7 @@ extern "C" int func_00429640(Key *key, int id, PropNameSearcher__vtable *out);
 extern "C" void PropNameSearcher__structor_0(Owner *owner)
 {
     Key key;
-    func_00427820(&key);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(&key);
     int motionSet = func_003CC8E8(owner);
     GT4_Motion__MotionSetPlayer__set(&key, motionSet, Pitmen__getMotion(owner));
     Slot *slot = (Slot *)owner;

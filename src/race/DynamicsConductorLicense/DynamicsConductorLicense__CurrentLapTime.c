@@ -3,7 +3,7 @@ void *memcpy(void *, const void *, unsigned int);
 
 s32 DynamicsConductor__CurrentLapTime_Normal(s32, void *);                 /* extern */
 s32 func_00357830(s32, void *);                 /* extern */
-s32 func_0035E3F0(void *);                      /* extern */
+s32 race__readWordAt0x71C(void *);                      /* extern */
 s32 func_003F60E8(s32);                             /* extern */
 
 struct DynamicsConductorLicense__virtual_33_arg1 {
@@ -13,7 +13,7 @@ struct DynamicsConductorLicense__virtual_33_arg1 {
 
 void DynamicsConductorLicense__CurrentLapTime(s32 arg0, struct DynamicsConductorLicense__virtual_33_arg1 *arg1) {
     if (arg1->unk5B6 != 0) {
-        func_0035E3F0(arg1);
+        race__readWordAt0x71C(arg1);
         return;
     }
     if (func_003F60E8(arg0 + 0xF818) == 0) {

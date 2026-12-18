@@ -10,16 +10,16 @@ extern "C" {
 int func_0057F260(const char *) throw();
 char *func_00575DC8(int) throw();
 void func_005A6AB0(char *, const char *, int) throw();
-void func_00576788(int *) throw();
+void acquireLock(int *) throw();
 void func_005DA9E8(Ring *, const char *, int) throw();
-void func_005767C0(int *) throw();
+void releaseLock(int *) throw();
 void func_00575DA0(char *) throw();
 void mUpdateContext__Sync(int) throw();
 }
 struct Lock {
     int *sema;
-    void lock(int *s) { sema = s; func_00576788(s); }
-    void unlock() { func_005767C0(sema); }
+    void lock(int *s) { sema = s; acquireLock(s); }
+    void unlock() { releaseLock(sema); }
 };
 
 /* Writes a text to the console ring buffer (0x100 bytes), waiting one frame between tries (at

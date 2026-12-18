@@ -1,6 +1,6 @@
 /* Per-wheel force step: for each wheel the car has (count from func_00359510, stride 0xEC from self+0x164) it works out
  * a steering/slip angle (func_0036CC40 on the wheel angle at +0, optionally advanced by +0x1C depending on
- * func_003F7C80), a force magnitude from sin/cos of that angle and the wheel velocities (+0x28, +0x2C) or from
+ * race__readWordFromGlobal0x845BF0), a force magnitude from sin/cos of that angle and the wheel velocities (+0x28, +0x2C) or from
  * func_00352218, looks the force up in two curves (item+0x6C and item+0xBC, func_00359830) and limits the vector
  * (x, z) to the radius at +0x58 using an inline sqrt.s. Outputs: +0x68 and +0x6C (two components), +0x5C (curve value)
  * and one entry of the force array at self+0x534. The sum over wheels flagged positive in the info record is averaged
@@ -14,7 +14,7 @@ extern "C" Info *func_00359510(void *);
 extern "C" float func_00359830(void *,float);
 extern "C" u8 *func_00360F80(void *,int,int);
 extern "C" float func_0036CC40(float,float);
-extern "C" int func_003F7C80();
+extern "C" int race__readWordFromGlobal0x845BF0();
 extern "C" float func_0057D1F0(float);
 extern "C" float func_0057D2B8(float) throw();
 extern float D_00620764, D_00620768;
@@ -38,8 +38,8 @@ extern "C" void func_00352408(u8 *self) {
     float velA=F(wheel,0x28);
     float slipAngleInput=F(wheel,0x30);
     float savedAngle=F(wheel,0);
-    if(func_003F7C80()==1) F(wheel,0)=F(wheel,0)+F(wheel,0x1c);
-    else if(func_003F7C80()==2) F(wheel,0)=F(wheel,0x1c);
+    if(race__readWordFromGlobal0x845BF0()==1) F(wheel,0)=F(wheel,0)+F(wheel,0x1c);
+    else if(race__readWordFromGlobal0x845BF0()==2) F(wheel,0)=F(wheel,0x1c);
     float slipAngle=F(wheel,0);
     if(velA<0) slipAngle+=0x1.921fb4p+1f;
     slipAngle = func_0036CC40(slipAngle,slipAngleInput);

@@ -5,8 +5,8 @@ typedef struct Stream Stream;
 struct Buf { int flags; char *read_ptr; char *read_end; };
 struct Stream { Buf *buf; Stream *tie; char pad[0x12]; unsigned char state; };
 extern "C" int func_00591330(void *) throw();
-extern "C" void *func_00593020(void *);
-extern "C" int func_005941C8(void *, int);
+extern "C" void *libio__ostream__flush(void *);
+extern "C" int libio__streambuf__sputbackc(void *, int);
 extern "C" Stream **func_00593098(Stream **self) {
     Stream *s = *self;
     int ok;
@@ -17,7 +17,7 @@ extern "C" Stream **func_00593098(Stream **self) {
         Stream *tie = s->tie;
         if (tie != 0) {
             Buf *buf = s->buf;
-            if (buf->read_end == buf->read_ptr) func_00593020(tie);
+            if (buf->read_end == buf->read_ptr) libio__ostream__flush(tie);
         }
         ok = 1;
     }
@@ -27,7 +27,7 @@ extern "C" Stream **func_00593098(Stream **self) {
             Stream *s = *self;
             s->state = s->state | 1;
         } else {
-            func_005941C8((*self)->buf, (signed char)c);
+            libio__streambuf__sputbackc((*self)->buf, (signed char)c);
         }
     }
     return self;

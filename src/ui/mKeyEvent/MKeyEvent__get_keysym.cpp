@@ -22,12 +22,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002A9668(void *);
+extern "C" void * mKeyEvent__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002A9610(void *, s32);
+extern "C" void mKeyEventHandle__destroy(void *, s32);
 
 struct func_002A9740_v_s0 {
     char pad0[0x20];
@@ -44,7 +44,7 @@ extern "C" void MKeyEvent__get_keysym(s32 *arg0, void *arg1, s32 arg2, char **ar
     s32 t1;
     if (arg2 == 0) {
         p_s2 = buf1;
-        func_002A9668(p_s2);
+        mKeyEvent__initHandleFromCast(p_s2);
         adhoc__boxInt(buf0, *(s32 *)((char *)(*p_s2) + 0x20));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -58,14 +58,14 @@ extern "C" void MKeyEvent__get_keysym(s32 *arg0, void *arg1, s32 arg2, char **ar
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_002A9610(p_s2, 0x2);
+        mKeyEventHandle__destroy(p_s2, 0x2);
     } else {
         if (arg2 == 1) {
-            func_002A9668(buf0);
+            mKeyEvent__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
             ((struct func_002A9740_v_s0 *)v_s0)->unk20 = t1;
-            func_002A9610(buf0, 0x2);
+            mKeyEventHandle__destroy(buf0, 0x2);
         }
     }
 }

@@ -10,16 +10,16 @@ struct Vec { s32 pad0; Elem *start; Elem *finish; Elem *eos; };
 struct Self { char pad0[4]; void *vt; char pad8[0x40]; Vec v; };
 
 extern void *mOSKeyboard__vtable;
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__dtor(void *, s32);
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" Name *func_005E9730(void);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" Name *typeInfo__mOSKeyboard__Key(void);
 
 static inline void str_release(char *p) {
     Rep *q = (Rep *)(p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -46,10 +46,10 @@ extern "C" void mOSKeyboard__dtor(Self *self, s32 flag) {
     Elem *st = v->start;
     s32 n = v->eos - st;
     if (st != 0) {
-        func_00326798(st, n * sizeof(Elem), 4, func_005E9730()->name);
+        adhoc__deallocateAligned(st, n * sizeof(Elem), 4, typeInfo__mOSKeyboard__Key()->name);
     }
     RefCounter__dtor(self, 0);
     if (flag & 1) {
-        func_00326798(self, 0x68, 4, "RefCounter");
+        adhoc__deallocateAligned(self, 0x68, 4, "RefCounter");
     }
 }

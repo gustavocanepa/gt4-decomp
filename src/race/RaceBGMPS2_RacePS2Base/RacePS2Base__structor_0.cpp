@@ -13,8 +13,8 @@ extern "C" void func_003CC608(char *);
 extern "C" s32 ErrorEventView__structor_0(char *);
 extern "C" void *RaceBGMPS2__structor_0(char *);
 extern "C" s32 func_00398968(char *);
-extern "C" s32 func_003EBE10(char *);
-extern "C" void func_003309F0(char *);
+extern "C" s32 race__pass1024AsArg1(char *);
+extern "C" void stl__vector__insert_fill_003309F0(char *);
 extern "C" s32 malloc(s32) throw();
 
 extern "C" int RacePS2Base__structor_0(char *arg0) {
@@ -49,8 +49,8 @@ extern "C" int RacePS2Base__structor_0(char *arg0) {
     b[4] = one;
     b[5] = one;
     *(s32 *)(b + 6) = 0;
-    func_003EBE10(arg0 + 0xE350);
-    func_003309F0(arg0 + 0xE3AC);
+    race__pass1024AsArg1(arg0 + 0xE350);
+    stl__vector__insert_fill_003309F0(arg0 + 0xE3AC);
     *(s32 *)(arg0 + 0xD84) = 0;
     *(s32 *)(arg0 + 0xD88) = 0;
     *(s32 *)(arg0 + 0xD8C) = 0;

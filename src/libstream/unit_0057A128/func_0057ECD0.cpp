@@ -1,6 +1,6 @@
 extern double D_006CCBD8[];
 extern double D_00655D90;
-extern "C" int *func_005A3130();
+extern "C" int *runtime__readWordFromimpure_ptr();
 #define SPACE(c) (((unsigned char *)0x006D0E79)[c] & 8)
 #define DIGIT(c) (((unsigned char *)0x006D0E79)[c] & 4)
 extern "C" double func_0057ECD0(char *str, char **endptr) {
@@ -74,12 +74,12 @@ invalid:
     if (endptr) *endptr = str;
     return 0.0;
 underflow:
-    *func_005A3130() = 34;
+    *runtime__readWordFromimpure_ptr() = 34;
 zero:
     if (endptr) *endptr = s;
     return 0.0;
 overflow:
-    *func_005A3130() = 34;
+    *runtime__readWordFromimpure_ptr() = 34;
     if (endptr) *endptr = s;
     return negative ? -D_00655D90 : D_00655D90;
 }

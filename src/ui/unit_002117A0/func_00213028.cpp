@@ -1,7 +1,7 @@
 #include "types.h"
 
-void func_002550A0(s32, s32);                   /* extern */
-void func_002556B0();                           /* extern */
+void mWidgetHandle__copyRetained(s32, s32);                   /* extern */
+void RefHandle__initEmpty_002556B0();                           /* extern */
 s32 func_005D9050(void *, s32);                 /* extern */
 
 struct func_00213028_tree {
@@ -20,9 +20,9 @@ s32 func_00213028(s32 arg0, s32 arg1, s32 arg2) {
     sp[0] = temp_v0;
     temp_a1 = temp_v0 + 0x14;
     if (temp_v0 != temp_s0->unk4) {
-        func_002550A0(arg0, temp_a1);
+        mWidgetHandle__copyRetained(arg0, temp_a1);
     } else {
-        func_002556B0();
+        RefHandle__initEmpty_002556B0();
     }
     return arg0;
 }

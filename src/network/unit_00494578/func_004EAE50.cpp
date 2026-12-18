@@ -10,8 +10,8 @@ struct Str;
 extern "C" char *strobe__toUpper(Rep *);
 extern "C" void free(void *) throw();
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" int func_005A2F88(const char *) throw();
-extern "C" int func_005A5AD8(const char *,const char *,...) throw();
+extern "C" int newlib__atoi(const char *) throw();
+extern "C" int newlib__sscanf(const char *,const char *,...) throw();
 extern "C" void func_00574D18(const char *,...);
 extern "C" void func_004EA4B0(void *,void *) throw();
 extern "C" Str *strobe__Any__setMember(Str *,u32,u32,const char *,u32);
@@ -44,9 +44,9 @@ struct Tree { int alloc; Node *end; int size; Iter finish(){return Iter(end);} I
 struct Pair { Str a,b; Pair(const Str &x,const Str &y):a(x),b(y){} };
 struct Result { Node *node; int flag; Result(const Result &); };
 extern "C" void func_0060D9A0(Iter *,Tree *,const Str *);
-extern "C" Result func_0060DA68(Tree *,const Pair &);
+extern "C" Result stl__Rb_tree__insert_unique_0060DA68(Tree *,const Pair &);
 
-inline Result Tree::insert(const Pair &p){return func_0060DA68(this,p);}
+inline Result Tree::insert(const Pair &p){return stl__Rb_tree__insert_unique_0060DA68(this,p);}
 static inline bool operator!=(const Iter &a,const Iter &b){return a.node!=b.node;}
 struct Cursor { Node *node; char pad[12]; };
 static inline bool different(const Cursor &a,const Cursor &b){return a.node!=b.node;}
@@ -69,7 +69,7 @@ extern "C" int func_004EAE50(Obj *o) {
     func_00574D18(D_006C0148,line.c_str());
     func_00605888(&line,0,line.find(D_006C0150)+1,0,0);
     func_00605888(&line,line.find(D_006C0150),-1,0,0);
-    o->status=func_005A2F88(line.c_str());
+    o->status=newlib__atoi(line.c_str());
    }
   } else more=0;
  }
@@ -91,7 +91,7 @@ extern "C" int func_004EAE50(Obj *o) {
    literal(s2,D_006C0178);
    func_0060D9A0(&ret,tree,s2); j->node=ret.node;
    { Rep *r=(Rep *)s2->dat; --r; if(--r->ref==0) free(r); } ((Iter *)s2)->node=tree->end;
-   if(different(*j,*(Cursor *)s2)) func_005A5AD8(j->node->val.c_str(),D_006C0188,&o->total);
+   if(different(*j,*(Cursor *)s2)) newlib__sscanf(j->node->val.c_str(),D_006C0188,&o->total);
    else o->total=0;
    o->read=o->total;
    if(!o->total)return 1;

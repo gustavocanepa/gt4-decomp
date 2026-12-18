@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_001792D8(void *);
+extern "C" void * mMemoryCardManager__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00179280(void *, s32);
+extern "C" void mMemoryCardManagerHandle__destroy(void *, s32);
 
 extern "C" void MMemoryCardManager__isUseNewFile(s32 *arg0) {
     s32 buf0[4];
@@ -29,7 +29,7 @@ extern "C" void MMemoryCardManager__isUseNewFile(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_001792D8(buf0);
+    mMemoryCardManager__initHandleFromCast(buf0);
     p_s2 = buf1;
     adhoc__boxInt(p_s2, *(s32 *)((char *)buf0[0] + 0x18) != 0);
     if (arg0 != p_s2) {
@@ -44,5 +44,5 @@ extern "C" void MMemoryCardManager__isUseNewFile(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(p_s2, 0x2);
-    func_00179280(buf0, 0x2);
+    mMemoryCardManagerHandle__destroy(buf0, 0x2);
 }

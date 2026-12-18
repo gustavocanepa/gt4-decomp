@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern "C" void RefCounter__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 extern "C" void *func_0031B500(s32 arg0);
 
 extern void *hInst__vtable;
@@ -18,6 +18,6 @@ extern "C" void mEval__dtor(struct mEvalDtorLayout *self, s32 deleteFlags) {
     self->unk4 = &hInst__vtable;
     RefCounter__dtor(self, 0);
     if (deleteFlags & 1) {
-        return func_00326798(self, 8, 4, "RefCounter");
+        return adhoc__deallocateAligned(self, 8, 4, "RefCounter");
     }
 }

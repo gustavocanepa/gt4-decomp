@@ -7,20 +7,20 @@ struct Data { float a,b; int pad; unsigned short end,n; short x[24]; float y[24]
 struct Pair { float x,y; };
 struct Curve { int n; Pair p[256]; };
 extern "C" {
-void func_0013BDC0(Handle *,void *);
-void func_0013BD68(Handle *,int);
-char *func_00147D80(void *);
-void *func_00441248(void *);
+void mCarGarage__initHandleFromCast(Handle *,void *);
+void mCarGarageHandle__destroy(Handle *,int);
+char *gamedata__readWordAt0x14_00147D80(void *);
+void *race__passWordAt0x490AsSecondArg_00441248(void *);
 void func_004413C8(void *,void *);
 int func_0034B960(void *,Handle *,Data *,void *);
-void func_002EFC48(Handle *,int);
+void hArray__allocateHandle_002EFC48(Handle *,int);
 Curve *func_00575DC8(int) throw();
 Handle *HArray__operator_index(Handle *,int);
-void func_00200140(Handle *,Curve *,int);
-void func_001FFF30(Handle *,int);
+void mBlob__allocateHandle(Handle *,Curve *,int);
+void mBlobHandle__destroy(Handle *,int);
 void adhoc__boxFloat(Handle *,float);
 void HFloat__dtor(Handle *,int);
-void func_002ED5C0(Handle *,int);
+void hArrayHandle__destroy(Handle *,int);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
 }
@@ -37,10 +37,10 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  void *newval;
  Handle *dst;
  Handle *hp=&h;
- func_0013BDC0(hp,arg);
- char *ctx=func_00147D80(hp->p);
- func_0013BD68(hp,2);
- void *src=func_00441248(ctx);
+ mCarGarage__initHandleFromCast(hp,arg);
+ char *ctx=gamedata__readWordAt0x14_00147D80(hp->p);
+ mCarGarageHandle__destroy(hp,2);
+ void *src=race__passWordAt0x490AsSecondArg_00441248(ctx);
  ctx+=0x4a0;
  func_004413C8(src,buf);
  Handle *ap=&arr;
@@ -50,7 +50,7 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  if(argc>1) lim1=getf(argv[1]);
  float lim2=200.0f;
  if(argc>2) lim2=getf(argv[2]);
- func_002EFC48(ap,6);
+ hArray__allocateHandle_002EFC48(ap,6);
  int count=d.n;
  Curve *c=func_00575DC8(0x804);
  c->n=count;
@@ -65,9 +65,9 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  }
  dst=HArray__operator_index(ap,0);
  Handle *tp=&tmp;
- func_00200140(tp,c,1);
+ mBlob__allocateHandle(tp,c,1);
  if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
- func_001FFF30(tp,2);
+ mBlobHandle__destroy(tp,2);
  c=func_00575DC8(0x804);
  c->n=count;
  scale=lim2;
@@ -80,9 +80,9 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
   o[2]=y;
  }
  dst=HArray__operator_index(ap,1);
- func_00200140(tp,c,1);
+ mBlob__allocateHandle(tp,c,1);
  if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
- func_001FFF30(tp,2);
+ mBlobHandle__destroy(tp,2);
  dst=HArray__operator_index(ap,2);
  adhoc__boxFloat(tp,d.a);
  if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
@@ -100,5 +100,5 @@ extern "C" void MCarGarage__buildEngineCurveData(Handle *ret,void *arg,int argc,
  if(dst!=tp) { newval=tp->p; if(newval) RefCounter__retain(newval); if(dst->p) RefCounter__release(dst->p); dst->p=newval; }
  HFloat__dtor(tp,2);
  if(ret!=ap) { newval=ap->p; if(newval) RefCounter__retain(newval); if(ret->p) RefCounter__release(ret->p); ret->p=newval; }
- func_002ED5C0(ap,2);
+ hArrayHandle__destroy(ap,2);
 }

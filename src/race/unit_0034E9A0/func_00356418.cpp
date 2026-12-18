@@ -39,7 +39,7 @@ extern "C" float func_003561D0(Self *) throw();
 extern "C" float func_00356168(Self *) throw();
 extern "C" float func_00355E88(Self *, float) throw();
 extern "C" float func_00356300(Self *) throw();
-extern "C" float func_00345198(Self *) throw();
+extern "C" float race__readFloatAt0x658(Self *) throw();
 extern "C" float func_00355F08(Self *, float) throw();
 
 static inline void addTorque(Wheel *wh, float t) { wh->torque += t; }
@@ -94,7 +94,7 @@ extern "C" void func_00356418(Self *self)
         split[1] = v;
         split[0] = v;
         float big, small;
-        float diff = func_00356300(self) * D_0084390C - func_00345198(self) * D_00843908;
+        float diff = func_00356300(self) * D_0084390C - race__readFloatAt0x658(self) * D_00843908;
         if (diff > 0.0f) {
             diff -= D_00843910;
             if (!(diff < 0.0f)) {
@@ -167,7 +167,7 @@ extern "C" void func_00356418(Self *self)
     out[1] = v;
     float a = v;
     out[0] = a;
-    float diff = func_00356300(self) * D_00843918 - func_00345198(self) * D_00843914;
+    float diff = func_00356300(self) * D_00843918 - race__readFloatAt0x658(self) * D_00843914;
     if (diff > 0.0f) {
         diff -= D_0084391C;
         if (!(diff < 0.0f)) {

@@ -4,11 +4,11 @@ struct Node { Obj *object; Node *prev; Node *next; };
 struct List { Node *head; Node *tail; };
 struct Pool { char pad[0x10]; char mutex[0x98]; List list; };
 extern Pool D_0084B480;
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_0057CB80(List *, Node *);
 extern "C" void func_004AC5D0(Obj *) throw();
-extern "C" void func_004AC758(Obj *);
+extern "C" void network__forwardSecondArgument(Obj *);
 static inline Obj *pop(List *list) {
  Obj *result=0;
  Node *node=list->head;
@@ -19,9 +19,9 @@ static inline Obj *pop(List *list) {
  return result;
 }
 static inline Obj *allocate(Pool *pool) {
- func_00576788(pool->mutex);
+ acquireLock(pool->mutex);
  Obj *result=pop(&pool->list);
- func_005767C0(pool->mutex);
+ releaseLock(pool->mutex);
  return result;
 }
 extern "C" Obj *func_004AC660() {
@@ -29,7 +29,7 @@ extern "C" Obj *func_004AC660() {
  if(result) {
   func_004AC5D0(result);
   result->handlerArg=0;
-  result->handler=func_004AC758;
+  result->handler=network__forwardSecondArgument;
  }
  return result;
 }

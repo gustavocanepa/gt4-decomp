@@ -3,7 +3,7 @@
 extern "C" void func_0027E6F0(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0027E120(void *handle, s32 flags);
+extern "C" void mButtonActorHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MButtonActor__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MButtonActor__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0027E120(temporaryHandle, 2);
+    mButtonActorHandle__destroy(temporaryHandle, 2);
 }

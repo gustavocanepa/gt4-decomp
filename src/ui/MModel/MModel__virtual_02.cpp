@@ -14,7 +14,7 @@ struct S {
     char m28[1];
 };
 
-extern "C" S *func_0021A798(void *) throw();
+extern "C" S *ui__readWordAt0x10_0021A798(void *) throw();
 extern "C" void func_004A7698(void *);
 extern "C" void func_004A7844(f32, f32, f32);
 extern "C" void func_004A7988(f32);
@@ -22,7 +22,7 @@ extern "C" void func_004A79B0(f32);
 extern "C" void func_004A79D8(f32);
 
 extern "C" void MModel__virtual_02(void *self) {
-    S *s = func_0021A798(self);
+    S *s = ui__readWordAt0x10_0021A798(self);
     switch (s->mode) {
     case 0:
         func_004A79B0(-s->m20);

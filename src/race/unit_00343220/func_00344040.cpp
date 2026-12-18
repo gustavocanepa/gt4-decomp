@@ -12,7 +12,7 @@ void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
 extern "C" u8 *func_00359510(void *);                          /* extern */
-extern "C" void *func_00359F50(void *);                        /* extern */
+extern "C" void *race__forwardWordAt0x10_00359F50(void *);                        /* extern */
 extern "C" s32 func_0035A080(void *);                          /* extern */
 extern "C" f32 func_0035A540(void *, M2C_UNK);                 /* extern */
 extern "C" void func_0035A618(void *, s32, f32);        /* extern */
@@ -104,7 +104,7 @@ extern "C" void func_00344040(char *car) {
     M2C_FIELD(car, f32 *, 0x88C) = (f32) (M2C_FIELD(dyn, f32 *, 8) - (temp_f20 * M2C_FIELD(dyn, f32 *, 0x14)));
     M2C_FIELD(car, f32 *, 0x890) = (f32) -(M2C_FIELD(dyn, f32 *, 4) - (temp_f20 * M2C_FIELD(dyn, f32 *, 0x10)));
     if (func_0035A080(eng) != 0) {
-        temp_f1_2 = (M2C_FIELD(eng, f32 *, 0x2C8) - M2C_FIELD(func_00359F50(car), f32 *, 0x10)) - M2C_FIELD(eng, f32 *, 0x3C);
+        temp_f1_2 = (M2C_FIELD(eng, f32 *, 0x2C8) - M2C_FIELD(race__forwardWordAt0x10_00359F50(car), f32 *, 0x10)) - M2C_FIELD(eng, f32 *, 0x3C);
         M2C_FIELD(car, f32 *, 0x888) = (f32) (M2C_FIELD(car, f32 *, 0x888) + (temp_f1_2 * M2C_FIELD(dyn, f32 *, 0x24)));
         M2C_FIELD(car, f32 *, 0x88C) = (f32) (M2C_FIELD(car, f32 *, 0x88C) + (temp_f1_2 * M2C_FIELD(dyn, f32 *, 0x2C)));
         M2C_FIELD(car, f32 *, 0x890) = (f32) (M2C_FIELD(car, f32 *, 0x890) + (temp_f1_2 * M2C_FIELD(dyn, f32 *, 0x28)));

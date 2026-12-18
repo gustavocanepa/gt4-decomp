@@ -1,4 +1,4 @@
-/* Writes the integer at +8 of the object that arg1's field at +0x1C points to into *arg0 and returns arg0 (the output-pointer form of func_003065D8). */
+/* Writes the integer at +8 of the object that arg1's field at +0x1C points to into *arg0 and returns arg0 (the output-pointer form of adhoc__readWordAt0x8Via0x1C). */
 #include "types.h"
 
 struct Inner {

@@ -22,7 +22,7 @@ struct Arg {
     void *m10;
 };
 
-extern "C" void func_0025C2D8(void *arg0, s32 arg1);
+extern "C" void ui__writeWordAt0x54(void *arg0, s32 arg1);
 extern "C" void RefCounter__release(void *p);
 
 extern "C" void func_002B4F40(void *arg0, Arg *arg1, Obj *arg2) {
@@ -34,6 +34,6 @@ extern "C" void func_002B4F40(void *arg0, Arg *arg1, Obj *arg2) {
         VEntryVA *e3 = (VEntryVA *)(arg2->vtbl + 0x2B8);
         e3->fn((char *)arg2 + e3->delta, arg1->m10);
     }
-    func_0025C2D8(arg2, 0);
+    ui__writeWordAt0x54(arg2, 0);
     RefCounter__release(arg2);
 }

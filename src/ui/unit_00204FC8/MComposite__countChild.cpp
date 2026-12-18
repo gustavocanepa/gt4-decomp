@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_00204D30(void *arg0, s32 arg1);
-extern "C" void func_00204D88(void *arg0);
-extern "C" s32 func_00206880(s32 arg0);
+extern "C" void mCompositeHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mComposite__initHandleFromCast(void *arg0);
+extern "C" s32 ui__readWordAt0xA0(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -15,9 +15,9 @@ extern "C" void MComposite__countChild(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_00204D88(sp);
+    mComposite__initHandleFromCast(sp);
     {
-        s32 t = func_00206880(sp[0]);
+        s32 t = ui__readWordAt0xA0(sp[0]);
         p1 = sp10;
         adhoc__boxInt(p1, t);
     }
@@ -33,5 +33,5 @@ extern "C" void MComposite__countChild(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_00204D30(sp, 2);
+    mCompositeHandle__destroy(sp, 2);
 }

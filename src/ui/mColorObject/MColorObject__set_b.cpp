@@ -1,8 +1,8 @@
-extern "C" void func_00203678(void *);
-extern "C" void func_00203620(void *, int);
-extern "C" void func_002F7BC0(void *, void *);
+extern "C" void mColorObject__initHandleFromCast(void *);
+extern "C" void mColorObjectHandle__destroy(void *, int);
+extern "C" void hFloat__initHandleFromCast(void *, void *);
 extern "C" void HFloat__dtor(void *, int);
-extern "C" float func_002F9158(int);
+extern "C" float adhoc__readFloatAt0x10(int);
 
 struct Target {
     char pad0[0x18];
@@ -24,10 +24,10 @@ extern "C" void MColorObject__set_b(void *arg0, void *arg1, int count, void *nam
 {
     A a;
     B b;
-    func_00203678(&a);
-    func_002F7BC0(&b, name);
+    mColorObject__initHandleFromCast(&a);
+    hFloat__initHandleFromCast(&b, name);
     Target *t = a.p;
-    t->value = func_002F9158(get(&b));
+    t->value = adhoc__readFloatAt0x10(get(&b));
     HFloat__dtor(&b, 2);
-    func_00203620(&a, 2);
+    mColorObjectHandle__destroy(&a, 2);
 }

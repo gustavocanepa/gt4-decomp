@@ -6,25 +6,25 @@ struct Stack {
  float c[10]; float d[10]; void *h[4]; char data[0x600];
 };
 struct Out { int n; float v[512]; };
-extern "C" void func_0013BD68(void *, int);
-extern "C" void func_0013BDC0(void *, void *);
-extern "C" void *func_00147D80(void *);
-extern "C" void func_001FFF30(void *, int);
-extern "C" void func_00200140(void *, void *, int);
+extern "C" void mCarGarageHandle__destroy(void *, int);
+extern "C" void mCarGarage__initHandleFromCast(void *, void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
+extern "C" void mBlobHandle__destroy(void *, int);
+extern "C" void mBlob__allocateHandle(void *, void *, int);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" void func_0034B8E8(void *, void *, int);
-extern "C" void *func_00441248(void *);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" void func_004413C8(void *, void *);
 extern "C" int func_004456C8(void *);
 extern "C" void *func_00575DC8(int) throw();
 extern "C" void MCarGarage__buildGearRatioData(void **dst, void *arg1, int count, Obj **arg3) {
  Stack sp;
  void **h=sp.h;
- func_0013BDC0(h, arg1);
- void *obj=func_00147D80(h[0]);
- func_0013BD68(h,2);
- obj=func_00441248(obj);
+ mCarGarage__initHandleFromCast(h, arg1);
+ void *obj=gamedata__readWordAt0x14_00147D80(h[0]);
+ mCarGarageHandle__destroy(h,2);
+ obj=race__passWordAt0x490AsSecondArg_00441248(obj);
  if (func_004456C8(obj)) {
   func_004413C8(obj, sp.data);
   if(count>0) { Obj *o=*arg3; VEntry *e=(VEntry *)(o->vt+0x58); sp.data[0x156]=e->fn((char *)o+e->delta); }
@@ -40,8 +40,8 @@ extern "C" void MCarGarage__buildGearRatioData(void **dst, void *arg1, int count
     *(float *)(v+4)=g; *(float *)(v+8)=x/max; *(float *)(v+12)=f/scale; *(float *)(v+16)=y/max; v+=16;
    } while(n);
   }
-  func_00200140(h,out,1);
+  mBlob__allocateHandle(h,out,1);
   if(dst!=h) { void *p=h[0]; if(p)RefCounter__retain(p); if(*dst)RefCounter__release(*dst); *dst=p; }
-  func_001FFF30(h,2);
+  mBlobHandle__destroy(h,2);
  }
 }

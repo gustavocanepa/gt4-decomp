@@ -24,7 +24,7 @@ struct Rec {
 };
 
 extern "C" u8 func_004452C0(Ctx *c, int a, int b, int d, int e);
-extern "C" void func_003F1748(Car *car);
+extern "C" void race__clearByteAt0x1C2(Car *car);
 
 extern "C" void func_00443040(Ctx *c, Car *car, Rec *r) {
     int lv = c->m156;
@@ -35,5 +35,5 @@ extern "C" void func_00443040(Ctx *c, Car *car, Rec *r) {
     car->m1C1 = r->m4;
     car->m1C3 = func_004452C0(c, r->m7, r->m8, r->m6, lv);
     if (!c->m156)
-        func_003F1748(car);
+        race__clearByteAt0x1C2(car);
 }

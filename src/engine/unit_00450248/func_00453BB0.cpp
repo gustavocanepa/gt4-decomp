@@ -18,8 +18,8 @@ struct Image {
 struct Surface;
 
 extern "C" void func_001055C0(Surface *);
-extern "C" void func_00105440(Surface *, s32);
-extern "C" void func_00105450(Surface *, s32);
+extern "C" void startup__writeWordTripleAt0x18_0x8_0x10(Surface *, s32);
+extern "C" void startup__writeWordTripleAt0x1C_0xC_0x14(Surface *, s32);
 extern "C" void func_00105528(Surface *);
 extern "C" void func_001056A0(Surface *);
 extern "C" void func_00105728(Surface *);
@@ -45,10 +45,10 @@ extern "C" void func_00453BB0(Surface *surf, Image *img, s32 levels, float scale
     float fwidth = width;
     if (width < size) size = width;
     func_001055C0(surf);
-    func_00105440(surf, size);
+    startup__writeWordTripleAt0x18_0x8_0x10(surf, size);
     s32 height = size * 3;
     float fsize = size;
-    func_00105450(surf, height);
+    startup__writeWordTripleAt0x1C_0xC_0x14(surf, height);
     *(s32 *)((char *)surf + 4) = 0;
     func_00105528(surf);
     func_001056A0(surf);
@@ -81,5 +81,5 @@ extern "C" void func_00453BB0(Surface *surf, Image *img, s32 levels, float scale
     func_004A5688();
     pglDepthMask(1);
     func_004A1638(5);
-    func_00105450(surf, size);
+    startup__writeWordTripleAt0x1C_0xC_0x14(surf, size);
 }

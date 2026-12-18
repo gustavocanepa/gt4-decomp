@@ -9,9 +9,9 @@ extern "C" char*func_005C2560(Rep*);
 extern "C" unsigned func_0057F260(const char*) throw();
 struct Str;
 extern "C" Str*func_005C2630(Str*,unsigned,unsigned,const char*,unsigned);
-extern "C" Object**func_005C11A8();
-extern "C" void func_00326798(void*,unsigned,int,Object*);
-inline void releaseRep(Rep*r,unsigned capacity){capacity+=16;Object*allocator=*func_005C11A8();func_00326798(r,capacity,4,allocator);}
+extern "C" Object**typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void*,unsigned,int,Object*);
+inline void releaseRep(Rep*r,unsigned capacity){capacity+=16;Object*allocator=*typeInfo__Char();adhoc__deallocateAligned(r,capacity,4,allocator);}
 struct Str{
  char*p;
  Str(const Str &other){Rep*r=(Rep*)(other.p-16);if(r->unique)p=func_005C2560(r);else{++r->refs;p=(char*)(r+1);}}

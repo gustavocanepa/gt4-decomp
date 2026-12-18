@@ -4,13 +4,13 @@ typedef int s32;
 extern "C" char RefCounter__vtable;
 extern "C" char D_0069ECB8[];
 
-extern "C" void func_00326798(struct RefCounter *arg0, s32 arg1, s32 arg2, void *arg3);
+extern "C" void adhoc__deallocateAligned(struct RefCounter *arg0, s32 arg1, s32 arg2, void *arg3);
 
 extern "C" void RefCounter__dtor(struct RefCounter *self, s32 deleteFlags) {
     deleteFlags = deleteFlags & 1;
     self->unk4_pvoid = &RefCounter__vtable;
     if (deleteFlags) {
-        func_00326798(self, 8, 4, D_0069ECB8);
+        adhoc__deallocateAligned(self, 8, 4, D_0069ECB8);
         return;
     }
 }

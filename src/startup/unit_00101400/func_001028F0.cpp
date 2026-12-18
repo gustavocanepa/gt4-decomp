@@ -12,15 +12,15 @@ struct Obj {
 };
 
 extern "C" Listener *D_00618498;
-extern "C" void func_00576788(void *m);
-extern "C" void func_005767C0(void *m);
+extern "C" void acquireLock(void *m);
+extern "C" void releaseLock(void *m);
 
 extern "C" void func_001028F0(Obj *o, Listener *l)
 {
     if (!l)
         l = D_00618498;
     o->listener = l;
-    func_00576788(o->lock);
+    acquireLock(o->lock);
     o->listener->attached(o);
-    func_005767C0(o->lock);
+    releaseLock(o->lock);
 }

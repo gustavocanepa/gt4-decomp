@@ -1,17 +1,17 @@
 #include "types.h"
 
-extern "C" void func_003228E0(s32 *buf);
-extern "C" s32 *func_00323080(s32 h);
+extern "C" void hThreadGroup__initHandleFromCast(s32 *buf);
+extern "C" s32 *adhoc__add0x10ToInput_00323080(s32 h);
 extern "C" void RefCounter__retain(s32 obj);
 extern "C" void RefCounter__release(s32 obj);
-extern "C" void func_00322888(s32 *buf, s32 flags);
+extern "C" void hThreadGroupHandle__destroy(s32 *buf, s32 flags);
 
 extern "C" void ThreadGroup__getCurrent(s32 *ret)
 {
     s32 buf[4];
 
-    func_003228E0(buf);
-    s32 *src = func_00323080(buf[0]);
+    hThreadGroup__initHandleFromCast(buf);
+    s32 *src = adhoc__add0x10ToInput_00323080(buf[0]);
     if (ret != src) {
         s32 obj = *src;
         if (obj != 0)
@@ -21,5 +21,5 @@ extern "C" void ThreadGroup__getCurrent(s32 *ret)
             RefCounter__release(old);
         *ret = obj;
     }
-    func_00322888(buf, 2);
+    hThreadGroupHandle__destroy(buf, 2);
 }

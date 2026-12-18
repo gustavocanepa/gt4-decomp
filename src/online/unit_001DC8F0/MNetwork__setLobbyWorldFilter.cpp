@@ -6,12 +6,12 @@ struct S00659988 { const char *name; };
 extern char D_006959D8[];
 extern char D_00695A18[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, s32);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, s32);
 extern "C" s32 func_001F2A28(char *, int, int, int, int, int, int);
-extern "C" int func_005A5AD8(const char *, const char *, ...);
+extern "C" int newlib__sscanf(const char *, const char *, ...);
 extern "C" void adhoc__boxInt(s32 *, s32);
 extern "C" void HInt__dtor(s32 *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -57,7 +57,7 @@ struct SS { char *p; char pad[0xC];
         StringRep *q = (StringRep *)(p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->res + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -76,26 +76,26 @@ extern "C" void MNetwork__setLobbyWorldFilter(s32 *ret, s32 ctx, s32 argc, Obj *
     if (argc >= 6) {
         s32 a, b;
         u.s.set(args[0]);
-        func_005A5AD8(u.s.c_str(), D_00695A18, &v0);
+        newlib__sscanf(u.s.c_str(), D_00695A18, &v0);
         u.s.release();
         u.s.set(args[1]);
-        func_005A5AD8(u.s.c_str(), D_00695A18, &v1);
+        newlib__sscanf(u.s.c_str(), D_00695A18, &v1);
         u.s.release();
         u.s.set(args[2]);
-        func_005A5AD8(u.s.c_str(), D_00695A18, &v2);
+        newlib__sscanf(u.s.c_str(), D_00695A18, &v2);
         u.s.release();
         u.s.set(args[3]);
-        func_005A5AD8(u.s.c_str(), D_00695A18, &v3);
+        newlib__sscanf(u.s.c_str(), D_00695A18, &v3);
         u.s.release();
         a = args[4]->num();
         b = args[5]->num();
-        func_001DC650(&u.o, ctx);
+        mNetwork__initHandleFromCast(&u.o, ctx);
         r = func_001F2A28(u.o.get(), v0, v1, v2, v3, a, b);
-        func_001DC5F8(&u.o, 2);
+        mNetworkHandle__destroy(&u.o, 2);
     } else {
-        func_001DC650(&u.o, ctx);
+        mNetwork__initHandleFromCast(&u.o, ctx);
         r = func_001F2A28(u.o.get(), 0, 0, 0, 0, 1, 0x40);
-        func_001DC5F8(&u.o, 2);
+        mNetworkHandle__destroy(&u.o, 2);
     }
     set_bool(ret, u.h, r != 0);
 }

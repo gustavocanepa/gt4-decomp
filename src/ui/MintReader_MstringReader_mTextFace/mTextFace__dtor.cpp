@@ -6,17 +6,17 @@ struct Str { char *p; };
 struct S00659988 { const char *name; };
 
 extern void *mTextFace__vtable;
-extern "C" void func_002B6EA8(void *, s32);
-extern "C" void func_00203118(void *, s32);
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void RefHandle__destroy_002B6EA8(void *, s32);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, s32);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void mWidget__dtor(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -28,7 +28,7 @@ struct MemberA0 {
 
 static inline void member_dtor_0(MemberA0 *m) {
     str_release(&m->str10);
-    func_00203118(m, 2);
+    ui__destroyAndDeleteIfOwned(m, 2);
 }
 
 struct mTextFaceInternal {
@@ -44,11 +44,11 @@ struct mTextFaceInternal {
 
 extern "C" void mTextFace__dtor(mTextFaceInternal *self, s32 deleteFlags) {
     self->unk4 = &mTextFace__vtable;
-    func_002B6EA8(&self->unk104, 0x2);
-    func_00203118(self->memberE0, 0x2);
+    RefHandle__destroy_002B6EA8(&self->unk104, 0x2);
+    ui__destroyAndDeleteIfOwned(self->memberE0, 0x2);
     member_dtor_0(&self->memberA0);
     mWidget__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0x120, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x120, 0x4, "RefCounter");
     }
 }

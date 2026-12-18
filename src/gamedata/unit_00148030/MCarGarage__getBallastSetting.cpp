@@ -11,14 +11,14 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0);
-extern "C" s32 func_00147D80(s32 arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32 arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" s32 func_0043F1F8(s32 arg0);
+extern "C" s32 race__readU8At0x163ByIndexAt0x490(s32 arg0);
 extern "C" s32 func_0043F220(s32 arg0);
 
 extern "C" void MCarGarage__getBallastSetting(s32 *arg0, s32 arg1, s32 n, Obj **args) {
@@ -28,9 +28,9 @@ extern "C" void MCarGarage__getBallastSetting(s32 *arg0, s32 arg1, s32 n, Obj **
     s32 v;
     s32 newVal;
     s32 oldVal;
-    func_0013BDC0(buf);
-    h = func_00147D80(buf[0]);
-    func_0013BD68(buf, 2);
+    mCarGarage__initHandleFromCast(buf);
+    h = gamedata__readWordAt0x14_00147D80(buf[0]);
+    mCarGarageHandle__destroy(buf, 2);
     {
         Obj *o = *args;
         VEntry *e = (VEntry *)(o->vtbl + 0x58);
@@ -38,7 +38,7 @@ extern "C" void MCarGarage__getBallastSetting(s32 *arg0, s32 arg1, s32 n, Obj **
     }
     switch (r) {
     case 0:
-        v = func_0043F1F8(h);
+        v = race__readU8At0x163ByIndexAt0x490(h);
         break;
     case 1:
         v = func_0043F220(h);

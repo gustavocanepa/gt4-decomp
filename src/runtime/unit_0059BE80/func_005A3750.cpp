@@ -14,12 +14,12 @@ struct File {
     void *data;             /* 0x54 */
 };
 
-extern "C" s32 func_005AC2A0(void *ptr, const char *mode, s32 *optr);
-extern "C" struct File *func_005A3530(void *ptr);
+extern "C" s32 newlib___sflags(void *ptr, const char *mode, s32 *optr);
+extern "C" struct File *newlib___sfp(void *ptr);
 extern "C" s32 func_005A4998(void *ptr, const char *file, s32 oflags, s32 mode);
 extern "C" void func_005A5B80(void);
-extern "C" void func_005A5BE8(void);
-extern "C" void func_005A5C68(void);
+extern "C" void newlib___swrite(void);
+extern "C" void newlib___sseek(void);
 extern "C" void func_005A5CD0(void);
 extern "C" void fseek(struct File *fp, s32 buf, s32 mode);
 
@@ -30,11 +30,11 @@ extern "C" struct File *func_005A3750(void *ptr, const char *file, const char *m
     s32 r;
     s32 a4;
 
-    flags = func_005AC2A0(ptr, mode, buf);
+    flags = newlib___sflags(ptr, mode, buf);
     if (flags == 0) {
         return 0;
     }
-    fp = func_005A3530(ptr);
+    fp = newlib___sfp(ptr);
     if (fp == 0) {
         return 0;
     }
@@ -46,8 +46,8 @@ extern "C" struct File *func_005A3750(void *ptr, const char *file, const char *m
     }
     fp->file = r;
     fp->f_read = func_005A5B80;
-    fp->f_write = func_005A5BE8;
-    fp->f_seek = func_005A5C68;
+    fp->f_write = newlib___swrite;
+    fp->f_seek = newlib___sseek;
     fp->f_close = func_005A5CD0;
     fp->flags = flags;
     fp->cookie = fp;

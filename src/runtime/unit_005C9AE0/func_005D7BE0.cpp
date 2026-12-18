@@ -1,4 +1,4 @@
-extern "C" void func_00208F00(int arg0, int arg1);
+extern "C" void mDomNodeHandle__copyRetained(int arg0, int arg1);
 
 extern "C" int func_005D7BE0(int arg0, int arg1, int arg2) {
     int ptr = arg2;
@@ -8,7 +8,7 @@ extern "C" int func_005D7BE0(int arg0, int arg1, int arg2) {
     if (idx != limit) {
         do {
             if (ptr != 0) {
-                func_00208F00(ptr, idx);
+                mDomNodeHandle__copyRetained(ptr, idx);
             }
             idx += 4;
             ptr += 4;

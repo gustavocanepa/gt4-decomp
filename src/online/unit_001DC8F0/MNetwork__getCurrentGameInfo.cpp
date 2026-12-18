@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" void func_001DC650(s32 *arg0);
+extern "C" void mNetwork__initHandleFromCast(s32 *arg0);
 extern "C" void func_001F38B0(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_002ED5C0(s32 *arg0, s32 arg1);
-extern "C" void func_001DC5F8(s32 *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mNetworkHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MNetwork__getCurrentGameInfo(s32 *arg0) {
     s32 buf0[4];
@@ -14,7 +14,7 @@ extern "C" void MNetwork__getCurrentGameInfo(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_001DC650(p1);
+    mNetwork__initHandleFromCast(p1);
     func_001F38B0(buf0, *p1);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -27,6 +27,6 @@ extern "C" void MNetwork__getCurrentGameInfo(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 2);
-    func_001DC5F8(p1, 2);
+    hArrayHandle__destroy(buf0, 2);
+    mNetworkHandle__destroy(p1, 2);
 }

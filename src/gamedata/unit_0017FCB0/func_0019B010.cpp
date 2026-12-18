@@ -5,14 +5,14 @@ struct Obj { char pad[0xC4]; V v; V *out; s32 fF0; };
 struct It { u32 p; char pad[12]; };
 struct Pair { s32 a,b; char pad[8]; };
 struct Decoder { char pad[0xDD4]; s32 w,h; char tail[0x11e0-0xDDC]; };
-extern "C" s32 func_00575D00(void);
+extern "C" s32 libstream__passAddress0x8744D0AsArg0_00575D00(void);
 extern "C" void *func_005A47D4(void *,const void *,u32) throw();
 extern "C" void func_005CD968(void *);
-extern "C" void func_005CD9E8(void *,char *,u32,char *);
+extern "C" void stl__vector__insert_fill_005CD9E8(void *,char *,u32,char *);
 extern "C" int func_0046CC38(void *);
 extern "C" int func_0046CD48(void *,int);
 extern "C" void func_0046CEE8(void *,Pair *,Pair *);
-extern "C" void func_0046CFA0(void *,int);
+extern "C" void engine__writeWordAt0xD80(void *,int);
 extern "C" int func_0046D960(void *);
 extern "C" int func_0046D100(void *);
 extern "C" void func_00331520(void *,int,int);
@@ -27,7 +27,7 @@ static inline void resize(V *v, u32 n, char *fill, It *iter) {
                 iter->p = (u32)mid;
                 v->e8 = last - (e - mid);
             } else {
-                func_005CD9E8(v,e,n-used,fill);
+                stl__vector__insert_fill_005CD9E8(v,e,n-used,fill);
             }
 }
 static inline s32 set_dimensions(V *v, int width, int height, int channels) {
@@ -67,7 +67,7 @@ extern "C" void func_0019B010(Obj *self,int arg1,int arg2,int arg3) {
     v->f18 = 1;
     v->f1C = 1;
     v->f20 = 3;
-    u32 avail = func_00575D00();
+    u32 avail = libstream__passAddress0x8744D0AsArg0_00575D00();
     if (total != n) {
         func_005CD968(v);
         if (!(avail < n)) {
@@ -90,7 +90,7 @@ extern "C" void func_0019B010(Obj *self,int arg1,int arg2,int arg3) {
     v->f18 = 1;
     v->f1C = 1;
     v->f20 = 3;
-    u32 avail = func_00575D00();
+    u32 avail = libstream__passAddress0x8744D0AsArg0_00575D00();
     if (total != n) {
         func_005CD968(v);
         if (!(avail < n)) {
@@ -107,7 +107,7 @@ extern "C" void func_0019B010(Obj *self,int arg1,int arg2,int arg3) {
     Decoder *d = &dec;
     func_0046CC38(d);
     func_0046CEE8(d,&data,&input);
-    func_0046CFA0(d,0);
+    engine__writeWordAt0xD80(d,0);
     if (!func_0046D960(d) || !func_0046D100(d)) {
         func_0046CD48(d,2);
         return;
@@ -120,7 +120,7 @@ extern "C" void func_0019B010(Obj *self,int arg1,int arg2,int arg3) {
     int channels = 3;
     s32 total = set_dimensions(v,width,height,channels);
     u32 n = width * channels * height;
-    u32 avail = func_00575D00();
+    u32 avail = libstream__passAddress0x8744D0AsArg0_00575D00();
     if (n != total) {
         func_005CD968(v);
         if (!(avail < n)) {

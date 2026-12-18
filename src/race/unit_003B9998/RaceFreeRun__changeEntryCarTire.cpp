@@ -15,9 +15,9 @@ struct Obj { char pad0[0x6C]; Mid *mid; };
 struct Car { char pad[0x160]; u8 frontTire; u8 rearTire; char pad2[3]; char overrideFlag; };
 struct Spec;
 extern "C" {
-s64 func_004454C0(s64 *);
-s32 func_004462E0(void *);
-s32 func_00446320(void *);
+s64 race__readDoublewordAt0x0(s64 *);
+s32 database__readD_006235A8RowByteAt0x3A(void *);
+s32 database__readRowByteAt0x38(void *);
 void func_004468F8(void *, s64);
 void func_004468F8b(void *, s64) __asm__("func_004468F8");
 s32 SPEC_DATABASE__RaceSpec__getCourseType(void *);
@@ -29,7 +29,7 @@ struct Mid2 { char pad[0x60]; Info *info; char pad2[4]; void *spec; };
 struct Obj2 { char pad0[0x6C]; struct M3 *m; };
 struct M3 { char pad[0x60]; Info *info; void *spec; };
 static inline void change(Car *entryCar, void *session, s32 newFront, s32 newRear) {
-    if (func_00449E10(session, func_004454C0((s64 *)entryCar))) {
+    if (func_00449E10(session, race__readDoublewordAt0x0((s64 *)entryCar))) {
         s64 r = func_0044A048(session, 0x19, newFront);
         if (r != -1) func_004468F8(entryCar, r);
         r = func_0044A048(session, 0x1A, newRear);
@@ -55,8 +55,8 @@ void RaceFreeRun__changeEntryCarTire(Obj *self) {
             frontTire = entryCar->frontTire;
             rearTire = entryCar->rearTire;
         } else {
-            frontTire = func_004462E0(entryCar);
-            rearTire = func_00446320(entryCar);
+            frontTire = database__readD_006235A8RowByteAt0x3A(entryCar);
+            rearTire = database__readRowByteAt0x38(entryCar);
         }
         if (forcedTire == -1) {
             newFront = frontTire;

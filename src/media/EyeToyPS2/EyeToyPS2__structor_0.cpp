@@ -2,11 +2,11 @@
 struct Pair { int a, b; };
 struct Obj { char pad0[12]; int c, x, one, zero; char pad1[0x240]; int a25c, a260, a264, a268; Pair pair; int a274,a278,a27c,a280,a284,a288,a28c,a290,a294; void *vt; };
 extern char EyeToyPS2__vtable[];
-extern "C" void func_005D0A10(void *, void *);
+extern "C" void runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_005D0A10(void *, void *);
 extern "C" void func_001C4FB8(void *);
 extern "C" void EyeToyPS2__structor_0(Obj *o, int x) {
  o->vt = EyeToyPS2__vtable;
- func_005D0A10(o, o);
+ runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_005D0A10(o, o);
  o->c = 0;
  o->x = x;
  o->one = 1;

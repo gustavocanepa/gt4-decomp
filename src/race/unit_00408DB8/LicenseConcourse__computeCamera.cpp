@@ -21,7 +21,7 @@ struct LC {
 };
 struct Player { char p[0x10]; };
 extern "C" int LicenseConcourse__isCameraPeriod(LC *);
-extern "C" Player *func_00427820(Player *);
+extern "C" Player *race__clearWordTripleAt0x8_0x0_0x4_00427820(Player *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(Player *, int, int);
 extern "C" int func_00427CD8(Player *, float *, int, int, float, float);
 extern "C" int func_00428298(Player *, float *, int, int, float, float);
@@ -40,7 +40,7 @@ extern "C" void LicenseConcourse__computeCamera(LC *self) {
         self->f7C = 0;
         return;
     }
-    func_00427820(&player);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(&player);
     GT4_Motion__MotionSetPlayer__set(&player, 0, self->f4->f8);
     self->f78 = func_00427CD8(&player, buf, self->f40, 0, self->f48, (float)self->f44);
     if (self->f78) {

@@ -14,7 +14,7 @@ extern void *hCode__vtable;
 extern "C" void func_002F4988(void *);
 extern "C" void RefCounter__releaseWeak(void *);
 extern "C" void hObject__dtor(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" Name *HSymID__tf(void);
 extern "C" Name *func_005EE2B0(void);
 
@@ -35,7 +35,7 @@ extern "C" void hCode__dtor(Self *self, s32 flag) {
         T *st = v->start;
         s32 n = v->eos - st;
         if (st != 0) {
-            func_00326798(st, n * sizeof(T), 4, func_005EE2B0()->name);
+            adhoc__deallocateAligned(st, n * sizeof(T), 4, func_005EE2B0()->name);
         }
     }
     if (self->f20 != 0) {
@@ -48,11 +48,11 @@ extern "C" void hCode__dtor(Self *self, s32 flag) {
         T *st = v->start;
         s32 n = v->eos - st;
         if (st != 0) {
-            func_00326798(st, n * sizeof(T), 4, HSymID__tf()->name);
+            adhoc__deallocateAligned(st, n * sizeof(T), 4, HSymID__tf()->name);
         }
     }
     hObject__dtor(self, 0);
     if (flag & 1) {
-        func_00326798(self, 0x3C, 4, "RefCounter");
+        adhoc__deallocateAligned(self, 0x3C, 4, "RefCounter");
     }
 }

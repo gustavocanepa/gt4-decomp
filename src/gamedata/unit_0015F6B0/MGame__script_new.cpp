@@ -20,7 +20,7 @@ extern s32 D_00622F4C;
 extern "C" void func_0015F6B0(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void mGameHandle__destroy(void *, s32);
 
 extern "C" void MGame__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -38,5 +38,5 @@ extern "C" void MGame__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0015F388(temporaryHandle, 0x2);
+    mGameHandle__destroy(temporaryHandle, 0x2);
 }

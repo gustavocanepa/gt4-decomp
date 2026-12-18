@@ -25,7 +25,7 @@ struct VTest {short delta,index; int (*fn)(void *,Vec2 *,float);};
 struct VGet {short delta,index; void *(*fn)(void *);};
 extern "C" int func_0047D968(Obj *,Event *,u32) throw();
 extern "C" Def *func_00484D20(Obj *) throw();
-extern "C" int func_0047D038(void *) throw();
+extern "C" int engine__pass1AsArg1_0047D038(void *) throw();
 extern "C" int func_0047D200(void *,u32) throw();
 extern "C" void func_0047DC88(Obj *,Vec2 *,int) throw();
 extern "C" int func_00484D48(Obj *,int,int,Event *) throw();
@@ -39,7 +39,7 @@ extern "C" int func_004850F0(Obj *self, Event *event,u32 mask) {
  if(r) return 1;
  if(self->hidden) return r;
  Def *def=func_00484D20(self);
- int state=func_0047D038(event->state);
+ int state=engine__pass1AsArg1_0047D038(event->state);
  int found=0;
  int flags=0;
  if(mask&0x38) {

@@ -1,6 +1,6 @@
 #include "types.h"
-extern "C" void *func_002E0A20(void *);
-extern "C" void func_002E09C8(void *, s32);
+extern "C" void *mStorageEntry__initHandleFromCast(void *);
+extern "C" void mStorageEntryHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -18,7 +18,7 @@ struct A {
 extern "C" void MStorageEntry__isSymLink(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     A a;
     s32 b4[4];
-    func_002E0A20(&a);
+    mStorageEntry__initHandleFromCast(&a);
     s32 *b = b4;
     adhoc__boxInt(b, (s32)(a.p->bits >> 11) & 1);
     if (arg0 != b) {
@@ -33,5 +33,5 @@ extern "C" void MStorageEntry__isSymLink(s32 *arg0, void *arg1, s32 arg2, void *
         *arg0 = newVal;
     }
     HInt__dtor(b, 2);
-    func_002E09C8(&a, 2);
+    mStorageEntryHandle__destroy(&a, 2);
 }

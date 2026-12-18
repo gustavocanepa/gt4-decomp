@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Initialiser for behaviour state 0xB (written to +0x148 after the base set-up func_00378CB8) that links the object
  * to a target record arg3: copies the target's float at +0x44 into +8 and +0x74, fetches two vectors with
- * func_003FC618/func_003FC658 (stored at +0x188 and +0x194), rotates them relative to the target's frame
+ * race__adjustArg0By0x14_003FC618/race__adjustArg0By0x40 (stored at +0x188 and +0x194), rotates them relative to the target's frame
  * (func_005F5040/func_005F5268 pairs) and keeps two angle-like results (func_0036EA98 / func_0036EA50 compared with
  * func_0036EB98) at +0x1A0 and +0x1A4. When byte +0x6E of the target is clear it also derives a value at the target's
  * +0x68 (at least 2.0) and rewrites flag bytes in its +0x6C word. The last lines clear the counters at +0x1B0..+0x1E8.
@@ -16,8 +16,8 @@ extern "C" f32 func_0036EA50(void *) throw();                       /* extern */
 extern "C" f32 func_0036EA98(void *) throw();                       /* extern */
 extern "C" f32 func_0036EB98(f32, f32) throw();                        /* extern */
 extern "C" void func_00378CB8(void *) throw();                            /* extern */
-extern "C" void func_003FC618(s32, void *);                 /* extern */
-extern "C" void func_003FC658(s32, void *);                 /* extern */
+extern "C" void race__adjustArg0By0x14_003FC618(s32, void *);                 /* extern */
+extern "C" void race__adjustArg0By0x40(s32, void *);                 /* extern */
 extern "C" f32 func_0057D008(f32);                             /* extern */
 extern "C" void func_005F5040(void *, void *);           /* extern */
 extern "C" void func_005F5268(void *, void *);        /* extern */
@@ -44,9 +44,9 @@ extern "C" void func_0037FBE0(char *self, s32 param1, s32 param2, char *target, 
     M2C_FIELD(self, f32 *, 8) = f44;
     M2C_FIELD(self, f32 *, 0x74) = (f32) M2C_FIELD(target, f32 *, 0x44);
     M2C_FIELD(self, s32 *, 0x180) = param2;
-    func_003FC618(param1, vecA);
+    race__adjustArg0By0x14_003FC618(param1, vecA);
     vecB = self + 0x194;
-    func_003FC658(param1, vecB);
+    race__adjustArg0By0x40(param1, vecB);
     M2C_FIELD(self, void **, 0x184) = target;
     M2C_FIELD(self, f32 *, 0x1AC) = floatParam;
     void *vecAScratch = &sp_.sp10;

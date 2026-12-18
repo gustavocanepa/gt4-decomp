@@ -22,13 +22,13 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0013BDC0(void *, void *);
+extern "C" void mCarGarage__initHandleFromCast(void *, void *);
 extern "C" s32 func_00449FA0(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 
 extern "C" void MCarGarage__getPartsTypeCount(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -42,7 +42,7 @@ extern "C" void MCarGarage__getPartsTypeCount(s32 *arg0, void *arg1, s32 arg2, c
         t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
         p_s2 = buf1;
         v_s0 = t1;
-        func_0013BDC0(p_s2, arg1);
+        mCarGarage__initHandleFromCast(p_s2, arg1);
         adhoc__boxInt(buf0, func_00449FA0(*p_s2 + 0x18, v_s0));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -56,6 +56,6 @@ extern "C" void MCarGarage__getPartsTypeCount(s32 *arg0, void *arg1, s32 arg2, c
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0013BD68(p_s2, 0x2);
+        mCarGarageHandle__destroy(p_s2, 0x2);
     }
 }

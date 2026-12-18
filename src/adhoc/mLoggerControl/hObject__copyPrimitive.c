@@ -1,5 +1,5 @@
-extern void func_00309348(void *, int *, int);
+extern void RefHandle__initRetained_00309348(void *, int *, int);
 void *hObject__copyPrimitive(void *a, int b, int c) {
-    func_00309348(a, &b, c);
+    RefHandle__initRetained_00309348(a, &b, c);
     return a;
 }

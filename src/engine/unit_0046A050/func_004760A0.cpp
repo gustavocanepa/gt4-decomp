@@ -13,7 +13,7 @@ extern "C" void func_00475F38(Obj *) throw();
 extern "C" void func_004768C0(Val *);
 extern "C" Val *func_00477890(Val *, Val *, int, int, Args *, Obj *);
 extern "C" void func_0047CFB8(void *, Val *);
-extern "C" void func_00480638(Node *, int);
+extern "C" void engine__writeWordPairAt0x68And0x6C(Node *, int);
 extern "C" void func_00480FE8(Str *);
 extern "C" void free(void *) throw();
 extern "C" char *strobe__toUpper(Rep *);
@@ -46,7 +46,7 @@ extern "C" void func_004760A0(Obj *self) {
         func_00480FE8(str);
         if (self->id >= 0) {
             self->node->state = 0;
-            func_00480638(self->node,self->id);
+            engine__writeWordPairAt0x68And0x6C(self->node,self->id);
         } else {
           value = &self->val;
           if ((value->type ^ 13) == 0) {
@@ -62,7 +62,7 @@ extern "C" void func_004760A0(Obj *self) {
             Entry *end = v->end;
             if (v->end - v->begin != 0) {
                 self->node->state = 0;
-                func_00480638(self->node,end[-1].id);
+                engine__writeWordPairAt0x68And0x6C(self->node,end[-1].id);
                 func_0047CFB8((char *)self+0x40,&end[-1].value);
                 v->end--;
             }

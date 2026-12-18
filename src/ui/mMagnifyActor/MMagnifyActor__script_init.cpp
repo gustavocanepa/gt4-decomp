@@ -2,15 +2,15 @@
 typedef int s32;
 struct VEntry { short delta; short index; void (*fn)(void *); };
 struct Obj { s32 unk0; char *vtbl; };
-extern "C" void func_002550B8(void *, int);
-extern "C" void func_00255110(void *, void *);
-extern "C" void func_002B97D8(void *, int) throw();
-extern "C" void func_002B9830(void *, void *) throw();
+extern "C" void mWidgetHandle__destroy(void *, int);
+extern "C" void mWidget__initHandleFromCast(void *, void *);
+extern "C" void mMagnifyActorHandle__destroy(void *, int) throw();
+extern "C" void mMagnifyActor__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_002BA1E0(void *, s32);
 extern "C" void func_002BA248(void *, float);
 extern "C" void HFloat__dtor(void *, int);
-extern "C" void func_002F7BC0(void *, void *);
-extern "C" float func_002F9158(void *);
+extern "C" void hFloat__initHandleFromCast(void *, void *);
+extern "C" float adhoc__readFloatAt0x10(void *);
 struct H0 {
     Obj *p; char pad[12];
     H0(void *) throw() __asm__("func_002B9830");
@@ -39,7 +39,7 @@ extern "C" void MMagnifyActor__script_init(void *arg0, void *arg1, s32 n, char *
         if (n >= 2) {
             H2 h2(args + 4);
             Obj *target = h0.p;
-            float f = func_002F9158(h2.get());
+            float f = adhoc__readFloatAt0x10(h2.get());
             func_002BA248(target, f);
         }
     }

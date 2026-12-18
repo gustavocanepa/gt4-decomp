@@ -35,9 +35,9 @@ struct Buf {
     s32 w[8];
 };
 
-extern "C" s32 func_004454C0(Sub *arg0);
-extern "C" s32 func_004462E0(Sub *arg0);
-extern "C" s32 func_00446320(Sub *arg0);
+extern "C" s32 race__readDoublewordAt0x0(Sub *arg0);
+extern "C" s32 database__readD_006235A8RowByteAt0x3A(Sub *arg0);
+extern "C" s32 database__readRowByteAt0x38(Sub *arg0);
 extern "C" void func_004468F8(Sub *arg0, s32 arg1);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getCourseType(s32 arg0);
 extern "C" void func_00449D58(Buf *arg0);
@@ -72,8 +72,8 @@ extern "C" void RaceLanBattle__virtual_91(Self *self) {
             c1 = sub->c1;
             c2 = sub->c2;
         } else {
-            c1 = func_004462E0(sub);
-            c2 = func_00446320(sub);
+            c1 = database__readD_006235A8RowByteAt0x3A(sub);
+            c2 = database__readRowByteAt0x38(sub);
         }
         if (mode == -1) {
             t1 = c1;
@@ -83,7 +83,7 @@ extern "C" void RaceLanBattle__virtual_91(Self *self) {
         }
         if (c1 != t1 || c2 != t2 || sub->dirty) {
             sub->dirty = 0;
-            if (func_00449E10(&buf, func_004454C0(sub)) != 0) {
+            if (func_00449E10(&buf, race__readDoublewordAt0x0(sub)) != 0) {
                 s32 r = func_0044A048(&buf, 0x19, t1);
                 if (r != -1) {
                     func_004468F8(sub, r);

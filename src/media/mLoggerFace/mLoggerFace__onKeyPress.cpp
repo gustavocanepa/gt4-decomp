@@ -13,12 +13,12 @@ extern char D_00693AA0[], D_00693AB0[];
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
-extern "C" void func_002EFBF0(Buf *);
+extern "C" void hArray__allocateHandle_002EFBF0(Buf *);
 extern "C" void func_0023A538(Handle *, int, Self *, Str *, Buf *);
-extern "C" void func_00239F08(Handle *, int);
-extern "C" void func_002ED5C0(Buf *, int);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void mScriptEventHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__destroy(Buf *, int);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" int mLoggerFace__onKeyPress(Self *self, int arg1, Key *key) {
     Handle h;
     Str s1; Buf b1; Str s2; Buf b2;
@@ -33,16 +33,16 @@ extern "C" int mLoggerFace__onKeyPress(Self *self, int arg1, Key *key) {
             else { d = (char *)(r + 1); r->ref++; }
             ps->p = d;
             func_005C2630(ps, 0, -1, src, func_0057F260(src));
-            func_002EFBF0(&b1);
+            hArray__allocateHandle_002EFBF0(&b1);
             func_0023A538(&h, arg1, self, ps, &b1);
             VEntry *e = (VEntry *)(h.p->vtbl + 0x190);
             e->fn((char *)h.p + e->delta);
-            func_00239F08(&h, 2);
-            func_002ED5C0(&b1, 2);
+            mScriptEventHandle__destroy(&h, 2);
+            hArrayHandle__destroy(&b1, 2);
             Rep *q = (Rep *)(ps->p - 16);
             if (--q->ref == 0) {
                 int cap = q->cap + 16;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
             return 2;
         }
@@ -55,16 +55,16 @@ extern "C" int mLoggerFace__onKeyPress(Self *self, int arg1, Key *key) {
             else { d = (char *)(r + 1); r->ref++; }
             ps->p = d;
             func_005C2630(ps, 0, -1, src, func_0057F260(src));
-            func_002EFBF0(&b2);
+            hArray__allocateHandle_002EFBF0(&b2);
             func_0023A538(&h, arg1, self, ps, &b2);
             VEntry *e = (VEntry *)(h.p->vtbl + 0x190);
             e->fn((char *)h.p + e->delta);
-            func_00239F08(&h, 2);
-            func_002ED5C0(&b2, 2);
+            mScriptEventHandle__destroy(&h, 2);
+            hArrayHandle__destroy(&b2, 2);
             Rep *q = (Rep *)(ps->p - 16);
             if (--q->ref == 0) {
                 int cap = q->cap + 16;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 return 2;
             }
             return 2;

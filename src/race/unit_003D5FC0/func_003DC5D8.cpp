@@ -10,8 +10,8 @@ struct Entry { short delta, pad; void *fn; };
 struct Found { char pad0[0x5c]; Entry *entry; };
 extern Rep D_00659E20;
 extern char D_006A3500[], D_006A3350[];
-extern "C" void func_00608F30();
-extern "C" void func_00607408();
+extern "C" void typeInfo__strobe__SpriteInstance();
+extern "C" void typeInfo__strobe__PlaceObjectInstance();
 extern "C" int func_003D8BE8(Owner *,Car *) throw();
 extern "C" void func_003DA518(int *,int,const char *,int) throw();
 extern "C" Found *func_00480878(int,Str *);
@@ -41,7 +41,7 @@ extern "C" void func_003DC5D8(Owner *self,Group *group) {
                     Found *found=func_00480878(h,&s);
                     if(found) {
                         Entry *e=found->entry;
-                        result=__dynamic_cast_2(e->fn,func_00608F30,0,(char *)found+e->delta,func_00607408,found);
+                        result=__dynamic_cast_2(e->fn,typeInfo__strobe__SpriteInstance,0,(char *)found+e->delta,typeInfo__strobe__PlaceObjectInstance,found);
                     }
                     destroy(&s);
                     if(result) {

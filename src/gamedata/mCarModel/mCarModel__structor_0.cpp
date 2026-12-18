@@ -21,7 +21,7 @@ struct Self {
 };
 extern char mCarModel__vtable[];
 extern "C" void hObject__structor_0(void *);
-extern "C" int func_0021B310(void *, s32 *);
+extern "C" int RefHandle__initRetained_0021B310(void *, s32 *);
 
 extern "C" int mCarModel__structor_0(Self *arg0) {
     struct { char allocator[16]; s32 value[4]; } scratch;
@@ -60,7 +60,7 @@ extern "C" int mCarModel__structor_0(Self *arg0) {
     b->z = 0;
     b->w = 0;
     scratch.value[0] = 0;
-    func_0021B310(arg0->sub88, scratch.value);
+    RefHandle__initRetained_0021B310(arg0->sub88, scratch.value);
     arg0->unk8C = 1.0f;
     arg0->unk90 = 0;
     arg0->unk94 = 0;

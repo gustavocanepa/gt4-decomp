@@ -14,12 +14,12 @@ struct Obj {
 extern char D_006C4F40[];
 extern "C" char *func_0053F398(void *, s32);
 extern "C" void *func_005A6AB0(void *, void *, s32) throw();
-extern "C" char *func_005A6DC8(void *, void *) throw();
+extern "C" char *newlib__strstr(void *, void *) throw();
 extern "C" void func_00540B18(char *s, s32 len, Obj *o) {
     Buf *b = o->u210;
     if (o->u20C == 0 && len != 0 && *s != 0x20) {
         char *t = func_0053F398(o->c108, o->u208);
-        if (func_005A6DC8(D_006C4F40, o->c8)) {
+        if (newlib__strstr(D_006C4F40, o->c8)) {
             func_005A6AB0((char *)b + (b->n << 8), t, 0x100);
             func_005A6AB0((char *)b + (b->n << 8) + 0xC00, s, len);
             *(char *)(len + (b->n << 8) + (s32)b + 0xC00) = 0;

@@ -39,8 +39,8 @@ struct Rec {
 
 extern char D_00693270[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_00447C78(const char *s);
 extern "C" bool func_00447F48(s32 id, Rec *out);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
@@ -66,7 +66,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 

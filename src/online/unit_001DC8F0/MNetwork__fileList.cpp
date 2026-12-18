@@ -36,19 +36,19 @@ struct VObj {
 extern char D_006959D8[];
 
 extern "C" void func_001F7CB8(void *, void *, const char *, s32, s32, s32, s32, s32);
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, void *);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -91,7 +91,7 @@ extern "C" void MNetwork__fileList(void **arg0, void *arg1, s32 arg2, VObj **arg
     e = 0x40;
     if (arg2 >= 6) e = vcall58(arg3[5]);
     Str *pc = &ctx;
-    func_001DC650(pc, arg1);
+    mNetwork__initHandleFromCast(pc, arg1);
     func_001F7CB8(&h, pc->p, name, a, b, c, d, e);
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
@@ -103,6 +103,6 @@ extern "C" void MNetwork__fileList(void **arg0, void *arg1, s32 arg2, VObj **arg
         }
         *arg0 = p;
     }
-    func_002ED5C0(&h, 2);
-    func_001DC5F8(pc, 2);
+    hArrayHandle__destroy(&h, 2);
+    mNetworkHandle__destroy(pc, 2);
 }

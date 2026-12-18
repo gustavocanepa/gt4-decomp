@@ -6,8 +6,8 @@ struct List { int pad; Node *head; };
 struct It { Node *node; char pad[12]; };
 struct Entry { short delta,index; int (*fn)(void*); };
 extern "C" int func_002509E0(char*,Handle*) throw();
-extern "C" void func_0028E378(Handle*,int);
-extern "C" void func_00309348(Handle*,Obj**);
+extern "C" void mEventHandle__destroy(Handle*,int);
+extern "C" void RefHandle__initRetained_00309348(Handle*,Obj**);
 static inline void start(It *it,List *l) { it->node=l->head; }
 static inline void back(It *it) { it->node=it->node->prev; }
 static inline int invoke(Obj *o) {
@@ -19,7 +19,7 @@ extern "C" void func_00250AF0(char *p) {
  It it;
  Obj *zero[4]; zero[0]=0;
  List *l=(List*)(p+24);
- func_00309348(&h,zero);
+ RefHandle__initRetained_00309348(&h,zero);
  It *pit=&it;
  goto test;
  body:
@@ -29,5 +29,5 @@ extern "C" void func_00250AF0(char *p) {
  test:
   if(func_002509E0(p,&h)) goto body;
  done:
- func_0028E378(&h,2);
+ mEventHandle__destroy(&h,2);
 }

@@ -14,8 +14,8 @@ extern "C" float func_003447F8(void *, float);
 extern "C" float func_00344828(void *, float);
 extern "C" float func_003F3708(void *) throw();
 extern "C" float func_003F3720(void *) throw();
-extern "C" float func_003F3738(void *) throw();
-extern "C" void func_003F3748(void *) throw();
+extern "C" float race__readFloatAt0x8Via0x10_003F3738(void *) throw();
+extern "C" void race__readFloatAt0xCVia0x10(void *) throw();
 extern "C" void func_003FCE70(Self *) throw();
 extern "C" void func_003FCEA8(Self *, Vec3 *, void *, float) throw();
 extern "C" float func_003FE358(int, float *, int *) throw();
@@ -34,8 +34,8 @@ extern "C" unsigned func_003FFA48(int arg0, Obj *obj, int arg2, float *arg3, flo
 
     float a = func_003F3708(obj);
     float b = func_003F3720(obj);
-    float c = func_003F3738(obj);
-    func_003F3748(obj);
+    float c = race__readFloatAt0x8Via0x10_003F3738(obj);
+    race__readFloatAt0xCVia0x10(obj);
     float r1 = fsqrt(a * a + c * c);
     float r2 = fsqrt(b * b + c * c);
     float m = r1;

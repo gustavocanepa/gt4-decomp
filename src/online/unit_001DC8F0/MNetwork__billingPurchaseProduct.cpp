@@ -39,15 +39,15 @@ struct VObj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void *func_001FA370(void *arg0, const char *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -67,7 +67,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -83,7 +83,7 @@ extern "C" void MNetwork__billingPurchaseProduct(s32 *arg0, void *arg1, s32 arg2
         s32 oldVal;
 
         ph = &h;
-        func_001DC650(ph, arg1);
+        mNetwork__initHandleFromCast(ph, arg1);
         hp = ph->p;
         vcall(&s, *arg3);
         adhoc__boxInt(&u, func_001FA370(hp, c_str(&s)) != 0);
@@ -100,6 +100,6 @@ extern "C" void MNetwork__billingPurchaseProduct(s32 *arg0, void *arg1, s32 arg2
         }
         HInt__dtor(&u, 2);
         release(&s);
-        func_001DC5F8(ph, 2);
+        mNetworkHandle__destroy(ph, 2);
     }
 }

@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-stl */
 /* Value setter, type 7 (map): a new reference-counted map object copied from another one. The
    map is SGI STL's _Rb_tree<Str2, pair<const Str2, Val>> (include/stl/stl_tree.h) whose copy
-   constructor is inlined; _M_copy is func_006062F0 (same types as its source). */
+   constructor is inlined; _M_copy is stl__Rb_tree__M_copy_006062F0 (same types as its source). */
 #include <stl_tree.h>
 
 extern "C" void *func_00575E60(int heap, int size);
@@ -102,7 +102,7 @@ struct Val { int type; int v; bool isObj() const { return type == 13; } };
 extern "C" void func_004768C0(Val *);
 extern "C" Val *func_00476768_v(Val *, const Val *) __asm__("func_00476768");
 extern "C" void func_004767E8(Val *);
-extern "C" int func_00477298(Val *);
+extern "C" int engine__readWordAt0x4_00477298(Val *);
 extern "C" int func_0047A858(int);
 extern "C" void *exception__structor_0(int size);
 
@@ -121,7 +121,7 @@ struct Obj {
         func_00476768_v(&val, &o.val);
         if (val.isObj()) {
             func_004767E8(&val);
-            in.setN(func_0047A858(func_00477298(&val)));
+            in.setN(func_0047A858(engine__readWordAt0x4_00477298(&val)));
         }
     }
 };

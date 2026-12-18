@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0029CB18(void *buf);
+extern "C" void mGamePort__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0029C9E8(void *handle, s32 flags);
+extern "C" void mGamePortHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MGamePort__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0029CB18(temporaryHandle);
+    mGamePort__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MGamePort__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0029C9E8(temporaryHandle, 2);
+    mGamePortHandle__destroy(temporaryHandle, 2);
 }

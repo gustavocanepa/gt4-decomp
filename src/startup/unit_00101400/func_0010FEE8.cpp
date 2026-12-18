@@ -17,7 +17,7 @@ struct B {
 };
 struct A { char p[0x46C]; s32 u46C; char q[4]; s32 u474; char r[0x4B0 - 0x478]; s32 u4B0; };
 extern "C" void func_0010FE40(void *);
-extern "C" void func_001234F0(int);
+extern "C" void startup__writeWordAtGlobal0x618710(int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" void func_001D3AD0(void *);
 extern "C" void func_00387EF0(void *, s32, int);
@@ -28,7 +28,7 @@ extern "C" void func_003EA2A8(void *);
 extern "C" void func_003EA410(void *);
 extern "C" s32 func_003EB0D0(void *);
 extern "C" void func_0042FC98(s32, void *);
-extern "C" s64 func_004454C0(void *);
+extern "C" s64 race__readDoublewordAt0x0(void *);
 extern "C" s64 SPEC_DATABASE__RaceSpec__getCourseCode(s32);
 extern char D_0068D288[], D_0068D290[], D_0068D2B0[];
 extern s32 D_00618714, D_00618718, D_00622F4C;
@@ -39,7 +39,7 @@ extern "C" void func_0010FEE8(A *a, B *b) {
     s32 saved = a->u4B0;
     s32 one = 1;
     D_00618718 = one;
-    func_001234F0((int)b);
+    startup__writeWordAtGlobal0x618710((int)b);
     for (;;) {
         func_0010FE40(D_0068D288);
         if (D_00618714 < 0) break;
@@ -48,7 +48,7 @@ extern "C" void func_0010FEE8(A *a, B *b) {
         s64 *s0 = (s64 *)((char *)s4->u60->u8->u0 + 0x20);
         s32 s2 = s4->u70;
         func_001D3AD0(r);
-        r->u0 = func_004454C0(s0);
+        r->u0 = race__readDoublewordAt0x0(s0);
         r->u8 = SPEC_DATABASE__RaceSpec__getCourseCode(s2);
         V *v = &b->vt->v300;
         s32 res = v->fn((char *)b + v->d, &r->u14);
@@ -65,7 +65,7 @@ extern "C" void func_0010FEE8(A *a, B *b) {
         W *w = &b->vt->w2C0;
         w->fn((char *)b + w->d);
     }
-    func_001234F0(0);
+    startup__writeWordAtGlobal0x618710(0);
     a->u4B0 = saved;
     if (func_003EB0D0(b) != 0) {
         a->u4B0 = 0;

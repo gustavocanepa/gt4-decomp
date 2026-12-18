@@ -16,9 +16,9 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001DC650(void *);
+extern "C" void mNetwork__initHandleFromCast(void *);
 extern "C" s32 func_001F27A8(s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -29,9 +29,9 @@ extern "C" void MNetwork__getTotalChannels(s32 *arg0) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_001DC650(buf0);
+    mNetwork__initHandleFromCast(buf0);
     v_s0 = func_001F27A8(buf0[0]);
-    func_001DC5F8(buf0, 0x2);
+    mNetworkHandle__destroy(buf0, 0x2);
     adhoc__boxInt(buf0, v_s0);
     if (arg0 != buf0) {
         newVal = buf0[0];

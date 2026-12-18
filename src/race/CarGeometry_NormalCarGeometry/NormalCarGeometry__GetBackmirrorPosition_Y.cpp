@@ -2,8 +2,8 @@
 
 struct Obj;
 
-extern "C" s32 func_0038D0C0(Obj *arg0);
+extern "C" s32 race__readWordAt0x50Via0x8OrZero(Obj *arg0);
 
 extern "C" f32 NormalCarGeometry__GetBackmirrorPosition_Y(Obj *arg0) {
-    return *(f32 *)(func_0038D0C0(arg0) + 0x8C);
+    return *(f32 *)(race__readWordAt0x50Via0x8OrZero(arg0) + 0x8C);
 }

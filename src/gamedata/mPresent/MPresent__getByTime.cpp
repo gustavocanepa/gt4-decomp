@@ -22,13 +22,13 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0019FA08(void *);
-extern "C" s32 func_00439E00(s32, s32);
+extern "C" void * mPresent__initHandleFromCast(void *);
+extern "C" s32 race__adjustArg1By0x364_00439E00(s32, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0019F9B0(void *, s32);
+extern "C" void mPresentHandle__destroy(void *, s32);
 
 extern "C" void MPresent__getByTime(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -39,9 +39,9 @@ extern "C" void MPresent__getByTime(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 oldVal;
     if (arg2 > 0) {
         p_s2 = buf1;
-        func_0019FA08(p_s2);
+        mPresent__initHandleFromCast(p_s2);
         v_s0 = *(s32 *)((char *)*p_s2 + 0x10);
-        adhoc__boxInt(buf0, func_00439E00(v_s0, vcall_58((char *)*(s32 *)arg3)) != 0);
+        adhoc__boxInt(buf0, race__adjustArg1By0x364_00439E00(v_s0, vcall_58((char *)*(s32 *)arg3)) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
@@ -54,6 +54,6 @@ extern "C" void MPresent__getByTime(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0019F9B0(p_s2, 0x2);
+        mPresentHandle__destroy(p_s2, 0x2);
     }
 }

@@ -13,24 +13,24 @@ struct Arg1 {
     s32 unk84;
 };
 extern "C" s32 func_001564D8(void *);
-extern "C" void *func_00450B20(void *, s32, s32);
+extern "C" void *engine__forwardWordAt0x0_00450B20(void *, s32, s32);
 extern "C" void func_00454410(void *);
 extern "C" void func_004AFD50(void *);
 extern "C" void free(s32) throw();
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void *func_005A4724(void *, void *, s32);
 extern "C" void func_005ADF20(s32);
 
 extern "C" void func_00155D80(char *arg0, Arg1 *arg1, u32 arg2) {
     char *s5 = arg0 + 0xEC;
-    func_00576788(s5);
+    acquireLock(s5);
     *(s32 *)(arg0 + 0x150) = 0;
     Sub *sub = arg1->unk4C;
     if (arg1->unk84 == 0) {
         s32 n = sub->unk34;
         s32 p = sub->unk30;
-        void *o = func_00450B20(arg0 + 0x2A4, arg2 == 0, n);
+        void *o = engine__forwardWordAt0x0_00450B20(arg0 + 0x2A4, arg2 == 0, n);
         func_005A4724(o, (void *)p, n);
         free(p);
         func_00454410(o);
@@ -42,5 +42,5 @@ extern "C" void func_00155D80(char *arg0, Arg1 *arg1, u32 arg2) {
     } else {
         func_004AFD50(sub);
     }
-    func_005767C0(s5);
+    releaseLock(s5);
 }

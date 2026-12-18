@@ -16,8 +16,8 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002FC8C8(void *, s32);
-extern "C" s32 func_002FE250(s32);
+extern "C" void hInt__initHandleFromCast(void *, s32);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" s32 func_00427660(s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -32,8 +32,8 @@ extern "C" void MRunViewer__getRaceDebugFlag(s32 *arg0, void *arg1, s32 arg2) {
     s32 newVal;
     s32 oldVal;
     if ((s32)arg1 > 0) {
-        func_002FC8C8(buf0, arg2);
-        t1 = func_00427660(func_002FE250(buf0[0]));
+        hInt__initHandleFromCast(buf0, arg2);
+        t1 = func_00427660(adhoc__readWordAt0x10_002FE250(buf0[0]));
         p_s2 = buf1;
         adhoc__boxInt(p_s2, t1);
         if (arg0 != p_s2) {

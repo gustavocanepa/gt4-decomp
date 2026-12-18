@@ -1,9 +1,9 @@
-extern "C" void func_002F7BC0(void *b, void *value);
+extern "C" void hFloat__initHandleFromCast(void *b, void *value);
 extern "C" void HFloat__dtor(void *b, int in_chrg);
-extern "C" float func_002F9158(int v);
-extern "C" void func_00151888(void *a, void *self);
-extern "C" void func_00151830(void *a, int in_chrg);
-extern "C" void func_00154300(void *obj, float v);
+extern "C" float adhoc__readFloatAt0x10(int v);
+extern "C" void mCarModel__initHandleFromCast(void *a, void *self);
+extern "C" void mCarModelHandle__destroy(void *a, int in_chrg);
+extern "C" void gamedata__writeFloatAt0x8C(void *obj, float v);
 
 struct A {
     void *p;
@@ -20,10 +20,10 @@ extern "C" void MCarModel__set_additionalModelScale(void *arg0, void *self, void
 {
     B b;
     A a;
-    func_002F7BC0(&b, value);
-    func_00151888(&a, self);
+    hFloat__initHandleFromCast(&b, value);
+    mCarModel__initHandleFromCast(&a, self);
     void *o = obj(&a);
-    func_00154300(o, func_002F9158(b.v[0]));
-    func_00151830(&a, 2);
+    gamedata__writeFloatAt0x8C(o, adhoc__readFloatAt0x10(b.v[0]));
+    mCarModelHandle__destroy(&a, 2);
     HFloat__dtor(&b, 2);
 }

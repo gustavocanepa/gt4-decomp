@@ -10,8 +10,8 @@ struct V0 { s32 a, b, c, d; V0() : d(0), b(0), c(0) {} };
 struct Base { s32 u0; Base() : u0(0) {} };
 struct E { s32 h, a, b, c, d, e, f, g, k; f32 s; E() : a(0), b(0), c(0), d(0), e(0), f(1), g(1), k(3), s(1.0f) {} };
 struct R { s32 v; };
-extern "C" R func_003309F0(void *);
-struct W { char pad[0x2C]; W() { func_003309F0(this); } };
+extern "C" R stl__vector__insert_fill_003309F0(void *);
+struct W { char pad[0x2C]; W() { stl__vector__insert_fill_003309F0(this); } };
 struct Obj : Base {
     char p4[0x18];
     E e0;

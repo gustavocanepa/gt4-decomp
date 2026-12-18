@@ -11,8 +11,8 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_00129870(void *arg0, int arg1);
-extern "C" void func_001298C8(void *arg0, void *arg1);
+extern "C" void mRaceCourseMapFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mRaceCourseMapFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -25,7 +25,7 @@ extern "C" void func_005C4A40(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
     Handle o;
     Handle *po = &o;
 
-    func_001298C8(po, arg1);
+    mRaceCourseMapFace__initHandleFromCast(po, arg1);
     {
         void *r = (hget(po)->*pmf)();
         Handle *ph = &h;
@@ -42,5 +42,5 @@ extern "C" void func_005C4A40(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
         }
         HInt__dtor(ph, 2);
     }
-    func_00129870(po, 2);
+    mRaceCourseMapFaceHandle__destroy(po, 2);
 }

@@ -27,8 +27,8 @@ struct Obj : public Base {
     char pad2[0x1000];
 };
 extern "C" {
-void func_003BB440(s32, s32);
-s64 *func_00441248(void *);
+void race__passResultAsSecondArgument_003BB440(s32, s32);
+s64 *race__passWordAt0x490AsSecondArg_00441248(void *);
 void func_004452F8(void *, void *);
 s32 func_00447C78(void *);
 }
@@ -36,7 +36,7 @@ extern char D_0068D898[];
 extern G *D_00622F4C;
 extern "C" void func_00118540(Obj *self) {
     char *m = (char *)self + 0x130;
-    func_003BB440((s32)self, (s32)D_0068D898);
+    race__passResultAsSecondArgument_003BB440((s32)self, (s32)D_0068D898);
     *(s32 *)((char *)self + 0xB0) = 0;
     s32 n = D_00622F4C->c4;
     if (self->v18()->b3e < n) {
@@ -45,8 +45,8 @@ extern "C" void func_00118540(Obj *self) {
     self->v9(n);
     self->v3(func_00447C78(D_00622F4C->x4));
     char *t = (char *)D_00622F4C + 0x13938;
-    s32 eq = (~*func_00441248(t)) == 0;
+    s32 eq = (~*race__passWordAt0x490AsSecondArg_00441248(t)) == 0;
     if (!eq) {
-        func_004452F8(m, func_00441248(t));
+        func_004452F8(m, race__passWordAt0x490AsSecondArg_00441248(t));
     }
 }

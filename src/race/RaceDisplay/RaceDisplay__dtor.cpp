@@ -28,7 +28,7 @@ extern char RaceOdometer__vtable[];
 extern char RaceDigitalSpeedmeter__vtable[];
 extern char RaceRankDisplay__vtable[];
 extern char RaceMeterBase__vtable[];
-extern "C" void func_0039B370();
+extern "C" void race__passAddress0x621518AsArg0();
 extern "C" void RaceTexturePanel__dtor(void *, int);
 extern "C" void RaceMTRMeterPanel__dtor(void *, int);
 extern "C" void RaceMTRGravityMeter__dtor(void *, int);
@@ -137,7 +137,7 @@ extern "C" void RaceDisplay__dtor(char *self, int deleteFlags) {
     temp_v0 = D_00621510 - 1;
     D_00621510 = temp_v0;
     if (temp_v0 == 0) {
-        func_0039B370();
+        race__passAddress0x621518AsArg0();
     }
     temp_v1 = self + 0x3EEC;
     *(void **)(temp_v1 + 0x14) = RaceMusicDisplay__vtable;

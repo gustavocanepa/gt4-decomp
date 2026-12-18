@@ -24,7 +24,7 @@ extern char D_0068D568[];
 extern "C" s32 func_00110570(S1 *, s32);
 extern "C" void func_00110898(Arg0 *, S1 *);
 extern "C" void func_00114390(Arg0 *, Arg1 *);
-extern "C" s32 func_0035E3F0(Cfg *);
+extern "C" s32 race__readWordAt0x71C(Cfg *);
 extern "C" void RaceEntryBase__sortByRank(A60 *);
 extern "C" u8 RaceOrganization__getScore(S1 *, s32);
 extern "C" void func_0042F270(void *, s32, u8, u8, s32);
@@ -63,7 +63,7 @@ extern "C" void func_00114498(Arg0 *screen, Arg1 *session, u8 *bestRank) {
         A60 *entries = state->p60;
         s32 value, rank, amount;
         RaceEntryBase__sortByRank(entries);
-        value = func_0035E3F0(state->p60->p8->p0->p18);
+        value = race__readWordAt0x71C(state->p60->p8->p0->p18);
         rank = func_00110570(state, 0);
         amount = func_004475A8(state->p70, rank);
         func_0043AFF0(resultRecord, rank + 1);

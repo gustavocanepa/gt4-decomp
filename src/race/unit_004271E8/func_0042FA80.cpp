@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern char D_006879A0[];
-extern "C" s32 func_0043A3F8(s32 *self);
+extern "C" s32 race__storeAddress0x687E10At0x0(s32 *self);
 extern "C" void *func_0043DC20(void *self);
 
 struct func_0042FA80_obj {
@@ -40,7 +40,7 @@ struct func_0042FA80_obj {
 };
 
 extern "C" void func_0042FA80(void *self) {
-    func_0043A3F8((s32 *)self);
+    race__storeAddress0x687E10At0x0((s32 *)self);
     ((struct func_0042FA80_obj *)self)->vtbl = D_006879A0;
     func_0043DC20((char *)self + 0xD8);
     func_0043DC20((char *)self + 0x598);

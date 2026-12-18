@@ -40,7 +40,7 @@ union Tm { long long v; double d; };
 extern char D_006950D8[];
 struct Self { char pad0[0x78]; char name[0x20]; };
 struct Src { char pad0[0xF8]; vector<u8, PlainAlloc<u8> > v; };
-extern "C" long long func_001CD840(void);
+extern "C" long long media__adjustArg0By0x24ToAdjustArg0By0xD(void);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" s32 func_001CF400(Self *, void *);
 extern "C" s32 func_001D0678(Self *, Src *);
@@ -49,7 +49,7 @@ extern "C" void func_001D4D10(u8 *, s32, s32, s32, float, float);
 extern "C" s32 func_001CCEC8(Self *, void *, u8 *, s32, s32);
 
 extern "C" s32 func_001D0698(Self *self, void *arg1, Src *src, s32 arg3) {
-    long long t = func_001CD840();
+    long long t = media__adjustArg0By0x24ToAdjustArg0By0xD();
     volatile long long keep;
     keep = t;
     int hi = (int)(t >> 32) & 0x1FFFF;

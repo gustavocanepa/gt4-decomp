@@ -27,17 +27,17 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0);
 extern "C" void func_00314928(s32 arg0, Str *arg1);
 
 extern "C" void string__set_value(void *arg0, s32 arg1, s32 n, Obj **args) {
     s32 tmp[4];
     Str s;
     Str *ps;
-    func_00312370(tmp);
+    hString__initHandleFromCast(tmp);
     {
         Obj *o = *args;
         s32 h;
@@ -52,8 +52,8 @@ extern "C" void string__set_value(void *arg0, s32 arg1, s32 n, Obj **args) {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
-    func_00312318(tmp, 2);
+    hStringHandle__destroy(tmp, 2);
 }

@@ -16,15 +16,15 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001978D0(void *);
-extern "C" void func_0022AD20(void *, void *);
+extern "C" void mPhotoRenderFace__initHandleFromCast(void *);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
 extern "C" s32 func_0019AA18(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
-extern "C" void func_00197878(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
+extern "C" void mPhotoRenderFaceHandle__destroy(void *, s32);
 
 extern "C" void MPhotoRenderFace__isRendering(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -37,10 +37,10 @@ extern "C" void MPhotoRenderFace__isRendering(s32 *arg0, void *arg1, s32 arg2, c
     s32 newVal;
     s32 oldVal;
     p_s4 = buf1;
-    func_001978D0(p_s4);
+    mPhotoRenderFace__initHandleFromCast(p_s4);
     p_s3 = buf3;
     v_s1 = *p_s4;
-    func_0022AD20(p_s3, arg3);
+    mRenderContext__initHandleFromCast(p_s3, arg3);
     adhoc__boxInt(buf0, func_0019AA18(v_s1, *p_s3) != 0);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -54,6 +54,6 @@ extern "C" void MPhotoRenderFace__isRendering(s32 *arg0, void *arg1, s32 arg2, c
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_0022ACC8(p_s3, 0x2);
-    func_00197878(p_s4, 0x2);
+    mRenderContextHandle__destroy(p_s3, 0x2);
+    mPhotoRenderFaceHandle__destroy(p_s4, 0x2);
 }

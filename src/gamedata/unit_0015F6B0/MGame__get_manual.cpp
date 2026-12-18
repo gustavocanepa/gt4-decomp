@@ -12,13 +12,13 @@ struct H {
     Inner *p10;
 };
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void *func_0015F3E0(void *arg0);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void *mGame__initHandleFromCast(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" s32 func_00430878(S00430830 *arg0);
+extern "C" s32 race__maskWordAt0x4CWith0x1(S00430830 *arg0);
 
 static inline H *get(H **p) {
     return *p;
@@ -31,8 +31,8 @@ extern "C" void MGame__get_manual(s32 *arg0) {
     s32 v;
     s32 newVal;
     s32 oldVal;
-    func_0015F3E0(tmp);
-    v = func_00430878((S00430830 *)get(tmp)->p10->mD8);
+    mGame__initHandleFromCast(tmp);
+    v = race__maskWordAt0x4CWith0x1((S00430830 *)get(tmp)->p10->mD8);
     pb = buf0;
     adhoc__boxInt(pb, v);
     if (arg0 != pb) {
@@ -47,5 +47,5 @@ extern "C" void MGame__get_manual(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(pb, 2);
-    func_0015F388(tmp, 2);
+    mGameHandle__destroy(tmp, 2);
 }

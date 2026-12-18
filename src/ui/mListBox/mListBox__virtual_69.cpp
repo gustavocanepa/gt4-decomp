@@ -91,15 +91,15 @@ static inline void sendEvent(const Event &event, RangeState *state, Context *con
 
 // List-box fields recovered from the constructor and matched accessors.
 struct Item { char unknown[0x14]; float width, height; };
-extern "C" void mColorChipFace__virtual_69(RangeState *, Context *, int);
+extern "C" void mColorChipFace__noOp(RangeState *, Context *, int);
 extern char D_008381C8[];
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void mListBox__setFocusIndex(RangeState *, int);
 extern "C" float func_002B2400(RangeState *);
 // Matched leaf accessor; it cannot throw.
 extern "C" float func_002B1FE0(RangeState *) throw();
-extern "C" float func_002D4980(RangeState *);
+extern "C" float ui__readFloatAt0xB8_002D4980(RangeState *);
 extern "C" float mListBox__get_width(RangeState *);
 extern "C" float mListBox__getTotal(RangeState *);
 extern "C" float func_002B2340(RangeState *);
@@ -127,8 +127,8 @@ static inline int ceilPositive(float f) {
 static inline int copyBound(const int &value) { return value; }
 
 extern "C" void mListBox__virtual_69(RangeState *state, Context *context) {
-    mColorChipFace__virtual_69(state, context, 0);
-    func_00576788(D_008381C8);
+    mColorChipFace__noOp(state, context, 0);
+    acquireLock(D_008381C8);
     if (state->resetVisibility) {
         state->resetVisibility = 0;
         for (int i = state->first; i <= state->last; ++i)
@@ -143,7 +143,7 @@ extern "C" void mListBox__virtual_69(RangeState *state, Context *context) {
     }
     if (state->focusIndex >= 0) {
         // Smoothly scroll toward the focused item, then clamp the visible range.
-        float stride = func_002B1FE0(state) + func_002D4980(state);
+        float stride = func_002B1FE0(state) + ui__readFloatAt0xB8_002D4980(state);
         float width = mListBox__get_width(state);
         float total = mListBox__getTotal(state);
         float target = func_002B2400(state);
@@ -217,7 +217,7 @@ extern "C" void mListBox__virtual_69(RangeState *state, Context *context) {
                 }
                 float cross = func_002B1FB8(state) - func_002B2060(state, i);
                 func_002B20A0(state, i, position, cross * state->crossAlignment);
-                position += func_002B2020(state, i) + func_002D4980(state);
+                position += func_002B2020(state, i) + ui__readFloatAt0xB8_002D4980(state);
                 if (state->dragIndex < 0) mListBox__setItemActive(state, i, 0);
             } else if (state->focusWidget && i == state->focusIndex) {
                 float cross = func_002B1FB8(state) - func_002B2158(state);
@@ -295,5 +295,5 @@ extern "C" void mListBox__virtual_69(RangeState *state, Context *context) {
             sendEvent<20>(func_0020D738(state->expiredCallback, 2, context, expired.p), state, context);
         }
     }
-    func_005767C0(D_008381C8);
+    releaseLock(D_008381C8);
 }

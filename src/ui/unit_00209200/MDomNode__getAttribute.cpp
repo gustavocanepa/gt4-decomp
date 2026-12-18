@@ -21,24 +21,24 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00312370(void *, s32);
-extern "C" void func_00208F70(void *, s32);
-extern "C" u8 *func_00314920(u8 *);
+extern "C" void hString__initHandleFromCast(void *, s32);
+extern "C" void mDomNode__initHandleFromCast(void *, s32);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *);
 extern "C" void func_00209C30(void *, void *, void *);
-extern "C" void func_00208F18(void *, s32);
-extern "C" void func_00312318(void *, s32);
+extern "C" void mDomNodeHandle__destroy(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
 extern "C" char *func_005C2560(Rep *);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -54,13 +54,13 @@ extern "C" void MDomNode__getAttribute(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) 
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_00312370(buf0, arg3);
+        hString__initHandleFromCast(buf0, arg3);
         p_s1 = buf2;
         p_s4 = buf1;
-        func_00208F70(p_s1, arg1);
+        mDomNode__initHandleFromCast(p_s1, arg1);
         v_s0 = (void *)p_s1[0];
-        func_00209C30(p_s4, v_s0, func_00314920((u8 *)buf0[0]));
-        func_00208F18(p_s1, 2);
+        func_00209C30(p_s4, v_s0, adhoc__add0x10ToInput_00314920((u8 *)buf0[0]));
+        mDomNodeHandle__destroy(p_s1, 2);
         if (p_s4[0] != 0) {
             Obj *o = (Obj *)p_s4[0];
             char *d = o->str;
@@ -72,7 +72,7 @@ extern "C" void MDomNode__getAttribute(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) 
                 r->ref++;
             }
             p_s3->p = d;
-            func_00314B20(p_s1, p_s3);
+            hString__allocateHandle(p_s1, p_s3);
             if (arg0 != p_s1) {
                 newVal = p_s1[0];
                 if (newVal != 0) {
@@ -84,10 +84,10 @@ extern "C" void MDomNode__getAttribute(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) 
                 }
                 *arg0 = newVal;
             }
-            func_00312318(p_s1, 2);
+            hStringHandle__destroy(p_s1, 2);
             str_release(p_s3);
         }
-        func_00208F18(p_s4, 2);
-        func_00312318(buf0, 2);
+        mDomNodeHandle__destroy(p_s4, 2);
+        hStringHandle__destroy(buf0, 2);
     }
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_0022AD20(s32 *arg0);
-extern "C" s32 func_0022FB50(s32 arg0);
-extern "C" void func_00232BF0(s32 *arg0, s32 *arg1);
+extern "C" void mRenderContext__initHandleFromCast(s32 *arg0);
+extern "C" s32 ui__readWordAt0x0Via0x38(s32 arg0);
+extern "C" void mRootWindowHandle__initRetained(s32 *arg0, s32 *arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_00232C20(s32 *arg0, s32 arg1);
-extern "C" void func_0022ACC8(s32 *arg0, s32 arg1);
+extern "C" void mRootWindowHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mRenderContextHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MRenderContext__getCurrentPage(s32 *arg0) {
     s32 buf0[4];
@@ -17,9 +17,9 @@ extern "C" void MRenderContext__getCurrentPage(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_0022AD20(p1);
-    temp = func_0022FB50(*p1);
-    func_00232BF0(buf0, ptemp);
+    mRenderContext__initHandleFromCast(p1);
+    temp = ui__readWordAt0x0Via0x38(*p1);
+    mRootWindowHandle__initRetained(buf0, ptemp);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -31,6 +31,6 @@ extern "C" void MRenderContext__getCurrentPage(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00232C20(buf0, 2);
-    func_0022ACC8(p1, 2);
+    mRootWindowHandle__destroy(buf0, 2);
+    mRenderContextHandle__destroy(p1, 2);
 }

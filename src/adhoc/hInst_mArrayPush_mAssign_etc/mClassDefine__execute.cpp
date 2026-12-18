@@ -14,8 +14,8 @@ struct Heap {
     const char *name;
 };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, u32 size, s32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, u32 size, s32 align, const char *name);
 extern "C" u32 func_0057F260(const char *s);
 
 struct Rep {
@@ -25,7 +25,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -129,9 +129,9 @@ struct ClassDefine {
 
 extern const char HSymbol__new_00322068[];
 
-extern "C" void *func_00322060(void *thread);
+extern "C" void *adhoc__readWordAt0x20_00322060(void *thread);
 extern "C" void func_003069F8(void *context, Value *out, s32 *sym);
-extern "C" int func_002F2AA8(ClassRef *out, Value *value);
+extern "C" int hClass__tryAssignHandle(ClassRef *out, Value *value);
 extern "C" void func_00321EC8(void *thread, Value *out, s32 *sym);
 extern "C" const char *HSymID__GetName(s32 sym);
 extern "C" void *hClass__GetClassID(void);
@@ -142,13 +142,13 @@ extern "C" void HModuleFrame__structor_0(void *thread, void *cls);
 extern "C" void mClassDefine__execute(ClassDefine *self, void *thread) {
     WeakClassRef *h = &self->cls;
     if (h->get() == 0) {
-        void *context = func_00322060(thread);
+        void *context = adhoc__readWordAt0x20_00322060(thread);
         Value value;
         func_003069F8(context, &value, &self->name);
         ClassRef cls;
-        if (func_002F2AA8(&cls, &value) == 0) {
+        if (hClass__tryAssignHandle(&cls, &value) == 0) {
             func_00321EC8(thread, &value, &self->super);
-            if (func_002F2AA8(&cls, &value) != 0) {
+            if (hClass__tryAssignHandle(&cls, &value) != 0) {
                 Value args[2];
                 args[0] = StringRef(String(HSymID__GetName(self->name)));
                 args[1] = cls;

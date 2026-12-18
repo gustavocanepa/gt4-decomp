@@ -34,12 +34,12 @@ struct Hnd {
 
 extern char D_006901F0[];
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void func_0015F3E0(void *arg0, void *arg1);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0042EA18(void *arg0, void *arg1);
 extern "C" s32 func_00447BB8(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -62,14 +62,14 @@ extern "C" void MGame__setCarAvailable(void *arg0, void *arg1, s32 arg2, Obj **a
             Rep *q = (Rep *)(u.s.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
         if (r != -1) {
-            func_0015F3E0(u.buf, arg1);
+            mGame__initHandleFromCast(u.buf, arg1);
             char *tgt = (char *)((Hnd *)u.buf[0])->p10 + 0x36550;
             func_0042EA18(tgt, (void *)r);
-            func_0015F388(u.buf, 2);
+            mGameHandle__destroy(u.buf, 2);
         }
     }
 }

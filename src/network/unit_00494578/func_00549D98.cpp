@@ -7,8 +7,8 @@ extern "C" Obj *D_0064C3E4;
 extern "C" {
 int func_005B72A8();
 void func_00574EB0(void *);
-void func_00576788(void *);
-void func_005767C0(void *);
+void acquireLock(void *);
+void releaseLock(void *);
 void func_00549C40(void *) throw();
 int func_005ADBD0(int);
 int func_0054AE70(int,void *,int,int);
@@ -38,9 +38,9 @@ p->src.cmd=0;
 if(enabled) __asm__ volatile("ei");
 switch(q->cmd) {
 case 1:
-func_00576788((char *)D_0064C3E4+0x34);
+acquireLock((char *)D_0064C3E4+0x34);
 func_00549C40((char *)p+0x68);
-func_005767C0((char *)D_0064C3E4+0x34);
+releaseLock((char *)D_0064C3E4+0x34);
 break;
 case 2:
 handler=q->cb; handlerArg=q->arg; status=func_0054AE70(q->id,q->data,q->a,q->c);

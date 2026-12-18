@@ -1,6 +1,6 @@
 extern char *D_0064C3E4;
-extern "C" void func_00576788(char *);
-extern "C" void func_005767C0(char *);
+extern "C" void acquireLock(char *);
+extern "C" void releaseLock(char *);
 extern "C" int func_0054A370(int) throw();
 extern "C" int func_0054A8A8(int,int) throw() __attribute__((const));
 extern "C" void func_00549858(char *,int,int) throw();
@@ -10,7 +10,7 @@ extern "C" int func_005623C8(int,void *,int);
 extern "C" int func_00561E00(int);
 extern "C" int func_0054B698(int id,char *name,void *buf,int off,int size) {
  int error=1;
- func_00576788(D_0064C3E4+0x34);
+ acquireLock(D_0064C3E4+0x34);
  int result=-1;
  if(func_0054A370(id)) {
   int negative;
@@ -41,6 +41,6 @@ extern "C" int func_0054B698(int id,char *name,void *buf,int off,int size) {
  }
  int offset=((id/4)*111+(id%4)*27)*4;
  *(int *)(offset+(int)D_0064C3E4+0xc0)=result;
- func_005767C0(D_0064C3E4+0x34);
+ releaseLock(D_0064C3E4+0x34);
  return error==0 ? result : -error;
 }

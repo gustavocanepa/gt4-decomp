@@ -11,8 +11,8 @@ void func_004AD118(Obj*) throw();
 void func_004AD438(Self*,Obj*) throw();
 void func_004AD5E0(Self*,Obj*) throw();
 void func_004AD6D8(Self*,Obj*) throw();
-void func_00576788(Obj*);
-void func_005767C0(Obj*);
+void acquireLock(Obj*);
+void releaseLock(Obj*);
 }
 static inline int blocked(Obj *o) { return o->f80 ^ 3; }
 static inline int test(Self *s,Obj *o) { TestEntry *v=(TestEntry*)(s->vt+0x60); return v->fn((char*)s+v->delta,o); }
@@ -55,7 +55,7 @@ refresh:
         }
 post:
         o->f98=0;
-        func_00576788(o);
+        acquireLock(o);
         if((o->f9c || o->f84) && blocked(o)) {
             if(changed==0) func_004AD438(self,o);
             else func_004AD5E0(self,o);
@@ -64,7 +64,7 @@ post:
             if(refreshed==0) func_004AD118(o);
             refreshed=1;
         }
-        func_005767C0(o);
+        releaseLock(o);
         if(refreshed) {
             VEntry *v=o->vt+9;
             v->fn((char*)o+v->delta);

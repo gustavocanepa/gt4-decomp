@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_0024AAD8;
 extern BuiltinSymbol HSymbol__OP_INVERT_0024AAD8;
 extern char D_00619220[];
 extern char D_00699240[];
-extern "C" void func_00248D38(void);
-extern "C" void func_00248D60(void);
-extern "C" void func_00248D88(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mToolTipFace__createScriptClass(void);
+extern "C" void mToolTipFace__registerScriptClass(void);
+extern "C" void mToolTipFace__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_0024AAD8__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_0024AAD8__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0024AAD8, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0024AAD8, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0024AAD8, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619220, D_00699240, 0x154, func_00248D38, func_00248D60, func_00248D88);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619220, D_00699240, 0x154, mToolTipFace__createScriptClass, mToolTipFace__registerScriptClass, mToolTipFace__clearScriptClass);
 }

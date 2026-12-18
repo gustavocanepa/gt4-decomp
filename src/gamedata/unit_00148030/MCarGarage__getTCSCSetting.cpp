@@ -16,10 +16,10 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" void *func_00147D80(void *arg0);
-extern "C" s32 func_0043F180(void *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *arg0);
+extern "C" s32 race__readU8At0x15EByIndexAt0x490(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, int arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -33,10 +33,10 @@ static inline s32 vcall(Obj *o) {
 extern "C" void MCarGarage__getTCSCSetting(void **arg0, void *arg1, s32 n, Obj **args) {
     Handle h;
     void *o;
-    func_0013BDC0(&h, arg1);
-    o = func_00147D80(h.p);
-    func_0013BD68(&h, 2);
-    adhoc__boxInt(&h, vcall(*args) != 0 ? -1 : func_0043F180(o));
+    mCarGarage__initHandleFromCast(&h, arg1);
+    o = gamedata__readWordAt0x14_00147D80(h.p);
+    mCarGarageHandle__destroy(&h, 2);
+    adhoc__boxInt(&h, vcall(*args) != 0 ? -1 : race__readU8At0x15EByIndexAt0x490(o));
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;
         if (p != 0) {

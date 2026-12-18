@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Builds a rotation matrix from two angles stored in the object (yaw at +0x10, pitch at +0xC, inferred from the
- * sin/cos pairs and how they are used) and rotates the position of camera cameraIndex (record from func_0038DC00,
+ * sin/cos pairs and how they are used) and rotates the position of camera cameraIndex (record from race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero,
  * position floats at +0x58..+0x60, scale at +0x64) into three outputs, each multiplied by the scale. Sin/cos pairs
  * come from func_0057D8A0 (which of a pair is sin is inferred from the matrix layout). The 4x4 float matrix is
  * written at +0x14 with the last row 0,0,0,1 and the flag at +8 is set to 1 (inferred: matrix valid). Entry m[2]
@@ -20,12 +20,12 @@ struct Self {
     float m[16];
 };
 
-extern "C" Cam *func_0038DC00(s32);
+extern "C" Cam *race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(s32);
 extern "C" void func_0057D8A0(float *, float *, float);
 
 extern "C" void func_003B21D8(Self *self, s32 cameraIndex, float *outX, float *outY, float *outZ) {
     float pitchSin, pitchCos, yawSin, yawCos;
-    Cam *cam = func_0038DC00(cameraIndex);
+    Cam *cam = race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(cameraIndex);
     float pitchAngle = self->pitch;
     func_0057D8A0(&yawSin, &yawCos, self->yaw);
     float nx = cam->posX;

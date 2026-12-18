@@ -1,11 +1,11 @@
 typedef int s32;
 extern "C" void func_00430958(s32 *p);
 struct Root { virtual ~Root(); };
-struct func_0043A3F8 : Root {
-    func_0043A3F8();
-    virtual ~func_0043A3F8();
+struct race__storeAddress0x687E10At0x0 : Root {
+    race__storeAddress0x687E10At0x0();
+    virtual ~race__storeAddress0x687E10At0x0();
 };
-struct D_00687A20 : func_0043A3F8 {
+struct D_00687A20 : race__storeAddress0x687E10At0x0 {
     s32 a[0x300];
     D_00687A20();
     virtual ~D_00687A20();

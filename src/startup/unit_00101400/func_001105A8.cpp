@@ -65,12 +65,12 @@ extern "C" void func_00430A58(void *, s32, s32);
 extern "C" void *func_00430D20(void *, s32);
 extern "C" void func_004320B8(void *, u32, s32, char *);
 extern "C" void *func_004323D0(void *, s32);
-extern "C" s64 func_004454C0(s64 *);
+extern "C" s64 race__readDoublewordAt0x0(s64 *);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s32 func_004472A0(void *);
 extern "C" s32 func_004482C0(s64);
 extern "C" s32 func_00448398(s32);
-extern "C" s32 func_0044AC20(void);
+extern "C" s32 race__return17(void);
 
 extern "C" void func_001105A8(Race *self, s32 *bestKind, u32 *bestTime) {
     s32 kind = 13;
@@ -107,8 +107,8 @@ extern "C" void func_001105A8(Race *self, s32 *bestKind, u32 *bestTime) {
     char blk[0x20];
     Record rec;
     s32 out;
-    rec.date = func_0044AC20();
-    rec.car = func_004482C0(func_004454C0(key));
+    rec.date = race__return17();
+    rec.car = func_004482C0(race__readDoublewordAt0x0(key));
     rec.course = func_00448398(name);
     rec.f0C = 0;
     rec.f10 = car.getParam(&out, 0x7073, 0);

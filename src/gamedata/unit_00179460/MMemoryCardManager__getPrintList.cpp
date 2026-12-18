@@ -24,12 +24,12 @@ struct Source {
 
 extern "C" Source *func_001D3A60(void);
 extern "C" void func_0017E520(Ref *r, void *value);
-extern "C" void func_0017D268(Ref *r, int in_chrg);
+extern "C" void mMemoryCardPlayListHandle__destroy(Ref *r, int in_chrg);
 
 extern "C" void MMemoryCardManager__getPrintList(Ref *out)
 {
     Ref tmp;
     func_0017E520(&tmp, func_001D3A60()->value);
     out->assign(tmp);
-    func_0017D268(&tmp, 2);
+    mMemoryCardPlayListHandle__destroy(&tmp, 2);
 }

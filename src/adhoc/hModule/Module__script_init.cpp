@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern "C" void func_00304210(void *arg0, void *arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_003041B8(void *arg0, int arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void hModule__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hModuleHandle__destroy(void *arg0, int arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 
 struct VEntry { s16 delta; s16 index; void (*fn)(void *, void *); };
 struct VObj { char pad0[4]; char *vtbl; };
@@ -23,14 +23,14 @@ extern "C" void Module__script_init(void *arg0, void *arg1, int count, void *nam
     if (count == 1) {
         A a;
         B b;
-        func_00304210(&a, arg1);
-        func_00312370(&b, name);
+        hModule__initHandleFromCast(&a, arg1);
+        hString__initHandleFromCast(&b, name);
         VObj *o = a.p;
         VEntry *e = (VEntry *)(o->vtbl + 0x190);
         char *self = (char *)o + e->delta;
-        u8 *arg = func_00314920((u8 *)get(&b));
+        u8 *arg = adhoc__add0x10ToInput_00314920((u8 *)get(&b));
         e->fn(self, arg);
-        func_00312318(&b, 2);
-        func_003041B8(&a, 2);
+        hStringHandle__destroy(&b, 2);
+        hModuleHandle__destroy(&a, 2);
     }
 }

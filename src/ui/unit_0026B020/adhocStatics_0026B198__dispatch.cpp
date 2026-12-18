@@ -77,13 +77,13 @@ extern char D_00619380[];
 extern char D_0069A1C0[];
 extern char D_00619398[];
 extern char D_0069A220[];
-extern "C" void func_0026A050(void);
-extern "C" void func_0026A078(void);
-extern "C" void func_0026A0A0(void);
-extern "C" void func_0026AD80(void);
-extern "C" void func_0026ADA8(void);
-extern "C" void func_0026ADD0(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mWindowContext__createScriptClass(void);
+extern "C" void mWindowContext__registerScriptClass(void);
+extern "C" void mWindowContext__clearScriptClass(void);
+extern "C" void mWindowContextPS2__createScriptClass(void);
+extern "C" void mWindowContextPS2__registerScriptClass(void);
+extern "C" void mWindowContextPS2__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_0026B198__dispatch(s32 initialize, s32 priority)
 {
@@ -159,6 +159,6 @@ extern "C" void adhocStatics_0026B198__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0026B198, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0026B198, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0026B198, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619380, D_0069A1C0, 0x34, func_0026A050, func_0026A078, func_0026A0A0);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619398, D_0069A220, 0x34, func_0026AD80, func_0026ADA8, func_0026ADD0);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619380, D_0069A1C0, 0x34, mWindowContext__createScriptClass, mWindowContext__registerScriptClass, mWindowContext__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619398, D_0069A220, 0x34, mWindowContextPS2__createScriptClass, mWindowContextPS2__registerScriptClass, mWindowContextPS2__clearScriptClass);
 }

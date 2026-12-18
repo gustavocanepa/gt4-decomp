@@ -27,8 +27,8 @@ extern "C" f32 func_00344828(void *, f32);
 extern "C" f32 func_00344858(void *, f32);
 extern "C" f32 func_00344888(void *, f32);
 extern "C" f32 func_003448B8(void *, f32);
-extern "C" f32 func_00345198(void *);
-extern "C" f32 func_003451A8(void *);
+extern "C" f32 race__readFloatAt0x658(void *);
+extern "C" f32 race__readFloatAt0x65C(void *);
 extern "C" f32 func_0036EA98(f32 *) throw();
 extern "C" f32 func_0036EAD8(f32) throw();
 extern "C" f32 func_0036EB98(f32, f32) throw();
@@ -37,7 +37,7 @@ extern "C" f32 func_00384B28(char *);
 extern "C" void func_00384B70(char *, f32);
 extern "C" void func_00384BC8(char *);
 extern "C" void func_00384EE8(char *, s32, s32, f32, f32);
-extern "C" void func_003FC618(char *, f32 *);
+extern "C" void race__adjustArg0By0x14_003FC618(char *, f32 *);
 extern "C" void func_003FC698(char *, f32 *);
 extern "C" void pglLock();
 extern "C" void pglUnlock();
@@ -81,7 +81,7 @@ extern "C" s32 func_00382E30(char *self, char *owner, s32 unused, char *car) {
     *hy *= 60.0f;
     *hz *= 60.0f;
     f32 speed2 = func_005F5010(here);
-    func_003FC618(car, here);
+    race__adjustArg0By0x14_003FC618(car, here);
     if (M2C_FIELD(self, s32 *, 0x1B8) < 0) {
         s32 count = *M2C_FIELD(owner, s32 **, 0x60);
         s32 i;
@@ -133,8 +133,8 @@ extern "C" s32 func_00382E30(char *self, char *owner, s32 unused, char *car) {
     s32 key = M2C_FIELD(self, s32 *, 0x184);
     char *swayA = self + 0x1A0;
     char *swayB = self + 0x1AC;
-    func_00384B70(swayA, func_00345198(model) * 0.5f);
-    func_00384B70(swayB, 2.0f * func_003451A8(model));
+    func_00384B70(swayA, race__readFloatAt0x658(model) * 0.5f);
+    func_00384B70(swayB, 2.0f * race__readFloatAt0x65C(model));
     f32 t = speed2 - 0x1.edd3bep+2f;
     if (t <= 0.0f)
         t = 0.0f;

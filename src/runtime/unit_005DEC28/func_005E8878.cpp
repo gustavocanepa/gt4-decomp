@@ -11,8 +11,8 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_002BAAE0(void *arg0, int arg1);
-extern "C" void func_002BAB38(void *arg0, void *arg1);
+extern "C" void mModelFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mModelFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -25,7 +25,7 @@ extern "C" void func_005E8878(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
     Handle o;
     Handle *po = &o;
 
-    func_002BAB38(po, arg1);
+    mModelFace__initHandleFromCast(po, arg1);
     {
         void *r = (hget(po)->*pmf)();
         Handle *ph = &h;
@@ -42,5 +42,5 @@ extern "C" void func_005E8878(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
         }
         HInt__dtor(ph, 2);
     }
-    func_002BAAE0(po, 2);
+    mModelFaceHandle__destroy(po, 2);
 }

@@ -2,8 +2,8 @@ struct N { int v[3]; };
 struct S { void *p; N n; };
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, void *);
-extern "C" void func_00309378(void *, int);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" int func_0032A228(void *, void *, const char *, int, void *);
@@ -12,7 +12,7 @@ extern "C" void func_005A6AB0(void *, const char *, void *) throw();
 extern "C" void func_00435FD0(void *arg0, void *arg1, void *arg2) {
     S a;
     S b;
-    func_0030BB18(&a);
+    RefHandle__initEmpty_0030BB18(&a);
     S *pb = &b;
     adhoc__boxInt(pb, arg2);
     if (&a != pb) {
@@ -27,5 +27,5 @@ extern "C" void func_00435FD0(void *arg0, void *arg1, void *arg2) {
         func_005A6AB0(arg0, "JP", arg1);
     }
     if ((void *)&a != (void *)&a.n)
-        func_00309378(&a, 2);
+        RefHandle__destroy_00309378(&a, 2);
 }

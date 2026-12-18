@@ -6,8 +6,8 @@ struct S00659988 { const char *name; };
 
 extern char D_00698E18[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 struct String {
     char *p;
@@ -23,7 +23,7 @@ struct String {
     }
     ~String() {
         Rep *q = rep();
-        if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+        if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
     }
 };
 

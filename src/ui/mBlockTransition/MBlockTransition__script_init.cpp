@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0027A348(void *);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void mBlockTransition__initHandleFromCast(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void func_0027B398(s32, s32, s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0027A2F0(void *, s32);
+extern "C" void mBlockTransitionHandle__destroy(void *, s32);
 
 extern "C" void MBlockTransition__script_init(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -32,16 +32,16 @@ extern "C" void MBlockTransition__script_init(s32 *arg0, void *arg1, s32 arg2, c
     s32 v_s3;
     s32 v_s1;
     if (arg2 >= 0x2) {
-        func_0027A348(buf0);
+        mBlockTransition__initHandleFromCast(buf0);
         p_s2 = buf1;
-        func_002FC8C8(p_s2, arg3);
+        hInt__initHandleFromCast(p_s2, arg3);
         p_s0 = buf2;
-        func_002FC8C8(p_s0, (char **)(arg3 + 1));
+        hInt__initHandleFromCast(p_s0, (char **)(arg3 + 1));
         v_s3 = buf0[0];
-        v_s1 = func_002FE250(*p_s2);
-        func_0027B398(v_s3, v_s1, func_002FE250(*p_s0));
+        v_s1 = adhoc__readWordAt0x10_002FE250(*p_s2);
+        func_0027B398(v_s3, v_s1, adhoc__readWordAt0x10_002FE250(*p_s0));
         HInt__dtor(p_s0, 0x2);
         HInt__dtor(p_s2, 0x2);
-        func_0027A2F0(buf0, 0x2);
+        mBlockTransitionHandle__destroy(buf0, 0x2);
     }
 }

@@ -4,8 +4,8 @@ struct Obj {
  int f260,f264,f268; void (*callback)(int,int); int f270,f274,f278,f27c,f280,f284,f288,f28c,f290,f294;
 };
 extern char D_008286F0[];
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" int func_0058C740(int);
 extern "C" int func_0058C7F0(int);
 extern "C" int func_0058C810(int);
@@ -17,7 +17,7 @@ extern "C" void func_001C5320(void *);
 extern "C" void func_001C52E8(void *);
 extern "C" void func_001C49A0(int,int,int,int) throw();
 extern "C" void func_001C4DF8(Obj *p) {
- func_00576788(D_008286F0);
+ acquireLock(D_008286F0);
  int notify;
  if(p->f274) {
   notify=1;
@@ -54,5 +54,5 @@ extern "C" void func_001C4DF8(Obj *p) {
    if(cb) cb(arg,ready?p->f268:0);
   }
  }
- func_005767C0(D_008286F0);
+ releaseLock(D_008286F0);
 }

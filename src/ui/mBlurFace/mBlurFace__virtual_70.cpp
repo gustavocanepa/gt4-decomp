@@ -22,14 +22,14 @@ static inline void vcall(char *o, s32 off, s32 a1, f32 remaining) {
     slot->fn(o + slot->delta, a1, remaining);
 }
 
-extern "C" void mWidget__virtual_70(void *, void *, s32);
+extern "C" void mWidget__noOp(void *, void *, s32);
 extern "C" void func_0025BAA0(C *rawSelf, s32 a1, s32 a2, s32 a3, s32 cur);
 
 extern "C" void mBlurFace__virtual_70(void *rawSelf, void *context, s32 drawFlag) {
     C *self = (C *)rawSelf;
     f32 rect[4];
 
-    mWidget__virtual_70(rawSelf, context, 0);
+    mWidget__noOp(rawSelf, context, 0);
     if (drawFlag != 0) {
         if (self->unkA0 != 0) {
             if (self->level > 0.0f) {

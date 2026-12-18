@@ -4,7 +4,7 @@
 void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
-s32 func_00593020(s32);                         /* extern */
+s32 libio__ostream__flush(s32);                         /* extern */
 s32 _IO_putc(s32, s32);                /* extern */
 
 struct func_005931B8_temp_v1 {
@@ -24,7 +24,7 @@ void **func_005931B8(void **arg0) {
     if (temp_v1->unk1A == 0) {
         temp_v0 = temp_v1->unk4;
         if (temp_v0 != 0) {
-            func_00593020(temp_v0);
+            libio__ostream__flush(temp_v0);
         }
         var_a0 = 1;
     }

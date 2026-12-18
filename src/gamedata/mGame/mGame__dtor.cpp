@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern "C" void hObject__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *mGame__vtable;
 
@@ -28,6 +28,6 @@ extern "C" void mGame__dtor(mGame *self, s32 deleteFlags) {
     }
     hObject__dtor(self, 0);
     if (deleteFlags & 1) {
-        return func_00326798(self, 0x18, 4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x18, 4, "RefCounter");
     }
 }

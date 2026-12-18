@@ -9,8 +9,8 @@ extern "C" int func_00247448(DataA0 *, Obj *);
 extern "C" Str *func_002457E8(Str *, Obj *, int, int);
 extern "C" Str *func_002B74B0(Str *, void *);
 extern "C" void func_00490B98(int, float *, float *, const char *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 static inline const char *c_str(Str *s) {
     Rep *r = (Rep *)s->p - 1;
     int n = r->len;
@@ -22,7 +22,7 @@ static inline void release(Str *s) {
     Rep *r = (Rep *)s->p - 1;
     if (--r->ref == 0) {
         int size = r->cap + 16;
-        func_00326798(r, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(r, size, 4, typeInfo__Char()->name);
     }
 }
 extern "C" void func_002452A8(Obj *o, float *a, float *b) {

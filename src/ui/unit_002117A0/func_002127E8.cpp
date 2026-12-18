@@ -3,8 +3,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned int size_t;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8(void) throw();
-extern "C" void func_00326798(void *ptr, size_t size, size_t align, const char *name) throw();
+extern "C" Heap *typeInfo__Char(void) throw();
+extern "C" void adhoc__deallocateAligned(void *ptr, size_t size, size_t align, const char *name) throw();
 extern "C" size_t func_0057F260(const char *s) throw();
 struct Rep;
 extern "C" char *func_005C2560(Rep *r);
@@ -42,7 +42,7 @@ struct String {
     s32 length() const { return rep()->len; }
 };
 struct GameAlloc {
-    static void deallocate(void *p, size_t n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void deallocate(void *p, size_t n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 };
 inline void Rep::operator delete(void *ptr) {
     GameAlloc::deallocate(ptr, sizeof(Rep) + reinterpret_cast<Rep *>(ptr)->res);
@@ -56,14 +56,14 @@ extern "C" const char *hModule__getName(Obj *);
 extern "C" void hObject__send(Obj *, void *, const void *, s32, s32);
 
 struct H;
-extern "C" void func_002556B0(H *);
-extern "C" void func_002550A0(H *, const H *);
-extern "C" void func_002550B8(H *, s32);
+extern "C" void RefHandle__initEmpty_002556B0(H *);
+extern "C" void mWidgetHandle__copyRetained(H *, const H *);
+extern "C" void mWidgetHandle__destroy(H *, s32);
 struct H {
     Obj *p;
-    H() { func_002556B0(this); }
-    H(const H &o) { func_002550A0(this, &o); }
-    ~H() { func_002550B8(this, 2); }
+    H() { RefHandle__initEmpty_002556B0(this); }
+    H(const H &o) { mWidgetHandle__copyRetained(this, &o); }
+    ~H() { mWidgetHandle__destroy(this, 2); }
     bool isValid() const { return p != 0; }
 };
 
@@ -80,11 +80,11 @@ struct Iter {
 };
 struct InsertResult { Iter pos; bool inserted; };
 struct Map;
-extern "C" InsertResult func_005D8BE8(Map *, const Pair &) asm("func_005D8BE8");
+extern "C" InsertResult stl__Rb_tree__insert_unique_005D8BE8(Map *, const Pair &) asm("func_005D8BE8");
 struct Map {
     s32 count;
     Node *header;
-    InsertResult insert(const Pair &v) { return func_005D8BE8(this, v); }
+    InsertResult insert(const Pair &v) { return stl__Rb_tree__insert_unique_005D8BE8(this, v); }
 };
 struct MManager { char pad0[0x10]; Map prototypes; };
 

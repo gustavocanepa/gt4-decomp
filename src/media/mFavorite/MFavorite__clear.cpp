@@ -10,16 +10,16 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" s32 func_001BFEA8(struct Buf00109C40 *arg0);
+extern "C" s32 mFavorite__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_00430360(s32 arg0);
-extern "C" void func_001BFE50(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mFavoriteHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MFavorite__clear(void) {
     struct Buf00109C40 buf;
     struct Inner *p;
 
-    func_001BFEA8(&buf);
+    mFavorite__initHandleFromCast(&buf);
     p = buf.ptr;
     func_00430360(p->unk10);
-    func_001BFE50(&buf, 2);
+    mFavoriteHandle__destroy(&buf, 2);
 }

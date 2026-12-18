@@ -26,22 +26,22 @@ struct Node {
 extern s32 D_00620178[];
 extern s32 HSymbol__main_002ECEB0;
 
-extern "C" s32 func_00324FF0(void *arg0);
+extern "C" s32 adhoc__linkClassRegistration(void *arg0);
 extern "C" s32 *HBuiltinModule__Get(s32 *arg0);
-extern "C" void func_003041B8(void *arg0, int arg1);
+extern "C" void hModuleHandle__destroy(void *arg0, int arg1);
 extern "C" void func_003069F8(void *arg0, void *arg1, s32 arg2);
 extern "C" void *func_0030D928(void *ret);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 
 static inline void str_release(char *p) {
     Rep *q = (Rep *)(p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -51,7 +51,7 @@ extern "C" void func_002EC530(void *arg0) {
 
     if (g[1] == 0) {
         g[1] = 1;
-        Node *p = (Node *)func_00324FF0(0);
+        Node *p = (Node *)adhoc__linkClassRegistration(0);
         Node *first = p;
         for (; p != 0; p = p->next) {
             p->f0();
@@ -75,7 +75,7 @@ extern "C" void func_002EC530(void *arg0) {
             *pslot = newVal;
         }
 
-        func_003041B8(buf0, 2);
+        hModuleHandle__destroy(buf0, 2);
         func_003069F8((void *)*pslot, (char *)arg0 + 0x3C, (s32)&HSymbol__main_002ECEB0);
 
         func_0030D928(buf0);

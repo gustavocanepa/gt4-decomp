@@ -60,8 +60,8 @@ extern "C" s32 func_001D14E0(char *, Buf *, s32);
 extern "C" Rec *func_001D3A60(void);
 extern "C" void func_001D3AD0(Rec *);
 extern "C" s32 *func_001D3AF8(void);
-extern "C" void func_0033CF38(s32);
-extern "C" s32 func_003470A0(s32 *);
+extern "C" void race__writeWordAtGlobal0x620208(s32);
+extern "C" s32 race__isNonzeroAt0x0_003470A0(s32 *);
 extern "C" void func_0038B850(Run *, Pause *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void PhotoPause__structor_0(Pause *, Run *);
@@ -93,7 +93,7 @@ struct Lazy {
 extern "C" void func_0010CA50(Self *self) {
     Lazy buf;
     Buf *b;
-    func_0033CF38(1);
+    race__writeWordAtGlobal0x620208(1);
     RaceSolitaire__disable_logger_ = 1;
     func_00436640(D_00622F4C->f38CB0);
     func_001D3AD0(func_001D3A60());
@@ -143,7 +143,7 @@ extern "C" void func_0010CA50(Self *self) {
             Run *run = func_003DDA58(&info, mem, size);
             run->fD6C = 1;
             GET()
-            if (func_003470A0(&b->f1AA4) == 1 && run != 0
+            if (race__isNonzeroAt0x0_003470A0(&b->f1AA4) == 1 && run != 0
                 && __dynamic_cast_2(((VEntry *)run->vtbl)->fn, RaceSolitaire__tf, 0,
                                  (char *)run + ((VEntry *)run->vtbl)->delta, RaceBasic__tf, run) != 0) {
                 GET()
@@ -182,5 +182,5 @@ extern "C" void func_0010CA50(Self *self) {
         self->f8 = 1;
     }
     RaceSolitaire__disable_logger_ = 0;
-    func_0033CF38(0);
+    race__writeWordAtGlobal0x620208(0);
 }

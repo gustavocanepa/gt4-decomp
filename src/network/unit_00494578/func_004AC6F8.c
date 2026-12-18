@@ -12,16 +12,16 @@ typedef struct {
 
 extern Manager_004AC6F8 D_0084B480;
 
-void func_004AC618(Item_004AC6F8 *item);
-void func_00576788(void *lock);
-void func_005767C0(void *lock);
+void network__callWithNonzeroWordAt0x48(Item_004AC6F8 *item);
+void acquireLock(void *lock);
+void releaseLock(void *lock);
 void func_0057CB00(void *list, void *node);
 
 void func_004AC6F8(Item_004AC6F8 *item) {
     Manager_004AC6F8 *m;
-    func_004AC618(item);
+    network__callWithNonzeroWordAt0x48(item);
     m = &D_0084B480;
-    func_00576788(m->lock);
+    acquireLock(m->lock);
     func_0057CB00(m->listA8, item->node);
-    func_005767C0(m->lock);
+    releaseLock(m->lock);
 }

@@ -40,21 +40,21 @@ struct VObj {
     char *vtbl;
 };
 
-extern "C" void func_0024E378(void *arg0, int arg1) throw();
-extern "C" void func_0024E3D0(void *arg0, void *arg1) throw();
+extern "C" void mUpdateContextHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mUpdateContext__initHandleFromCast(void *arg0, void *arg1) throw();
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 extern "C" void MUpdateContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, VObj **arg3) {
     Handle h;
     Handle a;
     if (arg2 > 0) {
         Handle *pa = &a;
-        func_0024E3D0(pa, arg1);
+        mUpdateContext__initHandleFromCast(pa, arg1);
         {
             VObj *self = (VObj *)pa->p;
             VEntry1D0 *e = (VEntry1D0 *)(self->vtbl + 0x1D0);
@@ -82,10 +82,10 @@ extern "C" void MUpdateContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, 
                 Rep *q = (Rep *)(ps->p - 0x10);
                 if (--q->ref == 0) {
                     s32 size = q->cap + 0x10;
-                    func_00326798(q, size, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
                 }
             }
         }
-        func_0024E378(pa, 2);
+        mUpdateContextHandle__destroy(pa, 2);
     }
 }

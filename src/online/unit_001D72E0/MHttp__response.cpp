@@ -21,13 +21,13 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_001D6E80(void *arg0, int arg1);
-extern "C" void func_001D6ED8(void *arg0, void *arg1);
+extern "C" void mHttpHandle__destroy(void *arg0, int arg1);
+extern "C" void mHttp__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_001D9AE0(Str *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
@@ -39,9 +39,9 @@ extern "C" void MHttp__response(void **arg0, void *arg1) {
 
     Handle *ph = &h;
     Str *ps = &s;
-    func_001D6ED8(ph, arg1);
+    mHttp__initHandleFromCast(ph, arg1);
     func_001D9AE0(ps, ph->p);
-    func_00314B20(r, ps);
+    hString__allocateHandle(r, ps);
     if ((void *)arg0 != (void *)r) {
         void *p = r[0].p;
         if (p != 0) {
@@ -52,13 +52,13 @@ extern "C" void MHttp__response(void **arg0, void *arg1) {
         }
         *arg0 = p;
     }
-    func_00312318(r, 2);
+    hStringHandle__destroy(r, 2);
     {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
-    func_001D6E80(ph, 2);
+    mHttpHandle__destroy(ph, 2);
 }

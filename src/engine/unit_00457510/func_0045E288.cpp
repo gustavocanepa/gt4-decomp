@@ -15,7 +15,7 @@ struct Obj {
     char pad3[4];
     int f450;
 };
-extern "C" float func_0045C0C8(void) throw() __attribute__((const));
+extern "C" float engine__readFloatFromGlobal0x846634(void) throw() __attribute__((const));
 extern "C" void func_00350530(int, int, I, float);
 static inline float sum(float a, float b) { return a+b; }
 extern "C" void func_0045E288(Obj *o, V2 *out, M *m, V2 *in)
@@ -23,7 +23,7 @@ extern "C" void func_0045E288(Obj *o, V2 *out, M *m, V2 *in)
     V2 n;
     V2 a;
     V2 b;
-    float e11 = func_0045C0C8();
+    float e11 = engine__readFloatFromGlobal0x846634();
     n.y = o->f420;
     n.x = -o->f424;
     V2 *pa = &a;

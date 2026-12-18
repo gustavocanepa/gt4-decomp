@@ -1,12 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void func_004307A0(void *, int);
+extern "C" void race__destroyAndDeleteIfOwned_004307A0(void *, int);
 extern "C" void func_00435268(void *, int);
 extern "C" void func_004362E0(void *, int);
-extern "C" void func_0043A1D0(void *, int) throw();
-extern "C" void func_0043A408(void *, int);
+extern "C" void race__destroyAndDeleteIfOwned_0043A1D0(void *, int) throw();
+extern "C" void race__resetVptrAndDeleteIfOwned_0043A408(void *, int);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, int);
 extern "C" void func_005C1628(void *) throw();
-extern "C" void func_00600A40(void *, int);
+extern "C" void runtime__destroyAndDeleteIfOwned_00600A40(void *, int);
 extern char D_006878C8[];
 extern char D_00687908[];
 extern char D_00687960[];
@@ -23,7 +23,7 @@ extern char D_00688280[];
 
 static inline void base_dtor(char *p, char *vt) {
     *(void **)p = vt;
-    func_0043A408(p, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(p, 0);
 }
 static inline void array_dtor(char *const owner) {
     *(void **)owner = D_00688280;
@@ -34,14 +34,14 @@ static inline void array_dtor(char *const owner) {
             SPEC_DATABASE__CarEquipments__setVariationOrder(q, 2);
         }
     }
-    func_0043A408(owner, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(owner, 0);
 }
 static inline void small_array_dtor(char *const owner) {
     if (owner != (char *)-0xD8) {
         char *q = owner + 0x348;
         while (owner + 0xD8 != q) {
             q -= 0x68;
-            func_004307A0(q, 2);
+            race__destroyAndDeleteIfOwned_004307A0(q, 2);
         }
     }
 }
@@ -67,7 +67,7 @@ extern "C" void func_0043A5D8(char *arg0, int arg1) {
     array_dtor(temp_s1);
     char *part = arg0 + 0x568;
     temp_s3_2 = arg0 + 0x348;
-    func_0043A408(temp_s4, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(temp_s4, 0);
     func_004362E0(arg0 + 0x38CB0, 2);
     *(void **)temp_s3_2 = D_00687E90;
     base_dtor(arg0 + 0x38C88, D_00687F50);
@@ -82,12 +82,12 @@ extern "C" void func_0043A5D8(char *arg0, int arg1) {
     base_dtor(arg0 + 0x13E28, D_00687A20);
     func_00435268(arg0 + 0xBC30, 2);
     *(void **)part = D_00687908;
-    func_00600A40(arg0 + 0x570, 2);
-    func_0043A408(part, 0);
-    func_0043A408(temp_s3_2, 0);
+    runtime__destroyAndDeleteIfOwned_00600A40(arg0 + 0x570, 2);
+    race__resetVptrAndDeleteIfOwned_0043A408(part, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(temp_s3_2, 0);
     small_array_dtor(arg0);
-    func_0043A1D0(arg0 + 4, 2);
-    func_0043A408(arg0, 0);
+    race__destroyAndDeleteIfOwned_0043A1D0(arg0 + 4, 2);
+    race__resetVptrAndDeleteIfOwned_0043A408(arg0, 0);
     if (arg1 & 1) {
         return func_005C1628(arg0);
     }

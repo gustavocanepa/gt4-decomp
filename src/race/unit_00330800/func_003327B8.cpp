@@ -36,10 +36,10 @@ public:
 
 typedef vector<unsigned char, Alloc<unsigned char> > Vec;
 
-extern "C" void func_005CD9E8(Vec*, Vec::iterator, Vec::size_type, const unsigned char &);
-template <> inline void Vec::insert(Vec::iterator p, Vec::size_type n, const unsigned char &v) { func_005CD9E8(this,p,n,v); }
+extern "C" void stl__vector__insert_fill_005CD9E8(Vec*, Vec::iterator, Vec::size_type, const unsigned char &);
+template <> inline void Vec::insert(Vec::iterator p, Vec::size_type n, const unsigned char &v) { stl__vector__insert_fill_005CD9E8(this,p,n,v); }
 struct Image : Vec { int w,h,c,d,e; float scale; int row; };
-extern "C" int func_00575D00();
+extern "C" int libstream__passAddress0x8744D0AsArg0_00575D00();
 extern "C" void func_005CD968(Vec*);
 static inline int tilebytes(Image *p) { return p->w*p->e*p->h; }
 extern "C" void func_003327B8(Image *self, unsigned char *src, int w, int h, int channels, int outw, int row, unsigned char *alpha) {
@@ -54,7 +54,7 @@ extern "C" void func_003327B8(Image *self, unsigned char *src, int w, int h, int
  self->scale=1.0f;
  self->row=row<0?h:row;
  self->w=outw; self->h=h; self->c=nchan; self->d=1; self->e=1;
- unsigned int avail=func_00575D00();
+ unsigned int avail=libstream__passAddress0x8744D0AsArg0_00575D00();
  if(size!=old){
   func_005CD968(self);
   if(avail>=size) self->resize(size);

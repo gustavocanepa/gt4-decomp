@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void func_0043A408(void *, int);
+extern "C" void race__resetVptrAndDeleteIfOwned_0043A408(void *, int);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, int);
 extern "C" void func_005C1628(void *) throw();
 extern char D_00687AE0[];
@@ -12,7 +12,7 @@ extern "C" void func_00435268(Self *self, int flags) {
     Sub *sub = &self->sub;
     sub->vt = D_00688280;
     sub->~Sub();
-    func_0043A408(sub, 0);
-    func_0043A408(self, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(sub, 0);
+    race__resetVptrAndDeleteIfOwned_0043A408(self, 0);
     if (flags & 1) return func_005C1628(self);
 }

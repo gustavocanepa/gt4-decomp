@@ -168,10 +168,10 @@ static inline char *getInput(RaceBase *self, int index) {
 extern "C" {
     extern float RaceCarSound__visual_volume_, RaceCarSound__external_volume_;
     extern const char *D_0061870C;
-    int func_00346510(void *);
+    int race__readWordAt0x0Via0x48OrZero(void *);
     void *func_0034C190(Dynamics *, int);
     void func_0034D418(Dynamics *, Organization *);
-    int func_00360458(Dynamics *);
+    int race__readWordAt0xCBF0(Dynamics *);
     void RaceBase__setRunMode(RaceBase *, int);
     void RaceBase__setVisual(RaceBase *, int);
     void RaceBase__setPause(RaceBase *, int);
@@ -200,13 +200,13 @@ extern "C" {
     void func_003B6AE8(CarEntry *, void *);
     void func_003C0190(Organization *);
     void Serialize__setOrganization(Organization *);
-    void func_00426BC0(void *);
-    s64 func_004454C0(s64 *);
+    void race__clearWordAt0x198(void *);
+    s64 race__readDoublewordAt0x0(s64 *);
     int SPEC_DATABASE__RaceSpec__getCourseType(void *);
     int func_00447CA0(s64, char *);
     int func_00448820(s64, CarNameInfo *);
-    u8 func_00448968(CarNameInfo *);
-    void func_0044CE00();
+    u8 race__readU8At0x14(CarNameInfo *);
+    void race__passAddress0x8463B0AsArg0();
     void func_00462E18();
     int func_0057F238(const char *, const char *);
 }
@@ -239,7 +239,7 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
     RaceBase__setPause(self, 0);
     func_003C0190(org);
     org->race = self;
-    func_00426BC0(getCommonInput(self));
+    race__clearWordAt0x198(getCommonInput(self));
     func_0034D418(self->dyn, org);
     changeEntryCarTire(self);
     int count = org->cars->count;
@@ -267,10 +267,10 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
         CarEntry *car = entry(org, i);
         CarNameInfo info;
         char name[64];
-        func_00448820(func_004454C0(&car->code), &info);
-        int level = func_00448968(&info);
+        func_00448820(race__readDoublewordAt0x0(&car->code), &info);
+        int level = race__readU8At0x14(&info);
         bool special = SPEC_DATABASE__RaceSpec__getCourseType(org->raceSpec)==2;
-        func_00447CA0(func_004454C0(&car->code), name);
+        func_00447CA0(race__readDoublewordAt0x0(&car->code), name);
         bool named = func_0057F238(name, D_0061870C)==0;
         bool enabled;
         if (mustUseClosedModel(self)) enabled = level>=2;
@@ -286,7 +286,7 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
     RaceCarSound__setNarration(0);
     func_00391CA8();
     for (i = 0; i<count; i++)func_003B5D90(entry(org, i));
-    func_0044CE00();
+    race__passAddress0x8463B0AsArg0();
     func_00462E18();
     func_00397C38(self->org->resources->link->course);
     initializeDynamicsConductor(self);
@@ -307,11 +307,11 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
         }
     }
     for (i = 0; i<count; i++)func_003B5CA0(entry(org, i));
-    func_0044CE00();
+    race__passAddress0x8463B0AsArg0();
     for (i = 0; i<count; i++)func_003B5C08(entry(org, i), org);
-    func_0044CE00();
+    race__passAddress0x8463B0AsArg0();
     for (i = 0; i<count; i++)func_003B5D00(entry(org, i));
-    func_0044CE00();
+    race__passAddress0x8463B0AsArg0();
     bool needsModelSetup = modelMode!=4;
     if (needsModelSetup) for (i = 0; i < count; i++) {
         CarEntry *car = entry(org, i);
@@ -331,12 +331,12 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
         call1<void, float>(model, model->vt, 0x48, 200.0f);
     }
     for (i = 0; i<count; i++)func_003B5988(entry(org, i), modelMode);
-    func_0044CE00();
+    race__passAddress0x8463B0AsArg0();
 
     // Replay modes can override the initial frame limit.
     if (self->mode-2<2) {
         char *c = getInput(self, 0x100);
-        int t = func_00346510(c+0xDC);
+        int t = race__readWordAt0x0Via0x48OrZero(c+0xDC);
         if (t)self->replayFrameLimit = t;
     }
     func_00394D48(self->org->resources);
@@ -346,5 +346,5 @@ extern "C" void RaceBase__initialize(RaceBase *self, int mode) {
     if (self->mode-2<2)func_00391D98(3.0f);
     else func_00391D98(0.3f);
     for (i = 0; i<count; i++)func_003921A8(entry(org, i)->sound);
-    func_003922B0(func_00360458(self->dyn));
+    func_003922B0(race__readWordAt0xCBF0(self->dyn));
 }

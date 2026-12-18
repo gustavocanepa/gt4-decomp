@@ -3,8 +3,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_005769F0();                            /* extern */
-s32 func_00576A28(void *);                      /* extern */
+s32 libstream__pass1AsArg1_005769F0();                            /* extern */
+s32 libstream__pass1AsArg1_00576A28(void *);                      /* extern */
 
 struct func_00574F20_arg0 {
     char pad0[0x28];
@@ -13,8 +13,8 @@ struct func_00574F20_arg0 {
 };
 
 void func_00574F20(struct func_00574F20_arg0 *arg0) {
-    func_005769F0();
+    libstream__pass1AsArg1_005769F0();
     arg0->unk28 = 0;
     arg0->unk2C = 0;
-    func_00576A28(arg0);
+    libstream__pass1AsArg1_00576A28(arg0);
 }

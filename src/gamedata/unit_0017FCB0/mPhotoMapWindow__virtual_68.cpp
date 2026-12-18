@@ -13,9 +13,9 @@ struct Obj {
     s32 h;
 };
 
-extern "C" void mTextFace__virtual_68(Obj *self);
-extern "C" void func_002F9B08(void *arg0, s32 *arg1);
-extern "C" void func_002F9B38(void *arg0, int arg1);
+extern "C" void mTextFace__noOp(Obj *self);
+extern "C" void hFunctionObjectHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void hFunctionObjectHandle__destroy(void *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -25,7 +25,7 @@ extern "C" void mPhotoMapWindow__virtual_68(Obj *self) {
     s32 *dst;
     s32 newVal;
     s32 oldVal;
-    mTextFace__virtual_68(self);
+    mTextFace__noOp(self);
     self->f00 = 0;
     self->f04 = 0;
     self->f08 = 0;
@@ -34,7 +34,7 @@ extern "C" void mPhotoMapWindow__virtual_68(Obj *self) {
     self->f0DC = 0;
     self->f0E0 = 0;
     zero = 0;
-    func_002F9B08(buf, &zero);
+    hFunctionObjectHandle__initRetained(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -47,5 +47,5 @@ extern "C" void mPhotoMapWindow__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_002F9B38(buf, 2);
+    hFunctionObjectHandle__destroy(buf, 2);
 }

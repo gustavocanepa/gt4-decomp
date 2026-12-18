@@ -5,13 +5,13 @@ struct LocalizedTextStringRep { Size len, res, ref; bool selfish; };
 struct LocalizedTextAllocTag { const char *name; };
 extern LocalizedTextStringRep D_00659FA8;
 extern char D_0069DED8[], D_0069C118[], D_008386A8[];
-extern "C" void func_005769F0(void *);
-extern "C" void func_00576A28(void *);
+extern "C" void libstream__pass1AsArg1_005769F0(void *);
+extern "C" void libstream__pass1AsArg1_00576A28(void *);
 extern "C" char *func_005C2560(LocalizedTextStringRep *);
 extern "C" Size func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *, Size, Size, const char *, Size);
-extern "C" LocalizedTextAllocTag *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" LocalizedTextAllocTag *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 namespace {
 struct String {
     char *dat;
@@ -28,7 +28,7 @@ struct String {
     static void release(LocalizedTextStringRep *p) {
         if (--p->ref == 0) {
             int size = p->res + sizeof(LocalizedTextStringRep);
-            func_00326798(p, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(p, size, 4, typeInfo__Char()->name);
         }
     }
     const char *c_str() const {
@@ -59,11 +59,11 @@ struct String {
 struct Obj { char unknown[12]; String text; };
 }
 extern "C" void func_002B7310(Obj *self,const String *src) {
-    func_005769F0(D_008386A8);
+    libstream__pass1AsArg1_005769F0(D_008386A8);
     // Empty localized text is represented by a single space.
     if (src->empty())
         self->text = String(D_0069C118);
     else
         self->text = src->c_str();
-    func_00576A28(D_008386A8);
+    libstream__pass1AsArg1_00576A28(D_008386A8);
 }

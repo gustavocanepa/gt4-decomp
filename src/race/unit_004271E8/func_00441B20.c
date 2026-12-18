@@ -2,8 +2,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004462E0(void *);
-s32 func_00446320(void *);
+s32 database__readD_006235A8RowByteAt0x3A(void *);
+s32 database__readRowByteAt0x38(void *);
 struct func_00441B20_arg1 {
     char pad0[0x2];
     u8 unk2;
@@ -85,11 +85,11 @@ void func_00441B20(struct func_00441B20_arg0 *arg0, struct func_00441B20_arg1 *a
     arg1->unk36 = (u16) arg2->unk18;
     arg1->unk38 = (s8) (arg2->unk22 + arg0->unk168);
     arg1->unk39 = (s8) (arg2->unk23 + arg0->unk168);
-    if ((u32) (func_004462E0(arg0) - 6) < 5U) {
+    if ((u32) (database__readD_006235A8RowByteAt0x3A(arg0) - 6) < 5U) {
         arg1->unk1E2 = (u8) arg2->unk20;
         arg1->unk1E4 = (u8) arg2->unk21;
     }
-    if ((u32) (func_00446320(arg0) - 6) < 5U) {
+    if ((u32) (database__readRowByteAt0x38(arg0) - 6) < 5U) {
         arg1->unk1E3 = (u8) arg2->unk20;
         arg1->unk1E5 = (u8) arg2->unk21;
     }

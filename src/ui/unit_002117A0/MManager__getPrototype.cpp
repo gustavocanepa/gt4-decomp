@@ -23,22 +23,22 @@ static inline void vcall_18_ret(void *ret, char *o) {
     e->fn(ret, o + e->delta);
 }
 
-extern "C" void func_00211408(void *arg0, int arg1);
-extern "C" void func_00211460(void *arg0, void *arg1);
+extern "C" void mManagerHandle__destroy(void *arg0, int arg1);
+extern "C" void mManager__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_00213028(void *arg0, s32 arg1, void *arg2);
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -52,7 +52,7 @@ extern "C" void MManager__getPrototype(s32 *arg0, void *arg1, s32 arg2, char **a
     s32 newVal;
     s32 oldVal;
     if (arg2 == 0x1) {
-        func_00211460(buf0, arg1);
+        mManager__initHandleFromCast(buf0, arg1);
         p_s3 = &s2;
         v_s0 = buf0[0];
         p_s2 = buf1;
@@ -69,12 +69,12 @@ extern "C" void MManager__getPrototype(s32 *arg0, void *arg1, s32 arg2, char **a
             }
             *arg0 = newVal;
         }
-        func_002550B8(p_s2, 0x2);
+        mWidgetHandle__destroy(p_s2, 0x2);
         str_release(p_s3);
-        func_00211408(buf0, 0x2);
+        mManagerHandle__destroy(buf0, 0x2);
         return;
     }
-    func_0030BB18(buf0);
+    RefHandle__initEmpty_0030BB18(buf0);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -86,5 +86,5 @@ extern "C" void MManager__getPrototype(s32 *arg0, void *arg1, s32 arg2, char **a
         }
         *arg0 = newVal;
     }
-    func_00309378(buf0, 0x2);
+    RefHandle__destroy_00309378(buf0, 0x2);
 }

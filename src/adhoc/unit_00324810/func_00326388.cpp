@@ -32,10 +32,10 @@ extern "C" void func_0032B5C0(SS *arg0);
 extern "C" void *func_0032B738(void *arg0, s32 arg1);
 extern "C" void **func_0032B808(void *arg0, const char *arg1);
 extern "C" void *func_0032B658(void *arg0, const void *arg1);
-extern "C" Str *func_0032B8C0(SS *arg0);
+extern "C" Str *adhoc__returnArgument0_0032B8C0(SS *arg0);
 extern "C" char *func_005C2560(Rep *src);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" Str *func_00326388(Str *arg0, const char *arg1, const char *arg2, s32 arg3,
                               const char *arg4, const void *arg5) {
@@ -51,7 +51,7 @@ extern "C" Str *func_00326388(Str *arg0, const char *arg1, const char *arg2, s32
         func_0032B808(func_0032B738(func_0032B808(func_0032B808(&ss, pb), s0), -1),
         D_0069E8E8), arg2), s0), arg3), D_0069E900), arg4), D_0069E908);
     {
-        s32 p = *(s32 *)&func_0032B8C0(&ss)->p;
+        s32 p = *(s32 *)&adhoc__returnArgument0_0032B8C0(&ss)->p;
         Rep *r = (Rep *)(p - 0x10);
         s32 d = p;
         if (r->sel != 0) {
@@ -65,7 +65,7 @@ extern "C" Str *func_00326388(Str *arg0, const char *arg1, const char *arg2, s32
         Rep *q = (Rep *)(*(s32 *)&ss.p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     return arg0;

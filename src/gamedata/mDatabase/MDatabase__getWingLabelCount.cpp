@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" s32 func_00448690(s32 *arg0);
+extern "C" s32 race__pass30AsArg0(s32 *arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -10,7 +10,7 @@ extern "C" void MDatabase__getWingLabelCount(s32 *arg0) {
     s32 buf[4];
     s32 temp_v0;
 
-    adhoc__boxInt(buf, func_00448690(arg0));
+    adhoc__boxInt(buf, race__pass30AsArg0(arg0));
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {

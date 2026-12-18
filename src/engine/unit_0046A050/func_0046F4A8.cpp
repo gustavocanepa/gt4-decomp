@@ -2,7 +2,7 @@ struct O {
     char pad0[0xC];
     int tab[8][8];   /* at 0xC, accessed from 0x2C below */
 };
-extern "C" int func_00471FD8(void *);
+extern "C" int engine__initWordAt0x0AndPointerAt0x104(void *);
 extern "C" float func_0057D1F0(float);
 extern "C" int func_0046F688(void *);
 extern char D_00688960[];
@@ -21,7 +21,7 @@ extern "C" int func_0046F4A8(Obj *o) {
         char *q = p;
         p += 0x108;
         n--;
-        func_00471FD8(q);
+        engine__initWordAt0x0AndPointerAt0x104(q);
     } while (n != -1);
     *(int *)((char *)o + 0xA68) = 0;
     int i = 0;

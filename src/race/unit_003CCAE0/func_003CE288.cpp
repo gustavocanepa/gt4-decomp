@@ -16,7 +16,7 @@ struct Pitmen {
     float values[6];
     int modes[6];
 };
-extern "C" void func_003CB060(Blk *, float, float, float) throw();
+extern "C" void race__writeFloatTripleAt0x3C_0x34_0x38(Blk *, float, float, float) throw();
 #define maxf(x, y) ({ float _r; __asm__("max.s %0,%1,%2" : "=f"(_r) : "f"(x), "f"(y)); _r; })
 
 extern "C" int func_003CE288(Pitmen *self, int idx, Root **root, int *flag1, int *flag2) {
@@ -32,7 +32,7 @@ extern "C" int func_003CE288(Pitmen *self, int idx, Root **root, int *flag1, int
         *flag1 = (res->flags >> 2) & 1;
         float big = maxf(maxf(-w, -h), maxf(w, h));
         *flag2 = (res->flags >> 3) & 1;
-        func_003CB060(blk, st->x, st->y + 1.0f, st->z);
+        race__writeFloatTripleAt0x3C_0x34_0x38(blk, st->x, st->y + 1.0f, st->z);
         self->values[idx] = sub->value;
         if (big == -w) self->modes[idx] = 0;
         else if (big == -h) self->modes[idx] = 1;
@@ -43,7 +43,7 @@ extern "C" int func_003CE288(Pitmen *self, int idx, Root **root, int *flag1, int
     if (st == 0) {
         *flag1 = 1;
         *flag2 = 1;
-        func_003CB060(blk, 0.0f, 1.0f, 0.0f);
+        race__writeFloatTripleAt0x3C_0x34_0x38(blk, 0.0f, 1.0f, 0.0f);
         self->values[idx] = 0.0f;
         self->modes[idx] = 0;
         return 0;

@@ -35,24 +35,24 @@ extern char D_00692180[], D_00692188[], D_006921C8[], D_006921D0[], D_006921D8[]
 
 extern "C" PhotoMode *func_00192E20(void *) throw();
 extern "C" void func_00194148(Win *, f32, f32);
-extern "C" void func_00194190(Win *, f32);
+extern "C" void gamedata__writeFloatAt0x124(Win *, f32);
 extern "C" void func_00194198(Win *, f32);
-extern "C" void func_00204D30(void *, int);
-extern "C" void *func_00204D88(void *, void *);
-extern "C" void func_00236680(void *, int);
-extern "C" int func_002366D8(void *, void *);
+extern "C" void mCompositeHandle__destroy(void *, int);
+extern "C" void *mComposite__initHandleFromCast(void *, void *);
+extern "C" void mScaleBarHandle__destroy(void *, int);
+extern "C" int mScaleBar__initHandleFromCast(void *, void *);
 extern "C" void mWidget__getWindowSize(void *, f32 *, f32 *);
 extern "C" void mTextFace__virtual_67(Win *, void *);
 extern "C" void func_003069F8(void *, void *, int *);
-extern "C" void func_00309378(void *, int);
-extern "C" void *func_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
+extern "C" void *RefHandle__initEmpty_0030BB18(void *);
 extern "C" int HSymID__GetID(Str *);
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" f32 func_0036FD98(Zoom *);
-extern "C" f32 func_00370230(Zoom *);
+extern "C" f32 race__returnFloatBits0x41A00000(Zoom *);
 extern "C" void func_00377BE0(Holder *, f32, f32, f32, f32);
 extern "C" int func_0057F260(const char *) throw();
-extern "C" Info *func_005C11A8();
+extern "C" Info *typeInfo__Char();
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, int, int, const char *, int);
 
@@ -69,7 +69,7 @@ extern "C" void *func_005C2630(Str *, int, int, const char *, int);
     (pn)[0] = HSymID__GetID(ps); \
     func_003069F8(obj, out, pn); \
     Rep *q = (Rep *)(ps->p - 16); \
-    if (--q->ref == 0) { int size = q->cap + 16; func_00326798(q, size, 4, func_005C11A8()->name); } \
+    if (--q->ref == 0) { int size = q->cap + 16; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); } \
 }
 
 extern "C" void mPhotoMapWindow__virtual_67(Win *self, void *ctx) {
@@ -83,64 +83,64 @@ extern "C" void mPhotoMapWindow__virtual_67(Win *self, void *ctx) {
     f32 width, height;
 
     mTextFace__virtual_67(self, ctx);
-    func_0030BB18(h);
+    RefHandle__initEmpty_0030BB18(h);
     int *pn = name;
     Str *ps20 = &s20;
     FIND(self, h, pn, ps20, D_00692180);
     if (__builtin_expect(h[0], 0)) {
-        func_00204D88(pn, h);
+        mComposite__initHandleFromCast(pn, h);
         self->car = (void *)pn[0];
         int *pb = name30;
         FIND(self->car, h, pb, &s40, D_006921C8);
         if (__builtin_expect(h[0], 0)) {
-            func_00204D88(pb, h);
+            mComposite__initHandleFromCast(pb, h);
             self->carBody = (void *)pb[0];
-            func_00204D30(pb, 2);
+            mCompositeHandle__destroy(pb, 2);
         }
         FIND(self->car, h, pb, &s50, D_006921D0);
         if (__builtin_expect(h[0], 0)) {
-            func_00204D88(pb, h);
+            mComposite__initHandleFromCast(pb, h);
             self->carShadow = (void *)pb[0];
-            func_00204D30(pb, 2);
+            mCompositeHandle__destroy(pb, 2);
         }
-        func_00204D30(pn, 2);
+        mCompositeHandle__destroy(pn, 2);
     }
     FIND(self, h, pn, &s60, D_00692188);
     if (__builtin_expect(h[0], 0)) {
-        func_00204D88(pn, h);
+        mComposite__initHandleFromCast(pn, h);
         self->camera = (void *)pn[0];
         int *pb = name70;
         FIND(self->camera, h, pb, &s80, D_006921C8);
         if (__builtin_expect(h[0], 0)) {
-            func_00204D88(pb, h);
+            mComposite__initHandleFromCast(pb, h);
             self->cameraBody = (void *)pb[0];
-            func_00204D30(pb, 2);
+            mCompositeHandle__destroy(pb, 2);
         }
         FIND(self->camera, h, pb, &s90, D_006921D0);
         if (__builtin_expect(h[0], 0)) {
-            func_00204D88(pb, h);
+            mComposite__initHandleFromCast(pb, h);
             self->cameraShadow = (void *)pb[0];
-            func_00204D30(pb, 2);
+            mCompositeHandle__destroy(pb, 2);
         }
-        func_00204D30(pn, 2);
+        mCompositeHandle__destroy(pn, 2);
     }
     FIND(self, h, pn, ps20, D_006921D8);
     if (__builtin_expect(h[0], 0)) {
-        func_002366D8(pn, h);
+        mScaleBar__initHandleFromCast(pn, h);
         self->zoom = (void *)pn[0];
-        func_00236680(pn, 2);
+        mScaleBarHandle__destroy(pn, 2);
     }
     FIND(self, h, pn, ps20, D_006921E0);
     if (__builtin_expect(h[0], 0)) {
-        func_00204D88(pn, h);
+        mComposite__initHandleFromCast(pn, h);
         self->cursor = (void *)pn[0];
-        func_00204D30(pn, 2);
+        mCompositeHandle__destroy(pn, 2);
     }
     FIND(self, h, pn, ps20, D_006921E8);
     if (__builtin_expect(h[0], 0)) {
-        func_00204D88(pn, h);
+        mComposite__initHandleFromCast(pn, h);
         self->hotspot = (void *)pn[0];
-        func_00204D30(pn, 2);
+        mCompositeHandle__destroy(pn, 2);
     }
     FIND(self, self->onDisable, pn, ps20, D_006921F0);
     if (self->initialized == 0) {
@@ -159,12 +159,12 @@ extern "C" void mPhotoMapWindow__virtual_67(Win *self, void *ctx) {
         ((void (*)(void *, f32, f32, f32))e4->fn)((char *)cam + e4->delta, width, height, one);
         VEntry * e5 = (VEntry *)(cam->vtbl + 0x1D0);
         ((void (*)(void *, void *))e5->fn)((char *)cam + e5->delta, target);
-        f32 a = func_00370230(zoom);
+        f32 a = race__returnFloatBits0x41A00000(zoom);
         f32 b = func_0036FD98(zoom);
         func_00194148(self, a, b);
         func_00194198(self, zoom->value);
-        func_00194190(self, zoom->value);
+        gamedata__writeFloatAt0x124(self, zoom->value);
         self->initialized = 1;
     }
-    func_00309378(h, 2);
+    RefHandle__destroy_00309378(h, 2);
 }

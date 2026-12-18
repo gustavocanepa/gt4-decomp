@@ -8,8 +8,8 @@ extern Slot D_008485C0[3];
 extern "C" void free(int h);
 extern "C" void func_00462D10(int a);
 extern "C" void func_00462960(Slot *s);
-extern "C" void func_00462E88(void);
-extern "C" void func_00462EA8(void);
+extern "C" void engine__passAddress0x84862CAsArg0(void);
+extern "C" void engine__passAddress0x848650AsArg0(void);
 
 extern "C" void func_00463200(void) {
     int *h = &D_00623A74;
@@ -21,6 +21,6 @@ extern "C" void func_00463200(void) {
     func_00462960(&D_008485C0[0]);
     func_00462960(&D_008485C0[1]);
     func_00462960(&D_008485C0[2]);
-    func_00462E88();
-    func_00462EA8();
+    engine__passAddress0x84862CAsArg0();
+    engine__passAddress0x848650AsArg0();
 }

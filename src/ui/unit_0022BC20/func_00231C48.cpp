@@ -13,10 +13,10 @@ struct Obj {
     s32 count;
 };
 
-extern "C" s32 func_002319E0(Obj *arg0);
+extern "C" s32 ui__readWordAt0x6D0(Obj *arg0);
 
 extern "C" void func_00231C48(Obj *self) {
-    if (func_002319E0(self) != 0) {
+    if (ui__readWordAt0x6D0(self) != 0) {
         s32 n = self->count - 1;
         self->count = n;
         char *p = (char *)self + (n << 4);

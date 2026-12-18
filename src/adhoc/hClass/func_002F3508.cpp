@@ -10,12 +10,12 @@ struct Obj { char pad[4]; char *vt; };
 struct H { Obj *o; char pad[0xC]; };
 struct Self { char pad[0x30]; s16 f30; };
 
-extern "C" s32 func_002F3A28(Self *);
-extern "C" s32 func_003065A8(Self *);
-extern "C" Node *func_003065D8(Self *);
-extern "C" Node *func_003065E8(Self *);
-extern "C" void func_00323B48(void *, void *);
-extern "C" void func_00323B60(void *, int);
+extern "C" s32 adhoc__readWordAt0x2C(Self *);
+extern "C" s32 adhoc__readWordAt0x20_003065A8(Self *);
+extern "C" Node *adhoc__readWordAt0x8Via0x1C(Self *);
+extern "C" Node *adhoc__readWordAt0x1C(Self *);
+extern "C" void RefHandle__copyRetained_00323B48(void *, void *);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
 
 static inline void inc(Iter *i) {
     if (i->node->right != 0) {
@@ -37,26 +37,26 @@ static inline void inc(Iter *i) {
 
 extern "C" s16 func_002F3508(Self *self) {
     if (self->f30 < 0) {
-        s32 p = func_002F3A28(self);
+        s32 p = adhoc__readWordAt0x2C(self);
         if (p != 0) {
             self->f30 = func_002F3508((Self *)p);
         } else {
             self->f30 = 0;
         }
-        if (func_003065A8(self) != 0) {
+        if (adhoc__readWordAt0x20_003065A8(self) != 0) {
             Iter it;
-            it.node = func_003065D8(self);
-            while (it.node != func_003065E8(self)) {
+            it.node = adhoc__readWordAt0x8Via0x1C(self);
+            while (it.node != adhoc__readWordAt0x1C(self)) {
                 H h;
                 Iter old;
                 H *ph = &h;
-                func_00323B48(ph, (char *)it.node + 0x14);
+                RefHandle__copyRetained_00323B48(ph, (char *)it.node + 0x14);
                 VEnt0 *e = (VEnt0 *)(ph->o->vt + 0x60);
                 if (e->fn((char *)ph->o + e->delta) != 0) {
                     VEnt *e2 = (VEnt *)(ph->o->vt + 0x70);
                     e2->fn((char *)ph->o + e2->delta, self->f30++);
                 }
-                func_00323B60(ph, 2);
+                RefHandle__destroy_00323B60(ph, 2);
                 old.node = it.node;
                 inc(&it);
             }

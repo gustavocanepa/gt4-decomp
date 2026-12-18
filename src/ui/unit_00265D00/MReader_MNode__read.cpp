@@ -1,14 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef unsigned int u32;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *,u32,int,const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,u32,int,const char *);
 extern "C" u32 func_0057F260(const char *) throw();
 struct Rep {
  u32 len,res,ref,selfish;
  char *data(){return (char *)(this+1);}
  char *grab();
- static void operator delete(void *p,u32 n){func_00326798(p,n,4,func_005C11A8()->name);}
+ static void operator delete(void *p,u32 n){adhoc__deallocateAligned(p,n,4,typeInfo__Char()->name);}
  void release(){if(--ref==0) operator delete(this,sizeof(Rep)+res);}
 };
 extern "C" char *func_005C2560(Rep *);
@@ -38,16 +38,16 @@ struct VEntry {short delta,pad; int (*fn)(void *,void *);};
 struct Node {int x; VEntry *vt;};
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
-extern "C" void func_002550B8(void *,int);
-struct Handle {Node *p; Handle &operator=(const Handle &s){if(this!=&s){Node *q=s.p;if(q)RefCounter__retain(q);if(p)RefCounter__release(p);p=q;}return *this;} ~Handle(){func_002550B8(this,2);} };
+extern "C" void mWidgetHandle__destroy(void *,int);
+struct Handle {Node *p; Handle &operator=(const Handle &s){if(this!=&s){Node *q=s.p;if(q)RefCounter__retain(q);if(p)RefCounter__release(p);p=q;}return *this;} ~Handle(){mWidgetHandle__destroy(this,2);} };
 struct Obj {int x;Handle *p;};
 struct Reader {String str;int a,b;String current;};
 extern "C" int func_0020EEA0(void *,void *);
 extern "C" void func_0020FC58(void *,int);
-extern "C" void func_00211408(void *,int);
+extern "C" void mManagerHandle__destroy(void *,int);
 extern "C" void func_002117A0(void *);
 extern "C" void func_00213090(void *,void *,const String *);
-extern "C" int func_00265D98(void *);
+extern "C" int ui__testBit13At0x98(void *);
 extern "C" void func_00265F80(void *,int);
 extern "C" int func_00267698(void *);
 extern "C" void func_002676A8(void *,int);
@@ -57,7 +57,7 @@ extern "C" void HOutput__printf(void *,const char *,...);
 extern "C" String func_0030D608(const String &);
 extern "C" String func_00326388(const char *,const char *,int,const char *,const String &);
 struct Output {int a,b;char *dat;Output(){func_0030C2C8(this);} ~Output(){((Rep *)dat-1)->release();} };
-struct Buffer {void *p;char pad[12]; void *get(){return p;} ~Buffer(){func_00211408(this,2);} };
+struct Buffer {void *p;char pad[12]; void *get(){return p;} ~Buffer(){mManagerHandle__destroy(this,2);} };
 extern "C" void MReader_MNode__read(Obj *self,Reader *reader,const String &type){
  if(type.compare(D_0069A140)==0){
   Output out;
@@ -85,6 +85,6 @@ extern "C" void MReader_MNode__read(Obj *self,Reader *reader,const String &type)
    Node *n=self->p->p;VEntry *v=n->vt+62;
    if(!v->fn((char *)n+v->delta,reader))func_0020FC58(reader,0);
   }
-  if(!func_00267698(self->p->p)){Node *n=self->p->p;func_002676A8(n,func_00265D98(n)?1:2);}
+  if(!func_00267698(self->p->p)){Node *n=self->p->p;func_002676A8(n,ui__testBit13At0x98(n)?1:2);}
  }
 }

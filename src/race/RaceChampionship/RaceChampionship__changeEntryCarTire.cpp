@@ -25,9 +25,9 @@ struct Race {
     struct Ctx *ctx;
 };
 
-extern "C" s32 func_004454C0(void *arg0);
-extern "C" s32 func_004462E0(void *arg0);
-extern "C" s32 func_00446320(void *arg0);
+extern "C" s32 race__readDoublewordAt0x0(void *arg0);
+extern "C" s32 database__readD_006235A8RowByteAt0x3A(void *arg0);
+extern "C" s32 database__readRowByteAt0x38(void *arg0);
 extern "C" void func_004468F8(void *arg0, s32 arg1);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getCourseType(void *arg0);
 extern "C" void func_00449D58(struct Struct_00449D58 *arg0);
@@ -62,10 +62,10 @@ extern "C" void RaceChampionship__changeEntryCarTire(struct Race *self) {
     func_00449D58(&t);
     for (i = 0; i < n; i++) {
         void *e = ctx->list->items[i] + 0x20;
-        s32 a = func_004462E0(e);
-        s32 b = func_00446320(e);
+        s32 a = database__readD_006235A8RowByteAt0x3A(e);
+        s32 b = database__readRowByteAt0x38(e);
         if (a != mode || b != mode) {
-            if (func_00449E10(&t, func_004454C0(e)) != 0) {
+            if (func_00449E10(&t, race__readDoublewordAt0x0(e)) != 0) {
                 s32 v = func_0044A048(&t, 0x19, mode);
                 if (v != -1) {
                     func_004468F8(e, v);

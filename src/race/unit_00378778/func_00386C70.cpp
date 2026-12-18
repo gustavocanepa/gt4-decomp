@@ -8,10 +8,10 @@ struct Arg { char pad0[4]; char *unk4; };
 struct Local { char d[0x20]; };
 
 extern "C" void CarGeometry__structor_0(Local *, Arg *, s32);
-extern "C" u16 *func_0038DC18(Local *);
+extern "C" u16 *race__adjustArg0By0x10ToReadWordAt0x8(Local *);
 extern "C" s32 CarGeometry__GetNumCrew(Local *) throw();
 
-static inline bool valid(Local *race) { return func_0038DC18(race) != 0; }
+static inline bool valid(Local *race) { return race__adjustArg0By0x10ToReadWordAt0x8(race) != 0; }
 
 extern "C" s32 func_00386C70(s32 unusedArg, Arg *geometryRef) {
     Local geometry;
@@ -23,7 +23,7 @@ extern "C" s32 func_00386C70(s32 unusedArg, Arg *geometryRef) {
     }
     for (;;) {
     race = geometryRef->unk4;
-    s32 flag = *func_0038DC18(&geometry) & 2;
+    s32 flag = *race__adjustArg0By0x10ToReadWordAt0x8(&geometry) & 2;
     if (flag) {
         return 0;
     }

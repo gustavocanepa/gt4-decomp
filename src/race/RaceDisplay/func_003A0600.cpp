@@ -37,13 +37,13 @@ struct Info {
     Sub sub;
 };
 
-extern "C" void RaceDisplaySpeedEvent__structor_0(Event *);
+extern "C" void RaceDisplaySpeedEvent__construct(Event *);
 extern "C" int func_003A3248(Event *, Info *, int);
 extern "C" void func_003A12A0(void *, f32);
 
 extern "C" void func_003A0600(void *self, Info *raceInfo, int eventId) {
     Event event;
-    RaceDisplaySpeedEvent__structor_0(&event);
+    RaceDisplaySpeedEvent__construct(&event);
     for (int i = 0; i < raceInfo->sub.count(vcall1(event.vtbl, &event)); i++) {
         event.id = eventId;
         if (func_003A3248(&event, raceInfo, i) != 0) {

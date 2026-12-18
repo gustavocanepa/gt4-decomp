@@ -16,11 +16,11 @@ struct VObj {
     char *vtbl;
 };
 
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 extern "C" void func_001F4160(void *, void *, s32, s32);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002EFBF0(void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 
@@ -37,9 +37,9 @@ extern "C" void MNetwork__getGameList(void **arg0, void *arg1, s32 arg2, VObj **
     Str *pb;
     s32 v0;
     s32 v1;
-    func_001DC650(&sp0, arg1);
+    mNetwork__initHandleFromCast(&sp0, arg1);
     pa = &a;
-    func_002EFBF0(pa);
+    hArray__allocateHandle_002EFBF0(pa);
     if ((void *)arg0 != (void *)pa) {
         void *p = pa->p;
         if (p != 0) {
@@ -70,7 +70,7 @@ extern "C" void MNetwork__getGameList(void **arg0, void *arg1, s32 arg2, VObj **
         }
         *arg0 = p;
     }
-    func_002ED5C0(pb, 2);
-    func_002ED5C0(pa, 2);
-    func_001DC5F8(&sp0, 2);
+    hArrayHandle__destroy(pb, 2);
+    hArrayHandle__destroy(pa, 2);
+    mNetworkHandle__destroy(&sp0, 2);
 }

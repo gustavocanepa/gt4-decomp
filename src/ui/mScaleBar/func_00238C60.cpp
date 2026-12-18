@@ -8,15 +8,15 @@ extern "C" void func_00238978(void *, void *) throw();
 extern "C" void func_00238A10(void *, void *) throw();
 extern "C" void func_00238FC0(void *, f32);
 extern "C" void func_00238FF0(void *, f32);
-extern "C" void func_0023DDF0(void *, int);
-extern "C" void func_0023F8C8(s32, const char *);
+extern "C" void mSoundHandle__destroy(void *, int);
+extern "C" void ui__forwardSecondArgument(s32, const char *);
 extern "C" void func_0023FB80(void *);
 
 extern "C" void func_00238C60(O *arg0, void *arg1) {
     s32 sp[4];
     func_0023FB80(sp);
-    func_0023F8C8(sp[0], "cursor");
-    func_0023DDF0(sp, 2);
+    ui__forwardSecondArgument(sp[0], "cursor");
+    mSoundHandle__destroy(sp, 2);
     if (arg0->f104 != 0) {
         arg0->c4 = arg0->ec;
         func_00238FC0(arg0, arg0->c4);

@@ -25,11 +25,11 @@ struct Self {
     char name[0x20];
 };
 
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 
 
-extern "C" void func_0030BB18(void *);
-struct Value { s32 p; Value() { func_0030BB18(this); } };
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+struct Value { s32 p; Value() { RefHandle__initEmpty_0030BB18(this); } };
 struct VObj {
     char pad0[4];
     char *vtbl;
@@ -59,29 +59,29 @@ extern char D_00696D50[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_004F7AE8(void *, Info *);
-extern "C" void func_001F84E0(Self *, char *);
+extern "C" void online__adjustArg0By0x1D0(Self *, char *);
 extern "C" s32 func_001F2BB0(Self *, const char *, s32);
-extern "C" int func_005A5A30(char *, u32, const char *, ...);
-struct Pipe; extern "C" void func_00227110(void *, char *);
-extern "C" void func_00227128(void *, int);
+extern "C" int newlib__snprintf(char *, u32, const char *, ...);
+struct Pipe; extern "C" void mPipeHandle__copyRetained(void *, char *);
+extern "C" void mPipeHandle__destroy(void *, int);
 extern "C" void func_00227BE0(s32, const char *);
-extern "C" void *func_002FA120(void *);
-extern "C" void func_002F9B38(void *, int);
+extern "C" void *RefHandle__initEmpty_002FA120(void *);
+extern "C" void hFunctionObjectHandle__destroy(void *, int);
 extern "C" s32 HSymID__GetID(String *);
 extern "C" void func_003069F8(void *, void *, s32 *);
-extern "C" void func_0030BB18(void *);
-extern "C" void func_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
 extern "C" void func_002117A0(void *);
-extern "C" s32 func_00213158(s32);
-extern "C" s32 func_00251BD8(s32, s32);
-extern "C" void func_00211408(void *, int);
-extern "C" void func_0022AC98(void *, const s32 *);
-extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_00314B20(s32 *, String *);
-extern "C" void func_00312318(void *, int);
+extern "C" s32 ui__readWordAt0x20_00213158(s32);
+extern "C" s32 ui__readWordIndexedAt0xBCStride4(s32, s32);
+extern "C" void mManagerHandle__destroy(void *, int);
+extern "C" void mRenderContextHandle__initRetained(void *, const s32 *);
+extern "C" void mRenderContextHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(s32 *, String *);
+extern "C" void hStringHandle__destroy(void *, int);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -102,7 +102,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -138,24 +138,24 @@ extern "C" void func_001FA3F0(Self *self) {
     if (info.type == 1) {
         if (self->x1C8 == 0 && self->x1CC < 0) {
             self->x1CC = info.id;
-            func_001F84E0(self, info.name);
+            online__adjustArg0By0x1D0(self, info.name);
         }
         if (self->x1CC == info.id) {
-            func_005A5A30(buf, 0x80, D_00696D28, self->name, info.msg);
+            newlib__snprintf(buf, 0x80, D_00696D28, self->name, info.msg);
             s32 *t = h;
-            func_00227110(t, self->x1C4);
+            mPipeHandle__copyRetained(t, self->x1C4);
             func_00227BE0(t[0], buf);
-            func_00227128(t, 2);
+            mPipeHandle__destroy(t, 2);
         } else if (self->obj) {
             s32 *ph = h;
-            func_002FA120(ph);
+            RefHandle__initEmpty_002FA120(ph);
             s32 *pv = ret;
             construct(&s, D_00696D38);
             *pv = HSymID__GetID(&s);
             func_003069F8(self->obj, ph, pv);
             release(&s);
             if (*ph) {
-                func_0030BB18(pv);
+                RefHandle__initEmpty_0030BB18(pv);
                 Value args[2];
                 s32 tmp[4];
                 String s2;
@@ -163,17 +163,17 @@ extern "C" void func_001FA3F0(Self *self) {
                 s32 *pa = &args[0].p;
                 s32 *pt = tmp;
                 func_002117A0(pt);
-                s32 x = func_00251BD8(func_00213158(*pt), 0);
-                func_00211408(pt, 2);
+                s32 x = ui__readWordIndexedAt0xBCStride4(ui__readWordAt0x20_00213158(*pt), 0);
+                mManagerHandle__destroy(pt, 2);
                 v = x;
-                func_0022AC98(pt, &v);
+                mRenderContextHandle__initRetained(pt, &v);
                 set_arg(pa, pt);
-                func_0022ACC8(pt, 2);
+                mRenderContextHandle__destroy(pt, 2);
                 s32 *pa1 = &args[1].p;
                 construct(&s2, info.msg);
-                func_00314B20(pt, &s2);
+                hString__allocateHandle(pt, &s2);
                 set_arg(pa1, pt);
-                func_00312318(pt, 2);
+                hStringHandle__destroy(pt, 2);
                 release(&s2);
                 {
                     VObj *o = (VObj *)*ph;
@@ -191,22 +191,22 @@ extern "C" void func_001FA3F0(Self *self) {
                     s32 *q = &args[2].p;
                     while (pa != q) {
                         --q;
-                        func_00309378(q, 2);
+                        RefHandle__destroy_00309378(q, 2);
                     }
                 }
-                func_00309378(pv, 2);
+                RefHandle__destroy_00309378(pv, 2);
             }
-            func_002F9B38(ph, 2);
+            hFunctionObjectHandle__destroy(ph, 2);
         }
     } else if (self->x18 || __builtin_expect(info.type, 0)) {
         switch (info.kind) {
         case '0':
         case '1':
         case '2':
-            func_005A5A30(buf, 0x80, D_00695AE0, info.name, info.msg);
+            newlib__snprintf(buf, 0x80, D_00695AE0, info.name, info.msg);
             break;
         case '3':
-            func_005A5A30(buf, 0x80, D_00696D48, D_00696D50, info.msg);
+            newlib__snprintf(buf, 0x80, D_00696D48, D_00696D50, info.msg);
             break;
         }
         func_00227BE0(self->out, buf);

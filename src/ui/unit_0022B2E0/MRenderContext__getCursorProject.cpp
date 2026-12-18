@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0022AD20(void *);
-extern "C" void func_00229288(void *, s32);
+extern "C" void mRenderContext__initHandleFromCast(void *);
+extern "C" void mProjectHandle__copyRetained(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002292A0(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
+extern "C" void mProjectHandle__destroy(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
 
 extern "C" void MRenderContext__getCursorProject(s32 *arg0, void *arg1, s32 arg2) {
     s32 buf0[4];
@@ -30,9 +30,9 @@ extern "C" void MRenderContext__getCursorProject(s32 *arg0, void *arg1, s32 arg2
     s32 newVal;
     s32 oldVal;
     if (arg2 == 0) {
-        func_0022AD20(buf0);
+        mRenderContext__initHandleFromCast(buf0);
         p_s2 = buf1;
-        func_00229288(p_s2, buf0[0] + 0x1d04);
+        mProjectHandle__copyRetained(p_s2, buf0[0] + 0x1d04);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
@@ -44,7 +44,7 @@ extern "C" void MRenderContext__getCursorProject(s32 *arg0, void *arg1, s32 arg2
             }
             *arg0 = newVal;
         }
-        func_002292A0(p_s2, 0x2);
-        func_0022ACC8(buf0, 0x2);
+        mProjectHandle__destroy(p_s2, 0x2);
+        mRenderContextHandle__destroy(buf0, 0x2);
     }
 }

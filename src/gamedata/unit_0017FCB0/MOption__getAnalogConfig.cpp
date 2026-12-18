@@ -7,8 +7,8 @@ struct Ref_00309348;
 struct StringRef_00314B20;
 struct Rep_00659FA8;
 struct Heap_00659988 { const char *field_0; };
-extern "C" Heap_00659988 *func_005C11A8();
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" Heap_00659988 *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" char *func_005C2560(Rep_00659FA8 *);
 extern "C" u32 func_0057F260(const char *);
 extern "C" void RefCounter__retain(void *);
@@ -26,7 +26,7 @@ struct Rep_00659FA8 {
     void release() {
         if (--refs_8 == 0) {
             s32 size = capacity_4 + sizeof(Rep_00659FA8);
-            func_00326798(this, size, 4, func_005C11A8()->field_0);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->field_0);
         }
     }
 };

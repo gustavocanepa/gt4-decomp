@@ -8,9 +8,9 @@ struct Vec {
 };
 
 extern "C" void func_00105280(void *, s32);
-extern "C" void func_00203118(void *, s32);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, s32);
 extern "C" void mComposite__dtor(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" const char **MColor__tf(void);
 
 extern void *mColorWindow__vtable;
@@ -32,16 +32,16 @@ extern "C" void mColorWindow__dtor(char *self, s32 deleteFlags) {
         do {
             char *q = p;
             p += 0x10;
-            func_00203118(q, 2);
+            ui__destroyAndDeleteIfOwned(q, 2);
         } while (p != e);
         s = v->start;
     }
     n = (v->eos - s) >> 4;
     if (s != 0) {
-        func_00326798(s, n << 4, 4, *MColor__tf());
+        adhoc__deallocateAligned(s, n << 4, 4, *MColor__tf());
     }
     mComposite__dtor(self, 0);
     if (deleteFlags & 1) {
-        func_00326798(self, 0x100, 4, "RefCounter");
+        adhoc__deallocateAligned(self, 0x100, 4, "RefCounter");
     }
 }

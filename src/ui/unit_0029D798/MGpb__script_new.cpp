@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0029D798(void *buf);
+extern "C" void mGpb__allocateHandle_0029D798(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0029D498(void *handle, s32 flags);
+extern "C" void mGpbHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MGpb__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0029D798(temporaryHandle);
+    mGpb__allocateHandle_0029D798(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MGpb__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0029D498(temporaryHandle, 2);
+    mGpbHandle__destroy(temporaryHandle, 2);
 }

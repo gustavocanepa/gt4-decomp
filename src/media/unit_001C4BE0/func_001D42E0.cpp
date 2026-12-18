@@ -43,7 +43,7 @@ struct VE2 { short off; short pad; s32 (*fn)(void *, char *, char *, s32, s32); 
 struct VE0 { short off; short pad; s32 (*fn)(void *); };
 struct Strm { char *vtbl; };
 extern "C" int func_0057DA20(char *, const char *, ...);
-extern "C" void func_005D0F50(Vec *, char *, u32, const char *);
+extern "C" void stl__vector__insert_fill_005D0F50(Vec *, char *, u32, const char *);
 extern char D_00695438[];
 
 extern "C" s32 func_001D42E0(Vec *vec, Strm *st, s32 name) {
@@ -66,7 +66,7 @@ extern "C" s32 func_001D42E0(Vec *vec, Strm *st, s32 name) {
         memmove(first, fin, 0);
         vec->finish = vec->finish - (fin - first);
     } else {
-        func_005D0F50(vec, fin, n - size, pv);
+        stl__vector__insert_fill_005D0F50(vec, fin, n - size, pv);
     }
     VE2 *e3 = (VE2 *)(st->vtbl + 0x90);
     e3->fn((char *)st + e3->off, path, vec->start, n, 0);

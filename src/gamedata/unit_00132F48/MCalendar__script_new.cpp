@@ -4,7 +4,7 @@ struct RefCounter;
 
 extern char *D_00622F4C;
 extern "C" void func_00132F48(void *, void *);
-extern "C" void func_00132D60(void *, s32);
+extern "C" void mCalendarHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -24,5 +24,5 @@ extern "C" void MCalendar__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00132D60(temporaryHandle, 2);
+    mCalendarHandle__destroy(temporaryHandle, 2);
 }

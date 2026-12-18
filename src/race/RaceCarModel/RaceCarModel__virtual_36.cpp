@@ -75,7 +75,7 @@ struct Vec4 {
 };
 
 extern "C" s32 func_003446B8(Car *);
-extern "C" s32 func_004515B0(Sub18 *);
+extern "C" s32 engine__isZeroAt0x80(Sub18 *);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" Vec4 *func_003917D8(void);
@@ -99,7 +99,7 @@ extern "C" void RaceCarModel__virtual_36(RaceCarModel *self, void *drawer, f32 a
         VEntry *e = &self->vtbl[10];
         g = e->fn((char *)self + e->delta);
     }
-    notY = func_004515B0(sub) ^ 1;
+    notY = engine__isZeroAt0x80(sub) ^ 1;
     func_004A53F8();
     {
         VEntryF *e = (VEntryF *)&self->vtbl[33];

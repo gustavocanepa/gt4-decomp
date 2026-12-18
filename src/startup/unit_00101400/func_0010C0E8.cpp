@@ -64,11 +64,11 @@ extern "C" Info *RaceSplitBattleInformation__structor_0(Info *);
 extern "C" void RaceSplitBattleInformation__dtor(Info *, s32);
 extern "C" void RaceSplitBattle__structor_0(Run *);
 extern "C" Course *func_003B7850(Info *);
-extern "C" void func_003BB440(Info *, char *);
+extern "C" void race__passResultAsSecondArgument_003BB440(Info *, char *);
 extern "C" void RaceInformation__setCourseCode(Info *, s32);
 extern "C" void RaceInformation__setEntryCars(Info *, s32);
-extern "C" s64 *func_00441248(char *);
-extern "C" s64 func_004454C0(s64 *);
+extern "C" s64 *race__passWordAt0x490AsSecondArg_00441248(char *);
+extern "C" s64 race__readDoublewordAt0x0(s64 *);
 extern "C" s32 func_00447C78(char *);
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
@@ -89,7 +89,7 @@ extern "C" void func_0010C0E8(void) {
     RaceSplitBattleInformation__structor_0(&info);
     Opt *opt = &D_00622F4C->opt;
     char *gd = D_00622F4C->f4;
-    func_003BB440(&info, D_00622F4C->f44);
+    race__passResultAsSecondArgument_003BB440(&info, D_00622F4C->f44);
     RaceInformation__setCourseCode(&info, func_00447C78(gd));
     info.fB0 = opt->f10FC;
     RaceInformation__setEntryCars(&info, 2);
@@ -103,10 +103,10 @@ extern "C" void func_0010C0E8(void) {
         } else {
             car = D_00622F4C->f3A900;
         }
-        if (func_004454C0(func_00441248(car)) == -1) {
+        if (race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(car)) == -1) {
             func_005C2990(&info, i, e);
         } else {
-            func_005C29D0(&info, i, e, func_00441248(car));
+            func_005C29D0(&info, i, e, race__passWordAt0x490AsSecondArg_00441248(car));
         }
     }
     Course *course = func_003B7850(&info);

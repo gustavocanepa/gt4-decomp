@@ -33,7 +33,7 @@ extern "C" f32 func_003AFD18(s32, f32, f32);
 extern "C" s32 func_003AFEC8(s32, f32);
 extern "C" void func_0044D920(void *, void *);
 extern "C" void func_0044D988(void *);
-extern "C" f32 func_0044DC30(void *);
+extern "C" f32 engine__readFloatAt0x24ViaPDISTD__global_font_manager(void *);
 extern "C" void func_0044DDF8(void *, f32, f32, f32);
 extern "C" void func_0044DE80(void *, s32);
 extern "C" f32 func_0044DFC8(void *, const char *);
@@ -47,7 +47,7 @@ extern "C" void RaceDigitalSpeedmeter__render_main(S *o) {
     func_0044D920(g, o->m18 - 0 );
     g->m4 = 2;
     if (o->m28 == zero) {
-        f32 a = func_0044DC30(g);
+        f32 a = engine__readFloatAt0x24ViaPDISTD__global_font_manager(g);
         f32 b = func_0044DFC8(g, D_006A1430) / a;
         o->m28 = func_003AFD18(o->m1, (f32)o->m4, b) + b;
     }

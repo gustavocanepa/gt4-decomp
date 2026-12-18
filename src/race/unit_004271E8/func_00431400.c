@@ -1,8 +1,8 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00431358(s32);                             /* extern */
-s32 func_0043A388(s32);                         /* extern */
+s32 race__return4_00431358(s32);                             /* extern */
+s32 alignUpTo16(s32);                         /* extern */
 
 void func_00431400(s32 arg0) {
     s32 temp_a0;
@@ -17,7 +17,7 @@ void func_00431400(s32 arg0) {
         temp_a0 = var_s0;
         var_s0 += 4;
         var_s1 -= 1;
-        var_s2 += func_00431358(temp_a0);
+        var_s2 += race__return4_00431358(temp_a0);
     } while (var_s1 >= 0);
-    func_0043A388(var_s2);
+    alignUpTo16(var_s2);
 }

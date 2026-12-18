@@ -20,7 +20,7 @@ extern char RaceDisplayGeneralTimeEvent__vtable[];
 
 extern "C" s32 func_0034C190(s32 arg0, s32 arg1);
 extern "C" s32 func_0035E3F8(void *a0, void *a1, s32 a2);
-extern "C" void RaceDisplayCheckPointEvent__structor_0(void *p);
+extern "C" void RaceDisplayCheckPointEvent__construct(void *p);
 extern "C" void RaceDisplayEventBase__put(void *o, void *t);
 extern "C" void *RaceDisplayDiffEvent__structor_0(void *p);
 extern "C" void func_003A3660(void *p, u32 v);
@@ -41,7 +41,7 @@ extern "C" void RaceDisplayGeneralTimeEvent__structor_0(Obj0 *arg0, s32 arg1, s3
         s1 = arg0->first;
         s4 = func_0035E3F8(s1, arg0, v) == 0;
         if (s1->unkDC == 0) {
-            RaceDisplayCheckPointEvent__structor_0(&st);
+            RaceDisplayCheckPointEvent__construct(&st);
             st.w0 = arg1;
             st.w8 = arg2;
             st.wC = arg3;

@@ -22,15 +22,15 @@ struct Handle {
 };
 
 extern "C" {
-void func_0013BDC0(Handle *h);
-void func_0013BD68(Handle *h, int flags);
-void *func_00147D80(void *p);
-int func_0043F090(void *ctx);
-int func_0043F0B8(void *ctx);
-int func_0043F0E0(void *ctx);
-int func_0043F108(void *ctx);
-int func_0043F130(void *ctx);
-int func_0043F158(void *ctx);
+void mCarGarage__initHandleFromCast(Handle *h);
+void mCarGarageHandle__destroy(Handle *h, int flags);
+void *gamedata__readWordAt0x14_00147D80(void *p);
+int race__readU8At0x158ByIndexAt0x490(void *ctx);
+int race__readU8At0x15AByIndexAt0x490(void *ctx);
+int race__readU8At0x15CByIndexAt0x490(void *ctx);
+int race__readU8At0x159ByIndexAt0x490(void *ctx);
+int race__readU8At0x15BByIndexAt0x490(void *ctx);
+int race__readU8At0x15DByIndexAt0x490(void *ctx);
 void adhoc__boxInt(void *, s32);
 void RefCounter__retain(s32);
 void RefCounter__release(s32);
@@ -42,28 +42,28 @@ extern "C" void MCarGarage__getLSDSetting(s32 *ret, int a1, int a2, VObj **args)
         Handle h;
         s32 buf[4];
     } t;
-    func_0013BDC0(&t.h);
-    void *ctx = func_00147D80(t.h.p);
-    func_0013BD68(&t.h, 2);
+    mCarGarage__initHandleFromCast(&t.h);
+    void *ctx = gamedata__readWordAt0x14_00147D80(t.h.p);
+    mCarGarageHandle__destroy(&t.h, 2);
     int r;
     switch (vcall11(args[0])) {
     case 0:
-        r = func_0043F090(ctx);
+        r = race__readU8At0x158ByIndexAt0x490(ctx);
         break;
     case 1:
-        r = func_0043F0B8(ctx);
+        r = race__readU8At0x15AByIndexAt0x490(ctx);
         break;
     case 2:
-        r = func_0043F0E0(ctx);
+        r = race__readU8At0x15CByIndexAt0x490(ctx);
         break;
     case 3:
-        r = func_0043F108(ctx);
+        r = race__readU8At0x159ByIndexAt0x490(ctx);
         break;
     case 4:
-        r = func_0043F130(ctx);
+        r = race__readU8At0x15BByIndexAt0x490(ctx);
         break;
     case 5:
-        r = func_0043F158(ctx);
+        r = race__readU8At0x15DByIndexAt0x490(ctx);
         break;
     default:
         r = -1;

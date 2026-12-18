@@ -26,8 +26,8 @@ static inline s32 vcall_58(char *o) {
 extern "C" s32 func_0042F4C8(void);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00309348(void *, s32 *);
-extern "C" void func_00309378(void *, s32);
+extern "C" void RefHandle__initRetained_00309348(void *, s32 *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -55,7 +55,7 @@ extern "C" void MCalendar__dayToGameDay(s32 *arg0, s32 arg1, char **arg2) {
         return;
     }
     sp10 = 0;
-    func_00309348(buf0, &sp10);
+    RefHandle__initRetained_00309348(buf0, &sp10);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -67,5 +67,5 @@ extern "C" void MCalendar__dayToGameDay(s32 *arg0, s32 arg1, char **arg2) {
         }
         *arg0 = newVal;
     }
-    func_00309378(buf0, 0x2);
+    RefHandle__destroy_00309378(buf0, 0x2);
 }

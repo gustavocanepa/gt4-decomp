@@ -16,13 +16,13 @@ struct SS {
     s32 pad[3];
 };
 
-extern "C" void func_001FEF50(void *arg0, int arg1);
-extern "C" void *func_001FEFA8(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void mActorHandle__destroy(void *arg0, int arg1);
+extern "C" void *mActor__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *src);
 
 extern "C" void MActor__set_name(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -30,17 +30,17 @@ extern "C" void MActor__set_name(void *arg0, void *arg1, s32 arg2, void *arg3) {
     SS ss;
     if (arg2 > 0) {
         SS *ps;
-        func_00312370(&tmp, arg3);
+        hString__initHandleFromCast(&tmp, arg3);
         ps = &ss;
-        func_001FEFA8(ps, arg1);
+        mActor__initHandleFromCast(ps, arg1);
         s32 *fld = (s32 *)((char *)ps->p + 0x10);
-        u8 *s3 = func_00314920((u8 *)tmp.p);
+        u8 *s3 = adhoc__add0x10ToInput_00314920((u8 *)tmp.p);
         if ((void *)s3 != (void *)fld) {
             {
                 Rep *q = (Rep *)(*fld - 0x10);
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
             {
@@ -55,7 +55,7 @@ extern "C" void MActor__set_name(void *arg0, void *arg1, s32 arg2, void *arg3) {
                 *fld = d;
             }
         }
-        func_001FEF50(ps, 2);
-        func_00312318(&tmp, 2);
+        mActorHandle__destroy(ps, 2);
+        hStringHandle__destroy(&tmp, 2);
     }
 }

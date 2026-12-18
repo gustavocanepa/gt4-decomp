@@ -10,7 +10,7 @@ extern "C" T D_00621FF8;
 extern "C" Car *func_0034C190(S *, s32) ;
 extern "C" s32 func_004FB1B0(char *, s32);
 extern "C" s32 func_003C0EC0(void *, s32, void *);
-extern "C" s32 func_003F12A0(S *) throw();
+extern "C" s32 race__readWordAt0xF8BC(S *) throw();
 extern "C" void func_003F0498(Car *, void *, s32) throw();
 extern "C" void func_003F0E18(Car *, s32, s32) throw();
 extern "C" void func_003F1368(S *self) {
@@ -27,8 +27,8 @@ extern "C" void func_003F1368(S *self) {
                     p->f441 = 1;
                 } else {
                     if (func_003C0EC0(h, i, buf) != 0)
-                        func_003F0498(c, buf, func_003F12A0(self));
-                    func_003F0E18(c, func_003F12A0(self), D_00621FF8.f2 * 300);
+                        func_003F0498(c, buf, race__readWordAt0xF8BC(self));
+                    func_003F0E18(c, race__readWordAt0xF8BC(self), D_00621FF8.f2 * 300);
                 }
             }
             i++;

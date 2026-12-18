@@ -5,8 +5,8 @@ extern "C" float D_00845940[3];
 extern "C" float D_00845958[3];
 extern "C" float D_00845970[][3];
 extern "C" float D_008459B8[][3];
-extern "C" float func_00345198(void *);
-extern "C" float func_003451A0(void *);
+extern "C" float race__readFloatAt0x658(void *);
+extern "C" float race__readFloatAt0x654(void *);
 extern "C" void func_003EFF98(Obj *self) {
     P *p = &self->p;
     int idx = p->index;
@@ -14,8 +14,8 @@ extern "C" void func_003EFF98(Obj *self) {
     for (i = 0; i < 3; i++) {
         float target = 0.0f;
         switch (i) {
-        case 0: target = func_003451A0(self); break;
-        case 1: target = func_00345198(self); break;
+        case 0: target = race__readFloatAt0x654(self); break;
+        case 1: target = race__readFloatAt0x658(self); break;
         case 2: target = p->f588; break;
         }
         float k = D_00845940[i];

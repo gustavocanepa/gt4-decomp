@@ -6,9 +6,9 @@ struct VT { char pad[0x58]; VEnt e; };
 struct VO { char pad[4]; VT *vt; };
 struct Arg { VO *a; VO *b; };
 extern "C" {
-void func_0013BD68(void *, int) throw();
-void func_0013BDC0(void *) throw();
-int func_00147D80(void *);
+void mCarGarageHandle__destroy(void *, int) throw();
+void mCarGarage__initHandleFromCast(void *) throw();
+int gamedata__readWordAt0x14_00147D80(void *);
 void HInt__dtor(void *, int);
 void adhoc__boxInt(void *, int);
 void RefCounter__retain(void *);
@@ -26,7 +26,7 @@ void MCarGarage__isHavingParts(void **arg0, s32 arg1, s32 arg2, Arg *arg3) {
     if (arg2 >= 2) {
         void *obj;
         void *h[4];
-        func_0013BDC0(&obj);
+        mCarGarage__initHandleFromCast(&obj);
         s32 s0 = vcall(arg3->a);
         s32 s2 = vcall(arg3->b);
         if (func_0044A250(s0) != 0 && func_0044A1B8(s0) == 0 && s2 == 0) {
@@ -39,7 +39,7 @@ void MCarGarage__isHavingParts(void **arg0, s32 arg1, s32 arg2, Arg *arg3) {
                 *arg0 = p;
             }
             HInt__dtor(ph, 2);
-        } else if (func_0043F3A8(func_00147D80(obj), s0, s2) == 0) {
+        } else if (func_0043F3A8(gamedata__readWordAt0x14_00147D80(obj), s0, s2) == 0) {
             void **ph = h;
             adhoc__boxInt(ph, 0);
             if (arg0 != ph) {
@@ -60,7 +60,7 @@ void MCarGarage__isHavingParts(void **arg0, s32 arg1, s32 arg2, Arg *arg3) {
             }
             HInt__dtor(ph, 2);
         }
-        func_0013BD68(&obj, 2);
+        mCarGarageHandle__destroy(&obj, 2);
     }
 }
 }

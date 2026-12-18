@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_0015F3E0(void *);
+extern "C" void * mGame__initHandleFromCast(void *);
 extern "C" s32 func_0043B018(s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void mGameHandle__destroy(void *, s32);
 
 extern "C" void MGame__getTotalRaceCount(s32 *arg0) {
     s32 buf0[4];
@@ -31,7 +31,7 @@ extern "C" void MGame__getTotalRaceCount(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_0015F3E0(p_s2);
+    mGame__initHandleFromCast(p_s2);
     adhoc__boxInt(buf0, func_0043B018(*(s32 *)((char *)*p_s2 + 0x10) + 0x348));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -45,5 +45,5 @@ extern "C" void MGame__getTotalRaceCount(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_0015F388(p_s2, 0x2);
+    mGameHandle__destroy(p_s2, 0x2);
 }

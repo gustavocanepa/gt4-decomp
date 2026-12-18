@@ -35,15 +35,15 @@ extern void *MfloatReader__vtable;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 MWidgetReader__structor_0(Obj *self, void *node);
 extern "C" s32 func_0020FD38(void *node, Str *name, Reader *r);
 extern "C" void MReaderBase__dtor(Reader *r, s32 flags);
-extern "C" void func_00200EB0(Obj *self, f32 v);
-extern "C" void func_00200EC0(Obj *self, f32 v);
-extern "C" void func_00200ED0(Obj *self, f32 v);
-extern "C" void func_00200EE0(Obj *self, f32 v);
+extern "C" void ui__writeFloatAt0xB0(Obj *self, f32 v);
+extern "C" void ui__writeFloatAt0xB4_00200EC0(Obj *self, f32 v);
+extern "C" void ui__writeFloatAt0xB8_00200ED0(Obj *self, f32 v);
+extern "C" void ui__writeFloatAt0xBC(Obj *self, f32 v);
 
 
 
@@ -68,7 +68,7 @@ extern "C" void func_00200EE0(Obj *self, f32 v);
         Rep *q = (Rep *)(ps->p - 0x10); \
         if (--q->ref == 0) { \
             s32 cap = q->cap + 0x10; \
-            func_00326798(q, cap, 4, func_005C11A8()->name); \
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name); \
         } \
     }
 
@@ -96,8 +96,8 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
-            func_00200EB0(self, v.f);
-            func_00200EC0(self, v.f);
+            ui__writeFloatAt0xB0(self, v.f);
+            ui__writeFloatAt0xB4_00200EC0(self, v.f);
             return true;
         }
     }
@@ -113,8 +113,8 @@ extern "C" bool MfloatReader__structor_0(Obj *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok != 0) {
-            func_00200ED0(self, v.f);
-            func_00200EE0(self, v.f);
+            ui__writeFloatAt0xB8_00200ED0(self, v.f);
+            ui__writeFloatAt0xBC(self, v.f);
             return true;
         }
     }

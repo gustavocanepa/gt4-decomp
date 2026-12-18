@@ -7,7 +7,7 @@ struct Node {
     f32 f;
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -51,5 +51,5 @@ extern "C" void func_005C8E20(Node *arg0, Node *arg1, s8 arg2) {
         s1->p = t;
     }
     s1->f = arg1->f;
-    func_0013BD68(arg1, 2);
+    mCarGarageHandle__destroy(arg1, 2);
 }

@@ -19,8 +19,8 @@ struct Obj {
     char pad254[0x2E0 - 0x254];
     char lock[4];
 };
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_001C18B0(s32, s32, s32, s32, s32) throw();
 extern "C" void func_001C21E0(Rec *, Img *, f32, f32) throw();
 extern "C" int func_001C1D00(s32, s32, s32, u32, u32, s32, s32, u32 *, u32 *) throw();
@@ -28,7 +28,7 @@ extern "C" int func_001C1DF8(s32, s32, s32, u32, u32, s32, s32, u32 *, u32 *) th
 extern "C" void func_001C3958(Obj *self) {
     int i;
     f32 x, y;
-    func_00576788(self->lock);
+    acquireLock(self->lock);
     x = self->x0;
     y = self->y0;
     for (i = 0; i < 4; i++) {
@@ -41,5 +41,5 @@ extern "C" void func_001C3958(Obj *self) {
         x += self->dx;
         y += self->dy;
     }
-    func_005767C0(self->lock);
+    releaseLock(self->lock);
 }

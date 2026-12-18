@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_001DC650(s32 *arg0);
-extern "C" s32 func_001F7628(s32 arg0);
+extern "C" void mNetwork__initHandleFromCast(s32 *arg0);
+extern "C" s32 online__readWordFromGlobal0x64652C(s32 arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
-extern "C" void func_001DC5F8(s32 *arg0, s32 arg1);
+extern "C" void mNetworkHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MNetwork__isClientDisconnected(s32 *arg0) {
     s32 buf0[4];
@@ -15,8 +15,8 @@ extern "C" void MNetwork__isClientDisconnected(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_001DC650(p1);
-    adhoc__boxInt(buf0, func_001F7628(*p1) != 0);
+    mNetwork__initHandleFromCast(p1);
+    adhoc__boxInt(buf0, online__readWordFromGlobal0x64652C(*p1) != 0);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -29,5 +29,5 @@ extern "C" void MNetwork__isClientDisconnected(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_001DC5F8(p1, 2);
+    mNetworkHandle__destroy(p1, 2);
 }

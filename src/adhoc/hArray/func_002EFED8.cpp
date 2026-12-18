@@ -24,14 +24,14 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" s32 hArray__size(s32 arg0) throw();
 extern "C" s32 func_002EFFD0(s32 arg0, char *arg1, s32 arg2, s32 arg3);
 extern "C" void adhoc__boxInt(s32 arg0, void *arg1);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 

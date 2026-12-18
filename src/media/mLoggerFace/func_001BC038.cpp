@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_00228450(s32 *buf, s32 *val);
-extern "C" void func_002284D8(s32 *buf, s32 *src);
-extern "C" void func_00228480(s32 *buf, s32 flags);
+extern "C" void mProgressHandle__initRetained(s32 *buf, s32 *val);
+extern "C" void mProgress__initHandleFromCast(s32 *buf, s32 *src);
+extern "C" void mProgressHandle__destroy(s32 *buf, s32 flags);
 extern "C" void RefCounter__retain(s32 obj);
 extern "C" void RefCounter__release(s32 obj);
 
@@ -14,9 +14,9 @@ extern "C" void func_001BC038(void *arg0, s32 *arg1)
 
     if (*arg1 == 0) {
         val = 0;
-        func_00228450(buf, &val);
+        mProgressHandle__initRetained(buf, &val);
     } else {
-        func_002284D8(buf, arg1);
+        mProgress__initHandleFromCast(buf, arg1);
     }
     if (slot != buf) {
         s32 obj = buf[0];
@@ -27,5 +27,5 @@ extern "C" void func_001BC038(void *arg0, s32 *arg1)
             RefCounter__release(old);
         *slot = obj;
     }
-    func_00228480(buf, 2);
+    mProgressHandle__destroy(buf, 2);
 }

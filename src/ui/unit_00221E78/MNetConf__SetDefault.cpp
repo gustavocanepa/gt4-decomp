@@ -1,5 +1,5 @@
 /* Script native for MNetConf.SetDefault (inferred from the symbol name): takes two string arguments and forwards them to a virtual method.
- * The context handle (func_00221B28) wraps an object; its vtable slot 0x338 is called with (this adjusted by delta, firstText, secondText),
+ * The context handle (mNetConf__initHandleFromCast) wraps an object; its vtable slot 0x338 is called with (this adjusted by delta, firstText, secondText),
  * where both texts come from vtable slot 0x18 of args[0] and args[1]. The call result is boxed by adhoc__boxInt and stored into ret with
  * retain-new / release-old; both strings and the context handle are then destroyed. What the slot 0x338 method does is unknown. */
 #include "types.h"
@@ -29,20 +29,20 @@ static inline void vcall_18_ret(void *ret, char *o) {
 
 struct VEntry_338 { s16 delta; s16 index; void *(*fn)(void *, void *, void *); };
 
-extern "C" void func_00221B28(void *, void *);
-extern "C" void func_00221AD0(void *, s32);
+extern "C" void mNetConf__initHandleFromCast(void *, void *);
+extern "C" void mNetConfHandle__destroy(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 * func_005C11A8(void);
+extern "C" struct S00659988 * typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -64,7 +64,7 @@ extern "C" void MNetConf__SetDefault(s32 *ret, void *ctx, s32 argc, char **args)
     s32 oldVal;
 
     ctxHandle = ctxHandleBuf;
-    func_00221B28(ctxHandle, ctx);
+    mNetConf__initHandleFromCast(ctxHandle, ctx);
     firstArg = *(char **)args;
     firstText = &firstTextStr;
     ctxObj = (char *)ctxHandle[0];
@@ -90,5 +90,5 @@ extern "C" void MNetConf__SetDefault(s32 *ret, void *ctx, s32 argc, char **args)
     HInt__dtor(resultHandle, 0x2);
     str_release(&secondTextStr);
     str_release(firstText);
-    func_00221AD0(ctxHandle, 0x2);
+    mNetConfHandle__destroy(ctxHandle, 0x2);
 }

@@ -9,7 +9,7 @@ struct Str;
 struct Obj;
 extern "C" void func_00575DA0(void *) throw();
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" long func_005A7170(const char *,char **,int) throw();
+extern "C" long newlib__strtoul_005A7170(const char *,char **,int) throw();
 extern "C" char *strobe__toUpper(Rep *);
 extern "C" Str *strobe__Any__setMember(Str *,u32,u32,const char *,u32);
 extern "C" Str *func_0060DC18(Str *,u32,u32,const Str *,u32,u32);
@@ -81,7 +81,7 @@ extern "C" int func_004EC078(Obj *o,const Str *url){
    if(pos!=(u32)-1){
     Str port=host.substr(pos+1);
     o->host=host.substr(0,pos);
-    o->port=(int)func_005A7170(port.c_str(),0,10);
+    o->port=(int)newlib__strtoul_005A7170(port.c_str(),0,10);
    }else{
     o->host=host;
     o->port=D_006C0228[o->kind];

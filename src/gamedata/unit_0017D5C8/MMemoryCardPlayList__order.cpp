@@ -4,7 +4,7 @@
  * argument, builds a new play list whose i-th entry is the current list's entry at the index held by
  * the i-th element of the argument array (indices past the current count leave that entry unset),
  * gives it the array's length as its count and hands both lists to func_001D1440, which installs the
- * new order. The play list itself is reached through the object handle func_0017D2C0 builds. */
+ * new order. The play list itself is reached through the object handle mMemoryCardPlayList__initHandleFromCast builds. */
 
 extern "C" u32 hArray__size(void *);
 
@@ -35,10 +35,10 @@ struct ScriptValue {
     VEntry *vtbl;
 };
 
-extern "C" void func_0017D2C0(PlayListRef *, void *);
-extern "C" void func_0017D268(PlayListRef *, s32);
-extern "C" void func_002ED618(IndexArray *, void *);
-extern "C" void func_002ED5C0(IndexArray *, s32);
+extern "C" void mMemoryCardPlayList__initHandleFromCast(PlayListRef *, void *);
+extern "C" void mMemoryCardPlayListHandle__destroy(PlayListRef *, s32);
+extern "C" void hArray__initHandleFromCast(IndexArray *, void *);
+extern "C" void hArrayHandle__destroy(IndexArray *, s32);
 extern "C" ScriptValue **HArray__operator_index(IndexArray *, u32);
 extern "C" void func_001D1440(PlayList *, PlayList *);
 
@@ -53,9 +53,9 @@ extern "C" void MMemoryCardPlayList__order(void *ret, void *self, s32 argc, void
         PlayListRef ref;
         IndexArray indices;
         PlayList ordered;
-        func_0017D2C0(&ref, self);
+        mMemoryCardPlayList__initHandleFromCast(&ref, self);
         PlayList *current = *(PlayList **)(ref.node + 0x10);
-        func_002ED618(&indices, args);
+        hArray__initHandleFromCast(&indices, args);
         ordered.count = 0;
         for (u32 i = 0; i < indices.size(); i++) {
             s32 index = to_int(*HArray__operator_index(&indices, i));
@@ -64,7 +64,7 @@ extern "C" void MMemoryCardPlayList__order(void *ret, void *self, s32 argc, void
         }
         ordered.count = indices.size();
         func_001D1440(current, &ordered);
-        func_002ED5C0(&indices, 2);
-        func_0017D268(&ref, 2);
+        hArrayHandle__destroy(&indices, 2);
+        mMemoryCardPlayListHandle__destroy(&ref, 2);
     }
 }

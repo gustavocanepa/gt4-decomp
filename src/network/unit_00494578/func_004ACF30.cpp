@@ -21,15 +21,15 @@ struct VEntry4 {
 extern char D_00631880[];
 extern Node *D_006318B0;
 
-extern "C" void func_00576788(s32 a0);
-extern "C" void func_005767C0(s32 a0);
+extern "C" void acquireLock(s32 a0);
+extern "C" void releaseLock(s32 a0);
 
 extern "C" s32 func_004ACF30(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = -1;
     Node *n;
     char *o;
 
-    func_00576788((s32)D_00631880);
+    acquireLock((s32)D_00631880);
     n = D_006318B0;
     if (n != 0) {
         do {
@@ -43,6 +43,6 @@ extern "C" s32 func_004ACF30(s32 arg0, s32 arg1, s32 arg2) {
             n = n->next;
         } while (n != 0);
     }
-    func_005767C0((s32)D_00631880);
+    releaseLock((s32)D_00631880);
     return r;
 }

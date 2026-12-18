@@ -15,22 +15,22 @@ extern Table D_008A0120,D_008A0158;
 extern char D_006C1260[];
 extern "C" int func_0052E510(Req *);
 extern "C" int func_0052E568(Req *,void *);
-extern "C" void func_00504630(int) throw();
+extern "C" void network__writeWordAtGlobal0x853480(int) throw();
 extern "C" int func_0053A228(unsigned,unsigned,Fn);
 extern "C" int func_0057D9C0(const char *,...);
-extern "C" void func_00504EC8(void);
+extern "C" void network__notify008A0158AndReturn0xB4(void);
 extern "C" void func_00504F00(void);
-extern "C" void func_00504F60(void);
-extern "C" void func_00504C30(void);
+extern "C" void network__notify008A0160AndReturn0x16(void);
+extern "C" void network__notify008A0164AndReturn0x20(void);
 extern "C" void func_00504D48(void);
-extern "C" void func_00504E90(void);
-extern "C" void func_00504D10(void);
-extern "C" void func_00504CA0(void);
-extern "C" void func_00504CD8(void);
-extern "C" void func_00504FD0(void);
-extern "C" void func_00504F98(void);
-extern "C" void func_00504C68(void);
-extern "C" void func_00505008(void);
+extern "C" void network__notify008A016CAndReturn0x20(void);
+extern "C" void network__notify008A0170AndReturn0x1C(void);
+extern "C" void network__notify008A0174AndReturn0x1C(void);
+extern "C" void network__notify008A0178AndReturn0x16(void);
+extern "C" void network__notify008A017CAndReturn0x1C(void);
+extern "C" void network__notify008A0180AndReturn0x16(void);
+extern "C" void network__notify008A0184AndReturn0x28(void);
+extern "C" void network__notify008A0188AndReturn0x38(void);
 extern "C" int func_00505618(volatile Arg *a,int *out) {
     Req req; char result[32]; int r=0;int e=0;
     if(D_0064A164==1) {*out=-6;return -18;}
@@ -38,33 +38,33 @@ extern "C" int func_00505618(volatile Arg *a,int *out) {
     req.x54=a->x0;D_0064A154=a->x38;req.x4=a->x3c;req.x58=a->x40;
     if(a->x4==1) {D_0064A168=1;e=func_0052E568(&req,result);}
     else D_0064A168=0;
-    func_00504630(0);
+    network__writeWordAtGlobal0x853480(0);
     if(e==0) {
-    r=func_0053A228(2,3,func_00504EC8);
+    r=func_0053A228(2,3,network__notify008A0158AndReturn0xB4);
     if(r==0) {
     r=func_0053A228(4,3,func_00504F00);
     if(r==0) {
-    r=func_0053A228(6,3,func_00504F60);
+    r=func_0053A228(6,3,network__notify008A0160AndReturn0x16);
     if(r==0) {
-    r=func_0053A228(7,3,func_00504C30);
+    r=func_0053A228(7,3,network__notify008A0164AndReturn0x20);
     if(r==0) {
     r=func_0053A228(9,3,func_00504D48);
     if(r==0) {
-    r=func_0053A228(11,3,func_00504E90);
+    r=func_0053A228(11,3,network__notify008A016CAndReturn0x20);
     if(r==0) {
-    r=func_0053A228(13,3,func_00504D10);
+    r=func_0053A228(13,3,network__notify008A0170AndReturn0x1C);
     if(r==0) {
-    r=func_0053A228(16,3,func_00504CA0);
+    r=func_0053A228(16,3,network__notify008A0174AndReturn0x1C);
     if(r==0) {
-    r=func_0053A228(18,3,func_00504CD8);
+    r=func_0053A228(18,3,network__notify008A0178AndReturn0x16);
     if(r==0) {
-    r=func_0053A228(21,3,func_00504FD0);
+    r=func_0053A228(21,3,network__notify008A017CAndReturn0x1C);
     if(r==0) {
-    r=func_0053A228(23,3,func_00504F98);
+    r=func_0053A228(23,3,network__notify008A0180AndReturn0x16);
     if(r==0) {
-    r=func_0053A228(24,3,func_00504C68);
+    r=func_0053A228(24,3,network__notify008A0184AndReturn0x28);
     if(r==0) {
-    r=func_0053A228(26,3,func_00505008);
+    r=func_0053A228(26,3,network__notify008A0188AndReturn0x38);
     }
     }
     }

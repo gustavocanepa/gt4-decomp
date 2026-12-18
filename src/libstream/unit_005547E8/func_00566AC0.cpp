@@ -17,8 +17,8 @@ struct Channel {
 
 extern "C" {
 extern Owner D_0064CD00;
-void func_00576788(int *lock);
-void func_005767C0(int *lock);
+void acquireLock(int *lock);
+void releaseLock(int *lock);
 void func_00555AA0(Owner *o, int idx, int enable);
 void func_00555C90(Owner *o, int idx, int value, int enable);
 void func_00555F68(Owner *o, int idx, int a, int b, int c, int val, int enable);
@@ -27,7 +27,7 @@ void func_00555E18(Owner *o, int idx, int a, int b, int val, int enable);
 void func_00566AC0(Channel *ch, Packet *pkt)
 {
     int *lock = &ch->lock + 1;
-    func_00576788(lock);
+    acquireLock(lock);
     int enable = pkt->b3 != 0;
     if (ch->enabled != enable) {
         func_00555AA0(&D_0064CD00, ch->index, ch->enabled = enable);
@@ -43,6 +43,6 @@ void func_00566AC0(Channel *ch, Packet *pkt)
             func_00555E18(&D_0064CD00, ch->index, pkt->b8, pkt->b9, pkt->b10, 1);
         }
     }
-    func_005767C0(lock);
+    releaseLock(lock);
 }
 }

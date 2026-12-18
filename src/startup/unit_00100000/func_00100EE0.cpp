@@ -7,8 +7,8 @@ struct Target {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
 
-extern "C" char func_005C1F98[]; /* type_info function of the target class */
-extern "C" char func_005C24C8[]; /* type_info function of the static class */
+extern "C" char typeInfo__GranTurismo4__GameObjectPS2[]; /* type_info function of the target class */
+extern "C" char typeInfo__GranTurismo4__GameObjectBase[]; /* type_info function of the static class */
 /* func_005C0F40 (old ABI): from, to, require_public, address, sub, subptr */
 extern "C" void *__dynamic_cast_2(void *from, void *to, int require_public, void *address, void *sub, void *subptr);
 extern "C" void exception__structor_2(void) __attribute__((noreturn)); /* exception__structor_2 */
@@ -16,8 +16,8 @@ extern "C" void exception__structor_2(void) __attribute__((noreturn)); /* except
 /* dynamic_cast<Derived &>(*obj) followed by a virtual call through slot 12. */
 extern "C" void func_00100EE0(Obj *obj)
 {
-    Target *d = (Target *)__dynamic_cast_2(obj->vptr[0].pfn, func_005C1F98, 0, (char *)obj + obj->vptr[0].delta,
-                                  func_005C24C8, obj);
+    Target *d = (Target *)__dynamic_cast_2(obj->vptr[0].pfn, typeInfo__GranTurismo4__GameObjectPS2, 0, (char *)obj + obj->vptr[0].delta,
+                                  typeInfo__GranTurismo4__GameObjectBase, obj);
     if (!d)
         exception__structor_2();
     d->v11();

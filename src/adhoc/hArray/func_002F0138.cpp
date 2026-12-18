@@ -6,8 +6,8 @@ struct VE {
     void *fn;
 };
 
-extern "C" void func_00309360(void *h, s32 val);
-extern "C" void func_00309378(void *h, s32 flags);
+extern "C" void RefHandle__copyRetained_00309360(void *h, s32 val);
+extern "C" void RefHandle__destroy_00309378(void *h, s32 flags);
 
 /* Layout backed by include/gt4/hArray.h and config/class_layout.json:
  *   hArrayHeader: 0x00 ref_count, 0x04 vtable
@@ -36,7 +36,7 @@ extern "C" void func_002F0138(void *arg0, s32 arg1, s32 arg2) {
 
     if (arg1 < arg2) {
         s32 i = arg1;
-        func_00309360(tmp, get70(arg0, arg1));
+        RefHandle__copyRetained_00309360(tmp, get70(arg0, arg1));
         do {
             s32 n = i + 1;
             s32 v = get70(arg0, n);
@@ -44,11 +44,11 @@ extern "C" void func_002F0138(void *arg0, s32 arg1, s32 arg2) {
             i = n;
         } while (i < arg2);
         set78(arg0, arg2, (s32)tmp);
-        func_00309378(tmp, 2);
+        RefHandle__destroy_00309378(tmp, 2);
     }
     if (arg2 < arg1) {
         s32 i;
-        func_00309360(tmp, get70(arg0, arg1));
+        RefHandle__copyRetained_00309360(tmp, get70(arg0, arg1));
         i = arg1;
         do {
             s32 n = i - 1;
@@ -57,6 +57,6 @@ extern "C" void func_002F0138(void *arg0, s32 arg1, s32 arg2) {
             i = n;
         } while (arg2 < i);
         set78(arg0, arg2, (s32)tmp);
-        func_00309378(tmp, 2);
+        RefHandle__destroy_00309378(tmp, 2);
     }
 }

@@ -5,8 +5,8 @@ static inline float vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0017FB28(void *);
-extern "C" void func_0017FAD0(void *, s32);
+extern "C" void mOption__initHandleFromCast(void *);
+extern "C" void mOptionHandle__destroy(void *, s32);
 extern "C" void adhoc__boxFloat(void *, float);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -29,13 +29,13 @@ extern "C" void MOption__get_slide_bgm_volume(s32 *arg0, void *arg1, s32 arg2, c
     A a;
     s32 b[4];
     if (arg2 > 0) {
-        func_0017FB28(&a);
+        mOption__initHandleFromCast(&a);
         Mid *m = a.p;
         float f = vcall_60(*arg3);
         m->inner->value = (s32)(f * 128.0f);
-        func_0017FAD0(&a, 2);
+        mOptionHandle__destroy(&a, 2);
     } else {
-        func_0017FB28(&a);
+        mOption__initHandleFromCast(&a);
         s32 *pb = b;
         adhoc__boxFloat(pb, (float)a.p->inner->value * 0.0078125f);
         if (arg0 != pb) {
@@ -50,6 +50,6 @@ extern "C" void MOption__get_slide_bgm_volume(s32 *arg0, void *arg1, s32 arg2, c
             *arg0 = newVal;
         }
         HFloat__dtor(pb, 2);
-        func_0017FAD0(&a, 2);
+        mOptionHandle__destroy(&a, 2);
     }
 }

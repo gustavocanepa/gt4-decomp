@@ -12,13 +12,13 @@ struct Obj {
     int f81F0, f81F4;
 };
 extern char D_00687AE0[];
-extern "C" int func_0043A3F8(void *);
+extern "C" int race__storeAddress0x687E10At0x0(void *);
 extern "C" void *func_0043DC20(void *);
 extern "C" void func_0043E240(unsigned char *);
 extern "C" void func_00434D80(void *);
 extern "C" void func_004351A8(Obj *o) {
     int i;
-    func_0043A3F8(o);
+    race__storeAddress0x687E10At0x0(o);
     o->vt = D_00687AE0;
     func_0043DC20(o->sub);
     for (i = 0; i <= 999; i++) func_00434D80(&o->recs[i]);

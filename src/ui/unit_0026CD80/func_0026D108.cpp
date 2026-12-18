@@ -11,12 +11,12 @@ struct HO { char pad[0x30]; Str s; };
 struct Handle { HO *o; char pad[0xC]; };
 
 extern Rep D_00659FA8;
-extern "C" void *func_00208F00(void *, const void *);
-extern "C" void func_00208F18(void *, int);
+extern "C" void *mDomNodeHandle__copyRetained(void *, const void *);
+extern "C" void mDomNodeHandle__destroy(void *, int);
 extern "C" const char *func_0026CB70(void *) throw();
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, u32, u32, const char *, u32);
 
@@ -24,7 +24,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -32,7 +32,7 @@ static inline char *vec_back(Vec *v) { return v->end - 4; }
 static inline void vec_pop_back(Vec *v) {
     char *e = v->end - 4;
     v->end = e;
-    func_00208F18(e, 2);
+    mDomNodeHandle__destroy(e, 2);
 }
 
 extern "C" void func_0026D108(Self *self) {
@@ -40,7 +40,7 @@ extern "C" void func_0026D108(Self *self) {
     if (name != 0) {
         Handle h;
         Str t;
-        func_00208F00(&h, vec_back(&self->v));
+        mDomNodeHandle__copyRetained(&h, vec_back(&self->v));
         HO *o = h.o;
         Str *ps = &t;
         {
@@ -70,7 +70,7 @@ extern "C" void func_0026D108(Self *self) {
             dst->p = p;
         }
         release(ps);
-        func_00208F18(&h, 2);
+        mDomNodeHandle__destroy(&h, 2);
     }
     self->f8 = 0;
     self->f4 = 0;

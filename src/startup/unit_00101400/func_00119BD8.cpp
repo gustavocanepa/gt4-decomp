@@ -5,9 +5,9 @@ struct Ent { s64 a; s32 b; s32 c; };
 struct Blk { char pad[0x28]; s8 f28, f29, f2a; };
 extern "C" {
 Src *func_003EEC70(void *, s32);
-void func_0042F860(void *, void *);
-s64 func_004454C0(void *);
-s64 func_004454C8(void *);
+void race__adjustArg0By0x8_0042F860(void *, void *);
+s64 race__readDoublewordAt0x0(void *);
+s64 race__readDoublewordAt0x8(void *);
 s8 SPEC_DATABASE__CarEquipments__getVariationOrder(void *);
 }
 extern char *D_00622F4C;
@@ -23,11 +23,11 @@ extern "C" void func_00119BD8(Sx *selfp, s32 a1) {
         s32 i = 0;
         s32 v2 = selfp->f174;
         blk->f2a = v2;
-        func_0042F860(blk, self + 0x130);
+        race__adjustArg0By0x8_0042F860(blk, self + 0x130);
         do {
             Src *s = func_003EEC70(self, i);
-            if (i == 0) e->a = func_004454C0(s);
-            else e->a = func_004454C8(s);
+            if (i == 0) e->a = race__readDoublewordAt0x0(s);
+            else e->a = race__readDoublewordAt0x8(s);
             i++;
             e->b = SPEC_DATABASE__CarEquipments__getVariationOrder(s);
             e->c = s->f178;

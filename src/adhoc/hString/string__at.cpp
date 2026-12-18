@@ -27,19 +27,19 @@ struct VEntry_58 { s16 delta; s16 index; u32 (*fn)(void *); };
 
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, u8 arg1);
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" void func_005CB5A0(void *str, u32 size, int save);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -82,7 +82,7 @@ extern "C" void string__at(s32 *arg0, char **arg1, s32 arg2, char **arg3) {
         }
         str_release((Str *)buf0);
     }
-    func_0030BB18(buf0);
+    RefHandle__initEmpty_0030BB18(buf0);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -94,5 +94,5 @@ extern "C" void string__at(s32 *arg0, char **arg1, s32 arg2, char **arg3) {
         }
         *arg0 = newVal;
     }
-    func_00309378(buf0, 0x2);
+    RefHandle__destroy_00309378(buf0, 0x2);
 }

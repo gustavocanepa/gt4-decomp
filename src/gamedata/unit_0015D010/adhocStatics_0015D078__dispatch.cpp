@@ -77,13 +77,13 @@ extern char D_00618900[];
 extern char D_0068FF70[];
 extern char D_00618918[];
 extern char D_006900A0[];
-extern "C" void func_0015ABB0(void);
-extern "C" void func_0015ABD8(void);
-extern "C" void func_0015AC00(void);
-extern "C" void func_0015C800(void);
-extern "C" void func_0015C828(void);
-extern "C" void func_0015C850(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mCourseRecordUnit__createScriptClass(void);
+extern "C" void mCourseRecordUnit__registerScriptClass(void);
+extern "C" void mCourseRecordUnit__clearScriptClass(void);
+extern "C" void mCourseRecord__createScriptClass(void);
+extern "C" void mCourseRecord__registerScriptClass(void);
+extern "C" void mCourseRecord__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_0015D078__dispatch(s32 initialize, s32 priority)
 {
@@ -159,6 +159,6 @@ extern "C" void adhocStatics_0015D078__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0015D078, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0015D078, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0015D078, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618900, D_0068FF70, 0x14, func_0015ABB0, func_0015ABD8, func_0015AC00);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618918, D_006900A0, 0x14, func_0015C800, func_0015C828, func_0015C850);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618900, D_0068FF70, 0x14, mCourseRecordUnit__createScriptClass, mCourseRecordUnit__registerScriptClass, mCourseRecordUnit__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618918, D_006900A0, 0x14, mCourseRecord__createScriptClass, mCourseRecord__registerScriptClass, mCourseRecord__clearScriptClass);
 }

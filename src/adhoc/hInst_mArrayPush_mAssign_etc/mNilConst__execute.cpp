@@ -12,8 +12,8 @@ struct Owner {
     Lst *lst;
 };
 
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -22,7 +22,7 @@ extern "C" void mNilConst__execute(void *arg0, Owner *arg1) {
     Lst *s2;
     s32 *s1;
 
-    func_0030BB18(buf);
+    RefHandle__initEmpty_0030BB18(buf);
     s2 = arg1->lst;
     s1 = &s2->items[s2->count];
     if (s1 != buf) {
@@ -37,5 +37,5 @@ extern "C" void mNilConst__execute(void *arg0, Owner *arg1) {
         *s1 = v;
     }
     s2->count = s2->count + 1;
-    func_00309378(buf, 2);
+    RefHandle__destroy_00309378(buf, 2);
 }

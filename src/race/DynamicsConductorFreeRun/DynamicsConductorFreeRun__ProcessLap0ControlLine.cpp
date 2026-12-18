@@ -19,7 +19,7 @@ extern "C" s32 func_00345228(void *p);
 extern "C" s32 func_00345520(char *p);
 extern "C" void func_0035DF80(void *p, s32 a, s32 b, s32 c);
 extern "C" void func_00363528(char *p);
-extern "C" void func_003F37B8(void *p) throw();
+extern "C" void race__clearHalfwordAt0x694(void *p) throw();
 extern "C" s32 func_003F5820(void *self, void *arg, f32 t, s32 flag) throw();
 extern "C" void func_003F58B0(void *self, void *arg, s32 lap, f32 t) throw();
 
@@ -32,7 +32,7 @@ extern "C" void DynamicsConductorFreeRun__ProcessLap0ControlLine(char *arg0, s32
         s2 = *(char **)(s1 + 0x84);
         if (*(u8 *)(s5 + 0x467) == 1) {
             func_00345228(s3);
-            func_003F37B8(s3);
+            race__clearHalfwordAt0x694(s3);
             func_0035DF80(s1, 4, 0, 0);
         }
         if (*(s32 *)(s1 + 0xE0) == 0 && *(s32 *)(arg0 + 0xF8A0) == 2) {

@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_002E2038(struct Buf00109C40 *arg0);
+extern "C" void mSwitchActor__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_002E2C40(s32 arg0);
-extern "C" void func_002E1FE0(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mSwitchActorHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MSwitchActor__warp(void) {
     struct Buf00109C40 buf;
 
-    func_002E2038(&buf);
+    mSwitchActor__initHandleFromCast(&buf);
     func_002E2C40(buf.unk0);
-    func_002E1FE0(&buf, 2);
+    mSwitchActorHandle__destroy(&buf, 2);
 }

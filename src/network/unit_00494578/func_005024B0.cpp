@@ -17,12 +17,12 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 
 struct Mutex { int sema; };
-extern "C" void func_00576788(Mutex *m);
-extern "C" void func_005767C0(Mutex *m);
+extern "C" void acquireLock(Mutex *m);
+extern "C" void releaseLock(Mutex *m);
 struct MutexLock {
     Mutex *const m;
-    MutexLock(Mutex *mutex) : m(mutex) { func_00576788(mutex); }
-    ~MutexLock() { func_005767C0(m); }
+    MutexLock(Mutex *mutex) : m(mutex) { acquireLock(mutex); }
+    ~MutexLock() { releaseLock(m); }
 };
 
 struct IntrSection { s32 depth; s32 enabled; };

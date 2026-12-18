@@ -10,7 +10,7 @@ extern "C" void func_003C9F00(char *, int) throw();
 extern "C" Tire *func_003CAEE8(char *, int) throw();
 extern "C" int Pitmen__getMotion(void *) throw();
 extern "C" int func_003CC8E8(void *) throw();
-extern "C" void func_00427820(void *);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(void *, int, int);
 extern "C" void func_00428D48(void *, int, float, int, int, int, int, float);
 
@@ -24,7 +24,7 @@ extern "C" void func_003CD920(char *self, Hdr *hdr)
     for (i = 0; i < 4; i++) {
         char *t = rec + 0x38C8;
         func_003C9F00(t, i);
-        func_00427820(tmp);
+        race__clearWordTripleAt0x8_0x0_0x4_00427820(tmp);
         int x = func_003CC8E8(self);
         GT4_Motion__MotionSetPlayer__set(tmp, x, Pitmen__getMotion(self));
         func_00428D48(tmp, *(int *)(rec + 0x38C4), 0.0f, (int)func_003C9F18, *(int *)(rec + 0x3E08), (int)(rec + 0x4354), 0, 0.0f);

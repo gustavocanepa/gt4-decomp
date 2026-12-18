@@ -17,7 +17,7 @@ int func_00545018(int *, int *);
 int func_00545148(int *, int *);
 void func_00545208(int *, int);
 int func_00545A54(int *);
-void func_005A2E98(const char *, int, const char *);
+void newlib___assert(const char *, int, const char *);
 void func_00545308(int *prime, int nBits) {
     int buf[32];
     u8 *tab;
@@ -29,7 +29,7 @@ void func_00545308(int *prime, int nBits) {
         func_00545208(prime, nBits);
         *prime |= 1;
         if (nBits != func_00545A54(prime)) {
-            func_005A2E98(largeIntSourceFile, 0x374, primeBitCountAssertion);
+            newlib___assert(largeIntSourceFile, 0x374, primeBitCountAssertion);
         }
         func_00544978(prime, nBits - 2);
         func_00544830(buf, 0xD2);

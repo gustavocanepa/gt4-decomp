@@ -24,7 +24,7 @@ extern Status D_00868698;
 extern Entry D_008A05B0[127];
 extern "C" int func_0052E4A8(void *) throw();
 extern "C" void func_00530600(int,int) throw();
-extern "C" void func_005316E8(int) throw();
+extern "C" void network__writeWordAt0x5CViaGlobal0x64B47C(int) throw();
 extern "C" int func_00532D98();
 extern "C" int func_00537998();
 extern "C" int func_00537F28();
@@ -50,7 +50,7 @@ extern "C" int func_005328D0(Config *cfg,Result *out) {
  D_0064B47C->id=cfg->id;
  D_0064B47C->block=cfg->block;
  func_00530600(cfg->val68,cfg->val6c);
- func_005316E8(0);
+ network__writeWordAt0x5CViaGlobal0x64B47C(0);
  if(func_00539FD8(0x600,0x100,6,0)) return 0x1e;
  for(int i=126;i>=0;i--) D_008A05B0[i].active=0;
  if(D_0064B4B4) {

@@ -13,12 +13,12 @@ extern char D_006927F0[];
 extern char D_006927F8[];
 extern char D_00692800[];
 extern char D_0068BB20[];
-extern "C" void func_001A0AF8(void *, s32) throw();
-extern "C" s32 func_001A0B50(void *) throw();
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mRaceDataHandle__destroy(void *, s32) throw();
+extern "C" s32 mRaceData__initHandleFromCast(void *) throw();
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_00447188(s32, const char *);
 extern "C" void func_0057DA20(char *, const char *, ...);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -28,7 +28,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -36,9 +36,9 @@ extern "C" void MRaceData__script_init(s32 arg0, s32 arg1, s32 arg2, Obj **arg3)
     U u;
     char buf[0x80];
     if (arg2 > 0) {
-        func_001A0B50(&u);
+        mRaceData__initHandleFromCast(&u);
         s32 h = (s32)u.o[0] + 0x10;
-        func_001A0AF8(&u, 2);
+        mRaceDataHandle__destroy(&u, 2);
         Obj *a2 = *arg3;
         VEnt *e = &a2->vt->e;
         e->fn(&u, (char *)a2 + e->delta);

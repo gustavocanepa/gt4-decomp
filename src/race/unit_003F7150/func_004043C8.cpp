@@ -2,18 +2,18 @@
 /* Advances two coupled spring-damper axes (inferred from the stiffness/damping constants and the static helpers
  * spring/friction/fix): the primary axis is driven by an input force and clamped to [0, limit]; the secondary axis
  * is a tilt held to +-0.2618 rad (15 degrees). The input force is first limited to dt*4000 per call, and the excess
- * is carried over in a stored remainder capped at +-2000 (via func_00386358); the function returns 1 when the limit
+ * is carried over in a stored remainder capped at +-2000 (via race__readWordAt0x0Plus0x68_00386358); the function returns 1 when the limit
  * was hit. The "motorist dynamic parameter" calls add offsets to the goal and the limit. The two axes' game meaning is
  * purpose unknown. min.s/max.s are inline asm helpers because the original used those instructions. */
 struct W { int a0; int pad4; int a8; char pad[0xfc]; float force; int pad10c; float dt; };
-extern "C" float *func_00385AE8(int);
-extern "C" float *func_00385B08(int);
-extern "C" float *func_003861C8(int);
-extern "C" float *func_003861E8(int);
-extern "C" float *func_00386358(int);
+extern "C" float *race__readWordAt0x0Plus0x4_00385AE8(int);
+extern "C" float *race__readWordAt0x0Plus0xC_00385B08(int);
+extern "C" float *race__readWordAt0x0Plus0x4_003861C8(int);
+extern "C" float *race__readWordAt0x0Plus0xC_003861E8(int);
+extern "C" float *race__readWordAt0x0Plus0x68_00386358(int);
 extern "C" void *DRIVERSUPPORT_NAME__GetMotoristDynamicParameter();
-extern "C" float func_0044F8B0(void *);
-extern "C" float func_0044F8C0(void *);
+extern "C" float engine__readFloatAt0x18(void *);
+extern "C" float engine__readFloatAt0x1C(void *);
 struct St { float acc; float *vel; float *pos; };
 static inline float minimum(float a,float b) { float r; asm("min.s %0,%1,%2":"=f"(r):"f"(a),"f"(b)); return r; }
 static inline float maximum(float a,float b) { float r; asm("max.s %0,%1,%2":"=f"(r):"f"(a),"f"(b)); return r; }
@@ -32,24 +32,24 @@ extern "C" int func_004043C8(W *w,float limit,float target) {
  int result=0;
  float zero=0.0f, damping=20.0f, stiffness=0x1.67fffep+6f;
  St primary,secondary;
- float *velocityRef=func_003861E8(w->a8); float *positionRef=func_00385B08(w->a0);
+ float *velocityRef=race__readWordAt0x0Plus0xC_003861E8(w->a8); float *positionRef=race__readWordAt0x0Plus0xC_00385B08(w->a0);
  primary.vel=velocityRef; primary.pos=positionRef; primary.acc=zero;
  St *secondaryRef=&secondary;
- velocityRef=func_003861C8(w->a8); positionRef=func_00385AE8(w->a0);
+ velocityRef=race__readWordAt0x0Plus0x4_003861C8(w->a8); positionRef=race__readWordAt0x0Plus0x4_00385AE8(w->a0);
  secondaryRef->acc=zero; secondary.vel=velocityRef; secondary.pos=positionRef;
- func_00385B08(w->a0);
+ race__readWordAt0x0Plus0xC_00385B08(w->a0);
  float force=w->force; float maxForce=w->dt*4000.0f;
- float goal=target+func_0044F8C0(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+ float goal=target+engine__readFloatAt0x1C(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
  float carryCap=2000.0f;
- float forceWithCarry=force+*func_00386358(w->a8);
+ float forceWithCarry=force+*race__readWordAt0x0Plus0x68_00386358(w->a8);
  if(maxForce<forceWithCarry) {
-  result=1; *func_00386358(w->a8)=forceWithCarry-maxForce; force=maxForce;
-  float *carryRef=func_00386358(w->a8); *carryRef=minimum(carryCap,*func_00386358(w->a8));
+  result=1; *race__readWordAt0x0Plus0x68_00386358(w->a8)=forceWithCarry-maxForce; force=maxForce;
+  float *carryRef=race__readWordAt0x0Plus0x68_00386358(w->a8); *carryRef=minimum(carryCap,*race__readWordAt0x0Plus0x68_00386358(w->a8));
  } else if(forceWithCarry < -maxForce) {
-  force=-maxForce; result=1; *func_00386358(w->a8)=forceWithCarry+maxForce;
-  float *carryRef=func_00386358(w->a8); *carryRef=maximum(-carryCap,*func_00386358(w->a8));
- } else { force=forceWithCarry; *func_00386358(w->a8)=zero; }
- limit+=func_0044F8B0(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+  force=-maxForce; result=1; *race__readWordAt0x0Plus0x68_00386358(w->a8)=forceWithCarry+maxForce;
+  float *carryRef=race__readWordAt0x0Plus0x68_00386358(w->a8); *carryRef=maximum(-carryCap,*race__readWordAt0x0Plus0x68_00386358(w->a8));
+ } else { force=forceWithCarry; *race__readWordAt0x0Plus0x68_00386358(w->a8)=zero; }
+ limit+=engine__readFloatAt0x18(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
  primary.acc+=force; friction(&primary,3.0f); spring(&primary,goal,w->dt,stiffness,damping,0x1.f6a7ap+4f);
  if(limit<*primary.pos) fix(&primary,limit); else if(*primary.pos<0.0f) fix(&primary,0.0f);
  if(limit*0.25f<=*primary.pos || *primary.pos==0.0f) secondaryRef->acc+=force;

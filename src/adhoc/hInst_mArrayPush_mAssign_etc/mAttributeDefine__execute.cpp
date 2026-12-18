@@ -17,18 +17,18 @@ struct S00659988 {
 };
 
 extern "C" s32 HValue__isValid(void *);
-extern "C" s32 func_00322060(void *);
-extern "C" void func_0032BD38(void *, void *);
+extern "C" s32 adhoc__readWordAt0x20_00322060(void *);
+extern "C" void hAttribute__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0032BA00(void *, s32);
+extern "C" void RefHandle__destroy_0032BA00(void *, s32);
 extern "C" void func_003065F0(s32, void *);
 
-/* Layout backed by config/class_layout.json (size 0x10, 16 bytes), mDefine base, and mAttributeDefine__structor_0.cpp:
+/* Layout backed by config/class_layout.json (size 0x10, 16 bytes), mDefine base, and mAttributeDefine__construct.cpp:
  *   0x00: ref_count
  *   0x04: vtable (mAttributeDefine)
  *   0x08: sym_id (from mDefine base)
- *   0x0C: attr_value / value cache (HValue at 0x0C, initialized by func_00323D08)
+ *   0x0C: attr_value / value cache (HValue at 0x0C, initialized by RefHandle__initEmpty_00323D08)
  */
 struct mAttributeDefineLayout {
     void *ref_count;
@@ -43,8 +43,8 @@ extern "C" void mAttributeDefine__execute(mAttributeDefineLayout *self, void *ar
     s32 v_s3;
     s32 v_s0;
     if (HValue__isValid(v_s1) == 0) {
-        v_s3 = func_00322060(arg1);
-        func_0032BD38(buf0, &self->sym_id);
+        v_s3 = adhoc__readWordAt0x20_00322060(arg1);
+        hAttribute__allocateHandle(buf0, &self->sym_id);
         v_s0 = buf0[0];
         if (v_s1 != buf0) {
             if (v_s0 != 0) {
@@ -55,7 +55,7 @@ extern "C" void mAttributeDefine__execute(mAttributeDefineLayout *self, void *ar
             }
             *v_s1 = v_s0;
         }
-        func_0032BA00(buf0, 0x2);
+        RefHandle__destroy_0032BA00(buf0, 0x2);
         func_003065F0(v_s3, v_s1);
     }
 }

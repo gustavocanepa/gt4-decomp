@@ -3,7 +3,7 @@
 extern "C" void func_0023B478(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0023B1D8(void *handle, s32 flags);
+extern "C" void mShellHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MShell__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MShell__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0023B1D8(temporaryHandle, 2);
+    mShellHandle__destroy(temporaryHandle, 2);
 }

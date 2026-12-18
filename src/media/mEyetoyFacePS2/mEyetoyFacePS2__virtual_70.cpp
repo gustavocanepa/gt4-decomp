@@ -6,7 +6,7 @@ struct Vec4 { f32 x, y, z, w; };
 struct VE { short delta; short index; void (*fn)(void *, Vec4 *, Vec4 *); };
 struct Obj { int x; char *vt; };
 
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" f32 func_002313E0(void *);
 extern "C" f32 func_00231400(void *);
 extern "C" void mWidget__getWindowSize(void *, f32 *, f32 *);
@@ -20,7 +20,7 @@ extern "C" void mEyetoyFacePS2__virtual_70(void *self, Obj *arg1) {
     Vec4 t;
     Vec4 *pt;
     f32 zero = 0.0f;
-    mWidget__virtual_70(self, arg1, 0);
+    mWidget__noOp(self, arg1, 0);
     r.x = zero;
     r.y = zero;
     r.z = zero;

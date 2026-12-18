@@ -4,9 +4,9 @@ struct Course { int unk0; void *data; };
 struct Obj { int head[2]; Block items[8]; char pad[0x260]; Course *course; };
 struct Runway { char pad[0x84]; int base; };
 extern "C" Runway *CourseData__getRunway(void *);
-extern "C" int func_0045D0D8(void);
+extern "C" int engine__return552(void);
 extern "C" char *func_0045CDC8(Obj *self, char *out) {
-    ((int *)out)[1] = func_0045D0D8();
+    ((int *)out)[1] = engine__return552();
     ((int *)out)[0] = 0;
     out += 8;
     Block *dst = (Block *)out;

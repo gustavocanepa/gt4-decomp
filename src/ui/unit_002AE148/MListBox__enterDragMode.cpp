@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_002AE9C0(void *);
-extern "C" void func_0022AC98(void *, void *);
-extern "C" void func_00255088(void *, void *);
+extern "C" void mListBox__initHandleFromCast(void *);
+extern "C" void mRenderContextHandle__initRetained(void *, void *);
+extern "C" void mWidgetHandle__initRetained(void *, void *);
 extern "C" void func_002B5238(s32, s32, s32);
-extern "C" void func_002550B8(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
-extern "C" void func_002AE968(void *, s32);
+extern "C" void mWidgetHandle__destroy(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
+extern "C" void mListBoxHandle__destroy(void *, s32);
 
 extern "C" void MListBox__enterDragMode(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 buf0[4];
@@ -21,20 +21,20 @@ extern "C" void MListBox__enterDragMode(void *arg0, void *arg1, s32 arg2, s32 *a
     s32 v;
 
     if (arg2 == 0x2) {
-        func_002AE9C0(buf0);
+        mListBox__initHandleFromCast(buf0);
         v = arg3[0];
         q30 = &t30;
         p1 = buf1;
         *q30 = v;
-        func_0022AC98(p1, q30);
+        mRenderContextHandle__initRetained(p1, q30);
         v = arg3[1];
         q34 = &t34;
         p2 = buf2;
         *q34 = v;
-        func_00255088(p2, q34);
+        mWidgetHandle__initRetained(p2, q34);
         func_002B5238(buf0[0], p1[0], p2[0]);
-        func_002550B8(p2, 0x2);
-        func_0022ACC8(p1, 0x2);
-        func_002AE968(buf0, 0x2);
+        mWidgetHandle__destroy(p2, 0x2);
+        mRenderContextHandle__destroy(p1, 0x2);
+        mListBoxHandle__destroy(buf0, 0x2);
     }
 }

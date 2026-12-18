@@ -9,8 +9,8 @@ typedef unsigned char u8;
 typedef long s64;
 
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -20,7 +20,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -168,8 +168,8 @@ struct Race { char pad[0x70]; s32 id; };
 struct Course { char pad[0x60]; Grid *grid; char pad2[0x84 - 0x64]; Race *race; };
 
 extern "C" Car *func_0034C190(s32, s32);
-extern "C" s32 func_0035E3F0(Car *);
-extern "C" s64 func_004454C0(s64 *);
+extern "C" s32 race__readWordAt0x71C(Car *);
+extern "C" s64 race__readDoublewordAt0x0(s64 *);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 extern "C" void func_0010D540(Params *, Node *, const char *, const char *) throw();
 extern char *D_00622F4C;
@@ -192,8 +192,8 @@ extern "C" void func_0010D8F0(Course *self, s32 index, s32 state) {
     s32 total = 0x157529FF;
     Car *car = func_0034C190(self->race->id, index);
     if (car->valid) total = car->total;
-    s32 fastest = func_0035E3F0(car);
-    s64 key = func_004454C0(&self->grid->entries[index]->key);
+    s32 fastest = race__readWordAt0x71C(car);
+    s64 key = race__readDoublewordAt0x0(&self->grid->entries[index]->key);
     char buf[0x80];
     if ((node = root->attr(D_0068D0C0)).isNull()) return;
     String action(node->getText());

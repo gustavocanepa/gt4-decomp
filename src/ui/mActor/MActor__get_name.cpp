@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001FEFA8(void *);
-extern "C" void func_00314B20(void *, s32);
+extern "C" void mActor__initHandleFromCast(void *);
+extern "C" void hString__allocateHandle(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_001FEF50(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mActorHandle__destroy(void *, s32);
 
 extern "C" void MActor__get_name(s32 *arg0) {
     s32 buf0[4];
@@ -30,8 +30,8 @@ extern "C" void MActor__get_name(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_001FEFA8(p_s2);
-    func_00314B20(buf0, *p_s2 + 0x10);
+    mActor__initHandleFromCast(p_s2);
+    hString__allocateHandle(buf0, *p_s2 + 0x10);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -43,6 +43,6 @@ extern "C" void MActor__get_name(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00312318(buf0, 0x2);
-    func_001FEF50(p_s2, 0x2);
+    hStringHandle__destroy(buf0, 0x2);
+    mActorHandle__destroy(p_s2, 0x2);
 }

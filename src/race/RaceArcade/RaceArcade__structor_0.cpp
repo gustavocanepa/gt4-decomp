@@ -17,7 +17,7 @@ struct Obj {
 };
 
 extern char RaceArcade__vtable[];
-extern "C" int func_0033CF48(void);
+extern "C" int race__readWordFromGlobal0x620208(void);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
 extern "C" s32 func_00393700(void *);
 extern "C" void func_003BAB90(void *);
@@ -54,7 +54,7 @@ extern "C" int RaceArcade__structor_0(char *self) {
     *(char **)(self + 0xE408) = d;
     *(char **)(self + 0xE410) = e;
     *(char **)(self + 0x70) = self + 0x125C0;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         s32 k = 0xE350 + (s32)self;
         func_003C31C8(b, k);
         func_003DF898(a, k);

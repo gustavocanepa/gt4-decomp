@@ -6,7 +6,7 @@ extern "C" {
 float func_0042A4A8(void *, float);
 float func_0042D430(void *, float);
 int func_0042AA00(Res *, int, int);
-void func_0042AA58(Res *, int);
+void race__destroyAndDeleteIfOwned_0042AA58(Res *, int);
 void func_0042C300(Rec *, int, Res *, float);
 void func_0042C348(Rec *, int, Res *, float, float);
 int func_00429060(Obj *o, int ri, int a, int b, float f0, float f1, int c0, int c1, float *tp) {
@@ -39,7 +39,7 @@ int func_00429060(Obj *o, int ri, int a, int b, float f0, float f1, int c0, int 
     else
         func_0042C348(rec, idx, &r, t, f1);
     res = r.cnt;
-    func_0042AA58(&r, 2);
+    race__destroyAndDeleteIfOwned_0042AA58(&r, 2);
     return res;
 }
 }

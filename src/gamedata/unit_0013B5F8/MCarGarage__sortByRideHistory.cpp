@@ -16,7 +16,7 @@ struct Arg2 {
     ObjA *obj;
 };
 
-extern "C" void func_002ED618(void *buf, Arg2 *arg2);
+extern "C" void hArray__initHandleFromCast(void *buf, Arg2 *arg2);
 extern "C" void func_00146E88(void *buf, s32 flag);
 
 extern "C" void MCarGarage__sortByRideHistory(void *arg0, s32 count, Arg2 *arg2) {
@@ -26,7 +26,7 @@ extern "C" void MCarGarage__sortByRideHistory(void *arg0, s32 count, Arg2 *arg2)
     if (count <= 0) {
         return;
     }
-    func_002ED618(buf, arg2);
+    hArray__initHandleFromCast(buf, arg2);
     flag = 1;
     if (count >= 2) {
         ObjA *obj = arg2->obj;

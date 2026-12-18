@@ -14,7 +14,7 @@ struct Owner {
 
 struct Color *func_002030A0(struct Color *);
 void func_002030E8(void *, struct Color *);
-void func_00203118(struct Color *, s32);
+void ui__destroyAndDeleteIfOwned(struct Color *, s32);
 
 void func_005CA7C0(struct Owner *self, u32 i, f32 r, f32 g, f32 b, f32 a) {
     if (i < 4) {
@@ -25,6 +25,6 @@ void func_005CA7C0(struct Owner *self, u32 i, f32 r, f32 g, f32 b, f32 a) {
         c.b = b;
         c.a = a;
         func_002030E8(self->slots + i * 0x54 + 0x48, &c);
-        func_00203118(&c, 2);
+        ui__destroyAndDeleteIfOwned(&c, 2);
     }
 }

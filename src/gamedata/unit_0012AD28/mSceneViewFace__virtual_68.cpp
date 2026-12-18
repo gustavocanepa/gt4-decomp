@@ -3,7 +3,7 @@ extern "C" {
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-void mTextFace__virtual_68(...) throw();
+void mTextFace__noOp(...) throw();
 void func_00577F80(...) throw();
 
 struct mSceneViewFace__virtual_68_arg0 {
@@ -12,7 +12,7 @@ struct mSceneViewFace__virtual_68_arg0 {
 };
 
 void mSceneViewFace__virtual_68(char *arg0) {
-    mTextFace__virtual_68();
+    mTextFace__noOp();
     if (((struct mSceneViewFace__virtual_68_arg0 *)arg0)->unkA4 != 0) {
         do {
             func_00577F80();

@@ -21,7 +21,7 @@ struct Obj {
     HandleVector vec;
 };
 
-extern "C" void func_00309360(Handle *dst, Handle *src);
+extern "C" void RefHandle__copyRetained_00309360(Handle *dst, Handle *src);
 extern "C" void func_005EC278(HandleVector *v, Handle *pos, Handle *x);
 
 extern "C" Handle *func_002EECD8(Handle *ret, Obj *self, Handle *x)
@@ -30,11 +30,11 @@ extern "C" Handle *func_002EECD8(Handle *ret, Obj *self, Handle *x)
     Handle *pos = v->start;
     if (v->finish != v->end_of_storage && pos == v->finish) {
         if (v->finish)
-            func_00309360(v->finish, x);
+            RefHandle__copyRetained_00309360(v->finish, x);
         *(s32 *)&v->finish += sizeof(Handle);
     } else {
         func_005EC278(v, pos, x);
     }
-    func_00309360(ret, x);
+    RefHandle__copyRetained_00309360(ret, x);
     return ret;
 }

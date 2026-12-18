@@ -31,8 +31,8 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *localStr);
 extern "C" void *func_005C2630(Str *localStr, s32 pos, s32 n, const char *text, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" const char *func_004EE7A0(Obj *arg0, s32 arg1);
 
 extern "C" Str *mNetConfPS2__virtual_90(Str *ret, Self *self, s32 index) {
@@ -65,7 +65,7 @@ extern "C" Str *mNetConfPS2__virtual_90(Str *ret, Self *self, s32 index) {
         Rep *rep = (Rep *)(*(s32 *)&localStr.p - 0x10);
         if (--rep->ref == 0) {
             s32 capacity = rep->capacity + 0x10;
-            func_00326798(rep, capacity, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
         }
     }
     return ret;

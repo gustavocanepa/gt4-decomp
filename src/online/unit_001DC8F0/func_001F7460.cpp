@@ -1,5 +1,5 @@
 extern char D_00645570[];
-extern int func_001F6A30(void *);
+extern int online__readWordFromGlobal0x646450_001F6A30(void *);
 extern char *func_004F9F18(void *, int);
 extern unsigned int func_004FB1E8(void *);
 
@@ -8,7 +8,7 @@ int func_001F7460(void *ctx)
     int i = 0;
     int max_count = 0;
     unsigned int max_value = 0;
-    int n = func_001F6A30(ctx);
+    int n = online__readWordFromGlobal0x646450_001F6A30(ctx);
 
     for (; i < n; i++) {
         char *entry = func_004F9F18(D_00645570, i);

@@ -25,28 +25,28 @@ struct Obj;
 
 extern Rep D_00659FA8;
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" Obj *func_00147D80(void *arg0);
-extern "C" s32 func_00441248(Obj *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Obj *gamedata__readWordAt0x14_00147D80(void *arg0);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441248(Obj *arg0);
 extern "C" s32 func_00446068(s32 arg0);
 extern "C" s32 func_00445DC0(s32 arg0);
 extern "C" void func_0057DA20(char *arg0, const char *arg1, ...);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -54,12 +54,12 @@ extern "C" void MCarGarage__getCatHeight(void **arg0, void *arg1) {
     Handle h;
     Obj *o;
     s32 n;
-    func_0013BDC0(&h, arg1);
-    o = func_00147D80(h.p);
-    func_0013BD68(&h, 2);
-    n = func_00446068(func_00441248(o));
+    mCarGarage__initHandleFromCast(&h, arg1);
+    o = gamedata__readWordAt0x14_00147D80(h.p);
+    mCarGarageHandle__destroy(&h, 2);
+    n = func_00446068(race__passWordAt0x490AsSecondArg_00441248(o));
     if (n == -1) {
-        n = func_00445DC0(func_00441248(o));
+        n = func_00445DC0(race__passWordAt0x490AsSecondArg_00441248(o));
     }
     char buf[64] = "-";
     s32 spare[4];
@@ -80,7 +80,7 @@ extern "C" void MCarGarage__getCatHeight(void **arg0, void *arg1) {
         }
         ps->p = d;
         func_005C2630(ps, 0, -1, buf, func_0057F260(buf));
-        func_00314B20(&h, ps);
+        hString__allocateHandle(&h, ps);
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;
             if (p != 0) {
@@ -91,7 +91,7 @@ extern "C" void MCarGarage__getCatHeight(void **arg0, void *arg1) {
             }
             *arg0 = p;
         }
-        func_00312318(&h, 2);
+        hStringHandle__destroy(&h, 2);
         str_release(ps);
     }
 }

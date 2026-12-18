@@ -43,8 +43,8 @@ extern "C" void func_002FFA40(void *arg0, Str *s);
 extern "C" void HScopePath__read(void *p, void *reader);
 extern "C" s32 HSymID__GetID(Str *s);
 extern "C" char *func_005C2560(Rep *r);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" void mImport__read(Self *self, void *arg1) {
     Str s;
@@ -72,7 +72,7 @@ extern "C" void mImport__read(Self *self, void *arg1) {
         Rep *q = (Rep *)(s.p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 }

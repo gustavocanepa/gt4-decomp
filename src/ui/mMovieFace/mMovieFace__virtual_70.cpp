@@ -27,7 +27,7 @@ struct mMovieFace {
 
 extern "C" void func_002030A0(void *);
 extern "C" void func_002030E8(void *, void *);
-extern "C" void func_00203118(void *, s32);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, s32);
 extern "C" void mWidget__getWindowSize(mMovieFace *, f32 *, f32 *);
 extern "C" s32 func_00286060(mMovieFace *);
 extern "C" void *func_002861D8(mMovieFace *, s32);
@@ -36,7 +36,7 @@ extern "C" void mImageFace__virtual_70(mMovieFace *, Obj *, s32);
 struct Color {
     f32 v[4];
     Color() { func_002030A0(this); }
-    ~Color() { func_00203118(this, 2); }
+    ~Color() { ui__destroyAndDeleteIfOwned(this, 2); }
 };
 struct Point { f32 x, y; };
 

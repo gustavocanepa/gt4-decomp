@@ -14,7 +14,7 @@ extern "C" Runway *CourseData__getRunway(void *);
 extern "C" void func_00469F08(View *,Obj *,int);
 extern "C" Entry *func_00469FC8(View *,int);
 extern "C" int func_0046A050(Obj *,int);
-extern "C" float func_0046A0B0(Obj *);
+extern "C" float engine__forwardWordAt0x0ToRaceCourse_getCourseLength(Obj *);
 extern "C" float func_0046A0C8(Course *,int *,int *,float,float,float);
 extern "C" int func_0046A140(Course *,float *,float *,float *,int *,int *,int *,int,float,float,float,float);
 extern "C" int func_0046B230(Input *);
@@ -30,7 +30,7 @@ extern "C" int func_0046A510(Obj *self,Input *input) {
  int extra,id,miss;
  Vec vec;
  float height,c,d;
- float courseLength=func_0046A0B0(self);
+ float courseLength=engine__forwardWordAt0x0ToRaceCourse_getCourseLength(self);
  if(func_0046B230(input)) {
   func_0046B248(input,input);
   self->count=input->count;

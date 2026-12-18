@@ -5,7 +5,7 @@ struct Arg { int unk0; void *race; char pad8[0x53C]; unsigned char index; };
 extern "C" Rec *func_00346A28(void *);
 extern "C" int func_00358468(void *, int);
 extern "C" void func_0035AB08(void *, Rec *, int);
-extern "C" int func_00426C10(Obj *);
+extern "C" int race__callWithNonzeroWordAt0x148(Obj *);
 extern "C" int func_003F5820(Obj *self, Arg *arg, int flag, float t) {
     Rec *r = func_00346A28(self->manager);
     void *race = arg->race;
@@ -13,5 +13,5 @@ extern "C" int func_003F5820(Obj *self, Arg *arg, int flag, float t) {
     r->time = t;
     r->flag = flag;
     r->state = func_00358468(race, 0x32);
-    return func_00426C10(self);
+    return race__callWithNonzeroWordAt0x148(self);
 }

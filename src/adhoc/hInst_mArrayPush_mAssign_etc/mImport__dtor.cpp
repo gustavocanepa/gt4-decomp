@@ -12,8 +12,8 @@ struct mImportLayout {
 };
 
 extern "C" void RefCounter__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
-extern "C" void func_0030F808(void *arg0, s32 arg1);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void stl__vector__dtor(void *arg0, s32 arg1);
 
 extern void *hInst__vtable;
 extern void *mImport__vtable;
@@ -21,10 +21,10 @@ extern void *mImport__vtable;
 extern "C" void mImport__dtor(void *arg0, s32 deleteFlags) {
     mImportLayout *self = (mImportLayout *)arg0;
     self->vtable = &mImport__vtable;
-    func_0030F808(self->path, 2);
+    stl__vector__dtor(self->path, 2);
     self->vtable = &hInst__vtable;
     RefCounter__dtor(arg0, 0);
     if (deleteFlags & 1) {
-        return func_00326798(arg0, 0x1C, 4, "RefCounter");
+        return adhoc__deallocateAligned(arg0, 0x1C, 4, "RefCounter");
     }
 }

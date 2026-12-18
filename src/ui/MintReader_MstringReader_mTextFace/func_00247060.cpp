@@ -23,7 +23,7 @@ static inline const char *c_str(String *s) {
  s->p[len]=0;
  return s->p;
 }
-extern "C" void func_004906F8(Font *,int);
+extern "C" void engine__writeWordAt0x4C(Font *,int);
 extern "C" void func_00491418(Font *,int,int,int,int);
 extern "C" void func_00247060(Style *s,int arg1,unsigned int arg2,float x0,float y0,float x1,float y1) {
  Font *f=PDISTD__global_font_manager;
@@ -35,7 +35,7 @@ extern "C" void func_00247060(Style *s,int arg1,unsigned int arg2,float x0,float
  f->color=func_00202EA8(s->color,1.0f);
  f->a50=s->a1c; f->a2c=s->a28; f->a74=s->a50;
  func_00490700(f,(int)x0,(int)y0,(int)x1,(int)y1);
- func_004906F8(f,1);
+ engine__writeWordAt0x4C(f,1);
  f->a64=func_00490740(f,arg2); f->flag=1;
  func_00491418(f,arg1,0,0,0);
 }

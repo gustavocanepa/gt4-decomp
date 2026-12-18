@@ -5,15 +5,15 @@ struct H {
     char pad[12];
 };
 
-extern "C" void func_0017FAD0(void *, int) throw();
-extern "C" void func_0017FB28(void *, void *) throw();
+extern "C" void mOptionHandle__destroy(void *, int) throw();
+extern "C" void mOption__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_0018FD50(void *, void *, void *, s32);
 extern "C" void HInt__dtor(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" int func_002FE250(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" int func_00312370(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" int hString__initHandleFromCast(void *, void *);
 extern "C" char *func_00314AD8(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
@@ -22,16 +22,16 @@ extern "C" void MOption__getDeviceFeedback(H *dst, void *a1, s32 n, char *args) 
     if (n >= 2) {
         H o0, h1, h2, h3;
         s32 v = 0;
-        func_0017FB28(&o0, a1);
+        mOption__initHandleFromCast(&o0, a1);
         H *p1 = &h1;
-        func_00312370(p1, args);
+        hString__initHandleFromCast(p1, args);
         H *p2 = &h2;
-        func_00312370(p2, args + 4);
+        hString__initHandleFromCast(p2, args + 4);
         H *p3;
         if (n >= 3) {
             p3 = &h3;
-            func_002FC8C8(p3, args + 8);
-            v = func_002FE250(p3->p);
+            hInt__initHandleFromCast(p3, args + 8);
+            v = adhoc__readWordAt0x10_002FE250(p3->p);
             HInt__dtor(p3, 2);
         } else {
             p3 = &h3;
@@ -51,8 +51,8 @@ extern "C" void MOption__getDeviceFeedback(H *dst, void *a1, s32 n, char *args) 
             dst->p = s0;
         }
         HInt__dtor(p3, 2);
-        func_00312318(p2, 2);
-        func_00312318(p1, 2);
-        func_0017FAD0(&o0, 2);
+        hStringHandle__destroy(p2, 2);
+        hStringHandle__destroy(p1, 2);
+        mOptionHandle__destroy(&o0, 2);
     }
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_0027A2F0(void *arg0, s32 arg1);
-extern "C" void func_0027A348(void *arg0);
-extern "C" f32 func_0027B3E0(s32 arg0);
+extern "C" void mBlockTransitionHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mBlockTransition__initHandleFromCast(void *arg0);
+extern "C" f32 ui__readFloatAt0x24_0027B3E0(s32 arg0);
 extern "C" void HFloat__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(s32 *arg0, f32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -15,9 +15,9 @@ extern "C" void MBlockTransition__get_range(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_0027A348(sp);
+    mBlockTransition__initHandleFromCast(sp);
     {
-        f32 t = func_0027B3E0(sp[0]);
+        f32 t = ui__readFloatAt0x24_0027B3E0(sp[0]);
         p1 = sp10;
         adhoc__boxFloat(p1, t);
     }
@@ -33,5 +33,5 @@ extern "C" void MBlockTransition__get_range(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HFloat__dtor(p1, 2);
-    func_0027A2F0(sp, 2);
+    mBlockTransitionHandle__destroy(sp, 2);
 }

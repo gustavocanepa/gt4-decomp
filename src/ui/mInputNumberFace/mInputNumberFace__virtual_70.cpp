@@ -38,11 +38,11 @@ extern char D_0069B920[];
 extern "C" void func_00231170(void *, void *);
 extern "C" void func_00247428(void *);
 extern "C" void func_002472B8(void *, void *);
-extern "C" void mWidget__virtual_70(void *, void *, int);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mWidget__noOp(void *, void *, int);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_0057DA20(void *, const char *, s32);
 extern "C" s32 func_0057F260(const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -50,7 +50,7 @@ extern "C" void mInputNumberFace__virtual_70(Self *self, Strm *strm, int flag) {
     char buf[0x20];
 
     s32 sA0[4];
-    mWidget__virtual_70(self, strm, 0);
+    mWidget__noOp(self, strm, 0);
     if (flag != 0) {
         char *sub = self->sub;
         VEnt *e = &strm->vt->e0;
@@ -87,7 +87,7 @@ extern "C" void mInputNumberFace__virtual_70(Self *self, Strm *strm, int flag) {
             Rep *q = (Rep *)(pA0[0] - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
         func_00247428(sub);

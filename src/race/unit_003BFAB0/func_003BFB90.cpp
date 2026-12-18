@@ -5,9 +5,9 @@ struct RaceEventQueue__structor_0 {
     RaceEventQueue__structor_0();
 };
 
-struct func_003DD7C8 {
+struct race__clearWordAt0x0_003DD7C8 {
     int handle;
-    func_003DD7C8();
+    race__clearWordAt0x0_003DD7C8();
 };
 
 struct func_003BB840 {
@@ -38,8 +38,8 @@ struct D_00681AB8 {
     int fEC;
     int fF0;
     RaceEventQueue__structor_0 queue;
-    func_003DD7C8 h0;
-    func_003DD7C8 h1;
+    race__clearWordAt0x0_003DD7C8 h0;
+    race__clearWordAt0x0_003DD7C8 h1;
     func_003BB840 list;
     unsigned char flag;
     char pad96D[3];

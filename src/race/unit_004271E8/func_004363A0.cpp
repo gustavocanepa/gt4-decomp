@@ -6,7 +6,7 @@ void *func_005A48D8(void *, int, unsigned);
 void func_0043DA80(void *);
 void func_00438C20(void *);
 void func_00438FD8(void *);
-void func_004396C8(void *);
+void race__adjustArg0By0x4_004396C8(void *);
 void func_00439840(void *);
 void func_00439108(void *, int, int);
 void GranTurismo4__BGMPlayList__setDefault(void *, int);
@@ -99,7 +99,7 @@ void func_004363A0(S *s) {
     func_0043DA80(&s->w[0x11D0/4]);
     func_00438C20(s1);
     func_00438FD8(&s->w[0x16A4/4]);
-    func_004396C8(&s->w[0x13F4/4]);
+    race__adjustArg0By0x4_004396C8(&s->w[0x13F4/4]);
     func_00439840(&s->w[0x1650/4]);
     func_00439108(&s->w[0x24/4], s->w[5], s1[0x44/4] == 1);
     GranTurismo4__BGMPlayList__setDefault(&s->w[0x90/4], 0);

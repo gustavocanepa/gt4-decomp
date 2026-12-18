@@ -1,5 +1,5 @@
-extern "C" void func_00576788(void *lock);
-extern "C" void func_005767C0(void *lock);
+extern "C" void acquireLock(void *lock);
+extern "C" void releaseLock(void *lock);
 
 struct Lock {
     int w[4];
@@ -7,8 +7,8 @@ struct Lock {
 
 struct LockGuard {
     Lock *lock;
-    LockGuard(Lock *l) : lock(l) { func_00576788(l); }
-    ~LockGuard() { func_005767C0(lock); }
+    LockGuard(Lock *l) : lock(l) { acquireLock(l); }
+    ~LockGuard() { releaseLock(lock); }
 };
 
 struct List {

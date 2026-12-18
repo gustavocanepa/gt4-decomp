@@ -38,10 +38,10 @@ extern "C" void mWidget__setWindowX(void *w, f32 v);
 extern "C" void mWidget__setWindowY(void *w, f32 v);
 extern "C" void mWidget__setWindowW(void *w, f32 v);
 extern "C" void mWidget__setWindowH(void *w, f32 v);
-extern "C" s32 func_00265FE0(void *w);
+extern "C" s32 ui__maskWordAt0x98With0x1(void *w);
 
 extern "C" void mButtonActor__update(Self *a) {
-    if (func_00265FE0(a->wid) != 0) {
+    if (ui__maskWordAt0x98With0x1(a->wid) != 0) {
         f32 v, s, nw, nh;
         a->t = a->t + a->speed;
         if (a->t > 1.0f) {

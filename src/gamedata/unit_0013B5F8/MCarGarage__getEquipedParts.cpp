@@ -22,14 +22,14 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0013BDC0(void *);
-extern "C" s32 func_00147D80(s32);
+extern "C" void mCarGarage__initHandleFromCast(void *);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);
 extern "C" s32 func_0043F4C8(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 
 extern "C" void MCarGarage__getEquipedParts(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -40,9 +40,9 @@ extern "C" void MCarGarage__getEquipedParts(s32 *arg0, void *arg1, s32 arg2, cha
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0013BDC0(buf0);
+        mCarGarage__initHandleFromCast(buf0);
         v_s0 = vcall_58((char *)(*(s32 *)(char *)arg3));
-        t1 = func_0043F4C8(func_00147D80(buf0[0]), v_s0);
+        t1 = func_0043F4C8(gamedata__readWordAt0x14_00147D80(buf0[0]), v_s0);
         p_s1 = buf1;
         adhoc__boxInt(p_s1, t1);
         if (arg0 != p_s1) {
@@ -57,6 +57,6 @@ extern "C" void MCarGarage__getEquipedParts(s32 *arg0, void *arg1, s32 arg2, cha
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_0013BD68(buf0, 0x2);
+        mCarGarageHandle__destroy(buf0, 0x2);
     }
 }

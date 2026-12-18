@@ -3,7 +3,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00227128(s32 *, s32);              /* extern */
+s32 mPipeHandle__destroy(s32 *, s32);              /* extern */
 s32 RefCounter__retain(s32);                         /* extern */
 s32 RefCounter__release(s32);                         /* extern */
 
@@ -27,5 +27,5 @@ void func_005EAA38(void *arg0, s32 *arg1) {
         }
         ((struct func_005EAA38_arg0 *)arg0)->unkBC = temp_s0;
     }
-    func_00227128(arg1, 2);
+    mPipeHandle__destroy(arg1, 2);
 }

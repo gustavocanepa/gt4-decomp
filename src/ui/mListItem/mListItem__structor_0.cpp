@@ -14,8 +14,8 @@ typedef unsigned short u16;
  * is flipped under the render lock, and the widgets of the dropped items are
  * detached afterwards. */
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 struct TypeInfo {
     const char *name;
 };
@@ -37,10 +37,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, MListItem__tf()->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, MListItem__tf()->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, MListItem__tf()->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, MListItem__tf()->name);
     }
     size_type max_size() const throw() { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -56,7 +56,7 @@ struct RefCounter {
     s32 refCount;
     void *vtable;
     RefCounter() __asm__("func_00328420");
-    static void *operator new(size_t n) { return func_00326750(n, 4, D_0069BDF8); }
+    static void *operator new(size_t n) { return adhoc__allocateAligned(n, 4, D_0069BDF8); }
 };
 
 struct mListItem : RefCounter {
@@ -134,8 +134,8 @@ struct mListBox {
 };
 
 extern char D_008381C8[];
-extern "C" void func_00576788(void *lock);
-extern "C" void func_005767C0(void *lock);
+extern "C" void acquireLock(void *lock);
+extern "C" void releaseLock(void *lock);
 extern "C" void mListBox__setFocusIndex(mListBox *self, s32 arg);
 extern "C" void func_002B4F40(mListBox *self, void *layout, Widget *widget);
 
@@ -153,11 +153,11 @@ extern "C" void mListItem__structor_0(mListBox *self, s32 count) {
             list[i] = ItemRef(ItemPtr(new mListItem));
     }
 
-    func_00576788(D_008381C8);
+    acquireLock(D_008381C8);
     self->current = 1 - self->current;
     mListBox__setFocusIndex(self, self->m124);
     self->m150 = 1;
-    func_005767C0(D_008381C8);
+    releaseLock(D_008381C8);
 
     void *layout = ContextRef(self)->layout;
     ItemList &dropped = self->items[1 - self->current];

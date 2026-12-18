@@ -6,7 +6,7 @@ extern "C" float func_003522B0(void *) throw();
 extern "C" u8 *func_00359510(void *);
 struct Item {float scale; float spare; float factors[1];};
 extern "C" Item *func_00360F80(void *, int, int);
-extern "C" int func_003F7C80(void);
+extern "C" int race__readWordFromGlobal0x845BF0(void);
 extern "C" float func_00467470(void *, int);
 extern "C" float func_0057D1F0(float);
 extern "C" float func_0057D2B8(float) throw();
@@ -38,8 +38,8 @@ extern "C" void func_00352848(u8 *self, int reset) {
             u8 *w=self+0x164;
             do {
                 float old=F(w,0);
-                if(func_003F7C80()==1) F(w,0)=F(w,0)+F(w,0x1c);
-                else if(func_003F7C80()==2) F(w,0)=F(w,0x1c);
+                if(race__readWordFromGlobal0x845BF0()==1) F(w,0)=F(w,0)+F(w,0x1c);
+                else if(race__readWordFromGlobal0x845BF0()==2) F(w,0)=F(w,0x1c);
                 float extra, load, x, z;
                 extra=F(w,0x70)+F(w,0x74);
                 load=F(w,0x68);

@@ -57,7 +57,7 @@ extern "C" {
 int func_005599D0(int, Hdr *);
 int func_005599F8(int, int);
 int func_00559A88(int, int);
-void func_0055D680(Voice *, int);
+void libstream__writeWordAt0xCC(Voice *, int);
 void func_0055D6D0(Voice *);
 }
 extern "C" void func_0055A8B0(Src *o, Voice *v, int a2, int a3, int t0, Hdr *t1, Hdr *t2) {
@@ -94,7 +94,7 @@ extern "C" void func_0055A8B0(Src *o, Voice *v, int a2, int a3, int t0, Hdr *t1,
     if (!(fl & 0x40)) a = t2->bF; else a = t1->b5;
     if (a != 0x7F) {
         int p = func_00559A88(o->f30, a);
-        if (p != 0) func_0055D680(v, p);
+        if (p != 0) libstream__writeWordAt0xCC(v, p);
         fl = t2->flags;
     }
     if (fl & 0x10) {

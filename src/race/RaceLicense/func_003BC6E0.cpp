@@ -35,8 +35,8 @@ extern "C" void func_00409168(void *, s32, s32, f32);
 extern "C" s32 func_004097F8(void *);
 extern "C" s32 func_00409828(void *);
 extern "C" s32 func_00409860(void *);
-extern "C" f32 func_00409878(void *);
-extern "C" f32 func_00409888(void *);
+extern "C" f32 race__returnFloatBits0x40000000(void *);
+extern "C" f32 race__returnFloatBits0x3F800000(void *);
 
 extern "C" void func_003BC6E0(Self *self, f32 fp) {
     Ctl *c = (Ctl *)((char *)self + 0x24E5C);
@@ -55,9 +55,9 @@ extern "C" void func_003BC6E0(Self *self, f32 fp) {
         func_003FAB10(func_0034C190(self->unk70, 0), self->unk24E88, self->unk24E8C, self->unk24E90, c2->unk38);
     }
     if (func_004097F8(c2) != 0) {
-        self->unkCF54 = -1.0f / func_00409878(c2);
+        self->unkCF54 = -1.0f / race__returnFloatBits0x40000000(c2);
     }
     if (func_00409828(c2) != 0) {
-        self->unkCF54 = 1.0f / func_00409888(c2);
+        self->unkCF54 = 1.0f / race__returnFloatBits0x3F800000(c2);
     }
 }

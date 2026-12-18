@@ -29,7 +29,7 @@
 #define _IO_switch_to_get_mode _IO_switch_to_get_mode
 #define _IO_un_link _IO_un_link
 #define _IO_unsave_markers _IO_unsave_markers
-#define func_005A3130 D_005A3130
+#define runtime__readWordFromimpure_ptr D_005A3130
 #define func_00594700 D_00594700
 #define close close
 #define fstat fstat
@@ -95,7 +95,7 @@
 
 /* errno is not a global variable, because that would make using it
    non-reentrant.  Instead, its address is returned by the function
-   func_005A3130.  */
+   runtime__readWordFromimpure_ptr.  */
 
 #ifndef _SYS_ERRNO_H_
 #ifdef __cplusplus
@@ -1995,8 +1995,8 @@ void _reclaim_reent _PARAMS ((struct _reent *));
 #endif
 
 #ifndef _REENT_ONLY
-#define errno (*func_005A3130())
-extern int *func_005A3130 _PARAMS ((void));
+#define errno (*runtime__readWordFromimpure_ptr())
+extern int *runtime__readWordFromimpure_ptr _PARAMS ((void));
 #endif
 
 

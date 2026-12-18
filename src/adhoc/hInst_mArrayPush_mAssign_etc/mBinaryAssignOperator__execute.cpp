@@ -9,8 +9,8 @@ struct Stk { char pad[0x14]; s32 *arr; char pad2[8]; s32 count; };
 struct Ctx { char pad[0x2C]; Stk *stk; };
 typedef void (Thing::*PMF)(H *, H *, int, void *);
 struct Self { char pad[0xC]; PMF pmf; };
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -40,15 +40,15 @@ extern "C" void mBinaryAssignOperator__execute(Self *self, Ctx *c) {
     H h1;
     s32 *a = pop(c->stk);
     s32 *b = pop(c->stk);
-    func_0030BB18(&h0);
+    RefHandle__initEmpty_0030BB18(&h0);
     vcall((char *)*b, 0x88, &h0);
-    func_0030BB18(&h1);
+    RefHandle__initEmpty_0030BB18(&h1);
     (deref(&h0)->*(self->pmf))(&h1, &h0, 1, a);
     vcall((char *)*b, 0x90, &h1);
     Stk *s = c->stk;
     s32 *p = s->arr + s->count;
     assign(p, &h1);
     s->count = s->count + 1;
-    func_00309378(&h1, 2);
-    func_00309378(&h0, 2);
+    RefHandle__destroy_00309378(&h1, 2);
+    RefHandle__destroy_00309378(&h0, 2);
 }

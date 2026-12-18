@@ -25,8 +25,8 @@ struct A {
 };
 
 extern "C" void *func_002030E8(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 extern "C" A *func_00248398(A *self, A *src) {
@@ -38,7 +38,7 @@ extern "C" A *func_00248398(A *self, A *src) {
             Rep *q = (Rep *)(*(s32 *)&dst->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
         {

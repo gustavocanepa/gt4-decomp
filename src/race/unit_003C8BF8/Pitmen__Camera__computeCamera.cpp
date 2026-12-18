@@ -11,7 +11,7 @@ extern "C" float func_00344798(void *,float);
 extern "C" float func_003447F8(void *,float);
 extern "C" float func_00344828(void *,float);
 extern "C" float func_003448B8(void *,float);
-extern "C" void func_00427820(void *);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(void *,int,void *);
 extern "C" int GT4_Motion__MotionSetPlayer__getPlayListElementInformation(Info *,void *,int,float);
 extern "C" int func_00427CD8(void *,void *,int,int,float,float);
@@ -30,7 +30,7 @@ extern "C" int Pitmen__Camera__computeCamera(Obj *self,void *motion,void *offset
  }
  init(&info,0.0f);
  void *car=func_0034C190(ctx,id);
- func_00427820(player);
+ race__clearWordTripleAt0x8_0x0_0x4_00427820(player);
  GT4_Motion__MotionSetPlayer__set(player,0,motion);
  if(GT4_Motion__MotionSetPlayer__getPlayListElementInformation(&info,motion,self->b.inner.ids[id],self->a.time[id])) {
   int n=0;

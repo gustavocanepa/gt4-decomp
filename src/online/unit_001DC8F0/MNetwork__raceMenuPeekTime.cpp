@@ -11,8 +11,8 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void *func_001F7278(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
@@ -26,7 +26,7 @@ extern "C" void MNetwork__raceMenuPeekTime(s32 *arg0, void *arg1, s32 arg2, Obj 
         void **p1 = buf1;
         s32 newVal;
         s32 oldVal;
-        func_001DC650(p1, arg1);
+        mNetwork__initHandleFromCast(p1, arg1);
         {
             void *h = *p1;
             Obj *o = *arg3;
@@ -45,6 +45,6 @@ extern "C" void MNetwork__raceMenuPeekTime(s32 *arg0, void *arg1, s32 arg2, Obj 
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 2);
-        func_001DC5F8(p1, 2);
+        mNetworkHandle__destroy(p1, 2);
     }
 }

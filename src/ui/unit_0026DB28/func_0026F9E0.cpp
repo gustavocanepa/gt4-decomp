@@ -21,12 +21,12 @@ struct Elem {Widget *widget; int depth; Rect p,q; int flags;
 struct Vector {int alloc; Elem *begin,*end,*cap;};
 struct RectVector {int alloc; Rect *begin,*end,*cap;};
 struct Obj {int mode; char pad[0x14]; Rect p,q; Widget *selected,*root; RectVector clip; int depth;};
-extern "C" Widget *func_00206868(Widget *);
-extern "C" int func_00206880(Widget *);
+extern "C" Widget *ui__readWordAt0xA4_00206868(Widget *);
+extern "C" int ui__readWordAt0xA0(Widget *);
 extern "C" float mWidget__getWindowX(Widget *);
 extern "C" float mWidget__getWindowY(Widget *);
 extern "C" void mWidget__getWindowSize(Widget *,float *,float *);
-extern "C" Widget *func_0025C300(Widget *);
+extern "C" Widget *ui__readWordAt0x5C_0025C300(Widget *);
 extern "C" int func_00265DC8(Widget *);
 extern "C" int func_00265EA8(Widget *);
 extern "C" int func_002661C8(Widget *);
@@ -61,13 +61,13 @@ extern "C" int func_0026F9E0(Obj *o,Vector *v,Widget *w,float x,float y,int inde
  if(w==o->selected) {o->p=p;o->q=q;}
  }
  }
- if(!result && vcall(w,0x1b0) && func_00265DC8(w) && !func_002661C8(w) && func_00206880(w)>0) {
+ if(!result && vcall(w,0x1b0) && func_00265DC8(w) && !func_002661C8(w) && ui__readWordAt0xA0(w)>0) {
  if(!o->mode) {
  if(w==o->root) {float a,b;mWidget__getWindowSize(w,&a,&b);push(&o->clip,Rect(x,y,x+a,y+b));++o->depth;}
  if(vcall(w,0x1a8)) {float a,b;mWidget__getWindowSize(w,&a,&b);Rect r(x,y,x+a,y+b);func_0026F868(o,&r);}
  }
  int i=0;
- for(Widget *c=func_00206868(w);c;c=func_0025C300(c)) {
+ for(Widget *c=ui__readWordAt0xA4_00206868(w);c;c=ui__readWordAt0x5C_0025C300(c)) {
  float cx=mWidget__getWindowX(c)+x;float cy=mWidget__getWindowY(c)+y;
  if(func_0026F9E0(o,v,c,cx,cy,i)) result=1;
  ++i;

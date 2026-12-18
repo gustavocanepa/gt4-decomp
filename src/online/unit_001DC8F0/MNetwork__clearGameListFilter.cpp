@@ -34,21 +34,21 @@ struct Obj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" int func_001F48E0(void *ctx, const char *name);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, int arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -66,7 +66,7 @@ extern "C" void MNetwork__clearGameListFilter(void **arg0, void *arg1, s32 arg2,
         Str *ps;
         int res;
 
-        func_001DC650(&h, arg1);
+        mNetwork__initHandleFromCast(&h, arg1);
         {
             Obj *o = *(Obj **)arg3;
             void *hp;
@@ -78,7 +78,7 @@ extern "C" void MNetwork__clearGameListFilter(void **arg0, void *arg1, s32 arg2,
             res = func_001F48E0(hp, c_str(ps));
         }
         str_release(ps);
-        func_001DC5F8(&h, 2);
+        mNetworkHandle__destroy(&h, 2);
         adhoc__boxInt(&h, res);
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;

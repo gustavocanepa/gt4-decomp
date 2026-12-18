@@ -55,7 +55,7 @@ extern "C" void func_00348850(Obj *, Input *, int);
 extern "C" f32 func_0057D118(f32, f32);
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D2B8(f32);
-extern "C" Pt *func_00359F50(Obj *);
+extern "C" Pt *race__forwardWordAt0x10_00359F50(Obj *);
 extern "C" f32 func_0035A008(f32, f32);
 extern "C" f32 func_0035A9D0(void *, f32 *, f32);
 extern "C" s32 func_003683A8(Obj *);
@@ -135,7 +135,7 @@ extern "C" void func_00349418(Obj *self, Input *in) {
         f32 err = steerInput - lateral;
         f32 grip = axle->f34;
         f32 wantedAngle = -D_006207A0 * err
-                   + grip / func_0035A008(func_00359F50(self)->f30, st->f56C - st->f578);
+                   + grip / func_0035A008(race__forwardWordAt0x10_00359F50(self)->f30, st->f56C - st->f578);
         if (wantedAngle > cfg->limit) wantedAngle = cfg->limit;
         else if (wantedAngle < -cfg->limit) wantedAngle = -cfg->limit;
         f32 angle = st->f468;

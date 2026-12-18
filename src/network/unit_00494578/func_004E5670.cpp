@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct ENCODING {char pad[0x44]; int minBytesPerChar;};
 extern "C" int func_004E55D8(const ENCODING *,const char *,const char *) throw();
-extern "C" int func_004E5620(int) throw() __attribute__((const));
+extern "C" int expat__isSpace(int) throw() __attribute__((const));
 int
 func_004E5670(const ENCODING *enc,
                      const char *ptr,
@@ -17,13 +17,13 @@ func_004E5670(const ENCODING *enc,
     *namePtr = 0;
     return 1;
   }
-  if (!func_004E5620(func_004E55D8(enc, ptr, end))) {
+  if (!expat__isSpace(func_004E55D8(enc, ptr, end))) {
     *nextTokPtr = ptr;
     return 0;
   }
   do {
     ptr += enc->minBytesPerChar;
-  } while (func_004E5620(func_004E55D8(enc, ptr, end)));
+  } while (expat__isSpace(func_004E55D8(enc, ptr, end)));
   if (ptr == end) {
     *namePtr = 0;
     return 1;
@@ -39,11 +39,11 @@ func_004E5670(const ENCODING *enc,
       *nameEndPtr = ptr;
       break;
     }
-    if (func_004E5620(c)) {
+    if (expat__isSpace(c)) {
       *nameEndPtr = ptr;
       do {
         ptr += enc->minBytesPerChar;
-      } while (func_004E5620(c = func_004E55D8(enc, ptr, end)));
+      } while (expat__isSpace(c = func_004E55D8(enc, ptr, end)));
       if (c != 61) {
         *nextTokPtr = ptr;
         return 0;
@@ -58,7 +58,7 @@ func_004E5670(const ENCODING *enc,
   }
   ptr += enc->minBytesPerChar;
   c = func_004E55D8(enc, ptr, end);
-  while (func_004E5620(c)) {
+  while (expat__isSpace(c)) {
     ptr += enc->minBytesPerChar;
     c = func_004E55D8(enc, ptr, end);
   }

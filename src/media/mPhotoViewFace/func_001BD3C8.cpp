@@ -13,7 +13,7 @@ struct Node {
 extern char RacePhotoMode__tf[];
 extern char RacePS2Base__tf[];
 
-extern Node **func_001BD3B8(void);
+extern Node **media__readWordAt0xD4Via0x10(void);
 extern int __dynamic_cast_2(int, void *, int, void *, void *, void *);
 
 int func_001BD3C8(void)
@@ -23,7 +23,7 @@ int func_001BD3C8(void)
     int var_v1;
     int var_v0;
 
-    temp_v0 = func_001BD3B8();
+    temp_v0 = media__readWordAt0xD4Via0x10();
     var_v1 = 0;
     if (temp_v0 != 0) {
         temp_v1 = *temp_v0;

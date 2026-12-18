@@ -4,7 +4,7 @@ struct Obj { char pad[0x5a8]; Request *req; char pad5ac[0xfdc-0x5ac]; int number
 extern "C" int func_004F0C88(void *);
 extern "C" int func_004F0CD0(void *,int);
 extern "C" void *func_005A48D8(void *,int,unsigned);
-extern "C" int func_005A5A30(char *,unsigned,const char *,...);
+extern "C" int newlib__snprintf(char *,unsigned,const char *,...);
 extern "C" void func_005A6AB0(void *,void *,int) throw();
 extern char D_006C0CE0[],D_006C0CE8[],D_006C0CF0[];
 extern "C" int func_004FD660(Obj *self,char *name,int id,int flag) {
@@ -12,8 +12,8 @@ extern "C" int func_004FD660(Obj *self,char *name,int id,int flag) {
  if(result) {
   func_005A48D8(self->req,0,0x1d8);
   Request *r = self->req;
-  if(flag) func_005A5A30(r->text,0x80,D_006C0CE0,name,self->number);
-  else func_005A5A30(r->text,0x80,D_006C0CE8,name);
+  if(flag) newlib__snprintf(r->text,0x80,D_006C0CE0,name,self->number);
+  else newlib__snprintf(r->text,0x80,D_006C0CE8,name);
   r->id=id;
   r->number=self->number;
   r->a4 |=7; r->a6 |=7; r->a8 |=7;

@@ -203,23 +203,23 @@ struct Node : _Rb_tree_node_base { Str key; void *value; };
 struct Tree { int alloc; _Rb_tree_node_base *header; int count; };
 struct It { _Rb_tree_node_base *node; It() {} It(const It &i): node(i.node) {} };
 static inline bool different(const It &a, const It &b) { return a.node != b.node; }
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005EAF80(It *, Tree *, Str *);
 extern "C" void func_00305678(void *, int);
-extern "C" void func_003041B8(void *, int);
-extern "C" const char **func_005C11A8();
+extern "C" void hModuleHandle__destroy(void *, int);
+extern "C" const char **typeInfo__Char();
 extern "C" const char **func_005EC198();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 static inline void destroy(Node *n) {
     Str *s = &n->key;
-    func_003041B8(&n->value, 2);
+    hModuleHandle__destroy(&n->value, 2);
     Rep *r = (Rep *)(s->p - 16);
     if (--r->ref == 0) {
         int size = r->cap + 16;
-        func_00326798(r, size, 4, *func_005C11A8());
+        adhoc__deallocateAligned(r, size, 4, *typeInfo__Char());
     }
-    func_00326798(n, 24, 4, *func_005EC198());
+    adhoc__deallocateAligned(n, 24, 4, *func_005EC198());
 }
 static inline void tree_erase(Tree *tree, It pos) {
     Node *n = (Node *)_Rb_tree_rebalance_for_erase(pos.node, tree->header->_M_parent, tree->header->_M_left, tree->header->_M_right);
@@ -231,12 +231,12 @@ extern "C" void func_002EAFE0(char *self, Str *key) {
     It pos, end;
     void *lock = self + 0x44;
     Tree *tree = (Tree *)(self + 0x28);
-    func_00576788(lock);
+    acquireLock(lock);
     func_005EAF80(&pos, tree, key);
     end.node = tree->header;
     if (pos.node != end.node) {
         func_00305678(((Node *)pos.node)->value, 0);
         map_erase(tree, pos);
     }
-    func_005767C0(lock);
+    releaseLock(lock);
 }

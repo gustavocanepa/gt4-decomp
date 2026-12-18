@@ -6,23 +6,23 @@ struct Rep { s32 len; s32 cap; s32 ref; s32 sel; };
 struct S00659988 { const char *name; };
 
 extern Rep D_00659FA8;
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void hArrayHandle__destroy(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
-extern "C" s32 func_002EFBF0(void *);
+extern "C" s32 hArray__allocateHandle_002EFBF0(void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" s32 func_00448528(void);
+extern "C" s32 race__passZeroAsArg0_00448528(void);
 extern "C" void func_00448540(s32, void *, s32);
 extern "C" s32 func_00448738(void *, s32 *, s32 *);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -35,11 +35,11 @@ extern "C" void MDatabase__getCarLabelListByMakerIndex(s32 *arg0, void *arg1, vo
     s32 i;
     s32 n;
     i = 0;
-    func_002FC8C8(sp0, arg2);
-    v150 = func_002FE250(sp0[0]);
+    hInt__initHandleFromCast(sp0, arg2);
+    v150 = adhoc__readWordAt0x10_002FE250(sp0[0]);
     HInt__dtor(sp0, 2);
-    n = func_00448528();
-    func_002EFBF0(sp0);
+    n = race__passZeroAsArg0_00448528();
+    hArray__allocateHandle_002EFBF0(sp0);
     if (n > 0) {
         char *b = buf;
         s32 *p130 = r130;
@@ -62,15 +62,15 @@ extern "C" void MDatabase__getCarLabelListByMakerIndex(s32 *arg0, void *arg1, vo
                     p140[0] = (s32)p;
                 }
                 func_005C2630(p140, 0, (u32)-1, b, func_0057F260(b));
-                func_00314B20(p130, p140);
+                hString__allocateHandle(p130, p140);
                 func_002EEEB0(p120, s1, p130);
-                func_00309378(p120, 2);
-                func_00312318(p130, 2);
+                RefHandle__destroy_00309378(p120, 2);
+                hStringHandle__destroy(p130, 2);
                 {
                     Rep *q = (Rep *)(p140[0] - 0x10);
                     if (--q->ref == 0) {
                         s32 cap = q->cap + 0x10;
-                        func_00326798(q, cap, 4, func_005C11A8()->name);
+                        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                     }
                 }
             }
@@ -85,5 +85,5 @@ extern "C" void MDatabase__getCarLabelListByMakerIndex(s32 *arg0, void *arg1, vo
             RefCounter__release(*arg0);
         *arg0 = nv;
     }
-    func_002ED5C0(sp0, 2);
+    hArrayHandle__destroy(sp0, 2);
 }

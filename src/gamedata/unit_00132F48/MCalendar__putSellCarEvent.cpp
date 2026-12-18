@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Script native for MCalendar.putSellCarEvent (inferred from the symbol name and the (ret, ctx, argc, args) callback shape).
- * Builds a context handle (func_00132DB8), reads the owner pointer at +0x10 of the object it holds, then reads up to three script
+ * Builds a context handle (mCalendar__initHandleFromCast), reads the owner pointer at +0x10 of the object it holds, then reads up to three script
  * arguments: a string through vtable slot 0x18 and two ints through slot 0x58 (the second and third only when argc >= 2 / >= 3, else 0).
  * Everything is forwarded to func_0042F218(owner, text, int1, int2). The ret slot is never written. The std::string rep is
  * released by hand (ref count at -4 words, size cap + 0x10) because the compiler needs the inlined release in this order. */
@@ -17,11 +17,11 @@ struct VT { char pad[0x18]; VEntS e18; char pad1[0x58 - 0x18 - 8]; VEntI e58; };
 struct VO { char pad[4]; VT *vt; };
 extern char D_0068EAD8[];
 extern "C" {
-void func_00132D60(void *, int) throw();
-void func_00132DB8(void *, void *) throw();
-void func_00326798(void *, s32, s32, const char *);
+void mCalendarHandle__destroy(void *, int) throw();
+void mCalendar__initHandleFromCast(void *, void *) throw();
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
 void func_0042F218(s32, const char *, s32, s32);
-struct S00659988 *func_005C11A8(void);
+struct S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -38,9 +38,9 @@ void MCalendar__putSellCarEvent(void *unusedRet, void *ctx, s32 argc, VO **args)
         s32 owner;
         {
             HO *ctxHandle[4];
-            func_00132DB8(ctxHandle, ctx);
+            mCalendar__initHandleFromCast(ctxHandle, ctx);
             owner = ctxHandle[0]->f10;
-            func_00132D60(ctxHandle, 2);
+            mCalendarHandle__destroy(ctxHandle, 2);
         }
         const char *text;
         {
@@ -52,7 +52,7 @@ void MCalendar__putSellCarEvent(void *unusedRet, void *ctx, s32 argc, VO **args)
             Rep *rep = str_rep(&textStr);
             if (--rep->ref == 0) {
                 s32 size = rep->cap + 0x10;
-                func_00326798(rep, size, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, size, 4, typeInfo__Char()->name);
             }
         }
         s32 int1 = 0;

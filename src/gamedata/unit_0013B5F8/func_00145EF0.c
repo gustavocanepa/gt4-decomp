@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00145F58(s32);                             /* extern */
-s32 func_00441248(s32);                             /* extern */
+s32 race__passWordAt0x490AsSecondArg_00441248(s32);                             /* extern */
 s32 SPEC_DATABASE__CarEquipments__getDriveTrainType(s32);                             /* extern */
 s32 func_00445EB0(s32);                             /* extern */
 
@@ -14,8 +14,8 @@ struct func_00145EF0_arg0 {
 };
 
 s32 func_00145EF0(struct func_00145EF0_arg0 *arg0) {
-    if (func_00445EB0(func_00441248(arg0->unk14)) == 0) {
+    if (func_00445EB0(race__passWordAt0x490AsSecondArg_00441248(arg0->unk14)) == 0) {
         return (s32)D_0068F4F0;
     }
-    return func_00145F58(SPEC_DATABASE__CarEquipments__getDriveTrainType(func_00441248(arg0->unk14)));
+    return func_00145F58(SPEC_DATABASE__CarEquipments__getDriveTrainType(race__passWordAt0x490AsSecondArg_00441248(arg0->unk14)));
 }

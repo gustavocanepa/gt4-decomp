@@ -2,7 +2,7 @@
 struct Obj { char pad[0xCC8]; int mode; };
 extern "C" void RaceSinglePlayer__initialize(void *);
 extern "C" void func_0038B8D8(void *, void *) throw();
-extern "C" void func_003DF970(void *, int);
+extern "C" void race__writeWordAt0x60(void *, int);
 extern "C" void RaceNetRallyBattle__virtual_37(Obj *o) {
     RaceSinglePlayer__initialize(o);
     if ((unsigned int)(o->mode - 2) < 2U) {
@@ -10,5 +10,5 @@ extern "C" void RaceNetRallyBattle__virtual_37(Obj *o) {
     }
     char *result = (char *)o + 0x22738;
     func_0038B8D8(o, result);
-    func_003DF970(result, (int)((char *)o + 0x22708));
+    race__writeWordAt0x60(result, (int)((char *)o + 0x22708));
 }

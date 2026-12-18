@@ -22,8 +22,8 @@ extern s32 D_0064A248;
 extern Hdr D_0064A200;
 
 extern "C" {
-int func_0050A958() throw();
-int func_0050A968();
+int network__readWordFromGlobal0x64A30C() throw();
+int network__readWordFromGlobal0x64A308();
 int func_0050B460(int, int, int, Msg *);
 void func_005075C0();
 int func_005A6AB0(void *, void *, s32) throw();
@@ -34,10 +34,10 @@ extern "C" s32 func_005070E8(Blob local, s32 arg1, s32 arg2, s32 arg3)
     Msg msg;
 
     if (D_00853538 != 0) {
-    if (func_0050A968() != 1) {
+    if (network__readWordFromGlobal0x64A308() != 1) {
         return -5;
     }
-    if (func_0050A958() == 0) {
+    if (network__readWordFromGlobal0x64A30C() == 0) {
         return -6;
     }
     D_0064A2D8 = arg2;

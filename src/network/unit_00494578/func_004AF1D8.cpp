@@ -4,14 +4,14 @@ struct Conn {
     char pad2[0x80 - 0x3C]; int closed; int state;
     char pad3[0xA8 - 0x88]; char *vtbl;
 };
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_004AD648(void *, Conn *);
 
 extern "C" void func_004AF1D8(Conn *c)
 {
     int notify = 0;
-    func_00576788(c);
+    acquireLock(c);
     if (!c->closed) {
         if (c->owner) {
             func_004AD648(c->owner, c);
@@ -20,7 +20,7 @@ extern "C" void func_004AF1D8(Conn *c)
             notify = 1;
         }
     }
-    func_005767C0(c);
+    releaseLock(c);
     if (notify) {
         VEntry *e = (VEntry *)(c->vtbl + 0x48);
         e->fn((char *)c + e->delta);

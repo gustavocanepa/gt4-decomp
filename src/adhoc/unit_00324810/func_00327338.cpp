@@ -6,8 +6,8 @@
 #include <stl_vector.h>
 struct TypeInfo {const char *name;};
 extern "C" TypeInfo *HSymID__tf();
-extern "C" void *func_00326750(unsigned,int,const char*) throw();
-extern "C" void func_00326798(void*,int,int,const char*) throw();
+extern "C" void *adhoc__allocateAligned(unsigned,int,const char*) throw();
+extern "C" void adhoc__deallocateAligned(void*,int,int,const char*) throw();
 extern "C" int HSymID__GetID(void*);
 extern "C" const char *HSymID__GetName(int);
 extern "C" void HOutput__printf(void*,const char*,...);
@@ -30,10 +30,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T*)func_00326750(n*sizeof(T),4,HSymID__tf()->name);
+        return (T*)adhoc__allocateAligned(n*sizeof(T),4,HSymID__tf()->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p,n*sizeof(T),4,HSymID__tf()->name);
+        adhoc__deallocateAligned(p,n*sizeof(T),4,HSymID__tf()->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }

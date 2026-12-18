@@ -38,23 +38,23 @@ typedef struct FILE { unsigned char *_p; int _r, _w; short _flags, _file; } FILE
 extern const char _ctype_[];
 #define isspace(c) ((_ctype_+1)[(unsigned)(c)]&8)
 #define isupper(c) ((_ctype_+1)[(unsigned)(c)]&1)
-extern int func_005A56A0(FILE *);
-extern unsigned func_005A3998(void *,unsigned,unsigned,FILE *);
-extern int func_005AD6C0(int,FILE *);
+extern int newlib___srefill(FILE *);
+extern unsigned newlib__fread(void *,unsigned,unsigned,FILE *);
+extern int newlib__ungetc(int,FILE *);
 extern char *func_005AA958(char *,char *);
-extern long func_005A7170(const char *,char **,int);
-extern unsigned long func_005A73D0(const char *,char **,int);
+extern long newlib__strtoul_005A7170(const char *,char **,int);
+extern unsigned long newlib__strtoul_005A73D0(const char *,char **,int);
 extern long func_005A2FB0(const char *);
-extern double func_005A2F70(const char *);
+extern double runtime__passZeroAsArg1_005A2F70(const char *);
 extern void func_0057DA20(char *,const char *,...);
-#define __srefill func_005A56A0
-#define fread func_005A3998
-#define ungetc func_005AD6C0
+#define __srefill newlib___srefill
+#define fread newlib__fread
+#define ungetc newlib__ungetc
 #define func_00596420 func_005AA958
-#define strtol func_005A7170
-#define strtoul func_005A73D0
+#define strtol newlib__strtoul_005A7170
+#define strtoul newlib__strtoul_005A73D0
 #define atol func_005A2FB0
-#define atof func_005A2F70
+#define atof runtime__passZeroAsArg1_005A2F70
 #define sprintf func_0057DA20
 #define	LONG		0x01	/* l: long or double */
 #define	LONGDBL		0x02	/* L: long double */

@@ -34,7 +34,7 @@ struct Obj {
 
 extern "C" void func_00378CB8(void *) throw();
 extern "C" void func_0037BC20(void *, s32);
-extern "C" void func_00384A60(void *);
+extern "C" void race__clearWordTripleAt0x8_0x4_0x0(void *);
 extern "C" void func_00384B60(void *, float, float);
 extern "C" void func_00385058(void *, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_00385390(void *, float, float);
@@ -75,8 +75,8 @@ extern "C" void func_00379CE0(Obj *self, Src *src, s32 initArg) {
     self->mE8 = 1;
     self->m27C = 0;
     func_00385058((char *)self + 0x190, 0.0f, 60.0f, -20.0f, 1.0f, 8.0f, 35.0f, 35.0f);
-    func_00384A60((char *)self + 0x1B8);
-    func_00384A60((char *)self + 0x1C4);
+    race__clearWordTripleAt0x8_0x4_0x0((char *)self + 0x1B8);
+    race__clearWordTripleAt0x8_0x4_0x0((char *)self + 0x1C4);
     func_00384B60((char *)self + 0x1D0, 0.0f, 0.0f);
     func_00384B60((char *)self + 0x1DC, 0.0f, 0.0f);
     func_00385390((char *)self + 0x20C, 0.0f, 0.0f);

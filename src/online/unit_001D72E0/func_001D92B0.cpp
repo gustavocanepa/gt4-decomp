@@ -20,17 +20,17 @@ extern Rep D_00659FA8;
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void func_005C2630(void *, s32, s32, void *, s32);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" s32 func_001D9D38(s32, void *);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -54,9 +54,9 @@ extern "C" s32 func_001D92B0(s32 *arg0, void *arg1, s32 arg2) {
     }
     func_005C2630(p_s1, 0, -0x1, arg0, func_0057F260(arg0));
     p_s0 = buf1;
-    func_00314B20(p_s0, &s0);
+    hString__allocateHandle(p_s0, &s0);
     v_s2 = func_001D9D38(arg2, p_s0);
-    func_00312318(p_s0, 0x2);
+    hStringHandle__destroy(p_s0, 0x2);
     str_release(&s0);
     return v_s2;
 }

@@ -11,7 +11,7 @@ float RaceDisplayUtil__wideOffset(int);
 unsigned func_003AFEC8(unsigned, float);
 void func_0044D920(Obj *, char *);
 void func_0044D988(Obj *);
-float func_0044DC30(Obj *);
+float engine__readFloatAt0x24ViaPDISTD__global_font_manager(Obj *);
 void func_0044DDF8(Obj *, float, float, float);
 void func_0044DE80(Obj *, unsigned);
 float func_0044DFC8(Obj *, char *);
@@ -37,7 +37,7 @@ extern "C" void func_0039D500(Self *self, int count) {
             func_0044D920(&D_00623838, D_006A0470);
             func_0044DE80(&D_00623838, func_003AFEC8(0x800000FF, *alpha));
             char *text = DisplayRText__rtext_ptrs_->s4;
-            float scale = func_0044DC30(&D_00623838);
+            float scale = engine__readFloatAt0x24ViaPDISTD__global_font_manager(&D_00623838);
             func_0044DDF8(&D_00623838, func_003AFD18(320.0f, func_0044DFC8(&D_00623838, text) / scale, 2), 224.0f, 0.0f);
             func_0044E030(&D_00623838, text);
         }

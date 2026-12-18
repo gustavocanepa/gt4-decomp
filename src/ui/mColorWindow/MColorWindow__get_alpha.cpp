@@ -7,13 +7,13 @@ typedef unsigned char u8;
 typedef long s64;
 typedef float f32;
 
-extern "C" void func_00287C88(void *, s32);
-extern "C" void func_00287CE0(void *, void *);
+extern "C" void mColorWindowHandle__destroy(void *, s32);
+extern "C" void mColorWindow__initHandleFromCast(void *, void *);
 extern "C" void HFloat__dtor(void *, s32);
 extern "C" void adhoc__boxFloat(void *, f32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -32,12 +32,12 @@ extern "C" void MColorWindow__get_alpha(s32 *arg0, void *arg1, s32 arg2, void *a
     s32 newVal;
     s32 oldVal;
     f32 fv;
-    func_00287CE0(buf0, arg1);
+    mColorWindow__initHandleFromCast(buf0, arg1);
     channel = -1;
     if (arg2 > 0) {
         p_s3 = buf1;
-        func_002FC8C8(p_s3, arg3);
-        channel = func_002FE250(p_s3[0]);
+        hInt__initHandleFromCast(p_s3, arg3);
+        channel = adhoc__readWordAt0x10_002FE250(p_s3[0]);
         HInt__dtor(p_s3, 0x2);
     } else {
         p_s3 = buf1;
@@ -56,5 +56,5 @@ extern "C" void MColorWindow__get_alpha(s32 *arg0, void *arg1, s32 arg2, void *a
         *arg0 = newVal;
     }
     HFloat__dtor(p_s3, 0x2);
-    func_00287C88(buf0, 0x2);
+    mColorWindowHandle__destroy(buf0, 0x2);
 }

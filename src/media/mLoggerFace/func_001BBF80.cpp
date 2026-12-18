@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_001237B0(void *arg0, s32 *arg1);
-extern "C" void func_00123838(void *arg0, s32 *arg1);
-extern "C" void func_001237E0(void *arg0, int arg1);
+extern "C" void mLoggerControlHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void mLoggerControl__initHandleFromCast(void *arg0, s32 *arg1);
+extern "C" void mLoggerControlHandle__destroy(void *arg0, int arg1);
 extern "C" void func_0011FF38(char *arg0, s32 arg1, void *arg2);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -18,9 +18,9 @@ extern "C" void func_001BBF80(char *arg0, s32 *arg1) {
     dst = (s32 *)(arg0 + 0xA4);
     if (*arg1 == 0) {
         zero = 0;
-        func_001237B0(buf, &zero);
+        mLoggerControlHandle__initRetained(buf, &zero);
     } else {
-        func_00123838(buf, arg1);
+        mLoggerControl__initHandleFromCast(buf, arg1);
     }
     if (dst != buf) {
         newVal = buf[0];
@@ -33,7 +33,7 @@ extern "C" void func_001BBF80(char *arg0, s32 *arg1) {
         }
         *dst = newVal;
     }
-    func_001237E0(buf, 2);
+    mLoggerControlHandle__destroy(buf, 2);
     temp = *dst;
     if (temp != 0) {
         func_0011FF38((char *)temp, *(s32 *)(arg0 + 0xA0), arg0);

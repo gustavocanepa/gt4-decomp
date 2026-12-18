@@ -27,13 +27,13 @@ struct Obj {
     s32 f81CC;
 };
 
-extern "C" s32 func_004359A8(void *);
+extern "C" s32 race__return1_004359A8(void *);
 extern "C" void func_00435630(void *);
 extern "C" s32 func_001CE868(void *, void *, void *, s32, s32) throw();
 extern "C" char *func_001CE460(void *, char *) throw();
 extern "C" unsigned long func_00578560(void);
 extern "C" u32 func_00572C90(void *, u32);
-extern "C" int func_005792E8(void *, s32);
+extern "C" int libstream__writeWordAt0x0(void *, s32);
 extern "C" u32 func_00579330(void *);
 extern "C" void func_00579420(void *, s32);
 extern "C" u32 func_005794C0(void *);
@@ -41,7 +41,7 @@ extern "C" void func_001D4B78(void *, s32, void *);
 
 extern "C" s32 func_001CEAA8(void *arg0, Stream *arg1, Obj *arg2, s32 arg3) {
     s32 st[4];
-    s32 ret = func_004359A8(arg2);
+    s32 ret = race__return1_004359A8(arg2);
     if (ret != 0) {
         func_00435630(arg2);
         ret = func_001CE868(arg0, arg1, arg2, arg3, 0);
@@ -77,7 +77,7 @@ extern "C" s32 func_001CEAA8(void *arg0, Stream *arg1, Obj *arg2, s32 arg3) {
             hdr[0] = seed;
             hdr[1] = checksum;
             func_00579420(mt1, key ^ seed);
-            func_005792E8(mt0, hdr[1]);
+            libstream__writeWordAt0x0(mt0, hdr[1]);
             u32 cnt = (v.size() - 8) >> 2;
             if(cnt) {
             u32 *p = (u32 *)((u8 *)hdr + 8);

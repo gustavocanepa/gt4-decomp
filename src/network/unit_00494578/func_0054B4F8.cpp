@@ -7,11 +7,11 @@ extern "C" int func_0054A370(int) throw();
 extern "C" int func_0054A8A8(int,int) throw() __attribute__((const));
 extern "C" void func_00549858(char *,int,int) throw();
 extern "C" int func_00562020(int,int,int);
-extern "C" void func_00576788(char *);
-extern "C" void func_005767C0(char *);
+extern "C" void acquireLock(char *);
+extern "C" void releaseLock(char *);
 extern "C" int func_0054B4F8(int id,int a,int *out) {
     int status=1;
-    func_00576788(D_0064C3E4+0x34);
+    acquireLock(D_0064C3E4+0x34);
     *out=0;
     if (func_0054A370(id)) {
         int q=id/4;
@@ -26,6 +26,6 @@ extern "C" int func_0054B4F8(int id,int a,int *out) {
         func_00549858((char *)(offset+(int)D_0064C3E4)+0x78,result,status);
         *((char *)(offset+(int)D_0064C3E4)+0x78)=0;
     }
-    func_005767C0(D_0064C3E4+0x34);
+    releaseLock(D_0064C3E4+0x34);
     return status;
 }

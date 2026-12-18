@@ -18,7 +18,7 @@ void func_00452480(void *) throw();
 void ModelSet2__begin(Model *,Render *);
 void ModelSet2__end(Model *);
 void ModelSet2___render(Model *,int,Render *);
-void func_004574A0(Effect *,int);
+void engine__resetVptrAndDeleteIfOwned_004574A0(Effect *,int);
 void func_004595C8(Obj *,float);
 void func_00459610(Obj *,float);
 void func_004A53F8();
@@ -103,7 +103,7 @@ extern "C" void func_00452AC8(void *self,Obj *obj,int flag,Model *model,float t)
     func_004A5400();
     model->render->effect=0;
     effect.vt=D_006885B8;
-    func_004574A0(&effect,0);
+    engine__resetVptrAndDeleteIfOwned_004574A0(&effect,0);
    }
   }
  }

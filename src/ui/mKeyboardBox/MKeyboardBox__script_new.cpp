@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002AC560(void *buf);
+extern "C" void mKeyboardBox__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002ABFC8(void *handle, s32 flags);
+extern "C" void mKeyboardBoxHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MKeyboardBox__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002AC560(temporaryHandle);
+    mKeyboardBox__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MKeyboardBox__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002ABFC8(temporaryHandle, 2);
+    mKeyboardBoxHandle__destroy(temporaryHandle, 2);
 }

@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Script method insertEntry: with at least 4 script arguments it opens the course-record list of the unit (func_0015AAC0), reads the integer key from argument 0 (virtual slot +0x58) and the name from argument 1 (virtual slot +0x18, a string), calls arguments 2 and 3 for their integer values (results unused here, as in the source), builds a 0x28-byte request carrying the key and name with fixed flags, packs it into a 0x20-byte record (func_0044B258) and stores it with func_00433260 into the list. Sibling of insertEntryMaxSpeed. Slot meanings are inferred from the method name only; the request layout is not determined. Note the name pointer is used after the temporary string was released, as in the original. */
+/* Script method insertEntry: with at least 4 script arguments it opens the course-record list of the unit (mCourseRecordUnit__initHandleFromCast), reads the integer key from argument 0 (virtual slot +0x58) and the name from argument 1 (virtual slot +0x18, a string), calls arguments 2 and 3 for their integer values (results unused here, as in the source), builds a 0x28-byte request carrying the key and name with fixed flags, packs it into a 0x20-byte record (func_0044B258) and stores it with func_00433260 into the list. Sibling of insertEntryMaxSpeed. Slot meanings are inferred from the method name only; the request layout is not determined. Note the name pointer is used after the temporary string was released, as in the original. */
 typedef int s32;
 typedef short s16;
 
@@ -51,15 +51,15 @@ struct Hold {
 
 extern char D_0068FFA0[];
 
-extern "C" void func_0015AA68(void *arg0, int arg1) throw();
-extern "C" void func_0015AAC0(void *arg0, void *arg1) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void mCourseRecordUnitHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mCourseRecordUnit__initHandleFromCast(void *arg0, void *arg1) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_00433260(s32 list, s32 key, const char *arg2, B32 *src);
 extern "C" s32 func_00447BB8(const char *arg0);
 extern "C" s32 func_004482C0(s32 a);
 extern "C" void func_0044B258(In *src, B32 *dst, s32 n);
 extern "C" void func_005A48D8(void *p, s32 c, s32 n);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline s32 vcall58(VObj *o) {
     VEntry58 *e = (VEntry58 *)(o->vtbl + 0x58);
@@ -79,7 +79,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -88,7 +88,7 @@ extern "C" void MCourseRecordUnit__insertEntry(void *arg0, void *recordHandle, s
     if (argCount >= 4) {
         s32 key;
         const char *name;
-        func_0015AAC0(&listHandle, recordHandle);
+        mCourseRecordUnit__initHandleFromCast(&listHandle, recordHandle);
         key = vcall58(args[0]);
         VObj *argObject = args[1];
         VEntry18 *nameSlot = (VEntry18 *)(argObject->vtbl + 0x18);
@@ -113,6 +113,6 @@ extern "C" void MCourseRecordUnit__insertEntry(void *arg0, void *recordHandle, s
         func_005A48D8(&packed, 0, 0x20);
         func_0044B258(&request, &packed, 0x20);
         func_00433260(listHandle.p->p10, key, name, &packed);
-        func_0015AA68(&listHandle, 2);
+        mCourseRecordUnitHandle__destroy(&listHandle, 2);
     }
 }

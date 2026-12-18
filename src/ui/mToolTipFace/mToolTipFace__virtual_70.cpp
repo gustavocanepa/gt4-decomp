@@ -7,7 +7,7 @@ struct Object {
     char pad[0xa0]; Face face; int str;
     char p108[0x30]; float f138; char p13c[8]; float f144;
 };
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" void func_002472B8(void *, void *);
 extern "C" void func_00231170(void *, void *);
 extern "C" void func_00247428(void *);
@@ -20,7 +20,7 @@ static inline void end(Context *ctx) {
     e->fn((char *)ctx + e->delta);
 }
 extern "C" void mToolTipFace__virtual_70(Object *self, Context *ctx, int active) {
-    mWidget__virtual_70(self, ctx, 0);
+    mWidget__noOp(self, ctx, 0);
     if (active) {
         Face *face = &self->face;
         begin(ctx);

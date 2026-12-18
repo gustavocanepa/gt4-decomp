@@ -23,11 +23,11 @@ struct Obj {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_00248BF0(void *, int) throw();
-extern "C" int func_00248C48(void *, void *);
+extern "C" void mToolTipFaceHandle__destroy(void *, int) throw();
+extern "C" int mToolTipFace__initHandleFromCast(void *, void *);
 extern "C" void func_00249EE8(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 struct Frame {
@@ -43,7 +43,7 @@ extern "C" void MToolTipFace__set_value(void *a0, void *arg1, void *a2, Obj **pp
     if (o == 0) {
         char *zp;
         Str *ps;
-        func_00248C48(&f.z0, arg1);
+        mToolTipFace__initHandleFromCast(&f.z0, arg1);
         zp = f.z0.p;
         ps = &f.s20;
         {
@@ -62,10 +62,10 @@ extern "C" void MToolTipFace__set_value(void *a0, void *arg1, void *a2, Obj **pp
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_00248BF0(&f.z0, 2);
+        mToolTipFaceHandle__destroy(&f.z0, 2);
         return;
     }
     {
@@ -73,14 +73,14 @@ extern "C" void MToolTipFace__set_value(void *a0, void *arg1, void *a2, Obj **pp
         e->fn(&f.z0, (char *)o + e->adj);
     }
     Z2 *pz = &f.z30;
-    func_00248C48(pz, arg1);
+    mToolTipFace__initHandleFromCast(pz, arg1);
     func_00249EE8(pz->p, &f.z0);
-    func_00248BF0(pz, 2);
+    mToolTipFaceHandle__destroy(pz, 2);
     {
         Rep *q = (Rep *)(f.z0.p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
 }

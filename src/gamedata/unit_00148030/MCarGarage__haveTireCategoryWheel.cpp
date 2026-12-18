@@ -13,18 +13,18 @@ struct VObj { char pad[4]; VEntry *vtbl; };
 extern char D_0068F788[];
 extern char D_0068F790[];
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" int func_00147D80(void *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int gamedata__readWordAt0x14_00147D80(void *arg0);
 extern "C" int func_0014D968(const char *arg0) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" int func_00440938(int arg0, int arg1, const char *arg2);
 extern "C" int func_0057F238(const char *, const char *) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -43,7 +43,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -59,9 +59,9 @@ extern "C" void MCarGarage__haveTireCategoryWheel(void **arg0, void *arg1, s32 a
         const char *sel = 0;
         if (func_0057F238(nm, D_0068F790) != 0)
             sel = nm;
-        func_0013BDC0(&u, arg1);
-        int r = func_00440938(func_00147D80(u.s.p), k, sel);
-        func_0013BD68(&u, 2);
+        mCarGarage__initHandleFromCast(&u, arg1);
+        int r = func_00440938(gamedata__readWordAt0x14_00147D80(u.s.p), k, sel);
+        mCarGarageHandle__destroy(&u, 2);
         adhoc__boxInt(&u, r != 0);
         if ((void *)arg0 != (void *)&u) {
             void *p = u.s.p;

@@ -13,7 +13,7 @@ struct encoding {
  int minBytesPerChar;
 };
 int func_004E55D8(const ENCODING *,const char *,const char *);
-int func_004E5620(int) __attribute__((const));
+int expat__isSpace(int) __attribute__((const));
 int func_004E5670(const ENCODING *,const char *,const char *,const char **,const char **,const char **,const char **);
 extern const char D_006BFE88[], D_006BFE90[], D_006BFEA0[], D_006BFEB0[], D_006BFEB8[];
 #define KW_version D_006BFE88
@@ -24,7 +24,7 @@ extern const char D_006BFE88[], D_006BFE90[], D_006BFEA0[], D_006BFEB0[], D_006B
 #define XmlNameMatchesAscii(enc,name,end,kw) ((enc)->nameMatchesAscii(enc,name,end,kw))
 #define parsePseudoAttribute func_004E5670
 #define toAscii func_004E55D8
-#define isSpace func_004E5620
+#define isSpace expat__isSpace
 int
 func_004E58D0(const ENCODING *(*encodingFinder)(const ENCODING *,
                                                  const char *,

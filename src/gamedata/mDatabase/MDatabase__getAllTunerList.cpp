@@ -8,19 +8,19 @@ struct Ent { s32 a; const char *name; };
 
 extern Rep D_00659FA8;
 extern char D_00693330[];
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void hArrayHandle__destroy(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
-extern "C" s32 func_002EFBF0(void *);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" s32 hArray__allocateHandle_002EFBF0(void *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" Ent *func_00448E10(s32 *);
 extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -33,7 +33,7 @@ extern "C" void MDatabase__getAllTunerList(s32 *arg0) {
     s32 i = 0;
     Ent *items = func_00448E10(obj);
     s32 *p10 = r10;
-    func_002EFBF0(p10);
+    hArray__allocateHandle_002EFBF0(p10);
     if (obj[0] > 0) {
         Ent *e = items;
         s32 *p30 = r30;
@@ -55,15 +55,15 @@ extern "C" void MDatabase__getAllTunerList(s32 *arg0) {
                     p40[0] = (s32)p;
                 }
                 func_005C2630(p40, 0, (u32)-1, name, func_0057F260(name));
-                func_00314B20(p30, p40);
+                hString__allocateHandle(p30, p40);
                 func_002EEEB0(p20, s3, p30);
-                func_00309378(p20, 2);
-                func_00312318(p30, 2);
+                RefHandle__destroy_00309378(p20, 2);
+                hStringHandle__destroy(p30, 2);
                 {
                     Rep *q = (Rep *)(p40[0] - 0x10);
                     if (--q->ref == 0) {
                         s32 cap = q->cap + 0x10;
-                        func_00326798(q, cap, 4, func_005C11A8()->name);
+                        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                     }
                 }
             }
@@ -79,5 +79,5 @@ extern "C" void MDatabase__getAllTunerList(s32 *arg0) {
             RefCounter__release(*arg0);
         *arg0 = nv;
     }
-    func_002ED5C0(p10, 2);
+    hArrayHandle__destroy(p10, 2);
 }

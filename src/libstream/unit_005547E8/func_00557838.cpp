@@ -18,7 +18,7 @@ extern "C" void func_00556EA0(func_00557838_Dev *self) throw();
 extern "C" int func_00594470(const char *a, const char *b, unsigned int n);
 extern "C" void func_00556F30(func_00557838_Dev *self) throw();
 extern "C" void func_00556E48(func_00557838_Dev *self, func_00557838_Vec *v) throw();
-extern "C" int func_005A5AD8(const char *s, const char *fmt, ...);
+extern "C" int newlib__sscanf(const char *s, const char *fmt, ...);
 extern "C" void *func_005A48D8(void *dst, int c, unsigned int n);
 
 extern "C" void func_00557838(func_00557838_Dev *self) {
@@ -47,7 +47,7 @@ extern "C" void func_00557838(func_00557838_Dev *self) {
             }
             break;
         case 'G':
-            func_005A5AD8((char *)self->line, "%s %d %d %d %d %d %d", buf, &self->values[0], &self->values[1], &self->values[2], &self->values[3], &self->values[4], &self->values[5]);
+            newlib__sscanf((char *)self->line, "%s %d %d %d %d %d %d", buf, &self->values[0], &self->values[1], &self->values[2], &self->values[3], &self->values[4], &self->values[5]);
             break;
         case 'V':
             break;

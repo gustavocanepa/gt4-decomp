@@ -1,7 +1,0 @@
-#include "types.h"
-
-struct Obj { char pad[0x24]; f32 unk24; };
-
-extern "C" f32 func_0044F8E0(Obj *arg0) {
-    return arg0->unk24;
-}

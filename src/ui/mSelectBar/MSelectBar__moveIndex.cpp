@@ -5,14 +5,14 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_002D5480(void *arg0, int arg1);
-extern "C" void func_002D54D8(void *arg0, void *arg1);
+extern "C" void mSelectBarHandle__destroy(void *arg0, int arg1);
+extern "C" void mSelectBar__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_002D72E0(void *arg0, void *arg1, char *arg2);
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_0022AD20(void *arg0, void *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void mRenderContext__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" char *func_002FE250(void *arg0);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" char *adhoc__readWordAt0x10_002FE250(void *arg0);
 
 extern "C" void MSelectBar__moveIndex(void *arg0, void *arg1, s32 n, void **args) {
     if (n >= 2) {
@@ -21,18 +21,18 @@ extern "C" void MSelectBar__moveIndex(void *arg0, void *arg1, s32 n, void **args
         Handle c;
         Handle *pb;
         Handle *pc;
-        func_002D54D8(&h0, arg1);
+        mSelectBar__initHandleFromCast(&h0, arg1);
         pb = &b;
-        func_0022AD20(pb, args);
+        mRenderContext__initHandleFromCast(pb, args);
         pc = &c;
-        func_002FC8C8(pc, args + 1);
+        hInt__initHandleFromCast(pc, args + 1);
         {
             void *bp = pb->p;
             void *hp = h0.p;
-            func_002D72E0(hp, bp, func_002FE250(pc->p));
+            func_002D72E0(hp, bp, adhoc__readWordAt0x10_002FE250(pc->p));
         }
         HInt__dtor(pc, 2);
-        func_0022ACC8(pb, 2);
-        func_002D5480(&h0, 2);
+        mRenderContextHandle__destroy(pb, 2);
+        mSelectBarHandle__destroy(&h0, 2);
     }
 }

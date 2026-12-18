@@ -14,7 +14,7 @@ struct mRenderContextPS2Layout {
     int enabled;
 };
 
-extern "C" int func_00215B80(void *) throw();
+extern "C" int ui__readWordAt0x10_00215B80(void *) throw();
 extern "C" Rect *func_00214F80(int) throw();
 extern "C" int func_00105818(Rect *);
 extern "C" void func_004A6788(float, float, float, float, float, float, float, float);
@@ -23,7 +23,7 @@ extern "C" void mRenderContextPS2__virtual_71(mRenderContextPS2Layout *self) {
     if (self->enabled != 0) {
         VEntry *e = &self->vtbl[71];
         e->fn((char *)self + e->delta);
-        Rect *r = func_00214F80(func_00215B80(self));
+        Rect *r = func_00214F80(ui__readWordAt0x10_00215B80(self));
         float width = (float)r->width;
         float height = (float)func_00105818(r);
         Rect *rect = &self->rect;

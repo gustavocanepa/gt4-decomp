@@ -1,7 +1,7 @@
 extern "C" {
 void func_0046F4A8(void *);
 void func_0046E7C0(void *);
-void func_00471FD8(void *);
+void engine__initWordAt0x0AndPointerAt0x104(void *);
 void func_00472028(void *);
 void func_004720B8(void *);
 int func_0046CE70(void *);
@@ -15,7 +15,7 @@ extern "C" int func_0046CC38(char *o)
     func_0046F4A8(o + 8);
     func_0046E7C0(o + 0xA88);
     for (int i = 2; i != -1; i--) {
-        func_00471FD8(p);
+        engine__initWordAt0x0AndPointerAt0x104(p);
         p += 0x108;
     }
     char *q = base + 0x318;

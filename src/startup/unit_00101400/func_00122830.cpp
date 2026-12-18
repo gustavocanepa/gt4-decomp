@@ -13,7 +13,7 @@ f32 func_00490830(Disp *);
 void func_00490290(Disp *, char *);
 void func_00490518(Disp *, f32, f32, f32, f32);
 void func_00490700(Disp *, int, int, int, int);
-void func_004906F8(Disp *, int);
+void engine__writeWordAt0x4C(Disp *, int);
 void func_00490950(Disp *, char *, ...);
 }
 extern "C" void func_00122830(Obj *a, f32 fparg0) {
@@ -41,5 +41,5 @@ extern "C" void func_00122830(Obj *a, f32 fparg0) {
         fs = (f32)s2;
     } while (fs <= 800.0f);
     func_00490700(DD, 0, 0, (int)DD->f1C, (int)DD->f20);
-    func_004906F8(DD, 0);
+    engine__writeWordAt0x4C(DD, 0);
 }

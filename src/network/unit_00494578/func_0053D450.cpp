@@ -37,7 +37,7 @@ extern "C" int func_00540F10(int, const char *, int, int);
 extern "C" int func_00540F98(int, Args **);
 extern "C" int func_00594470(const char *, const char *, unsigned int);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
-extern "C" long func_005A7170(const char *, char **, int) throw();
+extern "C" long newlib__strtoul_005A7170(const char *, char **, int) throw();
 static inline int compare(double a, double b) { return D_0064B4B0->compare(a, b); }
 
 extern "C" int func_0053D450(Self *self)
@@ -62,10 +62,10 @@ extern "C" int func_0053D450(Self *self)
                             if (func_00594470(args->name[i], D_006C41B8, 256) == 0 && compare(self->id.value, tmp.value))
                                 client = 1;
                             else if (func_00594470(args->name[i], D_006C41D0, 256) == 0) {
-                                if (self->port == (int)func_005A7170(args->value[i], 0, 10))
+                                if (self->port == (int)newlib__strtoul_005A7170(args->value[i], 0, 10))
                                     port = 1;
                             } else if (func_00594470(args->name[i], D_006C4258, 256) == 0)
-                                enabled = func_005A7170(args->value[i], 0, 10);
+                                enabled = newlib__strtoul_005A7170(args->value[i], 0, 10);
                         }
                         if (client && port && enabled)
                             err = 0;

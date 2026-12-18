@@ -40,22 +40,22 @@ struct Obj {
 
 extern char D_006901F0[];
 
-extern "C" void func_0015F388(void *arg0, int arg1) throw();
-extern "C" void *func_0015F3E0(void *arg0, void *arg1) throw();
+extern "C" void mGameHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void *mGame__initHandleFromCast(void *arg0, void *arg1) throw();
 extern "C" void HInt__dtor(void *arg0, int arg1) throw();
 extern "C" void adhoc__boxInt(void *arg0, void *arg1) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name) throw();
 extern "C" void RefCounter__retain(void *p) throw();
 extern "C" void RefCounter__release(void *p) throw();
 extern "C" int func_0042EAE8(void *arg0, void *arg1) throw();
 extern "C" s32 func_00447C78(s32 arg0) throw();
-extern "C" struct S00659988 *func_005C11A8(void) throw();
+extern "C" struct S00659988 *typeInfo__Char(void) throw();
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -82,7 +82,7 @@ extern "C" void MGame__isCourseAvailable(void **out, void *object, s32 argCount,
         str_release(&scratch.s);
         if (courseIndex != -1) {
             gameHandle = &h;
-            func_0015F3E0(gameHandle, object);
+            mGame__initHandleFromCast(gameHandle, object);
             Obj *gameData = *(Obj **)((char *)gameHandle->p + 0x10);
             int answer = func_0042EAE8((char *)gameData + 0x36550, (void *)courseIndex);
             adhoc__boxInt(&scratch.res, (void *)answer);
@@ -97,7 +97,7 @@ extern "C" void MGame__isCourseAvailable(void **out, void *object, s32 argCount,
                 *out = p;
             }
             HInt__dtor(&scratch.res, 2);
-            func_0015F388(gameHandle, 2);
+            mGameHandle__destroy(gameHandle, 2);
         }
     }
 }

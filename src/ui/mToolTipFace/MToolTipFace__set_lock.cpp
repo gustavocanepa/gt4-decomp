@@ -1,8 +1,8 @@
-extern "C" void func_00248C48(void *);
-extern "C" void func_00248BF0(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mToolTipFace__initHandleFromCast(void *);
+extern "C" void mToolTipFaceHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x108];
@@ -24,10 +24,10 @@ extern "C" void MToolTipFace__set_lock(void *arg0, void *arg1, int count, void *
 {
     A a;
     B b;
-    func_00248C48(&a);
+    mToolTipFace__initHandleFromCast(&a);
     Target *t = a.p;
-    func_002FC8C8(&b, name);
-    t->value = func_002FE250(get(&b)) != 0;
+    hInt__initHandleFromCast(&b, name);
+    t->value = adhoc__readWordAt0x10_002FE250(get(&b)) != 0;
     HInt__dtor(&b, 2);
-    func_00248BF0(&a, 2);
+    mToolTipFaceHandle__destroy(&a, 2);
 }

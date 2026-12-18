@@ -8,7 +8,7 @@ extern "C" int func_004B4BA8(Self *) throw();
 extern "C" void func_004B54E8(Self *) throw();
 extern "C" int func_004B4220() throw();
 extern "C" int func_004B4B40(Self *,int) throw();
-extern "C" void func_004B4CA0(Self *,void *,int) throw();
+extern "C" void network__pass1AsArg3(Self *,void *,int) throw();
 extern "C" int func_004B55B8(Self *,int) throw();
 extern "C" int func_004B4208(int,int) throw();
 extern "C" void func_004B42E0(void *,int) throw();
@@ -43,7 +43,7 @@ extern "C" void func_004B5628(Self *self) {
         *self->out=0;
         self->active=0;
     } else {
-        func_004B4CA0(self,buf,0x100);
+        network__pass1AsArg3(self,buf,0x100);
         if (func_004B55B8(self,2) || func_004B55B8(self,3) || func_004B55B8(self,4) || func_004B55B8(self,5)) {
             for (int rounds=0;rounds<2;rounds++) {
                 for (int i=1;i<*count-1;i++) {

@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00427820(void *);                      /* extern */
+s32 race__clearWordTripleAt0x8_0x0_0x4_00427820(void *);                      /* extern */
 
 struct func_001D4FC8_arg0 {
     s32 unk0;
@@ -23,8 +23,8 @@ s32 func_001D4FC8(void *arg0) {
     ((struct func_001D4FC8_arg0 *)arg0)->unk8 = 0;
     ((struct func_001D4FC8_arg0 *)arg0)->unkC = 0;
     ((struct func_001D4FC8_arg0 *)arg0)->unk10 = 0;
-    func_00427820(arg0 + 0x20);
-    func_00427820(arg0 + 0x2C);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(arg0 + 0x20);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(arg0 + 0x2C);
     ((struct func_001D4FC8_arg0 *)arg0)->unk38 = 0;
     ((struct func_001D4FC8_arg0 *)arg0)->unk3C = 0;
     ((struct func_001D4FC8_arg0 *)arg0)->unk1B0 = 1;

@@ -27,7 +27,7 @@ struct Emitter {
 };
 
 extern "C" float func_003F33A8(void *source, int *out);
-extern "C" float func_003D6D18(Emitter *self); /* random float from self->seed */
+extern "C" float race__adjustArg0By0x68(Emitter *self); /* random float from self->seed */
 
 extern "C" void func_003D6D30(Emitter *self, float dt)
 {
@@ -46,7 +46,7 @@ extern "C" void func_003D6D30(Emitter *self, float dt)
     if (loud)
         trigger = self->loud == 0;
     self->loud = loud;
-    if (trigger && level < func_003D6D18(self))
+    if (trigger && level < race__adjustArg0By0x68(self))
         trigger = 0;
 
     Spark *s = self->sparks;
@@ -60,10 +60,10 @@ extern "C" void func_003D6D30(Emitter *self, float dt)
             }
         } else if (trigger) {
             s->active = 1;
-            s->speed = 1.0f / (func_003D6D18(self) * 0.1f + 0.1f);
-            s->pos = -s->speed * (func_003D6D18(self) * 0.02f + 0.01f);
-            s->angle = func_003D6D18(self) * 360.0f;
-            s->size = func_003D6D18(self) * 0.4f + 0.8f;
+            s->speed = 1.0f / (race__adjustArg0By0x68(self) * 0.1f + 0.1f);
+            s->pos = -s->speed * (race__adjustArg0By0x68(self) * 0.02f + 0.01f);
+            s->angle = race__adjustArg0By0x68(self) * 360.0f;
+            s->size = race__adjustArg0By0x68(self) * 0.4f + 0.8f;
             self->spawned = 1;
         }
     }

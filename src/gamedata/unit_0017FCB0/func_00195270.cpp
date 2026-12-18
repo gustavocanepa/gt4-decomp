@@ -16,7 +16,7 @@ struct ObjA00195270 {
 };
 
 extern "C" int func_00192E20(s32);
-extern "C" void func_00370DB0(void *camera, s32 v);
+extern "C" void race__adjustArg0By0x48(void *camera, s32 v);
 extern "C" f32 func_00370D70(Obj00370D70 *camera);
 
 extern "C" f32 func_00195270(s32 arg0, s32 modeArg, s32 value)
@@ -28,6 +28,6 @@ extern "C" f32 func_00195270(s32 arg0, s32 modeArg, s32 value)
     photoMode = (ObjA00195270 *)func_00192E20(modeArg);
     entry = (VEnt00195270 *)((char *)photoMode->vtbl + 0x4B0);
     camera = (char *)entry->fn((char *)photoMode + entry->delta) + 0xE28;
-    func_00370DB0(camera, value);
+    race__adjustArg0By0x48(camera, value);
     return func_00370D70((Obj00370D70 *)camera);
 }

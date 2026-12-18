@@ -1,14 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef unsigned int u32;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
-extern "C" void func_00312318(void *, int) throw();
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int) throw();
+extern "C" void hString__allocateHandle(void *, void *);
 struct Rep { u32 len, cap, ref, selfish;
- static void operator delete(void *p,u32 n) { func_00326798(p,n,4,func_005C11A8()->name); }
+ static void operator delete(void *p,u32 n) { adhoc__deallocateAligned(p,n,4,typeInfo__Char()->name); }
  void release() { if(--ref==0) operator delete(this,sizeof(Rep)+cap); }
 };
 struct Str { char *p; char pad[12]; };
@@ -72,9 +72,9 @@ extern "C" void hString__op_add(void *self,H *out,H *a,void *unused,H *b) {
  Str *ps=&str;
  copystr(ps,pc);
  release(pc);
- func_00314B20(&result,ps);
+ hString__allocateHandle(&result,ps);
  assign(out,&result);
- func_00312318(&result,2);
+ hStringHandle__destroy(&result,2);
  release(ps);
  release(pb);
  release(pa);

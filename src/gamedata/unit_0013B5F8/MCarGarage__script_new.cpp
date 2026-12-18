@@ -3,7 +3,7 @@
 extern "C" void func_00148030(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0013BD68(void *handle, s32 flags);
+extern "C" void mCarGarageHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MCarGarage__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MCarGarage__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0013BD68(temporaryHandle, 2);
+    mCarGarageHandle__destroy(temporaryHandle, 2);
 }

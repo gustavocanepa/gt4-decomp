@@ -10,7 +10,7 @@ struct Tmp {
     float f4;
 };
 
-extern "C" void func_0013BD50(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__copyRetained(void *arg0, void *arg1);
 extern "C" void func_005C8C88(void *arg0, s32 arg1, s32 arg2, void *arg3, u8 arg4);
 
 extern "C" void func_005C8BE0(Elem *first, Elem *last, u8 arg2, int unused0, int unused1) {
@@ -21,7 +21,7 @@ extern "C" void func_005C8BE0(Elem *first, Elem *last, u8 arg2, int unused0, int
         s32 parent = (length - 2) / 2;
         while (true) {
             float v;
-            func_0013BD50(&tmp, &first[parent]);
+            mCarGarageHandle__copyRetained(&tmp, &first[parent]);
             v = first[parent].f4;
             tmp.f4 = v;
             func_005C8C88(first, parent, length, &tmp, flag);

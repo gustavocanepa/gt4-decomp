@@ -6,13 +6,13 @@
 #include <stl_vector.h>
 
 typedef int s32;
-extern "C" void func_0021B5B8(void *, const void *);
-extern "C" void func_0021B5D0(void *, s32);
+extern "C" void RefHandle__copyRetained_0021B5B8(void *, const void *);
+extern "C" void RefHandle__destroy_0021B5D0(void *, s32);
 
 struct Elem {
     s32 value;
-    Elem(const Elem &other) { func_0021B5B8(this, &other); }
-    ~Elem() { func_0021B5D0(this, 2); }
+    Elem(const Elem &other) { RefHandle__copyRetained_0021B5B8(this, &other); }
+    ~Elem() { RefHandle__destroy_0021B5D0(this, 2); }
 };
 
 template <class T>

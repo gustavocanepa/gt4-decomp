@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_0054D730();                            /* extern */
-s32 func_0054FE78(s32);                         /* extern */
+s32 libstream__forwardWordAt0x38(s32);                         /* extern */
 s32 func_005646D8(s32);                         /* extern */
 s32 func_005ADAB0(s32);                         /* extern */
 s32 func_005ADAF0(s32);                         /* extern */
@@ -20,7 +20,7 @@ void func_0054F9A8(struct func_0054F9A8_arg0 *arg0) {
     s32 temp_s1;
 
     func_005646D8(arg0->unkC);
-    func_0054FE78(arg0->unk8);
+    libstream__forwardWordAt0x38(arg0->unk8);
     func_0054D730();
     temp_s1 = arg0->unk0;
     func_005ADAF0(temp_s1);

@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00440FB8(void *, s32, s32, s32);   /* extern */
-s32 func_00441248();                                /* extern */
+s32 race__passWordAt0x490AsSecondArg_00441248();                                /* extern */
 s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);                             /* extern */
 
 struct func_00440F78_arg0 {
@@ -12,5 +12,5 @@ struct func_00440F78_arg0 {
 };
 
 void func_00440F78(void *arg0) {
-    func_00440FB8(arg0, 0, SPEC_DATABASE__CarEquipments__getVariationOrder(func_00441248()), ((struct func_00440F78_arg0 *)arg0)->unk4A0);
+    func_00440FB8(arg0, 0, SPEC_DATABASE__CarEquipments__getVariationOrder(race__passWordAt0x490AsSecondArg_00441248()), ((struct func_00440F78_arg0 *)arg0)->unk4A0);
 }

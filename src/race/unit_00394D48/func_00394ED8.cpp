@@ -10,7 +10,7 @@ extern "C" void func_00446F90(Spec *);
 extern "C" int SPEC_DATABASE__RaceSpec__setCourse(Spec *,u64);
 extern "C" char *func_004638D8(void *,int);
 extern "C" bool func_00447F48(u64,Rec *);
-extern "C" unsigned char func_00447FD0(Rec *);
+extern "C" unsigned char race__readU8At0x15(Rec *);
 extern "C" void func_003D5920(Block *,int,char *,int);
 extern "C" int func_003D59F8(Block *);
 extern "C" int func_00447730(Spec *);
@@ -31,7 +31,7 @@ extern "C" void func_00394ED8(Obj *o,u64 id) {
         o->base=base;
         if(func_00447F48(id,&rec)) {
             if(rec.valid) {
-                if(func_00447FD0(&rec)==2) {
+                if(race__readU8At0x15(&rec)==2) {
                     Block *p=&o->block;
                     func_003D5920(p,D_006214D4,base,0x100000);
                     p->flag=0;

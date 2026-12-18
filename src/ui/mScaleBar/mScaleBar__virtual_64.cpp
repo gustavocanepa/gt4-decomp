@@ -9,8 +9,8 @@ struct Obj {
 };
 
 extern "C" void IfWidget__structor_0(Obj *arg0, void *arg1);
-extern "C" void func_002F9B08(void *arg0, s32 *arg1);
-extern "C" void func_002F9B38(void *arg0, int arg1);
+extern "C" void hFunctionObjectHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void hFunctionObjectHandle__destroy(void *arg0, int arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -23,7 +23,7 @@ extern "C" void mScaleBar__virtual_64(Obj *self, void *arg1) {
     s32 oldVal;
     IfWidget__structor_0(self, arg1);
     zero = 0;
-    func_002F9B08(buf, &zero);
+    hFunctionObjectHandle__initRetained(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -36,9 +36,9 @@ extern "C" void mScaleBar__virtual_64(Obj *self, void *arg1) {
         }
         *dst = newVal;
     }
-    func_002F9B38(buf, 2);
+    hFunctionObjectHandle__destroy(buf, 2);
     zero2 = 0;
-    func_002F9B08(buf, &zero2);
+    hFunctionObjectHandle__initRetained(buf, &zero2);
     dst = &self->h2;
     if (dst != buf) {
         newVal = buf[0];
@@ -51,5 +51,5 @@ extern "C" void mScaleBar__virtual_64(Obj *self, void *arg1) {
         }
         *dst = newVal;
     }
-    func_002F9B38(buf, 2);
+    hFunctionObjectHandle__destroy(buf, 2);
 }

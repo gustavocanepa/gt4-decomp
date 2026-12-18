@@ -20,8 +20,8 @@ extern "C" void func_002ECDE0(void *);
 extern "C" void func_002EB630(void *, s32, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002F2A08(void *, s32);
-extern "C" void func_002EA590(void *, s32);
+extern "C" void hClassHandle__destroy(void *, s32);
+extern "C" void RefHandle__destroy_002EA590(void *, s32);
 
 extern "C" void func_002F3008(s32 *arg0) {
     s32 buf0[4];
@@ -43,6 +43,6 @@ extern "C" void func_002F3008(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_002F2A08(buf0, 0x2);
-    func_002EA590(p_s2, 0x2);
+    hClassHandle__destroy(buf0, 0x2);
+    RefHandle__destroy_002EA590(p_s2, 0x2);
 }

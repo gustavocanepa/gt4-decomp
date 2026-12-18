@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 extern "C" {
-s32 func_0021B340(s32 *, s32);              /* extern */
+s32 RefHandle__destroy_0021B340(s32 *, s32);              /* extern */
 s32 RefCounter__retain(s32);                         /* extern */
 s32 RefCounter__release(s32);                         /* extern */
 
@@ -27,7 +27,7 @@ void func_00154290(char *arg0, s32 *arg1) {
         }
         ((struct func_00154290_arg0 *)arg0)->unk88 = temp_s0;
     }
-    func_0021B340(arg1, 2);
+    RefHandle__destroy_0021B340(arg1, 2);
 }
 
 }

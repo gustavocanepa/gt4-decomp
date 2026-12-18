@@ -15,7 +15,7 @@ struct Obj {
     VObj *child;
 };
 
-extern "C" void func_0055F610(Obj *);
+extern "C" void libstream__addressOfFunction0x55F490(Obj *);
 
 static inline s32 vcall(VObj *o) {
     VEntry *e = (VEntry *)(o->vtbl + 0x20);
@@ -28,5 +28,5 @@ extern "C" void func_00560508(Obj *self) {
         vcall(o);
         return;
     }
-    return func_0055F610(self);
+    return libstream__addressOfFunction0x55F490(self);
 }

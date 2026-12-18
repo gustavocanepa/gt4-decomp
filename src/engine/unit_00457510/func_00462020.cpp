@@ -7,14 +7,14 @@ extern char D_00846918[];
 extern "C" int func_00461C00(int) throw() __attribute__((const));
 extern "C" void func_00461C28(int, int, float, int) throw();
 extern "C" Tab *func_00461E50(Tab *, int) throw();
-extern "C" void func_00576788(char *);
-extern "C" void func_005767C0(char *);
+extern "C" void acquireLock(char *);
+extern "C" void releaseLock(char *);
 extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" void func_00462020(int a0, int a1, int a2, float f)
 {
     int need = 0;
     int k, cur;
-    func_00576788(D_00846918);
+    acquireLock(D_00846918);
     if (a1 != D_00623A2C) {
         need = 1;
     } else if (a1 != -1) {
@@ -51,5 +51,5 @@ extern "C" void func_00462020(int a0, int a1, int a2, float f)
         goto set;
     }
     if (need) func_00461C28(a0, a1, f, a2);
-    func_005767C0(D_00846918);
+    releaseLock(D_00846918);
 }

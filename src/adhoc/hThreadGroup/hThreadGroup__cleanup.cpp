@@ -17,10 +17,10 @@ struct S00659988 {
 };
 
 extern "C" void hObject__cleanup(void);
-extern "C" void func_00318508(void *, void *);
+extern "C" void hThreadHandle__initRetained(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00318538(void *, s32);
+extern "C" void hThreadHandle__destroy(void *, s32);
 extern "C" void func_005F1AE0(void *);
 
 struct hThreadGroupClean {
@@ -41,7 +41,7 @@ extern "C" void hThreadGroup__getClassID(hThreadGroupClean *arg0) {
     p_s1 = &arg0->alloc;
     hObject__cleanup();
     buf1[0] = 0;
-    func_00318508(buf0, buf1);
+    hThreadHandle__initRetained(buf0, buf1);
     if ((char *)p_s1 != (char *)buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -53,6 +53,6 @@ extern "C" void hThreadGroup__getClassID(hThreadGroupClean *arg0) {
         }
         *p_s1 = newVal;
     }
-    func_00318538(buf0, 0x2);
+    hThreadHandle__destroy(buf0, 0x2);
     func_005F1AE0(&arg0->list);
 }

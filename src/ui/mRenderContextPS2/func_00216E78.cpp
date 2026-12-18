@@ -4,7 +4,7 @@ struct Obj { char pad[0x48]; char *vtbl; };
 extern "C" void func_00105670(void *);
 extern "C" void func_001056A0(void *);
 extern "C" void *func_00105AD8(void *, void *, int, int);
-extern "C" float func_0021A7E8(Obj *);
+extern "C" float ui__readFloatAt0x24_0021A7E8(Obj *);
 extern "C" void pglColorMask1ui(int);
 extern "C" void pglDepthMask(int);
 extern "C" void func_004A2C58(int, int, float);
@@ -42,7 +42,7 @@ extern "C" void func_00216E78(int unused, Obj *a, void *b, void *c, void *d, int
             }
             func_001056A0(b);
             func_00105670(d);
-            float f = mode != 0 ? func_0021A7E8(a) : 1.0f / (float)(i + 1);
+            float f = mode != 0 ? ui__readFloatAt0x24_0021A7E8(a) : 1.0f / (float)(i + 1);
             func_004A3998(6, f);
         }
     }

@@ -11,12 +11,12 @@ struct VEntry {
     void (*fn)(void *, s32, s32, s32);
 };
 
-extern "C" void func_00204D30(void *arg0, int arg1);
-extern "C" void func_00204D88(void *arg0, void *arg1);
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_0022AD20(void *arg0, void *arg1);
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_00255110(void *arg0, void *arg1);
+extern "C" void mCompositeHandle__destroy(void *arg0, int arg1);
+extern "C" void mComposite__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void mRenderContext__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
 
 extern "C" void MComposite__replaceChild(void *arg0, void *arg1, s32 arg2, Obj **args) {
     s32 buf0[4];
@@ -28,38 +28,38 @@ extern "C" void MComposite__replaceChild(void *arg0, void *arg1, s32 arg2, Obj *
     if (arg2 == 2) {
         s32 *p1;
         s32 *p2;
-        func_00204D88(buf0, arg1);
+        mComposite__initHandleFromCast(buf0, arg1);
         p1 = buf1;
-        func_00255110(p1, args);
+        mWidget__initHandleFromCast(p1, args);
         p2 = buf2;
-        func_00255110(p2, (char *)args + 4);
+        mWidget__initHandleFromCast(p2, (char *)args + 4);
         {
             Obj *o = (Obj *)buf0[0];
             VEntry *e = (VEntry *)(o->vtbl + 0x330);
             e->fn((char *)o + e->delta, 0, p1[0], p2[0]);
         }
-        func_002550B8(p2, 2);
-        func_002550B8(p1, 2);
-        func_00204D30(buf0, 2);
+        mWidgetHandle__destroy(p2, 2);
+        mWidgetHandle__destroy(p1, 2);
+        mCompositeHandle__destroy(buf0, 2);
     } else if (arg2 == 3) {
         s32 *p3;
         s32 *p4;
         s32 *p5;
-        func_00204D88(buf0, arg1);
+        mComposite__initHandleFromCast(buf0, arg1);
         p3 = buf3;
-        func_0022AD20(p3, args);
+        mRenderContext__initHandleFromCast(p3, args);
         p4 = buf4;
-        func_00255110(p4, (char *)args + 4);
+        mWidget__initHandleFromCast(p4, (char *)args + 4);
         p5 = buf5;
-        func_00255110(p5, (char *)args + 8);
+        mWidget__initHandleFromCast(p5, (char *)args + 8);
         {
             Obj *o = (Obj *)buf0[0];
             VEntry *e = (VEntry *)(o->vtbl + 0x330);
             e->fn((char *)o + e->delta, p3[0], p4[0], p5[0]);
         }
-        func_002550B8(p5, 2);
-        func_002550B8(p4, 2);
-        func_0022ACC8(p3, 2);
-        func_00204D30(buf0, 2);
+        mWidgetHandle__destroy(p5, 2);
+        mWidgetHandle__destroy(p4, 2);
+        mRenderContextHandle__destroy(p3, 2);
+        mCompositeHandle__destroy(buf0, 2);
     }
 }

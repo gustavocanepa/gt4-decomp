@@ -55,23 +55,23 @@ extern Rep D_00659FA8;
 
 extern "C" s32 func_001F1368(void *) throw();
 extern "C" void mUpdateContext__Sync(s32);
-extern "C" void func_002ED590(void *, s32 *);
-extern "C" void func_002ED5A8(void *, void *);
-extern "C" void func_002ED5C0(H *, s32);
+extern "C" void hArrayHandle__initRetained(void *, s32 *);
+extern "C" void hArrayHandle__copyRetained(void *, void *);
+extern "C" void hArrayHandle__destroy(H *, s32);
 extern "C" void func_002EEEB0(H *, void *, H *);
-extern "C" H *func_002EFBF0(H *);
+extern "C" H *hArray__allocateHandle_002EFBF0(H *);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" H *func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" H *hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_004FE4C0(void *, void *);
 extern "C" Item *func_004FE8A0(void *, s32);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void *func_005A48D8(void *, s32, unsigned);
 extern "C" void func_005A6AB0(void *, const char *, s32) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(void *, unsigned, unsigned, const char *, unsigned);
 
@@ -103,11 +103,11 @@ extern "C" void *func_001F7CB8(void *arg0, void *arg1, const char *arg2, s32 arg
     }
     if (func_001F1368(arg1) == 0) {
         z140 = 0;
-        func_002ED590(arg0, &z140);
+        hArrayHandle__initRetained(arg0, &z140);
     } else {
         s32 i = 0;
         s32 n;
-        func_002EFBF0(&hB0);
+        hArray__allocateHandle_002EFBF0(&hB0);
         n = D_00645570.cnt->count;
         if (n > 0) {
             H *pd = &hD0;
@@ -115,7 +115,7 @@ extern "C" void *func_001F7CB8(void *arg0, void *arg1, const char *arg2, s32 arg
             do {
                 Item *item = func_004FE8A0(&D_00645570, i);
                 void *s0;
-                func_002EFBF0(pc);
+                hArray__allocateHandle_002EFBF0(pc);
                 s0 = pc->p;
                 {
                     Rep *r = &D_00659FA8;
@@ -129,45 +129,45 @@ extern "C" void *func_001F7CB8(void *arg0, void *arg1, const char *arg2, s32 arg
                     sF0.p = d;
                 }
                 func_005C2630(&sF0, 0, -1, item->name, func_0057F260(item->name));
-                func_00314B20(&hE0, &sF0);
+                hString__allocateHandle(&hE0, &sF0);
                 func_002EEEB0(pd, s0, &hE0);
-                func_00309378(pd, 2);
-                func_00312318(&hE0, 2);
+                RefHandle__destroy_00309378(pd, 2);
+                hStringHandle__destroy(&hE0, 2);
                 {
                     Rep *rr = (Rep *)(sF0.p - 0x10);
                     if (--rr->ref == 0) {
                         s32 size = rr->cap + 0x10;
-                        func_00326798(rr, size, 4, func_005C11A8()->name);
+                        adhoc__deallocateAligned(rr, size, 4, typeInfo__Char()->name);
                     }
                 }
                 s0 = pc->p;
                 adhoc__boxInt(&h100, item->f94);
                 i++;
                 func_002EEEB0(pd, s0, &h100);
-                func_00309378(pd, 2);
+                RefHandle__destroy_00309378(pd, 2);
                 HInt__dtor(&h100, 2);
                 s0 = pc->p;
                 adhoc__boxInt(&h110, item->f98);
                 func_002EEEB0(pd, s0, &h110);
-                func_00309378(pd, 2);
+                RefHandle__destroy_00309378(pd, 2);
                 HInt__dtor(&h110, 2);
                 s0 = pc->p;
                 adhoc__boxInt(&h120, item->f9C);
                 func_002EEEB0(pd, s0, &h120);
-                func_00309378(pd, 2);
+                RefHandle__destroy_00309378(pd, 2);
                 HInt__dtor(&h120, 2);
                 s0 = pc->p;
                 adhoc__boxInt(&h130, item->fA0);
                 func_002EEEB0(pd, s0, &h130);
-                func_00309378(pd, 2);
+                RefHandle__destroy_00309378(pd, 2);
                 HInt__dtor(&h130, 2);
                 func_002EEEB0(pd, hB0.p, pc);
-                func_00309378(pd, 2);
-                func_002ED5C0(pc, 2);
+                RefHandle__destroy_00309378(pd, 2);
+                hArrayHandle__destroy(pc, 2);
             } while (i < n);
         }
-        func_002ED5A8(arg0, &hB0);
-        func_002ED5C0(&hB0, 2);
+        hArrayHandle__copyRetained(arg0, &hB0);
+        hArrayHandle__destroy(&hB0, 2);
     }
     return arg0;
 }

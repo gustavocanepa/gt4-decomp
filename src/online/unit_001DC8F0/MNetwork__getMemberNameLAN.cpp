@@ -23,27 +23,27 @@ struct Handle {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
-extern "C" s64 func_001F6A48(void *arg0, void *arg1, s32 arg2);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
+extern "C" s64 online__returnZero_001F6A48(void *arg0, void *arg1, s32 arg2);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" s32 func_002FE250(void *arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(void *arg0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -56,13 +56,13 @@ extern "C" void MNetwork__getMemberNameLAN(void **arg0, void *arg1, s32 arg2, vo
         Str s;
         Handle *po;
 
-        func_001DC650(&h0, arg1);
+        mNetwork__initHandleFromCast(&h0, arg1);
         po = &o;
-        func_002FC8C8(po, arg3);
+        hInt__initHandleFromCast(po, arg3);
         {
             void *hp = h0.p;
-            s32 n = func_002FE250(po->p);
-            func_001F6A48(hp, buf, n);
+            s32 n = adhoc__readWordAt0x10_002FE250(po->p);
+            online__returnZero_001F6A48(hp, buf, n);
         }
         {
             Str *ps;
@@ -79,7 +79,7 @@ extern "C" void MNetwork__getMemberNameLAN(void **arg0, void *arg1, s32 arg2, vo
             func_005C2630(ps, 0, -1, buf, func_0057F260(buf));
             {
                 Handle *ph = &h;
-                func_00314B20(ph, ps);
+                hString__allocateHandle(ph, ps);
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
@@ -90,11 +90,11 @@ extern "C" void MNetwork__getMemberNameLAN(void **arg0, void *arg1, s32 arg2, vo
                     }
                     *arg0 = p;
                 }
-                func_00312318(ph, 2);
+                hStringHandle__destroy(ph, 2);
             }
             str_release(ps);
         }
         HInt__dtor(po, 2);
-        func_001DC5F8(&h0, 2);
+        mNetworkHandle__destroy(&h0, 2);
     }
 }

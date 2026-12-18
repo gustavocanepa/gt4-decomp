@@ -51,20 +51,20 @@ extern Rep D_00659FA8;
 extern char D_0068F788[];
 extern Dflt D_0068F790;
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" int func_00147D80(void *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int gamedata__readWordAt0x14_00147D80(void *arg0);
 extern "C" int func_0014D968(const char *arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" int func_004409C8(int arg0, int arg1);
+extern "C" int race__readDoublewordIndexedAt0x470Stride8(int arg0, int arg1);
 extern "C" void func_00446E60(s32 arg0, void *arg1);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void func_005A48D8(void *p, int c, u32 n);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
@@ -86,7 +86,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -103,9 +103,9 @@ extern "C" void MCarGarage__getCurrentWheel(void **arg0, s32 arg1, s32 arg2, VOb
         vcall(&u.s, *arg3);
         k = func_0014D968(c_str(&u.s));
         release(&u.s);
-        func_0013BDC0(&u, (void *)arg1);
-        s0 = func_004409C8(func_00147D80(u.s.p), k);
-        func_0013BD68(&u, 2);
+        mCarGarage__initHandleFromCast(&u, (void *)arg1);
+        s0 = race__readDoublewordIndexedAt0x470Stride8(gamedata__readWordAt0x14_00147D80(u.s.p), k);
+        mCarGarageHandle__destroy(&u, 2);
         pk.nm = D_0068F790;
         func_005A48D8(pk.blob, 0, 0x38);
         func_00446E60(s0, &pk.nm);
@@ -122,7 +122,7 @@ extern "C" void MCarGarage__getCurrentWheel(void **arg0, s32 arg1, s32 arg2, VOb
             ps->p = d;
         }
         func_005C2630(ps, 0, -1, (const char *)&pk.nm, func_0057F260((const char *)&pk.nm));
-        func_00314B20(&u, ps);
+        hString__allocateHandle(&u, ps);
         if ((void *)arg0 != (void *)&u) {
             void *p = u.s.p;
             if (p != 0) {
@@ -133,7 +133,7 @@ extern "C" void MCarGarage__getCurrentWheel(void **arg0, s32 arg1, s32 arg2, VOb
             }
             *arg0 = p;
         }
-        func_00312318(&u, 2);
+        hStringHandle__destroy(&u, 2);
         release(ps);
     }
 }

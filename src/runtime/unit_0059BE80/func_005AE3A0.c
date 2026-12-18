@@ -3,7 +3,7 @@
  * queried from the kernel; failure sets errno to ENOMEM and retains the break. */
 extern unsigned D_006582A4;
 extern unsigned func_005ADC80(void);
-extern int *func_005A3130(void);
+extern int *runtime__readWordFromimpure_ptr(void);
 static inline unsigned cpu_status(void) {
     unsigned value;
     __asm__ volatile("mfc0 %0, $12" : "=r"(value));
@@ -25,7 +25,7 @@ void *func_005AE3A0(int increment) {
     }
     next=D_006582A4+increment;
     if(func_005ADC80()<next) {
-        *func_005A3130()=12;
+        *runtime__readWordFromimpure_ptr()=12;
         if(enabled) enable_interrupts();
         return (void *)-1;
     } else {

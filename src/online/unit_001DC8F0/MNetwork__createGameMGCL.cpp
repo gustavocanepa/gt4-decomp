@@ -5,10 +5,10 @@ struct S00659988 { const char *name; };
 extern char D_006959D8[];
 extern char D_00695AC8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, s32);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, s32);
 extern "C" s32 func_001F4DA8(char *);
 extern "C" s32 func_001F6548(char *, const char *, const char *, const char *, int, int, int, int, int);
 extern "C" void adhoc__boxInt(s32 *, s32);
@@ -23,7 +23,7 @@ struct Str {
         StringRep *q = (StringRep *)(p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->res + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     const char *c_str() {
@@ -90,7 +90,7 @@ static inline void str_release(Str *s) {
     StringRep *q = (StringRep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 #define VC18(ret, o) do { Obj *o_ = (o); VE18 *e_ = (VE18 *)(o_->vtbl + 0x18); e_->fn(ret, (char *)o_ + e_->delta); } while (0)
@@ -105,7 +105,7 @@ struct SS { char *p; char pad[0xC];
         StringRep *q = (StringRep *)(p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->res + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -145,12 +145,12 @@ extern "C" void MNetwork__createGameMGCL(s32 *ret, s32 ctx, s32 argc, Obj **args
     if (argc > 6) d = args[6]->num();
     e = 1;
     if (argc > 7) e = args[7]->num();
-    func_001DC650(&u.o, ctx);
+    mNetwork__initHandleFromCast(&u.o, ctx);
     if (func_001F6548(u.o.get(), name, password, desc, a, b, c, d, e) == 0 || func_001F4DA8(u.o.get()) == 0) {
         set_bool(ret, h, 0);
-        func_001DC5F8(&u.o, 2);
+        mNetworkHandle__destroy(&u.o, 2);
         return;
     }
     set_bool(ret, h, 1);
-    func_001DC5F8(&u.o, 2);
+    mNetworkHandle__destroy(&u.o, 2);
 }

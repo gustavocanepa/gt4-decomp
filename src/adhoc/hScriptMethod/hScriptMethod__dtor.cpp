@@ -12,18 +12,18 @@ struct hScriptMethodLayout {
     void *unkC;
 };
 
-extern "C" void func_002F4210(void *arg0, s32 arg1);
+extern "C" void hCodeHandle__destroy(void *arg0, s32 arg1);
 extern "C" void hMethodValue__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *hScriptMethod__vtable;
 
 extern "C" void hScriptMethod__dtor(void *arg0, s32 deleteFlags) {
     hScriptMethodLayout *self = (hScriptMethodLayout *)arg0;
     self->vtable = &hScriptMethod__vtable;
-    func_002F4210(&self->unkC, 2);
+    hCodeHandle__destroy(&self->unkC, 2);
     hMethodValue__dtor(arg0, 0);
     if (deleteFlags & 1) {
-        return func_00326798(arg0, 0x10, 4, "RefCounter");
+        return adhoc__deallocateAligned(arg0, 0x10, 4, "RefCounter");
     }
 }

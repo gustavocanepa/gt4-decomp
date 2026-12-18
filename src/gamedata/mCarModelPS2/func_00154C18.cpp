@@ -7,15 +7,15 @@ struct Obj {
     s32 dirty;
 };
 
-extern "C" void func_00154C68(Obj *);
+extern "C" void gamedata__forwardWordAt0x0ToAcquireLock(Obj *);
 extern "C" void func_005767E0(s32);
-extern "C" void func_00154C88(Obj *);
+extern "C" void gamedata__forwardWordAt0x0ToReleaseLock(Obj *);
 
 extern "C" void func_00154C18(Obj *self) {
     if (self->active != 0) {
-        func_00154C68(self);
+        gamedata__forwardWordAt0x0ToAcquireLock(self);
         self->dirty = 1;
         func_005767E0(self->lock);
-        func_00154C88(self);
+        gamedata__forwardWordAt0x0ToReleaseLock(self);
     }
 }

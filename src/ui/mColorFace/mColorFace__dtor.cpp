@@ -6,8 +6,8 @@
 #include <stl_uninitialized.h>
 #include <stl_vector.h>
 
-extern "C" void *func_00326750(int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 
 /* gcc 2.96's type_info: the name first, the vtable pointer after it */
 struct TypeInfo {
@@ -33,10 +33,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -55,5 +55,5 @@ extern "C" void mColorFace__dtor(Obj *o, int flags) {
     o->vt = mColorFace__vtable;
     o->v.~vector();
     mWidget__dtor(o, 0);
-    if (flags & 1) func_00326798(o, 0xB8, 4, D_0069AC78);
+    if (flags & 1) adhoc__deallocateAligned(o, 0xB8, 4, D_0069AC78);
 }

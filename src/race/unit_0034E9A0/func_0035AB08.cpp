@@ -3,7 +3,7 @@
 extern "C" s32 func_0034C190(s32 a, s32 b);
 extern "C" void func_003F8540(void *dst, const void *src);
 extern "C" void func_0045CDC8(s32 a, s32 b);
-extern "C" s32 func_0045D0D8(s32 a);
+extern "C" s32 engine__return552(s32 a);
 extern "C" void *func_005A48D8(s32 a, s32 b, s32 c);
 
 extern "C" void func_0035AB08(s32 arg0, s32 arg1, s32 arg2) {
@@ -17,7 +17,7 @@ extern "C" void func_0035AB08(s32 arg0, s32 arg1, s32 arg2) {
     temp_off = arg2 * 0x4F0;
     temp_s0 = arg0 + temp_off;
     temp_s0 = 0xDA78 + temp_s0;
-    if ((u32)func_0045D0D8(temp_s0) < 0x401U) {
+    if ((u32)engine__return552(temp_s0) < 0x401U) {
         func_0045CDC8(temp_s0, temp_s2);
     }
 }

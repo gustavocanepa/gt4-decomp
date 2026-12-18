@@ -77,13 +77,13 @@ extern char D_00618990[];
 extern char D_00690BA8[];
 extern char D_006189A8[];
 extern char D_00690C68[];
-extern "C" void func_00171338(void);
-extern "C" void func_00171360(void);
-extern "C" void func_00171388(void);
-extern "C" void func_001725E0(void);
-extern "C" void func_00172608(void);
-extern "C" void func_00172630(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mLicenseRecordUnit__createScriptClass(void);
+extern "C" void mLicenseRecordUnit__registerScriptClass(void);
+extern "C" void mLicenseRecordUnit__clearScriptClass(void);
+extern "C" void mLicenseRecord__createScriptClass(void);
+extern "C" void mLicenseRecord__registerScriptClass(void);
+extern "C" void mLicenseRecord__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_00172A88__dispatch(s32 initialize, s32 priority)
 {
@@ -159,6 +159,6 @@ extern "C" void adhocStatics_00172A88__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00172A88, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00172A88, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00172A88, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618990, D_00690BA8, 0x14, func_00171338, func_00171360, func_00171388);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006189A8, D_00690C68, 0x14, func_001725E0, func_00172608, func_00172630);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618990, D_00690BA8, 0x14, mLicenseRecordUnit__createScriptClass, mLicenseRecordUnit__registerScriptClass, mLicenseRecordUnit__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006189A8, D_00690C68, 0x14, mLicenseRecord__createScriptClass, mLicenseRecord__registerScriptClass, mLicenseRecord__clearScriptClass);
 }

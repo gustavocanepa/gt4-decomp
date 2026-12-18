@@ -3,7 +3,7 @@ typedef int s32;
 
 extern void *mNetConfPS2__vtable;
 extern "C" void mNetConf__dtor(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 struct VEntry_vcall_0 { short delta; short index; void (*fn)(void *, s32); };
 struct Table {
@@ -30,6 +30,6 @@ extern "C" void mNetConfPS2__dtor(mNetConfPS2Layout *self, s32 deleteFlags) {
     }
     mNetConf__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0x470, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x470, 0x4, "RefCounter");
     }
 }

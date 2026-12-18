@@ -2,7 +2,7 @@ extern "C" {
 unsigned char *malloc(int);
 void free(void *);
 void func_00574B18(void *, unsigned char *, unsigned char *, int);
-void func_00574BA0(void *, int);
+void libstream__destroyAndDeleteIfOwned_00574BA0(void *, int);
 }
 extern int func_001F7AE8(void *, unsigned char *, int);
 
@@ -22,7 +22,7 @@ unsigned char *func_001F7B58(void *file, int *size)
         unsigned char *out = malloc(length);
         char inflator[0x3050];
         func_00574B18(inflator, out, data, 1);
-        func_00574BA0(inflator, 2);
+        libstream__destroyAndDeleteIfOwned_00574BA0(inflator, 2);
         free(data);
         *size = length;
         return out;

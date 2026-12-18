@@ -3,7 +3,7 @@ struct Pack { char pad[0xC]; void *mgr; };
 struct Obj { int unk0; Pack *pack; int unk8; int cells[6][4]; };
 extern "C" int ScenePack__isValid(void *);
 extern "C" int func_003E7488(void *);
-extern "C" int func_003D5828(int, int);
+extern "C" int race__forwardToFree_003D5828(int, int);
 extern "C" void func_005FA890(void *, int, int (*)(int, int));
 extern "C" int func_003D59F8(Obj *o) {
     if (ScenePack__isValid(o)) {
@@ -13,7 +13,7 @@ extern "C" int func_003D59F8(Obj *o) {
                 int *p = (int *)(i * 16 + (int)base);
                 for (int j = 0; j < 4; j++) {
                     if (*p) {
-                        func_005FA890(o->pack->mgr, *p, func_003D5828);
+                        func_005FA890(o->pack->mgr, *p, race__forwardToFree_003D5828);
                         *p = 0;
                     }
                     p++;

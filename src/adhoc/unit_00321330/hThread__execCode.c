@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00309360(s32, void *);                 /* extern */
+s32 RefHandle__copyRetained_00309360(s32, void *);                 /* extern */
 s32 HCodeFrame__structor_0(void *, s32 *);                   /* extern */
 s32 hThread__execute(void *, s32);                     /* extern */
 s32 hThread__setArguments(void *, s32, s32, s32, s32);  /* extern */
@@ -37,6 +37,6 @@ s32 hThread__execCode(s32 arg0, void *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 a
     }
     ((struct func_00321F70_arg1 *)arg1)->unk34 = 3;
     ((struct func_00321F70_arg1 *)arg1)->unk48 = (s32) ((struct func_00321F70_arg1 *)arg1)->unk44;
-    func_00309360(arg0, arg1 + 0x30);
+    RefHandle__copyRetained_00309360(arg0, arg1 + 0x30);
     return arg0;
 }

@@ -11,7 +11,7 @@
 extern "C" s32 func_0034C190(void *owner, s32 carIndex);
 extern "C" s32 func_0035E3F8(void *owner, void *carIndex, s32 arg2);
 extern "C" void RaceDisplayEventBase__put(void *o, void *t);
-extern "C" void RaceDisplaySpeedEvent__structor_0(void *owner);
+extern "C" void RaceDisplaySpeedEvent__construct(void *owner);
 extern "C" f32 func_00472940(void *p, f32 x);
 extern char PDISTD__UNIT_MANAGER[];
 
@@ -34,7 +34,7 @@ extern "C" void func_0035E7C0(void *owner, s32 carIndex, f32 speed) {
             *(f32 *)(carEntry + 0x3464) = speed;
         }
         if (*(s32 *)(race + 0xDC) == 0) {
-            RaceDisplaySpeedEvent__structor_0(event);
+            RaceDisplaySpeedEvent__construct(event);
             event[0] = carIndex;
             *(f32 *)&event[2] = func_00472940(PDISTD__UNIT_MANAGER, speed);
             RaceDisplayEventBase__put(event, race);

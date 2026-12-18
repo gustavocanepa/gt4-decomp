@@ -1,13 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct E { char pad[0x10]; float start, end; char rest[0x18]; };
 struct S { char pad[0x30]; E *entries; };
-extern "C" int func_003DE198(S *, int) throw() __attribute__((const));
-extern "C" int func_003DE190(S *, int) throw();
+extern "C" int race__returnZero_003DE198(S *, int) throw() __attribute__((const));
+extern "C" int race__readWordAt0x2C(S *, int) throw();
 extern "C" int func_003DE1A0(S *, float, int) throw();
 static inline E *get(S *self, int i) { return (E *)(i * 0x30 + (int)self->entries); }
 extern "C" int func_003DE268(S *self, E **out, int cap, int slot, float time, float range, float period) {
- int offset = func_003DE198(self, slot);
- int size = func_003DE190(self, slot);
+ int offset = race__returnZero_003DE198(self, slot);
+ int size = race__readWordAt0x2C(self, slot);
  int index = func_003DE1A0(self, time, slot);
  int count = 0;
  float limit = period * 0.25f;

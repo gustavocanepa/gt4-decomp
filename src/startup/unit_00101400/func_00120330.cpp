@@ -20,7 +20,7 @@ extern "C" void ShowRoomCar__structor_0(Car *);
 extern "C" void ShowRoomCar__dtor(Car *, s32);
 extern "C" void func_00364868(Car *, const char *, s32);
 extern "C" float func_00364E78(Car *, s32 *);
-extern "C" s64 func_004454C0(const char *);
+extern "C" s64 race__readDoublewordAt0x0(const char *);
 extern "C" s32 func_00448820(s64, char *);
 extern "C" s32 func_004489A0(char *, s32);
 extern "C" const char *func_004726B8(void *);
@@ -60,7 +60,7 @@ extern "C" String *func_00120330(String *ret, void *a1, void *a2) {
         ShowRoomCar__structor_0(&car);
         char *name = func_00123540(a2);
         func_00364868(&car, name, 0);
-        if (func_00448820(func_004454C0(name), buf) != 0) {
+        if (func_00448820(race__readDoublewordAt0x0(name), buf) != 0) {
             flag = func_004489A0(buf, 3) != 0;
         }
         float f = func_00364E78(&car, tmp);

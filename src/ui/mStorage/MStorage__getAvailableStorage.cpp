@@ -3,7 +3,7 @@
 extern "C" void func_002406E0(void *buf);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_002403C8(void *buf, s32 arg1);
+extern "C" void mStorageHandle__destroy(void *buf, s32 arg1);
 
 extern "C" void MStorage__getAvailableStorage(s32 *arg0) {
     s32 buf[4];
@@ -20,5 +20,5 @@ extern "C" void MStorage__getAvailableStorage(s32 *arg0) {
         }
         *arg0 = s0;
     }
-    func_002403C8(buf, 2);
+    mStorageHandle__destroy(buf, 2);
 }

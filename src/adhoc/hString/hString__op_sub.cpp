@@ -2,8 +2,8 @@
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -13,7 +13,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -76,8 +76,8 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00312318(void *arg0, int arg1) throw();
-extern "C" void func_00314B20(void *a, void *b);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void hString__allocateHandle(void *a, void *b);
 extern "C" void *func_005CB368(void *str, u32 pos, u32 n1, u32 n2, char c);
 extern "C" u32 func_005F00D0(const void *str, const char *s, u32 pos, u32 n);
 extern "C" void RefCounter__retain(s32 p);
@@ -123,7 +123,7 @@ extern "C" void hString__op_sub(void *self, s32 *out, void **objA, void *a3, voi
         void *r = func_005CB368(&sA, idx, ((Rep *)pb->p)[-1].len, 0, 0);
         Val tmp;
         Val *pt = &tmp;
-        func_00314B20(pt, r);
+        hString__allocateHandle(pt, r);
         if (out != &pt->p) {
             newVal = pt->p;
             if (newVal != 0) {
@@ -135,7 +135,7 @@ extern "C" void hString__op_sub(void *self, s32 *out, void **objA, void *a3, voi
             }
             *out = newVal;
         }
-        func_00312318(pt, 2);
+        hStringHandle__destroy(pt, 2);
     }
     {
         Rep *q = ((Rep *)pb->p) - 1;

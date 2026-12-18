@@ -1,4 +1,4 @@
-/* Script variable getter by name (mirror of func_00329A88): returns 0 when the name is unknown to func_003166F8 or no variable handle comes back; otherwise writes the variable's value (func_002FE250) to *out and returns 1. Meaning inferred from the call sequence. The refcounted name string is built twice, once per callee. */
+/* Script variable getter by name (mirror of func_00329A88): returns 0 when the name is unknown to func_003166F8 or no variable handle comes back; otherwise writes the variable's value (adhoc__readWordAt0x10_002FE250) to *out and returns 1. Meaning inferred from the call sequence. The refcounted name string is built twice, once per callee. */
 #include "types.h"
 
 struct Rep {
@@ -32,18 +32,18 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" bool func_003166F8(Str *s);
 extern "C" s32 HSymID__GetID(Str *s);
 extern "C" void func_002ECDE0(Tmp *arg0);
-extern "C" void func_002EA590(Tmp *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_002EA590(Tmp *arg0, s32 arg1);
 extern "C" void func_002FE2E0(Handle16 *arg0);
-extern "C" s32 func_002EC3A0(Handle16 *arg0, s32 arg1);
+extern "C" s32 adhoc__adjustArg1By0x3CToRefHandle_copyRetained(Handle16 *arg0, s32 arg1);
 extern "C" void func_003069F8(void *obj, Handle16 *h, s32 *val);
-extern "C" void func_003041B8(Handle16 *arg0, s32 arg1);
+extern "C" void hModuleHandle__destroy(Handle16 *arg0, s32 arg1);
 extern "C" void HInt__dtor(Handle16 *arg0, s32 arg1);
-extern "C" s32 func_002FE250(void *arg0);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(void *arg0);
 
 extern "C" s32 func_00329858(s32 *out, const char *name) {
     union {
@@ -74,7 +74,7 @@ extern "C" s32 func_00329858(s32 *out, const char *name) {
             Rep *q = (Rep *)(u.s.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -89,7 +89,7 @@ extern "C" s32 func_00329858(s32 *out, const char *name) {
         variable = &variableHandle;
         func_002FE2E0(variable);
         moduleRef = &moduleHandle;
-        func_002EC3A0(moduleRef, u.tmp.field0);
+        adhoc__adjustArg1By0x3CToRefHandle_copyRetained(moduleRef, u.tmp.field0);
         module = moduleRef->p;
         {
             Str *ps = &nameCopy;
@@ -111,19 +111,19 @@ extern "C" s32 func_00329858(s32 *out, const char *name) {
                 Rep *q = (Rep *)(ps->p - 0x10);
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
         }
-        func_003041B8(moduleRef, 2);
+        hModuleHandle__destroy(moduleRef, 2);
         if (variable->p != 0) {
-            *out = func_002FE250(variable->p);
+            *out = adhoc__readWordAt0x10_002FE250(variable->p);
             HInt__dtor(variable, 2);
-            func_002EA590(&u.tmp, 2);
+            RefHandle__destroy_002EA590(&u.tmp, 2);
             return 1;
         }
         HInt__dtor(variable, 2);
-        func_002EA590(&u.tmp, 2);
+        RefHandle__destroy_002EA590(&u.tmp, 2);
         return 0;
     }
 }

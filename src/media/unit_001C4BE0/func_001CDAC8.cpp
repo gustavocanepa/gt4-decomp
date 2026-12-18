@@ -14,7 +14,7 @@ struct Result { int value; };
 extern "C" Result func_001CD410(Self *, int, Vec *) throw();
 extern "C" int func_001D4E60(char *, int, int, int, float, float);
 extern "C" void func_005A47D4(char *, char *, unsigned) throw();
-extern "C" void func_005D0F50(Vec *, char *, unsigned, char *);
+extern "C" void stl__vector__insert_fill_005D0F50(Vec *, char *, unsigned, char *);
 static inline int status(const Result *const x) { return x->value; }
 static inline void init(Result *const x, int value) { x->value = value; }
 static inline char *begin(Vec *v) { return v->b; }
@@ -26,7 +26,7 @@ static inline void erase(Vec *v, char *first, char *last) {
 }
 static inline void resize(Vec *v, unsigned n, const char &x) {
     if (n < size(v)) erase(v, begin(v)+n, end(v));
-    else func_005D0F50(v, end(v), n-size(v), (char *)&x);
+    else stl__vector__insert_fill_005D0F50(v, end(v), n-size(v), (char *)&x);
 }
 extern "C" int func_001CDAC8(Self *self, int arg1, Vec *v, int arg3) {
     Loc loc;

@@ -5,9 +5,9 @@ typedef short s16;
 struct Widget { char pad0[4]; char *vtbl; };
 struct VEntry { s16 delta; s16 index; void (*fn)(); };
 
-extern "C" Widget *func_00206868(Widget *);
+extern "C" Widget *ui__readWordAt0xA4_00206868(Widget *);
 extern "C" void mPhotoMapWindow__virtual_101(Widget *, void *, s32, Widget *);
-extern "C" s32 func_0025C2E8(Widget *);
+extern "C" s32 ui__readWordAt0x58_0025C2E8(Widget *);
 extern "C" s32 func_002DBCA8(s32 *, Widget *, s32);
 extern "C" Widget *func_002DBE50(s32 *, s32, Widget *, s32);
 
@@ -26,7 +26,7 @@ static inline void notifyItem(Widget *self, void *a1, s32 key, Widget *item) {
 extern "C" void func_002DC000(Widget *self, void *a1, s32 *keyRef, s32 *list, s32 *filter) {
     if (*list != 0) {
         s32 key = *keyRef;
-        Widget *item = func_00206868(self);
+        Widget *item = ui__readWordAt0xA4_00206868(self);
         /* Retail keeps the key in two saved registers: the copy made after the
            first call serves every use but the last one, so it has two sets. */
         s32 k = key;
@@ -34,7 +34,7 @@ extern "C" void func_002DC000(Widget *self, void *a1, s32 *keyRef, s32 *list, s3
             notifyNone(self, a1, k);
             return;
         }
-        item = func_002DBE50(list, k, item, func_0025C2E8(item));
+        item = func_002DBE50(list, k, item, ui__readWordAt0x58_0025C2E8(item));
         if (item != 0) {
             /* An empty filter is the expected case: retail's branch to the
                unfiltered path is predicted taken (annulled delay slot). */

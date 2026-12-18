@@ -9,20 +9,20 @@ struct VE { s16 delta, index; void (*fn)(void *,void *); };
 struct VO { char pad[4]; VE *vt; };
 extern char D_0068EE68[];
 extern "C" {
-void func_0013BD68(void *,int) throw();
-void func_0013BDC0(void *,void *) throw();
-int func_00147D80(void *);
+void mCarGarageHandle__destroy(void *,int) throw();
+void mCarGarage__initHandleFromCast(void *,void *) throw();
+int gamedata__readWordAt0x14_00147D80(void *);
 void HInt__dtor(void *,int);
 void adhoc__boxInt(void *,int);
-void func_00326798(void *,int,int,const char *);
+void adhoc__deallocateAligned(void *,int,int,const char *);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
-int func_00441248(int);
-int func_004454C0(int);
+int race__passWordAt0x490AsSecondArg_00441248(int);
+int race__readDoublewordAt0x0(int);
 int func_004478F8(int,int *,int);
 int func_00448788(int,int *,int *);
 int func_00448DC8(const char *);
-Name *func_005C11A8();
+Name *typeInfo__Char();
 }
 static inline const char *c_str(Str *s) {
  int len=((Rep *)s->p)[-1].len;
@@ -32,7 +32,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
  Rep *r=(Rep *)(s->p-16);
- if(--r->ref==0) { int cap=r->cap+16; func_00326798(r,cap,4,func_005C11A8()->name); }
+ if(--r->ref==0) { int cap=r->cap+16; adhoc__deallocateAligned(r,cap,4,typeInfo__Char()->name); }
 }
 static inline void publish(void **out,Handle *h,int value) {
  adhoc__boxInt(h,value);
@@ -57,9 +57,9 @@ extern "C" void MCarGarage__canTune(void **out,void *ctx,int count,VO **args) {
   e->fn(&tmp.s,(char *)o+e->delta);
   int id=func_00448DC8(c_str(&tmp.s));
   release(&tmp.s);
-  func_0013BDC0(&tmp.h,ctx);
-  int obj=func_004454C0(func_00441248(func_00147D80(tmp.h.p)));
-  func_0013BD68(&tmp.h,2);
+  mCarGarage__initHandleFromCast(&tmp.h,ctx);
+  int obj=race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(tmp.h.p)));
+  mCarGarageHandle__destroy(&tmp.h,2);
   func_00448788(obj,&a,&b);
   if(id==b) { publish(out,&tmp.h,1); return; }
   int n=func_004478F8(obj,ids,10);

@@ -4,8 +4,8 @@ struct RefCounter;
 struct E { short delta, index; void *(*fn)(void *); };
 struct E2 { short delta, index; void *(*fn)(void *, void *); };
 struct O { int pad; char *vt; };
-extern "C" void func_0024E3D0(void *, void *) throw();
-extern "C" void func_0024E378(void *, int) throw();
+extern "C" void mUpdateContext__initHandleFromCast(void *, void *) throw();
+extern "C" void mUpdateContextHandle__destroy(void *, int) throw();
 extern "C" void adhoc__boxInt(void *, void *);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void RefCounter__retain(RefCounter *);
@@ -14,7 +14,7 @@ extern "C" void MUpdateContext__getPadButtonState(s32 *out, void *in, int n, O *
     s32 b0[4];
     s32 b1[4];
     if (n == 1) {
-        func_0024E3D0(b0, in);
+        mUpdateContext__initHandleFromCast(b0, in);
         O *o = *other;
         char *self = (char *)b0[0];
         E *e = (E *)(o->vt + 0x58);
@@ -32,6 +32,6 @@ extern "C" void MUpdateContext__getPadButtonState(s32 *out, void *in, int n, O *
             *out = v;
         }
         HInt__dtor(p, 2);
-        func_0024E378(b0, 2);
+        mUpdateContextHandle__destroy(b0, 2);
     }
 }

@@ -38,7 +38,7 @@ extern Sys *D_0064B47C;
 extern "C" {
 s32 func_00531878(void *, Entry *) throw();
 s32 func_00531CA8() throw();
-s32 func_00531CC8() throw();
+s32 network__readWordAt0x5CViaGlobal0x64B47C() throw();
 s32 func_00532310(s32, s32, s32, s32, s32, s32, Msg *) throw();
 Slot *func_00535C88(s32 *, u32) throw();
 }
@@ -53,7 +53,7 @@ extern "C" s32 func_00537458(s32 *arg0, s32 arg1, s32 arg2, Pkt *p)
                 {
                     if (sl->unk20 != 0) {
                         Msg m;
-                        m.v = func_00531CC8();
+                        m.v = network__readWordAt0x5CViaGlobal0x64B47C();
                         m.b4 = p->unk4;
                         m.b5 = 0;
                         func_00532310(-0x80, (s32)arg0, arg2, 0, 1, 8, &m);

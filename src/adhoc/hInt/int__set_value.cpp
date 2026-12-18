@@ -22,15 +22,15 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_002FC8C8(void *);
-extern "C" void func_002FE258(s32, s32);
+extern "C" void hInt__initHandleFromCast(void *);
+extern "C" void adhoc__writeWordAt0x10_002FE258(s32, s32);
 extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void int__set_value(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
     s32 v_s1;
-    func_002FC8C8(buf0);
+    hInt__initHandleFromCast(buf0);
     v_s1 = buf0[0];
-    func_002FE258(v_s1, vcall_58((char *)(*(s32 *)(char *)arg3)));
+    adhoc__writeWordAt0x10_002FE258(v_s1, vcall_58((char *)(*(s32 *)(char *)arg3)));
     HInt__dtor(buf0, 0x2);
 }

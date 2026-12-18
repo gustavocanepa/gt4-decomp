@@ -5,8 +5,8 @@ struct func_0025C3C0_obj {
     s32 unk5C;
 };
 
-extern "C" s32 func_0025C2F8(s32 arg0);
-extern "C" s32 func_00265D98(s32 arg0);
+extern "C" s32 ui__readWordAt0x5C_0025C2F8(s32 arg0);
+extern "C" s32 ui__testBit13At0x98(s32 arg0);
 
 extern "C" s32 func_0025C3C0(struct func_0025C3C0_obj *arg0)
 {
@@ -17,11 +17,11 @@ extern "C" s32 func_0025C3C0(struct func_0025C3C0_obj *arg0)
     {
         do
         {
-            if (func_00265D98(var_s0) == 0)
+            if (ui__testBit13At0x98(var_s0) == 0)
             {
                 return var_s0;
             }
-            var_s0 = func_0025C2F8(var_s0);
+            var_s0 = ui__readWordAt0x5C_0025C2F8(var_s0);
         } while (var_s0 != 0);
     }
     return 0;

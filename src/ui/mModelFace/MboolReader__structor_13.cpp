@@ -7,15 +7,15 @@ struct Info { const char *name; };
 extern Rep D_00659FA8;
 extern char MstringReader__vtable[], MboolReader__vtable[], MintReader__vtable[];
 extern "C" char *func_005C2560(Rep *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
 extern "C" int mSlideShowFace__virtual_61(void *, void *);
 extern "C" int func_0020FD38(void *, Str *, Reader *);
 extern "C" void MReaderBase__dtor(Reader *, int);
 extern "C" Str *func_0020FE28(Str *, void *, Str *);
-extern "C" int MVector3Reader__structor_0(Reader *, void *);
+extern "C" int MVector3Reader__initWordAt0x4AndPointerAt0x0(Reader *, void *);
 extern "C" void MVector3Reader__dtor(Reader *, int);
 extern "C" void func_0021A828(char *, Vec *);
 extern "C" void func_0021A858(char *, Vec *);
@@ -36,7 +36,7 @@ static inline void release(Str *s) {
     Rep *r = (Rep *)(s->p - 16);
     if (--r->ref == 0) {
         int cap = r->cap + 16;
-        func_00326798(r, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(r, cap, 4, typeInfo__Char()->name);
     }
 }
 static inline int read(void *event, Str *key, Reader *r, void *dst, void *vt) {
@@ -48,19 +48,19 @@ static inline int read(void *event, Str *key, Reader *r, void *dst, void *vt) {
 extern char D_0069C308[];
 extern "C" void func_002BE800(char *, Str *);
 extern char D_0069C318[];
-extern "C" void func_002BE908(char *, int);
+extern "C" void ui__setBit2At0x308(char *, int);
 extern char D_0069C328[];
-extern "C" void func_002BE938(char *, int);
+extern "C" void ui__setBit3At0x308(char *, int);
 extern char D_0069C340[];
-extern "C" void func_002BE968(char *, int);
+extern "C" void ui__setBit4At0x308(char *, int);
 extern char D_0069C350[];
 extern "C" void func_002BE9E8(char *, Str *);
 extern char D_0069C360[];
-extern "C" void func_002BEAE0(char *, int);
+extern "C" void ui__setBit6At0x308(char *, int);
 extern char D_0069C370[];
-extern "C" void func_002BEB10(char *, int);
+extern "C" void ui__setBit7At0x308(char *, int);
 extern char D_0069C388[];
-extern "C" void func_002BEB40(char *, int);
+extern "C" void ui__setBit8At0x308(char *, int);
 extern char D_0069C398[];
 extern "C" void func_002BEB68(char *, Str *);
 extern char D_0069C3B0[];
@@ -112,7 +112,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pa->s);
         if (found) {
-            func_002BE908(self, flag[0]);
+            ui__setBit2At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -128,7 +128,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
-            func_002BE938(self, flag[0]);
+            ui__setBit3At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -144,7 +144,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
-            func_002BE968(self, flag[0]);
+            ui__setBit4At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -179,7 +179,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
-            func_002BEAE0(self, flag[0]);
+            ui__setBit6At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -195,7 +195,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
-            func_002BEB10(self, flag[0]);
+            ui__setBit7At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -211,7 +211,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
         MReaderBase__dtor(reader, 0);
         release(&pb->s);
         if (found) {
-            func_002BEB40(self, flag[0]);
+            ui__setBit8At0x308(self, flag[0]);
             release(&value);
             return 1;
         }
@@ -255,7 +255,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
     {
         key(&pa->s, D_0069C2A0);
         pc = &c;
-        MVector3Reader__structor_0(&pc->r, &pb->v);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&pc->r, &pb->v);
         int found = func_0020FD38(event, &pa->s, &pc->r);
         MVector3Reader__dtor(&pc->r, 2);
         release(&pa->s);
@@ -268,7 +268,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
     // block 12
     {
         key(&pc->s, D_0069C2B8);
-        MVector3Reader__structor_0(&pa->r, &pb->v);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&pa->r, &pb->v);
         int found = func_0020FD38(event, &pc->s, &pa->r);
         MVector3Reader__dtor(&pa->r, 2);
         release(&pc->s);
@@ -281,7 +281,7 @@ extern "C" int MboolReader__structor_13(char *self, void *event) {
     // block 13
     {
         key(&pc->s, D_0069C2D8);
-        MVector3Reader__structor_0(&pa->r, self + 0x2FC);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&pa->r, self + 0x2FC);
         int found = func_0020FD38(event, &pc->s, &pa->r);
         MVector3Reader__dtor(&pa->r, 2);
         release(&pc->s);

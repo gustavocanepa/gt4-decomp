@@ -6,7 +6,7 @@ extern char D_006877A0[];
 extern "C" {
 float func_0042A4A8(void *, int, int, int, float);
 float func_0042D430(void *, int, int, int, float);
-void func_0042D7C8(Res *, int);
+void race__resetVptrAndDeleteIfOwned_0042D7C8(Res *, int);
 void func_0042C300(Rec *, int, Res *, float);
 void func_0042C348(Rec *, int, Res *, float, float);
 int func_00428148(Obj *o, float *out, int ri, int a, float f0, float f1, int b, float *tp) {
@@ -40,10 +40,10 @@ int func_00428148(Obj *o, float *out, int ri, int a, float f0, float f1, int b, 
         func_0042C348(rec, idx, &r, t, f1);
     if (r.cnt) {
         *out = r.v;
-        func_0042D7C8(&r, 2);
+        race__resetVptrAndDeleteIfOwned_0042D7C8(&r, 2);
         return 1;
     }
-    func_0042D7C8(&r, 2);
+    race__resetVptrAndDeleteIfOwned_0042D7C8(&r, 2);
     return 0;
 }
 }

@@ -1,11 +1,11 @@
 #include "types.h"
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, void *) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_001F1030(s32, s32);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00312370(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" char *func_00314AD8(s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -17,13 +17,13 @@ extern "C" void MNetwork__initializeRTIME(s32 *arg0, void *arg1, s32 arg2, void 
     s32 *p;
     s32 v;
     s32 nv, ov;
-    func_001DC650(buf0, arg1);
+    mNetwork__initHandleFromCast(buf0, arg1);
     v = 1;
     if (arg2 > 0) {
         p = buf1;
-        func_00312370(p, arg3);
+        hString__initHandleFromCast(p, arg3);
         v = func_0057F238(func_00314AD8(p[0]), D_006959C8) != 0;
-        func_00312318(p, 2);
+        hStringHandle__destroy(p, 2);
     } else {
         p = buf1;
     }
@@ -36,5 +36,5 @@ extern "C" void MNetwork__initializeRTIME(s32 *arg0, void *arg1, s32 arg2, void 
         *arg0 = nv;
     }
     HInt__dtor(p, 2);
-    func_001DC5F8(buf0, 2);
+    mNetworkHandle__destroy(buf0, 2);
 }

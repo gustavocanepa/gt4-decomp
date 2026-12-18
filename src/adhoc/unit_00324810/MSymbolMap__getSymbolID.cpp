@@ -16,9 +16,9 @@ struct HeapName {
     const char *name;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name) throw();
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" int func_005C2A50(const void *self, const void *other, unsigned int pos, unsigned int n);
 extern char D_0069E910[];
 
@@ -41,7 +41,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     bool operator<(const Str &o) const { return func_005C2A50(this, &o, 0, (unsigned int)-1) < 0; }
@@ -69,10 +69,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -84,15 +84,15 @@ typedef _Rb_tree<Str, Value, _Select1st<Value>, less<Str>, GameAlloc<Value> > Tr
 typedef map<Str, s32, less<Str>, GameAlloc<Value> > Map;
 extern "C" Tree::iterator func_005F1CA0(Tree *, const Str &);
 extern "C" Tree::iterator func_005F1D68(Tree *, const Str &);
-extern "C" Tree::iterator func_005F1DE8(Tree *, const Tree::iterator &, const Value &);
+extern "C" Tree::iterator stl__Rb_tree__insert_unique_position_005F1DE8(Tree *, const Tree::iterator &, const Value &);
 template <> inline Tree::iterator Tree::find(const Str &k) { return func_005F1CA0(this, k); }
 template <> inline Tree::iterator Tree::lower_bound(const Str &k) { return func_005F1D68(this, k); }
-template <> inline Tree::iterator Tree::insert_unique(Tree::iterator i, const Value &v) { return func_005F1DE8(this, i, v); }
+template <> inline Tree::iterator Tree::insert_unique(Tree::iterator i, const Value &v) { return stl__Rb_tree__insert_unique_position_005F1DE8(this, i, v); }
 struct MSymbolMap { char pad[0x30]; Map symbols; s32 counter; };
-extern "C" void func_00576788(MSymbolMap *);
-extern "C" void func_005767C0(MSymbolMap *);
+extern "C" void acquireLock(MSymbolMap *);
+extern "C" void releaseLock(MSymbolMap *);
 extern "C" s32 MSymbolMap__getSymbolID(MSymbolMap *self, const Str &k) {
-    func_00576788(self);
+    acquireLock(self);
     Map::iterator it = self->symbols.find(k);
     s32 r;
     if (it == self->symbols.end()) {
@@ -101,6 +101,6 @@ extern "C" s32 MSymbolMap__getSymbolID(MSymbolMap *self, const Str &k) {
     } else {
         r = it->second;
     }
-    func_005767C0(self);
+    releaseLock(self);
     return r;
 }

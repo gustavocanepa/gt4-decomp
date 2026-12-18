@@ -5,8 +5,8 @@ static inline float vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void *func_002AE9C0(void *);
-extern "C" void func_002AE968(void *, s32);
+extern "C" void *mListBox__initHandleFromCast(void *);
+extern "C" void mListBoxHandle__destroy(void *, s32);
 extern "C" void adhoc__boxFloat(void *, float);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -25,7 +25,7 @@ extern "C" void MListBox__get_v_justify(s32 *arg0, void *arg1, s32 arg2, char **
     A a;
     s32 b[4];
     if (arg2 == 0) {
-        func_002AE9C0(&a);
+        mListBox__initHandleFromCast(&a);
         s32 *pb = b;
         adhoc__boxFloat(pb, a.p->value);
         if (arg0 != pb) {
@@ -40,11 +40,11 @@ extern "C" void MListBox__get_v_justify(s32 *arg0, void *arg1, s32 arg2, char **
             *arg0 = newVal;
         }
         HFloat__dtor(pb, 2);
-        func_002AE968(&a, 2);
+        mListBoxHandle__destroy(&a, 2);
     } else if (arg2 == 1) {
-        func_002AE9C0(&a);
+        mListBox__initHandleFromCast(&a);
         Target *t = a.p;
         t->value = vcall_60(*arg3);
-        func_002AE968(&a, 2);
+        mListBoxHandle__destroy(&a, 2);
     }
 }

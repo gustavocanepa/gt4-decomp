@@ -7,9 +7,9 @@ struct Obj {
     s32 h2;
 };
 
-extern "C" void mTextFace__virtual_68(void);
-extern "C" void func_00291018(void *arg0, s32 *arg1);
-extern "C" void func_00291048(void *arg0, int arg1);
+extern "C" void mTextFace__noOp(void);
+extern "C" void RefHandle__initRetained_00291018(void *arg0, s32 *arg1);
+extern "C" void RefHandle__destroy_00291048(void *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -20,10 +20,10 @@ extern "C" void mFlashFace__virtual_68(Obj *self) {
     s32 *dst;
     s32 newVal;
     s32 oldVal;
-    mTextFace__virtual_68();
+    mTextFace__noOp();
     self->z = 0;
     zero = 0;
-    func_00291018(buf, &zero);
+    RefHandle__initRetained_00291018(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -36,9 +36,9 @@ extern "C" void mFlashFace__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_00291048(buf, 2);
+    RefHandle__destroy_00291048(buf, 2);
     zero2 = 0;
-    func_00291018(buf, &zero2);
+    RefHandle__initRetained_00291018(buf, &zero2);
     dst = &self->h2;
     if (dst != buf) {
         newVal = buf[0];
@@ -51,5 +51,5 @@ extern "C" void mFlashFace__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_00291048(buf, 2);
+    RefHandle__destroy_00291048(buf, 2);
 }

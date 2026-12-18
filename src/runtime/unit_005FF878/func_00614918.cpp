@@ -1,7 +1,7 @@
 
 typedef int s32;
 typedef unsigned char u8;
-s32 func_00593020(s32, s32);
+s32 libio__ostream__flush(s32, s32);
 s32 _IO_getc(void *);
 struct X
 {
@@ -39,7 +39,7 @@ s32 func_00614918(void **arg0)
       y = (struct Y *) x->unk0;
       if (y->unk8 == y->unk4)
       {
-        func_00593020(n, n);
+        libio__ostream__flush(n, n);
       }
     }
     flag = 1;

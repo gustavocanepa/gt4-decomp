@@ -1,5 +1,5 @@
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 
 struct VEntry {
     short delta;
@@ -25,11 +25,11 @@ struct Server {
 
 extern "C" void func_004AEE28(Server *self)
 {
-    func_00576788(self);
+    acquireLock(self);
     for (Node *n = self->head; n != 0; n = n->next) {
         Client *c = n->client;
         VEntry *e = &c->vt[2];
         e->fn((char *)c + e->delta);
     }
-    func_005767C0(self);
+    releaseLock(self);
 }

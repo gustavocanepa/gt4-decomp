@@ -5,8 +5,8 @@ static inline float vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void *func_0024E3D0(void *);
-extern "C" void func_0024E378(void *, s32);
+extern "C" void *mUpdateContext__initHandleFromCast(void *);
+extern "C" void mUpdateContextHandle__destroy(void *, s32);
 extern "C" void adhoc__boxFloat(void *, float);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -25,7 +25,7 @@ extern "C" void MUpdateContext__get_cursor_speed_ratio(s32 *arg0, void *arg1, s3
     A a;
     s32 b[4];
     if (arg2 == 0) {
-        func_0024E3D0(&a);
+        mUpdateContext__initHandleFromCast(&a);
         s32 *pb = b;
         adhoc__boxFloat(pb, a.p->value);
         if (arg0 != pb) {
@@ -40,11 +40,11 @@ extern "C" void MUpdateContext__get_cursor_speed_ratio(s32 *arg0, void *arg1, s3
             *arg0 = newVal;
         }
         HFloat__dtor(pb, 2);
-        func_0024E378(&a, 2);
+        mUpdateContextHandle__destroy(&a, 2);
     } else if (arg2 == 1) {
-        func_0024E3D0(&a);
+        mUpdateContext__initHandleFromCast(&a);
         Target *t = a.p;
         t->value = vcall_60(*arg3);
-        func_0024E378(&a, 2);
+        mUpdateContextHandle__destroy(&a, 2);
     }
 }

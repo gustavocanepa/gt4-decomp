@@ -2,7 +2,7 @@
  * tools/libmatch.py. Third-party code, see THIRD_PARTY.md for its license and origin.
  * licence: gcc-runtime (GPL with the GCC runtime exception, see THIRD_PARTY.md) */
 #define L_eh
-#define func_005BC5D8 func_005BC5D8
+#define runtime__forwardToAbort runtime__forwardToAbort
 #define func_005BEE38 func_005BEE38
 #define func_005BED78 func_005BED78
 #define func_005BCA88 func_005BCA88
@@ -13,8 +13,8 @@
 #define func_005BCBF8 func_005BCBF8
 #define func_005BC6C0 func_005BC6C0
 #define func_005BC6E8 func_005BC6E8
-#define func_005BCEF8 func_005BCEF8
-#define func_005BCEF0 func_005BCEF0
+#define runtime__readS16At0x4_005BCEF8 runtime__readS16At0x4_005BCEF8
+#define runtime__readS16At0x6_005BCEF0 runtime__readS16At0x6_005BCEF0
 #define func_005BECB0 func_005BECB0
 #define func_005BEC48 func_005BEC48
 #define func_005BECE0 func_005BECE0

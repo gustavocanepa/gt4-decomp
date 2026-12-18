@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_00255088(void *arg0, s32 *arg1);
-extern "C" void func_002550B8(void *arg0, s32 arg1);
-extern "C" void func_00255110(void *arg0, s32 *arg1);
+extern "C" void mWidgetHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0, s32 *arg1);
 extern "C" void RefCounter__retain(s32 obj);
 extern "C" void RefCounter__release(s32 obj);
 
@@ -14,9 +14,9 @@ extern "C" void mGTShirtPS2__virtual_71(void *arg0, s32 *arg1)
 
     if (*arg1 == 0) {
         tmp = 0;
-        func_00255088(buf, &tmp);
+        mWidgetHandle__initRetained(buf, &tmp);
     } else {
-        func_00255110(buf, arg1);
+        mWidget__initHandleFromCast(buf, arg1);
     }
     if (ret != buf) {
         s32 obj = buf[0];
@@ -27,5 +27,5 @@ extern "C" void mGTShirtPS2__virtual_71(void *arg0, s32 *arg1)
             RefCounter__release(old);
         *ret = obj;
     }
-    func_002550B8(buf, 2);
+    mWidgetHandle__destroy(buf, 2);
 }

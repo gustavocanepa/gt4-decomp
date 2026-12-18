@@ -1,4 +1,4 @@
-/* Script setter set_laps: gets the MGameStats record of the running game (func_0016BF98 fills a 16-byte handle, released with mode 2 at the
+/* Script setter set_laps: gets the MGameStats record of the running game (mGameStats__initHandleFromCast fills a 16-byte handle, released with mode 2 at the
  * end), reads the script argument through vtable slot 11 (+0x58, an integer getter, inferred from its return type) and stores it as a byte (s8) at record+0x30. */
 #include "types.h"
 
@@ -13,8 +13,8 @@ struct Obj_16C {
     VEntry_16C *vtbl;
 };
 
-extern "C" void func_0016BF40(void *arg0, s32 arg1);
-extern "C" void func_0016BF98(void *arg0);
+extern "C" void mGameStatsHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mGameStats__initHandleFromCast(void *arg0);
 
 extern "C" void MGameStats__set_laps(void *, void *, s32, void **args) {
     s32 handle[4];
@@ -23,11 +23,11 @@ extern "C" void MGameStats__set_laps(void *, void *, s32, void **args) {
     VEntry_16C *entry;
     s8 number;
 
-    func_0016BF98((void *)handle);
+    mGameStats__initHandleFromCast((void *)handle);
     stats = handle[0];
     value = (Obj_16C *)*args;
     entry = &value->vtbl[11];
     number = (s8)entry->fn((char *)value + entry->delta);
     *(s8 *)((char *)stats + 0x30) = number;
-    func_0016BF40((void *)handle, 2);
+    mGameStatsHandle__destroy((void *)handle, 2);
 }

@@ -19,16 +19,16 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_002C03E0(void *arg0, void *arg1);
-extern "C" void func_002C0388(void *arg0, s32 arg1);
+extern "C" void mMoveActor__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mMoveActorHandle__destroy(void *arg0, s32 arg1);
 
 extern "C" void MMoveActor__set_flip(s32 *arg0, void *arg1, s32 arg2, VObj_58 **arg3) {
     Handle buf0;
     MoveActorLayout *v_s0;
     if (arg2 > 0) {
-        func_002C03E0(&buf0, arg1);
+        mMoveActor__initHandleFromCast(&buf0, arg1);
         v_s0 = buf0.p;
         v_s0->flip = vcall_58(*arg3) != 0;
-        func_002C0388(&buf0, 0x2);
+        mMoveActorHandle__destroy(&buf0, 0x2);
     }
 }

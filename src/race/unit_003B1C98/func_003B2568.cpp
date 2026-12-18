@@ -13,14 +13,14 @@ extern "C" float func_00344828(void *, float);
 extern "C" float func_00344858(void *, float);
 extern "C" float func_00344888(void *, float);
 extern "C" float func_003448B8(void *, float);
-extern "C" s32 func_0038DC18(s32);
+extern "C" s32 race__adjustArg0By0x10ToReadWordAt0x8(s32);
 extern "C" s32 func_00459178(s32);
 extern "C" s32 func_003B2708(Self *, s32, void *, s32, s32, s32, s32, float);
 extern "C" s32 func_003B4040(Self *, s32, float, float, float, float, float, float, float);
 
 extern "C" s32 func_003B2568(Self *self, s32 id, void *obj, s32 a3, s32 a4, s32 a5, s32 a6, float x) {
     self->f7B4 = 0;
-    s32 t = func_00459178(func_0038DC18(id));
+    s32 t = func_00459178(race__adjustArg0By0x10ToReadWordAt0x8(id));
     if (t == 1 && a6 != 0) self->f7B4 = t;
     s32 r = 0;
     if (self->f7B4 != 0) {

@@ -27,27 +27,27 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" void func_002EFBF0(void *arg0);
-extern "C" s32 func_002FE250(s32 arg0);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hArray__allocateHandle_002EFBF0(void *arg0);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32 arg0);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void func_002EEEB0(void *arg0, void *arg1, void *arg2);
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_00312318(void *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
-extern "C" void func_002ED5C0(void *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
-extern "C" void func_00221AD0(void *arg0, s32 arg1);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mNetConfHandle__destroy(void *arg0, s32 arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -67,11 +67,11 @@ extern "C" void MNetConf__GetDevListEntry(s32 *arg0, void *arg1, s32 arg2, void 
     s32 oldVal;
 
     if (arg2 > 0) {
-        func_00221B28(b0, arg1);
+        mNetConf__initHandleFromCast(b0, arg1);
         p_s7 = b1;
-        func_002FC8C8(p_s7, arg3);
+        hInt__initHandleFromCast(p_s7, arg3);
         p_s6 = b2;
-        func_002EFBF0(p_s6);
+        hArray__allocateHandle_002EFBF0(p_s6);
         p_s4 = b3;
         {
             void *self = (void *)p_s6[0];
@@ -80,12 +80,12 @@ extern "C" void MNetConf__GetDevListEntry(s32 *arg0, void *arg1, s32 arg2, void 
             VEntry *e = (VEntry *)(((Obj *)obj)->vt + 0x2D0);
             s32 k0 = p_s7[0];
             obj = obj + e->delta;
-            s32 t2 = func_002FE250(k0);
+            s32 t2 = adhoc__readWordAt0x10_002FE250(k0);
             e->fn(h, obj, t2);
-            func_00314B20(&t40, h);
+            hString__allocateHandle(&t40, h);
             func_002EEEB0(p_s4, self, &t40);
-            func_00309378(p_s4, 2);
-            func_00312318(&t40, 2);
+            RefHandle__destroy_00309378(p_s4, 2);
+            hStringHandle__destroy(&t40, 2);
             str_release(h);
         }
         {
@@ -95,12 +95,12 @@ extern "C" void MNetConf__GetDevListEntry(s32 *arg0, void *arg1, s32 arg2, void 
             VEntry *e = (VEntry *)(((Obj *)obj)->vt + 0x2D8);
             s32 k0 = p_s7[0];
             obj = obj + e->delta;
-            s32 t2 = func_002FE250(k0);
+            s32 t2 = adhoc__readWordAt0x10_002FE250(k0);
             e->fn(h, obj, t2);
-            func_00314B20(&t60, h);
+            hString__allocateHandle(&t60, h);
             func_002EEEB0(p_s4, self, &t60);
-            func_00309378(p_s4, 2);
-            func_00312318(&t60, 2);
+            RefHandle__destroy_00309378(p_s4, 2);
+            hStringHandle__destroy(&t60, 2);
             str_release(h);
         }
 
@@ -115,8 +115,8 @@ extern "C" void MNetConf__GetDevListEntry(s32 *arg0, void *arg1, s32 arg2, void 
             }
             *arg0 = newVal;
         }
-        func_002ED5C0(p_s6, 2);
+        hArrayHandle__destroy(p_s6, 2);
         HInt__dtor(p_s7, 2);
-        func_00221AD0(b0, 2);
+        mNetConfHandle__destroy(b0, 2);
     }
 }

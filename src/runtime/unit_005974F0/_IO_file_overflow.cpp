@@ -7,12 +7,12 @@ struct F {
 extern "C" {
 void _IO_doallocbuf(F *);
 int _IO_do_write(F *, char *, int) throw();
-int *func_005A3130(void);
+int *runtime__readWordFromimpure_ptr(void);
 }
 int _IO_file_overflow(F *f, int ch) {
     if (f->flags & 8) {
         f->flags |= 0x20;
-        *func_005A3130() = 9;
+        *runtime__readWordFromimpure_ptr() = 9;
         return -1;
     }
     if ((f->flags & 0x800) == 0) {

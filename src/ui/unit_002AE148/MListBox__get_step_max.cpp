@@ -22,12 +22,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002AE9C0(void *);
+extern "C" void * mListBox__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002AE968(void *, s32);
+extern "C" void mListBoxHandle__destroy(void *, s32);
 
 struct func_002B0550_v_s0 {
     char pad0[0xF0];
@@ -43,7 +43,7 @@ extern "C" void MListBox__get_step_max(s32 *arg0, void *arg1, s32 arg2, char **a
     s32 v_s0;
     s32 t1;
     if (arg2 == 0) {
-        func_002AE9C0(buf0);
+        mListBox__initHandleFromCast(buf0);
         p_s2 = buf1;
         adhoc__boxInt(p_s2, *(s32 *)((char *)buf0[0] + 0xf0));
         if (arg0 != p_s2) {
@@ -58,14 +58,14 @@ extern "C" void MListBox__get_step_max(s32 *arg0, void *arg1, s32 arg2, char **a
             *arg0 = newVal;
         }
         HInt__dtor(p_s2, 0x2);
-        func_002AE968(buf0, 0x2);
+        mListBoxHandle__destroy(buf0, 0x2);
     } else {
         if (arg2 == 1) {
-            func_002AE9C0(buf0);
+            mListBox__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
             ((struct func_002B0550_v_s0 *)v_s0)->unkF0 = t1;
-            func_002AE968(buf0, 0x2);
+            mListBoxHandle__destroy(buf0, 0x2);
         }
     }
 }

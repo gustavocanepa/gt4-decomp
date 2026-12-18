@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_001AB6B8;
 extern BuiltinSymbol HSymbol__OP_INVERT_001AB6B8;
 extern char D_00618BC0[];
 extern char D_00692D80[];
-extern "C" void func_001AA1E8(void);
-extern "C" void func_001AA210(void);
-extern "C" void func_001AA238(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mSlideShowFace__createScriptClass(void);
+extern "C" void mSlideShowFace__registerScriptClass(void);
+extern "C" void mSlideShowFace__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_001AB6B8__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_001AB6B8__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_001AB6B8, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_001AB6B8, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_001AB6B8, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618BC0, D_00692D80, 0x1f54, func_001AA1E8, func_001AA210, func_001AA238);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618BC0, D_00692D80, 0x1f54, mSlideShowFace__createScriptClass, mSlideShowFace__registerScriptClass, mSlideShowFace__clearScriptClass);
 }

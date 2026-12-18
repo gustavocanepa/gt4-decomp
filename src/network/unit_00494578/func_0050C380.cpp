@@ -20,7 +20,7 @@ extern int D_008A03F8;
 extern int D_008A01D0;
 extern "C" void func_0050AA88(void);
 extern "C" void func_0050A9A0(void *) throw();
-extern "C" void func_0050A9C0(int) throw();
+extern "C" void network__writeWordAtGlobal0x64A33C(int) throw();
 extern "C" void func_0050AAE8(int, void *) throw();
 extern "C" int func_0050B460(int, int, int, void *) throw();
 extern "C" int func_0052EFC0(void *);
@@ -53,11 +53,11 @@ extern "C" int func_0050C380(O *o, int a, int b) {
         }
         func_0050A9A0(l.buf8);
         l.s.m4 = (void *)func_0050AA88;
-        func_0050A9C0(3);
+        network__writeWordAtGlobal0x64A33C(3);
         func_0050AAE8(0x12, o);
         int r = func_0052F010(&l.s, l.buf20);
         if (r != 0) {
-            func_0050A9C0(0);
+            network__writeWordAtGlobal0x64A33C(0);
             return -2;
         }
         return r;

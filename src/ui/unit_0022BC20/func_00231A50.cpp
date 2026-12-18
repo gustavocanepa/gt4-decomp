@@ -13,7 +13,7 @@ struct Clips { char pad[12]; Rect rects[100]; };
 struct Obj { char pad[0x80]; Clips clips; };
 struct VEntry { s16 delta; s16 index; void (*fn)(void *, void *); };
 struct VEntry1 { s16 delta; s16 index; void (*fn)(void *); };
-extern "C" s32 func_002319E0(void *) throw();
+extern "C" s32 ui__readWordAt0x6D0(void *) throw();
 
 static inline float minf(float a, float b) { return b < a ? b : a; }
 static inline float maxf(float a, float b) { return a < b ? b : a; }
@@ -28,7 +28,7 @@ static inline Rect intersect(const Rect &a, const Rect &b) {
 static inline bool nonempty(const Rect &r) { return 0 < r.w && 0 < r.h; }
 
 extern "C" void func_00231A50(char *self, Rect *arg1) {
-    if (func_002319E0(self) != 0) {
+    if (ui__readWordAt0x6D0(self) != 0) {
         s32 n = *(s32 *)(self + 0x6CC) + 1;
         *(s32 *)(self + 0x6CC) = n;
         if (n > 0) {

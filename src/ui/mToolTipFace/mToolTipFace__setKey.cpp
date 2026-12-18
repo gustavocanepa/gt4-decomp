@@ -10,15 +10,15 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *);
 extern "C" void *func_005C2630(Str *,s32,s32,const char *,s32);
 extern "C" void func_005CE388(Str *,s32,s32,Str *,s32,s32);
-extern "C" Alloc *func_005C11A8();
-extern "C" void func_00326798(void *,s32,s32,const char *);
-extern "C" s32 func_0025A7E0(Str *,Obj *);
+extern "C" Alloc *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,s32,s32,const char *);
+extern "C" s32 ui__adjustArg1By0x30ToRefHandle_copyRetained(Str *,Obj *);
 extern "C" char *func_0026A4D0(char *,Str *);
-extern "C" void func_0026A118(Str *,s32);
+extern "C" void mWindowContextHandle__destroy(Str *,s32);
 extern "C" void func_005DB110(const char *,...);
 extern "C" void func_0024A198(Obj *);
 static inline Rep *rep(Str *s) { return (Rep *)s->p-1; }
-static inline void release(Str *s) { Rep *q=rep(s); if(--q->ref==0) { s32 size=q->cap+16; func_00326798(q,size,4,func_005C11A8()->name); } }
+static inline void release(Str *s) { Rep *q=rep(s); if(--q->ref==0) { s32 size=q->cap+16; adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name); } }
 static inline char *grab(Rep *r) { if(r->sel) return func_005C2560(r); char *d=(char *)(r+1); s32 n=r->ref+1; r->ref=n; return d; }
 static inline void construct(Str *s,const char *src) { s->p=grab(&D_00659FA8); func_005C2630(s,0,-1,src,func_0057F260(src)); }
 static inline void assign(Str *dst,Str *src) { if(src!=dst) { release(dst); dst->p=grab(rep(src)); } }
@@ -36,9 +36,9 @@ extern "C" void mToolTipFace__setKey(Obj *o,Str *key) {
             func_005CE388(ps,rep(ps)->len,0,key,0,-1);
             result.p=grab(rep(ps));
             release(ps);
-            func_0025A7E0(ps,o);
+            ui__adjustArg1By0x30ToRefHandle_copyRetained(ps,o);
             char *text=func_0026A4D0(ps->p,&result);
-            func_0026A118(ps,2);
+            mWindowContextHandle__destroy(ps,2);
             if(text) {
                 Str *dst=(Str *)((char *)o+0x104);
                 construct(ps,text);

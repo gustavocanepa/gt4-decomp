@@ -3,14 +3,14 @@ struct W { void *a0; int a4; void *a8; int ac; int *a10; void *a14; void *a18; c
 struct Info { char pad[0x6a]; unsigned short kind; };
 struct Car { char pad[0x50]; Info *info; };
 extern "C" float func_00385478(void *, int);
-extern "C" float *func_00385BA8(void *);
+extern "C" float *race__readWordAt0x0Plus0x34_00385BA8(void *);
 extern "C" float *func_00386468(void *, int);
-extern "C" int func_00386480(void *);
-extern "C" Car *func_0038DC18(void *);
+extern "C" int race__return4_00386480(void *);
+extern "C" Car *race__adjustArg0By0x10ToReadWordAt0x8(void *);
 extern "C" int func_00402270(void *, int) throw();
-extern "C" float func_0040CD10(void *);
+extern "C" float race__readFloatAt0x56C(void *);
 extern "C" void *DRIVERSUPPORT_NAME__GetMotoristDynamicParameter();
-extern "C" float func_0044FAA0(void *);
+extern "C" float engine__readFloatAt0x98(void *);
 struct St { float acc; float *vel; float *pos; };
 static inline float maximum(float a, float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline float minimum(float a, float b) { float r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
@@ -35,17 +35,17 @@ extern "C" float func_00403F90(W *w, int arg) {
     float target = 0.0f;
     float vel = *func_00386468(w->a8, 0);
     St s;
-    init(&s, &vel, func_00385BA8(w->a0), 0.0f);
+    init(&s, &vel, race__readWordAt0x0Plus0x34_00385BA8(w->a0), 0.0f);
     switch (func_00402270(w->a14, *w->a10)) {
     case 3: {
-        target = -func_0040CD10(w->a18)*540.0f/30.0f;
+        target = -race__readFloatAt0x56C(w->a18)*540.0f/30.0f;
         float hi = 0x1.921fb4p+1f; float lo = -0x1.921fb4p+1f;
         target = clamp(target, lo, hi);
         step(&s, target, w->dt);
         break;
     }
     case 4: case 5: {
-        target = -func_0040CD10(w->a18)*135.0f/30.0f;
+        target = -race__readFloatAt0x56C(w->a18)*135.0f/30.0f;
         float hi = 0x1.2d97c6p+1f; float lo = -0x1.2d97c6p+1f;
         target = clamp(target, lo, hi);
         step(&s, target, w->dt);
@@ -53,20 +53,20 @@ extern "C" float func_00403F90(W *w, int arg) {
     }
     default:
         target = func_00385478(w->a18, arg);
-        float hi = func_0044FAA0(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
-        float lo = -func_0044FAA0(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
-        Car *car = func_0038DC18(w->a14);
+        float hi = engine__readFloatAt0x98(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+        float lo = -engine__readFloatAt0x98(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+        Car *car = race__adjustArg0By0x10ToReadWordAt0x8(w->a14);
         if (car && car->info && car->info->kind == 1) {
             hi = minr(0x1.921fb4p+0f, hi);
             lo = maxr(-0x1.921fb4p+0f, lo);
         }
         target = clamp(target, lo, hi);
-        *s.vel = (target - *func_00385BA8(w->a0)) * w->rate;
+        *s.vel = (target - *race__readWordAt0x0Plus0x34_00385BA8(w->a0)) * w->rate;
         *s.pos = target;
         break;
     }
     float sum = 0.0f;
-    for (int i = func_00386480(w->a8)-1; i > 0; --i) {
+    for (int i = race__return4_00386480(w->a8)-1; i > 0; --i) {
         float *p = func_00386468(w->a8, i);
         float v = *func_00386468(w->a8, i-1);
         *p = v;
@@ -76,5 +76,5 @@ extern "C" float func_00403F90(W *w, int arg) {
     float last = *s.vel;
     *out = last;
     sum += last;
-    return sum/(float)func_00386480(w->a8);
+    return sum/(float)race__return4_00386480(w->a8);
 }

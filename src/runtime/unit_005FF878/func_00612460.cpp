@@ -1,9 +1,0 @@
-#include "types.h"
-struct func_00612460_a0 {
-    char pad0[0x58];
-    s32 unk58;
-};
-
-extern "C" s32 func_00612460(struct func_00612460_a0 *a0) {
-    return a0->unk58;
-}

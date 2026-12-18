@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_002A9668(void *);
+extern "C" void * mKeyEvent__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002A9610(void *, s32);
+extern "C" void mKeyEventHandle__destroy(void *, s32);
 
 extern "C" void MKeyEvent__get_port(s32 *arg0) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void MKeyEvent__get_port(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_002A9668(p_s2);
+    mKeyEvent__initHandleFromCast(p_s2);
     adhoc__boxInt(buf0, (*(s32 *)((char *)*p_s2 + 0x24) & 0xf));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -44,5 +44,5 @@ extern "C" void MKeyEvent__get_port(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_002A9610(p_s2, 0x2);
+    mKeyEventHandle__destroy(p_s2, 0x2);
 }

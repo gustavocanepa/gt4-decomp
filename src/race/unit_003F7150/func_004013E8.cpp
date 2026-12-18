@@ -68,7 +68,7 @@ struct Pair { float a, b; };
 extern "C" {
 float func_0035A540(Car *, int);
 int func_0035A478(Car *, int);
-float func_003446A0(Car *);
+float race__readFloatAt0x590(Car *);
 float func_00401048(Car *) throw();
 float func_00344798(Car *, float);
 float func_003447F8(Car *, float);
@@ -77,47 +77,47 @@ float func_00344888(Car *, float);
 Car *func_0034C190(void *, int);
 void func_00406E98(void **, Car *, float);
 void func_00407208(void *, void *);
-void func_0040CD18(void **, void *);
-float func_0040CD20(void **);
-float func_0040CD30(void **);
-float func_0040CD50(void **);
-float func_0040CD60(void **);
-float func_0040CD70(void **);
-float func_0040CD80(void **);
-float func_0040CD90(void **);
-float func_0040CDA0(void **);
-float func_0040CDB0(void **);
-float func_0040CDC0(void **);
-float func_0040CDD0(void **);
-float func_0040CDE0(void **);
-float func_0040CDF0(void **);
-float func_0040CE00(void **);
-float func_0040CE70(void **);
-float func_0040CE80(void **);
-float func_0040CE90(void **);
-float func_0040CEA0(void **);
-float func_0040CEB0(void **);
+void race__writeWordAt0x0_0040CD18(void **, void *);
+float race__readFloatAt0x0Via0x0_0040CD20(void **);
+float race__readFloatAt0x4Via0x0_0040CD30(void **);
+float race__readFloatAt0xCVia0x0_0040CD50(void **);
+float race__readFloatAt0x10Via0x0_0040CD60(void **);
+float race__readFloatAt0x14Via0x0_0040CD70(void **);
+float race__readFloatAt0x18Via0x0_0040CD80(void **);
+float race__readFloatAt0x1CVia0x0(void **);
+float race__readFloatAt0x20Via0x0_0040CDA0(void **);
+float race__readFloatAt0x24Via0x0_0040CDB0(void **);
+float race__readFloatAt0x28Via0x0_0040CDC0(void **);
+float race__readFloatAt0x2CVia0x0_0040CDD0(void **);
+float race__readFloatAt0x30Via0x0_0040CDE0(void **);
+float race__readFloatAt0x34Via0x0_0040CDF0(void **);
+float race__readFloatAt0x38Via0x0_0040CE00(void **);
+float race__readFloatAt0x54Via0x0(void **);
+float race__readFloatAt0x58Via0x0_0040CE80(void **);
+float race__readFloatAt0x5CVia0x0_0040CE90(void **);
+float race__readFloatAt0x60Via0x0_0040CEA0(void **);
+float race__readFloatAt0x64Via0x0_0040CEB0(void **);
 float func_0040D068(void **, Car *);
-void func_0040CEC0(void **, float);
-void func_0040CED0(void **, float);
-void func_0040CEE0(void **, float);
-void func_0040CEF0(void **, float);
-void func_0040CF00(void **, float);
-void func_0040CF10(void **, float);
-void func_0040CF20(void **, float);
-void func_0040CF30(void **, float);
-void func_0040CF40(void **, float);
-void func_0040CF50(void **, float);
-void func_0040CF60(void **, float);
-void func_0040CF70(void **, float);
-void func_0040CF80(void **, float);
-void func_0040CF90(void **, float);
-void func_0040CFA0(void **, float);
-void func_0040D018(void **, float);
-void func_0040D028(void **, float);
-void func_0040D038(void **, float);
-void func_0040D048(void **, float);
-void func_0040D058(void **, float);
+void race__writeFloatAt0x0Via0x0(void **, float);
+void race__writeFloatAt0x4Via0x0(void **, float);
+void race__writeFloatAt0x8Via0x0(void **, float);
+void race__writeFloatAt0xCVia0x0(void **, float);
+void race__writeFloatAt0x10Via0x0(void **, float);
+void race__writeFloatAt0x14Via0x0(void **, float);
+void race__writeFloatAt0x18Via0x0(void **, float);
+void race__writeFloatAt0x1CVia0x0(void **, float);
+void race__writeFloatAt0x20Via0x0(void **, float);
+void race__writeFloatAt0x24Via0x0(void **, float);
+void race__writeFloatAt0x28Via0x0(void **, float);
+void race__writeFloatAt0x2CVia0x0(void **, float);
+void race__writeFloatAt0x30Via0x0(void **, float);
+void race__writeFloatAt0x34Via0x0(void **, float);
+void race__writeFloatAt0x38Via0x0(void **, float);
+void race__writeFloatAt0x54Via0x0(void **, float);
+void race__writeFloatAt0x58Via0x0(void **, float);
+void race__writeFloatAt0x5CVia0x0(void **, float);
+void race__writeFloatAt0x60Via0x0(void **, float);
+void race__writeFloatAt0x64Via0x0(void **, float);
 }
 
 static inline float absf(float x) { float r; __asm__("abs.s %0, %1" : "=f"(r) : "f"(x)); return r; }
@@ -147,7 +147,7 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
     Spring st;
     void *src = self->params;
     void *dst = self->prev;
-    func_0040CD18(&handle, src);
+    race__writeWordAt0x0_0040CD18(&handle, src);
     func_00407208(dst, src);
     init(&coeff, 1.0f, 0.75f, 20.0f, 1.0f);
     float speed = car->speed * 60.0f * 60.0f * 0x1.0624dcp-10f;
@@ -155,7 +155,7 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
     float dt = car->dt;
     float a = func_0035A540(car, 2);
     float b = func_0035A540(car, 3);
-    float c = func_003446A0(car);
+    float c = race__readFloatAt0x590(car);
     float d = func_00401048(car);
     st.v = 0.75f;
     st.x = 1.0f;
@@ -164,8 +164,8 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
     volatile float *px = &st.x;
     float f = clamp(pv, &st.x, eval(&coeff, speed)) * d;
 
-    st.x = func_0040CD20(&handle);
-    st.v = func_0040CD30(&handle);
+    st.x = race__readFloatAt0x0Via0x0_0040CD20(&handle);
+    st.v = race__readFloatAt0x4Via0x0_0040CD30(&handle);
     spring(pv, px, st.x, st.v, f * 0x1.999998p-3f, 0x1.7bfffep+8f, 40.0f, dt);
     {
         float v = mx(*pv, -1.0f);
@@ -175,12 +175,12 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = mn(t, 0x1.999998p-3f);
         st.x = x;
     }
-    func_0040CEE0(&handle, f);
-    func_0040CEC0(&handle, st.x);
-    func_0040CED0(&handle, st.v);
+    race__writeFloatAt0x8Via0x0(&handle, f);
+    race__writeFloatAt0x0Via0x0(&handle, st.x);
+    race__writeFloatAt0x4Via0x0(&handle, st.v);
 
-    st.x = func_0040CDF0(&handle);
-    st.v = func_0040CE00(&handle);
+    st.x = race__readFloatAt0x34Via0x0_0040CDF0(&handle);
+    st.v = race__readFloatAt0x38Via0x0_0040CE00(&handle);
     spring(pv, px, st.x, st.v, f * 0.5f, 0x1.28dffep+11f, 100.0f, dt);
     {
         float v = mx(*pv, -1.0f);
@@ -190,21 +190,21 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = mn(t, 0.5f);
         st.x = x;
     }
-    func_0040CF90(&handle, st.x);
-    func_0040CFA0(&handle, st.v);
+    race__writeFloatAt0x34Via0x0(&handle, st.x);
+    race__writeFloatAt0x38Via0x0(&handle, st.v);
 
-    st.x = func_0040CD50(&handle);
+    st.x = race__readFloatAt0xCVia0x0_0040CD50(&handle);
     if (b < st.x) {
         x = st.x + dt * -2.0f;
         float level = clampv(x, 0.0f, 1.0f);
         st.x = x;
-        func_0040CEF0(&handle, level);
+        race__writeFloatAt0xCVia0x0(&handle, level);
     } else {
-        func_0040CEF0(&handle, b);
+        race__writeFloatAt0xCVia0x0(&handle, b);
     }
 
-    st.x = func_0040CD60(&handle);
-    st.v = func_0040CD70(&handle);
+    st.x = race__readFloatAt0x10Via0x0_0040CD60(&handle);
+    st.v = race__readFloatAt0x14Via0x0_0040CD70(&handle);
     spring(pv, px, st.x, st.v, c, 0x1.0dffe4p+2f, 7.5f, dt);
     {
         float v = mx(*pv, -2.0f);
@@ -214,22 +214,22 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = mn(t, 1.0f);
         st.x = x;
     }
-    func_0040CF00(&handle, st.x);
-    func_0040CF10(&handle, st.v);
+    race__writeFloatAt0x10Via0x0(&handle, st.x);
+    race__writeFloatAt0x14Via0x0(&handle, st.v);
 
-    st.x = func_0040CDA0(&handle);
+    st.x = race__readFloatAt0x20Via0x0_0040CDA0(&handle);
     if (a < st.x) {
         x = st.x + dt * -2.0f;
         float level = clampv(x, 0.0f, 1.0f);
         st.x = x;
-        func_0040CF40(&handle, level);
+        race__writeFloatAt0x20Via0x0(&handle, level);
     } else {
-        func_0040CF40(&handle, a);
+        race__writeFloatAt0x20Via0x0(&handle, a);
     }
 
     {
-        float p = func_0040CD80(&handle);
-        float v = func_0040CD90(&handle);
+        float p = race__readFloatAt0x18Via0x0_0040CD80(&handle);
+        float v = race__readFloatAt0x1CVia0x0(&handle);
         int gear = func_0035A478(car, 0);
         if (gear == 1 || gear == -1)
             v = 8.0f;
@@ -241,20 +241,20 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
             v = 0.0f;
             p = v;
         }
-        func_0040CF20(&handle, p);
-        func_0040CF30(&handle, v);
+        race__writeFloatAt0x18Via0x0(&handle, p);
+        race__writeFloatAt0x1CVia0x0(&handle, v);
     }
 
-    st.x = func_0040CDB0(&handle);
+    st.x = race__readFloatAt0x24Via0x0_0040CDB0(&handle);
     {
         float rate = absf(speed) < 1.0f ? 3.0f : -3.0f;
         x = st.x + rate * dt;
         float level = clampv(x, 0.0f, 1.0f);
         st.x = x;
-        func_0040CF50(&handle, level);
+        race__writeFloatAt0x24Via0x0(&handle, level);
     }
 
-    st.x = func_0040CDC0(&handle);
+    st.x = race__readFloatAt0x28Via0x0_0040CDC0(&handle);
     {
         float rate;
         if (0x1.0c152p-2f < absf(func_00344888(car, 0.0f)) && speed < 180.0f)
@@ -264,12 +264,12 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = st.x + rate * dt;
         float level = clampv(x, 0.0f, 1.0f);
         st.x = x;
-        func_0040CF60(&handle, level);
+        race__writeFloatAt0x28Via0x0(&handle, level);
     }
 
-    st.x = func_0040CDD0(&handle);
-    st.v = func_0040CDE0(&handle);
-    spring(pv, px, st.x, st.v, func_0040CDC0(&handle), 0x1.2ffffcp+10f, 80.0f, dt);
+    st.x = race__readFloatAt0x2CVia0x0_0040CDD0(&handle);
+    st.v = race__readFloatAt0x30Via0x0_0040CDE0(&handle);
+    spring(pv, px, st.x, st.v, race__readFloatAt0x28Via0x0_0040CDC0(&handle), 0x1.2ffffcp+10f, 80.0f, dt);
     {
         float v = mx(*pv, -1.0f);
         v = mn0(v, 1.0f);
@@ -278,11 +278,11 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = mn(t, 1.0f);
         st.x = x;
     }
-    func_0040CF70(&handle, st.x);
-    func_0040CF80(&handle, st.v);
+    race__writeFloatAt0x2CVia0x0(&handle, st.x);
+    race__writeFloatAt0x30Via0x0(&handle, st.v);
 
-    st.x = func_0040CE70(&handle);
-    st.v = func_0040CE80(&handle);
+    st.x = race__readFloatAt0x54Via0x0(&handle);
+    st.v = race__readFloatAt0x58Via0x0_0040CE80(&handle);
     spring(pv, px, st.x, st.v, absf(func_0040D068(&handle, car)), 0x1.7bfffep+3f, 10.0f, dt);
     {
         float v = mx(*pv, -1.0f);
@@ -292,16 +292,16 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         x = mn(t, 1.0f);
         st.x = x;
     }
-    func_0040D018(&handle, x);
-    func_0040D028(&handle, st.v);
+    race__writeFloatAt0x54Via0x0(&handle, x);
+    race__writeFloatAt0x58Via0x0(&handle, st.v);
 
     func_00406E98(&handle, car, dt);
     Race *race = (Race *)car->race;
-    st.x = func_0040CE90(&handle);
-    float sway = func_0040CEA0(&handle);
-    float swayVel = func_0040CEB0(&handle);
-    float p34 = func_0040CDF0(&handle);
-    float p38 = func_0040CE00(&handle);
+    st.x = race__readFloatAt0x5CVia0x0_0040CE90(&handle);
+    float sway = race__readFloatAt0x60Via0x0_0040CEA0(&handle);
+    float swayVel = race__readFloatAt0x64Via0x0_0040CEB0(&handle);
+    float p34 = race__readFloatAt0x34Via0x0_0040CDF0(&handle);
+    float p38 = race__readFloatAt0x38Via0x0_0040CE00(&handle);
     if (swayVel == 0.0f && 40.0f < speed && race != 0) {
         Vec mine;
         float *pm = &mine.x;
@@ -402,7 +402,7 @@ extern "C" void func_004013E8(Ctrl *self, Car *car) {
         sway = swayVel;
     }
     sway += swayVel * dt;
-    func_0040D038(&handle, x);
-    func_0040D048(&handle, sway);
-    func_0040D058(&handle, swayVel);
+    race__writeFloatAt0x5CVia0x0(&handle, x);
+    race__writeFloatAt0x60Via0x0(&handle, sway);
+    race__writeFloatAt0x64Via0x0(&handle, swayVel);
 }

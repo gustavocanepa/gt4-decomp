@@ -30,13 +30,13 @@ extern Net D_00645570;
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
 extern "C" void HInt__dtor(Handle *, int);
-extern "C" void func_00314B20(Handle *, String *);
-extern "C" void func_00312318(Handle *, int);
+extern "C" void hString__allocateHandle(Handle *, String *);
+extern "C" void hStringHandle__destroy(Handle *, int);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -63,7 +63,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -72,15 +72,15 @@ static inline void release(String *s) {
 
 static inline void *get(Handle *h) { return h->p; }
 static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
-    func_00314B20(v, s);
+    hString__allocateHandle(v, s);
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
-    func_00312318(v, 2);
+    RefHandle__destroy_00309378(tmp, 2);
+    hStringHandle__destroy(v, 2);
     release(s);
 }
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
+    RefHandle__destroy_00309378(tmp, 2);
     HInt__dtor(v, 2);
 }
 
@@ -105,7 +105,7 @@ extern "C" Handle *func_001F13C0(Handle *ret) {
     if (r->selfish) d = func_005C2560(r); else ++r->ref;
     ps->dat = d;
     func_005C2630(ps, 0, (u32)-1, p, func_0057F260(p));
-    func_00314B20(ret, ps);
+    hString__allocateHandle(ret, ps);
     release(ps);
     return ret;
 }

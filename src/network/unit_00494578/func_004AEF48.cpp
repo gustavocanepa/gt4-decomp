@@ -12,8 +12,8 @@ struct VEntryF_004AEF48 {
     f32 (*fn)(char *);
 };
 
-extern "C" void func_00576788(char *a0);
-extern "C" void func_005767C0(char *a0);
+extern "C" void acquireLock(char *a0);
+extern "C" void releaseLock(char *a0);
 
 extern "C" f32 func_004AEF48(char *arg0) {
     s32 cnt;
@@ -21,7 +21,7 @@ extern "C" f32 func_004AEF48(char *arg0) {
     f32 acc;
 
     cnt = 0;
-    func_00576788(arg0);
+    acquireLock(arg0);
     node = *(Node_004AEF48 **)(arg0 + 0xAC);
     acc = 0.0f;
     while (node != 0) {
@@ -36,6 +36,6 @@ extern "C" f32 func_004AEF48(char *arg0) {
     if (cnt != 0) {
         acc = acc / (f32)cnt;
     }
-    func_005767C0(arg0);
+    releaseLock(arg0);
     return acc;
 }

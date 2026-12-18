@@ -34,11 +34,11 @@ struct B {
 
 extern char D_006980F0[];
 
-extern "C" void func_00221AD0(void *arg0, int arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" Str *func_00314920(s32 arg0);
+extern "C" void mNetConfHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Str *adhoc__add0x10ToInput_00314920(s32 arg0);
 
 extern "C" void MNetConf__set_ip(void *arg0, void *arg1, s32 count, void *name) {
     if (count > 0) {
@@ -46,14 +46,14 @@ extern "C" void MNetConf__set_ip(void *arg0, void *arg1, s32 count, void *name) 
         B b;
         A *pa = &a;
         B *pb;
-        func_00221B28(pa, arg1);
+        mNetConf__initHandleFromCast(pa, arg1);
         pb = &b;
-        func_00312370(pb, name);
+        hString__initHandleFromCast(pb, name);
         s32 h = pb->v[0];
         VObj *o = pa->p;
         VEntry *e = (VEntry *)(o->vtbl + 0x208);
         char *self = (char *)o + e->delta;
-        Str *s = func_00314920(h);
+        Str *s = adhoc__add0x10ToInput_00314920(h);
         const char *v = D_006980F0;
         s32 len = ((Rep *)s->p)[-1].len;
         if (len != 0) {
@@ -61,7 +61,7 @@ extern "C" void MNetConf__set_ip(void *arg0, void *arg1, s32 count, void *name) 
             v = s->p;
         }
         e->fn(self, v);
-        func_00312318(pb, 2);
-        func_00221AD0(pa, 2);
+        hStringHandle__destroy(pb, 2);
+        mNetConfHandle__destroy(pa, 2);
     }
 }

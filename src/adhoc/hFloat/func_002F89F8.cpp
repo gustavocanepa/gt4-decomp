@@ -8,7 +8,7 @@ static inline s32 vcall_58(char *o) {
 }
 
 extern "C" void func_002FE2E0(void *arg0);
-extern "C" s32 func_002FC910(void *arg0, void *arg1);
+extern "C" s32 hInt__tryAssignHandle(void *arg0, void *arg1);
 extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
 extern "C" void HFloat__dtor(void *arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
@@ -23,7 +23,7 @@ extern "C" void func_002F89F8(s32 *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 newVal;
     s32 oldVal;
     func_002FE2E0(buf0);
-    if (func_002FC910(buf0, arg3) != 0) {
+    if (hInt__tryAssignHandle(buf0, arg3) != 0) {
         t1 = (f32)vcall_58((char *)buf0[0]);
         p_s1 = buf1;
         adhoc__boxFloat(p_s1, t1);

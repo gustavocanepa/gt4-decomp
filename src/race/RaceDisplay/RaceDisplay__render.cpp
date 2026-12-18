@@ -42,12 +42,12 @@ extern "C" void func_003AECE0(void);
 extern "C" void RaceEntryCar__update(int n);
 extern "C" void func_004A74B4(void *p);
 extern "C" void func_004A7454(void);
-extern "C" void func_0044E390(void *p, float x, float y);
+extern "C" void engine__writeFloatPairAt0x1CAnd0x18_0044E390(void *p, float x, float y);
 extern "C" void func_0044DBC0(void *p, float x, float y);
 extern "C" void func_0044E3B0(void *p, int x, int y);
 extern "C" void func_0044D988(void *p);
-extern "C" void func_00576788(void *mutex);
-extern "C" void func_005767C0(void *mutex);
+extern "C" void acquireLock(void *mutex);
+extern "C" void releaseLock(void *mutex);
 extern "C" void func_0039F718(func_0039F498_Obj *self, void *buf);
 extern "C" void func_0039F878(func_0039F498_Obj *self, void *buf);
 extern "C" void func_0039FA10(func_0039F498_Obj *self, void *buf);
@@ -71,7 +71,7 @@ extern "C" void RaceDisplay__render(func_0039F498_Obj *self, void *buf) {
     func_004A7454();
     float scale = 0.75f;
     if (D_006184F0 == 0) scale = 1.0f;
-    func_0044E390(D_00623838, scale, 1.0f);
+    engine__writeFloatPairAt0x1CAnd0x18_0044E390(D_00623838, scale, 1.0f);
     func_0044DBC0(D_00623838, 1.0f, 1.0f);
     func_0044E3B0(D_00623838, self->originX, self->originY);
     float alpha = self->alpha;
@@ -80,7 +80,7 @@ extern "C" void RaceDisplay__render(func_0039F498_Obj *self, void *buf) {
     self->alpha130C = alpha;
     self->alpha1690 = alpha;
     self->alpha3EF8 = alpha;
-    func_00576788(&self->mutex);
+    acquireLock(&self->mutex);
     switch (self->layout) {
     case 0:
         func_0039F718(self, buf);
@@ -96,7 +96,7 @@ extern "C" void RaceDisplay__render(func_0039F498_Obj *self, void *buf) {
         func_0039FAD0(self, buf);
         break;
     }
-    func_005767C0(&self->mutex);
-    func_0044E390(D_00623838, 1.0f, 1.0f);
+    releaseLock(&self->mutex);
+    engine__writeFloatPairAt0x1CAnd0x18_0044E390(D_00623838, 1.0f, 1.0f);
     func_0044D988(D_00623838);
 }

@@ -1,10 +1,10 @@
-extern "C" void *func_0043A3F8(void *self);
+extern "C" void *race__storeAddress0x687E10At0x0(void *self);
 extern "C" void func_00444190(void *self);
 extern "C" void *func_00343490(void *self);
 extern "C" char D_00688280[];
 
 extern "C" void *func_0043DC20(void *arg0) {
-    func_0043A3F8(arg0);
+    race__storeAddress0x687E10At0x0(arg0);
     *(void **)arg0 = D_00688280;
 
     char *p = (char *)arg0 + 8;

@@ -47,20 +47,20 @@ extern "C" void func_001564D8(Obj *, void *);
 extern "C" void func_00450C48(void *);
 extern "C" s32 func_00450C88(void *);
 extern "C" void func_00450CB8(void *, void *);
-extern "C" void func_00453480(void *, void *);
+extern "C" void engine__writeWordAt0x5B8(void *, void *);
 extern "C" void func_00454410(void *);
 extern "C" void func_00459780(Local *, void *);
 extern "C" void func_004AFD50(void *);
 extern "C" void free(void *) throw();
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005ADF20(s32);
 
 extern "C" void func_00155B50(Obj *self, Arg1 *arg1) {
     char *s4 = self->fEC;
     char *s2 = self->f2A4;
     void *old;
-    func_00576788(s4);
+    acquireLock(s4);
     self->f150 = 0;
     old = 0;
     P4C *p = arg1->f4C;
@@ -72,7 +72,7 @@ extern "C" void func_00155B50(Obj *self, Arg1 *arg1) {
         old = self->f8A0;
         self->f8A0 = s0;
         func_00450C88(s2);
-        func_00453480(s2, self->f8A0);
+        engine__writeWordAt0x5B8(s2, self->f8A0);
         func_00450C48(s2);
         func_005ADF20(0);
         self->f188 = 1;
@@ -87,7 +87,7 @@ extern "C" void func_00155B50(Obj *self, Arg1 *arg1) {
     } else {
         func_004AFD50(p);
     }
-    func_005767C0(s4);
+    releaseLock(s4);
     if (old != 0) {
         if (self->f160 == 0) {
             func_00154C18(self->f1B4);

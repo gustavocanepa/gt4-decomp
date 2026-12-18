@@ -1,8 +1,8 @@
-extern "C" void func_002CE540(void *);
-extern "C" void func_002CE4E8(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mScriptWatcher__initHandleFromCast(void *);
+extern "C" void mScriptWatcherHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x24];
@@ -25,11 +25,11 @@ extern "C" void MScriptWatcher__set_count(void *arg0, void *arg1, int count, voi
     if (count > 0) {
         A a;
         B b;
-        func_002CE540(&a);
-        func_002FC8C8(&b, name);
+        mScriptWatcher__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
         Target *t = a.p;
-        t->value = func_002FE250(get(&b));
+        t->value = adhoc__readWordAt0x10_002FE250(get(&b));
         HInt__dtor(&b, 2);
-        func_002CE4E8(&a, 2);
+        mScriptWatcherHandle__destroy(&a, 2);
     }
 }

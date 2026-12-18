@@ -40,9 +40,9 @@ extern char hObject__tf[];
 
 extern "C" void mBox__deepCopy(void *a, void *b);
 extern "C" Obj *__dynamic_cast_2(s32 a0, void *a1, s32 a2, void *a3, void *a4, void *a5);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" void mRootWindow__deepCopy(Obj *arg0, hObject *arg1) {
     Obj *o = 0;
@@ -65,7 +65,7 @@ extern "C" void mRootWindow__deepCopy(Obj *arg0, hObject *arg1) {
             Rep *q = (Rep *)(*p4 - 0x10);
             if (--q->ref == 0) {
                 s32 size = q->cap + 0x10;
-                func_00326798(q, size, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
             }
             char *src = *p5;
             Rep *r = (Rep *)(src - 0x10);
@@ -85,7 +85,7 @@ extern "C" void mRootWindow__deepCopy(Obj *arg0, hObject *arg1) {
             Rep *q = (Rep *)(*e4 - 0x10);
             if (--q->ref == 0) {
                 s32 size = q->cap + 0x10;
-                func_00326798(q, size, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
             }
             char *src = *e5;
             Rep *r = (Rep *)(src - 0x10);

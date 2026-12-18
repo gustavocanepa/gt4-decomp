@@ -88,16 +88,16 @@ extern "C" void func_00117668(Run *);
 extern "C" void func_00117718(Hud *, Run *);
 extern "C" void func_00117898(Run *, u32 *);
 extern "C" void func_001179F8(Run *, u32 *);
-extern "C" void func_001242B8(Hud *);
+extern "C" void gamedata__writeWordAtGlobal0x6187A8(Hud *);
 extern "C" void func_00127E60(Hud *);
-extern "C" void func_00127F70(Hud *, int);
+extern "C" void gamedata__destroyAndDeleteIfOwned(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" void func_001D3AD0(Rec *);
-extern "C" u32 func_0035E3F0(void *);
+extern "C" u32 race__readWordAt0x71C(void *);
 extern "C" void func_00387EF0(Run *, int, int);
 extern "C" void RaceEntryBase__sortByRank(P60 *);
 extern "C" Course *func_003B7850(Info *);
-extern "C" void RaceFreeRunInformation__structor_0(Info *);
+extern "C" void RaceFreeRunInformation__construct(Info *);
 extern "C" void RaceFreeRunInformation__dtor(Info *, s32);
 extern "C" void RaceFreeRun__structor_0(Run *, s32);
 extern "C" void func_003BFFE8(Course *);
@@ -105,7 +105,7 @@ extern "C" void func_003C0008(Course *);
 extern "C" void func_003C08C0(Course *, int, int);
 extern "C" void func_003C0B30(Course *);
 extern "C" void func_0042FC98(char *, const char *);
-extern "C" s64 func_004454C0(char *);
+extern "C" s64 race__readDoublewordAt0x0(char *);
 extern "C" s64 SPEC_DATABASE__RaceSpec__getCourseCode(void *);
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
@@ -123,7 +123,7 @@ struct Guard {
 
 struct InfoObj {
     Info i;
-    InfoObj() { RaceFreeRunInformation__structor_0(&i); }
+    InfoObj() { RaceFreeRunInformation__construct(&i); }
     ~InfoObj() { RaceFreeRunInformation__dtor(&i, 2); }
 };
 
@@ -142,7 +142,7 @@ extern "C" void func_00116E20(void) {
     func_001175B0(&info.i);
     Hud *hud = (Hud *)exception__structor_0(0x4F8);
     func_00127E60(hud);
-    func_001242B8(hud);
+    gamedata__writeWordAtGlobal0x6187A8(hud);
     Hud *mode = hud;
     Course *course = func_003B7850(&info.i);
     CAR(course)->f345C = D_00622F4C->f3D0;
@@ -157,7 +157,7 @@ extern "C" void func_00116E20(void) {
     run->fF050 = 1;
     func_00117718(hud, run);
     char *view = D_00622F4C->f4;
-    carCode = func_004454C0((char *)CAR(course) + 0x20);
+    carCode = race__readDoublewordAt0x0((char *)CAR(course) + 0x20);
     courseCode = SPEC_DATABASE__RaceSpec__getCourseCode(course->p70);
     f32 dt = func_00110A80(D_00622F4C->f13938);
     Flags fl;
@@ -187,7 +187,7 @@ extern "C" void func_00116E20(void) {
                 func_003C0B30(course);
                 hud->f474 = 1;
                 hud->f4B0 = 1;
-                u32 t = func_0035E3F0(CAR(course)->f18);
+                u32 t = race__readWordAt0x71C(CAR(course)->f18);
                 if (t < best) {
                     best = t;
                     func_00117898(run, &best);
@@ -308,9 +308,9 @@ extern "C" void func_00116E20(void) {
     if (run) {
         VCALLI(run, 8, 3)
     }
-    func_001242B8(0);
+    gamedata__writeWordAtGlobal0x6187A8(0);
     if (hud) {
-        func_00127F70(hud, 3);
+        gamedata__destroyAndDeleteIfOwned(hud, 3);
     }
     func_0044CB10();
     {

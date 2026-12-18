@@ -7,7 +7,7 @@ extern WorkBuffer D_00874340[7];
 
 extern "C" void func_0054FB38(int xbits, int ybits);
 extern "C" int func_0054FE50(void);
-extern "C" int func_0054FE68(void);
+extern "C" int libstream__readWordFromGlobal0x86F7D8_0054FE68(void);
 extern "C" int func_00562778(int size);
 
 /* Size the decoder's seven work buffers for a width x height picture and allocate them.
@@ -20,7 +20,7 @@ extern "C" void func_005632B8(int width, int height) {
     macroblockBytes = ((width + 15) / 16) * ((height + 15) / 16) * 384;
     D_00874340[0].size = 0xA000;
     D_00874340[1].size = func_0054FE50();
-    D_00874340[2].size = func_0054FE68();
+    D_00874340[2].size = libstream__readWordFromGlobal0x86F7D8_0054FE68();
     D_00874340[3].size = macroblockBytes;
     D_00874340[4].size = macroblockBytes;
     D_00874340[5].size = macroblockBytes;

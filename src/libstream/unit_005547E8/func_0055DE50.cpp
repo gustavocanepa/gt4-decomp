@@ -23,7 +23,7 @@ struct Manager {
 extern "C" {
 int func_005681E8(void *);
 void func_00568230(void *);
-void func_0055CE78(void *);
+void libstream__clearWordTripleAt0x8_0x0_0x4(void *);
 int func_0055D528(void *);
 void func_0055D6F0(void *, int);
 int func_0055E948(void *);
@@ -39,7 +39,7 @@ int func_0055DE50(Manager *m)
     }
     p = (char *)m + 0x4C;
     for (int b = 6; b != -1; b--) {
-        func_0055CE78(p);
+        libstream__clearWordTripleAt0x8_0x0_0x4(p);
         p += 0xC;
     }
     m->head = 0;

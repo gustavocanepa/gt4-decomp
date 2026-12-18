@@ -5,8 +5,8 @@
 void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
-s32 func_00593020(s32);                         /* extern */
-s32 func_00593370(void **);                     /* extern */
+s32 libio__ostream__flush(s32);                         /* extern */
+s32 libio__ostream__do_osfx(void **);                     /* extern */
 s32 _IO_putc(s8, s32);                         /* extern */
 
 struct func_00592370_temp_v1 {
@@ -26,7 +26,7 @@ void **func_00592370(void **arg0, s8 arg1) {
     if (temp_v1->unk1A == 0) {
         temp_v0 = temp_v1->unk4;
         if (temp_v0 != 0) {
-            func_00593020(temp_v0);
+            libio__ostream__flush(temp_v0);
         }
         var_a0 = 1;
     }
@@ -36,7 +36,7 @@ void **func_00592370(void **arg0, s8 arg1) {
             temp_v1->unk1A = (u8) (temp_v1->unk1A | 4);
         }
         if (M2C_FIELD(*arg0, s64 *, 0x10) & 0x6000) {
-            func_00593370(arg0);
+            libio__ostream__do_osfx(arg0);
         }
     }
     return arg0;

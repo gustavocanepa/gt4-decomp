@@ -6,21 +6,21 @@ extern Rep D_00659FA8;
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(s32);
 extern "C" void func_005C2630(void *, s32, s32, s32, s32);
-extern "C" S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void func_00576100(void *);
 extern "C" void func_00576140(void *);
-extern "C" void func_002EFBF0(void *);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
 extern "C" void func_0023A538(void *, s32, s32, void *, void *);
-extern "C" void func_002319A0(s32, void *);
-extern "C" void func_00239F08(void *, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void ui__forwardWordAt0x10_002319A0(s32, void *);
+extern "C" void mScriptEventHandle__destroy(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -45,11 +45,11 @@ extern "C" void func_00122B78(char *arg0, s32 arg1) {
         }
         ps->p = d;
         func_005C2630(ps, 0, -1, arg1, func_0057F260(arg1));
-        func_002EFBF0(sp40);
+        hArray__allocateHandle_002EFBF0(sp40);
         func_0023A538(sp0, a, b, ps, sp40);
-        func_002319A0(a, sp0);
-        func_00239F08(sp0, 2);
-        func_002ED5C0(sp40, 2);
+        ui__forwardWordAt0x10_002319A0(a, sp0);
+        mScriptEventHandle__destroy(sp0, 2);
+        hArrayHandle__destroy(sp40, 2);
         str_release(ps);
     }
 }

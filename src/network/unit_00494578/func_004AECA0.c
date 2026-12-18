@@ -1,5 +1,5 @@
 #include "types.h"
-void func_0057CA38(void *, s32);
+void libstream__resetVptrAndDeleteIfOwned_0057CA38(void *, s32);
 void func_004AF0A0(void *, s32);
 void func_005C1628(void *);
 extern char D_00688E78[];
@@ -19,7 +19,7 @@ void func_004AECA0(void *arg0, s32 arg1) {
     temp_a0 = (char *)arg0 + 0xAC;
     ((struct func_004AECA0_arg0 *)arg0)->unkA8 = D_00688E78;
     temp_a0->unk8 = D_00688C40;
-    func_0057CA38(temp_a0, 0);
+    libstream__resetVptrAndDeleteIfOwned_0057CA38(temp_a0, 0);
     func_004AF0A0(arg0, 0);
     if (arg1 & 1) {
         func_005C1628(arg0);

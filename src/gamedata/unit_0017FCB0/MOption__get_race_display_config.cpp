@@ -22,9 +22,9 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0017FB28(void *);
-extern "C" void func_00437408(s32, s32, s32);
-extern "C" void func_0017FAD0(void *, s32);
+extern "C" void mOption__initHandleFromCast(void *);
+extern "C" void setFlagsAt0x1140(s32, s32, s32);
+extern "C" void mOptionHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -44,12 +44,12 @@ extern "C" void MOption__get_race_display_config(s32 *arg0, void *arg1, s32 arg2
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0017FB28(buf0);
+        mOption__initHandleFromCast(buf0);
         v_s0 = buf0[0];
-        func_00437408(((struct MOption__get_race_display_config_v_s0 *)v_s0)->unk10, 0x400, (0 < vcall_58((char *)*(s32 *)arg3)));
-        func_0017FAD0(buf0, 0x2);
+        setFlagsAt0x1140(((struct MOption__get_race_display_config_v_s0 *)v_s0)->unk10, 0x400, (0 < vcall_58((char *)*(s32 *)arg3)));
+        mOptionHandle__destroy(buf0, 0x2);
     } else {
-        func_0017FB28(buf0);
+        mOption__initHandleFromCast(buf0);
         p_s1 = buf1;
         t1 = (*(s32 *)((char *)*(s32 *)((char *)buf0[0] + 0x10) + 0x1140) & 0x400);
         adhoc__boxInt(p_s1, t1 != 0);
@@ -65,6 +65,6 @@ extern "C" void MOption__get_race_display_config(s32 *arg0, void *arg1, s32 arg2
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_0017FAD0(buf0, 0x2);
+        mOptionHandle__destroy(buf0, 0x2);
     }
 }

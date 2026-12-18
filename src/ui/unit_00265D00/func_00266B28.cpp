@@ -24,8 +24,8 @@ struct List {
  unsigned int size() const {unsigned int n=0;distance(begin(),end(),n);return n;}
 };
 struct Obj {char pad[0x60];List list;};
-extern "C" void func_001FF1A0(void *);
-extern "C" void func_001FEF38(void *,void *);
+extern "C" void RefHandle__initEmpty_001FF1A0(void *);
+extern "C" void mActorHandle__copyRetained(void *,void *);
 static inline void advance(It &it,int n) { for(int i=0;i<n;i++) it++; }
 extern "C" void *func_00266B28(void *out,Obj *self,int index) {
     List *list;
@@ -33,10 +33,10 @@ extern "C" void *func_00266B28(void *out,Obj *self,int index) {
         list=&self->list;
         if((unsigned int)index<list->size()) goto found;
     }
-    func_001FF1A0(out);return out;
+    RefHandle__initEmpty_001FF1A0(out);return out;
 found:
     It it=list->begin();
     for(int i=0;i<index;i++) it++;
-    func_001FEF38(out,&*it);
+    mActorHandle__copyRetained(out,&*it);
     return out;
 }

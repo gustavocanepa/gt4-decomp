@@ -14,11 +14,11 @@ extern char D_0069D730[];
 extern char D_0069D738[];
 
 extern "C" const char *hModule__getName(void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void func_0032B5C0(void *);
 extern "C" void *func_0032B808(void *, const char *);
-extern "C" Str *func_0032B8C0(void *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" Str *adhoc__returnArgument0_0032B8C0(void *);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 extern "C" Str *hClass__toString(Str *ret, Obj *self) {
@@ -31,7 +31,7 @@ extern "C" Str *hClass__toString(Str *ret, Obj *self) {
     void *r3 = func_0032B808(r2, D_0069D730);
     void *r4 = func_0032B808(r3, hModule__getName(self));
     func_0032B808(r4, D_0069D738);
-    Str *src = func_0032B8C0(&os);
+    Str *src = adhoc__returnArgument0_0032B8C0(&os);
     {
         char *sp = src->p;
         Rep *q = (Rep *)sp - 1;
@@ -48,7 +48,7 @@ extern "C" Str *hClass__toString(Str *ret, Obj *self) {
         Rep *q = (Rep *)(os.p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     return ret;

@@ -9,7 +9,7 @@ extern "C" void func_00551758();
 extern "C" void func_00551568(void *) throw();
 extern "C" void *func_00575098(void *,void *);
 extern "C" void func_00577F80();
-extern "C" void *func_00578610(void *);
+extern "C" void *libstream__subtract0x40FromInput(void *);
 extern "C" int func_005788B8(void *);
 extern "C" void *func_00578B50(unsigned int,int);
 extern "C" int func_0058ED00(int);
@@ -36,7 +36,7 @@ extern "C" void func_00551810() {
   D_0064C714.v=1;
   b.cb.fn=func_00551758;
   b.cb.zero=0;
-  void *r=func_00575098(&b,func_00578610(func_00578B50(3,0)));
+  void *r=func_00575098(&b,libstream__subtract0x40FromInput(func_00578B50(3,0)));
   D_0086FD58=r;
   func_005788B8(r);
  }

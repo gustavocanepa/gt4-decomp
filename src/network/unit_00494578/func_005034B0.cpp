@@ -9,7 +9,7 @@ extern char D_00851480[];
 extern "C" void func_00503780(void);
 extern "C" void func_00503688(void);
 extern "C" s32 func_005782E8(s32, s32);
-extern "C" u8 *func_00578610(u8 *);
+extern "C" u8 *libstream__subtract0x40FromInput(u8 *);
 extern "C" s32 func_005788B8(s32);
 extern "C" s32 func_00578968(A *, B *, u8 *);
 extern "C" u8 *func_00578B50(u32 mode, s32 c);
@@ -27,7 +27,7 @@ extern "C" void func_005034B0(Obj *arg0) {
     s32 sz = 0x2000;
     pb->size = sz;
     u8 *t = func_00578B50(4, 1);
-    t = func_00578610(t);
+    t = libstream__subtract0x40FromInput(t);
     s32 r = func_00578968(&a, pb, t);
     arg0->unk38 = r;
     func_005788B8(r);

@@ -11,7 +11,7 @@ extern "C" char D_00645570[];
 
 extern "C" void func_0010C0C0(void);
 extern "C" void func_001DC8F0(Ref *r);
-extern "C" void func_001DC5F8(void *r, int flags);
+extern "C" void mNetworkHandle__destroy(void *r, int flags);
 extern "C" void func_004F0848(void *self);
 extern "C" void func_004F0028(void);
 extern "C" void func_004EF278(void *s, int a);
@@ -100,7 +100,7 @@ extern "C" void func_00108040(void) {
             func_004EF1F0(D_00645440);
             func_004F0098();
         }
-        func_001DC5F8(&r, 2);
+        mNetworkHandle__destroy(&r, 2);
         G *g = (G *)(D_00622F4C.p + 0x3A368);
         unsigned mode = g->mode;
         g->busy = 0;

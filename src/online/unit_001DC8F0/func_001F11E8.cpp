@@ -16,7 +16,7 @@ extern char D_00696C48[];
 extern char D_006959E0[];
 
 extern "C" s32 func_001F1578(s32);
-extern "C" void func_0023B1D8(void *, int);
+extern "C" void mShellHandle__destroy(void *, int);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(void *, const char *, const char *);
 extern "C" s32 func_004EEAB0(void *, char *);
@@ -26,7 +26,7 @@ extern "C" int func_0057DA20(char *, const char *, ...);
 struct ScopedHandle {
     void *p; char pad[12];
     ScopedHandle() { func_0023B478(this); }
-    ~ScopedHandle() { func_0023B1D8(this, 2); }
+    ~ScopedHandle() { mShellHandle__destroy(this, 2); }
     void show(const char *a, const char *b) { func_0023CA78(p, a, b); }
 };
 extern "C" s32 func_001F11E8(s32 arg0) {

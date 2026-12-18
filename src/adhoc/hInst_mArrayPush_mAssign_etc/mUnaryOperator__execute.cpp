@@ -6,8 +6,8 @@ struct Stk { char pad[0x14]; s32 *arr; char pad2[8]; s32 count; };
 struct Ctx { char pad[0x2C]; Stk *stk; };
 typedef void (Thing::*PMF)(H *, s32 *, int, int);
 struct Self { char pad[0xC]; PMF pmf; };
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -24,7 +24,7 @@ extern "C" void mUnaryOperator__execute(Self *self, Ctx *c) {
     H h0;
     H *ph0 = &h0;
     s32 *b = pop(c->stk);
-    func_0030BB18(ph0);
+    RefHandle__initEmpty_0030BB18(ph0);
     (deref(b)->*(self->pmf))(&h0, b, 0, 0);
     Stk *s = c->stk;
     s32 *p = s->arr + s->count;
@@ -36,5 +36,5 @@ extern "C" void mUnaryOperator__execute(Self *self, Ctx *c) {
         *p = newVal;
     }
     s->count = s->count + 1;
-    func_00309378(&h0, 2);
+    RefHandle__destroy_00309378(&h0, 2);
 }

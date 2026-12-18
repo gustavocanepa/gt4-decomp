@@ -7,8 +7,8 @@ struct Self {
     char b[0x4C];
 };
 
-extern "C" int func_004462E0(void *);
-extern "C" int func_00446320(void *);
+extern "C" int database__readD_006235A8RowByteAt0x3A(void *);
+extern "C" int database__readRowByteAt0x38(void *);
 extern "C" int func_0043F3A8(void *, int, int);
 
 static inline void clear_word(u32 *word, u32 mask) { *word &= ~mask; }
@@ -27,8 +27,8 @@ static inline void remove_bit(char *base, int i) {
 extern "C" void func_004078D0(Self *self, void *p, void *q) {
     if (q != 0) {
         int i = 0;
-        int ea = func_004462E0(p);
-        int eb = func_00446320(p);
+        int ea = database__readD_006235A8RowByteAt0x3A(p);
+        int eb = database__readRowByteAt0x38(p);
         for (; i < 13; i++) {
             if (i != ea) {
                 int r = func_0043F3A8(q, 0x19, i);

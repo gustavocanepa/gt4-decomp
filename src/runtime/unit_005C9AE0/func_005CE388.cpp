@@ -5,8 +5,8 @@ struct Heap { const char *name; };
 struct StringRep { u32 len; u32 res; u32 ref; u32 selfish; };
 struct String { char *dat; };
 
-extern "C" struct Heap *func_005C11A8(struct String *self) throw();
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" struct Heap *typeInfo__Char(struct String *self) throw();
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" char *func_005C2560(struct StringRep *src) throw();
 extern "C" struct String *func_005C2630(struct String *str, u32 pos, u32 n1, const char *s, u32 n2) throw();
 
@@ -19,7 +19,7 @@ extern "C" struct String *func_005CE388(struct String *self, u32 pos1, u32 n1, c
             struct StringRep *r = rep(self);
             if (--r->ref == 0) {
                 int size = r->res + 0x10;
-                func_00326798(r, size, 4, func_005C11A8(self)->name);
+                adhoc__deallocateAligned(r, size, 4, typeInfo__Char(self)->name);
             }
             {
                 struct StringRep *g = rep(str);

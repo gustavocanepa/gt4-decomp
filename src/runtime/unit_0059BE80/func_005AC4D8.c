@@ -3,23 +3,23 @@
  * licence: newlib (BSD-style per file, see THIRD_PARTY.md) */
 #define _Balloc func_005AC4D8
 #define _Bfree func_005AC580
-#define __mcmp func_005ACDC8
-#define __mdiff func_005ACE30
+#define __mcmp libio__cmp_005ACDC8
+#define __mdiff newlib__mdiff
 #define __mprec_bigtens D_006D22E8
 #define __mprec_tens D_006D2220
 #define __mprec_tinytens D_006D2310
-#define _b2d func_005AD090
+#define _b2d newlib__b2d
 #define _calloc_r D_00575F70
-#define _d2b func_005AD228
-#define _hi0bits func_005AC7E8
-#define _i2b func_005AC928
+#define _d2b newlib__d2b
+#define _hi0bits libio__hi0bits_005AC7E8
+#define _i2b libio__i2b_005AC928
 #define _lo0bits func_005AC868
-#define _lshift func_005ACC70
-#define _mprec_log10 func_005AD480
-#define _multadd func_005AC5B0
+#define _lshift newlib__lshift
+#define _mprec_log10 newlib__mprec_log10
+#define _multadd newlib__multadd
 #define _multiply func_005AC960
-#define _pow5mult func_005ACB70
-#define _s2b func_005AC6B8
+#define _pow5mult newlib__pow5mult
+#define _s2b newlib__s2b
 #define memcpy D_005A4724
 
 /****************************************************************

@@ -11,8 +11,8 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_002AE968(void *arg0, int arg1);
-extern "C" void func_002AE9C0(void *arg0);
+extern "C" void mListBoxHandle__destroy(void *arg0, int arg1);
+extern "C" void mListBox__initHandleFromCast(void *arg0);
 extern "C" s32 func_002B3BC0(s32 arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, bool arg1);
@@ -25,7 +25,7 @@ extern "C" void MListBox__incIndex(s32 *arg0, s32 arg1, s32 n, Obj **args) {
     s32 *pb;
     s32 newVal;
     s32 oldVal;
-    func_002AE9C0(tmp);
+    mListBox__initHandleFromCast(tmp);
     {
         s32 r = 1;
         if (n > 0) {
@@ -48,6 +48,6 @@ extern "C" void MListBox__incIndex(s32 *arg0, s32 arg1, s32 n, Obj **args) {
             *arg0 = newVal;
         }
         HInt__dtor(pb, 2);
-        func_002AE968(tmp, 2);
+        mListBoxHandle__destroy(tmp, 2);
     }
 }

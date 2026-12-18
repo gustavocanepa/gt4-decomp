@@ -21,7 +21,7 @@ extern "C" char D_0068D180[];
 extern "C" char *D_00622F4C;
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10();
-extern "C" void func_003BB440(Info *, char *);
+extern "C" void race__passResultAsSecondArgument_003BB440(Info *, char *);
 extern "C" U64 func_00447C78(char *);
 extern "C" void RaceSinglePlayerInformation__setCourseCode(Info *, U64);
 extern "C" void RaceInformation__setEntryCars(Info *, int);
@@ -30,7 +30,7 @@ extern "C" Course *func_003B7850(Info *);
 extern "C" void RacePS2Base__play(Battle *, int);
 extern "C" void func_0010CEB8() throw();
 extern "C" void func_004F6888(void *);
-extern "C" void func_0042FC10(char *, char *);
+extern "C" void race__adjustArg0By0xB8C(char *, char *);
 inline void callEntry(void *p, Entry *entry, int arg) { entry->call((char *)p + entry->delta, arg); }
 
 extern "C" void func_0010ED60() {
@@ -38,7 +38,7 @@ extern "C" void func_0010ED60() {
     {
         Info info;
         Course *course;
-        func_003BB440(&info, D_00622F4C + 0x44);
+        race__passResultAsSecondArgument_003BB440(&info, D_00622F4C + 0x44);
         RaceSinglePlayerInformation__setCourseCode(&info, func_00447C78(D_00622F4C + 4));
         Cfg *cfg = (Cfg *)(D_00622F4C + 4);
         int v = cfg->c4;
@@ -58,11 +58,11 @@ extern "C" void func_0010ED60() {
                 break;
             case 7:
                 func_0010CEB8();
-                func_0042FC10(D_00622F4C + 0x3A368, D_0068D068);
+                race__adjustArg0By0xB8C(D_00622F4C + 0x3A368, D_0068D068);
                 break;
             default:
                 func_004F6888(D_00645570);
-                func_0042FC10(D_00622F4C + 0x3A368, D_0068D180);
+                race__adjustArg0By0xB8C(D_00622F4C + 0x3A368, D_0068D180);
                 break;
             }
         }

@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002434C8(void *);
-extern "C" void func_00204558(void *, s32);
+extern "C" void mTextFace__initHandleFromCast(void *);
+extern "C" void mColorObject__allocateHandle_00204558(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00203620(void *, s32);
-extern "C" void func_00243470(void *, s32);
+extern "C" void mColorObjectHandle__destroy(void *, s32);
+extern "C" void mTextFaceHandle__destroy(void *, s32);
 
 extern "C" void MTextFace__get_color(s32 *arg0) {
     s32 buf0[4];
@@ -29,9 +29,9 @@ extern "C" void MTextFace__get_color(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_002434C8(buf0);
+    mTextFace__initHandleFromCast(buf0);
     p_s2 = buf1;
-    func_00204558(p_s2, buf0[0] + 0xa0);
+    mColorObject__allocateHandle_00204558(p_s2, buf0[0] + 0xa0);
     if (arg0 != p_s2) {
         newVal = *p_s2;
         if (newVal != 0) {
@@ -43,6 +43,6 @@ extern "C" void MTextFace__get_color(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00203620(p_s2, 0x2);
-    func_00243470(buf0, 0x2);
+    mColorObjectHandle__destroy(p_s2, 0x2);
+    mTextFaceHandle__destroy(buf0, 0x2);
 }

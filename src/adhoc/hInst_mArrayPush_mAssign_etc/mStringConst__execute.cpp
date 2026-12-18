@@ -16,7 +16,7 @@ struct Owner {
     Lst *lst;
 };
 
-/* Layout backed by mStringConst__structor_0.cpp:
+/* Layout backed by mStringConst__construct.cpp:
  *   0x00: count (RefCounter)
  *   0x04: vtbl (mStringConst vtable)
  *   0x08: str (String member at 0x8)
@@ -31,8 +31,8 @@ struct mStringConst {
     String str;
 };
 
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -41,7 +41,7 @@ extern "C" void mStringConst__execute(mStringConst *self, Owner *arg1) {
     Lst *s2;
     s32 *s1;
 
-    func_00314B20(buf0, &self->str);
+    hString__allocateHandle(buf0, &self->str);
     s2 = arg1->lst;
     s1 = &s2->items[s2->count];
     if (s1 != buf0) {
@@ -56,5 +56,5 @@ extern "C" void mStringConst__execute(mStringConst *self, Owner *arg1) {
         *s1 = newVal;
     }
     s2->count = s2->count + 1;
-    func_00312318(buf0, 2);
+    hStringHandle__destroy(buf0, 2);
 }

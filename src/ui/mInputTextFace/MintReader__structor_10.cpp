@@ -36,8 +36,8 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 #define STR_BUILD(SRC) \
     { \
         const char *src = SRC; \
@@ -58,7 +58,7 @@ extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
         Rep *q = (Rep *)(ps->p - 0x10); \
         if (--q->ref == 0) { \
             s32 cap = q->cap + 0x10; \
-            func_00326798(q, cap, 4, func_005C11A8()->name); \
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name); \
         } \
     }
 
@@ -67,15 +67,15 @@ extern "C" int mSlideShowFace__virtual_61(void *,void *);
 extern "C" int MboolReader__structor_7(void *,void *);
 extern "C" int func_002030A0(void *);
 extern "C" void *func_002030E8(void *,void *);
-extern "C" void func_00203118(void *,int);
-extern "C" int MColorReader__structor_0(void *,void *);
+extern "C" void ui__destroyAndDeleteIfOwned(void *,int);
+extern "C" int MColorReader__initWordAt0x4AndPointerAt0x0(void *,void *);
 extern "C" void MColorReader__dtor(void *,int);
 extern "C" int func_0020FD38(void *,Str *,Reader *);
 extern "C" void MReaderBase__dtor(void *,int);
 extern "C" void func_002A6C98(void *,int) throw();
 extern char MintReader__vtable[];
 inline int readColor(void *node, Str *ps, Reader *pr, void *color) {
- MColorReader__structor_0(pr,color);
+ MColorReader__initWordAt0x4AndPointerAt0x0(pr,color);
  int ok=func_0020FD38(node,ps,pr);
  MColorReader__dtor(pr,2);
  return ok;
@@ -104,7 +104,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x104,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -115,7 +115,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x114,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -126,7 +126,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x124,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -137,7 +137,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x134,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -148,7 +148,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x144,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -159,7 +159,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002030E8(self+0x154,color);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -170,7 +170,7 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  *(int *)(self+0x164)=value;
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
  {
@@ -181,8 +181,8 @@ extern "C" int MintReader__structor_10(char *self,void *node) {
  STR_RELEASE()
  if(ok) {
  func_002A6C98(self,value);
- func_00203118(color,2); return 1;
+ ui__destroyAndDeleteIfOwned(color,2); return 1;
  }
  }
-func_00203118(color,2); return 0;
+ui__destroyAndDeleteIfOwned(color,2); return 0;
 }

@@ -68,7 +68,7 @@ extern char D_00621515;
 extern char D_006A0718[];
 
 extern "C" {
-void RaceDisplayInformationEvent__structor_0(func_003A06B0_Event *ev);
+void RaceDisplayInformationEvent__construct(func_003A06B0_Event *ev);
 int func_003A3248(func_003A06B0_Event *ev, func_003A06B0_Info *info, int i);
 int func_0057DA20(char *buf, const char *fmt, ...);
 void func_003A0A20(func_003A06B0_Self *self, int id);
@@ -83,7 +83,7 @@ extern "C" void func_003A06B0(func_003A06B0_Self *self, func_003A06B0_Info *info
     func_003A06B0_Event ev;
     char buf[0x100];
     int i;
-    RaceDisplayInformationEvent__structor_0(&ev);
+    RaceDisplayInformationEvent__construct(&ev);
     for (i = 0; i < info->sub.count(vcall(ev.vtbl, &ev, 1)); i++) {
         ev.id = -1;
         if (func_003A3248(&ev, info, i) == 0) return;

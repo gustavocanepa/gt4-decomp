@@ -6,12 +6,12 @@ extern char D_00689728[];
 extern "C" void func_00500FE8(void *, int) throw();
 extern "C" void func_00574DA8(void *, int);
 extern "C" void func_005760A8(void *, int);
-extern "C" void func_0057CA38(void *, int);
+extern "C" void libstream__resetVptrAndDeleteIfOwned_0057CA38(void *, int);
 extern "C" void func_005C1628(void *) throw();
 extern "C" void func_0060F1D0(void *, int);
 extern "C" void func_0060F270(void *, int);
 extern "C" void func_0060F310(void *, int);
-static inline void destroyList(List *p) { p->vt = D_00689728; func_0057CA38(p, 0); }
+static inline void destroyList(List *p) { p->vt = D_00689728; libstream__resetVptrAndDeleteIfOwned_0057CA38(p, 0); }
 extern "C" void func_00501458(char *o, int flags) {
     Elem *end = (Elem *)(o + 0x47B0);
     func_0060F310(o + 0x8800, 2);

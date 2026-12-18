@@ -8,8 +8,8 @@ struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *self, u32 pos, u32 n1, const char *s, u32 n2);
 
 static inline char *grab(Rep *r) {
@@ -23,14 +23,14 @@ static inline Str &assign(Str *str, const char *s) { return assign(str, s, func_
 static inline void construct(Str *str, const char *s) { str->dat = grab(&D_00659FA8); assign(str, s); }
 static inline void construct(Str *str) { str->dat = grab(&D_00659FA8); }
 static inline Rep *rep(const Str *str) { return (Rep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(Rep) + ((Rep *)ptr)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(Str *str) { release(rep(str)); }
 
 struct Cb { void **vtbl; void *p; };
 struct Color { char data[16]; };
-extern "C" s32 MColorReader__structor_0(Color *, void *);
+extern "C" s32 MColorReader__initWordAt0x4AndPointerAt0x0(Color *, void *);
 extern "C" void MColorReader__dtor(void *, int);
 extern "C" s32 func_0020FD38(void *, Str *, void *);
 extern "C" void MReaderBase__dtor(Cb *, int);
@@ -46,7 +46,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
     {
         construct(&u.b0.t, D_0068E708);
         Color *cb = &u.b0.cb;
-        MColorReader__structor_0(cb, self + 0xA0);
+        MColorReader__initWordAt0x4AndPointerAt0x0(cb, self + 0xA0);
         int r = func_0020FD38(ev, &u.b0.t, cb);
         MColorReader__dtor(cb, 2);
         destroy(&u.b0.t);
@@ -55,7 +55,7 @@ extern "C" int MboolReader__structor_0(char *self, void *ev) {
     {
         construct(&u.b1.t, D_0068E718);
         Color *cb = &u.b1.cb;
-        MColorReader__structor_0(cb, self + 0xB0);
+        MColorReader__initWordAt0x4AndPointerAt0x0(cb, self + 0xB0);
         int r = func_0020FD38(ev, &u.b1.t, cb);
         MColorReader__dtor(cb, 2);
         destroy(&u.b1.t);

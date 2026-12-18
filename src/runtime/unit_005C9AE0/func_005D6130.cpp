@@ -3,13 +3,13 @@
 #include <stl_alloc.h>
 #include <stl_construct.h>
 #include <stl_uninitialized.h>
-extern "C" void func_00208F00(void *, const void *);
-extern "C" void func_00208F18(void *, int) throw();
+extern "C" void mDomNodeHandle__copyRetained(void *, const void *);
+extern "C" void mDomNodeHandle__destroy(void *, int) throw();
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" void *MDomNode__tf();
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 struct Base {
  void *p;
  Base &operator=(const Base &o) {
@@ -17,15 +17,15 @@ struct Base {
  }
 };
 struct HObject:Base {
- HObject(const HObject &o) {func_00208F00(this,&o);}
- ~HObject() {func_00208F18(this,2);}
+ HObject(const HObject &o) {mDomNodeHandle__copyRetained(this,&o);}
+ ~HObject() {mDomNodeHandle__destroy(this,2);}
 };
 template<> HObject *__uninitialized_copy_aux(HObject *,HObject *,HObject *,__false_type) __asm__("func_005D7BE0");
 struct Vec {
  int alloc; HObject *start,*finish,*end;
  unsigned int size() const {return finish-start;}
- HObject *allocate(unsigned int n) {return (HObject *)func_00326750(n*4,4,*(const char **)MDomNode__tf());}
- void deallocate(HObject *p,unsigned int n) {if(p)func_00326798(p,n*4,4,*(const char **)MDomNode__tf());}
+ HObject *allocate(unsigned int n) {return (HObject *)adhoc__allocateAligned(n*4,4,*(const char **)MDomNode__tf());}
+ void deallocate(HObject *p,unsigned int n) {if(p)adhoc__deallocateAligned(p,n*4,4,*(const char **)MDomNode__tf());}
 };
 extern "C" void func_005D6130(Vec *v,HObject *position,const HObject &x) {
  if(v->finish!=v->end) {

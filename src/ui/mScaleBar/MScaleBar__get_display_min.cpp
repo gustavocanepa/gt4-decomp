@@ -22,12 +22,12 @@ static inline f32 vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002366D8(void *);
+extern "C" void * mScaleBar__initHandleFromCast(void *);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HFloat__dtor(void *, s32);
-extern "C" void func_00236680(void *, s32);
+extern "C" void mScaleBarHandle__destroy(void *, s32);
 
 struct func_00237038_v_s0 {
     char pad0[0xD0];
@@ -44,7 +44,7 @@ extern "C" void MScaleBar__get_display_min(s32 *arg0, void *arg1, s32 arg2, char
     f32 t1;
     if (arg2 == 0) {
         p_s2 = buf1;
-        func_002366D8(p_s2);
+        mScaleBar__initHandleFromCast(p_s2);
         adhoc__boxFloat(buf0, *(f32 *)((char *)(*p_s2) + 0xd0));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -58,14 +58,14 @@ extern "C" void MScaleBar__get_display_min(s32 *arg0, void *arg1, s32 arg2, char
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 0x2);
-        func_00236680(p_s2, 0x2);
+        mScaleBarHandle__destroy(p_s2, 0x2);
     } else {
         if (arg2 == 1) {
-            func_002366D8(buf0);
+            mScaleBar__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             t1 = vcall_60((char *)(*(s32 *)(char *)arg3));
             ((struct func_00237038_v_s0 *)v_s0)->unkD0 = t1;
-            func_00236680(buf0, 0x2);
+            mScaleBarHandle__destroy(buf0, 0x2);
         }
     }
 }

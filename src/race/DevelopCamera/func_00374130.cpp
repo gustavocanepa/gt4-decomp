@@ -8,7 +8,7 @@ struct S {
     char pad8[0x9BC - 0x10 - 5 * sizeof(Slot)];
     int index;
 };
-extern "C" int func_00380D78(O *);
+extern "C" int race__readU8At0x1B9(O *);
 extern "C" int func_00374130(S *s) {
     int index = s->index;
     Slot *slot = &s->slots[index];
@@ -17,5 +17,5 @@ extern "C" int func_00374130(S *s) {
     if (!o) return 0;
     O *target = slot->get();
     if (o != target) return 0;
-    return func_00380D78(o);
+    return race__readU8At0x1B9(o);
 }

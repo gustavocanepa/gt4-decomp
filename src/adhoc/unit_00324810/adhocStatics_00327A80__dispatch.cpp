@@ -29,19 +29,19 @@ struct Rep {int len,cap,ref,sel;};
 struct Str {char *p;};
 struct Type {const char *name;};
 extern "C" char *func_005C2560(Rep *);
-extern "C" Type *func_005C11A8();
-extern "C" void func_00326798(void*,int,int,const char*) throw();
+extern "C" Type *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void*,int,int,const char*) throw();
 extern Rep D_00659FA8;
 extern Str D_00620180;
 static inline char *grab(Rep *r) {if(r->sel) return func_005C2560(r); r->ref = r->ref + 1; return (char*)(r+1);}
 static inline void constructStr(Str *const self) {self->p=grab(&D_00659FA8);}
-static inline void destroyStr(Str *self) {Rep *r=(Rep*)(self->p-16); if(--r->ref==0) {int size=r->cap+16;func_00326798(r,size,4,func_005C11A8()->name);}}
+static inline void destroyStr(Str *self) {Rep *r=(Rep*)(self->p-16); if(--r->ref==0) {int size=r->cap+16;adhoc__deallocateAligned(r,size,4,typeInfo__Char()->name);}}
 extern "C" void *ADHOC__PoolAllocator__GetDefault() throw();
 extern "C" void func_00574D78(void*);
 extern "C" void func_00574DA8(void*,int);
 extern "C" void func_00327578(void*) throw();
 extern "C" int func_00325730(void*);
-extern "C" void func_00327990(void*) throw();
+extern "C" void adhoc__clearWordPairAt0x4And0x0(void*) throw();
 extern "C" void func_003279A0(void*,int) throw();
 extern "C" void func_003257B0(void*,int);
 extern "C" void func_00327810(void*,int) throw();
@@ -198,7 +198,7 @@ extern "C" void adhocStatics_00327A80__dispatch(int initialize,int priority) {
  if(priority==0xffff && initialize==1) func_00574D78(D_00842490);
  if(priority==0xffff && initialize==1) func_00327578(MADHOC__SymbolMap);
  if(priority==0xffff && initialize==1) func_00325730(D_0061A148);
- if(priority==0xffff && initialize==1) func_00327990(D_00620178);
+ if(priority==0xffff && initialize==1) adhoc__clearWordPairAt0x4And0x0(D_00620178);
  if(priority==0xffff && initialize==1) constructStr(&D_00620180);
  if(priority==0xffff && initialize==0) destroyStr(&D_00620180);
  if(priority==0xffff && initialize==0) func_003279A0(D_00620178,2);

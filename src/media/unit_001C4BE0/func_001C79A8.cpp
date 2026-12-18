@@ -6,7 +6,7 @@ struct VT { char p[0x64]; char *tbl; };
 struct Obj { char p[0x64]; char *vt; };
 struct S { char p0[0x58]; void *u58; char p5c[0x4C]; Obj *uA8; char pAC[0x174]; };
 extern char D_00693E70[];
-extern "C" void func_00109A28(void *, void *);
+extern "C" void startup__callWithNonzeroWordAt0x58(void *, void *);
 extern "C" int GranTurismo4__MenuGameObject__startProject(void *, char *, void *);
 extern "C" void func_001C85E0(void *);
 extern "C" void func_001C8778(void *, int);
@@ -27,7 +27,7 @@ extern "C" int func_001C79A8() {
     sp.u58 = sp220;
     o = sp.uA8;
     Ent *e = (Ent *)(o->vt + 0x4A8);
-    func_00109A28(&sp, (void *)e->fn((char *)o + e->off));
+    startup__callWithNonzeroWordAt0x58(&sp, (void *)e->fn((char *)o + e->off));
     int r = GranTurismo4__MenuGameObject__startProject(&sp, D_00693E70, sp.pAC);
     char *g = D_00622F4C;
     func_0042F448(g + 0x568, g + 4, 5, 0xF, 0xE, 0x157529FF);

@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern "C" void func_00325860(void *);
-extern "C" void func_00323B60(void *, int);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
 extern "C" void func_00574DA8(void *, int);
 extern "C" void func_005C1628(void *) throw();
 
@@ -24,7 +24,7 @@ extern "C" void func_003257B0(void *arg0, int flags) {
         E *begin = ctx->entries;
         while (begin != p) {
             --p;
-            func_00323B60(&p->c, 2);
+            RefHandle__destroy_00323B60(&p->c, 2);
         }
     }
     func_00574DA8(arg0, 2);

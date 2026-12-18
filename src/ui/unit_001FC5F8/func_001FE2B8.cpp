@@ -14,7 +14,7 @@ extern "C" void func_002771A8(Image*,void*);
 extern "C" void func_001FE4E8(Self*,int);
 extern "C" int func_001FE200(Self*,const char*,int,int,int);
 extern "C" int func_0054EFE8(void*);
-extern "C" int func_0054EDA0(void*);
+extern "C" int libstream__isZeroAt0x404(void*);
 extern "C" int pglSyncV(int);
 struct TextPrefix {int length;char opaque[12];};
 inline char* terminate(Record*record){int length=(((TextPrefix*)record->text)-1)->length;if(!length)return D_00697120;record->text[length]=0;return record->text;}
@@ -25,5 +25,5 @@ extern "C" void func_001FE2B8(Self*self,Record*record,int wait){
  if(!wait)func_001FE558(self);
  if(self->archiveData){Archive archive(self->archiveData);int found=func_00277228(&archive,&self->image,terminate(record));void*old=self->owned;self->owned=0;if(found){if(old)free(old);old=func_00578CB0(self->image.getSize());func_002771A8(&self->image,old);}else{if(old)free(old);old=0;}self->owned=old;}
  func_001FE4E8(self,1);func_001FE200(self,path,format,flag,0);func_001FE4E8(self,0);
- if(wait){while(!func_0054EFE8(self->job)&&!func_0054EDA0(self->job))pglSyncV(1);}
+ if(wait){while(!func_0054EFE8(self->job)&&!libstream__isZeroAt0x404(self->job))pglSyncV(1);}
 }

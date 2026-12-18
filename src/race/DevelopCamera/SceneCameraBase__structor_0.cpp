@@ -2,8 +2,8 @@ struct Obj { char *vt; };
 struct Entry { short delta,index; void (*fn)(char *,int); };
 extern char D_0067A078[],SceneCameraBase__vtable[];
 extern "C" void func_003FF940(void *,int);
-extern "C" void func_00400720(void *,int);
-extern "C" void func_004009B8(void *,int);
+extern "C" void race__resetVptrAndDeleteIfOwned_00400720(void *,int);
+extern "C" void race__resetVptrAndDeleteIfOwned_004009B8(void *,int);
 extern "C" void CameraBase__dtor(void *,int);
 extern "C" void func_005C1628(void *) throw();
 static inline void destroy(Obj *p) {
@@ -36,8 +36,8 @@ extern "C" void SceneCameraBase__structor_0(char *self,int flags) {
   i++;
  } while(i<6);
  func_003FF940(self+0xc04,2);
- func_00400720(self+0xbc0,2);
- func_004009B8(self+0xb80,2);
+ race__resetVptrAndDeleteIfOwned_00400720(self+0xbc0,2);
+ race__resetVptrAndDeleteIfOwned_004009B8(self+0xb80,2);
  *(char **)self=SceneCameraBase__vtable;
  CameraBase__dtor(self,0);
  if(flags&1) return func_005C1628(self);

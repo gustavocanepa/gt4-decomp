@@ -20,22 +20,22 @@ struct hArrayLayout {
     VectorHolder elements;
 };
 
-extern "C" void func_00309360(void *, s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__copyRetained_00309360(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 
 extern "C" void *func_002EEF40(void *arg0, hArrayLayout *arr) {
     s32 buf0[4];
     VectorHolder *h = &arr->elements;
     if (h->start != h->finish) {
-        func_00309360(buf0, h->finish - 4);
+        RefHandle__copyRetained_00309360(buf0, h->finish - 4);
         s32 p = h->finish - 4;
         h->finish = p;
-        func_00309378((void *)p, 2);
-        func_00309360(arg0, (s32)buf0);
-        func_00309378(buf0, 2);
+        RefHandle__destroy_00309378((void *)p, 2);
+        RefHandle__copyRetained_00309360(arg0, (s32)buf0);
+        RefHandle__destroy_00309378(buf0, 2);
     } else {
-        func_0030BB18(arg0);
+        RefHandle__initEmpty_0030BB18(arg0);
     }
     return arg0;
 }

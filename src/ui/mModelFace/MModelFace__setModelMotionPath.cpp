@@ -4,17 +4,17 @@ struct S00659988 { const char *name; };
 struct Str { char *p; s32 pad[3]; };
 struct VEntry { short delta; short index; void (*fn)(Str *, void *); };
 struct Obj { char pad0[4]; char *vtbl; };
-extern "C" void func_002BAAE0(void *, int) throw();
-extern "C" void func_002BAB38(void *, void *) throw();
+extern "C" void mModelFaceHandle__destroy(void *, int) throw();
+extern "C" void mModelFace__initHandleFromCast(void *, void *) throw();
 extern "C" void func_002BEB68(s32, Str *);
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void MModelFace__setModelMotionPath(void *arg0, void *arg1, s32 n, Obj **args) {
     s32 tmp[4];
     Str s;
     Str *ps;
     if (n > 0) {
-        func_002BAB38(tmp, arg1);
+        mModelFace__initHandleFromCast(tmp, arg1);
         {
             Obj *o = *args;
             s32 h = tmp[0];
@@ -27,9 +27,9 @@ extern "C" void MModelFace__setModelMotionPath(void *arg0, void *arg1, s32 n, Ob
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_002BAAE0(tmp, 2);
+        mModelFaceHandle__destroy(tmp, 2);
     }
 }

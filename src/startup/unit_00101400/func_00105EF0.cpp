@@ -6,7 +6,7 @@ s32 pgluRelocateTexSet(void *, s32);                 /* extern */
 s32 func_00499508(void *);                      /* extern */
 s32 func_004A2038(s32);                     /* extern */
 s32 func_004A4910();                            /* extern */
-s32 func_004AA558(s32);                             /* extern */
+s32 network__passZeroAsArg1ToPglTaggedAllocate(s32);                             /* extern */
 s32 pglFree(s32);                         /* extern */
 
 struct func_00105EF0_arg0 {
@@ -25,7 +25,7 @@ void func_00105EF0(void *arg0, void *arg1) {
     if (((struct func_00105EF0_arg0 *)arg0)->unk34 != 0) {
         pglFree(((struct func_00105EF0_arg0 *)arg0)->unk0);
     }
-    temp_v0 = func_004AA558(((struct func_00105EF0_arg1 *)arg1)->unk12 << 6);
+    temp_v0 = network__passZeroAsArg1ToPglTaggedAllocate(((struct func_00105EF0_arg1 *)arg1)->unk12 << 6);
     ((struct func_00105EF0_arg0 *)arg0)->unk34 = 1;
     ((struct func_00105EF0_arg0 *)arg0)->unk0 = temp_v0;
     pgluRelocateTexSet(arg1, temp_v0);

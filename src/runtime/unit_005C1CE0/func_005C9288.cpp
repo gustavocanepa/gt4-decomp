@@ -6,7 +6,7 @@ struct Elem {
 };
 
 extern "C" void RefCounter__retain(void *arg0), RefCounter__release(void *arg0);
-extern "C" void func_0013BD68(void *arg0, s32 arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, s32 arg1);
 extern "C" s32 func_0057F238(s32 arg0, s32 arg1);
 
 extern "C" void func_005C9288(Elem *arg0, Elem *arg1, u8 arg2) {
@@ -41,5 +41,5 @@ extern "C" void func_005C9288(Elem *arg0, Elem *arg1, u8 arg2) {
         cur->p = a;
     }
     cur->f4 = arg1->f4;
-    func_0013BD68(arg1, 2);
+    mCarGarageHandle__destroy(arg1, 2);
 }

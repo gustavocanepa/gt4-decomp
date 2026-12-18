@@ -1,8 +1,8 @@
-extern "C" void func_002CC920(void *);
-extern "C" void func_002CC8C8(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mRotateActor__initHandleFromCast(void *);
+extern "C" void mRotateActorHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x2C];
@@ -21,14 +21,14 @@ extern "C" void MRotateActor__set_out(void *arg0, void *arg1, int count, void *n
 {
     A a;
     B b;
-    func_002CC920(&a);
+    mRotateActor__initHandleFromCast(&a);
     int v = 1;
     if (count > 0) {
-        func_002FC8C8(&b, name);
-        v = func_002FE250(get(&b)) != 0;
+        hInt__initHandleFromCast(&b, name);
+        v = adhoc__readWordAt0x10_002FE250(get(&b)) != 0;
         HInt__dtor(&b, 2);
     }
     Target *t = a.p;
     t->value = v;
-    func_002CC8C8(&a, 2);
+    mRotateActorHandle__destroy(&a, 2);
 }

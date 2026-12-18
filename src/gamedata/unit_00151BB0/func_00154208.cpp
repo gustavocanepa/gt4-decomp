@@ -7,12 +7,12 @@
 
 typedef int s32;
 
-extern "C" void func_0021B340(void *, s32);
+extern "C" void RefHandle__destroy_0021B340(void *, s32);
 
 struct Elem {
     char pad0[0x10];
     s32 value;
-    ~Elem() { func_0021B340(this, 2); }
+    ~Elem() { RefHandle__destroy_0021B340(this, 2); }
 };
 
 template <class T>

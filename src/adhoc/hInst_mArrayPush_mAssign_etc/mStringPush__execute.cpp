@@ -1,13 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef unsigned int u32;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, u32, int, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, u32, int, const char *);
 struct Rep {
  u32 len, res, ref, selfish;
  char *data() { return (char *)(this + 1); }
  inline char *grab();
- static void operator delete(void *p, u32 n) { func_00326798(p,n,4,func_005C11A8()->name); }
+ static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p,n,4,typeInfo__Char()->name); }
  void release() { if (--ref == 0) operator delete(this, sizeof(Rep) + res); }
 };
 extern "C" char *func_005C2560(Rep *) throw();
@@ -39,8 +39,8 @@ static inline bool isNull(Obj *o) { return o == 0; }
 struct Items { char pad[20]; int *list; char pad2[8]; int count; };
 struct Owner { char pad[44]; Items *items; };
 struct Self { char pad[8]; int count; };
-extern "C" void func_00314B20(void *,void *);
-extern "C" void func_00312318(void *,int);
+extern "C" void hString__allocateHandle(void *,void *);
+extern "C" void hStringHandle__destroy(void *,int);
 extern "C" void RefCounter__retain(int);
 extern "C" void RefCounter__release(int);
 static inline void assign(int *dst, int *src) {
@@ -65,10 +65,10 @@ extern "C" void mStringPush__execute(Self *self,Owner *owner) {
   }
  }
  int h[4];
- func_00314B20(h,&s);
+ hString__allocateHandle(h,&s);
  Items *it = owner->items;
  int *dst = it->list + it->count;
  assign(dst,h);
  it->count = it->count + 1;
- func_00312318(h,2);
+ hStringHandle__destroy(h,2);
 }

@@ -28,21 +28,21 @@ struct Node {
     Val v;
 };
 
-extern "C" void func_0028BC08(void *arg0, int arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void RefHandle__destroy_0028BC08(void *arg0, int arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" struct S00659988 *func_005DF780(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
 static inline void destroy(Val *v) {
-    func_0028BC08(v->second, 2);
+    RefHandle__destroy_0028BC08(v->second, 2);
     str_release(&v->first);
 }
 
@@ -52,7 +52,7 @@ extern "C" void func_005DECE0(void *self, Node *x) {
         func_005DECE0(self, x->right);
         y = x->left;
         destroy(&x->v);
-        func_00326798(x, 0x18, 4, func_005DF780()->name);
+        adhoc__deallocateAligned(x, 0x18, 4, func_005DF780()->name);
         x = y;
     }
 }

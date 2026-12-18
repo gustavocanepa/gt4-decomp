@@ -11,17 +11,17 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_001BB248(void *arg0, int arg1);
-extern "C" void func_001BB2A0(void *arg0, void *arg1);
+extern "C" void mGTShirtHandle__destroy(void *arg0, int arg1);
+extern "C" void mGTShirt__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
-extern "C" void func_002F7BC0(void *arg0, void *arg1);
-extern "C" float func_002F9158(void *arg0);
+extern "C" void hFloat__initHandleFromCast(void *arg0, void *arg1);
+extern "C" float adhoc__readFloatAt0x10(void *arg0);
 
 static inline Obj *hget(Handle *h) { return h->p; }
 
 static inline float chk(Handle *ph, void *a3) {
-    func_002F7BC0(ph, a3);
-    return func_002F9158(ph->p);
+    hFloat__initHandleFromCast(ph, a3);
+    return adhoc__readFloatAt0x10(ph->p);
 }
 
 extern "C" void func_005CFEC0(void *arg0, void *arg1, s32 arg2, void *arg3, PM pmf) {
@@ -30,10 +30,10 @@ extern "C" void func_005CFEC0(void *arg0, void *arg1, s32 arg2, void *arg3, PM p
         Handle h;
         Handle *po = &o;
         Handle *ph;
-        func_001BB2A0(po, arg1);
+        mGTShirt__initHandleFromCast(po, arg1);
         ph = &h;
         (hget(po)->*pmf)(chk(ph, arg3));
         HFloat__dtor(ph, 2);
-        func_001BB248(po, 2);
+        mGTShirtHandle__destroy(po, 2);
     }
 }

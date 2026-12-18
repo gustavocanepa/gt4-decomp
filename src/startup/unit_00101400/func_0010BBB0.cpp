@@ -47,7 +47,7 @@ extern "C" void func_0010AF40(s32);
 extern "C" void func_0010B9C8(Race *, s32) throw();
 extern "C" s32 func_001D14E0(s32, Cfg *, s32);
 extern "C" s32 func_001D1528(s32, Cfg *);
-extern "C" s32 func_003470A0(s32 *);
+extern "C" s32 race__isNonzeroAt0x0_003470A0(s32 *);
 extern "C" Ctl *func_003B7850(Info *);
 extern "C" void RaceReplayInformation__structor_0(Info *, Cfg *);
 extern "C" void RaceReplayInformation__dtor(Info *, s32);
@@ -80,7 +80,7 @@ extern "C" s32 func_0010BBB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         Race *race = func_003DDA58(&info, buf, size);
         race->fD6C = 1;
         VEntry *vt;
-        if (func_003470A0(&cfg->f1AA4) == 1 && race != 0
+        if (race__isNonzeroAt0x0_003470A0(&cfg->f1AA4) == 1 && race != 0
             && (vt = *(VEntry **)((char *)race + 0x64),
                 __dynamic_cast_2(vt->fn, RaceSolitaire__tf, 0, (char *)race + vt->delta, RacePS2Base__tf, race) != 0)) {
             race->loadSolitaire(cfg);

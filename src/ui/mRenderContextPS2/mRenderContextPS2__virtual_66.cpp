@@ -10,7 +10,7 @@ extern "C" void func_00105728(Rect *);
 extern "C" int func_00105918(Ctx *);
 extern "C" void func_00105AD8(Rect *, Ctx *, int, int);
 extern "C" Rect *func_00214F80(int) throw();
-extern "C" int func_00215B80(void *) throw();
+extern "C" int ui__readWordAt0x10_00215B80(void *) throw();
 extern "C" void func_004A1638(int);
 extern "C" void pglBlendFunc(int, float);
 extern "C" void pglDepthMask(int);
@@ -25,7 +25,7 @@ extern "C" void mRenderContextPS2__virtual_66(void *self, int n, float f) {
     Ctx c;
     if (!(f <= 0.0f) && n < 6) {
         pglPushAttrib(0x887);
-        Rect *r = func_00214F80(func_00215B80(self));
+        Rect *r = func_00214F80(ui__readWordAt0x10_00215B80(self));
         func_00105378(&c, r);
         c.m4 = 0;
         func_00105528(&c);

@@ -1,11 +1,11 @@
 extern "C" void func_002098B8(void *h);
-extern "C" void func_0020A4E0(void *h, int in_chrg);
+extern "C" void mDomNodeListHandle__destroy(void *h, int in_chrg);
 
 struct Handle {
     void *p;
     int pad[3];
     Handle() { func_002098B8(this); }
-    ~Handle() { func_0020A4E0(this, 2); }
+    ~Handle() { mDomNodeListHandle__destroy(this, 2); }
 };
 
 struct Ref {

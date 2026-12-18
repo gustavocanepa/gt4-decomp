@@ -7,7 +7,7 @@ struct Obj {
     s32 unkC;
 };
 
-extern "C" void func_0030F308(struct Obj *arg0);
+extern "C" void stl__vector__copy_ctor_0030F308(struct Obj *arg0);
 
 extern "C" void func_0030F688(struct Obj *arg0)
 {
@@ -15,5 +15,5 @@ extern "C" void func_0030F688(struct Obj *arg0)
     arg0->unk4 = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
-    func_0030F308(arg0);
+    stl__vector__copy_ctor_0030F308(arg0);
 }

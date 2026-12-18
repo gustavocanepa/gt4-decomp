@@ -15,8 +15,8 @@ struct Equip { char pad[0x180]; };
 
 extern char D_0068E7F8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
@@ -41,7 +41,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void MCarData__IsExist(s32 *arg0, s32 arg1, VObj **arg2) {

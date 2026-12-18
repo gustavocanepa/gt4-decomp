@@ -5,7 +5,7 @@ typedef unsigned int u32;
 extern "C" char *strcpy(char *, const char *);
 extern "C" {
 int Automobile__GetExplicitCurrentLap(void *);
-u32 func_0035E3F0(void *);
+u32 race__readWordAt0x71C(void *);
 void func_003B0320(char *, int, const char *, int);
 void func_003DA518(void *, void *, const char *, int) throw();
 void func_003DA668(char *, const char *, void *, float) throw();
@@ -45,8 +45,8 @@ extern "C" void func_003DA7C8(Monitor *self, Car *car, void *owner, void *root, 
  int lap = Automobile__GetExplicitCurrentLap(ent);
  if (self->laps[id] != lap) {
   self->laps[id] = lap;
-  self->best[id] = func_0035E3F0(ent) < self->times[id];
-  self->times[id] = func_0035E3F0(ent);
+  self->best[id] = race__readWordAt0x71C(ent) < self->times[id];
+  self->times[id] = race__readWordAt0x71C(ent);
  }
  char *name = self->names[id];
  if (!*name) {
@@ -72,7 +72,7 @@ extern "C" void func_003DA7C8(Monitor *self, Car *car, void *owner, void *root, 
  else buf[0] = 0;
  val.assign(buf);
  func_004809D8(root, &String(D_006A3388), &val);
- GranTurismo4__GetTimeString(func_0035E3F0(ent), buf, 32);
+ GranTurismo4__GetTimeString(race__readWordAt0x71C(ent), buf, 32);
  val.assign(buf);
  func_004809D8(root, &String(D_006A3390), &val);
  func_0057DA20(buf, D_006A3398, Automobile__GetExplicitCurrentLap(ent));

@@ -3,9 +3,9 @@ typedef int s32;
 
 extern void *mMemoryCardManager__vtable;
 extern "C" void func_001D2518(void *, s32);
-extern "C" void func_00228480(void *, s32);
+extern "C" void mProgressHandle__destroy(void *, s32);
 extern "C" void hObject__dtor(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 struct VEntry_vcall_0 { short delta; short index; void (*fn)(void *, s32); };
 static inline void vcall_0(char *o, s32 a0) {
     VEntry_vcall_0 *e = (VEntry_vcall_0 *)(*(char **)(o + 0x0) + 0x8);
@@ -45,9 +45,9 @@ extern "C" void mMemoryCardManager__dtor(void *self, s32 deleteFlags) {
     if (((struct mMemoryCardManager *)self)->unk18 != 0) {
         vcall_1((char *)*(void **)((char *)self + 0x18), 0x3);
     }
-    func_00228480((char *)self + 0x10, 0x2);
+    mProgressHandle__destroy((char *)self + 0x10, 0x2);
     hObject__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0x34, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x34, 0x4, "RefCounter");
     }
 }

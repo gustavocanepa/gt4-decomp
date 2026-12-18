@@ -51,7 +51,7 @@ typedef signed char Elem;
 typedef vector<Elem, PlainAlloc40<Elem> > Vec;
 
 
-extern "C" unsigned int func_00575D00(void);
+extern "C" unsigned int libstream__passAddress0x8744D0AsArg0_00575D00(void);
 extern "C" void func_005CD968(Vec *);
 /* Note that the constructor's setup reads the fields before setting them: bytes() is computed
    from uninitialised values, as in the original, so the old size is effectively arbitrary. */
@@ -67,7 +67,7 @@ struct Image {
         unsigned int old = bytes();
         width = w; height = h; depth = d; layers = l; bytesPerPixel = b;
         unsigned int size = bytes();
-        unsigned int avail = func_00575D00();
+        unsigned int avail = libstream__passAddress0x8744D0AsArg0_00575D00();
         if (size != old) {
             func_005CD968(&pixels);
             if (avail >= size) pixels.resize(size);

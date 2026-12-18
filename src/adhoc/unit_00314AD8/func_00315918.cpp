@@ -1,14 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef unsigned int u32;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_00312370(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
 struct Rep {
     u32 len, cap, ref, selfish;
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() { if (--ref == 0) operator delete(this, sizeof(Rep) + cap); }
 };
 struct Str { char *p; char pad[12]; };
@@ -30,8 +30,8 @@ extern "C" u32 hArray__size(void *);
 extern "C" int hInt__GetClassID();
 extern "C" int hFloat__GetClassID();
 extern "C" int hString__GetClassID();
-extern "C" void func_00309360(void *, void *);
-extern "C" void func_00309378(void *, int);
+extern "C" void RefHandle__copyRetained_00309360(void *, void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
 extern "C" int hObject__isInstanceOf(void *, int);
 extern "C" char *func_00314AD8(void *);
 extern "C" int func_0057DD28(char *, const char *, void *);
@@ -54,8 +54,8 @@ static inline float floatcall(void *o) {
 struct OH {
     void *p;
     char pad[12];
-    OH(void *v) { func_00309360(this, v); }
-    ~OH() { func_00309378(this, 2); }
+    OH(void *v) { RefHandle__copyRetained_00309360(this, v); }
+    ~OH() { RefHandle__destroy_00309378(this, 2); }
 };
 /* sprintf-style formatter: up to 16 script values (int, float or string) as the argument list */
 extern "C" void *func_00315918(void *out, void *format, H *args) {
@@ -80,9 +80,9 @@ extern "C" void *func_00315918(void *out, void *format, H *args) {
                 if (hObject__isInstanceOf(o, hString__GetClassID())) {
                     H str;
                     H *ps = &str;
-                    func_00312370(ps, ph);
+                    hString__initHandleFromCast(ps, ph);
                     values[i] = (long)func_00314AD8(ps->p);
-                    func_00312318(ps, 2);
+                    hStringHandle__destroy(ps, 2);
                 }
             }
         }
@@ -93,7 +93,7 @@ extern "C" void *func_00315918(void *out, void *format, H *args) {
     Str *ps = &s;
     init(ps);
     func_005C2630(ps, 0, (u32)-1, b, func_0057F260(b));
-    func_00314B20(out, ps);
+    hString__allocateHandle(out, ps);
     release(ps);
     return out;
 }

@@ -8,8 +8,8 @@ typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s);
 
 struct Rep {
@@ -20,7 +20,7 @@ struct Rep {
     char *data() { return (char *)(this + 1); }
     char &operator[](u32 s) { return data()[s]; }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -91,27 +91,27 @@ struct String2 {
 };
 
 extern "C" int func_004EC078(void *obj, String2 *s);
-extern "C" void func_00312370(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" void *func_001D6ED8(void *, void *) throw();
-extern "C" void func_001D6E80(void *, int) throw();
-extern "C" String *func_00314920(void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void *mHttp__initHandleFromCast(void *, void *) throw();
+extern "C" void mHttpHandle__destroy(void *, int) throw();
+extern "C" String *adhoc__add0x10ToInput_00314920(void *);
 
 extern "C" void MHttp__set_proxy(void *a0, void *a1, int a2, void *a3) {
     if (a2 > 0) {
         void *buf0[4];
         void *buf1[4];
-        func_00312370(buf0, a3);
+        hString__initHandleFromCast(buf0, a3);
         void **pb = buf1;
-        func_001D6ED8(pb, a1);
+        mHttp__initHandleFromCast(pb, a1);
         struct O { char pad[0x10]; char f; } *o = (O *)pb[0];
         char *p = &o->f;
-        const char *c = func_00314920(buf0[0])->c_str();
+        const char *c = adhoc__add0x10ToInput_00314920(buf0[0])->c_str();
         {
             String2 t(c);
             func_004EC078(p + 0xA8, &t);
         }
-        func_001D6E80(pb, 2);
-        func_00312318(buf0, 2);
+        mHttpHandle__destroy(pb, 2);
+        hStringHandle__destroy(buf0, 2);
     }
 }

@@ -15,15 +15,15 @@ struct Str {
 struct VEntry_2E8 { s16 delta; s16 index; void *(*fn)(void *, void *); };
 struct VObj_2E8 { char pad0[4]; char *vtbl; };
 
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
-extern "C" void func_00221AD0(void *arg0, s32 arg1);
-extern "C" void func_00312318(void *arg0, s32 arg1);
+extern "C" void mNetConfHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
 
 extern "C" void MNetConf__IsValidIfType(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -34,14 +34,14 @@ extern "C" void MNetConf__IsValidIfType(s32 *arg0, void *arg1, s32 arg2, char **
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_00312370(buf0, arg3);
+        hString__initHandleFromCast(buf0, arg3);
         p_s3 = buf2;
-        func_00221B28(p_s3, arg1);
+        mNetConf__initHandleFromCast(p_s3, arg1);
         {
             char *obj = (char *)*p_s3;
             VEntry_2E8 *e = (VEntry_2E8 *)(((VObj_2E8 *)obj)->vtbl + 0x2E8);
             obj = obj + e->delta;
-            void *r = func_00314920((u8 *)buf0[0]);
+            void *r = adhoc__add0x10ToInput_00314920((u8 *)buf0[0]);
             t1 = e->fn(obj, r);
         }
         s32 *p_s1 = buf1;
@@ -58,7 +58,7 @@ extern "C" void MNetConf__IsValidIfType(s32 *arg0, void *arg1, s32 arg2, char **
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_00221AD0(p_s3, 0x2);
-        func_00312318(buf0, 0x2);
+        mNetConfHandle__destroy(p_s3, 0x2);
+        hStringHandle__destroy(buf0, 0x2);
     }
 }

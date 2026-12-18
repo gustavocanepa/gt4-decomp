@@ -9,15 +9,15 @@ extern void *hFileIO__vtable;
 extern "C" void hFileIO__virtual_53(void *);
 extern "C" void func_005C1648(void *);
 extern "C" void func_004AFE60(void *, s32);
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void hIO__dtor(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -53,6 +53,6 @@ extern "C" void hFileIO__dtor(hFileIODestructLayout *self, s32 deleteFlags) {
     str_release(&self->path);
     hIO__dtor(self, 0x0);
     if ((deleteFlags & 0x1) != 0) {
-        return func_00326798(self, 0xfc, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0xfc, 0x4, "RefCounter");
     }
 }

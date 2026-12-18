@@ -1,20 +1,20 @@
-/* Sets six values to 0.0 through their setters (func_0040CFB0 .. func_0040D000). The values are unnamed. */
+/* Sets six values to 0.0 through their setters (race__writeFloatAt0x3CVia0x0 .. race__writeFloatAt0x50Via0x0). The values are unnamed. */
 struct Obj;
 typedef float f32;
 
-extern "C" void func_0040CFB0(Obj **self, f32 fparg0);
-extern "C" void func_0040CFC0(Obj **self, f32 fparg0);
-extern "C" void func_0040CFD0(Obj **self, f32 fparg0);
-extern "C" void func_0040CFE0(Obj **self, f32 fparg0);
-extern "C" void func_0040CFF0(Obj **self, f32 fparg0);
-extern "C" void func_0040D000(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x3CVia0x0(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x40Via0x0(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x44Via0x0(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x48Via0x0(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x4CVia0x0(Obj **self, f32 fparg0);
+extern "C" void race__writeFloatAt0x50Via0x0(Obj **self, f32 fparg0);
 
 extern "C" void func_00406E28(Obj **self) {
     f32 zero = 0.0f;
-    func_0040CFB0(self, zero);
-    func_0040CFC0(self, zero);
-    func_0040CFD0(self, zero);
-    func_0040CFE0(self, zero);
-    func_0040CFF0(self, zero);
-    func_0040D000(self, zero);
+    race__writeFloatAt0x3CVia0x0(self, zero);
+    race__writeFloatAt0x40Via0x0(self, zero);
+    race__writeFloatAt0x44Via0x0(self, zero);
+    race__writeFloatAt0x48Via0x0(self, zero);
+    race__writeFloatAt0x4CVia0x0(self, zero);
+    race__writeFloatAt0x50Via0x0(self, zero);
 }

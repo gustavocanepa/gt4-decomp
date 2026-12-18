@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(void *arg0);
 extern "C" void RefCounter__release(void *arg0);
 
@@ -48,6 +48,6 @@ extern "C" void func_002F02E8(s32 arg0, u32 arg1) {
         }
         temp_a0_2 = *(s32 *)(temp_s4 + 8) - 4;
         *(s32 *)(temp_s4 + 8) = temp_a0_2;
-        func_00309378((void *)temp_a0_2, 2);
+        RefHandle__destroy_00309378((void *)temp_a0_2, 2);
     }
 }

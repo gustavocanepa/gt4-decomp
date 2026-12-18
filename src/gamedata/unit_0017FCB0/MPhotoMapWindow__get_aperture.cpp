@@ -22,12 +22,12 @@ static inline f32 vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_00192A58(void *);
+extern "C" void * mPhotoMapWindow__initHandleFromCast(void *);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HFloat__dtor(void *, s32);
-extern "C" void func_00192A00(void *, s32);
+extern "C" void mPhotoMapWindowHandle__destroy(void *, s32);
 
 struct func_00195AA0_v_s0 {
     char pad0[0x114];
@@ -44,7 +44,7 @@ extern "C" void MPhotoMapWindow__get_aperture(s32 *arg0, void *arg1, s32 arg2, c
     f32 t1;
     if (arg2 == 0) {
         p_s2 = buf1;
-        func_00192A58(p_s2);
+        mPhotoMapWindow__initHandleFromCast(p_s2);
         adhoc__boxFloat(buf0, *(f32 *)((char *)(*p_s2) + 0x114));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -58,14 +58,14 @@ extern "C" void MPhotoMapWindow__get_aperture(s32 *arg0, void *arg1, s32 arg2, c
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 0x2);
-        func_00192A00(p_s2, 0x2);
+        mPhotoMapWindowHandle__destroy(p_s2, 0x2);
     } else {
         if (arg2 == 1) {
-            func_00192A58(buf0);
+            mPhotoMapWindow__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             t1 = vcall_60((char *)(*(s32 *)(char *)arg3));
             ((struct func_00195AA0_v_s0 *)v_s0)->unk114 = t1;
-            func_00192A00(buf0, 0x2);
+            mPhotoMapWindowHandle__destroy(buf0, 0x2);
         }
     }
 }

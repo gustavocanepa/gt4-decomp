@@ -5,8 +5,8 @@ struct Obj {
     s32 h;
 };
 
-extern "C" void func_002F41E0(void *arg0, s32 *arg1);
-extern "C" void func_002F4210(void *arg0, int arg1);
+extern "C" void hCodeHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void hCodeHandle__destroy(void *arg0, int arg1);
 extern "C" void RefCounter__cleanup(Obj *self);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -19,7 +19,7 @@ extern "C" void hScriptMethod__cleanup(Obj *self) {
     s32 oldVal;
     RefCounter__cleanup(self);
     zero = 0;
-    func_002F41E0(buf, &zero);
+    hCodeHandle__initRetained(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -32,5 +32,5 @@ extern "C" void hScriptMethod__cleanup(Obj *self) {
         }
         *dst = newVal;
     }
-    func_002F4210(buf, 2);
+    hCodeHandle__destroy(buf, 2);
 }

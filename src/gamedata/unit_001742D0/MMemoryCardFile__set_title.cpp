@@ -30,15 +30,15 @@ struct VEntry_174650 {
 
 extern char D_00690D10[];
 
-extern "C" void func_00174148(void *arg0, void *arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void mMemoryCardFile__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
-extern "C" void func_00312318(void *arg0, s32 arg1);
-extern "C" void func_001740F0(void *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mMemoryCardFileHandle__destroy(void *arg0, s32 arg1);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -58,9 +58,9 @@ extern "C" void MMemoryCardFile__set_title(s32 *arg0, void *arg1, s32 arg2, char
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_00174148(buf0, arg1);
+        mMemoryCardFile__initHandleFromCast(buf0, arg1);
         p_s3 = buf1;
-        func_00312370(p_s3, arg3);
+        hString__initHandleFromCast(p_s3, arg3);
         {
             u8 *key = (u8 *)p_s3[0];
             VEntry_174650 *e;
@@ -71,7 +71,7 @@ extern "C" void MMemoryCardFile__set_title(s32 *arg0, void *arg1, s32 arg2, char
             obj = ((Holder_174650 *)buf0[0])->obj;
             e = (VEntry_174650 *)(((VObj_174650 *)obj)->vtbl + 0x68);
             self = obj + e->delta;
-            r = (Str *)func_00314920(key);
+            r = (Str *)adhoc__add0x10ToInput_00314920(key);
             t1 = e->fn(self, c_str(r));
             p_s1 = buf2;
             adhoc__boxInt(p_s1, t1 != 0);
@@ -88,7 +88,7 @@ extern "C" void MMemoryCardFile__set_title(s32 *arg0, void *arg1, s32 arg2, char
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_00312318(p_s3, 0x2);
-        func_001740F0(buf0, 0x2);
+        hStringHandle__destroy(p_s3, 0x2);
+        mMemoryCardFileHandle__destroy(buf0, 0x2);
     }
 }

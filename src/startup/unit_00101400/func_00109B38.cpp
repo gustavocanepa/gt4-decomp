@@ -1,6 +1,6 @@
-extern "C" void func_0021DF28(void);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void ui__passAddress0x618E40AsArg0(void);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 
 struct VEntry {
     short delta;
@@ -21,12 +21,12 @@ struct Obj {
 
 extern "C" void func_00109B38(Obj *self)
 {
-    func_00576788(self->lock);
+    acquireLock(self->lock);
     if (self->sub != 0) {
-        func_0021DF28();
+        ui__passAddress0x618E40AsArg0();
         Sub *s = self->sub;
         VEntry *e = (VEntry *)(s->vt + 0x200);
         e->fn((char *)s + e->delta);
     }
-    func_005767C0(self->lock);
+    releaseLock(self->lock);
 }

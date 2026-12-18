@@ -20,7 +20,7 @@ extern "C" s32 func_00110570(S1 *, s32);
 extern "C" void func_00110898(Arg0 *, S1 *);
 extern "C" void func_00119F28(Arg0 *, s32, Arg1 *);
 extern "C" void func_0011A168(Arg0 *, s32, Arg1 *);
-extern "C" s32 func_0035E3F0(Cfg *);
+extern "C" s32 race__readWordAt0x71C(Cfg *);
 extern "C" void RaceEntryBase__sortByRank(A60 *);
 extern "C" u8 RaceOrganization__getScore(S1 *, s32);
 extern "C" void func_003EEFE0(s32, S1 *);
@@ -65,7 +65,7 @@ extern "C" void func_00119CB8(Arg0 *arg0, s32 arg1, Arg1 *arg2) {
         s32 fp, s0, sp8;
         RaceEntryBase__sortByRank(a);
         func_003EEFE0(arg1, s1);
-        fp = func_0035E3F0(s1->p60->p8->p0->p18);
+        fp = race__readWordAt0x71C(s1->p60->p8->p0->p18);
         s0 = func_00110570(s1, 0);
         sp8 = func_004475A8(s1->p70, s0);
         func_0043AFF0(s2, s0 + 1);

@@ -37,8 +37,8 @@ static inline s32 vcall_58(VObj_58 *o) {
     VEntry_58 *e = &o->vtbl[11];
     return e->fn((char *)o + e->delta);
 }
-extern "C" void func_0017FB28(void *);
-extern "C" void func_0017FAD0(void *, s32);
+extern "C" void mOption__initHandleFromCast(void *);
+extern "C" void mOptionHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -53,13 +53,13 @@ extern "C" void MOption__get_photo_saturation(s32 *arg0, void *arg1, s32 arg2, V
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0017FB28(&buf0);
+        mOption__initHandleFromCast(&buf0);
         v_s0 = buf0.p;
         t1 = vcall_58(*arg3);
         v_s0->p10->photo_saturation = (s32)t1;
-        func_0017FAD0(&buf0, 0x2);
+        mOptionHandle__destroy(&buf0, 0x2);
     } else {
-        func_0017FB28(&buf0);
+        mOption__initHandleFromCast(&buf0);
         p_s1 = buf1;
         adhoc__boxInt(p_s1, buf0.p->p10->photo_saturation);
         if (arg0 != p_s1) {
@@ -74,6 +74,6 @@ extern "C" void MOption__get_photo_saturation(s32 *arg0, void *arg1, s32 arg2, V
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_0017FAD0(&buf0, 0x2);
+        mOptionHandle__destroy(&buf0, 0x2);
     }
 }

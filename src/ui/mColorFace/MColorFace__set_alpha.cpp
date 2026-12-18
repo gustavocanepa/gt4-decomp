@@ -12,14 +12,14 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00284B18(void *arg0, int arg1);
-extern "C" void func_00284B70(void *arg0, void *arg1);
+extern "C" void mColorFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mColorFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
-extern "C" void func_002F7BC0(void *arg0, void *arg1);
-extern "C" f32 func_002F9158(void *arg0);
+extern "C" void hFloat__initHandleFromCast(void *arg0, void *arg1);
+extern "C" f32 adhoc__readFloatAt0x10(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" s32 func_002FE250(s32 arg0);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32 arg0);
 
 extern "C" void MColorFace__set_alpha(void *arg0, void *arg1, s32 arg2, void **arg3)
 {
@@ -31,21 +31,21 @@ extern "C" void MColorFace__set_alpha(void *arg0, void *arg1, s32 arg2, void **a
     s32 *p_s0;
     if (arg2 > 0) {
         v_s3 = -1;
-        func_00284B70(buf0, arg1);
+        mColorFace__initHandleFromCast(buf0, arg1);
         p_s2 = buf1;
-        func_002F7BC0(p_s2, arg3);
+        hFloat__initHandleFromCast(p_s2, arg3);
         p_s0 = buf2;
         if (!(arg2 < 2)) {
-            func_002FC8C8(p_s0, arg3 + 1);
-            v_s3 = func_002FE250(*p_s0);
+            hInt__initHandleFromCast(p_s0, arg3 + 1);
+            v_s3 = adhoc__readWordAt0x10_002FE250(*p_s0);
             HInt__dtor(p_s0, 2);
         }
         VObj *o = (VObj *)buf0[0];
         VEntry *e = &o->vtbl[59];
         char *self = (char *)o + e->delta;
-        f32 f = func_002F9158((void *)*p_s2);
+        f32 f = adhoc__readFloatAt0x10((void *)*p_s2);
         e->fn(self, v_s3, f);
         HFloat__dtor(p_s2, 2);
-        func_00284B18(buf0, 2);
+        mColorFaceHandle__destroy(buf0, 2);
     }
 }

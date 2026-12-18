@@ -7,9 +7,9 @@ static inline f32 vcall_60(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_00255110(void *arg0, void *arg1);
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" f32 func_00267D10(s32 arg0);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" f32 ui__readFloatAt0x74(s32 arg0);
 extern "C" void mWidget__setRotate(s32 arg0, f32 fparg0);
 extern "C" void HFloat__dtor(void *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
@@ -24,9 +24,9 @@ extern "C" void MWidget__get_rotate(s32 *arg0, void *arg1, s32 arg2, char **arg3
     f32 t1;
     s32 newVal;
     s32 oldVal;
-    func_00255110(buf0, arg1);
+    mWidget__initHandleFromCast(buf0, arg1);
     if (arg2 == 0) {
-        t1 = func_00267D10(buf0[0]);
+        t1 = ui__readFloatAt0x74(buf0[0]);
         p_s1 = buf1;
         adhoc__boxFloat(p_s1, t1);
         if (arg0 != p_s1) {
@@ -46,5 +46,5 @@ extern "C" void MWidget__get_rotate(s32 *arg0, void *arg1, s32 arg2, char **arg3
         t1 = vcall_60(*arg3);
         mWidget__setRotate(v_s0, t1);
     }
-    func_002550B8(buf0, 0x2);
+    mWidgetHandle__destroy(buf0, 0x2);
 }

@@ -32,29 +32,29 @@ struct Handle {
     int pad[3];
 };
 
-extern "C" void func_00312370(Handle *h, void *arg);
-extern "C" void func_00312318(Handle *h, int in_chrg);
-extern "C" String *func_00314920(void *p);
+extern "C" void hString__initHandleFromCast(Handle *h, void *arg);
+extern "C" void hStringHandle__destroy(Handle *h, int in_chrg);
+extern "C" String *adhoc__add0x10ToInput_00314920(void *p);
 struct Obj {
     void *p;
     int pad[3];
     void *get() const { return p; }
 };
 
-extern "C" void func_001792D8(Obj *o, void *arg);
-extern "C" void func_00179280(Obj *o, int in_chrg);
+extern "C" void mMemoryCardManager__initHandleFromCast(Obj *o, void *arg);
+extern "C" void mMemoryCardManagerHandle__destroy(Obj *o, int in_chrg);
 extern "C" void func_0017C9E8(void *p, const char *s);
 
 extern "C" void MMemoryCardManager__test(void *self, void *key, int count, void *arg)
 {
     if (count > 0) {
         Handle h;
-        func_00312370(&h, arg);
+        hString__initHandleFromCast(&h, arg);
         Obj o;
-        func_001792D8(&o, key);
+        mMemoryCardManager__initHandleFromCast(&o, key);
         void *p = o.get();
-        func_0017C9E8(p, func_00314920(h.p)->c_str());
-        func_00179280(&o, 2);
-        func_00312318(&h, 2);
+        func_0017C9E8(p, adhoc__add0x10ToInput_00314920(h.p)->c_str());
+        mMemoryCardManagerHandle__destroy(&o, 2);
+        hStringHandle__destroy(&h, 2);
     }
 }

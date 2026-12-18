@@ -8,11 +8,11 @@ extern "C" void RefCounter__retain(RefObject*),RefCounter__release(RefObject*);
 struct Value{RefObject*p;Value(const Value&) __asm__("func_00309360");~Value() __asm__("func_00309378");Value&operator=(const Value&other){if(this!=&other){RefObject*next=other.p;if(next)RefCounter__retain(next);if(p)RefCounter__release(p);p=next;}return *this;}};
 struct TypeInfo{const char*name;};
 extern "C" TypeInfo*HObject__tf() throw();
-extern "C" void*func_00326750(unsigned,int,const char*);
-extern "C" void func_00326798(void*,int,int,const char*);
+extern "C" void*adhoc__allocateAligned(unsigned,int,const char*);
+extern "C" void adhoc__deallocateAligned(void*,int,int,const char*);
 template<> Value* __uninitialized_copy_aux(Value*,Value*,Value*,__false_type) __asm__("func_005D8870");
 struct Vec{int alloc;Value*start;Value*finish;Value*end;};
-static inline void deallocate(Value*p,unsigned n){if(p)func_00326798(p,n*4,4,HObject__tf()->name);}
+static inline void deallocate(Value*p,unsigned n){if(p)adhoc__deallocateAligned(p,n*4,4,HObject__tf()->name);}
 extern "C" void func_005EC278(Vec*self,Value*position,const Value&x){
  if(self->finish!=self->end){
   construct(self->finish,*(self->finish-1));
@@ -23,7 +23,7 @@ extern "C" void func_005EC278(Vec*self,Value*position,const Value&x){
  }else{
   const unsigned oldsize=self->finish-self->start;
   const unsigned len=oldsize!=0?2*oldsize:1;
-  Value*newstart=(Value*)func_00326750(len*4,4,HObject__tf()->name);
+  Value*newstart=(Value*)adhoc__allocateAligned(len*4,4,HObject__tf()->name);
   Value*newfinish=newstart;
   newfinish=uninitialized_copy(self->start,position,newstart);
   construct(newfinish,x);

@@ -5,7 +5,7 @@ struct Worker {
 struct Lock { int word; };
 extern Lock D_00873558;
 extern "C" void func_005512C0(int);
-extern "C" void func_00557F88(void *);
+extern "C" void libstream__clearWordAt0x780(void *);
 extern "C" int func_00557F90(void *);
 extern "C" void func_00558018(void *);
 extern "C" void func_00558038(void *, int);
@@ -43,7 +43,7 @@ extern "C" void func_00558330(char *w) {
             F(int, 0x770) = 0;
             F(int, 0x778) = 0;
         }
-        func_00557F88(w);
+        libstream__clearWordAt0x780(w);
     }
     func_005512C0(F(int, 0x768));
     func_005783A0(F(int, 0x788));

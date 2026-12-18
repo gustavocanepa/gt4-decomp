@@ -26,10 +26,10 @@ struct Hdr {
 
 extern char D_005D15A8[];
 extern char D_005D1260[];
-extern "C" void func_001740F0(void *, int);
-extern "C" s32 func_00174148(void *, void *);
-extern "C" void func_0017D268(void *, int) throw();
-extern "C" void func_0017D2C0(void *, void *) throw();
+extern "C" void mMemoryCardFileHandle__destroy(void *, int);
+extern "C" s32 mMemoryCardFile__initHandleFromCast(void *, void *);
+extern "C" void mMemoryCardPlayListHandle__destroy(void *, int) throw();
+extern "C" void mMemoryCardPlayList__initHandleFromCast(void *, void *) throw();
 extern "C" Hdr *func_001D1280(s32, void *);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, int);
@@ -40,12 +40,12 @@ extern "C" void *__dynamic_cast_2(void *, void *, int, void *, void *, void *);
 extern "C" void MMemoryCardPlayList__append(void **out, void *input, int count, void *arg) {
     Hdr *a[4];
     Hdr *ok = 0;
-    func_0017D2C0(a,input);
+    mMemoryCardPlayList__initHandleFromCast(a,input);
     if (count > 0) {
         Inner *inner[4];
         Inner **h=inner;
 
-    func_00174148(h, arg);
+    mMemoryCardFile__initHandleFromCast(h, arg);
     Base *b = h[0]->f10;
     s32 v = a[0]->f10;
     void *cast;
@@ -57,7 +57,7 @@ extern "C" void MMemoryCardPlayList__append(void **out, void *input, int count, 
     }
     ok = func_001D1280(v, cast);
     if (ok != 0) a[0]->f18 = 1;
-    func_001740F0(h, 2);
+    mMemoryCardFileHandle__destroy(h, 2);
 
     }
     Inner *sp10[4];
@@ -72,5 +72,5 @@ extern "C" void MMemoryCardPlayList__append(void **out, void *input, int count, 
         *out = nv;
     }
     HInt__dtor(p, 2);
-    func_0017D268(a, 2);
+    mMemoryCardPlayListHandle__destroy(a, 2);
 }

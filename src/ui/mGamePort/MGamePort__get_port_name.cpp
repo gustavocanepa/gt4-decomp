@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0029CA40(void *);
-extern "C" void func_00314B20(void *, s32);
+extern "C" void mGamePort__initHandleFromCast(void *);
+extern "C" void hString__allocateHandle(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_0029C9E8(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mGamePortHandle__destroy(void *, s32);
 
 extern "C" void MGamePort__get_port_name(s32 *arg0) {
     s32 buf0[4];
@@ -29,9 +29,9 @@ extern "C" void MGamePort__get_port_name(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_0029CA40(buf0);
+    mGamePort__initHandleFromCast(buf0);
     p_s2 = buf1;
-    func_00314B20(p_s2, buf0[0] + 0xc4);
+    hString__allocateHandle(p_s2, buf0[0] + 0xc4);
     if (arg0 != p_s2) {
         newVal = *p_s2;
         if (newVal != 0) {
@@ -43,6 +43,6 @@ extern "C" void MGamePort__get_port_name(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00312318(p_s2, 0x2);
-    func_0029C9E8(buf0, 0x2);
+    hStringHandle__destroy(p_s2, 0x2);
+    mGamePortHandle__destroy(buf0, 0x2);
 }

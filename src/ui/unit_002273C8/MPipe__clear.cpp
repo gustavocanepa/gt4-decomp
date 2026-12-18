@@ -1,12 +1,12 @@
-extern "C" void func_00227180(void *);
-extern "C" void func_00227128(void *, int);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void mPipe__initHandleFromCast(void *);
+extern "C" void mPipeHandle__destroy(void *, int);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 
 struct Lock {
     void *const m;
-    Lock(void *mutex) : m(mutex) { func_00576788(m); }
-    ~Lock() { func_005767C0(m); }
+    Lock(void *mutex) : m(mutex) { acquireLock(m); }
+    ~Lock() { releaseLock(m); }
 };
 
 struct Range {
@@ -30,7 +30,7 @@ struct Handle {
 extern "C" void MPipe__clear(void)
 {
     Handle h;
-    func_00227180(&h);
+    mPipe__initHandleFromCast(&h);
     {
         Pool *p = h.p;
         Range *r = &p->range;
@@ -39,5 +39,5 @@ extern "C" void MPipe__clear(void)
         r->last = 0;
         r->end = 0;
     }
-    func_00227128(&h, 2);
+    mPipeHandle__destroy(&h, 2);
 }

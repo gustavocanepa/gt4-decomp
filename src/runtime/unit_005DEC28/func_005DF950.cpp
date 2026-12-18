@@ -11,8 +11,8 @@ struct Vec4 {
 };
 struct Heap { const char *name; };
 extern "C" Heap *MRegion__tf() throw();
-extern "C" void *func_00326750(unsigned int,int,const char *);
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" Vec4 *func_005E0D98(Vec4 *,Vec4 *,Vec4 *,int);
 template<class I> inline Vec4 *value_type(const I &) { return 0; }
 static inline void construct(Vec4 *p,const Vec4 &v) { new(p) Vec4(v); }
@@ -25,7 +25,7 @@ static inline Vec4 *copy_range(Vec4 *a,Vec4 *b,Vec4 *r) {
 static inline void destroy_aux(Vec4 *a,Vec4 *b,Vec4 *) { for(;a!=b;++a) {} }
 static inline void destroy_range(Vec4 *a,Vec4 *b) { destroy_aux(a,b,value_type(a)); }
 static inline void dealloc(Vec4 *p,int n) {
- if(p) func_00326798(p,n*16,4,MRegion__tf()->name);
+ if(p) adhoc__deallocateAligned(p,n*16,4,MRegion__tf()->name);
 }
 static inline Vec4 *copy_back(Vec4 *a,Vec4 *b,Vec4 *r) {
  for(int n=b-a;n>0;--n) *--r=*--b;
@@ -42,7 +42,7 @@ extern "C" void func_005DF950(Vector *v,Vec4 *pos,const Vec4 &x) {
  } else {
   const size_t old_size=v->finish-v->start;
   const size_t len=old_size!=0?2*old_size:1;
-  Vec4 *new_start=(Vec4 *)func_00326750(len*16,4,MRegion__tf()->name);
+  Vec4 *new_start=(Vec4 *)adhoc__allocateAligned(len*16,4,MRegion__tf()->name);
   Vec4 *new_finish=new_start;
   new_finish=copy_range(v->start,pos,new_start);
   construct(new_finish,x);

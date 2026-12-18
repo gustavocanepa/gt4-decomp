@@ -16,8 +16,8 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0016D848(void *);
-extern "C" void func_0016D7F0(void *, s32);
+extern "C" void mGarage__initHandleFromCast(void *);
+extern "C" void mGarageHandle__destroy(void *, s32);
 extern "C" s32 func_00435920(s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -29,9 +29,9 @@ extern "C" void MGarage__isFull(s32 *arg0) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_0016D848(buf0);
+    mGarage__initHandleFromCast(buf0);
     v_s0 = *(s32 *)((char *)buf0[0] + 0x10);
-    func_0016D7F0(buf0, 0x2);
+    mGarageHandle__destroy(buf0, 0x2);
     adhoc__boxInt(buf0, !(func_00435920(v_s0) < 0x3e8));
     if (arg0 != buf0) {
         newVal = buf0[0];

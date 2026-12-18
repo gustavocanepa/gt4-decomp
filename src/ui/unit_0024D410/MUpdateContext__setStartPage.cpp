@@ -22,11 +22,11 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0024E3D0(void *);
-extern "C" void func_00232C78(void *, void *);
-extern "C" void func_00251BF8(s32, s32, s32);
-extern "C" void func_00232C20(void *, s32);
-extern "C" void func_0024E378(void *, s32);
+extern "C" void mUpdateContext__initHandleFromCast(void *);
+extern "C" void mRootWindow__initHandleFromCast(void *, void *);
+extern "C" void ui__writeWordIndexedAt0xC4Stride4(s32, s32, s32);
+extern "C" void mRootWindowHandle__destroy(void *, s32);
+extern "C" void mUpdateContextHandle__destroy(void *, s32);
 
 extern "C" void MUpdateContext__setStartPage(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -34,12 +34,12 @@ extern "C" void MUpdateContext__setStartPage(s32 *arg0, void *arg1, s32 arg2, ch
     s32 *p_s0;
     s32 v_s1;
     if (arg2 == 0x2) {
-        func_0024E3D0(buf0);
+        mUpdateContext__initHandleFromCast(buf0);
         p_s0 = buf1;
-        func_00232C78(p_s0, (char *)arg3 + 0x4);
+        mRootWindow__initHandleFromCast(p_s0, (char *)arg3 + 0x4);
         v_s1 = buf0[0];
-        func_00251BF8(v_s1, vcall_58((char *)(*(s32 *)(char *)arg3)), *p_s0);
-        func_00232C20(p_s0, 0x2);
-        func_0024E378(buf0, 0x2);
+        ui__writeWordIndexedAt0xC4Stride4(v_s1, vcall_58((char *)(*(s32 *)(char *)arg3)), *p_s0);
+        mRootWindowHandle__destroy(p_s0, 0x2);
+        mUpdateContextHandle__destroy(buf0, 0x2);
     }
 }

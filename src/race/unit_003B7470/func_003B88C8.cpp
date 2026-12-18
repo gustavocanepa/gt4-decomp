@@ -12,10 +12,10 @@ struct Self {
 };
 struct Quad { float x,y,z,w; };
 extern "C" {
-void *func_00496990();
-void *func_004969A0();
-void *func_00496C28();
-void *func_00496EE0();
+void *network__addressOfGlobal0x624AD0();
+void *network__addressOfGlobal0x624C48();
+void *network__addressOfGlobal0x849D60();
+void *network__readWordFromGlobal0x624C60();
 void func_00498198(Self *, int, void *, void *, float,float,float,float,float,float,float,float);
 void func_00498398(Self *, Entry *, Quad *, float,float,float,float,float);
 void func_004985F8(Self *, float *, void *, float,float,float,float);
@@ -28,7 +28,7 @@ void func_004AB040(int);
 float func_0057D2B8(float) throw();
 }
 static inline float rsqrt(float a,float b) { float r; __asm__("rsqrt.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-static inline void *get(Self *s) { void *p; if(s->p80) p=s->p80; else p=func_004969A0(); return p; }
+static inline void *get(Self *s) { void *p; if(s->p80) p=s->p80; else p=network__addressOfGlobal0x624C48(); return p; }
 static inline float length2(float x,float y) { return x*x+y*y; }
 static inline bool near(const float &a,const float &b) { float d=a-b; if(d<0.0f) d=-d; return d<0.01f; }
 extern "C" void func_003B88C8(Self *s) {
@@ -37,8 +37,8 @@ extern "C" void func_003B88C8(Self *s) {
   if(s->enabled) {
    if(s->mode==0 && s->p7c) pgluCacheTexSetPath3(s->p7c);
    if(s->enabled) {
-    void *p=func_00496990();
-    switch(s->mode) { case 1:p=func_00496EE0();break;case 2:p=func_00496C28();break; }
+    void *p=network__addressOfGlobal0x624AD0();
+    switch(s->mode) { case 1:p=network__readWordFromGlobal0x624C60();break;case 2:p=network__addressOfGlobal0x849D60();break; }
     func_004985F8(s,s->pos,p,s->n,s->r,s->g,s->b);
    }
   }

@@ -27,8 +27,8 @@ struct Server {
 
 void func_00574EB0(void *);
 void func_00574EE8(void *);
-void func_00576788(void *);
-void func_005767C0(void *);
+void acquireLock(void *);
+void releaseLock(void *);
 void func_005540B0(struct Server *, struct Request *);
 s32 func_00553DB0(struct Server *, s32, s32, s32);
 extern struct Server *D_0064CCAC;
@@ -43,10 +43,10 @@ void func_00553C28(struct Server *self) {
         do {
             func_00574EB0(self->sema);
         } while (self->ready == 0 || self->started == 0);
-        func_00576788(self->lock);
+        acquireLock(self->lock);
         r = self->head;
         while (r != 0) {
-            func_005767C0(self->lock);
+            releaseLock(self->lock);
             type = r->type;
             if (r->replied == 0) {
                 h = &self->handle[type];
@@ -56,7 +56,7 @@ void func_00553C28(struct Server *self) {
                 h = &self->reply[type];
                 if (h->fn == 0 || h->fn(h->arg, r) == 0) r->done = 1;
             }
-            func_00576788(self->lock);
+            acquireLock(self->lock);
             next = r->next;
             self->head = next;
             if (next == 0) self->tail = &self->head;
@@ -70,7 +70,7 @@ void func_00553C28(struct Server *self) {
             }
             r = self->head;
         }
-        func_005767C0(self->lock);
+        releaseLock(self->lock);
     }
 }
 

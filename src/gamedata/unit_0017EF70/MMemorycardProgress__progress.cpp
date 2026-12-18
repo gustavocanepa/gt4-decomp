@@ -4,8 +4,8 @@ extern f32 D_00618A38;
 extern f32 D_00618A3C;
 
 extern "C" void HFloat__dtor(void *arg0, int arg1);
-extern "C" void func_002F7BC0(void *arg0, void *arg1);
-extern "C" f32 func_002F9158(void *arg0);
+extern "C" void hFloat__initHandleFromCast(void *arg0, void *arg1);
+extern "C" f32 adhoc__readFloatAt0x10(void *arg0);
 extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
@@ -22,9 +22,9 @@ extern "C" void MMemorycardProgress__progress(s32 *arg0, s32 arg1, s32 arg2) {
     s32 newVal;
     s32 oldVal;
     if (arg1 > 0) {
-        func_002F7BC0(buf0, (void *)arg2);
+        hFloat__initHandleFromCast(buf0, (void *)arg2);
         pg = &D_00618A38;
-        r = func_002F9158((void *)buf0[0]);
+        r = adhoc__readFloatAt0x10((void *)buf0[0]);
         pb = &D_00618A3C;
         cur = *pg;
         p_s2 = buf1;

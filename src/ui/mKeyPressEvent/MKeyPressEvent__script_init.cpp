@@ -7,8 +7,8 @@ static inline s32 toInt(char *o) {
     return e->fn(o + e->delta);
 }
 extern "C" void MKeyEvent__script_init(void *, void *, s32);
-extern "C" void func_002AA808(void *, void *);
-extern "C" void func_002AA7B0(void *, s32);
+extern "C" void mKeyPressEvent__initHandleFromCast(void *, void *);
+extern "C" void mKeyPressEventHandle__destroy(void *, s32);
 
 struct KeyPressEvent {
     char pad0[0x30];
@@ -24,9 +24,9 @@ extern "C" void MKeyPressEvent__script_init(s32 *result, void *receiver, s32 arg
     s32 event;
     if (argc == 0x7) {
         MKeyEvent__script_init(result, receiver, 0x6);
-        func_002AA808(eventHandle, receiver);
+        mKeyPressEvent__initHandleFromCast(eventHandle, receiver);
         event = eventHandle[0];
         ((struct KeyPressEvent *)event)->repeat = toInt((char *)(((struct KeyPressArguments *)argv)->repeatArgument)) != 0;
-        func_002AA7B0(eventHandle, 0x2);
+        mKeyPressEventHandle__destroy(eventHandle, 0x2);
     }
 }

@@ -17,21 +17,21 @@ struct StackFrame {
 };
 
 extern char HSymbol__run_00322068[];
-extern "C" void func_00309378(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
 extern "C" void func_0030B410(Obj *, void *, void *);
-extern "C" void func_0030BB18(void *);
-extern "C" void func_00318538(void *, int) throw();
-extern "C" void func_00318590(void *, void *) throw();
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" void hThreadHandle__destroy(void *, int) throw();
+extern "C" void hThread__initHandleFromCast(void *, void *) throw();
 
 extern "C" void Thread__start(void *arg0, Obj **arg1, s32 arg2, s32 arg3) {
     StackFrame sp;
-    func_00318590(&sp, arg1);
+    hThread__initHandleFromCast(&sp, arg1);
     Obj **p = &sp.object;
-    func_0030BB18(p);
+    RefHandle__initEmpty_0030BB18(p);
     func_0030B410(*arg1, p, HSymbol__run_00322068);
     Obj *o = *p;
     VEntry *e = (VEntry *)(o->vtbl + 0xA0);
     e->fn((char *)o + e->delta, &sp, arg2, arg3);
-    func_00309378(p, 2);
-    func_00318538(&sp, 2);
+    RefHandle__destroy_00309378(p, 2);
+    hThreadHandle__destroy(&sp, 2);
 }

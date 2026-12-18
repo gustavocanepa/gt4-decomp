@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-nsa-nosib */
 extern "C" {
-void func_00576788(void *);
-void func_005767C0(void *);
+void acquireLock(void *);
+void releaseLock(void *);
 void *func_005A48D8(void *, int, unsigned int);
 }
 
@@ -30,7 +30,7 @@ struct Session {
 };
 
 extern "C" void func_004F0F50(Session *self, int enabled) {
-    func_00576788(self->lock);
+    acquireLock(self->lock);
     self->enabled = enabled;
     if (enabled) {
         if (self->work == 0) {
@@ -51,5 +51,5 @@ extern "C" void func_004F0F50(Session *self, int enabled) {
             self->log = 0;
         }
     }
-    func_005767C0(self->lock);
+    releaseLock(self->lock);
 }

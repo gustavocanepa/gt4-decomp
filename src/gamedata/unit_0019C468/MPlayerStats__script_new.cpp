@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0019C4D0(void *buf);
+extern "C" void mPlayerStats__allocateHandle_0019C4D0(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0019C180(void *handle, s32 flags);
+extern "C" void mPlayerStatsHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MPlayerStats__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0019C4D0(temporaryHandle);
+    mPlayerStats__allocateHandle_0019C4D0(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MPlayerStats__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0019C180(temporaryHandle, 2);
+    mPlayerStatsHandle__destroy(temporaryHandle, 2);
 }

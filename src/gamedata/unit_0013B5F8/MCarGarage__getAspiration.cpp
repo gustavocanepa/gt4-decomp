@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_0013BD68(void *arg0, s32 arg1);
-extern "C" void func_0013BDC0(void *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0);
 extern "C" s32 func_001467A0(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MCarGarage__getAspiration(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_0013BDC0(sp);
+    mCarGarage__initHandleFromCast(sp);
     {
         s32 t = func_001467A0(sp[0]);
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MCarGarage__getAspiration(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_0013BD68(sp, 2);
+    mCarGarageHandle__destroy(sp, 2);
 }

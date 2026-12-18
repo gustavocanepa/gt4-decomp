@@ -4,12 +4,12 @@ static inline void initBuiltinSymbol(BuiltinSymbol *const self, int id) { self->
 struct Rep { int len, cap, ref, sel; };
 struct Str { char *p; };
 struct Type { const char *name; };
-extern "C" void func_00325010(void *, const char *, int, void (*)(), void (*)(), void (*)());
+extern "C" void adhoc__initClassRegistration(void *, const char *, int, void (*)(), void (*)(), void (*)());
 extern "C" char *func_005C2560(Rep *);
 extern "C" unsigned func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
-extern "C" Type *func_005C11A8() throw();
-extern "C" void func_00326798(void *, int, int, const char *) throw();
+extern "C" Type *typeInfo__Char() throw();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *) throw();
 extern Rep D_00659FA8;
 extern Str D_00836448;
 extern char D_0069B588[];
@@ -26,7 +26,7 @@ static inline void destroy(Str *self) {
     Rep *r = (Rep *)(self->p - 16);
     if (--r->ref == 0) {
         int size = r->cap + 16;
-        func_00326798(r, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(r, size, 4, typeInfo__Char()->name);
     }
 }
 extern BuiltinSymbol HSymbol__OP_NOT_0029CB70;
@@ -102,21 +102,21 @@ extern BuiltinSymbol HSymbol__OP_OR_0029CB70;
 extern BuiltinSymbol HSymbol__OP_OROR_0029CB70;
 extern BuiltinSymbol HSymbol__OP_INVERT_0029CB70;
 extern char D_006196B8[], D_0069B488[];
-extern "C" void func_0029A670();
-extern "C" void func_0029A698();
-extern "C" void func_0029A6C0();
+extern "C" void mGameInputAnalog__createScriptClass();
+extern "C" void mGameInputAnalog__registerScriptClass();
+extern "C" void mGameInputAnalog__clearScriptClass();
 extern char D_006196D0[], D_0069B4D8[];
-extern "C" void func_0029AC78();
-extern "C" void func_0029ACA0();
-extern "C" void func_0029ACC8();
+extern "C" void mGameInputButton__createScriptClass();
+extern "C" void mGameInputButton__registerScriptClass();
+extern "C" void mGameInputButton__clearScriptClass();
 extern char D_006196E8[], D_0069B510[];
-extern "C" void func_0029B280();
-extern "C" void func_0029B2A8();
-extern "C" void func_0029B2D0();
+extern "C" void mGameInputData__createScriptClass();
+extern "C" void mGameInputData__registerScriptClass();
+extern "C" void mGameInputData__clearScriptClass();
 extern char D_00619700[], D_0069B548[];
-extern "C" void func_0029BB68();
-extern "C" void func_0029BB90();
-extern "C" void func_0029BBB8();
+extern "C" void mGamePort__createScriptClass();
+extern "C" void mGamePort__registerScriptClass();
+extern "C" void mGamePort__clearScriptClass();
 extern "C" void adhocStatics_0029CB70__dispatch(int initialize, int priority) {
     if (priority == 65535 && initialize == 1) initBuiltinSymbol(&HSymbol__OP_NOT_0029CB70, 0);
     if (priority == 65535 && initialize == 1) initBuiltinSymbol(&HSymbol__OP_NE_0029CB70, 1);
@@ -190,10 +190,10 @@ extern "C" void adhocStatics_0029CB70__dispatch(int initialize, int priority) {
     if (priority == 65535 && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0029CB70, 69);
     if (priority == 65535 && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0029CB70, 70);
     if (priority == 65535 && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0029CB70, 71);
-    if (priority == 65535 && initialize == 1) func_00325010(D_006196B8, D_0069B488, 84, func_0029A670, func_0029A698, func_0029A6C0);
-    if (priority == 65535 && initialize == 1) func_00325010(D_006196D0, D_0069B4D8, 52, func_0029AC78, func_0029ACA0, func_0029ACC8);
-    if (priority == 65535 && initialize == 1) func_00325010(D_006196E8, D_0069B510, 196, func_0029B280, func_0029B2A8, func_0029B2D0);
-    if (priority == 65535 && initialize == 1) func_00325010(D_00619700, D_0069B548, 200, func_0029BB68, func_0029BB90, func_0029BBB8);
+    if (priority == 65535 && initialize == 1) adhoc__initClassRegistration(D_006196B8, D_0069B488, 84, mGameInputAnalog__createScriptClass, mGameInputAnalog__registerScriptClass, mGameInputAnalog__clearScriptClass);
+    if (priority == 65535 && initialize == 1) adhoc__initClassRegistration(D_006196D0, D_0069B4D8, 52, mGameInputButton__createScriptClass, mGameInputButton__registerScriptClass, mGameInputButton__clearScriptClass);
+    if (priority == 65535 && initialize == 1) adhoc__initClassRegistration(D_006196E8, D_0069B510, 196, mGameInputData__createScriptClass, mGameInputData__registerScriptClass, mGameInputData__clearScriptClass);
+    if (priority == 65535 && initialize == 1) adhoc__initClassRegistration(D_00619700, D_0069B548, 200, mGamePort__createScriptClass, mGamePort__registerScriptClass, mGamePort__clearScriptClass);
     if (priority == 65535 && initialize == 1) construct(&D_00836448, D_0069B588);
     if (priority == 65535 && initialize == 0) destroy(&D_00836448);
 }

@@ -37,22 +37,22 @@ static inline s32 get(B *b) {
 
 extern char D_006980F0[];
 
-extern "C" void func_00221AD0(void *arg0, int arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void mNetConfHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 
 extern "C" void MNetConf__set_proxy(void *arg0, void *arg1, s32 count, void *name) {
     if (count > 0) {
         A a;
         B b;
-        func_00221B28(&a, arg1);
-        func_00312370(&b, name);
+        mNetConf__initHandleFromCast(&a, arg1);
+        hString__initHandleFromCast(&b, name);
         VObj *o = a.p;
         VEntry *e = (VEntry *)(o->vtbl + 0x258);
         char *self = (char *)o + e->delta;
-        Str *s = (Str *)func_00314920((u8 *)get(&b));
+        Str *s = (Str *)adhoc__add0x10ToInput_00314920((u8 *)get(&b));
         const char *v = D_006980F0;
         s32 len = ((Rep *)s->p)[-1].len;
         if (len != 0) {
@@ -60,7 +60,7 @@ extern "C" void MNetConf__set_proxy(void *arg0, void *arg1, s32 count, void *nam
             v = s->p;
         }
         e->fn(self, v);
-        func_00312318(&b, 2);
-        func_00221AD0(&a, 2);
+        hStringHandle__destroy(&b, 2);
+        mNetConfHandle__destroy(&a, 2);
     }
 }

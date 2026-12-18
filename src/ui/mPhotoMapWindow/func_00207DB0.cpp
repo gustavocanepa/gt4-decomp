@@ -7,10 +7,10 @@ struct Rect { f32 x, y, w, h; };
 struct VE { s16 delta; s16 pad; void (*fn)(void *, f32 *, f32 *); };
 struct W { char pad[4]; char *vtbl; };
 
-extern "C" void *func_00206868(void *) throw();
-extern "C" s32 func_00265D98(void *);
+extern "C" void *ui__readWordAt0xA4_00206868(void *) throw();
+extern "C" s32 ui__testBit13At0x98(void *);
 extern "C" void mWidget__setWindowPosition(void *, f32, f32);
-extern "C" void *func_0025C300(void *);
+extern "C" void *ui__readWordAt0x5C_0025C300(void *);
 extern "C" void func_0025B4C8(void *, f32, f32);
 
 static inline void init(Rect *r, f32 a, f32 b, f32 c, f32 d) {
@@ -33,10 +33,10 @@ static inline void unite(Rect *a, Rect *t) {
 extern "C" void func_00207DB0(void *self) {
     Rect acc;
     init(&acc, 0.0f, 0.0f, 0.0f, 0.0f);
-    W *n = (W *)func_00206868(self);
+    W *n = (W *)ui__readWordAt0xA4_00206868(self);
     if (n != 0) {
         do {
-            if (func_00265D98(n) != 0) {
+            if (ui__testBit13At0x98(n) != 0) {
                 Rect t;
                 Rect *pt = &t;
                 init(&t, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -46,7 +46,7 @@ extern "C" void func_00207DB0(void *self) {
                 Rect *pa = &acc;
                 unite(pa, pt);
             }
-            n = (W *)func_0025C300(n);
+            n = (W *)ui__readWordAt0x5C_0025C300(n);
         } while (n != 0);
     }
     func_0025B4C8(self, acc.w, acc.h);

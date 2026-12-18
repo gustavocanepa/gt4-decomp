@@ -8,7 +8,7 @@ struct Group { char pad[0x10]; u16 cnt; char pad2[2]; Item **items; };
 struct TB { int a[1]; };
 struct Mgr2 { char pad0[8]; int cnt8; int pad0c; int f10; int f14; };
 extern HT D_008496D8;
-extern "C" void func_00491DB8(Group *);
+extern "C" void engine__forwardToFree(Group *);
 extern "C" u32 func_00494460(const unsigned char *);
 extern "C" int func_0057F238(const char *, const char *) throw();
 
@@ -56,7 +56,7 @@ extern "C" void func_0048FD08(Mgr2 *m, int idx) {
             erase(it->name);
         }
     }
-    func_00491DB8(g);
+    engine__forwardToFree(g);
     tb->a[idx] = 0;
     m->cnt8--;
 }

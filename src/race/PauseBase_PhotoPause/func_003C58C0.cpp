@@ -7,7 +7,7 @@ struct Value { float x[8]; };
 struct Vec6 { float x[6]; Vec6() { x[0]=1.0f; x[1]=1.0f; x[2]=1.0f; x[3]=0.0f; x[4]=1.0f; x[5]=1.0f; } };
 extern Global *D_00622F4C;
 extern "C" Obj *func_003C3FA0() throw();
-extern "C" void *func_003C3F98(Self *) throw();
+extern "C" void *race__readWordAt0x20_003C3F98(Self *) throw();
 extern "C" void func_0033DE30(void *, Value *);
 extern "C" void func_003EFC10(Value *, float, float, float, float, float);
 extern "C" void func_003EFCE8(Vec6 *, float, float, float, float, float, float);
@@ -36,5 +36,5 @@ extern "C" void func_003C58C0(Self *self) {
         break;
     }
     }
-    func_0033DE30(func_003C3F98(self),&value);
+    func_0033DE30(race__readWordAt0x20_003C3F98(self),&value);
 }

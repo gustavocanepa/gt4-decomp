@@ -34,11 +34,11 @@ struct Hnd {
 
 extern char D_006901F0[];
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void func_0015F3E0(void *arg0, void *arg1);
-extern "C" void func_0042FBF0(void *arg0, const char *arg1);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void race__adjustArg0By0xB6C(void *arg0, const char *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -51,7 +51,7 @@ extern "C" void MGame__set_major_menu_project(void *arg0, void *arg1, s32 arg2, 
     {
         s32 buf[8];
         Str s;
-        func_0015F3E0(buf, arg1);
+        mGame__initHandleFromCast(buf, arg1);
         Obj *o = *arg3;
         Str *ps = &s;
         s32 h = buf[0];
@@ -60,14 +60,14 @@ extern "C" void MGame__set_major_menu_project(void *arg0, void *arg1, s32 arg2, 
             VEntry *e = (VEntry *)(o->vtbl + 0x18);
             e->fn(ps, (char *)o + e->delta);
         }
-        func_0042FBF0(tgt, c_str(ps));
+        race__adjustArg0By0xB6C(tgt, c_str(ps));
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_0015F388(buf, 2);
+        mGameHandle__destroy(buf, 2);
     }
 }

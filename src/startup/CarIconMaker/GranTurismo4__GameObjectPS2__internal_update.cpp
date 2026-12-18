@@ -12,8 +12,8 @@ struct Obj {
     s32 f68;
 };
 
-extern "C" void func_00576788(s32 a0);
-extern "C" void func_005767C0(s32 a0);
+extern "C" void acquireLock(s32 a0);
+extern "C" void releaseLock(s32 a0);
 extern "C" void func_00109948(struct Obj *self);
 
 extern "C" void GranTurismo4__GameObjectPS2__internal_update(struct Obj *self)
@@ -22,7 +22,7 @@ extern "C" void GranTurismo4__GameObjectPS2__internal_update(struct Obj *self)
     s32 flag = 0;
     s32 v;
 
-    func_00576788((s32)self);
+    acquireLock((s32)self);
 
     v = self->f68;
     zero = (v == 0);
@@ -31,7 +31,7 @@ extern "C" void GranTurismo4__GameObjectPS2__internal_update(struct Obj *self)
         flag = (v + 1) >= 4;
     }
 
-    func_005767C0((s32)self);
+    releaseLock((s32)self);
 
     {
         VEntry *e = (VEntry *)(self->vt + 0x30);

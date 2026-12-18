@@ -87,11 +87,11 @@ typedef s64 M2C_UNK64;
 
 #endif
 
-M2C_UNK func_0057DD98();                            /* extern */
+M2C_UNK libstream__storeAddress0x689F78At0x0();                            /* extern */
 
 extern char D_00689DB0[];
 M2C_UNK func_00576168(void *arg0, s32 arg1) {
-    func_0057DD98();
+    libstream__storeAddress0x689F78At0x0();
     M2C_FIELD(arg0, s32 *, 0) = (s32)D_00689DB0;
     M2C_FIELD(arg0, s32 *, 0x10C) = 0;
     M2C_FIELD(arg0, s32 *, 0x108) = 0;

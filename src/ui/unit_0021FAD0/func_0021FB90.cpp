@@ -5,9 +5,9 @@ struct Info {const char *name;};
 struct Obj {int word;char *vt;};
 struct Movie {char pad[0xf0];Str name;char p[0x20];Obj *movie;};
 extern "C" char *func_005C2560(Rep *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
-static inline void destroy(Str *s){Rep *q=(Rep *)(s->p-0x10);if(--q->ref==0){int n=q->cap+0x10;func_00326798(q,n,4,func_005C11A8()->name);}}
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
+static inline void destroy(Str *s){Rep *q=(Rep *)(s->p-0x10);if(--q->ref==0){int n=q->cap+0x10;adhoc__deallocateAligned(q,n,4,typeInfo__Char()->name);}}
 static inline char *grab(char *d){Rep *r=(Rep *)(d-0x10);if(r->sel)return func_005C2560(r);r->ref=r->ref+1;return d;}
 static inline bool present(Obj *p){return p != 0;}
 extern "C" void func_0021FB90(Movie *self,Str *src){

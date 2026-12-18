@@ -23,12 +23,12 @@ struct Obj {
 
 extern char mDomNode__vtable[];
 extern char D_006974B0[];
-extern "C" S00659988 *func_005C11A8(Obj *self) throw();
+extern "C" S00659988 *typeInfo__Char(Obj *self) throw();
 extern "C" void func_005D7C40(void *, TNode *) throw();
 extern "C" void func_005D7D10(void *, TNode *) throw();
 extern "C" S00659988 *func_005D8210(void);
 extern "C" S00659988 *func_005D8260(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void hObject__dtor(void *, s32);
 
 extern "C" void mDomNode__dtor(Obj *self, s32 flags) {
@@ -38,7 +38,7 @@ extern "C" void mDomNode__dtor(Obj *self, s32 flags) {
         Rep *q = (Rep *)(self->str) - 1;
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8(self)->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char(self)->name);
         }
     }
     Map *m2 = &self->m2;
@@ -50,7 +50,7 @@ extern "C" void mDomNode__dtor(Obj *self, s32 flags) {
         m2->size = 0;
     }
     TNode *h2 = m2->header;
-    func_00326798(h2, 0x18, 4, func_005D8260()->name);
+    adhoc__deallocateAligned(h2, 0x18, 4, func_005D8260()->name);
     if (m1->size != 0) {
         func_005D7C40(m1, m1->header->parent);
         m1->header->left = m1->header;
@@ -59,8 +59,8 @@ extern "C" void mDomNode__dtor(Obj *self, s32 flags) {
         m1->size = 0;
     }
     TNode *h1 = m1->header;
-    func_00326798(h1, 0x18, 4, func_005D8210()->name);
+    adhoc__deallocateAligned(h1, 0x18, 4, func_005D8210()->name);
     hObject__dtor(self, 0);
     if (flags & 1)
-        return func_00326798(self, 0x34, 4, D_006974B0);
+        return adhoc__deallocateAligned(self, 0x34, 4, D_006974B0);
 }

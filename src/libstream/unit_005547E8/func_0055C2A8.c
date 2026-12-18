@@ -11,7 +11,7 @@ extern Handlers_0055C2A8 SDDRV__VoiceSystem__master_;
 void func_0055C398(int mask, int a, int b);
 void func_0055C458(int mask, int a);
 void func_0055C268(void);
-void func_0055C288(void);
+void libstream__passAddress0x650EC8AsArg0_0055C288(void);
 void func_00568060(int n, void (*fn)(void), int arg);
 
 void func_0055C2A8(void) {
@@ -22,5 +22,5 @@ void func_0055C2A8(void) {
         SDDRV__VoiceSystem__master_.m68 = f;
         SDDRV__VoiceSystem__master_.m5C = f;
     }
-    func_00568060(1, func_0055C288, 0);
+    func_00568060(1, libstream__passAddress0x650EC8AsArg0_0055C288, 0);
 }

@@ -17,12 +17,12 @@ struct S00659988 {
 };
 
 extern char D_0069DDB8[];
-extern "C" s32 func_00326750(s32, s32, void *);
+extern "C" s32 adhoc__allocateAligned(s32, s32, void *);
 extern "C" void hObject__structor_0(s32);
-extern "C" void func_00309348(void *, void *);
+extern "C" void RefHandle__initRetained_00309348(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00309378(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
 
 extern "C" void Object__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -32,10 +32,10 @@ extern "C" void Object__script_new(s32 *result) {
     s32 newObject;
     s32 oldObject;
     instanceAddress = objectStorage;
-    instance = func_00326750(0x10, 0x4, &D_0069DDB8);
+    instance = adhoc__allocateAligned(0x10, 0x4, &D_0069DDB8);
     hObject__structor_0(instance);
     objectStorage[0] = instance;
-    func_00309348(temporaryHandle, instanceAddress);
+    RefHandle__initRetained_00309348(temporaryHandle, instanceAddress);
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -47,5 +47,5 @@ extern "C" void Object__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00309378(temporaryHandle, 0x2);
+    RefHandle__destroy_00309378(temporaryHandle, 0x2);
 }

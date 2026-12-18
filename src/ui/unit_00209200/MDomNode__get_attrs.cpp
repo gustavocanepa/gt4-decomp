@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" void func_00208F70(s32 *arg0);
+extern "C" void mDomNode__initHandleFromCast(s32 *arg0);
 extern "C" void func_00209D98(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_002ED5C0(s32 *arg0, s32 arg1);
-extern "C" void func_00208F18(s32 *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mDomNodeHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MDomNode__get_attrs(s32 *arg0) {
     s32 buf0[4];
@@ -14,7 +14,7 @@ extern "C" void MDomNode__get_attrs(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_00208F70(p1);
+    mDomNode__initHandleFromCast(p1);
     func_00209D98(buf0, *p1);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -27,6 +27,6 @@ extern "C" void MDomNode__get_attrs(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 2);
-    func_00208F18(p1, 2);
+    hArrayHandle__destroy(buf0, 2);
+    mDomNodeHandle__destroy(p1, 2);
 }

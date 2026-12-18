@@ -14,7 +14,7 @@ void func_003DA7C8(void *,void *,void *,void *,int) throw();
 void func_004768C0(void *);
 void func_00476AE8(void *,const char *);
 void func_0047FCF8(void *,void *);
-void func_00480638(void *,int);
+void engine__writeWordPairAt0x68And0x6C(void *,int);
 char *func_00480878(void *,const void *);
 int func_004809D8(void *,const void *,void *);
 void func_00575DA0(void *) throw();
@@ -44,7 +44,7 @@ extern "C" void RaceMonitor__setState(char *self,char *ctx){
    if(widget){
     func_003DA7C8(self,car,F(self,void *,4),widget,i==0);
     F(widget,int,0x74)=1;
-    func_00480638(widget,selected);
+    engine__writeWordPairAt0x68And0x6C(widget,selected);
     func_0047FCF8(widget,F(self,void *,4));
     func_0047FCF8(widget,F(self,void *,4));
    }

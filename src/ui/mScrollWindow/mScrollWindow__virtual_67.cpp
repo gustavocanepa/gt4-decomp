@@ -5,23 +5,23 @@ struct Obj { char pad[0xbc]; void *clip,*space; char bars[0x70]; };
 extern Rep D_00659FA8;
 extern char D_0069CB10[],D_0069CB18[],D_0069CB20[],D_0069CB28[];
 extern "C" void mTextFace__virtual_67();
-extern "C" void *func_0030BB18(void *);
+extern "C" void *RefHandle__initEmpty_0030BB18(void *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,int,int,const char *,int);
 extern "C" int HSymID__GetID(Str *);
 extern "C" void func_003069F8(void *,void *,void *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
-extern "C" void *func_00204D88(void *,void *);
-extern "C" void func_00204D30(void *,int);
-extern "C" void func_00309378(void *,int);
-extern "C" void func_00266438(void *,int);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
+extern "C" void *mComposite__initHandleFromCast(void *,void *);
+extern "C" void mCompositeHandle__destroy(void *,int);
+extern "C" void RefHandle__destroy_00309378(void *,int);
+extern "C" void ui__setBit7At0x9C(void *,int);
 extern "C" void func_002D1B78(void *,int,void *) throw();
 extern "C" void func_002D2020(void *,void *) throw();
 extern "C" void mScrollWindow__virtual_67(Obj *o,int arg) {
  int handle[4],name[4]; Str a,b,c,d;
- mTextFace__virtual_67(); func_0030BB18(handle);
+ mTextFace__virtual_67(); RefHandle__initEmpty_0030BB18(handle);
  int *pn=name;
  {
  const char *src=D_0069CB10;
@@ -35,8 +35,8 @@ extern "C" void mScrollWindow__virtual_67(Obj *o,int arg) {
  pn[0]=HSymID__GetID(ps);
  func_003069F8(o,handle,pn);
  Rep *q=(Rep *)(ps->p-16);
- if(--q->ref==0) {int size=q->cap+16;func_00326798(q,size,4,func_005C11A8()->name);}
- if(__builtin_expect(handle[0],0)) {func_00204D88(pn,handle); o->clip=(void *)pn[0];func_00204D30(pn,2);} else o->clip=0;
+ if(--q->ref==0) {int size=q->cap+16;adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);}
+ if(__builtin_expect(handle[0],0)) {mComposite__initHandleFromCast(pn,handle); o->clip=(void *)pn[0];mCompositeHandle__destroy(pn,2);} else o->clip=0;
  }
  o->space=0;
  if(o->clip) {
@@ -52,11 +52,11 @@ extern "C" void mScrollWindow__virtual_67(Obj *o,int arg) {
  pn[0]=HSymID__GetID(ps);
  func_003069F8(o->clip,handle,pn);
  Rep *q=(Rep *)(ps->p-16);
- if(--q->ref==0) {int size=q->cap+16;func_00326798(q,size,4,func_005C11A8()->name);}
- if(__builtin_expect(handle[0],0)) {func_00204D88(pn,handle); o->space=(void *)pn[0];func_00204D30(pn,2);}
+ if(--q->ref==0) {int size=q->cap+16;adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);}
+ if(__builtin_expect(handle[0],0)) {mComposite__initHandleFromCast(pn,handle); o->space=(void *)pn[0];mCompositeHandle__destroy(pn,2);}
  }
  }
- if(o->space) func_00266438(o->space,1);
+ if(o->space) ui__setBit7At0x9C(o->space,1);
  void *hbar;
  {
  const char *src=D_0069CB20;
@@ -70,8 +70,8 @@ extern "C" void mScrollWindow__virtual_67(Obj *o,int arg) {
  pn[0]=HSymID__GetID(ps);
  func_003069F8(o,handle,pn);
  Rep *q=(Rep *)(ps->p-16);
- if(--q->ref==0) {int size=q->cap+16;func_00326798(q,size,4,func_005C11A8()->name);}
- if(__builtin_expect(handle[0],0)) {func_00204D88(pn,handle); hbar=(void *)pn[0];func_00204D30(pn,2);} else hbar=0;
+ if(--q->ref==0) {int size=q->cap+16;adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);}
+ if(__builtin_expect(handle[0],0)) {mComposite__initHandleFromCast(pn,handle); hbar=(void *)pn[0];mCompositeHandle__destroy(pn,2);} else hbar=0;
  }
  void *vbar;
  {
@@ -86,11 +86,11 @@ extern "C" void mScrollWindow__virtual_67(Obj *o,int arg) {
  pn[0]=HSymID__GetID(ps);
  func_003069F8(o,handle,pn);
  Rep *q=(Rep *)(ps->p-16);
- if(--q->ref==0) {int size=q->cap+16;func_00326798(q,size,4,func_005C11A8()->name);}
- if(__builtin_expect(handle[0],0)) {func_00204D88(pn,handle); vbar=(void *)pn[0];func_00204D30(pn,2);} else vbar=0;
+ if(--q->ref==0) {int size=q->cap+16;adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);}
+ if(__builtin_expect(handle[0],0)) {mComposite__initHandleFromCast(pn,handle); vbar=(void *)pn[0];mCompositeHandle__destroy(pn,2);} else vbar=0;
  }
   
- func_00309378(handle,2);
+ RefHandle__destroy_00309378(handle,2);
  func_002D1B78(o->bars,arg,hbar);func_002D1B78((o->bars+0x38),arg,vbar);
  func_002D2020(o->bars,o);func_002D2020((o->bars+0x38),o);
 }

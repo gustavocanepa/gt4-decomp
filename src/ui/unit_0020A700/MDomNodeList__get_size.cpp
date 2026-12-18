@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_0020A538(s32 *arg0);
+extern "C" void mDomNodeList__initHandleFromCast(s32 *arg0);
 extern "C" s32 func_0020A998(s32 arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
-extern "C" void func_0020A4E0(s32 *arg0, s32 arg1);
+extern "C" void mDomNodeListHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MDomNodeList__get_size(s32 *arg0) {
     s32 buf0[4];
@@ -15,7 +15,7 @@ extern "C" void MDomNodeList__get_size(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_0020A538(p1);
+    mDomNodeList__initHandleFromCast(p1);
     adhoc__boxInt(buf0, func_0020A998(*p1));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -29,5 +29,5 @@ extern "C" void MDomNodeList__get_size(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_0020A4E0(p1, 2);
+    mDomNodeListHandle__destroy(p1, 2);
 }

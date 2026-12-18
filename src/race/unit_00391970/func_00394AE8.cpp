@@ -1,9 +1,9 @@
 typedef int s32;
 
-extern s32 func_0044CA88(void);
+extern s32 race__readWordFromGlobal0x623810(void);
 extern void func_00394B10(s32);
 
 void func_00394AE8(void)
 {
-    func_00394B10(func_0044CA88());
+    func_00394B10(race__readWordFromGlobal0x623810());
 }

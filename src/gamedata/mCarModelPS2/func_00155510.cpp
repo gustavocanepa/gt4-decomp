@@ -19,10 +19,10 @@ extern "C" void *GT4Model__CarModel__getWingFileName(void *,void *,s32);
 extern "C" void func_00459780(void *,void *);
 extern "C" Model *func_004AE1F8(s32,void *);
 extern "C" void free(s32) throw();
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" s32 func_0057F238(const char *,const char *) throw();
-extern "C" void func_001550A0(); extern "C" void func_001550C0(); extern "C" void func_001550E0(); extern "C" void func_00155100(); extern "C" void func_00155120(); extern "C" void func_00155140();
+extern "C" void func_001550A0(); extern "C" void func_001550C0(); extern "C" void func_001550E0(); extern "C" void func_00155100(); extern "C" void gamedata__passZeroAsArg2(); extern "C" void gamedata__pass1AsArg2();
 static inline void vcall(Model *p) { Entry *e=p->vt+2; e->fn((char *)p+e->delta); }
 extern "C" s32 func_00155510(Obj *self,s32 *request) {
     char path[0x40];
@@ -33,7 +33,7 @@ extern "C" s32 func_00155510(Obj *self,s32 *request) {
         self->f174=0;
         func_00154C18(self->f164);
         char *lock=self->fec;
-        func_00576788(lock);
+        acquireLock(lock);
         self->fe8=func_004AE1F8(0,data);
         if (self->fe8) {
             self->f150=1;
@@ -52,33 +52,33 @@ extern "C" s32 func_00155510(Obj *self,s32 *request) {
             self->f154=1;
             result=1;
         }
-        func_005767C0(lock);
+        releaseLock(lock);
     } else if (*request==4) {
         char *lock=self->fec;
-        func_00576788(lock);
+        acquireLock(lock);
         result=func_00155448(self,data,func_001550E0,self);
-        func_005767C0(lock);
+        releaseLock(lock);
     } else if (*request==5) {
         char *lock=self->fec;
-        func_00576788(lock);
+        acquireLock(lock);
         result=func_00155448(self,data,func_00155100,self);
-        func_005767C0(lock);
+        releaseLock(lock);
     } else if (*request==7) {
         if (self->f8a4) {
             func_00453488(self->f2a4,0);
             self->f19c=0;
             func_00154C18(self->f18c);
             char *lock=self->fec;
-            func_00576788(lock);
+            acquireLock(lock);
             self->f19c=1;
             free(self->f8a4);
             self->f8a4=0;
             result=1;
-            func_005767C0(lock);
+            releaseLock(lock);
         }
     } else if (*request==3) {
         char *lock=self->fec;
-        func_00576788(lock);
+        acquireLock(lock);
         if (self->f1d0==0 && func_0057F238(self->f874,D_0068FD88)!=0) {
             GT4Model__CarModel__getWheelFileName(self->f874,path,1);
             result=func_00155448(self,path,func_001550E0,self);
@@ -94,7 +94,7 @@ extern "C" s32 func_00155510(Obj *self,s32 *request) {
                     func_004542D8(self->f2a4,self->f894[i],first,0,tire);
                     if (func_0057F238(tire,name)!=0) {
                         GT4Model__CarModel__getTireFileName(tire,path,1);
-                        result=func_00155448(self,path,i==0?func_00155120:func_00155140,self);
+                        result=func_00155448(self,path,i==0?gamedata__passZeroAsArg2:gamedata__pass1AsArg2,self);
                         break;
                     }
                 }
@@ -111,7 +111,7 @@ extern "C" s32 func_00155510(Obj *self,s32 *request) {
                 result=1;
             }
         }
-        func_005767C0(lock);
+        releaseLock(lock);
     }
     return result;
 }

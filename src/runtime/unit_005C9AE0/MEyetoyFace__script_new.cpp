@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_001BE060(void *buf);
+extern "C" void mEyetoyFacePS2__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_001B9088(void *handle, s32 flags);
+extern "C" void mEyetoyFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MEyetoyFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_001BE060(temporaryHandle);
+    mEyetoyFacePS2__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MEyetoyFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_001B9088(temporaryHandle, 2);
+    mEyetoyFaceHandle__destroy(temporaryHandle, 2);
 }

@@ -1,11 +1,11 @@
 struct Lock;
-extern "C" void func_00576788(Lock *l);
-extern "C" void func_005767C0(Lock *l);
+extern "C" void acquireLock(Lock *l);
+extern "C" void releaseLock(Lock *l);
 
 struct Guard {
     Lock *l;
-    Guard(Lock *lock) : l(lock) { func_00576788(l); }
-    ~Guard() { func_005767C0(l); }
+    Guard(Lock *lock) : l(lock) { acquireLock(l); }
+    ~Guard() { releaseLock(l); }
 };
 
 struct Obj {

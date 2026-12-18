@@ -21,7 +21,7 @@ extern "C" void func_005677F0(void *);
 extern "C" void func_00611078(void *, void *);
 extern "C" int func_00551240(int, int);
 extern "C" int func_005782E8(int, int);
-extern "C" void func_00557F88(Self *);
+extern "C" void libstream__clearWordAt0x780(Self *);
 extern "C" void func_00557F28(Self *);
 extern "C" void func_00557C70(Self *self, float volume) {
     int tmp[8];
@@ -45,6 +45,6 @@ extern "C" void func_00557C70(Self *self, float volume) {
     self->f790 = 1.0f;
     self->f794 = 1.0f;
     self->bufB = func_005782E8(0, 0xFF);
-    func_00557F88(self);
+    libstream__clearWordAt0x780(self);
     func_00557F28(self);
 }

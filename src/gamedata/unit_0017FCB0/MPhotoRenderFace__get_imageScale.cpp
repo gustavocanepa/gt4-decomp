@@ -22,8 +22,8 @@ static inline f32 vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_001978D0(void *);
-extern "C" void func_00197878(void *, s32);
+extern "C" void * mPhotoRenderFace__initHandleFromCast(void *);
+extern "C" void mPhotoRenderFaceHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -43,14 +43,14 @@ extern "C" void MPhotoRenderFace__get_imageScale(s32 *arg0, void *arg1, s32 arg2
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_001978D0(buf0);
+        mPhotoRenderFace__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         t1 = vcall_60((char *)*(s32 *)arg3);
         ((struct MPhotoRenderFace__get_imageScale_v_s0 *)v_s0)->unkFC = t1;
-        func_00197878(buf0, 0x2);
+        mPhotoRenderFaceHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_001978D0(p_s1);
+        mPhotoRenderFace__initHandleFromCast(p_s1);
         adhoc__boxFloat(buf0, *(f32 *)((char *)*p_s1 + 0xfc));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -64,6 +64,6 @@ extern "C" void MPhotoRenderFace__get_imageScale(s32 *arg0, void *arg1, s32 arg2
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 0x2);
-        func_00197878(p_s1, 0x2);
+        mPhotoRenderFaceHandle__destroy(p_s1, 0x2);
     }
 }

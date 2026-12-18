@@ -12,10 +12,10 @@ struct VObj { char pad0[4]; char *vtbl; };
 
 extern char D_00698E18[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_0023DDF0(void *, int) throw();
-extern "C" void func_0023DE48(void *, void *) throw();
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mSoundHandle__destroy(void *, int) throw();
+extern "C" void mSound__initHandleFromCast(void *, void *) throw();
 extern "C" void func_0023F938(void *, const char *, float);
 
 static inline void vcall(void *ret, VObj *o) {
@@ -39,7 +39,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void MSound__fadeInMusic(void *arg0, void *arg1, s32 arg2, VObj **arg3) {
@@ -50,13 +50,13 @@ extern "C" void MSound__fadeInMusic(void *arg0, void *arg1, s32 arg2, VObj **arg
         }
         struct { s32 h[8]; } h;
         U t;
-        func_0023DE48(&h, arg1);
+        mSound__initHandleFromCast(&h, arg1);
         VObj *o0 = arg3[0];
         void *obj = (void *)h.h[0];
         vcall(&t, o0);
         const char *s = c_str(&t.s);
         release(&t.s);
         func_0023F938(obj, s, f);
-        func_0023DDF0(&h, 2);
+        mSoundHandle__destroy(&h, 2);
     }
 }

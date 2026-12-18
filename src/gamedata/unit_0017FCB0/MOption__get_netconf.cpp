@@ -28,11 +28,11 @@ static inline Inner *get(Handle *h) {
     return h->p;
 }
 
-extern "C" void func_0017FAD0(void *arg0, int arg1);
-extern "C" void *func_0017FB28(void *arg0, void *arg1);
-extern "C" void func_00221AD0(void *arg0, int arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" void func_00221ED0(void *arg0, s32 arg1);
+extern "C" void mOptionHandle__destroy(void *arg0, int arg1);
+extern "C" void *mOption__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mNetConfHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mNetConfPS2__allocateHandle_00221ED0(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
@@ -41,18 +41,18 @@ extern "C" void MOption__get_netconf(void **arg0, void *arg1, s32 arg2, void *ar
     if (arg2 > 0) {
         SrcHandle h;
         SrcHandle *ph;
-        func_0017FB28(&buf, arg1);
+        mOption__initHandleFromCast(&buf, arg1);
         ph = &h;
-        func_00221B28(ph, arg3);
+        mNetConf__initHandleFromCast(ph, arg3);
         *(Big *)(buf.p->p10 + 0x13F8) = ph->p->b;
-        func_00221AD0(ph, 2);
-        func_0017FAD0(&buf, 2);
+        mNetConfHandle__destroy(ph, 2);
+        mOptionHandle__destroy(&buf, 2);
     } else {
         Handle h;
         Handle *ph;
-        func_0017FB28(&buf, arg1);
+        mOption__initHandleFromCast(&buf, arg1);
         ph = &h;
-        func_00221ED0(ph, get(&buf)->p10 + 0x13F8);
+        mNetConfPS2__allocateHandle_00221ED0(ph, get(&buf)->p10 + 0x13F8);
         if ((void *)arg0 != (void *)ph) {
             void *p = ph->p;
             if (p != 0) {
@@ -63,7 +63,7 @@ extern "C" void MOption__get_netconf(void **arg0, void *arg1, s32 arg2, void *ar
             }
             *arg0 = p;
         }
-        func_00221AD0(ph, 2);
-        func_0017FAD0(&buf, 2);
+        mNetConfHandle__destroy(ph, 2);
+        mOptionHandle__destroy(&buf, 2);
     }
 }

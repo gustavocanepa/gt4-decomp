@@ -22,12 +22,12 @@ static inline s32 vcall_198(char *o) {
     VEntry_198 *e = &((VObj_198 *)o)->vtbl[51];
     return e->fn(o + e->delta);
 }
-extern "C" void func_00240420(void *);
+extern "C" void mStorage__initHandleFromCast(void *);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002403C8(void *, s32);
+extern "C" void mStorageHandle__destroy(void *, s32);
 
 extern "C" void MStorage__isAvailable(s32 *arg0) {
     s32 buf0[4];
@@ -36,7 +36,7 @@ extern "C" void MStorage__isAvailable(s32 *arg0) {
     s32 t1;
     s32 newVal;
     s32 oldVal;
-    func_00240420(buf0);
+    mStorage__initHandleFromCast(buf0);
     t1 = vcall_198((char *)buf0[0]);
     p_s2 = buf1;
     adhoc__boxInt(p_s2, t1);
@@ -52,5 +52,5 @@ extern "C" void MStorage__isAvailable(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(p_s2, 0x2);
-    func_002403C8(buf0, 0x2);
+    mStorageHandle__destroy(buf0, 0x2);
 }

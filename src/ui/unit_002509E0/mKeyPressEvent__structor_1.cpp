@@ -53,19 +53,19 @@ struct EventPtr {
     KeyEvent *p;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void mWindowEvent__structor_0(KeyEvent *event, Window *window, void *target);
-extern "C" EventHandle *func_002A95E0(EventHandle *handle, const EventPtr &event);
-extern "C" void func_002AA7B0(EventHandle *handle, int flags) throw();
-extern "C" void func_002AB508(EventHandle *handle, int flags) throw();
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void mWindowEvent__construct(KeyEvent *event, Window *window, void *target);
+extern "C" EventHandle *mKeyEventHandle__initRetained(EventHandle *handle, const EventPtr &event);
+extern "C" void mKeyPressEventHandle__destroy(EventHandle *handle, int flags) throw();
+extern "C" void mKeyReleaseEventHandle__destroy(EventHandle *handle, int flags) throw();
 extern "C" void func_00250CE0(PadInput *self, EventHandle *handle) throw();
 extern "C" void func_00230EC0(Window *window, float *x, float *y);
 extern "C" int mKeyPressEvent__structor_0(PadInput *self, int port, int unused, Window *window);
 extern "C" int func_00250FC0(PadInput *self, int port);
 extern "C" void *func_0022F1F0(Window *window, int port);
 extern "C" void *func_0022F350(Window *window);
-extern "C" int func_00233E08(void *target);
-extern "C" int func_00251880(PadInput *self, int port);
+extern "C" int ui__testBit2At0xE8(void *target);
+extern "C" int ui__readWordIndexedAt0x98Stride4(PadInput *self, int port);
 extern "C" int func_00251860(PadInput *self, int port);
 extern "C" void func_00251838(PadInput *self, int port);
 extern "C" void func_00251890(PadInput *self, int port, int held);
@@ -89,8 +89,8 @@ static inline float axis(PadInput *o, int port, int n)
 struct NewKeyPress : EventPtr {
     NewKeyPress(Window *w, void *target, int key, int source, float x, float y, int repeat)
     {
-        KeyEvent *e = (KeyEvent *)func_00326750(0x34, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        KeyEvent *e = (KeyEvent *)adhoc__allocateAligned(0x34, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->key = key;
         e->source = source;
         e->x = x;
@@ -104,8 +104,8 @@ struct NewKeyPress : EventPtr {
 struct NewKeyRelease : EventPtr {
     NewKeyRelease(Window *w, void *target, int key, int source, float x, float y)
     {
-        KeyEvent *e = (KeyEvent *)func_00326750(0x30, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        KeyEvent *e = (KeyEvent *)adhoc__allocateAligned(0x30, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->key = key;
         e->source = source;
         e->x = x;
@@ -118,14 +118,14 @@ struct NewKeyRelease : EventPtr {
 static inline void postPress(PadInput *self, EventHandle &h, Window *w, void *target, int key, int source,
                              float x, float y, int repeat)
 {
-    func_002A95E0(&h, NewKeyPress(w, target, key, source, x, y, repeat));
+    mKeyEventHandle__initRetained(&h, NewKeyPress(w, target, key, source, x, y, repeat));
     func_00250CE0(self, &h);
 }
 
 static inline void postRelease(PadInput *self, EventHandle &h, Window *w, void *target, int key, int source,
                                float x, float y)
 {
-    func_002A95E0(&h, NewKeyRelease(w, target, key, source, x, y));
+    mKeyEventHandle__initRetained(&h, NewKeyRelease(w, target, key, source, x, y));
     func_00250CE0(self, &h);
 }
 
@@ -186,31 +186,31 @@ extern "C" int mKeyPressEvent__structor_1(PadInput *self, int port, Window *w, v
         for (int i = 0; D_006192E0[i].key != 0xFFFFFF; i++) {
             if (pressed & D_006192E0[i].mask) {
                 postPress(self, h, w, target, D_006192E0[i].key, port | 0x10, x, y, 0);
-                func_002AA7B0(&h, 2);
+                mKeyPressEventHandle__destroy(&h, 2);
                 posted = 1;
                 func_00251EA0(self, D_006192E0[i].key);
             }
             if (released & D_006192E0[i].mask) {
                 postRelease(self, h, w, target, D_006192E0[i].key, port | 0x10, x, y);
-                func_002AB508(&h, 2);
+                mKeyReleaseEventHandle__destroy(&h, 2);
                 posted = 1;
             }
         }
-        int held = func_00251880(self, port);
-        if (func_00233E08(target)) {
+        int held = ui__readWordIndexedAt0x98Stride4(self, port);
+        if (ui__testBit2At0xE8(target)) {
             /* One direction at a time: a released direction that was a tap sends its press first. */
             for (int i = 0; i < 4; i++) {
                 if (released & D_006192A0[i].mask) {
                     if (held == D_006192A0[i].mask && !func_00251860(self, port)) {
                         postPress(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y, 0);
-                        func_002AA7B0(&h, 2);
+                        mKeyPressEventHandle__destroy(&h, 2);
                         posted = 1;
                         postRelease(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y);
-                        func_002AB508(&h, 2);
+                        mKeyReleaseEventHandle__destroy(&h, 2);
                         break;
                     }
                     postRelease(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y);
-                    func_002AB508(&h, 2);
+                    mKeyReleaseEventHandle__destroy(&h, 2);
                     posted = 1;
                     break;
                 }
@@ -223,7 +223,7 @@ extern "C" int mKeyPressEvent__structor_1(PadInput *self, int port, Window *w, v
                 for (int i = 4; i < 8; i++) {
                     if ((now & 0xF) == D_006192A0[i].mask) {
                         postPress(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y, 0);
-                        func_002AA7B0(&h, 2);
+                        mKeyPressEventHandle__destroy(&h, 2);
                         posted = 1;
                         break;
                     }
@@ -234,12 +234,12 @@ extern "C" int mKeyPressEvent__structor_1(PadInput *self, int port, Window *w, v
             for (int i = 0; i < 4; i++) {
                 if (pressed & D_006192A0[i].mask) {
                     postPress(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y, 0);
-                    func_002AA7B0(&h, 2);
+                    mKeyPressEventHandle__destroy(&h, 2);
                     posted = 1;
                 }
                 if (released & D_006192A0[i].mask) {
                     postRelease(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y);
-                    func_002AB508(&h, 2);
+                    mKeyReleaseEventHandle__destroy(&h, 2);
                     posted = 1;
                 }
             }
@@ -250,11 +250,11 @@ extern "C" int mKeyPressEvent__structor_1(PadInput *self, int port, Window *w, v
         }
     } else if (func_002517E0(self, port)) {
         /* Nothing changed: repeat the held direction (diagonals too where the target wants them). */
-        int n = func_00233E08(target) ? 8 : 4;
+        int n = ui__testBit2At0xE8(target) ? 8 : 4;
         for (int i = 0; i < n; i++) {
             if ((now & 0xF) == D_006192A0[i].mask) {
                 postPress(self, h, w, target, D_006192A0[i].key, port | 0x10, x, y, 1);
-                func_002AA7B0(&h, 2);
+                mKeyPressEventHandle__destroy(&h, 2);
                 posted = 1;
                 break;
             }

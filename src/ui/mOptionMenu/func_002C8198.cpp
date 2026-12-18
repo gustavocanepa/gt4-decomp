@@ -17,16 +17,16 @@ extern char D_0069C760[];
 extern "C" char *func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,s32,s32,const char *,s32);
-extern "C" TI *func_005C11A8();
-extern "C" void func_00326798(void *,s32,s32,const char *);
-extern "C" void *func_002C8180(void *) throw();
-extern "C" void func_002556B0(void *);
+extern "C" TI *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,s32,s32,const char *);
+extern "C" void *ui__passWordAt0xD8AsSecondArg(void *) throw();
+extern "C" void RefHandle__initEmpty_002556B0(void *);
 extern "C" s32 HSymID__GetID(void *);
 extern "C" void func_003069F8(void *,void *,void *);
 extern "C" void *func_00263368(void *,void *);
 extern "C" void mWidget__setWindowPosition(void *,float,float);
 extern "C" void mWidget__setActive(void *,void *);
-extern "C" void func_002550B8(void *,s32);
+extern "C" void mWidgetHandle__destroy(void *,s32);
 extern "C" void func_002C8410(void *,void *);
 static inline void init(Str *s,const char *src) {
  Rep *r=&D_00659FA8; char *d;
@@ -37,13 +37,13 @@ static inline void init(Str *s,const char *src) {
 }
 static inline void destroy(Str *s) {
  Rep *q=(Rep *)(s->p-16);
- if (--q->ref==0) { s32 cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); }
+ if (--q->ref==0) { s32 cap=q->cap+16; adhoc__deallocateAligned(q,cap,4,typeInfo__Char()->name); }
 }
 extern "C" void func_002C8198(Obj *self,s32 arg1) {
- void *item=func_002C8180(self);
+ void *item=ui__passWordAt0xD8AsSecondArg(self);
  if (item) {
   Handle h0; Handle h1; Str s; Str t;
-  func_002556B0(&h0);
+  RefHandle__initEmpty_002556B0(&h0);
   Handle *ph=&h1; Str *ps=&s;
   init(ps,D_0069C760);
   ph->p=(void *)HSymID__GetID(ps);
@@ -61,6 +61,6 @@ extern "C" void func_002C8198(Obj *self,s32 arg1) {
   mWidget__setActive(ph->p,0);
   if (__builtin_expect((s32)h0.p, 0)) { E3 *e=(E3 *)(self->vt+0x338); e->fn((char *)self+e->d,arg1,h0.p); }
   E4 *e4=(E4 *)(self->vt+0x328); e4->fn((char *)self+e4->d,arg1,ph->p,self->c0);
-  func_002550B8(ph,2); func_002550B8(&h0,2); func_002C8410(self,item);
+  mWidgetHandle__destroy(ph,2); mWidgetHandle__destroy(&h0,2); func_002C8410(self,item);
  }
 }

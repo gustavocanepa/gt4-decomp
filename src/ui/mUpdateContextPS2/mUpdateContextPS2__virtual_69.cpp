@@ -3,9 +3,9 @@ struct Str { char *p; };
 struct Obj { int a; char pad[12]; void *data; char pad2[12]; };
 extern char D_00697A98[];
 extern "C" void *func_002147D8(void *, Str *, int *) throw();
-extern "C" void func_002106E0(void *, int *) throw();
-extern "C" void func_002106F8(void *, Obj *) throw();
-extern "C" void func_00273570(Obj *, int);
+extern "C" void RefHandle__initRetained_002106E0(void *, int *) throw();
+extern "C" void RefHandle__copyRetained_002106F8(void *, Obj *) throw();
+extern "C" void RefHandle__destroy_00273570(Obj *, int);
 extern "C" void func_00273830(Obj *);
 extern "C" void func_00273728(int, void *, int);
 extern "C" void func_004AE230(Obj *, const char *, int);
@@ -28,7 +28,7 @@ extern "C" void *mUpdateContextPS2__virtual_69(void *ret, void *self, Str *name,
         func_004AE230(po, c_str(name), 1);
         if (__builtin_expect(po->a, 0)) {
             z1 = 0;
-            func_002106E0(ret, &z1);
+            RefHandle__initRetained_002106E0(ret, &z1);
             return ret;
         } else {
             p = o.data;
@@ -38,14 +38,14 @@ extern "C" void *mUpdateContextPS2__virtual_69(void *ret, void *self, Str *name,
         p = func_002147D8(self, name, &sp0);
         if (p == 0) {
             z2 = 0;
-            func_002106E0(ret, &z2);
+            RefHandle__initRetained_002106E0(ret, &z2);
             return ret;
         }
     }
     Obj *out = &o;
     func_00273830(out);
     func_00273728(out->a, p, sp0);
-    func_002106F8(ret, out);
-    func_00273570(out, 2);
+    RefHandle__copyRetained_002106F8(ret, out);
+    RefHandle__destroy_00273570(out, 2);
     return ret;
 }

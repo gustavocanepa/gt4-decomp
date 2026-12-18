@@ -8,12 +8,12 @@ extern int func_004F2660(void *, int, int);
 extern void mUpdateContext__Sync(int);
 extern int func_001F1368(void *);
 extern void func_001F2C88(Handle *, void *, int);
-extern "C" void func_002ED590(Handle *, int *);
-extern "C" Handle *func_002EFBF0(Handle *);
+extern "C" void hArrayHandle__initRetained(Handle *, int *);
+extern "C" Handle *hArray__allocateHandle_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002ED5A8(Handle *, Handle *);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
+extern "C" void hArrayHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__copyRetained(Handle *, Handle *);
 
 Handle *func_001F2820(Handle *ret, void *ctx, int a, int b)
 {
@@ -28,18 +28,18 @@ Handle *func_001F2820(Handle *ret, void *ctx, int a, int b)
         mUpdateContext__Sync(1);
     if (!func_001F1368(ctx)) {
         zero = 0;
-        func_002ED590(ret, &zero);
+        hArrayHandle__initRetained(ret, &zero);
         return ret;
     }
-    func_002EFBF0(&list);
+    hArray__allocateHandle_002EFBF0(&list);
     count = *(int *)(*(char **)(D_00645570 + 0x5A8) + 0x5B30);
     for (i = 0; i < count; i++) {
         func_001F2C88(&item, ctx, i);
         func_002EEEB0(&tmp, list.p, &item);
-        func_00309378(&tmp, 2);
-        func_002ED5C0(&item, 2);
+        RefHandle__destroy_00309378(&tmp, 2);
+        hArrayHandle__destroy(&item, 2);
     }
-    func_002ED5A8(ret, &list);
-    func_002ED5C0(&list, 2);
+    hArrayHandle__copyRetained(ret, &list);
+    hArrayHandle__destroy(&list, 2);
     return ret;
 }

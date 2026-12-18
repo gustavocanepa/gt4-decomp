@@ -5,10 +5,10 @@ struct Cb { void *vtbl; void *fn; char *p; int pad; };
 extern char D_0065CDE0[];
 extern char D_0065CE00[];
 
-extern "C" void func_001740F0(void *arg0, int arg1) throw();
-extern "C" void func_00174148(void *arg0, void *arg1) throw();
-extern "C" void func_00179280(void *arg0, int arg1);
-extern "C" void func_001792D8(void *arg0, void *arg1);
+extern "C" void mMemoryCardFileHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mMemoryCardFile__initHandleFromCast(void *arg0, void *arg1) throw();
+extern "C" void mMemoryCardManagerHandle__destroy(void *arg0, int arg1);
+extern "C" void mMemoryCardManager__initHandleFromCast(void *arg0, void *arg1);
 extern "C" int func_001CC618(void *a, void *b, void *c);
 extern "C" void func_001742F0(void *);
 extern "C" void HInt__dtor(void *arg0, int arg1);
@@ -37,9 +37,9 @@ extern "C" void MMemoryCardFile__remove(Ref *out, void *a1, int count, void *a3)
         Ref b;
         Cb c;
         Ref r;
-        func_00174148(&a, a1);
+        mMemoryCardFile__initHandleFromCast(&a, a1);
         Ref *pb = &b;
-        func_001792D8(pb, a3);
+        mMemoryCardManager__initHandleFromCast(pb, a3);
         Cb *pc = &c;
         void *fnp = (void *)func_001742F0;
         char *t = pb->p + 0x10;
@@ -50,8 +50,8 @@ extern "C" void MMemoryCardFile__remove(Ref *out, void *a1, int count, void *a3)
         assign(out, &r);
         HInt__dtor(&r, 2);
         pc->vtbl = D_0065CE00;
-        func_00179280(pb, 2);
-        func_001740F0(&a, 2);
+        mMemoryCardManagerHandle__destroy(pb, 2);
+        mMemoryCardFileHandle__destroy(&a, 2);
     } else {
         Ref r;
         adhoc__boxInt(&r, 0);

@@ -16,9 +16,9 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00151888(void *);
+extern "C" void mCarModel__initHandleFromCast(void *);
 extern "C" s32 func_00153FA8(s32);
-extern "C" void func_00151830(void *, s32);
+extern "C" void mCarModelHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -29,9 +29,9 @@ extern "C" void MCarModel__isPlayingModelMotion(s32 *arg0) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_00151888(buf0);
+    mCarModel__initHandleFromCast(buf0);
     v_s0 = func_00153FA8(buf0[0]);
-    func_00151830(buf0, 0x2);
+    mCarModelHandle__destroy(buf0, 0x2);
     adhoc__boxInt(buf0, v_s0 != 0);
     if (arg0 != buf0) {
         newVal = buf0[0];

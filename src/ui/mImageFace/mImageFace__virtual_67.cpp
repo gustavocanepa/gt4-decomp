@@ -16,10 +16,10 @@ struct Self {
     s32 flags;
 };
 
-extern "C" void func_00210710(void *, int);
-extern "C" void func_0025A7E0(void *, void *);
+extern "C" void RefHandle__destroy_00210710(void *, int);
+extern "C" void ui__adjustArg1By0x30ToRefHandle_copyRetained(void *, void *);
 extern "C" void mTextFace__virtual_67(void *);
-extern "C" void func_0026A118(void *, int);
+extern "C" void mWindowContextHandle__destroy(void *, int);
 extern "C" void func_0026A990(void *, void *, void *, s32, s32, s32);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
@@ -38,7 +38,7 @@ extern "C" void mImageFace__virtual_67(Self *self) {
     Holder h;
     Holder *ph = &h;
     void **dst = (void **)((char *)self + (((u32)self->flags >> 1) & 4) + 0xC0);
-    func_0025A7E0(ph, self);
+    ui__adjustArg1By0x30ToRefHandle_copyRetained(ph, self);
     func_0026A990(&sp0, ph->p, np, self->flags & 1, (self->flags >> 1) & 1, (self->flags >> 2) & 1);
     if (dst != &sp0.p) {
         void *nv = sp0.p;
@@ -46,7 +46,7 @@ extern "C" void mImageFace__virtual_67(Self *self) {
         if (*dst != 0) RefCounter__release(*dst);
         *dst = nv;
     }
-    func_00210710(&sp0, 2);
-    func_0026A118(ph, 2);
+    RefHandle__destroy_00210710(&sp0, 2);
+    mWindowContextHandle__destroy(ph, 2);
     self->vobj = *(VObj **)((char *)self + (((u32)self->flags >> 1) & 4) + 0xC0);
 }

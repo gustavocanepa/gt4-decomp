@@ -16,8 +16,8 @@ extern "C" const char *hModule__getName(Obj *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" int func_003284E8(void *);
 extern "C" void RefCounter__retainWeak(void *);
 extern "C" void RefCounter__releaseWeak(void *);
@@ -25,7 +25,7 @@ extern "C" Ext *func_00254FD0() throw();
 extern char mWidget__tf[],hObject__tf[];
 extern Rep D_00659FA8;
 static inline char *retain(Rep *r) { if(r->sel) return func_005C2560(r); ++r->ref; return (char *)(r+1); }
-static inline void release(Str *s) { Rep *r=(Rep *)(s->p-16); if(--r->ref == 0) { int n=r->cap+16; func_00326798(r,n,4,func_005C11A8()->name); } }
+static inline void release(Str *s) { Rep *r=(Rep *)(s->p-16); if(--r->ref == 0) { int n=r->cap+16; adhoc__deallocateAligned(r,n,4,typeInfo__Char()->name); } }
 static inline void assign(Str *d,const Str *s) { if(s!=d) { release(d); d->p=retain((Rep *)(s->p-16)); } }
 static inline void vec(V4 *d,const V4 *s) { if(d!=s) { d->x=s->x; d->y=s->y; d->z=s->z; d->w=s->w; } }
 static inline void vec2(V2 *d,float x,float y) { d->x=x; d->y=y; }

@@ -18,9 +18,9 @@ static inline f32 vcall_60(Obj *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void func_00255110(void *arg0, void *arg1);
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" f32 func_00267DB0(Obj *arg0);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" f32 ui__readFloatAt0x88(Obj *arg0);
 extern "C" void mWidget__setOpacity(Obj *arg0, f32 fparg0);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
@@ -34,9 +34,9 @@ extern "C" void MWidget__get_opacity(s32 *arg0, void *arg1, s32 arg2, Obj **arg3
     f32 t1;
     s32 newVal;
     s32 oldVal;
-    func_00255110(buf0, arg1);
+    mWidget__initHandleFromCast(buf0, arg1);
     if (arg2 == 0) {
-        t1 = func_00267DB0((Obj *)buf0[0]);
+        t1 = ui__readFloatAt0x88((Obj *)buf0[0]);
         p_s2 = buf1;
         adhoc__boxFloat(p_s2, t1);
         if (arg0 != p_s2) {
@@ -56,5 +56,5 @@ extern "C" void MWidget__get_opacity(s32 *arg0, void *arg1, s32 arg2, Obj **arg3
         Obj *s0 = (Obj *)buf0[0];
         mWidget__setOpacity(s0, vcall_60(o));
     }
-    func_002550B8(buf0, 0x2);
+    mWidgetHandle__destroy(buf0, 0x2);
 }

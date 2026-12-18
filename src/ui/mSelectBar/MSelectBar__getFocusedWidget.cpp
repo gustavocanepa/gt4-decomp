@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002D54D8(void *);
+extern "C" void mSelectBar__initHandleFromCast(void *);
 extern "C" s32 func_002D7360(s32);
-extern "C" void func_00309348(void *, void *);
+extern "C" void RefHandle__initRetained_00309348(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_002D5480(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void mSelectBarHandle__destroy(void *, s32);
 
 extern "C" void MSelectBar__getFocusedWidget(s32 *arg0) {
     s32 buf0[4];
@@ -32,12 +32,12 @@ extern "C" void MSelectBar__getFocusedWidget(s32 *arg0) {
     s32 t1;
     s32 newVal;
     s32 oldVal;
-    func_002D54D8(buf0);
+    mSelectBar__initHandleFromCast(buf0);
     t1 = func_002D7360(buf0[0]);
     p_s2 = buf1;
     if (t1 != 0) {
         buf2[0] = t1;
-        func_00309348(p_s2, buf2);
+        RefHandle__initRetained_00309348(p_s2, buf2);
         if (arg0 != p_s2) {
             newVal = *p_s2;
             if (newVal != 0) {
@@ -49,7 +49,7 @@ extern "C" void MSelectBar__getFocusedWidget(s32 *arg0) {
             }
             *arg0 = newVal;
         }
-        func_00309378(p_s2, 0x2);
+        RefHandle__destroy_00309378(p_s2, 0x2);
     }
-    func_002D5480(buf0, 0x2);
+    mSelectBarHandle__destroy(buf0, 0x2);
 }

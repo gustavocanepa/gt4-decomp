@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern "C" void func_00322888(void *arg0, s32 arg1);
-extern "C" void func_003228E0(void *arg0);
+extern "C" void hThreadGroupHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hThreadGroup__initHandleFromCast(void *arg0);
 extern "C" void func_00323110(s32 *arg0, s32 arg1);
-extern "C" void func_00309378(s32 *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_00309378(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -14,7 +14,7 @@ extern "C" void ThreadGroup__run(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_003228E0(sp);
+    hThreadGroup__initHandleFromCast(sp);
     p1 = sp10;
     func_00323110(p1, sp[0]);
     if (arg0 != p1) {
@@ -28,6 +28,6 @@ extern "C" void ThreadGroup__run(s32 *arg0) {
         }
         *arg0 = temp_s0;
     }
-    func_00309378(p1, 2);
-    func_00322888(sp, 2);
+    RefHandle__destroy_00309378(p1, 2);
+    hThreadGroupHandle__destroy(sp, 2);
 }

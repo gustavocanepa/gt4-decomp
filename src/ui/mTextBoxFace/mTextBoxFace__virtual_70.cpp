@@ -12,7 +12,7 @@ extern "C" void func_00231C48(void *);
 extern "C" void func_002472B8(void *, void *);
 extern "C" void func_00247428(void *);
 extern "C" float mWidget__getWindowH(void *);
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" int func_002E57D8(O *, int *, int, int) throw();
 extern "C" int func_002E5810(O *) throw();
 extern "C" void func_002E5E68(O *) throw();
@@ -21,7 +21,7 @@ extern "C" float func_00490830(void *);
 extern "C" void mTextBoxFace__virtual_70(O *o, void *a1, int a2)
 {
     int sp0;
-    mWidget__virtual_70(o, a1, 0);
+    mWidget__noOp(o, a1, 0);
     if (a2 != 0) {
         char *s5 = (char *)o + 0xC0;
         int s4 = func_002E5810(o);

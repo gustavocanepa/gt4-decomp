@@ -1,7 +1,7 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00491DB8(s32);                         /* extern */
+s32 engine__forwardToFree(s32);                         /* extern */
 
 struct func_00490148_arg0 {
     char pad0[0xC];
@@ -13,7 +13,7 @@ void func_00490148(struct func_00490148_arg0 *arg0) {
 
     temp_v0 = arg0->unkC;
     if (temp_v0 != 0) {
-        func_00491DB8(temp_v0);
+        engine__forwardToFree(temp_v0);
     }
     arg0->unkC = 0;
 }

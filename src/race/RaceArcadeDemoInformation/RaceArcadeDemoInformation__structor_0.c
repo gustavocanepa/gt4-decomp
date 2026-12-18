@@ -3,11 +3,11 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 RaceArcadeInformation__structor_0();                            /* extern */
+s32 RaceArcadeInformation__construct();                            /* extern */
 
 extern char RaceArcadeDemoInformation__vtable[];
 void RaceArcadeDemoInformation__structor_0(struct RaceArcadeDemoInformation *arg0) {
-    RaceArcadeInformation__structor_0();
+    RaceArcadeInformation__construct();
     arg0->unk2C8 = 0;
     arg0->unk2C0 = 0;
     arg0->unk12C = (s32)RaceArcadeDemoInformation__vtable;

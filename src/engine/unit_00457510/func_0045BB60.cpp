@@ -3,7 +3,7 @@ struct Item { char pad[0x3f0]; int hit; int special; char pad2[4]; float time; c
 struct Obj { int x, count, y; Item items[1]; };
 struct Car { char pad[0x54c]; float value; };
 extern "C" {
-Car *func_0045B8A8(Obj *, int) throw();
+Car *engine__forwardWordAt0x0_0045B8A8(Obj *, int) throw();
 int func_00343BF0(void *);
 void func_0045C488(void *,float);
 void func_0045C530(void *,int);
@@ -26,8 +26,8 @@ void func_0045BB60(Obj *p) {
  float finalTime=1.0f;
  int i,j;
  for(i=0;i<p->count;i++) {
-  func_0045C488(&p->items[i],func_0045B8A8(p,i)->value);
-  func_0045C530(&p->items[i],func_00343BF0(func_0045B8A8(p,i))==0);
+  func_0045C488(&p->items[i],engine__forwardWordAt0x0_0045B8A8(p,i)->value);
+  func_0045C530(&p->items[i],func_00343BF0(engine__forwardWordAt0x0_0045B8A8(p,i))==0);
  }
  for(int pass=0;pass<2;pass++) {
   for(i=0;i<p->count;i++) for(j=0;j<p->count;j++) if(i!=j) func_0045FAD0(&p->items[i],j);
@@ -59,7 +59,7 @@ void func_0045BB60(Obj *p) {
   func_0045CA60(&p->items[i],finalTime);
   func_0045DF80(&p->items[i]);
   func_0045C9F8(&p->items[i]);
-  func_0045CC60(&p->items[i],func_0045B8A8(p,i));
+  func_0045CC60(&p->items[i],engine__forwardWordAt0x0_0045B8A8(p,i));
  }
 }
 }

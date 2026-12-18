@@ -2,8 +2,8 @@
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -13,7 +13,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -75,13 +75,13 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00304210(void *arg0) throw();
-extern "C" void func_003041B8(void *arg0, int arg1) throw();
+extern "C" void hModule__initHandleFromCast(void *arg0) throw();
+extern "C" void hModuleHandle__destroy(void *arg0, int arg1) throw();
 extern "C" const char *hModule__getName(void *node);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(s32 arg0);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(s32 arg0);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -105,7 +105,7 @@ extern "C" void Module__get_name(s32 *arg0, s32 arg1, s32 mode, void *arg3) {
     if (mode == 0) {
         Val v;
         Str s;
-        func_00304210(&h);
+        hModule__initHandleFromCast(&h);
         Str *ps = &s;
         const char *name = hModule__getName(h.p);
         {
@@ -121,7 +121,7 @@ extern "C" void Module__get_name(s32 *arg0, s32 arg1, s32 mode, void *arg3) {
             func_005C2630((String *)ps, 0, -1, name, func_0057F260(name));
         }
         Val *pv = &v;
-        func_00314B20(pv, ps);
+        hString__allocateHandle(pv, ps);
         if (arg0 != &pv->p) {
             newVal = pv->p;
             if (newVal != 0) {
@@ -133,23 +133,23 @@ extern "C" void Module__get_name(s32 *arg0, s32 arg1, s32 mode, void *arg3) {
             }
             *arg0 = newVal;
         }
-        func_00312318(pv, 2);
+        hStringHandle__destroy(pv, 2);
         {
             Rep *q = ((Rep *)ps->p) - 1;
             q->release();
         }
-        func_003041B8(&h, 2);
+        hModuleHandle__destroy(&h, 2);
     } else if (mode == 1) {
         Val v;
-        func_00304210(&h);
+        hModule__initHandleFromCast(&h);
         Val *pv = &v;
-        func_00312370(pv, arg3);
+        hString__initHandleFromCast(pv, arg3);
         void *o = h.p;
         VEntry *e = &((VObj *)o)->vtbl[50];
         char *rcv = (char *)o + e->delta;
-        u8 *a1 = func_00314920(pv->p);
+        u8 *a1 = adhoc__add0x10ToInput_00314920(pv->p);
         ((void (*)(void *, u8 *))e->fn)(rcv, a1);
-        func_00312318(pv, 2);
-        func_003041B8(&h, 2);
+        hStringHandle__destroy(pv, 2);
+        hModuleHandle__destroy(&h, 2);
     }
 }

@@ -21,16 +21,16 @@ struct NetworkHandle : Handle {
     NetworkHandle(void *) __asm__("func_001DC650");
     ~NetworkHandle() __asm__("func_001DC5F8");
 };
-extern "C" int func_002FE250(void *);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *);
 struct IntegerHandle : Handle {
-    int value() const { return func_002FE250(object); }
+    int value() const { return adhoc__readWordAt0x10_002FE250(object); }
     IntegerHandle(void *) __asm__("func_002FC8C8");
     ~IntegerHandle() __asm__("func_002FC870");
 };
 struct ArrayHandle : Handle {
     ~ArrayHandle() __asm__("func_002ED5C0");
 };
-extern "C" int func_001F3398(void *);
+extern "C" int online__passAddress0x645570AsArg0ToReadWordAt0xBA8(void *);
 extern "C" ArrayHandle func_001F2FF8(void *, int);
 extern "C" void MNetwork__getLobbyPlayers(Handle *result, void *context, int argc, void *argv) {
     NetworkHandle network(context);
@@ -39,7 +39,7 @@ extern "C" void MNetwork__getLobbyPlayers(Handle *result, void *context, int arg
         IntegerHandle argument(argv);
         lobby = argument.value();
     } else {
-        lobby = func_001F3398(network.object);
+        lobby = online__passAddress0x645570AsArg0ToReadWordAt0xBA8(network.object);
     }
     ArrayHandle players = func_001F2FF8(network.object, lobby);
     *result = players;

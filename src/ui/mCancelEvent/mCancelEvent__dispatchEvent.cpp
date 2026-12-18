@@ -25,7 +25,7 @@ extern char D_0069AB48[];
 
 extern "C" void func_005D4AD8(const char *fmt, ...);
 extern "C" s32 hModule__getName(s32 arg0);
-extern "C" s32 func_0028EA08(void *arg0);
+extern "C" s32 ui__readWordAt0x18_0028EA08(void *arg0);
 extern "C" s32 func_0028EA18(void *arg0);
 extern "C" s32 mEvent__propagateEvent(void *arg0, s32 arg1, s32 arg2);
 
@@ -39,7 +39,7 @@ extern "C" s32 mCancelEvent__dispatchEvent(void *arg0) {
                   hModule__getName(vcall_50((char *)self)),
                   self->unk14,
                   self->unk10);
-    s1 = func_0028EA08(self);
+    s1 = ui__readWordAt0x18_0028EA08(self);
     r = mEvent__propagateEvent(self, s1, func_0028EA18(self));
     func_005D4AD8(D_0069AB48);
     return r;

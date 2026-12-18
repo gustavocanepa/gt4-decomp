@@ -1,7 +1,7 @@
-extern "C" void func_0024C860(void *h);
-extern "C" void func_0024C808(void *h, int in_chrg);
-extern "C" void func_0022AD20(void *s, void *name);
-extern "C" void func_0022ACC8(void *s, int in_chrg);
+extern "C" void mTransition__initHandleFromCast(void *h);
+extern "C" void mTransitionHandle__destroy(void *h, int in_chrg);
+extern "C" void mRenderContext__initHandleFromCast(void *s, void *name);
+extern "C" void mRenderContextHandle__destroy(void *s, int in_chrg);
 
 struct VEntry {
     short delta;
@@ -30,12 +30,12 @@ extern "C" void MTransition__syncWait(void *arg0, void *arg1, int count, void *n
     if (count > 0) {
         Handle h;
         Str s;
-        func_0024C860(&h);
-        func_0022AD20(&s, name);
+        mTransition__initHandleFromCast(&h);
+        mRenderContext__initHandleFromCast(&s, name);
         Target *t = h.p;
         VEntry *e = &t->vt[54];
         e->fn((char *)t + e->delta, first(&s));
-        func_0022ACC8(&s, 2);
-        func_0024C808(&h, 2);
+        mRenderContextHandle__destroy(&s, 2);
+        mTransitionHandle__destroy(&h, 2);
     }
 }

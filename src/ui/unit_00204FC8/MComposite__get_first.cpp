@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern "C" void func_00204D30(void *arg0, int arg1);
-extern "C" void func_00204D88(void *arg0, void *arg1);
-extern "C" s32 func_00206868(s32 arg0);
-extern "C" void func_00309348(s32 *arg0, s32 *arg1);
-extern "C" void func_00309378(s32 *arg0, int arg1);
+extern "C" void mCompositeHandle__destroy(void *arg0, int arg1);
+extern "C" void mComposite__initHandleFromCast(void *arg0, void *arg1);
+extern "C" s32 ui__readWordAt0xA4_00206868(s32 arg0);
+extern "C" void RefHandle__initRetained_00309348(s32 *arg0, s32 *arg1);
+extern "C" void RefHandle__destroy_00309378(s32 *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -15,11 +15,11 @@ extern "C" void MComposite__get_first(s32 *arg0, void *arg1) {
     s32 newVal;
     s32 oldVal;
 
-    func_00204D88(buf1, arg1);
+    mComposite__initHandleFromCast(buf1, arg1);
     s32 *ptemp = &temp;
-    temp = func_00206868(buf1[0]);
+    temp = ui__readWordAt0xA4_00206868(buf1[0]);
     s32 *p0 = buf0;
-    func_00309348(p0, ptemp);
+    RefHandle__initRetained_00309348(p0, ptemp);
     if (arg0 != p0) {
         newVal = *p0;
         if (newVal != 0) {
@@ -31,6 +31,6 @@ extern "C" void MComposite__get_first(s32 *arg0, void *arg1) {
         }
         *arg0 = newVal;
     }
-    func_00309378(p0, 2);
-    func_00204D30(buf1, 2);
+    RefHandle__destroy_00309378(p0, 2);
+    mCompositeHandle__destroy(buf1, 2);
 }

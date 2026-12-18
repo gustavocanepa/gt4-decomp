@@ -10,16 +10,16 @@ struct Obj {
     f32 unkE4;
     f32 unkE8;
 };
-extern "C" s32 func_00206868(void *);
+extern "C" s32 ui__readWordAt0xA4_00206868(void *);
 extern "C" void func_00207378(void *, void *, void *);
 extern "C" void func_00231C10(void *);
 extern "C" void func_00231C48(void *);
 extern "C" f32 mWidget__getWindowW(void *);
 extern "C" f32 mWidget__getWindowH(void *);
-extern "C" void *func_0025C300(void *);
+extern "C" void *ui__readWordAt0x5C_0025C300(void *);
 extern "C" void mSceneViewFace__virtual_92(Obj *, void *);
 extern "C" s32 func_00265DC8(Obj *);
-extern "C" f32 func_002D4980(Obj *);
+extern "C" f32 ui__readFloatAt0xB8_002D4980(Obj *);
 
 extern "C" void mSelectBar__virtual_92(Obj *self, void *arg1) {
     mSceneViewFace__virtual_92(self, arg1);
@@ -31,11 +31,11 @@ extern "C" void mSelectBar__virtual_92(Obj *self, void *arg1) {
         s32 *pBC = &self->unkBC;
         s32 i = 0;
         void *sel = 0;
-        s32 n = (s32)(sz / (e + func_002D4980(self)));
+        s32 n = (s32)(sz / (e + ui__readFloatAt0xB8_002D4980(self)));
         s32 lo = *pBC - n;
         s32 hi = *pBC + n;
         func_00231C10(arg1);
-        void *w = (void *)func_00206868(self);
+        void *w = (void *)ui__readWordAt0xA4_00206868(self);
         if (w != 0) {
             do {
                 if (i >= lo && i <= hi) {
@@ -43,7 +43,7 @@ extern "C" void mSelectBar__virtual_92(Obj *self, void *arg1) {
                     else sel = w;
                 }
                 i++;
-                w = func_0025C300(w);
+                w = ui__readWordAt0x5C_0025C300(w);
             } while (w != 0);
         }
         if (sel != 0) func_00207378(self, arg1, sel);

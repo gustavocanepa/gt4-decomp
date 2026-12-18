@@ -13,7 +13,7 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" s32 func_0025C2A0(S *arg0);
+extern "C" s32 ui__readWordAt0x54_0025C2A0(S *arg0);
 
 extern "C" s32 mEvent__propagateEvent(s32 arg0, void *arg1, void *arg2) {
     char *o = (char *)arg2;
@@ -24,7 +24,7 @@ extern "C" s32 mEvent__propagateEvent(s32 arg0, void *arg1, void *arg2) {
         if (r != 0) {
             break;
         }
-        o = (char *)func_0025C2A0((S *)o);
+        o = (char *)ui__readWordAt0x54_0025C2A0((S *)o);
     }
     return r;
 }

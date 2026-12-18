@@ -15,17 +15,17 @@ struct HO { char pad[0x10]; Bits *f10; };
 extern Rep D_00659FA8;
 extern char D_00692A98[];
 
-extern "C" void func_001A4808(void *, int) throw();
-extern "C" int func_001A4860(void *, void *) throw();
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mRaceRecordUnitHandle__destroy(void *, int) throw();
+extern "C" int mRaceRecordUnit__initHandleFromCast(void *, void *) throw();
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" const char *func_00431C38(int);
 extern "C" s32 func_00431C60(const char *);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, u32, u32, const char *, u32);
 
@@ -47,7 +47,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -59,16 +59,16 @@ extern "C" void MRaceRecordUnit__get_result(s32 *out, void *object, s32 argCount
     Str s2;
     s32 hh[4];
     if (argCount > 0) {
-        func_001A4860(h, object);
+        mRaceRecordUnit__initHandleFromCast(h, object);
         Bits *dst = ((HO *)(*(void **)h))->f10;
         vcall(&s1, args[0]);
         dst->style = func_00431C60(c_str((Str *)&s1));
         release((Str *)&s1);
-        func_001A4808(h, 2);
+        mRaceRecordUnitHandle__destroy(h, 2);
     } else {
         s32 *phh = hh;
         Str *ps = &s2;
-        func_001A4860(phh, object);
+        mRaceRecordUnit__initHandleFromCast(phh, object);
         HO *hp = *(HO **)phh;
         const char *name = func_00431C38(hp->f10->style);
         {
@@ -83,15 +83,15 @@ extern "C" void MRaceRecordUnit__get_result(s32 *out, void *object, s32 argCount
             ps->p = p;
         }
         func_005C2630(ps, 0, -1, name, func_0057F260(name));
-        func_00314B20(h, ps);
+        hString__allocateHandle(h, ps);
         if (out != h) {
             s32 nv = h[0];
             if (nv != 0) RefCounter__retain(nv);
             if (*out != 0) RefCounter__release(*out);
             *out = nv;
         }
-        func_00312318(h, 2);
+        hStringHandle__destroy(h, 2);
         release(ps);
-        func_001A4808(phh, 2);
+        mRaceRecordUnitHandle__destroy(phh, 2);
     }
 }

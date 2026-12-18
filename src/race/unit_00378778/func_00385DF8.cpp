@@ -1,5 +1,0 @@
-#include "types.h"
-
-extern "C" s32 func_00385DF8(s32 *arg0) {
-    return *arg0 + 0xC8;
-}

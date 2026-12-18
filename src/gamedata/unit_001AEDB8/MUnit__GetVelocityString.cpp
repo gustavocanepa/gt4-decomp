@@ -38,18 +38,18 @@ extern s32 PDISTD__UNIT_MANAGER;
 extern void *D_00624984;
 extern char D_00693040[];
 
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" f32 func_00472940(s32 *p, f32 x);
 extern "C" char *func_00472680(s32 *p);
 extern "C" void func_00490A40(void *a, void *b, const char *fmt, ...);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline f32 vcallf(VObjF *o) {
     VEntryF *e = &o->vtbl[12];
@@ -60,7 +60,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -97,7 +97,7 @@ extern "C" void MUnit__GetVelocityString(void **out, s32 argCount, void **args) 
             func_005C2630(textStrPtr, 0, -1, textPtr, func_0057F260(textPtr));
             {
                 Handle *resultPtr = &result;
-                func_00314B20(resultPtr, textStrPtr);
+                hString__allocateHandle(resultPtr, textStrPtr);
                 if ((void *)out != (void *)resultPtr) {
                     void *p = resultPtr->p;
                     if (p != 0) {
@@ -108,7 +108,7 @@ extern "C" void MUnit__GetVelocityString(void **out, s32 argCount, void **args) 
                     }
                     *out = p;
                 }
-                func_00312318(resultPtr, 2);
+                hStringHandle__destroy(resultPtr, 2);
             }
             str_release(textStrPtr);
         }

@@ -7,7 +7,7 @@ extern char D_006BFFD0[], D_006BFF30[], D_006C0190[];
 extern "C" char *strobe__toUpper(Rep *);
 extern "C" void free(void *) throw();
 extern "C" int func_0057F260(const char *) throw();
-extern "C" int func_005A5AD8(const char *,const char *,...) throw();
+extern "C" int newlib__sscanf(const char *,const char *,...) throw();
 extern "C" Str *func_0060DC18(Str *,u32,u32,const Str *,u32,u32);
 extern "C" Str *func_00605888(Str *,u32,u32,u32,char);
 extern "C" u32 func_0060DEE0(const Str *,const char *,u32,u32);
@@ -43,7 +43,7 @@ extern "C" int func_004EB4E0(Obj *o) {
             func_0060DC18(p,0,-1,s,substart,n);
             func_00605888(s,o->left,pos-o->left+2,0,0);
             int amount;
-            func_005A5AD8(tmp.c_str(),D_006C0190,&amount);
+            newlib__sscanf(tmp.c_str(),D_006C0190,&amount);
             o->left += amount;
             o->read += amount;
             if (!amount) o->done = 1;

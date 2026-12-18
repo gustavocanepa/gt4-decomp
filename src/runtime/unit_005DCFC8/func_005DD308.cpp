@@ -16,7 +16,7 @@ struct Node {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005DD7F0(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 struct Iter {
     Node *n;
@@ -38,7 +38,7 @@ static inline Iter erase(Iter pos) {
     next->prev = prev;
     pos.n->v.~Val();
     Node *q = pos.n;
-    func_00326798(q, 0xC, 4, func_005DD7F0()->name);
+    adhoc__deallocateAligned(q, 0xC, 4, func_005DD7F0()->name);
     return Iter(next);
 }
 

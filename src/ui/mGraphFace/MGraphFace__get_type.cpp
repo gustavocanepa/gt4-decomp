@@ -40,19 +40,19 @@ struct VObj {
 extern Rep D_00659FA8;
 extern char D_0069B650[];
 
-extern "C" void func_0029E7F0(void *arg0, int arg1);
-extern "C" void *func_0029E848(void *arg0, void *arg1);
+extern "C" void mGraphFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void *mGraphFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" int func_0029EB10(int arg0);
 extern "C" int func_0029EB38(int arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(void *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -72,7 +72,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -86,21 +86,21 @@ extern "C" void MGraphFace__get_type(void **arg0, void *arg1, s32 arg2, VObj **a
         VObj *o;
         Str *pt;
         char *obj;
-        func_0029E848(&h, arg1);
+        mGraphFace__initHandleFromCast(&h, arg1);
         o = *arg3;
         pt = &t;
         obj = (char *)h.p;
         vcall(pt, o);
         ((W *)(obj + 0xB8))->i = func_0029EB10((int)c_str(pt));
         release(pt);
-        func_0029E7F0(&h, 2);
+        mGraphFaceHandle__destroy(&h, 2);
     } else {
         Handle *p40 = &sp40;
         Str *ps = &s;
         const char *src;
         Rep *r;
         char *d;
-        func_0029E848(p40, arg1);
+        mGraphFace__initHandleFromCast(p40, arg1);
         src = (const char *)func_0029EB38(*(s32 *)((char *)p40->p + 0xB8));
         r = &D_00659FA8;
         if (r->sel != 0) {
@@ -111,7 +111,7 @@ extern "C" void MGraphFace__get_type(void **arg0, void *arg1, s32 arg2, VObj **a
         }
         ps->p = d;
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
-        func_00314B20(&h, ps);
+        hString__allocateHandle(&h, ps);
         if ((void *)arg0 != (void *)&h) {
             void *p = h.p;
             if (p != 0) {
@@ -122,8 +122,8 @@ extern "C" void MGraphFace__get_type(void **arg0, void *arg1, s32 arg2, VObj **a
             }
             *arg0 = p;
         }
-        func_00312318(&h, 2);
+        hStringHandle__destroy(&h, 2);
         release(ps);
-        func_0029E7F0(p40, 2);
+        mGraphFaceHandle__destroy(p40, 2);
     }
 }

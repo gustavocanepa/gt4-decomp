@@ -43,8 +43,8 @@ struct Heap {
 };
 
 extern Rep D_00659FA8;  /* nilRep */
-extern "C" Heap *func_005C11A8(void) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_0057F260(const char *s) throw();  /* strlen */
 struct Str;
 extern "C" void *func_005C2630(Str *s, u32 pos, u32 n1, const char *src, u32 n2);  /* replace */
@@ -59,7 +59,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     void assign(const char *s, u32 n) { func_005C2630(this, 0, (u32)-1, s, n); }
@@ -69,7 +69,7 @@ struct Str {
             Rep *q = rep();
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
             p = o.rep()->grab();
         }

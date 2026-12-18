@@ -28,21 +28,21 @@ struct Handle {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_0013BDC0(Obj *);
-extern "C" void func_0013BD68(Obj *, s32);
-extern "C" void *func_00147D80(void *);
-extern "C" void *func_00441248(void *);
+extern "C" void mCarGarage__initHandleFromCast(Obj *);
+extern "C" void mCarGarageHandle__destroy(Obj *, s32);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" const char *func_00445450(void *);
-extern "C" const char *func_005A6CF8(const char *, s32);
+extern "C" const char *newlib__strrchr(const char *, s32);
 extern "C" s32 func_0013FBE8(s32) throw();
 extern "C" void func_005C5028(Str *, char *, char *, const char *, const char *);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
@@ -64,7 +64,7 @@ static inline void release(Str *ps)
     Rep *q = (Rep *)(ps->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -91,9 +91,9 @@ extern "C" void MCarGarage__get_short_name_no_year(s32 *out)
     const char *name;
     const char *sep;
 
-    func_0013BDC0(&obj);
-    name = func_00445450(func_00441248(func_00147D80(obj.p)));
-    sep = func_005A6CF8(name, '`');
+    mCarGarage__initHandleFromCast(&obj);
+    name = func_00445450(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(obj.p)));
+    sep = newlib__strrchr(name, '`');
     if (sep != 0 && func_0013FBE8(sep[1]) && func_0013FBE8(sep[2])) {
         Str *ps;
         char *d;
@@ -110,14 +110,14 @@ extern "C" void MCarGarage__get_short_name_no_year(s32 *out)
         }
         func_005C5028(ps, d, d + ((Rep *)d)[-1].len, name, sep);
         Handle *ph = &tmp;
-        func_00314B20(ph, ps);
+        hString__allocateHandle(ph, ps);
         assign(out, ph);
-        func_00312318(ph, 2);
+        hStringHandle__destroy(ph, 2);
         release(ps);
     } else {
         const char *src;
         Str *ps = &s2;
-        src = func_00445450(func_00441248(func_00147D80(obj.p)));
+        src = func_00445450(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(obj.p)));
         {
             Rep *r = &D_00659FA8;
             char *d;
@@ -131,10 +131,10 @@ extern "C" void MCarGarage__get_short_name_no_year(s32 *out)
         }
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
         Handle *ph = &tmp;
-        func_00314B20(ph, ps);
+        hString__allocateHandle(ph, ps);
         assign(out, ph);
-        func_00312318(ph, 2);
+        hStringHandle__destroy(ph, 2);
         release(ps);
     }
-    func_0013BD68(&obj, 2);
+    mCarGarageHandle__destroy(&obj, 2);
 }

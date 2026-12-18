@@ -4,9 +4,9 @@ struct Tree { int alloc; Node *head; int count; unsigned char cmp; };
 extern char hModule__vtable[];
 extern "C" void *hObject__structor_1(void *, void *);
 extern "C" void *func_005EFEA0(void);
-extern "C" void *func_00326750(unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
 extern "C" void RefCounter__retainWeak(void *);
-extern "C" Node *func_005EEB70(Tree *, Node *, Node *);
+extern "C" Node *stl__Rb_tree__M_copy_005EEB70(Tree *, Node *, Node *);
 static inline Node *minimum(Node *x) {
     while (x->left != 0) x = x->left;
     return x;
@@ -26,7 +26,7 @@ extern "C" int hModule__structor_1(char *self, char *arg1) {
     Tree *t = (Tree *)(self + 0x18);
     Tree *o = (Tree *)(arg1 + 0x18);
     t->head = 0;
-    Node *n = (Node *)func_00326750(0x18, 4, *(const char **)func_005EFEA0());
+    Node *n = (Node *)adhoc__allocateAligned(0x18, 4, *(const char **)func_005EFEA0());
     t->count = 0;
     t->head = n;
     t->cmp = o->cmp;
@@ -37,7 +37,7 @@ extern "C" int hModule__structor_1(char *self, char *arg1) {
         t->head->right = t->head;
     } else {
         n->color = 0;
-        t->head->parent = func_005EEB70(t, o->head->parent, t->head);
+        t->head->parent = stl__Rb_tree__M_copy_005EEB70(t, o->head->parent, t->head);
         Node *x = t->head->parent;
         Node **pl = &t->head->left;
         while (x->left != 0) x = x->left;

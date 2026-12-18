@@ -1,7 +1,7 @@
 /*
  * Static initialisation and destruction of a translation unit (gcc's
  * __static_initialization_and_destruction_0, inferred): the 72 ids of the shared header (0..0x47),
- * two globals with a constructor and destructor, and the unit's registration with func_00325010.
+ * two globals with a constructor and destructor, and the unit's registration with adhoc__initClassRegistration.
  *
  * The unit has one more destruction statement whose code does not survive optimisation; it
  * still decides the delay slot of the object-0x40 test (which 0xFFFF register cse keeps), so it
@@ -87,11 +87,11 @@ extern char D_008381C8[];
 extern char D_008381F8[];
 extern char D_00619838[];
 extern char D_0069BDD8[];
-extern "C" void func_002AE8A0(void);
-extern "C" void func_002AE8C8(void);
-extern "C" void func_002AE8F0(void);
+extern "C" void mListBox__createScriptClass(void);
+extern "C" void mListBox__registerScriptClass(void);
+extern "C" void mListBox__clearScriptClass(void);
 extern "C" void func_00574D78(void *);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 extern "C" void func_00574DA8(void *, s32);
 
 extern "C" s32 released(void *self, s32 flags) __attribute__((const));
@@ -171,7 +171,7 @@ extern "C" void adhocStatics_002B5678__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_002B5678, 0x47);
     if (priority == 0xFFFF && initialize == 1) func_00574D78(D_008381C8);
     if (priority == 0xFFFF && initialize == 1) func_00574D78(D_008381F8);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619838, D_0069BDD8, 0x158, func_002AE8A0, func_002AE8C8, func_002AE8F0);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619838, D_0069BDD8, 0x158, mListBox__createScriptClass, mListBox__registerScriptClass, mListBox__clearScriptClass);
     if (priority == 0xFFFF && initialize == 0) func_00574DA8(D_008381F8, 0x2);
     if (priority == 0xFFFF && initialize == 0) func_00574DA8(D_008381C8, 0x2);
     if (priority == 0xFFFF && initialize == 0) released((void *)&D_00619838, 2);

@@ -1,7 +1,7 @@
-extern "C" void func_002D8B08(void *);
-extern "C" void func_002D8AB0(void *, int);
-extern "C" void func_00232C78(void *, void *);
-extern "C" void func_00232C20(void *, int);
+extern "C" void mSelectBox__initHandleFromCast(void *);
+extern "C" void mSelectBoxHandle__destroy(void *, int);
+extern "C" void mRootWindow__initHandleFromCast(void *, void *);
+extern "C" void mRootWindowHandle__destroy(void *, int);
 extern "C" void func_002DB3A8(void *obj, int value);
 
 struct A {
@@ -20,11 +20,11 @@ extern "C" void MSelectBox__outFocus(void *arg0, void *arg1, int count, void *na
     if (count > 0) {
         A a;
         B b;
-        func_002D8B08(&a);
+        mSelectBox__initHandleFromCast(&a);
         void *obj = a.p;
-        func_00232C78(&b, name);
+        mRootWindow__initHandleFromCast(&b, name);
         func_002DB3A8(obj, get(&b));
-        func_00232C20(&b, 2);
-        func_002D8AB0(&a, 2);
+        mRootWindowHandle__destroy(&b, 2);
+        mSelectBoxHandle__destroy(&a, 2);
     }
 }

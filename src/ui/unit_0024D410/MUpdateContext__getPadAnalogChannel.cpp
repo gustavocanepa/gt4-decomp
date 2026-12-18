@@ -29,8 +29,8 @@ static inline s32 vcall_58(VObj *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void func_0024E378(void *arg0, int arg1) throw();
-extern "C" void func_0024E3D0(void *arg0, void *arg1) throw();
+extern "C" void mUpdateContextHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mUpdateContext__initHandleFromCast(void *arg0, void *arg1) throw();
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -43,7 +43,7 @@ extern "C" void MUpdateContext__getPadAnalogChannel(s32 *arg0, void *arg1, s32 a
     if (arg2 == 2) {
         Handle h;
         Handle *ph;
-        func_0024E3D0(&a, arg1);
+        mUpdateContext__initHandleFromCast(&a, arg1);
         {
             VObj *self = (VObj *)a.p;
             VEntry1E0 *e = (VEntry1E0 *)(self->vtbl + 0x1E0);
@@ -67,6 +67,6 @@ extern "C" void MUpdateContext__getPadAnalogChannel(s32 *arg0, void *arg1, s32 a
             *dst = newVal;
         }
         HFloat__dtor(ph, 2);
-        func_0024E378(&a, 2);
+        mUpdateContextHandle__destroy(&a, 2);
     }
 }

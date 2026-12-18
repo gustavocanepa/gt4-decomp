@@ -28,8 +28,8 @@ extern "C" int mWidget__structor_0(void *);
 extern "C" void MModel__structor_0(void *);
 extern "C" void func_00201EC8(void *);
 extern "C" void func_00210830(void *);
-extern "C" void func_0021B6D0(void *);
-extern "C" void func_00210810(void *);
+extern "C" void RefHandle__initEmpty_0021B6D0(void *);
+extern "C" void RefHandle__initEmpty_00210810(void *);
 extern "C" void func_0021B480(void *);
 
 #define GRAB(dst) { Rep *r = &D_00659FA8; char *d; if (r->sel != 0) { d = func_005C2560(r); } else { d = (char *)(r + 1); r->ref++; } dst = d; }
@@ -46,12 +46,12 @@ extern "C" int mModelFace__structor_0(Obj *o) {
     func_00210830((char *)o + 0x154);
     GRAB(*p1);
     o->f2BC = 0;
-    func_0021B6D0((char *)o + 0x2C0);
-    func_0021B6D0((char *)o + 0x2C4);
+    RefHandle__initEmpty_0021B6D0((char *)o + 0x2C0);
+    RefHandle__initEmpty_0021B6D0((char *)o + 0x2C4);
     GRAB(*p2);
     o->f2CC = 0;
-    func_00210810((char *)o + 0x2D0);
-    func_00210810((char *)o + 0x2D4);
+    RefHandle__initEmpty_00210810((char *)o + 0x2D0);
+    RefHandle__initEmpty_00210810((char *)o + 0x2D4);
     GRAB(*p3);
     func_0021B480((char *)o + 0x2DC);
     o->f2E0 = 1;

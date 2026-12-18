@@ -5,7 +5,7 @@ extern "C" int func_0053F280(char *, unsigned *, const char *) throw();
 extern "C" int func_00594470(const char *, const char *, unsigned);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" int func_005A6AB0(void *, const void *, int) throw();
-extern "C" char *func_005A6DC8(const char *, const char *) throw();
+extern "C" char *newlib__strstr(const char *, const char *) throw();
 extern "C" void func_00540818(char *name, char **args, S *s) {
  if (s->bad == 0) {
   if (func_0053F280(s->buf, &s->offset, name) == 0) s->bad = 1;
@@ -36,7 +36,7 @@ extern "C" void func_00540818(char *name, char **args, S *s) {
     i++;
    } while (args[i] != 0);
    }
-  } else if (func_005A6DC8(D_006C4F40, name)) {
+  } else if (newlib__strstr(D_006C4F40, name)) {
    unsigned i = 0;
    func_005A6AB0(s->name, name, 256);
    if (*args != 0) {

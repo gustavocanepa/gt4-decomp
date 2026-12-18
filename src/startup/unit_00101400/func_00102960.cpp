@@ -19,16 +19,16 @@ struct Obj {
     int mAC;
 };
 
-extern "C" void func_00576788(Mutex *m);
-extern "C" void func_005767C0(Mutex *m);
-extern "C" void func_0010AB68(Obj *o);
+extern "C" void acquireLock(Mutex *m);
+extern "C" void releaseLock(Mutex *m);
+extern "C" void startup__setWordAt0xA0To1(Obj *o);
 
 extern "C" void func_00102960(Obj *o) {
     Mutex *m = &o->mutex;
-    func_00576788(m);
+    acquireLock(m);
     o->mA8 = 0;
     o->mAC = 0;
     o->listener->v1(o);
-    func_005767C0(m);
-    func_0010AB68(o);
+    releaseLock(m);
+    startup__setWordAt0xA0To1(o);
 }

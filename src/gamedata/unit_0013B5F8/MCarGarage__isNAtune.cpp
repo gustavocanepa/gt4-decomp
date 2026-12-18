@@ -1,9 +1,9 @@
 #include "types.h"
-extern "C" s32 func_00147D80(s32);extern "C" s32 func_0013F528(s32);extern "C" s32 func_00441248(s32);extern "C" s32 func_00445650(s32);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);extern "C" s32 func_0013F528(s32);extern "C" s32 race__passWordAt0x490AsSecondArg_00441248(s32);extern "C" s32 func_00445650(s32);
 
 
-extern "C" void func_0013BD68(s32 *arg0, s32 arg1);
-extern "C" void func_0013BDC0(s32 *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mCarGarage__initHandleFromCast(s32 *arg0, void *arg1);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -16,9 +16,9 @@ extern "C" void MCarGarage__isNAtune(s32 *arg0,void *arg1) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_0013BDC0(sp,arg1);
+    mCarGarage__initHandleFromCast(sp,arg1);
     {
-        s32 car=func_00147D80(sp[0]);s32 super=func_0013F528(car);s32 turbo=func_00445650(func_00441248(car));s32 t=super?0:!turbo;
+        s32 car=gamedata__readWordAt0x14_00147D80(sp[0]);s32 super=func_0013F528(car);s32 turbo=func_00445650(race__passWordAt0x490AsSecondArg_00441248(car));s32 t=super?0:!turbo;
         p1 = sp10;
         adhoc__boxInt(p1, t);
     }
@@ -34,5 +34,5 @@ extern "C" void MCarGarage__isNAtune(s32 *arg0,void *arg1) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_0013BD68(sp, 2);
+    mCarGarageHandle__destroy(sp, 2);
 }

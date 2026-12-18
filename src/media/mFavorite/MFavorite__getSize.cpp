@@ -16,8 +16,8 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001BFEA8(void *);
-extern "C" void func_001BFE50(void *, s32);
+extern "C" void mFavorite__initHandleFromCast(void *);
+extern "C" void mFavoriteHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -33,9 +33,9 @@ extern "C" void MFavorite__getSize(s32 *arg0) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_001BFEA8(buf0);
+    mFavorite__initHandleFromCast(buf0);
     v_s0 = *(s32 *)((char *)buf0[0] + 0x10);
-    func_001BFE50(buf0, 0x2);
+    mFavoriteHandle__destroy(buf0, 0x2);
     adhoc__boxInt(buf0, ((struct MFavorite__getSize_v_s0 *)v_s0)->unkC);
     if (arg0 != buf0) {
         newVal = buf0[0];

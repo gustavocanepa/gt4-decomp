@@ -6,10 +6,10 @@ struct Rep { s32 len; s32 cap; s32 ref; s32 sel; };
 struct S00659988 { const char *name; };
 
 extern Rep D_00659FA8;
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void *func_0048F628(void *, const void *, int *, int *);
 extern "C" void free(int) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -44,7 +44,7 @@ extern "C" char **func_0029DF18(char **arg0, s32 arg1, const void *arg2) {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     } else {
         *arg0 = copy(&D_00659FA8);

@@ -66,9 +66,9 @@ extern Game *D_00622F4C;
 extern char D_006235A8[];
 
 extern "C" s32 func_00110B70(s32, s32);
-extern "C" s32 func_00430878(Opt *);
+extern "C" s32 race__maskWordAt0x4CWith0x1(Opt *);
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__getRow(char *, s64, Row *);
-extern "C" s64 func_004454C0(CarParam *);
+extern "C" s64 race__readDoublewordAt0x0(CarParam *);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getCourseType(void *);
 extern "C" void func_00448820(s64, Info *);
 extern "C" s32 func_004489A0(Info *, s32);
@@ -84,7 +84,7 @@ extern "C" void func_00112FE8(Self *self, Race *race) {
         Entry *e = course->grid->entries[i];
         CarParam *param = &e->param;
         Info info;
-        func_00448820(func_004454C0(param), &info);
+        func_00448820(race__readDoublewordAt0x0(param), &info);
         u8 c = color;
         param->color0 = c;
         param->color1 = c;
@@ -103,7 +103,7 @@ extern "C" void func_00112FE8(Self *self, Race *race) {
     self->f3B8 = color;
     self->f3BC = color;
     Game **g = &D_00622F4C;
-    self->f3C0 = func_00430878(&(*g)->opt);
+    self->f3C0 = race__maskWordAt0x4CWith0x1(&(*g)->opt);
     Opt *opt = &(*g)->opt;
     self->f3C4 = func_00110B70(opt->f54, opt->f58);
     Row row;

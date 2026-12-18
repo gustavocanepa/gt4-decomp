@@ -5,7 +5,7 @@ struct Entry { short delta; short index; void (*fn)(void *, void *, s32 *); };
 struct Obj { char pad[0x64]; Entry *vt; };
 struct Handle { Obj *p; char pad[0x14]; s32 value; };
 extern "C" void func_001CF1E8(s32, s32 *) throw();
-extern "C" s32 func_001CF7D0(void *) throw();
+extern "C" s32 media__return256(void *) throw();
 extern "C" s32 func_001D0678(s32, char *);
 static inline void vcall(Obj *p, void *buf, s32 *arg) {
     Entry *e = p->vt + 0x35;
@@ -19,7 +19,7 @@ extern "C" void func_001D05B8(s32 arg0, s32 *arg1, s32 *arg2, Handle *arg3) {
     func_001CF1E8(arg0, buf);
     *arg1 = 2;
     *arg2 = (s32)((u32)(func_001D0678(arg0, (char *)arg3) + 0x3FF) >> 10);
-    s32 q = func_001CF7D0((void *)arg0);
+    s32 q = media__return256((void *)arg0);
     s32 w = q + 0x3FF;
     q = q + 0x7FE;
     if (w < 0) w = q;

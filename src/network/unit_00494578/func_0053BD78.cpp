@@ -24,7 +24,7 @@ extern "C" void func_0053B858(char *, void *) throw();
 extern "C" int func_00540F10(int, char *, int, int) throw();
 extern "C" int func_00540F38(int, int *) throw();
 extern "C" void *func_005A6AB0(void *, void *, int) throw();
-extern "C" char *func_005A6DC8(const char *, const char *) throw();
+extern "C" char *newlib__strstr(const char *, const char *) throw();
 extern "C" int func_0053BD78(Conn *self, int *done) {
     int len;
     unsigned parsed;
@@ -44,9 +44,9 @@ extern "C" int func_0053BD78(Conn *self, int *done) {
         Ctx *c = self->ctx;
         char *p;
         if (c->headerDone == 0) {
-            p = func_005A6DC8(c->buf, "\r\n\r\n");
+            p = newlib__strstr(c->buf, "\r\n\r\n");
             if (p == 0) {
-                p = func_005A6DC8(self->ctx->buf, "\n\n");
+                p = newlib__strstr(self->ctx->buf, "\n\n");
                 if (p == 0) return 0xD6DC;
             }
             *p = 0;

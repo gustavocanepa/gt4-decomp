@@ -10,11 +10,11 @@ struct Self {
 extern "C" float func_00344888(Self *, float);
 extern "C" float func_00344B40(Self *, int, float) throw();
 extern "C" Info *func_00359538(Self *) throw();
-extern "C" Pt *func_00359F50(Self *) throw();
+extern "C" Pt *race__forwardWordAt0x10_00359F50(Self *) throw();
 extern "C" float func_0057D1F0(float);
 
 extern "C" float func_0035A218(Self *self, int k, float x) {
-    Pt *pt = func_00359F50(self);
+    Pt *pt = race__forwardWordAt0x10_00359F50(self);
     if (k == 0) {
         Info *info = func_00359538(self);
         unsigned char *tp = &info->b08;

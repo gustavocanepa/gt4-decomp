@@ -7,7 +7,7 @@ extern "C" void func_0044D988(Obj *) throw();
 extern "C" void func_0044DBC0(Obj *,const char *,float,float);
 extern "C" void func_00490290(Font *,char *);
 extern "C" unsigned int func_0057F260(const char *) throw();
-extern "C" int func_005A2F88(const char *) throw();
+extern "C" int newlib__atoi(const char *) throw();
 extern "C" int func_0044D9B8(Obj *self, const char *str) {
  char buf[16];
  float x,y;
@@ -29,9 +29,9 @@ extern "C" int func_0044D9B8(Obj *self, const char *str) {
      break;
     case '*': {
      p=func_0044D898(buf,p);
-     int a=func_005A2F88(buf);
+     int a=newlib__atoi(buf);
      int b;
-     if(*p==',') { p=func_0044D898(buf,p+1); b=func_005A2F88(buf); } else b=a;
+     if(*p==',') { p=func_0044D898(buf,p+1); b=newlib__atoi(buf); } else b=a;
      self->kx=self->kx*((float)a*0x1.47ae14p-7f);
      self->ky=self->ky*((float)b*0x1.47ae14p-7f);
      break;

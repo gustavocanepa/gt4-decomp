@@ -16,8 +16,8 @@ extern "C" void func_003C0D98(void *, s32, s32);
 extern "C" void func_003C0DB8(void *, s32, s32);
 extern "C" void func_00444190(void *);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, s32);
-extern "C" void func_0044CF80(void *);
-extern "C" void func_0044CF90(void *, s32);
+extern "C" void race__storeAddress0x688380At0x0(void *);
+extern "C" void race__resetVptrAndDeleteIfOwned_0044CF90(void *, s32);
 extern "C" void func_0044D278(void *);
 extern "C" void func_004AE370(void *, void *, void *, s32);
 extern "C" void free(void *);
@@ -34,7 +34,7 @@ extern "C" s32 SettingSerialize__structor_0(Obj *o) {
         s32 *s1;
         s32 *pB0 = &f.uB0;
         s1 = f.p90;
-        func_0044CF80(pB0);
+        race__storeAddress0x688380At0x0(pB0);
         *pB0 = (s32)SettingSerialize__vtable;
         func_00444190(f.uB8);
         func_0044D278(s1);
@@ -49,7 +49,7 @@ extern "C" s32 SettingSerialize__structor_0(Obj *o) {
         free(s1);
         *pB0 = (s32)SettingSerialize__vtable;
         SPEC_DATABASE__CarEquipments__setVariationOrder(f.uB8, 2);
-        func_0044CF90(pB0, 0);
+        race__resetVptrAndDeleteIfOwned_0044CF90(pB0, 0);
         return 1;
     }
     return 0;

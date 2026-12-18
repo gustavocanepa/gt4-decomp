@@ -18,7 +18,7 @@ void func_003BABF8(char *);
 void func_003BAC20(char *);
 void func_003BAC40(char *,int);
 int func_003BACE0(char *,int);
-int func_003C12A8(int);
+int race__readWordAt0x970(int);
 void func_003D3080(char *);
 void func_003D30D0(char *);
 void func_003D3120(char *);
@@ -27,7 +27,7 @@ int func_003D8B78(char *);
 void func_003D8DB8(char *,int);
 void func_003D9390(char *,int);
 void func_003DD540(char *,int,int,int);
-void func_003DD5C8(char *);
+void race__clearWordTripleAt0xE4_0xDC_0xE0(char *);
 void func_003DD5D8(char *,int);
 extern char *DisplayRText__rtext_ptrs_;
 extern int D_00621320;
@@ -60,13 +60,13 @@ extern "C" void RaceBasic__updatePlay(char *p,float dt) {
   int flags=func_0035BC70(c);
   if(flags&1) {
    int a=(flags>>1)&1; int b=(flags>>3)&1;
-   int d=func_003C12A8(F(p,int,0x6C));
+   int d=race__readWordAt0x970(F(p,int,0x6C));
    storeFC(P(0xE40C),modeflag(F(p,int,0xCC8)));
    func_003DD540(P(0xE40C),a,b,d);
    if(!a) {func_003D3080(p+0x3628);func_003D30D0(p+0x3628);}
    if(!b) func_003D3120(p+0x3628);
   }
-  if(F(P(0xE40C),int,0xDC) && func_0035BCE8(c)) func_003DD5C8(P(0xE40C));
+  if(F(P(0xE40C),int,0xDC) && func_0035BCE8(c)) race__clearWordTripleAt0xE4_0xDC_0xE0(P(0xE40C));
   func_003DD5D8(P(0xE40C),get(p,0x230));
  }
  if(P(0xE414)) {

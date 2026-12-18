@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002CA9B0(void *buf);
+extern "C" void mProgressFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002CA6F8(void *handle, s32 flags);
+extern "C" void mProgressFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MProgressFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002CA9B0(temporaryHandle);
+    mProgressFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MProgressFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002CA6F8(temporaryHandle, 2);
+    mProgressFaceHandle__destroy(temporaryHandle, 2);
 }

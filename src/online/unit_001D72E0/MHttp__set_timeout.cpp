@@ -1,8 +1,8 @@
-extern "C" void func_001D6ED8(void *);
-extern "C" void func_001D6E80(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mHttp__initHandleFromCast(void *);
+extern "C" void mHttpHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x3C];
@@ -24,10 +24,10 @@ extern "C" void MHttp__set_timeout(void *arg0, void *arg1, int count, void *name
 {
     A a;
     B b;
-    func_001D6ED8(&a);
+    mHttp__initHandleFromCast(&a);
     Target *t = a.p;
-    func_002FC8C8(&b, name);
-    t->value = func_002FE250(get(&b));
+    hInt__initHandleFromCast(&b, name);
+    t->value = adhoc__readWordAt0x10_002FE250(get(&b));
     HInt__dtor(&b, 2);
-    func_001D6E80(&a, 2);
+    mHttpHandle__destroy(&a, 2);
 }

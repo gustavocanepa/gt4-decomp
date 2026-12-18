@@ -20,8 +20,8 @@ struct Self {
     unsigned char row;      /* 0xEF */
 };
 extern char D_00836D58[];
-extern "C" void func_005769F0(void *);   /* lock */
-extern "C" void func_00576A28(void *);   /* unlock */
+extern "C" void libstream__pass1AsArg1_005769F0(void *);   /* lock */
+extern "C" void libstream__pass1AsArg1_00576A28(void *);   /* unlock */
 
 extern "C" void func_002A38A0(Self *self)
 {
@@ -31,7 +31,7 @@ extern "C" void func_002A38A0(Self *self)
         self->row = self->rows - 1;
     float sx = 1.0f / self->cols;
     float sy = 1.0f / self->rows;
-    func_005769F0(D_00836D58);
+    libstream__pass1AsArg1_005769F0(D_00836D58);
     self->uv[0].X() = sx * self->col;
     self->uv[0].Y() = sy * self->row;
     self->uv[1].X() = sx * (self->col + 1);
@@ -40,5 +40,5 @@ extern "C" void func_002A38A0(Self *self)
     self->uv[2].Y() = sy * (self->row + 1);
     self->uv[3].X() = sx * self->col;
     self->uv[3].Y() = sy * (self->row + 1);
-    func_00576A28(D_00836D58);
+    libstream__pass1AsArg1_00576A28(D_00836D58);
 }

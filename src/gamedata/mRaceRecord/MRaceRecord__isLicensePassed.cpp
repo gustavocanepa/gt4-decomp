@@ -12,15 +12,15 @@ struct H { Item *p; char pad[0xC]; };
 
 extern char D_00692A98[];
 
-extern "C" void func_001A5CC8(void *, int) throw();
-extern "C" void *func_001A5D20(void *, void *) throw();
+extern "C" void mRaceRecordHandle__destroy(void *, int) throw();
+extern "C" void *mRaceRecord__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" s32 func_004312B0(s32, const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -35,7 +35,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -49,7 +49,7 @@ extern "C" void MRaceRecord__isLicensePassed(void **arg0, void *arg1, s32 n, Obj
         const char *cs = c_str(&s);
         release(&s);
         H *ph = &h;
-        func_001A5D20(ph, arg1);
+        mRaceRecord__initHandleFromCast(ph, arg1);
         adhoc__boxInt(&s, (void *)(func_004312B0(ph->p->i10, cs) != 0));
         if ((void *)arg0 != (void *)&s) {
             void *nv = s.p;
@@ -58,6 +58,6 @@ extern "C" void MRaceRecord__isLicensePassed(void **arg0, void *arg1, s32 n, Obj
             *arg0 = nv;
         }
         HInt__dtor(&s, 2);
-        func_001A5CC8(ph, 2);
+        mRaceRecordHandle__destroy(ph, 2);
     }
 }

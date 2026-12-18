@@ -8,13 +8,13 @@ struct Obj {
     int f22C38, f22C3C;
 };
 extern "C" char RaceNetRallyBattle__vtable[];
-extern "C" void *RaceNetSinglePlayer__structor_0(void *);
+extern "C" void *RaceNetSinglePlayer__construct(void *);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
 extern "C" int func_00393700(void *);
 extern "C" void ResultArcade__structor_0(void *);
 extern "C" int func_003DF898(void *, void *);
 extern "C" int RaceNetRallyBattle__structor_0(Obj *o) {
-    RaceNetSinglePlayer__structor_0(o);
+    RaceNetSinglePlayer__construct(o);
     o->vt = RaceNetRallyBattle__vtable;
     DynamicsConductorSinglePlayer__structor_1((char *)o + 0x125C0);
     char *p = (char *)o + 0x22708;

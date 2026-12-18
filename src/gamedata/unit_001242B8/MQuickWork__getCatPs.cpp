@@ -23,26 +23,26 @@ struct Handle {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_001240D8(void *arg0, int arg1);
-extern "C" void func_00124130(void *arg0, void *arg1);
+extern "C" void mQuickWorkHandle__destroy(void *arg0, int arg1);
+extern "C" void mQuickWork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00127C48(void *arg0, const char *arg1, char *arg2);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" Str *func_00314920(void *arg0);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *arg0);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -55,12 +55,12 @@ extern "C" void MQuickWork__getCatPs(void **arg0, void *arg1, s32 arg2, void *ar
         Str s;
         Handle *po;
 
-        func_00312370(&h0, arg3);
+        hString__initHandleFromCast(&h0, arg3);
         po = &o;
-        func_00124130(po, arg1);
+        mQuickWork__initHandleFromCast(po, arg1);
         {
             void *op = po->p;
-            Str *t = func_00314920(h0.p);
+            Str *t = adhoc__add0x10ToInput_00314920(h0.p);
             const char *c;
             s32 len = *(s32 *)(t->p - 0x10);
             if (len == 0) {
@@ -86,7 +86,7 @@ extern "C" void MQuickWork__getCatPs(void **arg0, void *arg1, s32 arg2, void *ar
             func_005C2630(ps, 0, -1, buf, func_0057F260(buf));
             {
                 Handle *ph = &h;
-                func_00314B20(ph, ps);
+                hString__allocateHandle(ph, ps);
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
@@ -97,11 +97,11 @@ extern "C" void MQuickWork__getCatPs(void **arg0, void *arg1, s32 arg2, void *ar
                     }
                     *arg0 = p;
                 }
-                func_00312318(ph, 2);
+                hStringHandle__destroy(ph, 2);
             }
             str_release(ps);
         }
-        func_001240D8(po, 2);
-        func_00312318(&h0, 2);
+        mQuickWorkHandle__destroy(po, 2);
+        hStringHandle__destroy(&h0, 2);
     }
 }

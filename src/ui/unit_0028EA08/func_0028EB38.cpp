@@ -5,8 +5,8 @@ struct List { int pad; Node *head; };
 struct It { Node *n; int pad[3]; };
 struct Str { const char *name; };
 
-extern "C" void func_0028E360(void *a, void *b) throw();
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
+extern "C" void mEventHandle__copyRetained(void *a, void *b) throw();
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
 extern "C" Str *func_005DD7F0(void);
 
 static inline bool ne(const It &a, const It &b) { return a.n != b.n; }
@@ -32,9 +32,9 @@ extern "C" void func_0028EB38(List *l, Key **k) {
     while (ne(first, last) && less(*k, first))
         inc(first);
     setn(pos, first.n);
-    Node *n = (Node *)func_00326750(0xC, 4, func_005DD7F0()->name);
+    Node *n = (Node *)adhoc__allocateAligned(0xC, 4, func_005DD7F0()->name);
     Key **kp = &n->key;
-    if (kp) func_0028E360(kp, k);
+    if (kp) mEventHandle__copyRetained(kp, k);
     n->next = pos.n;
     n->prev = pos.n->prev;
     pos.n->prev->next = n;

@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00137DB8(void *);
-extern "C" void func_0013BD50(void *, s32);
+extern "C" void mCarFace__initHandleFromCast(void *);
+extern "C" void mCarGarageHandle__copyRetained(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0013BD68(void *, s32);
-extern "C" void func_00137D60(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
+extern "C" void mCarFaceHandle__destroy(void *, s32);
 
 extern "C" void MCarFace__get_car_data(s32 *arg0) {
     s32 buf0[4];
@@ -30,8 +30,8 @@ extern "C" void MCarFace__get_car_data(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_00137DB8(p_s2);
-    func_0013BD50(buf0, *p_s2 + 0x2a8);
+    mCarFace__initHandleFromCast(p_s2);
+    mCarGarageHandle__copyRetained(buf0, *p_s2 + 0x2a8);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -43,6 +43,6 @@ extern "C" void MCarFace__get_car_data(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_0013BD68(buf0, 0x2);
-    func_00137D60(p_s2, 0x2);
+    mCarGarageHandle__destroy(buf0, 0x2);
+    mCarFaceHandle__destroy(p_s2, 0x2);
 }

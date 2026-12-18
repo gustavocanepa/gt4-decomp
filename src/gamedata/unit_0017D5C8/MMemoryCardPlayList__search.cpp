@@ -26,10 +26,10 @@ struct Hdr {
 
 extern char D_005D15A8[];
 extern char D_005D1260[];
-extern "C" void func_001740F0(void *, int);
-extern "C" s32 func_00174148(void *, void *);
-extern "C" void func_0017D268(void *, int);
-extern "C" void func_0017D2C0(void *);
+extern "C" void mMemoryCardFileHandle__destroy(void *, int);
+extern "C" s32 mMemoryCardFile__initHandleFromCast(void *, void *);
+extern "C" void mMemoryCardPlayListHandle__destroy(void *, int);
+extern "C" void mMemoryCardPlayList__initHandleFromCast(void *);
 extern "C" s32 func_001D13A0(s32, s32);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
@@ -50,12 +50,12 @@ static inline void store(void **out, Inner **r) {
 
 extern "C" void MMemoryCardPlayList__search(void **out, int unused, int count, void *arg) {
     Hdr *a[4];
-    func_0017D2C0(a);
+    mMemoryCardPlayList__initHandleFromCast(a);
     if (count > 0) {
         Inner *h[4];
         Inner *r[4];
         Inner **ph = h;
-        func_00174148(ph, arg);
+        mMemoryCardFile__initHandleFromCast(ph, arg);
         Hdr *a0 = a[0];
         Inner *hh = ph[0];
         Base *b = hh->f10;
@@ -66,7 +66,7 @@ extern "C" void MMemoryCardPlayList__search(void **out, int unused, int count, v
         adhoc__boxInt(pr, res);
         store(out, pr);
         HInt__dtor(pr, 2);
-        func_001740F0(ph, 2);
+        mMemoryCardFileHandle__destroy(ph, 2);
     } else {
         Inner *r[4];
         Inner **pr = r;
@@ -74,5 +74,5 @@ extern "C" void MMemoryCardPlayList__search(void **out, int unused, int count, v
         store(out, pr);
         HInt__dtor(pr, 2);
     }
-    func_0017D268(a, 2);
+    mMemoryCardPlayListHandle__destroy(a, 2);
 }

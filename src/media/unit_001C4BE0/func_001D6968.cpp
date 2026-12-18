@@ -14,7 +14,7 @@ void func_001D61D8(void *) throw();
 void func_001D68B8(void *,void *,float,float) throw();
 void func_00452008(void *,void *,int,void *,float);
 void func_004523E8(float,float,float,float);
-void func_004567F0(int);
+void engine__writeWordAtGlobal0x6238B8(int);
 void func_00459780(void *,void *);
 void func_004A1638(int);
 void pglBlendFunc(int,float);
@@ -41,7 +41,7 @@ extern "C" void func_001D6968(Obj *self,void *unused,Tex *tex,int index,float x,
  func_001052E0(&small,0,width,func_00105818(tex)/2);
  func_001054A0(&small,tex->v[10]);
  func_001056A0(&small);
- func_004A3078(0);func_004A3230(1);func_004567F0(0);
+ func_004A3078(0);func_004A3230(1);engine__writeWordAtGlobal0x6238B8(0);
  {
  float matrix[16]; float vec[4]; int render[24];
  for(int i=0;i<6;i++) {
@@ -70,5 +70,5 @@ extern "C" void func_001D6968(Obj *self,void *unused,Tex *tex,int index,float x,
  func_004AA1D8(0,0,0,opacity);func_00105728(&small);
  int width2=copy.v[2];
  func_004A6498(0,0,width2,func_00105818(&copy),0,0,small.v[4]+small.v[6],small.v[5]+small.v[7]);
- func_001056A0(tex);func_004567F0(1);func_00105280(&copy,2);func_00105280(&small,2);
+ func_001056A0(tex);engine__writeWordAtGlobal0x6238B8(1);func_00105280(&copy,2);func_00105280(&small,2);
 }

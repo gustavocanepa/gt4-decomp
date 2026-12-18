@@ -14,8 +14,8 @@ extern Rep D_00659FA8;
 extern char D_00699158[];
 extern Face *PDISTD__global_font_manager;
 extern "C" void func_002B74B0(Str *, void *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
 extern "C" float func_00231420(void *);
@@ -40,7 +40,7 @@ static inline void release(Str *s) {
  Rep *r = (Rep *)(s->p-16);
  if (--r->ref == 0) {
   int size = r->cap + 16;
-  func_00326798(r,size,4,func_005C11A8()->name);
+  adhoc__deallocateAligned(r,size,4,typeInfo__Char()->name);
  }
 }
 extern "C" void func_00245C90(Obj *self, void *context) {

@@ -21,13 +21,13 @@ struct List;
 extern "C" void func_00501180(void *arg0);
 extern "C" Node *func_00501248(List *list, const char *name);
 extern "C" void func_00501A58(void *arg0);
-extern "C" s32 func_005041F8(S *arg0);
+extern "C" s32 network__readWordAt0x18Via0x4OrZero(S *arg0);
 extern "C" s32 func_00504270(S *s, char *a, s32 b);
 extern "C" s32 func_00504550(S *arg0, char *arg1, s32 *arg2);
 extern "C" void func_00576100(void *arg0);
 extern "C" void func_00576140(void *arg0);
-extern "C" void func_00576788(void *a0);
-extern "C" void func_005767C0(void *a0);
+extern "C" void acquireLock(void *a0);
+extern "C" void releaseLock(void *a0);
 extern "C" void func_00578B10(s32);
 extern "C" void func_0057CB00(List *arg0, Node *arg1);
 extern "C" void func_0057CB80(List *arg0, Item *arg1);
@@ -46,8 +46,8 @@ struct Guard {
 };
 struct Lock {
     void *m;
-    Lock(void *p) : m(p) { func_00576788(m); }
-    ~Lock() { func_005767C0(m); }
+    Lock(void *p) : m(p) { acquireLock(m); }
+    ~Lock() { releaseLock(m); }
 };
 
 template <int N> struct Queue {
@@ -232,7 +232,7 @@ extern "C" void func_00501C68(Obj *self) {
                         if (state[i] != -1) {
                             found++;
                             more = found < cnt;
-                        } else if (func_005041F8(&self->info.arr[i])) {
+                        } else if (network__readWordAt0x18Via0x4OrZero(&self->info.arr[i])) {
                             if (func_00504550(&self->info.arr[i], name, &size)) {
                                 Node *n = self->l1.find(name);
                                 if (n) {

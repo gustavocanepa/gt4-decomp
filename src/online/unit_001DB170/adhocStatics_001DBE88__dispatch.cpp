@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_001DBE88;
 extern BuiltinSymbol HSymbol__OP_INVERT_001DBE88;
 extern char D_00618DB0[];
 extern char D_00695920[];
-extern "C" void func_001DB018(void);
-extern "C" void func_001DB040(void);
-extern "C" void func_001DB068(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mDnasInst__createScriptClass(void);
+extern "C" void mDnasInst__registerScriptClass(void);
+extern "C" void mDnasInst__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_001DBE88__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_001DBE88__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_001DBE88, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_001DBE88, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_001DBE88, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618DB0, D_00695920, 0x1c, func_001DB018, func_001DB040, func_001DB068);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618DB0, D_00695920, 0x1c, mDnasInst__createScriptClass, mDnasInst__registerScriptClass, mDnasInst__clearScriptClass);
 }

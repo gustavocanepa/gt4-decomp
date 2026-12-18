@@ -33,20 +33,20 @@ struct Handle {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_0015AA68(void *arg0, int arg1);
-extern "C" void *func_0015AAC0(void *arg0, void *arg1);
+extern "C" void mCourseRecordUnitHandle__destroy(void *arg0, int arg1);
+extern "C" void *mCourseRecordUnit__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" int func_002FE250(void *arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *arg0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" const char *func_004335C0(s32 arg0, s32 arg1);
 extern "C" void func_00433618(s32 arg0, char *buf, s32 arg2, s32 arg3);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
@@ -67,18 +67,18 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
     s32 v = 0;
 
     if (arg2 > 0) {
-        func_002FC8C8(&tmp, arg3);
-        v = func_002FE250(tmp.p);
+        hInt__initHandleFromCast(&tmp, arg3);
+        v = adhoc__readWordAt0x10_002FE250(tmp.p);
         HInt__dtor(&tmp, 2);
     }
-    func_0015AAC0(&tmp, arg1);
+    mCourseRecordUnit__initHandleFromCast(&tmp, arg1);
     if (arg2 >= 2) {
         Handle *ph2 = &u.h2;
         s32 p10;
         s32 r;
-        func_002FC8C8(ph2, arg3 + 4);
+        hInt__initHandleFromCast(ph2, arg3 + 4);
         p10 = tmp.p->p10;
-        r = func_002FE250(ph2->p);
+        r = adhoc__readWordAt0x10_002FE250(ph2->p);
         func_00433618(p10, buf, v, r);
         {
             Rep *rep = &D_00659FA8;
@@ -94,7 +94,7 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
         }
         func_005C2630(ps, 0, -1, buf, func_0057F260(buf));
         pb = buf0;
-        func_00314B20(pb, ps);
+        hString__allocateHandle(pb, ps);
         if (arg0 != pb) {
             newVal = *pb;
             if (newVal != 0) {
@@ -106,12 +106,12 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
             }
             *arg0 = newVal;
         }
-        func_00312318(pb, 2);
+        hStringHandle__destroy(pb, 2);
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
         HInt__dtor(ph2, 2);
@@ -132,7 +132,7 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
         }
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
         pb = u.arr1;
-        func_00314B20(pb, ps);
+        hString__allocateHandle(pb, ps);
         if (arg0 != pb) {
             newVal = *pb;
             if (newVal != 0) {
@@ -144,14 +144,14 @@ extern "C" void MCourseRecordUnit__getPassCode(s32 *arg0, void *arg1, s32 arg2, 
             }
             *arg0 = newVal;
         }
-        func_00312318(pb, 2);
+        hStringHandle__destroy(pb, 2);
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }
-    func_0015AA68(&tmp, 2);
+    mCourseRecordUnitHandle__destroy(&tmp, 2);
 }

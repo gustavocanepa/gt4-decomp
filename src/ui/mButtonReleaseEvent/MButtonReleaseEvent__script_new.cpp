@@ -25,10 +25,10 @@ struct MButtonPressEvent {
 
 extern char D_0069AA48[];
 extern char mButtonReleaseEvent__vtable[];
-extern "C" void *func_00326750(s32, s32, void *);
-extern "C" void *mWindowEvent__structor_0(void *, s32, s32);
-extern "C" int func_0027F2F0(void *, void *);
-extern "C" void func_002811A0(void *, s32);
+extern "C" void *adhoc__allocateAligned(s32, s32, void *);
+extern "C" void *mWindowEvent__construct(void *, s32, s32);
+extern "C" int mButtonEventHandle__initRetained(void *, void *);
+extern "C" void mButtonReleaseEventHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -42,16 +42,16 @@ extern "C" void MButtonReleaseEvent__script_new(s32 *result) {
     f32 zero = 0.0f;
     struct MButtonPressEvent *ev;
     p_s1 = buf1;
-    ev = (struct MButtonPressEvent *)func_00326750(0x30, 0x4, D_0069AA48);
+    ev = (struct MButtonPressEvent *)adhoc__allocateAligned(0x30, 0x4, D_0069AA48);
     v_s0 = (s32)ev;
-    mWindowEvent__structor_0(ev, 0, 0);
+    mWindowEvent__construct(ev, 0, 0);
     ev->flag20 = 0;
     ev->f24 = 0;
     ev->vtbl = mButtonReleaseEvent__vtable;
     ev->f28 = zero;
     ev->f2C = zero;
     buf1[0] = v_s0;
-    func_0027F2F0(temporaryHandle, p_s1);
+    mButtonEventHandle__initRetained(temporaryHandle, p_s1);
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -63,5 +63,5 @@ extern "C" void MButtonReleaseEvent__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002811A0(temporaryHandle, 0x2);
+    mButtonReleaseEventHandle__destroy(temporaryHandle, 0x2);
 }

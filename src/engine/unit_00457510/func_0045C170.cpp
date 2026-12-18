@@ -53,7 +53,7 @@ struct Obj {
 
 static inline float fsqrt(float x) { float r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
 
-extern "C" float func_0045C0D8(void) throw();
+extern "C" float engine__readFloatFromGlobal0x846638(void) throw();
 
 extern "C" void func_0045C170(Obj *o, int arg1, int arg2, int arg3, float length, float rear,
                               float width, float front, float side, float mass, float inertia)
@@ -65,7 +65,7 @@ extern "C" void func_0045C170(Obj *o, int arg1, int arg2, int arg3, float length
     o->side = side;
     o->half = width * 0.5f;
     o->mass = mass;
-    float scale = func_0045C0D8();
+    float scale = engine__readFloatFromGlobal0x846638();
     o->arg2 = arg2;
     o->arg3 = arg3;
     inertia *= scale;

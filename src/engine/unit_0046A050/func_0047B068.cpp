@@ -63,7 +63,7 @@ extern "C" const char *strobe__Any__toString(Any *, int base);
 extern "C" s32 func_00478968(Any *);
 extern "C" void func_004787B8(Any *, int base);
 extern "C" float func_00477460(Any *);
-extern "C" void func_00480638(void *, s32);
+extern "C" void engine__writeWordPairAt0x68And0x6C(void *, s32);
 extern "C" void func_00480648(void *, const char *);
 extern "C" void func_00480FA0(void *, s32);
 extern "C" void func_00480FE8(String2 *);
@@ -88,7 +88,7 @@ extern "C" s32 *func_0047B068(s32 *out, void *obj, s32 flag, Holder *h)
             func_00480648(obj, c_str(str));
         } else {
             func_004787B8(a, 10);
-            func_00480638(obj, (s32)func_00477460(a) - 1);
+            engine__writeWordPairAt0x68And0x6C(obj, (s32)func_00477460(a) - 1);
         }
         func_00480FA0(h, flag);
     }

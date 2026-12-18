@@ -38,8 +38,8 @@ struct VObj {
 
 extern char D_0068E7F8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
 extern "C" void *adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
@@ -66,7 +66,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -75,8 +75,8 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *arg0);
 extern "C" s32 func_0057F260(const char *arg0);
 extern "C" void func_005C2630(Str *arg0, s32 pos, s32 n, const char *text, s32 length);
-extern "C" void *func_00314B20(void *arg0, Str *arg1);
-extern "C" void func_00312318(void *arg0, s32 arg1);
+extern "C" void *hString__allocateHandle(void *arg0, Str *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
 static inline void empty(Str *s) {
     Rep *q = &D_00659FA8;
     char *p;
@@ -90,21 +90,21 @@ static inline void empty(Str *s) {
 }
 
 struct Entry { char label[64]; float score; };
-extern "C" void func_0013BDC0(void *, void *);
-extern "C" s32 func_00147D80(s32);
-extern "C" void *func_00441248(s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarage__initHandleFromCast(void *, void *);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 extern "C" const char *func_00445350(void *);
 extern "C" float func_00130540(void *);
 extern "C" s32 func_00448908(s32 *);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(s32);
 extern "C" Entry *func_00578CF0(s32, s32);
 extern "C" VObj **HArray__operator_index(void *, s32);
 extern "C" char *func_005A609C(char *, const char *);
 extern "C" float func_001305A0(const char *);
 extern "C" s32 func_00130660(const void *, const void *);
-extern "C" void func_005A4BF8(void *, s32, s32, s32 (*)(const void *, const void *)) throw();
+extern "C" void newlib__qsort(void *, s32, s32, s32 (*)(const void *, const void *)) throw();
 extern "C" s32 func_00130618(float, Entry *, s32, s32);
 extern "C" const char *func_00447E18(const char *);
 extern "C" s32 func_0057F238(const char *, const char *);
@@ -115,10 +115,10 @@ extern "C" s32 func_004443A8(void *, const char *);
 extern "C" s32 func_00445828(void *);
 extern "C" float func_00579398(float);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, s32);
-extern "C" void *func_002EFBF0(void *);
+extern "C" void *hArray__allocateHandle_002EFBF0(void *);
 extern "C" void func_002EEEB0(void *, s32, void *);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 extern "C" void free(void *);
 static inline s32 integer(VObj *o) {
     VEntry *e = &o->vtbl[11];
@@ -149,15 +149,15 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
         if (argc >= 6) dirt = integer(args[5]) != 0;
         if (count >= 6) count = 5;
         s32 seen = 0, kept = 0;
-        func_0013BDC0(&input, args);
-        void *car = func_00441248(func_00147D80(input.h[0]));
-        func_0013BD68(&input, 2);
+        mCarGarage__initHandleFromCast(&input, args);
+        void *car = race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(input.h[0]));
+        mCarGarageHandle__destroy(&input, 2);
         const char *ownLabel = func_00445350(car);
         float ownScore = func_00130540(car);
         func_004487D8(ownLabel, dest);
         s32 category = func_00448908(dest);
         if (category == 3) category = 0;
-        func_002ED618(&input, args + 1);
+        hArray__initHandleFromCast(&input, args + 1);
         s32 total = hArray__size(input.h[0]);
         Entry *entries = func_00578CF0(0x40, total * 68);
         if (total > 0) { Entry *next = entries;
@@ -181,7 +181,7 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
         } while(seen < total);
         }
         float score = ownScore + offset;
-        func_005A4BF8(entries, kept, 68, func_00130660);
+        newlib__qsort(entries, kept, 68, func_00130660);
         s32 low = func_00130618(score + tolerance, entries, 0, kept);
         s32 high = func_00130618(score - tolerance, entries, 0, kept);
         s32 span = high - low;
@@ -211,12 +211,12 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
             }
             indices[j + 1] = value;
         }
-        func_002EFBF0(&result);
+        hArray__allocateHandle_002EFBF0(&result);
         for (s32 i = 0; i < count; ++i) {
             s32 index = indices[i];
             if (index >= 0) {
                 U *list = &work.output.list;
-                func_002EFBF0(list);
+                hArray__allocateHandle_002EFBF0(list);
                 s32 h = list->h[0];
                 const char *label = entries[index].label;
                 U *temp = &work.output.temp;
@@ -224,19 +224,19 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
                 empty(text);
                 func_005C2630(text, 0, -1, label, func_0057F260(label));
                 U *value = &work.output.value;
-                func_00314B20(value, text);
+                hString__allocateHandle(value, text);
                 func_002EEEB0(temp, h, value);
-                func_00309378(temp, 2);
-                func_00312318(value, 2);
+                RefHandle__destroy_00309378(temp, 2);
+                hStringHandle__destroy(value, 2);
                 release(text);
                 s32 intHandle = list->h[0];
                 adhoc__boxInt(value, weights[i]);
                 func_002EEEB0(temp, intHandle, value);
-                func_00309378(temp, 2);
+                RefHandle__destroy_00309378(temp, 2);
                 HInt__dtor(value, 2);
                 func_002EEEB0(temp, result.h[0], list);
-                func_00309378(temp, 2);
-                func_002ED5C0(list, 2);
+                RefHandle__destroy_00309378(temp, 2);
+                hArrayHandle__destroy(list, 2);
             }
         }
         s32 newVal = result.h[0];
@@ -247,7 +247,7 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
             *arg0 = newVal;
         }
         free(entries);
-        func_002ED5C0(&result, 2);
-        func_002ED5C0(&input, 2);
+        hArrayHandle__destroy(&result, 2);
+        hArrayHandle__destroy(&input, 2);
     }
 }

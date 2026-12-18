@@ -15,8 +15,8 @@ struct Arg3 {
     ObjA *obj;
 };
 
-extern "C" void func_002F7BC0(s32 *buf);
-extern "C" void func_002F9160(s32 arg0, f32 arg1);
+extern "C" void hFloat__initHandleFromCast(s32 *buf);
+extern "C" void adhoc__writeFloatAt0x10(s32 arg0, f32 arg1);
 extern "C" void HFloat__dtor(s32 *buf, s32 arg1);
 
 extern "C" void float__set_value(s32 arg0, s32 arg1, s32 arg2, Arg3 *arg3) {
@@ -26,11 +26,11 @@ extern "C" void float__set_value(s32 arg0, s32 arg1, s32 arg2, Arg3 *arg3) {
     VEntry *entry;
     f32 result;
 
-    func_002F7BC0(buf);
+    hFloat__initHandleFromCast(buf);
     s1 = buf[0];
     obj = arg3->obj;
     entry = obj->vtbl + 12;
     result = entry->fn((char *)obj + entry->delta);
-    func_002F9160(s1, result);
+    adhoc__writeFloatAt0x10(s1, result);
     HFloat__dtor(buf, 2);
 }

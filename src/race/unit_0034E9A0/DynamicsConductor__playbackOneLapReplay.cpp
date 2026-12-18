@@ -32,7 +32,7 @@ struct E { char p[0xC]; struct E6 *m6; char q[0xF4]; E7 e7; };
 struct E6 { char p[0xD4]; char m[0xFC]; int m1D0; };
 extern "C" E *func_0034C190(Self *, int);
 extern "C" Pt *func_00346A28(void *);
-extern "C" int func_0033CF48(void);
+extern "C" int race__readWordFromGlobal0x620208(void);
 extern "C" float func_00579398(float);
 extern "C" void func_003F58B0(void *, void *, int, float);
 extern "C" void Automobile__isDataLoggerActive(void *, int, float, int, float, float) throw();
@@ -44,7 +44,7 @@ extern "C" void DynamicsConductor__playbackOneLapReplay(Self *self, int idx) {
     if (s6->m1D0 == 0) {
         int fp = 1;
         Pt *pt = func_00346A28(s6->m);
-        if (func_0033CF48() != 0) {
+        if (race__readWordFromGlobal0x620208() != 0) {
             fp = 0;
             self->mCBE5 = (signed char)(int)func_00579398(0x1.7eb85p+1f);
             self->m0->m84->mD54 = 1;

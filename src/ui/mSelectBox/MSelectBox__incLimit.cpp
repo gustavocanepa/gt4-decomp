@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_002D8AB0(void *arg0, s32 arg1);
-extern "C" void func_002D8B08(void *arg0);
+extern "C" void mSelectBoxHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mSelectBox__initHandleFromCast(void *arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -15,7 +15,7 @@ extern "C" void MSelectBox__incLimit(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_002D8B08(sp);
+    mSelectBox__initHandleFromCast(sp);
     {
         s32 t = func_0057CEC8(sp[0] + 0xBC) != 0;
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MSelectBox__incLimit(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_002D8AB0(sp, 2);
+    mSelectBoxHandle__destroy(sp, 2);
 }

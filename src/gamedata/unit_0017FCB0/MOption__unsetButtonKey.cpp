@@ -36,21 +36,21 @@ struct Arg {
 extern char D_00692090[];
 
 extern "C" s32 func_001908C0(s32 a, void *b);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(void *);
 extern "C" VObj **HArray__operator_index(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_004382F8(const char *);
 extern "C" s32 func_00438540(s32, const char *);
 extern "C" s32 func_00438588(s32, const char *, s32);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -78,7 +78,7 @@ extern "C" void MOption__unsetButtonKey(s32 arg0, s32 arg1, s32 arg2, Arg *arg3)
         vcall18(&sp0, arg3->name);
         key = func_004382F8(c_str(&sp0));
         str_release(&sp0);
-        func_002ED618(&sp0, arg3->list);
+        hArray__initHandleFromCast(&sp0, arg3->list);
         i = 0;
         n = hArray__size(sp0.p);
         for (; i < n; i++) {
@@ -96,6 +96,6 @@ extern "C" void MOption__unsetButtonKey(s32 arg0, s32 arg1, s32 arg2, Arg *arg3)
                 func_00438588(h, s, -1);
             }
         }
-        func_002ED5C0(&sp0, 2);
+        hArrayHandle__destroy(&sp0, 2);
     }
 }

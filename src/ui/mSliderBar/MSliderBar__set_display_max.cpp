@@ -1,8 +1,8 @@
-extern "C" void func_002DD698(void *);
-extern "C" void func_002DD640(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mSliderBar__initHandleFromCast(void *);
+extern "C" void mSliderBarHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0xE4];
@@ -24,10 +24,10 @@ extern "C" void MSliderBar__set_display_max(void *arg0, void *arg1, int count, v
 {
     A a;
     B b;
-    func_002DD698(&a);
+    mSliderBar__initHandleFromCast(&a);
     Target *t = a.p;
-    func_002FC8C8(&b, name);
-    t->value = func_002FE250(get(&b));
+    hInt__initHandleFromCast(&b, name);
+    t->value = adhoc__readWordAt0x10_002FE250(get(&b));
     HInt__dtor(&b, 2);
-    func_002DD640(&a, 2);
+    mSliderBarHandle__destroy(&a, 2);
 }

@@ -4,10 +4,10 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_004EFAA8();                            /* extern */
-s32 func_005016D8(void *);                      /* extern */
+s32 network__adjustArg0By0xB8(void *);                      /* extern */
 s32 func_00502FA8(void *);                      /* extern */
 s32 func_00578908(s32);                         /* extern */
-s32 func_00578AF0(s32);                         /* extern */
+s32 libstream__passZeroAsArg1_00578AF0(s32);                         /* extern */
 
 struct func_00502428_arg0 {
     char pad0[0x20C];
@@ -25,8 +25,8 @@ void func_00502428(struct func_00502428_arg0 *arg0) {
         temp_s0 = arg0->unk214;
         arg0->unk214 = 0;
         func_00578908(temp_s0);
-        func_00578AF0(temp_s0);
-        func_005016D8(arg0);
+        libstream__passZeroAsArg1_00578AF0(temp_s0);
+        network__adjustArg0By0xB8(arg0);
         func_00502FA8(arg0);
     }
 }

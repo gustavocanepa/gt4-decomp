@@ -16,11 +16,11 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00255110(void *);
+extern "C" void mWidget__initHandleFromCast(void *);
 extern "C" void func_00263368(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002550B8(void *, s32);
+extern "C" void mWidgetHandle__destroy(void *, s32);
 
 extern "C" void MWidget__doCopy(s32 *arg0) {
     s32 buf0[4];
@@ -28,7 +28,7 @@ extern "C" void MWidget__doCopy(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_00255110(buf0);
+    mWidget__initHandleFromCast(buf0);
     p_s2 = buf1;
     func_00263368(p_s2, buf0[0]);
     if (arg0 != p_s2) {
@@ -42,6 +42,6 @@ extern "C" void MWidget__doCopy(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_002550B8(p_s2, 0x2);
-    func_002550B8(buf0, 0x2);
+    mWidgetHandle__destroy(p_s2, 0x2);
+    mWidgetHandle__destroy(buf0, 0x2);
 }

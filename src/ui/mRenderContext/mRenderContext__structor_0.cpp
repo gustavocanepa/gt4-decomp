@@ -17,11 +17,11 @@ struct E {short delta,index;void (*fn)(void *,R *);};
 extern char mRenderContext__vtable[],D_006984C0[];
 extern "C" void *hObject__structor_0(void *);
 extern "C" void func_00574D78(void *);
-extern "C" int func_0024C7D8(void *,void *);
-extern "C" void func_00229540(void *);
+extern "C" int mTransitionHandle__initRetained(void *,void *);
+extern "C" void mProject__allocateHandle(void *);
 extern "C" void func_0022EBD8(void *);
-extern "C" void *func_00326750(unsigned,int,const char *);
-extern "C" void mOSKeyboard__structor_0(void *);
+extern "C" void *adhoc__allocateAligned(unsigned,int,const char *);
+extern "C" void mOSKeyboard__construct(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" int mOSKeyboard__initialize(void *,R *);
 extern "C" void func_002306D0(void *,int);
@@ -30,14 +30,14 @@ extern "C" void mRenderContext__structor_0(R *p,int arg1) {
  hObject__structor_0(p);p->vt=mRenderContext__vtable;p->f10=arg1;
  new (&p->v14) IV;new (&p->v24) IV;new (&p->v34) IV;p->f44=0;func_00574D78(p->f48);
  p->f78=0;p->f7c=0;p->f80=0;p->f84=0;p->f88=0;new (p->f8c) VA;
- p->f6cc=-1;p->f6d0=1;p->f6d4=0;void *zero=0;func_0024C7D8(&p->f6d8,&zero);
+ p->f6cc=-1;p->f6d0=1;p->f6d4=0;void *zero=0;mTransitionHandle__initRetained(&p->f6d8,&zero);
  p->f6dc=0;p->f6e0=0;p->f6e4=1;p->f6e8=5;
  p->v6ec.set(0,0,0);p->v6f8.set(0,0,0);p->v704.set(0,0,0);p->v710.set(0,0,640,480);
- new (p->f720) IA;p->f1d00=-1;func_00229540(&p->f1d04);
+ new (p->f720) IA;p->f1d00=-1;mProject__allocateHandle(&p->f1d04);
  p->f1d08=0;p->f1d0c=0;p->f1d10=0;p->v1d14.set(0,0,0,0);
  p->f1d24=8;p->f1d28=0;p->f1d2c=320;p->f1d30=240;p->f1d34=0;
  p->f1d38=0;p->f1d3c=0;p->f1d40=0;p->f1d44=0;p->f1d48=0;p->f1d50=1;p->f1d54=0;p->f1d58=0;
  func_0022EBD8(p);
  if(p->f1d08) {R *q=p->f1d08;E *e=(E *)((char *)q->vt+0x2d0);e->fn((char *)q+e->delta,p);}
- void *q=func_00326750(0x68,4,D_006984C0);mOSKeyboard__structor_0(q);p->f1d58=q;RefCounter__retain(q);mOSKeyboard__initialize(p->f1d58,p);func_002306D0(p,1);spare[0]=0;
+ void *q=adhoc__allocateAligned(0x68,4,D_006984C0);mOSKeyboard__construct(q);p->f1d58=q;RefCounter__retain(q);mOSKeyboard__initialize(p->f1d58,p);func_002306D0(p,1);spare[0]=0;
 }

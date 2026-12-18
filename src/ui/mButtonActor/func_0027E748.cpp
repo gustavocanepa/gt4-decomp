@@ -58,11 +58,11 @@ extern char D_0069A908[];
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_0025B500(void *w, f32 *a, f32 *b, f32 *c, f32 *d);
-extern "C" void func_00284B18(void *arg0, int arg1);
-extern "C" int func_002864F8(void *arg0);
+extern "C" void mColorFaceHandle__destroy(void *arg0, int arg1);
+extern "C" int mColorFace__allocateHandle(void *arg0);
 extern "C" void func_003069F8(void *arg0, void *arg1, void *arg2);
 extern "C" s32 HSymID__GetID(Str *s);
 
@@ -73,7 +73,7 @@ extern "C" void func_0027E748(Self *a, void *arg1) {
     a->wid = arg1;
     a->f20 = 0;
     func_0025B500(arg1, &a->x, &a->y, &a->w, &a->h);
-    func_002864F8(&h);
+    mColorFace__allocateHandle(&h);
     {
         Str *ps = &s;
         const char *src = D_0069A908;
@@ -94,7 +94,7 @@ extern "C" void func_0027E748(Self *a, void *arg1) {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -106,5 +106,5 @@ extern "C" void func_0027E748(Self *a, void *arg1) {
         VEntry *e = (VEntry *)(o->vtbl + 0x1C8);
         a->f34 = e->fn((char *)o + e->delta, 0);
     }
-    func_00284B18(&h, 2);
+    mColorFaceHandle__destroy(&h, 2);
 }

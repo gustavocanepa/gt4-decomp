@@ -3,7 +3,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0033CF48();                                /* extern */
+s32 race__readWordFromGlobal0x620208();                                /* extern */
 s32 RacePause__structor_0(void *);                      /* extern */
 s32 func_003C31C8(void *, void *);              /* extern */
 s32 RaceSinglePlayer__structor_0();                            /* extern */
@@ -22,7 +22,7 @@ void RaceTrainingBase__structor_0(void *arg0) {
     temp_s0 = arg0 + 0x125C0;
     ((struct RaceTrainingBase *)arg0)->unk64 = (s32)RaceTrainingBase__vtable;
     RacePause__structor_0(temp_s0);
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         temp_s0->unk28 = 1;
         func_003C31C8(temp_s0, arg0 + 0xE350);
     }

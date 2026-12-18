@@ -42,20 +42,20 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" bool func_003166F8(Str *s);
 extern "C" s32 HSymID__GetID(Str *s);
 extern "C" void func_002ECDE0(Tmp *arg0);
-extern "C" void func_002FA120(Handle16 *arg0);
-extern "C" void func_002EA590(Tmp *arg0, s32 arg1);
-extern "C" s32 func_002EC3A0(Handle16 *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_002FA120(Handle16 *arg0);
+extern "C" void RefHandle__destroy_002EA590(Tmp *arg0, s32 arg1);
+extern "C" s32 adhoc__adjustArg1By0x3CToRefHandle_copyRetained(Handle16 *arg0, s32 arg1);
 extern "C" void func_002FE2E0(Handle16 *arg0);
 extern "C" void func_003069F8(void *obj, Handle16 *h, s32 *val);
-extern "C" void func_003041B8(Handle16 *arg0, s32 arg1);
+extern "C" void hModuleHandle__destroy(Handle16 *arg0, s32 arg1);
 extern "C" void HInt__dtor(Handle16 *arg0, s32 arg1);
-extern "C" void func_002F9B38(Handle16 *arg0, s32 arg1);
-extern "C" s32 func_002FE250(void *arg0);
+extern "C" void hFunctionObjectHandle__destroy(Handle16 *arg0, s32 arg1);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(void *arg0);
 
 extern "C" s32 func_00329CB0(s32 *arg0, const char *arg1, s32 arg2, s32 arg3) {
     union {
@@ -86,7 +86,7 @@ extern "C" s32 func_00329CB0(s32 *arg0, const char *arg1, s32 arg2, s32 arg3) {
             Rep *q = (Rep *)(u.s.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -99,9 +99,9 @@ extern "C" s32 func_00329CB0(s32 *arg0, const char *arg1, s32 arg2, s32 arg3) {
         void *obj;
         func_002ECDE0(&u.tmp);
         ph1 = &h1;
-        func_002FA120(ph1);
+        RefHandle__initEmpty_002FA120(ph1);
         ph2 = &h2;
-        func_002EC3A0(ph2, u.tmp.field0);
+        adhoc__adjustArg1By0x3CToRefHandle_copyRetained(ph2, u.tmp.field0);
         obj = ph2->p;
         {
             Str *ps = &s2;
@@ -123,11 +123,11 @@ extern "C" s32 func_00329CB0(s32 *arg0, const char *arg1, s32 arg2, s32 arg3) {
                 Rep *q = (Rep *)(ps->p - 0x10);
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
         }
-        func_003041B8(ph2, 2);
+        hModuleHandle__destroy(ph2, 2);
         if (ph1->p != 0) {
             VObj *o;
             VEntry *e;
@@ -136,16 +136,16 @@ extern "C" s32 func_00329CB0(s32 *arg0, const char *arg1, s32 arg2, s32 arg3) {
             e = (VEntry *)(o->vtbl + 0xA8);
             e->fn((char *)o + e->delta, ph2, arg2, arg3);
             if (ph2->p != 0) {
-                *arg0 = func_002FE250(ph2->p);
+                *arg0 = adhoc__readWordAt0x10_002FE250(ph2->p);
                 HInt__dtor(ph2, 2);
-                func_002F9B38(ph1, 2);
-                func_002EA590(&u.tmp, 2);
+                hFunctionObjectHandle__destroy(ph1, 2);
+                RefHandle__destroy_002EA590(&u.tmp, 2);
                 return 1;
             }
             HInt__dtor(ph2, 2);
         }
-        func_002F9B38(ph1, 2);
-        func_002EA590(&u.tmp, 2);
+        hFunctionObjectHandle__destroy(ph1, 2);
+        RefHandle__destroy_002EA590(&u.tmp, 2);
         return 0;
     }
 }

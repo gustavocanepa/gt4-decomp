@@ -1,4 +1,4 @@
-/* Script class registration through a handle: func_00306E00 creates the class from its name string, func_003068A8 registers each native method; the handle is returned (func_003041A0) and destroyed. */
+/* Script class registration through a handle: func_00306E00 creates the class from its name string, func_003068A8 registers each native method; the handle is returned (hModuleHandle__copyRetained) and destroyed. */
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -28,17 +28,17 @@ extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void * func_005C2630(void *, s32, s32, void *, s32);
 extern "C" void * func_00306E00(void *, void *);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void func_003068A8(s32, void *, void *);
-extern "C" void func_003041A0(void *, void *);
-extern "C" void func_003041B8(void *, s32);
+extern "C" void hModuleHandle__copyRetained(void *, void *);
+extern "C" void hModuleHandle__destroy(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -192,7 +192,7 @@ extern "C" void * func_0030E100(s32 *arg0) {
     func_003068A8(h, p, &adhoc__IsAbsolute);
     str_release(p);
     }
-    func_003041A0(arg0, buf0);
-    func_003041B8(buf0, 0x2);
+    hModuleHandle__copyRetained(arg0, buf0);
+    hModuleHandle__destroy(buf0, 0x2);
     return arg0;
 }

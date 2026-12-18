@@ -4,7 +4,7 @@ struct Ent { int p0; char *t4; char *t8; int pC; };
 struct Tab { char p[0x10]; Ent *ents; };
 struct A { int f0; Tab *f4; };
 extern "C" void *func_0042A918(St *s, int a, int b);
-extern "C" void func_0042A958(St *s, int n);
+extern "C" void race__destroyAndDeleteIfOwned_0042A958(St *s, int n);
 extern "C" float func_0042A4A8(char *p, float t);
 extern "C" float func_0042D430(char *p, float t);
 extern "C" float func_0042C300(Ent *e, int i, St *s, float t);
@@ -36,6 +36,6 @@ extern "C" void func_00428E08(A *self, int arg1, int arg2, int arg3, int arg4, i
         out3[0] = st.x;
         out3[1] = st.y;
         out3[2] = st.z;
-        func_0042A958(&st, 2);
+        race__destroyAndDeleteIfOwned_0042A958(&st, 2);
     }
 }

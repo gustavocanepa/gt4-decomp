@@ -12,8 +12,8 @@ struct Obj {
 };
 
 extern "C" void func_0025A810(char *arg0, s32 *arg1);
-extern "C" s32 func_00206868(char *arg0);
-extern "C" s32 func_0025C300(char *arg0);
+extern "C" s32 ui__readWordAt0xA4_00206868(char *arg0);
+extern "C" s32 ui__readWordAt0x5C_0025C300(char *arg0);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -38,11 +38,11 @@ extern "C" void func_0025A810(char *arg0, s32 *arg1) {
 
     e = (VEntry *)(((Obj *)arg0)->vtbl + 0x1B0);
     if (e->fn(arg0 + e->delta) != 0) {
-        r = func_00206868(arg0);
+        r = ui__readWordAt0xA4_00206868(arg0);
         if (r != 0) {
             do {
                 func_0025A810((char *)r, dst);
-                r = func_0025C300((char *)r);
+                r = ui__readWordAt0x5C_0025C300((char *)r);
             } while (r != 0);
         }
     }

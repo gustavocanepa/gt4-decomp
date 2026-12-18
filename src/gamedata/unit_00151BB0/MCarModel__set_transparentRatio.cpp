@@ -5,9 +5,9 @@ static inline float vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void func_00151888(void *, void *);
-extern "C" void func_00151830(void *, s32);
-extern "C" void func_00154320(void *, float);
+extern "C" void mCarModel__initHandleFromCast(void *, void *);
+extern "C" void mCarModelHandle__destroy(void *, s32);
+extern "C" void gamedata__writeFloatPairAt0x50And0x4C(void *, float);
 
 struct A {
     void *p;
@@ -17,7 +17,7 @@ struct A {
 extern "C" void MCarModel__set_transparentRatio(void *arg0, void *arg1, s32 arg2, char **arg3) {
     A a;
     float v = vcall_60(*arg3);
-    func_00151888(&a, arg1);
-    func_00154320(a.p, v);
-    func_00151830(&a, 2);
+    mCarModel__initHandleFromCast(&a, arg1);
+    gamedata__writeFloatPairAt0x50And0x4C(a.p, v);
+    mCarModelHandle__destroy(&a, 2);
 }

@@ -37,7 +37,7 @@ extern "C" int func_003453A0(Car*);
 extern "C" void func_00345400(Car*);
 extern "C" int func_00345450(Car*);
 extern "C" float DynamicsConductor__GetCourseLength(char*);
-extern "C" int func_0034C750(char*);
+extern "C" int race__readS16At0xDA5C(char*);
 extern "C" float func_0034C780(char*,int);
 extern "C" float func_0034C7A0(char*,int);
 extern "C" float func_0034C7C0(char*,int);
@@ -49,13 +49,13 @@ extern "C" int func_0035AF18(Car*) throw();
 extern "C" int func_00363560(Car*);
 extern "C" void func_0036C9F8(void*,void*,void*,float,float,float);
 extern "C" int func_0045CC08(char*);
-extern "C" int func_0045CC30(char*);
+extern "C" int engine__readWordAt0x43C(char*);
 extern "C" void func_00463E80(void*);
 extern "C" void func_0035B060(Car*car,float pos,float old) {
  Drive*d=&car->drive;
  char*owner=car->owner;
  d->warn=0;
- if(!func_0034C750(owner))return;
+ if(!race__readS16At0xDA5C(owner))return;
  float length=DynamicsConductor__GetCourseLength(owner);
  if(pos<length*0.5f)pos+=length;
  if(old<length*0.5f)old+=length;
@@ -159,7 +159,7 @@ extern "C" void func_0035B060(Car*car,float pos,float old) {
       }
      }
     } else {
-     if((d->flags&16) && func_0045CC30(car->owner+d->index*0x4f0+0xda78) && pos<length) {
+     if((d->flags&16) && engine__readWordAt0x43C(car->owner+d->index*0x4f0+0xda78) && pos<length) {
       func_003453A0(car);return func_00463E80((char*)car+0x14);
      }
      if((d->flags&8) && mode==0) {

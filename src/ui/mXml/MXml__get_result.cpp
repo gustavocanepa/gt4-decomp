@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0026C4B0(void *);
-extern "C" void func_00208F00(void *, s32);
+extern "C" void mXml__initHandleFromCast(void *);
+extern "C" void mDomNodeHandle__copyRetained(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00208F18(void *, s32);
-extern "C" void func_0026C458(void *, s32);
+extern "C" void mDomNodeHandle__destroy(void *, s32);
+extern "C" void mXmlHandle__destroy(void *, s32);
 
 extern "C" void MXml__get_result(s32 *arg0) {
     s32 buf0[4];
@@ -30,8 +30,8 @@ extern "C" void MXml__get_result(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_0026C4B0(p_s2);
-    func_00208F00(buf0, *p_s2 + 0x10);
+    mXml__initHandleFromCast(p_s2);
+    mDomNodeHandle__copyRetained(buf0, *p_s2 + 0x10);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -43,6 +43,6 @@ extern "C" void MXml__get_result(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00208F18(buf0, 0x2);
-    func_0026C458(p_s2, 0x2);
+    mDomNodeHandle__destroy(buf0, 0x2);
+    mXmlHandle__destroy(p_s2, 0x2);
 }

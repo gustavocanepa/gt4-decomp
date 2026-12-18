@@ -48,10 +48,10 @@ static inline Inner *get(Handle *h) {
     return h->p;
 }
 
-extern "C" void func_0017FAD0(void *arg0, int arg1);
-extern "C" void *func_0017FB28(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void mOptionHandle__destroy(void *arg0, int arg1);
+extern "C" void *mOption__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" const char *func_00436D20(s32 arg0);
@@ -59,21 +59,21 @@ extern "C" void func_00436D60(s32 arg0, const char *arg1);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
 extern "C" void MOption__get_monitor_size(s32 *arg0, void *arg1, s32 arg2, VObj **arg3) {
     Handle buf;
     if (arg2 > 0) {
-        func_0017FB28(&buf, arg1);
+        mOption__initHandleFromCast(&buf, arg1);
         {
             Inner *op = buf.p;
             VObj *o = *arg3;
@@ -92,7 +92,7 @@ extern "C" void MOption__get_monitor_size(s32 *arg0, void *arg1, s32 arg2, VObj 
             func_00436D60(op->p10, c);
             str_release(pt);
         }
-        func_0017FAD0(&buf, 2);
+        mOptionHandle__destroy(&buf, 2);
     } else {
         Handle h;
         Str s;
@@ -100,7 +100,7 @@ extern "C" void MOption__get_monitor_size(s32 *arg0, void *arg1, s32 arg2, VObj 
         s32 newVal;
         s32 oldVal;
         const char *src;
-        func_0017FB28(&buf, arg1);
+        mOption__initHandleFromCast(&buf, arg1);
         ps = &s;
         src = func_00436D20(get(&buf)->p10);
         {
@@ -117,7 +117,7 @@ extern "C" void MOption__get_monitor_size(s32 *arg0, void *arg1, s32 arg2, VObj 
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
         {
             Handle *ph = &h;
-            func_00314B20(ph, ps);
+            hString__allocateHandle(ph, ps);
             if ((void *)arg0 != (void *)ph) {
                 newVal = (s32)ph->p;
                 if (newVal != 0) {
@@ -129,9 +129,9 @@ extern "C" void MOption__get_monitor_size(s32 *arg0, void *arg1, s32 arg2, VObj 
                 }
                 *arg0 = newVal;
             }
-            func_00312318(ph, 2);
+            hStringHandle__destroy(ph, 2);
         }
         str_release(ps);
-        func_0017FAD0(&buf, 2);
+        mOptionHandle__destroy(&buf, 2);
     }
 }

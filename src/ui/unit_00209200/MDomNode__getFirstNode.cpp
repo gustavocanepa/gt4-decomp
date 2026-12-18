@@ -22,19 +22,19 @@ static inline void vcall_18_ret(void *ret, char *o) {
     VEntry_18 *e = &((VObj_18 *)o)->vtbl[3];
     e->fn(ret, o + e->delta);
 }
-extern "C" void func_00208F70(void *);
+extern "C" void mDomNode__initHandleFromCast(void *);
 extern "C" void func_00209F20(void *, s32, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00208F18(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mDomNodeHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -49,7 +49,7 @@ extern "C" void MDomNode__getFirstNode(s32 *arg0, void *arg1, s32 arg2, char **a
     s32 oldVal;
     if (arg2 > 0) {
         p_s3 = buf1;
-        func_00208F70(p_s3);
+        mDomNode__initHandleFromCast(p_s3);
         v_s0 = *p_s3;
         p_s1 = &s2;
         vcall_18_ret((char *)p_s1, (char *)(*(s32 *)(char *)arg3));
@@ -65,8 +65,8 @@ extern "C" void MDomNode__getFirstNode(s32 *arg0, void *arg1, s32 arg2, char **a
             }
             *arg0 = newVal;
         }
-        func_00208F18(buf0, 0x2);
+        mDomNodeHandle__destroy(buf0, 0x2);
         str_release(p_s1);
-        func_00208F18(p_s3, 0x2);
+        mDomNodeHandle__destroy(p_s3, 0x2);
     }
 }

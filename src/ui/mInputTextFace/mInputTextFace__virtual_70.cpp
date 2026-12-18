@@ -13,7 +13,7 @@ extern "C" void func_00231C10(void *);
 extern "C" void func_00231C48(void *);
 extern "C" void func_002472B8(void *,void *);
 extern "C" void func_00247428(void *);
-extern "C" void mWidget__virtual_70(void *,void *,int);
+extern "C" void mWidget__noOp(void *,void *,int);
 extern "C" unsigned long long func_00266088(void *);
 extern "C" int func_002A6590(void *) throw();
 extern "C" void func_002A7C00(void *,void *,int) throw();
@@ -25,9 +25,9 @@ extern "C" void func_004B84E8(void *);
 extern "C" int func_004B84F8(void *);
 extern "C" short func_004B8520(void *);
 extern "C" int func_004B86B8(void *,Item *);
-extern "C" void func_004B8B08(void *);
+extern "C" void network__clearWordAt0x860(void *);
 extern "C" void mInputTextFace__virtual_70(Face *self,void *ctx,int active) {
- mWidget__virtual_70(self,ctx,0);
+ mWidget__noOp(self,ctx,0);
  if(active) {
   Item item;
   func_00231C10(ctx);
@@ -63,6 +63,6 @@ extern "C" void mInputTextFace__virtual_70(Face *self,void *ctx,int active) {
    count++;
   }
   self->tick++; if((float)self->tick>=30.0f)self->tick=0;
-  func_00247428(style);func_004B8B08(iter);func_00231C48(ctx);
+  func_00247428(style);network__clearWordAt0x860(iter);func_00231C48(ctx);
  }
 }

@@ -12,7 +12,7 @@ struct Ios {
 };
 
 void func_00592418(struct Ios **, u64, s32);
-void func_00593020(s32);
+void libio__ostream__flush(s32);
 
 struct Ios **func_005929D0(struct Ios **self, long long n) {
     s32 ok;
@@ -24,7 +24,7 @@ struct Ios **func_005929D0(struct Ios **self, long long n) {
     if (ios->state == 0) {
         t = ios->tie;
         if (t != 0) {
-            func_00593020(t);
+            libio__ostream__flush(t);
         }
         ok = 1;
     }

@@ -3,7 +3,7 @@
 extern "C" void func_0023FB80(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0023DDF0(void *handle, s32 flags);
+extern "C" void mSoundHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MSound__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MSound__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0023DDF0(temporaryHandle, 2);
+    mSoundHandle__destroy(temporaryHandle, 2);
 }

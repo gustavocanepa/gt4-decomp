@@ -256,33 +256,33 @@ void func_003AA9B8(Hybrid *, s32);
 void func_003AAA38(Hybrid *, s32);
 void RaceRichCountDisplay__setCount(void *, s32);
 void RaceTooltipDisplay__update(Tip *, f32);
-void RaceMusicDisplay__virtual_09(void *, f32);
+void RaceMusicDisplay__adjustArg0By0x28ToAutomaticFader_update(void *, f32);
 s32 RaceEventQueue__get(Queue *, s32, void *, s32);
 s32 RaceEventQueue__check(Queue *, s32, void *, s32);
-void func_003BEE58(void *, f32);
+void race__adjustArg0By0x48ToOscillator_update(void *, f32);
 s32 func_003D8B48(Monitor *);
 void func_003DD7D8(f32 *, f32);
 u32 func_003434C8(void *);
 s32 Automobile__GetExplicitCurrentLap(Automobile *);
 s32 func_00343BE0(Automobile *);
-s32 func_00344630(Automobile *);
-s32 func_00344638(Automobile *);
-s32 func_00344640(Automobile *);
+s32 race__readU8At0x6FC(Automobile *);
+s32 race__readU8At0x6FD(Automobile *);
+s32 race__adjustArg0By0x6DC(Automobile *);
 s32 func_00344658(Automobile *);
 f32 func_00344680(Automobile *, void *);
-f32 func_00344698(Automobile *);
-f32 func_003446A0(Automobile *);
-f32 func_003446B0(Automobile *);
+f32 race__readFloatAt0x58C(Automobile *);
+f32 race__readFloatAt0x590(Automobile *);
+f32 race__readFloatAt0x60C(Automobile *);
 void Automobile__GetTireWearGaugeColor(Automobile *, s32, u8 *, u8 *, u8 *);
-f32 func_003451B0(Automobile *);
+f32 race__readFloatAt0x664(Automobile *);
 s32 func_003451D8(Automobile *);
 s32 func_00350F30(Automobile *);
 s32 func_00354E38(Automobile *);
-f32 func_00354E58(Automobile *);
-f32 func_00354E60(Automobile *);
+f32 race__readFloatAt0x5D0(Automobile *);
+f32 race__readFloatAt0x5D4(Automobile *);
 s32 func_00354E68(Automobile *);
-f32 func_00354E98(Automobile *);
-f32 func_00354EA8(Automobile *);
+f32 race__readFloatAt0x10D8Via0x10(Automobile *);
+f32 race__readFloatAt0x5E4(Automobile *);
 u8 *func_00359538(Automobile *);
 s32 func_0035BEB0(Automobile *);
 s32 TireWearParameters__isAvailable(void *);
@@ -408,27 +408,27 @@ void RaceDisplay::update(f32 dt) {
         panel->update(dt);
         panel->setSpeed((f32)func_00350F30(car));
         panel->setTemperature(func_00472940(PDISTD__UNIT_MANAGER, car->m6C8));
-        panel->setRpm(func_003446B0(car));
+        panel->setRpm(race__readFloatAt0x60C(car));
         panel->setGear(car->m624);
         panel->setMode(c14->b40);
         panel->setShift(func_00343BE0(car));
         panel->setLamp(func_003F3758(car) != 0);
         { s32 f = c14->b41 != 0; panel->setFlag(f); }
-        panel->setBoost(-func_003451B0(car) * 0x1.a1f58ep-4f);
-        panel->setF24(func_00344698(car));
-        panel->setF28(func_003446A0(car));
+        panel->setBoost(-race__readFloatAt0x664(car) * 0x1.a1f58ep-4f);
+        panel->setF24(race__readFloatAt0x58C(car));
+        panel->setF28(race__readFloatAt0x590(car));
         {
             s32 odo = func_003434C8(car->odo) / 10;
             panel->setOdometer(odo > 999999 ? 999999 : odo);
         }
         func_00344658(car);
-        wear = func_00344630(car);
+        wear = race__readU8At0x6FC(car);
         panel->setWearColor(D_006A0690[wear]);
-        if (wear < func_00344638(car)) {
-            wear = func_00344638(car);
+        if (wear < race__readU8At0x6FD(car)) {
+            wear = race__readU8At0x6FD(car);
         }
         panel->setWearPeakColor(D_006A0690[wear]);
-        panel->setGauge20(D_006A06A0[func_00344640(car)]);
+        panel->setGauge20(D_006A06A0[race__adjustArg0By0x6DC(car)]);
         panel->setGauge21(func_00354E68(car) ? 3 : 0);
         panel->setGauge22(D_006A06A0[func_00344658(car)]);
         if (func_003451D8(car)) {
@@ -478,10 +478,10 @@ void RaceDisplay::update(f32 dt) {
             boost = func_00354E38(car);
             panel->setBoostCount(boost);
             if (boost) {
-                panel->setEnergy0(func_00354E60(car));
-                panel->setEnergy1(func_00354E58(car));
+                panel->setEnergy0(race__readFloatAt0x5D4(car));
+                panel->setEnergy1(race__readFloatAt0x5D0(car));
             }
-            charge = func_00354E98(car);
+            charge = race__readFloatAt0x10D8Via0x10(car);
             {
                 s32 on = 1;
                 if (!(charge > 0.0f)) {
@@ -490,7 +490,7 @@ void RaceDisplay::update(f32 dt) {
                 panel->setCharging(on);
                 if (on) {
                     panel->setCharge0(charge);
-                    panel->setCharge1(func_00354EA8(car));
+                    panel->setCharge1(race__readFloatAt0x5E4(car));
                 }
             }
         } else {
@@ -511,8 +511,8 @@ void RaceDisplay::update(f32 dt) {
         on = func_0035BEB0(car) == 1;
         lamp->flags.word = (lamp->flags.word & ~0xFF) | on;
         if (on) {
-            lamp->a = func_00354E60(car);
-            lamp->b = func_00354E58(car);
+            lamp->a = race__readFloatAt0x5D4(car);
+            lamp->b = race__readFloatAt0x5D0(car);
         }
     }
     {
@@ -539,7 +539,7 @@ void RaceDisplay::update(f32 dt) {
     }
     RaceMessageDisplay__update((char *)this + 0x23DC, dt);
     RaceMessageDisplay__update((char *)this + 0x291C, dt);
-    func_003BEE58((char *)this + 0x1108, dt);
+    race__adjustArg0By0x48ToOscillator_update((char *)this + 0x1108, dt);
     if (dt > 0.0f) {
         RaceCarIconDisplay__update((char *)this + 0x2D14, dt);
         GTMiniLogo__update((char *)this + 0x1170);
@@ -552,7 +552,7 @@ void RaceDisplay::update(f32 dt) {
         RaceMessageDisplay__update((char *)this + 0x11B0, dt);
     }
     RaceTooltipDisplay__update(&tooltip, dt);
-    RaceMusicDisplay__virtual_09((char *)this + 0x3EEC, dt);
+    RaceMusicDisplay__adjustArg0By0x28ToAutomaticFader_update((char *)this + 0x3EEC, dt);
     if (isReplay()) {
         func_0039EE78(this);
     }

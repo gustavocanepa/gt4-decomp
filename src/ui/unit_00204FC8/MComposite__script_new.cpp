@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00204FC8(void *buf);
+extern "C" void mComposite__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00204D30(void *handle, s32 flags);
+extern "C" void mCompositeHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MComposite__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_00204FC8(temporaryHandle);
+    mComposite__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MComposite__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00204D30(temporaryHandle, 2);
+    mCompositeHandle__destroy(temporaryHandle, 2);
 }

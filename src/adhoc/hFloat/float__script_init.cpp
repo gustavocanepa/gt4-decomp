@@ -17,11 +17,11 @@ struct ArgumentHandle {
     ArgumentObject *obj;
 };
 
-extern "C" void func_002F7BC0(s32 *buf) throw();
+extern "C" void hFloat__initHandleFromCast(s32 *buf) throw();
 extern "C" void HFloat__dtor(s32 *buf, s32 arg1) throw();
-extern "C" void func_002F9160(s32 arg0, f32 arg1);
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void adhoc__writeFloatAt0x10(s32 arg0, f32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -30,15 +30,15 @@ extern "C" void float__script_init(s32 *returnSlot, s32 receiver, s32 argc, Argu
     s32 object;
     s32 oldObject;
     if (argc == 1) {
-        func_002F7BC0(handle);
+        hFloat__initHandleFromCast(handle);
         object = handle[0];
         ArgumentObject *obj = argv->obj;
         ConversionEntry *entry = obj->vtbl + 12;
         f32 converted = entry->fn((char *)obj + entry->delta);
-        func_002F9160(object, converted);
+        adhoc__writeFloatAt0x10(object, converted);
         HFloat__dtor(handle, 2);
     }
-    func_0030BB18(handle);
+    RefHandle__initEmpty_0030BB18(handle);
     if (returnSlot != handle) {
         object = handle[0];
         if (object != 0) {
@@ -50,5 +50,5 @@ extern "C" void float__script_init(s32 *returnSlot, s32 receiver, s32 argc, Argu
         }
         *returnSlot = object;
     }
-    func_00309378(handle, 2);
+    RefHandle__destroy_00309378(handle, 2);
 }

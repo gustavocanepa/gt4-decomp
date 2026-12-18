@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Builds a render/encode job from a camera-like object and returns a result string (or the constant D_006925F8 when self->p is null). It fills a 0x40-byte local descriptor with defaults (a1c..a24 = 1,1,3,1.0f), copies the settings block of the object returned by func_00197788(slot) or, when that is null, the one at self->p, runs the func_00331xxx setup calls on it, then calls func_001CAF30 to produce a byte vector and formats it with func_001CAD08. Both temporary buffers are freed at the end. The exact meaning (looks like a screenshot/thumbnail encoder, inferred from the vector sizing in func_001CAF30) is a guess. */
+/* Builds a render/encode job from a camera-like object and returns a result string (or the constant D_006925F8 when self->p is null). It fills a 0x40-byte local descriptor with defaults (a1c..a24 = 1,1,3,1.0f), copies the settings block of the object returned by gamedata__readWordAt0xD4Via0x10_00197788(slot) or, when that is null, the one at self->p, runs the func_00331xxx setup calls on it, then calls func_001CAF30 to produce a byte vector and formats it with func_001CAD08. Both temporary buffers are freed at the end. The exact meaning (looks like a screenshot/thumbnail encoder, inferred from the vector sizing in func_001CAF30) is a guess. */
 typedef int s32;
 
 struct Cam {
@@ -58,7 +58,7 @@ extern char D_00692600[];
 extern char D_00692608[];
 extern Glob *D_00622F4C;
 
-extern "C" Cam *func_00197788(s32 arg0) throw();
+extern "C" Cam *gamedata__readWordAt0xD4Via0x10_00197788(s32 arg0) throw();
 extern "C" s32 func_00197808(s32 arg0) throw() __attribute__((const));
 extern "C" void func_001CAB90(void *);
 extern "C" const char *func_001CAD08(const char *, const char *, s32, s32, s32);
@@ -66,13 +66,13 @@ extern "C" void func_001CAF30(void *, void *, void *, s32);
 extern "C" void func_00331608(void *);
 extern "C" void func_00331930(void *, s32, s32);
 extern "C" void func_00331B40(void *);
-extern "C" s32 func_00333550(void);
+extern "C" s32 race__readWordFromGlobal0x6201A8(void);
 extern "C" void func_00335558(void *);
 extern "C" void free(s32) throw();
-extern "C" void *func_005CDBE8(void *, void *);
+extern "C" void *stl__vector__assign_op_005CDBE8(void *, void *);
 
 static inline void copy(Loc *d, Src *s) {
-    func_005CDBE8(d, s);
+    stl__vector__assign_op_005CDBE8(d, s);
     d->a10 = s->a10;
     d->a14 = s->a14;
     d->a18 = s->a18;
@@ -102,7 +102,7 @@ extern "C" const char *func_0019B3A0(Obj *self, s32 slot) {
     job.a1c = 1;
     job.a20 = 3;
     job.a24 = 1.0f;
-    camera = func_00197788(slot);
+    camera = gamedata__readWordAt0xD4Via0x10_00197788(slot);
     if (camera != 0) {
         settings = (Src *)((char *)camera + 0x1C);
         func_00335558(camera);
@@ -116,7 +116,7 @@ extern "C" const char *func_0019B3A0(Obj *self, s32 slot) {
         func_00331B40(&job);
         func_00331930(&job, 0, 0);
     }
-    if (func_00333550() == 0) {
+    if (race__readWordFromGlobal0x6201A8() == 0) {
         func_001CAB90(&job);
     }
     globalValue = func_00197808(D_00622F4C->f);

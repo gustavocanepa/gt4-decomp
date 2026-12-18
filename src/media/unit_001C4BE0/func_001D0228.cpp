@@ -7,7 +7,7 @@ struct VE1D0228 {
 };
 
 extern "C" void func_001CC4D8(void *arg0, s32 arg1);
-extern "C" s32 func_001CF7D0(void *arg0);
+extern "C" s32 media__return256(void *arg0);
 extern "C" s32 func_0044CFC8(void *arg0);
 extern "C" s32 func_0044D2E0(s32 id);
 extern "C" void func_0044D320(s8 *arg0);
@@ -28,7 +28,7 @@ extern "C" void func_001D0228(void *arg0, s32 *arg1, s32 *arg2) {
     }
     *arg1 = 2;
     *arg2 = q >> 10;
-    s32 r = func_001CF7D0(arg0);
+    s32 r = media__return256(arg0);
     s32 u = r + 0x3FF;
     s32 w = r + 0x7FE;
     if (u < 0) {

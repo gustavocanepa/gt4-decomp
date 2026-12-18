@@ -28,8 +28,8 @@ extern "C" void mWidget__deepCopy(void *, void *);
 extern "C" void *__dynamic_cast_2(void *, void *, s32, void *, void *, void *);
 extern "C" void func_00293978(Str *, void *);
 extern "C" void func_002939D8(Obj *, Str *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern char mFlashFace__tf[];
 extern char hObject__tf[];
 
@@ -48,7 +48,7 @@ extern "C" void mFlashFace__deepCopy(Obj *self, Obj *src) {
             Rep *q = (Rep *)(tmp.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
         self->f.b0 = r->f.b0;

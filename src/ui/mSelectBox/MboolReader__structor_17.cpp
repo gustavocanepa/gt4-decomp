@@ -14,8 +14,8 @@ struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *self, u32 pos, u32 n1, const char *s, u32 n2);
 
 static inline char *grab(Rep *r) {
@@ -29,7 +29,7 @@ static inline Str &assign(Str *str, const char *s) { return assign(str, s, func_
 static inline void construct(Str *str, const char *s) { str->dat = grab(&D_00659FA8); assign(str, s); }
 static inline void construct(Str *str) { str->dat = grab(&D_00659FA8); }
 static inline Rep *rep(const Str *str) { return (Rep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(Rep) + ((Rep *)ptr)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(Str *str) { release(rep(str)); }

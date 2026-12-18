@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void MRegionReader__structor_0(void *arg0);
+extern "C" void MRegionReader__initWordAt0x4AndPointerAt0x0(void *arg0);
 extern "C" void func_0024DB78(void *arg0, s32 arg1);
 extern "C" void MRegionReader__dtor(void *arg0, s32 arg1);
 
 extern "C" void func_00261FF8(s32 arg0) {
     char buf[8];
-    MRegionReader__structor_0(buf);
+    MRegionReader__initWordAt0x4AndPointerAt0x0(buf);
     func_0024DB78(buf, arg0);
     MRegionReader__dtor(buf, 2);
 }

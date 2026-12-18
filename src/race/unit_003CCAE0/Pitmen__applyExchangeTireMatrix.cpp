@@ -11,7 +11,7 @@ extern "C" void func_003C9F00(s32, s32) throw();
 extern "C" void *func_003C9F18(char *) throw();
 extern "C" s32 func_003CD900(s32, s32, s32) throw();
 extern "C" void func_003D1488(s32, s32, s32, void *, s32, s32) throw();
-extern "C" s32 func_003D3030(s32);
+extern "C" s32 race__readWordAt0x967C(s32);
 extern "C" void func_004A7988(f32);
 extern "C" void func_004A79B0(f32);
 extern "C" void func_004A79D8(f32);
@@ -35,7 +35,7 @@ extern "C" void Pitmen__applyExchangeTireMatrix(s32 arg0, s32 arg1, s32 arg2, s3
     void *temp_s0;
     s32 temp_v1;
 
-    if ((func_003D3030(arg0) == 0) && (arg1 >= 0)) {
+    if ((race__readWordAt0x967C(arg0) == 0) && (arg1 >= 0)) {
         func_003C9F00((arg3 * 0xAA4) + arg0 + 0x38C8, arg3);
         if (arg4 == 0) {
             var_a0 = D_006A2F18;

@@ -13,8 +13,8 @@ extern Nodes D_0086FD70;
 extern Ids D_0064C720;
 extern Node *D_00654A44;
 extern "C" void func_00551DD8(Item *, int) throw();
-extern "C" void *func_0055F3A8(Handle *, int, Item *);
-extern "C" void func_0055F3B8(Handle *, int);
+extern "C" void *libstream__writeWordPairAt0x4And0x0_0055F3A8(Handle *, int, Item *);
+extern "C" void libstream__destroyAndDeleteIfOwned_0055F3B8(Handle *, int);
 static inline void link(Node *p, Handle *value) {
     p->next = D_00654A44;
     p->value = value;
@@ -26,8 +26,8 @@ extern "C" void unitStatics_005522F0__dispatch(int initialize, int priority) {
         func_00551DD8(&D_0064C728.array[1], 1);
     }
     if (priority == 0xFFFF && initialize == 1) {
-        func_0055F3A8(&D_0086FD60.array[0], D_0064C720.array[0], &D_0064C728.array[0]);
-        func_0055F3A8(&D_0086FD60.array[1], D_0064C720.array[1], &D_0064C728.array[1]);
+        libstream__writeWordPairAt0x4And0x0_0055F3A8(&D_0086FD60.array[0], D_0064C720.array[0], &D_0064C728.array[0]);
+        libstream__writeWordPairAt0x4And0x0_0055F3A8(&D_0086FD60.array[1], D_0064C720.array[1], &D_0064C728.array[1]);
     }
     if (priority == 0xFFFF && initialize == 1) {
         Node *nodes = D_0086FD70.array;
@@ -41,7 +41,7 @@ extern "C" void unitStatics_005522F0__dispatch(int initialize, int priority) {
             Handle *q = D_0086FD60.array + 2;
             while (q != D_0086FD60.array) {
                 --q;
-                func_0055F3B8(q, 2);
+                libstream__destroyAndDeleteIfOwned_0055F3B8(q, 2);
             }
         }
     }

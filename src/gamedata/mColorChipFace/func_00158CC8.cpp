@@ -14,7 +14,7 @@ inline void set(int a, float b) { *(int *)&x=a; y=b; } };
 struct R { Point p[4]; };
 
 extern "C" int func_00202C48(void *, s32);
-extern "C" void func_00203118(void *, int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, int);
 extern "C" void mWidget__getWindowSize(void *, void *, void *);
 
 extern "C" void func_00158CC8(W *arg0, Obj *arg1) {
@@ -32,5 +32,5 @@ extern "C" void func_00158CC8(W *arg0, Obj *arg1) {
     v1->fn((char *)arg1 + v1->off, b);
     VT2 *v2 = (VT2 *)(arg1->vt + 0x1B0);
     v2->fn((char *)arg1 + v2->off, 4, q, 0, 0);
-    func_00203118(b, 2);
+    ui__destroyAndDeleteIfOwned(b, 2);
 }

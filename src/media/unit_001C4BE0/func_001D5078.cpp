@@ -24,7 +24,7 @@ extern char D_00695570[];
 extern "C" void func_004AE230(void *, void *, s32);
 extern "C" void func_00454410(s32);
 extern "C" void func_00427698(s32);
-extern "C" void func_0044E500(void);
+extern "C" void engine__passAddress0x6A7D00AsArg0ToPgluMapShape(void);
 
 struct func_001D5078_arg0 {
     char pad0[0x4];
@@ -52,5 +52,5 @@ extern "C" void func_001D5078(s32 *arg0) {
     func_004AE230(buf0, &D_00695570, 0x1);
     ((struct func_001D5078_arg0 *)arg0)->unk10 = buf1[0];
     func_00427698(buf1[0]);
-    func_0044E500();
+    engine__passAddress0x6A7D00AsArg0ToPgluMapShape();
 }

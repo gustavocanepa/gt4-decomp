@@ -41,15 +41,15 @@ struct Self {
 };
 
 extern VEntry RaceDisplayGeneralTimeEvent__vtable[];
-extern "C" void RaceDisplayLapTimeEvent__structor_0(Event *);
+extern "C" void RaceDisplayLapTimeEvent__construct(Event *);
 extern "C" Event *RaceDisplayDiffEvent__structor_0(Event *);
 extern "C" int func_003A3248(Event *, Info *, int);
 extern "C" s32 func_003A3680(Event *);
-extern "C" void func_0039F348(Self *, Info *, s32);
+extern "C" void race__adjustArg0By0x13F0(Self *, Info *, s32);
 
 extern "C" void RaceDisplayGeneralTimeEvent__structor_2(Self *self, Info *info, s32 key) {
     Event ev;
-    RaceDisplayLapTimeEvent__structor_0(&ev);
+    RaceDisplayLapTimeEvent__construct(&ev);
     for (int i = 0; i < info->sub.count(vcall1(ev.vtbl, &ev)); i++) {
         if (func_003A3248(&ev, info, i) == 0) continue;
         s32 id = ev.id;
@@ -61,7 +61,7 @@ extern "C" void RaceDisplayGeneralTimeEvent__structor_2(Self *self, Info *info, 
         p->id = id;
         if (func_003A3248(p, info, 0) == 0) continue;
         s32 r = func_003A3680(p);
-        if (id == self->id2F) func_0039F348(self, info, r);
+        if (id == self->id2F) race__adjustArg0By0x13F0(self, info, r);
         if (id == key) {
             VEntryV *e = (VEntryV *)(self->vtbl + 0x178);
             e->fn((char *)self + e->delta, val, r);

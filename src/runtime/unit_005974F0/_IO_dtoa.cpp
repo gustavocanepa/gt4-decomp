@@ -105,35 +105,35 @@ typedef struct Bigint Bigint;
    throw()); the declarations carry that, as for quorem. */
 extern "C" {
 Bigint *func_005978E8(Bigint *v) throw();
-Bigint *func_00597910(int k) throw();
-void func_00597970(Bigint *v) throw();
-void func_005979A8(Bigint *x, Bigint *y) throw();
-Bigint *func_005979F0(Bigint *b, int k) throw();
+Bigint *libio__Balloc(int k) throw();
+void libio__Bfree(Bigint *v) throw();
+void libio__Bcopy(Bigint *x, Bigint *y) throw();
+Bigint *libio__Brealloc(Bigint *b, int k) throw();
 Bigint *func_00597A70(Bigint *b, int m, int a) throw();
-int func_00597C58(unsigned32 x) throw();
-Bigint *func_00597D98(Bigint *result, int i) throw();
+int libio__hi0bits_00597C58(unsigned32 x) throw();
+Bigint *libio__i2b_00597D98(Bigint *result, int i) throw();
 Bigint *func_00597DD0(Bigint *c, Bigint *a, Bigint *b) throw();
-Bigint *func_00597FE0(Bigint *b, int k) throw();
-Bigint *func_00598058(Bigint *b, int k) throw();
-int func_005981C0(Bigint *a, Bigint *b) throw();
-Bigint *func_00598228(Bigint *c, Bigint *a, Bigint *b) throw();
-Bigint *func_005985C8(Bigint *result, double d, _G_int32_t *e, _G_int32_t *bits) throw();
+Bigint *libio__pow5mult(Bigint *b, int k) throw();
+Bigint *libio__lshift(Bigint *b, int k) throw();
+int libio__cmp_005981C0(Bigint *a, Bigint *b) throw();
+Bigint *libio__diff(Bigint *c, Bigint *a, Bigint *b) throw();
+Bigint *libio__d2b(Bigint *result, double d, _G_int32_t *e, _G_int32_t *bits) throw();
 int func_00599788(Bigint *b, Bigint *S) throw();
 }
 #define Binit func_005978E8
-#define Balloc func_00597910
-#define Bfree func_00597970
-#define Bcopy func_005979A8
-#define Brealloc func_005979F0
+#define Balloc libio__Balloc
+#define Bfree libio__Bfree
+#define Bcopy libio__Bcopy
+#define Brealloc libio__Brealloc
 #define multadd func_00597A70
-#define hi0bits func_00597C58
-#define i2b func_00597D98
+#define hi0bits libio__hi0bits_00597C58
+#define i2b libio__i2b_00597D98
 #define mult func_00597DD0
-#define pow5mult func_00597FE0
-#define lshift func_00598058
-#define cmp func_005981C0
-#define diff func_00598228
-#define d2b func_005985C8
+#define pow5mult libio__pow5mult
+#define lshift libio__lshift
+#define cmp libio__cmp_005981C0
+#define diff libio__diff
+#define d2b libio__d2b
 #define quorem func_00599788
 extern "C" const double D_006CFDB0[25], D_006CFE68[5];
 #define tens D_006CFDB0

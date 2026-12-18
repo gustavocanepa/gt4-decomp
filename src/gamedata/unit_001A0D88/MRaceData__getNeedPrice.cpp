@@ -5,8 +5,8 @@ struct Obj {
     u8 b;
 };
 
-extern "C" void func_001A0AF8(void *arg0, int arg1);
-extern "C" void func_001A0B50(void *arg0);
+extern "C" void mRaceDataHandle__destroy(void *arg0, int arg1);
+extern "C" void mRaceData__initHandleFromCast(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -21,7 +21,7 @@ extern "C" void MRaceData__getNeedPrice(s32 *arg0) {
     s32 k;
     s32 v;
 
-    func_001A0B50(sp);
+    mRaceData__initHandleFromCast(sp);
     k = 0x2710;
     v = ((Obj *)sp[0])->b * k;
     p1 = sp10;
@@ -38,5 +38,5 @@ extern "C" void MRaceData__getNeedPrice(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_001A0AF8(sp, 2);
+    mRaceDataHandle__destroy(sp, 2);
 }

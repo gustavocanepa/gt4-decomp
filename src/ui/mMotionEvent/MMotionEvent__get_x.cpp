@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_002BF540(void *);
+extern "C" void * mMotionEvent__initHandleFromCast(void *);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HFloat__dtor(void *, s32);
-extern "C" void func_002BF4E8(void *, s32);
+extern "C" void mMotionEventHandle__destroy(void *, s32);
 
 extern "C" void MMotionEvent__get_x(s32 *arg0) {
     s32 buf0[4];
@@ -29,7 +29,7 @@ extern "C" void MMotionEvent__get_x(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_002BF540(buf0);
+    mMotionEvent__initHandleFromCast(buf0);
     p_s2 = buf1;
     adhoc__boxFloat(p_s2, *(f32 *)((char *)buf0[0] + 0x20));
     if (arg0 != p_s2) {
@@ -44,5 +44,5 @@ extern "C" void MMotionEvent__get_x(s32 *arg0) {
         *arg0 = newVal;
     }
     HFloat__dtor(p_s2, 0x2);
-    func_002BF4E8(buf0, 0x2);
+    mMotionEventHandle__destroy(buf0, 0x2);
 }

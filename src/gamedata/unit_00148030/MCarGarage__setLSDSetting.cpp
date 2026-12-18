@@ -20,41 +20,41 @@ struct Handle {
 };
 
 extern "C" {
-void func_0013BDC0(Handle *h);
-void func_0013BD68(Handle *h, int flags);
-void *func_00147D80(void *p);
-void func_0043E940(void *ctx, int v);
-void func_0043E968(void *ctx, int v);
-void func_0043E990(void *ctx, int v);
-void func_0043E9B8(void *ctx, int v);
-void func_0043E9E0(void *ctx, int v);
-void func_0043EA08(void *ctx, int v);
+void mCarGarage__initHandleFromCast(Handle *h);
+void mCarGarageHandle__destroy(Handle *h, int flags);
+void *gamedata__readWordAt0x14_00147D80(void *p);
+void race__writeByteAt0x158ByIndexAt0x490(void *ctx, int v);
+void race__writeByteAt0x15AByIndexAt0x490(void *ctx, int v);
+void race__writeByteAt0x15CByIndexAt0x490(void *ctx, int v);
+void race__writeByteAt0x159ByIndexAt0x490(void *ctx, int v);
+void race__writeByteAt0x15BByIndexAt0x490(void *ctx, int v);
+void race__writeByteAt0x15DByIndexAt0x490(void *ctx, int v);
 }
 
 extern "C" void MCarGarage__setLSDSetting(int a0, int a1, int a2, VObj **args) {
     Handle h;
-    func_0013BDC0(&h);
-    void *ctx = func_00147D80(h.p);
-    func_0013BD68(&h, 2);
+    mCarGarage__initHandleFromCast(&h);
+    void *ctx = gamedata__readWordAt0x14_00147D80(h.p);
+    mCarGarageHandle__destroy(&h, 2);
     int v = vcall11(args[1]);
     switch (vcall11(args[0])) {
     case 0:
-        func_0043E940(ctx, v);
+        race__writeByteAt0x158ByIndexAt0x490(ctx, v);
         break;
     case 1:
-        func_0043E968(ctx, v);
+        race__writeByteAt0x15AByIndexAt0x490(ctx, v);
         break;
     case 2:
-        func_0043E990(ctx, v);
+        race__writeByteAt0x15CByIndexAt0x490(ctx, v);
         break;
     case 3:
-        func_0043E9B8(ctx, v);
+        race__writeByteAt0x159ByIndexAt0x490(ctx, v);
         break;
     case 4:
-        func_0043E9E0(ctx, v);
+        race__writeByteAt0x15BByIndexAt0x490(ctx, v);
         break;
     case 5:
-        func_0043EA08(ctx, v);
+        race__writeByteAt0x15DByIndexAt0x490(ctx, v);
         break;
     }
 }

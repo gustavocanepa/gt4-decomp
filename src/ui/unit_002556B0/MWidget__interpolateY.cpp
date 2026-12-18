@@ -18,8 +18,8 @@ static inline f32 vcall60(VObj *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_00255110(void *arg0, void *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_0025C0A0(s32 arg0, f32 fparg0, f32 fparg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
@@ -37,7 +37,7 @@ extern "C" void MWidget__interpolateY(s32 *arg0, void *arg1, s32 arg2, VObj **ar
     f32 f20;
     f32 f13;
     if (arg2 >= 2) {
-        func_00255110(buf0, arg1);
+        mWidget__initHandleFromCast(buf0, arg1);
         v_s0 = buf0[0];
         f20 = vcall60(arg3[0]);
         f13 = vcall60(arg3[1]);
@@ -56,6 +56,6 @@ extern "C" void MWidget__interpolateY(s32 *arg0, void *arg1, s32 arg2, VObj **ar
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_002550B8(buf0, 0x2);
+        mWidgetHandle__destroy(buf0, 0x2);
     }
 }

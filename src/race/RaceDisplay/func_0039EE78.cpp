@@ -27,7 +27,7 @@ struct Self {
 struct Obj { char *vtbl; };
 
 extern void **DisplayRText__rtext_ptrs_;
-extern "C" void func_00372080(void *, s32);
+extern "C" void race__writeWordAt0x9BC(void *, s32);
 extern "C" s32 func_00373DA0(void *, s32);
 extern "C" void RaceMessageDisplay__clear(void *);
 
@@ -41,7 +41,7 @@ extern "C" void func_0039EE78(Self *self) {
         if (stateWord1C < 10) {
             if (stateWord1C >= 8) queryId = self->id2F;
         }
-        func_00372080(viewObject, queryId);
+        race__writeWordAt0x9BC(viewObject, queryId);
         s32 queryResult = func_00373DA0(viewObject, queryId);
         signed char newMode = 0;
         if (queryResult != 0) {

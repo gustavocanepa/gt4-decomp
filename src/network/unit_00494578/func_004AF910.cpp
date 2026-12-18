@@ -28,8 +28,8 @@ struct Mgr_004AF910 {
     virtual s32 v23(void *a, s32 b);
 };
 
-extern "C" Mgr_004AF910 *func_004AFA78(void);
+extern "C" Mgr_004AF910 *network__readWordAt0x38Via0x4(void);
 
 extern "C" s32 func_004AF910(void *arg0, s32 arg1) {
-    return func_004AFA78()->v23(arg0, arg1);
+    return network__readWordAt0x38Via0x4()->v23(arg0, arg1);
 }

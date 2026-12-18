@@ -10,7 +10,7 @@ struct Self {
     char pad0[4];
     char *vtbl;
 };
-extern "C" s32 func_002F3A28(s32);
+extern "C" s32 adhoc__readWordAt0x2C(s32);
 
 extern "C" s32 hObject__isInstanceOf(Self *arg0, s32 arg1) {
     VEntry *e = (VEntry *)(arg0->vtbl + 0x50);
@@ -19,7 +19,7 @@ extern "C" s32 hObject__isInstanceOf(Self *arg0, s32 arg1) {
         if (arg1 == a) {
             return 1;
         }
-        a = func_002F3A28(a);
+        a = adhoc__readWordAt0x2C(a);
     }
     return 0;
 }

@@ -19,8 +19,8 @@ struct Obj {
 
 extern "C" void mImageFace__deepCopy(void *, void *);
 extern "C" void *__dynamic_cast_2(void *,void *,int,void *,void *,void *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" char *func_005C2560(Rep *);
 extern char mFrameImageFace__tf[],hObject__tf[];
 static inline void str_assign(Str *d, const Str *s) {
@@ -28,7 +28,7 @@ static inline void str_assign(Str *d, const Str *s) {
         Rep *r=(Rep *)(d->p-16);
         if(--r->ref == 0) {
             int n=r->cap+16;
-            func_00326798(r,n,4,func_005C11A8()->name);
+            adhoc__deallocateAligned(r,n,4,typeInfo__Char()->name);
         }
         Rep *r2=(Rep *)(s->p-16);
         char *p;
@@ -37,8 +37,8 @@ static inline void str_assign(Str *d, const Str *s) {
         d->p=p;
     }
 }
-extern "C" void func_002106E0(Handle *, s32 *);
-extern "C" void func_00210710(Handle *, s32);
+extern "C" void RefHandle__initRetained_002106E0(Handle *, s32 *);
+extern "C" void RefHandle__destroy_00210710(Handle *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -59,9 +59,9 @@ static inline void assign(Handle *dst, Handle *src) {
     {                                   \
         Handle *d = &self->h[i];        \
         z = 0;                          \
-        func_002106E0(&tmp[0], &z);        \
+        RefHandle__initRetained_002106E0(&tmp[0], &z);        \
         assign(d, &tmp[0]);                \
-        func_00210710(&tmp[0], 2);         \
+        RefHandle__destroy_00210710(&tmp[0], 2);         \
     }
 
 extern "C" void mFrameImageFace__deepCopy(Obj *self, void *src) {

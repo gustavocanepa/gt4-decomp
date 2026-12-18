@@ -14,7 +14,7 @@ struct Iter {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005DD870();
-extern "C" void func_00326798(void*,int,int,const char*);
+extern "C" void adhoc__deallocateAligned(void*,int,int,const char*);
 extern "C" int func_00254850(Target*);
 struct Entry { short delta,index; void (*fn)(void*); };
 static inline void invoke(Target *p) {
@@ -33,7 +33,7 @@ struct List {
   next->prev=prev;
   pos.n->value.~Val();
   Node *q=pos.n;
-  func_00326798(q,0xC,4,func_005DD870()->name);
+  adhoc__deallocateAligned(q,0xC,4,func_005DD870()->name);
   return Iter(next);
  }
 };

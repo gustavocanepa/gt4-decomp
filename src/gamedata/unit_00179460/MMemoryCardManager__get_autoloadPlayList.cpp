@@ -16,21 +16,21 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001792D8(void *);
-extern "C" void func_00179280(void *, s32);
+extern "C" void mMemoryCardManager__initHandleFromCast(void *);
+extern "C" void mMemoryCardManagerHandle__destroy(void *, s32);
 extern "C" void mMemoryCardFile__structor_0(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_001740F0(void *, s32);
+extern "C" void mMemoryCardFileHandle__destroy(void *, s32);
 
 extern "C" void MMemoryCardManager__get_autoloadPlayList(s32 *arg0) {
     s32 buf0[4];
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_001792D8(buf0);
+    mMemoryCardManager__initHandleFromCast(buf0);
     v_s0 = *(s32 *)((char *)buf0[0] + 0x24);
-    func_00179280(buf0, 0x2);
+    mMemoryCardManagerHandle__destroy(buf0, 0x2);
     if (v_s0 != 0) {
         mMemoryCardFile__structor_0(buf0, v_s0);
         if (arg0 != buf0) {
@@ -44,6 +44,6 @@ extern "C" void MMemoryCardManager__get_autoloadPlayList(s32 *arg0) {
             }
             *arg0 = newVal;
         }
-        func_001740F0(buf0, 0x2);
+        mMemoryCardFileHandle__destroy(buf0, 0x2);
     }
 }

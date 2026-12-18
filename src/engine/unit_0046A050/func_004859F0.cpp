@@ -11,14 +11,14 @@ struct Pool {
     int count;
 };
 
-extern "C" void func_00576788(void *p);
+extern "C" void acquireLock(void *p);
 extern "C" int func_004859A0(void *p, long key) throw();
-extern "C" void func_005767C0(void *p);
+extern "C" void releaseLock(void *p);
 extern "C" void *func_005A47D4(void *dst, const void *src, unsigned n) throw();
 
 extern "C" int func_004859F0(Pool *p, long a1, long a2) {
     int found = 0;
-    func_00576788(p);
+    acquireLock(p);
     int r = func_004859A0(p, a1);
     if (r < 0) {
         r = ~r;
@@ -32,6 +32,6 @@ extern "C" int func_004859F0(Pool *p, long a1, long a2) {
         e->val = a2;
         p->count = p->count + 1;
     }
-    func_005767C0(p);
+    releaseLock(p);
     return found;
 }

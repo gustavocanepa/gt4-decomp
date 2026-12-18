@@ -1,12 +1,12 @@
 struct Obj;
-extern "C" long long func_00449F58(Obj *);
+extern "C" long long race__readDoublewordAt0x0Via0x8(Obj *);
 extern "C" long long func_00449F68(Obj *, int) throw();
 extern "C" int func_00449F80(Obj *, int);
 
 extern "C" long long func_0044A048(Obj *o, long long key, int arg2) {
     long long r;
     if (key == 0x1F) return 0xF800LL << 21;
-    int n = (int)func_00449F58(o);
+    int n = (int)race__readDoublewordAt0x0Via0x8(o);
     r = -1;
     int i;
     for (i = 0; i < n; i++) {

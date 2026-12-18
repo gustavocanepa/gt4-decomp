@@ -36,22 +36,22 @@ struct VObj {
 extern char D_006959D8[];
 extern Rep D_00659FA8;
 
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 extern "C" unsigned char *func_001F7B58(void *, s32 *);
 extern "C" void func_001F7CB8(void *, void *, const char *, s32, s32, s32, s32, s32);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(void *);
 extern "C" VObj **HArray__operator_index(void *, s32);
-extern "C" s32 func_003122E8(void *, s32 *);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" s32 hStringHandle__initRetained(void *, s32 *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" void free(void *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(void *, unsigned, unsigned, const char *, unsigned);
 
@@ -59,7 +59,7 @@ static inline void str_release(Str *s) {
     Rep *q = ((Rep **)s)[0] - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -93,7 +93,7 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
         s32 z68;
         Str *pt;
         const char *c;
-        func_001DC650(&sp0, arg1);
+        mNetwork__initHandleFromCast(&sp0, arg1);
         pt = &t;
         vcall18(pt, *arg3);
         c = c_str(pt);
@@ -102,7 +102,7 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
         if (pt->p == 0) {
             Str *ph = &h20;
             z60 = 0;
-            func_003122E8(ph, &z60);
+            hStringHandle__initRetained(ph, &z60);
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
@@ -113,13 +113,13 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                 }
                 *arg0 = p;
             }
-            func_00312318(ph, 2);
-            func_002ED5C0(pt, 2);
-            func_001DC5F8(&sp0, 2);
+            hStringHandle__destroy(ph, 2);
+            hArrayHandle__destroy(pt, 2);
+            mNetworkHandle__destroy(&sp0, 2);
         } else if (hArray__size(pt->p) == 0) {
             Str *ph = &h20;
             z64 = 0;
-            func_003122E8(ph, &z64);
+            hStringHandle__initRetained(ph, &z64);
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
@@ -130,21 +130,21 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                 }
                 *arg0 = p;
             }
-            func_00312318(ph, 2);
-            func_002ED5C0(pt, 2);
-            func_001DC5F8(&sp0, 2);
+            hStringHandle__destroy(ph, 2);
+            hArrayHandle__destroy(pt, 2);
+            mNetworkHandle__destroy(&sp0, 2);
         } else {
             unsigned char *data;
             Str *p20;
             VObj **src = HArray__operator_index(pt, 0);
             p20 = &h20;
-            func_002ED618(p20, src);
+            hArray__initHandleFromCast(p20, src);
             sz30 = vcall58(*HArray__operator_index(p20, 1));
             data = func_001F7B58(sp0.p, &sz30);
             if (data == 0) {
                 Str *ph = &h40;
                 z68 = 0;
-                func_003122E8(ph, &z68);
+                hStringHandle__initRetained(ph, &z68);
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
@@ -155,10 +155,10 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                     }
                     *arg0 = p;
                 }
-                func_00312318(ph, 2);
-                func_002ED5C0(p20, 2);
-                func_002ED5C0(pt, 2);
-                func_001DC5F8(&sp0, 2);
+                hStringHandle__destroy(ph, 2);
+                hArrayHandle__destroy(p20, 2);
+                hArrayHandle__destroy(pt, 2);
+                mNetworkHandle__destroy(&sp0, 2);
             } else {
                 Str *pq = &s50;
                 Str *ph;
@@ -174,7 +174,7 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                 pq->p = d;
                 func_005C2630(pq, 0, -1, (const char *)data, len);
                 ph = &h40;
-                func_00314B20(ph, pq);
+                hString__allocateHandle(ph, pq);
                 if ((void *)arg0 != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
@@ -185,12 +185,12 @@ extern "C" void MNetwork__fileGet(void **arg0, void *arg1, s32 arg2, VObj **arg3
                     }
                     *arg0 = p;
                 }
-                func_00312318(ph, 2);
+                hStringHandle__destroy(ph, 2);
                 str_release(pq);
                 free(data);
-                func_002ED5C0(p20, 2);
-                func_002ED5C0(pt, 2);
-                func_001DC5F8(&sp0, 2);
+                hArrayHandle__destroy(p20, 2);
+                hArrayHandle__destroy(pt, 2);
+                mNetworkHandle__destroy(&sp0, 2);
             }
         }
     }

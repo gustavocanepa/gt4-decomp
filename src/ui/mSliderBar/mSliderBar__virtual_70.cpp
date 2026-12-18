@@ -22,7 +22,7 @@ struct Slider {
     s32 unk10C;
 };
 
-extern "C" void mWidget__virtual_70(void *, s32, s32);
+extern "C" void mWidget__noOp(void *, s32, s32);
 extern "C" s32 func_00265DC8(void *);
 extern "C" f32 mWidget__getWindowW(void *);
 extern "C" f32 mWidget__getWindowH(void *);
@@ -31,7 +31,7 @@ extern "C" void mWidget__setWindowY(void *, f32);
 extern "C" void func_0057B0F8(void *, f32, f32);
 
 extern "C" void mSliderBar__virtual_70(Slider *self, s32 a1, s32 a2) {
-    mWidget__virtual_70(self, a1, 0);
+    mWidget__noOp(self, a1, 0);
     if (a2 != 0 && func_00265DC8(self) != 0 && self->unkFC != 0) {
         Slider *a = self;
         if (self->unk10C != 0) {

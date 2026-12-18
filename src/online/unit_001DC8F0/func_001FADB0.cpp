@@ -35,31 +35,31 @@ extern char D_00696E68[], D_00696E88[], D_00696EA8[]; // Denied, accepted, faile
 extern "C" char *func_005C2560(StringRep *);
 extern "C" String *func_005C2630(String *, u32, u32, const char *, u32);
 extern "C" u32 strlen(const char *);
-extern "C" AllocatorInfo *func_005C11A8();
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void *func_002FA120(void *);
-extern "C" void func_002F9B38(void *, int);
+extern "C" AllocatorInfo *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void *RefHandle__initEmpty_002FA120(void *);
+extern "C" void hFunctionObjectHandle__destroy(void *, int);
 extern "C" s32 HSymID__GetID(String *);
 extern "C" void func_003069F8(void *, void *, s32 *);
-extern "C" void func_0030BB18(void *);
-extern "C" void func_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
 extern "C" void func_002117A0(void *);
-extern "C" s32 func_00213158(s32);
-extern "C" s32 func_00251BD8(s32, s32);
-extern "C" void func_00211408(void *, int);
-extern "C" void func_0022AC98(void *, const s32 *);
-extern "C" void func_0022ACC8(void *, int);
+extern "C" s32 ui__readWordAt0x20_00213158(s32);
+extern "C" s32 ui__readWordIndexedAt0xBCStride4(s32, s32);
+extern "C" void mManagerHandle__destroy(void *, int);
+extern "C" void mRenderContextHandle__initRetained(void *, const s32 *);
+extern "C" void mRenderContextHandle__destroy(void *, int);
 extern "C" void adhoc__boxInt(s32 *, s32);
 extern "C" void HInt__dtor(s32 *, int);
-extern "C" void func_00314B20(s32 *, String *);
-extern "C" void func_00312318(void *, int);
+extern "C" void hString__allocateHandle(s32 *, String *);
+extern "C" void hStringHandle__destroy(void *, int);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
 extern "C" int func_004F23D8(NetworkState *);
 extern "C" int func_004F2308(NetworkState *, char *, int);
-extern "C" int func_004F48D8(NetworkState *);
-extern "C" int func_004F4AF0(NetworkState *);
+extern "C" int network__isNonzeroAt0x39AC(NetworkState *);
+extern "C" int network__isNonzeroAt0x3BFC(NetworkState *);
 extern "C" void func_004F4A40(NetworkState *, int, int);
 extern "C" int func_004F45F8(NetworkState *, int);
 extern "C" void mUpdateContext__Sync(int);
@@ -83,7 +83,7 @@ inline void *operator new[](unsigned int, void *storage) { return storage; }
 
 struct Value {
     int object;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 // The event handlers run in sequence and reuse stack storage. For buddy
@@ -142,7 +142,7 @@ static inline void release_string(String *string) {
     StringRep *rep = (StringRep *)(string->data - 0x10);
     if (--rep->references == 0) {
         int size = rep->capacity + 0x10;
-        func_00326798(rep, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(rep, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -161,8 +161,8 @@ static inline void assign_value(int *dst, int *src) {
 
 static inline int current_manager(int *scratch) {
     func_002117A0(scratch);
-    int manager = func_00251BD8(func_00213158(*scratch), 0);
-    func_00211408(scratch, 2);
+    int manager = ui__readWordIndexedAt0xBCStride4(ui__readWordAt0x20_00213158(*scratch), 0);
+    mManagerHandle__destroy(scratch, 2);
     return manager;
 }
 
@@ -202,7 +202,7 @@ extern "C" void func_001FADB0(NetworkScript *self) {
         int event = func_004F23D8(&D_00645570);
         const char *name = D_00618E18[event];
         if (name) {
-            func_002FA120(frame.event.callback);
+            RefHandle__initEmpty_002FA120(frame.event.callback);
             int *result = frame.event.result;
             construct_string(&frame.event.name, name);
             *result = HSymID__GetID(&frame.event.name);
@@ -210,15 +210,15 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             release_string(&frame.event.name);
 
             if (__builtin_expect(*frame.event.callback, 0)) {
-                func_0030BB18(result);
+                RefHandle__initEmpty_0030BB18(result);
                 int *value = frame.event.args;
-                func_0030BB18(value);
+                RefHandle__initEmpty_0030BB18(value);
                 {
                     int *temporary = frame.event.temporary;
                     eventManager = current_manager(temporary);
-                    func_0022AC98(temporary, &eventManager);
+                    mRenderContextHandle__initRetained(temporary, &eventManager);
                     assign_value(value, temporary);
-                    func_0022ACC8(temporary, 2);
+                    mRenderContextHandle__destroy(temporary, 2);
                 }
                 value = result;
                 int *guard = &D_00618E14;
@@ -227,10 +227,10 @@ extern "C" void func_001FADB0(NetworkScript *self) {
                 *guard = 0;
                 int *end = &frame.event.args[1];
                 while (frame.event.args != end)
-                    func_00309378(--end, 2);
-                func_00309378(value, 2);
+                    RefHandle__destroy_00309378(--end, 2);
+                RefHandle__destroy_00309378(value, 2);
             }
-            func_002F9B38(frame.event.callback, 2);
+            hFunctionObjectHandle__destroy(frame.event.callback, 2);
         }
     }
 
@@ -247,7 +247,7 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             } while (!done);
 
             int *callback = frame.message.callback;
-            func_002FA120(callback);
+            RefHandle__initEmpty_002FA120(callback);
             int *result = frame.message.result;
             construct_string(&frame.message.name, D_00696E40);
             *result = HSymID__GetID(&frame.message.name);
@@ -255,41 +255,41 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             release_string(&frame.message.name);
 
             if (__builtin_expect(*callback, 0)) {
-                func_0030BB18(result);
+                RefHandle__initEmpty_0030BB18(result);
                 Value *values = new (frame.message.args) Value[2];
                 int *args = &values[0].object;
                 int *temporary = frame.message.temporary;
                 {
                     int *scratch = temporary;
                     messageManager = current_manager(scratch);
-                    func_0022AC98(scratch, &messageManager);
+                    mRenderContextHandle__initRetained(scratch, &messageManager);
                     assign_value(args, scratch);
-                    func_0022ACC8(scratch, 2);
+                    mRenderContextHandle__destroy(scratch, 2);
                 }
                 {
                     int *message = &((Value *)frame.message.args)[1].object;
-                    func_00314B20(temporary, &frame.message.message);
+                    hString__allocateHandle(temporary, &frame.message.message);
                     assign_value(message, temporary);
                 }
-                func_00312318(temporary, 2);
+                hStringHandle__destroy(temporary, 2);
                 int *guard = &D_00618E14;
                 *guard = 1;
                 invoke(callback, result, 2, args);
                 *guard = 0;
                 Value *end = (Value *)frame.message.args + 2;
                 while (values != end)
-                    func_00309378(--end, 2);
-                func_00309378(result, 2);
+                    RefHandle__destroy_00309378(--end, 2);
+                RefHandle__destroy_00309378(result, 2);
             }
-            func_002F9B38(callback, 2);
+            hFunctionObjectHandle__destroy(callback, 2);
             release_string(&frame.message.message);
         }
     }
 
-    if (func_004F48D8(&D_00645570)) {
+    if (network__isNonzeroAt0x39AC(&D_00645570)) {
         func_004F48E8(&frame.request.info, &D_00645570);
         int *callback = frame.request.callback;
-        func_002FA120(callback);
+        RefHandle__initEmpty_002FA120(callback);
         int *result = frame.request.result;
         construct_string(&frame.request.workspace.name, D_00696E50);
         *result = HSymID__GetID(&frame.request.workspace.name);
@@ -297,16 +297,16 @@ extern "C" void func_001FADB0(NetworkScript *self) {
         release_string(&frame.request.workspace.name);
 
         if (__builtin_expect(*callback, 0)) {
-            func_0030BB18(result);
+            RefHandle__initEmpty_0030BB18(result);
             Value *values = new (frame.request.workspace.args) Value[3];
             int *args = &values[0].object;
             int *temporary = frame.request.temporary;
             {
                 int *scratch = temporary;
                 requestManager = current_manager(scratch);
-                func_0022AC98(scratch, &requestManager);
+                mRenderContextHandle__initRetained(scratch, &requestManager);
                 assign_value(args, scratch);
-                func_0022ACC8(scratch, 2);
+                mRenderContextHandle__destroy(scratch, 2);
             }
             {
                 int *account = &((Value *)frame.request.workspace.args)[1].object;
@@ -317,9 +317,9 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             {
                 int *nameArg = &((Value *)frame.request.workspace.args)[2].object;
                 construct_string(&frame.request.accountName, frame.request.info.name);
-                func_00314B20(temporary, &frame.request.accountName);
+                hString__allocateHandle(temporary, &frame.request.accountName);
                 assign_value(nameArg, temporary);
-                func_00312318(temporary, 2);
+                hStringHandle__destroy(temporary, 2);
                 release_string(&frame.request.accountName);
             }
             dispatching = &D_00618E14;
@@ -329,16 +329,16 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             func_004F4A40(&D_00645570, result_as_int(result) == 1, frame.request.info.account);
             Value *end = (Value *)frame.request.workspace.args + 3;
             while (values != end)
-                func_00309378(--end, 2);
-            func_00309378(result, 2);
+                RefHandle__destroy_00309378(--end, 2);
+            RefHandle__destroy_00309378(result, 2);
         }
-        func_002F9B38(frame.request.callback, 2);
+        hFunctionObjectHandle__destroy(frame.request.callback, 2);
     }
 
-    if (__builtin_expect(func_004F4AF0(&D_00645570), 0)) {
+    if (__builtin_expect(network__isNonzeroAt0x3BFC(&D_00645570), 0)) {
         func_004F4B00(&frame.response.info, &D_00645570);
         int *callback = frame.response.callback;
-        func_002FA120(callback);
+        RefHandle__initEmpty_002FA120(callback);
         const char *name;
         if (frame.response.info.status == -985) {
             name = D_00696E68;
@@ -356,16 +356,16 @@ extern "C" void func_001FADB0(NetworkScript *self) {
         release_string(&frame.response.workspace.name);
 
         if (__builtin_expect(*callback, 0)) {
-            func_0030BB18(result);
+            RefHandle__initEmpty_0030BB18(result);
             Value *values = new (frame.response.workspace.args) Value[3];
             int *args = &values[0].object;
             int *temporary = frame.response.temporary;
             {
                 int *scratch = temporary;
                 responseManager = current_manager(scratch);
-                func_0022AC98(scratch, &responseManager);
+                mRenderContextHandle__initRetained(scratch, &responseManager);
                 assign_value(args, scratch);
-                func_0022ACC8(scratch, 2);
+                mRenderContextHandle__destroy(scratch, 2);
             }
             {
                 int *account = &((Value *)frame.response.workspace.args)[1].object;
@@ -376,9 +376,9 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             {
                 int *nameArg = &((Value *)frame.response.workspace.args)[2].object;
                 construct_string(&frame.response.accountName, frame.response.info.name);
-                func_00314B20(temporary, &frame.response.accountName);
+                hString__allocateHandle(temporary, &frame.response.accountName);
                 assign_value(nameArg, temporary);
-                func_00312318(temporary, 2);
+                hStringHandle__destroy(temporary, 2);
                 release_string(&frame.response.accountName);
             }
             dispatching = &D_00618E14;
@@ -387,9 +387,9 @@ extern "C" void func_001FADB0(NetworkScript *self) {
             *dispatching = 0;
             Value *end = (Value *)frame.response.workspace.args + 3;
             while (values != end)
-                func_00309378(--end, 2);
-            func_00309378(result, 2);
+                RefHandle__destroy_00309378(--end, 2);
+            RefHandle__destroy_00309378(result, 2);
         }
-        func_002F9B38(frame.response.callback, 2);
+        hFunctionObjectHandle__destroy(frame.response.callback, 2);
     }
 }

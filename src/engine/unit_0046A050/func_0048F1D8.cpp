@@ -11,12 +11,12 @@ struct Table {
     Entry entries[1];
 };
 
-extern "C" void *func_005A3008(const void *key, const void *base, unsigned int n, unsigned int size,
+extern "C" void *newlib__bsearch(const void *key, const void *base, unsigned int n, unsigned int size,
                                int (*compar)(const void *, const void *)); /* bsearch */
-extern "C" int func_0048F1C0(const void *a, const void *b);
+extern "C" int engine__forwardSecondArgWordAt0x0ToStrcmp_0048F1C0(const void *a, const void *b);
 
 extern "C" void *func_0048F1D8(Table *t, const void *key, int *size) {
-    Entry *e = (Entry *)func_005A3008(key, t->entries, t->count, sizeof(Entry), func_0048F1C0);
+    Entry *e = (Entry *)newlib__bsearch(key, t->entries, t->count, sizeof(Entry), engine__forwardSecondArgWordAt0x0ToStrcmp_0048F1C0);
     if (!e)
         return 0;
     if (size)

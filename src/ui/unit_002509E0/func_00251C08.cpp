@@ -10,13 +10,13 @@ struct It {
 };
 extern "C" void func_0022FB60(void *);
 extern "C" void func_00250B98(char *, void *) throw();
-extern "C" int func_00251BD0(void *) throw();
-extern "C" int func_00251BD8(void *, int) throw();
+extern "C" int ui__readWordAt0xB8(void *) throw();
+extern "C" int ui__readWordIndexedAt0xBCStride4(void *, int) throw();
 extern "C" int mEvent__GetClassID();
 extern "C" void func_00251C08(Obj *self) {
     int i = 0;
-    int n = func_00251BD0(self);
-    for (; i < n; i++) func_0022FB60((void *)func_00251BD8(self, i));
+    int n = ui__readWordAt0xB8(self);
+    for (; i < n; i++) func_0022FB60((void *)ui__readWordIndexedAt0xBCStride4(self, i));
     self->state = 1;
     func_00250B98((char *)self, (void *)mEvent__GetClassID());
     It first(self->head->next);

@@ -22,12 +22,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002434C8(void *);
+extern "C" void * mTextFace__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00243470(void *, s32);
+extern "C" void mTextFaceHandle__destroy(void *, s32);
 
 struct func_00244428_v_s0 {
     char pad0[0xB4];
@@ -43,7 +43,7 @@ extern "C" void MTextFace__get_proportional(s32 *arg0, void *arg1, s32 arg2, cha
     s32 v_s0;
     if (arg2 == 0) {
         p_s2 = buf1;
-        func_002434C8(p_s2);
+        mTextFace__initHandleFromCast(p_s2);
         adhoc__boxInt(buf0, *(s32 *)((char *)(*p_s2) + 0xb4) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -57,13 +57,13 @@ extern "C" void MTextFace__get_proportional(s32 *arg0, void *arg1, s32 arg2, cha
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_00243470(p_s2, 0x2);
+        mTextFaceHandle__destroy(p_s2, 0x2);
     } else {
         if (arg2 == 1) {
-            func_002434C8(buf0);
+            mTextFace__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             ((struct func_00244428_v_s0 *)v_s0)->unkB4 = vcall_58((char *)(*(s32 *)(char *)arg3)) != 0;
-            func_00243470(buf0, 0x2);
+            mTextFaceHandle__destroy(buf0, 0x2);
         }
     }
 }

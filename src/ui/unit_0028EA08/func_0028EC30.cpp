@@ -6,8 +6,8 @@ typedef unsigned int u32;
 struct S00659988 { const char *name; };
 extern char D_0069B0D8[], D_0069B0D0[];
 extern "C" void HOutput__printf(void *, const char *, ...);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 struct Traits {
     static void assign(char &c1, const char &c2) { c1 = c2; }
@@ -18,7 +18,7 @@ struct Str {
         s32 selfish;
         char *data() { return (char *)(this + 1); }
         char &operator[](u32 s) { return data()[s]; }
-        static void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+        static void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
         static void operator delete(void *p) { deallocate(p, ((Rep *)p)->res + sizeof(Rep)); }
         void release() { if (--ref == 0) delete this; }
     };

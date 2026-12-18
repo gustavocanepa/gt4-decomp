@@ -1,8 +1,8 @@
-extern "C" void func_00174148(void *);
-extern "C" void func_001740F0(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mMemoryCardFile__initHandleFromCast(void *);
+extern "C" void mMemoryCardFileHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 extern "C" void func_001CC130(void *obj, bool on);
 
 struct Owner {
@@ -26,10 +26,10 @@ extern "C" void MMemoryCardFile__setNewFile(void *arg0, void *arg1, int count, v
     if (count > 0) {
         A a;
         B b;
-        func_00174148(&a);
-        func_002FC8C8(&b, name);
-        func_001CC130(a.p->target, func_002FE250(get(&b)) != 0);
+        mMemoryCardFile__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
+        func_001CC130(a.p->target, adhoc__readWordAt0x10_002FE250(get(&b)) != 0);
         HInt__dtor(&b, 2);
-        func_001740F0(&a, 2);
+        mMemoryCardFileHandle__destroy(&a, 2);
     }
 }

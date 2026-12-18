@@ -5,7 +5,7 @@ struct Cursor {signed char state,pad;short pos,start,end;};
 extern "C" Cursor *func_004B5CC0(Self*) throw();
 extern "C" int func_004B4080(int,unsigned short*,int,int) throw();
 extern "C" int func_004B48E8(unsigned short*,int) throw();
-extern "C" void func_004B4CA0(Self*,unsigned short*,int) throw();
+extern "C" void network__pass1AsArg3(Self*,unsigned short*,int) throw();
 extern "C" void func_004B64E0(Self*,unsigned short*,int) throw();
 extern "C" void func_004B47F0(unsigned short*,int) throw();
 extern "C" void func_004B4320(Cursor*,int,int) throw();
@@ -38,9 +38,9 @@ extern "C" void func_004B6A38(Self *self){
    if(off<0){func_0057D9C0(D_006B0458,off&255,off&0x7f00);off=func_004B48E8(text,47);}
    cur->state=3;
   }else if(mode==1){
-   off=1;func_004B4CA0(self,text,256);cur->state=4;
+   off=1;network__pass1AsArg3(self,text,256);cur->state=4;
   }else if(mode==state){
-   off=1;func_004B4CA0(self,text,256);func_004B9438(text);cur->state=5;
+   off=1;network__pass1AsArg3(self,text,256);func_004B9438(text);cur->state=5;
   }else if(mode==3){
    off=1;func_004B64E0(self,tmp,256);func_004B9340(text,256,tmp);cur->state=5;
   }else if(mode==4){

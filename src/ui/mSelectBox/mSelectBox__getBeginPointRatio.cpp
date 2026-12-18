@@ -1,7 +1,7 @@
 #include "types.h"
 extern "C" f32 mWidget__getWindowW(void *);
 extern "C" f32 mWidget__getWindowH(void *);
-extern "C" f32 func_002D4980(void *);
+extern "C" f32 ui__readFloatAt0xB8_002D4980(void *);
 extern "C" s32 func_0057CE60(void *);
 extern "C" f32 mSelectBox__getBeginPointRatio(char *arg0) {
     f32 a;
@@ -18,7 +18,7 @@ extern "C" f32 mSelectBox__getBeginPointRatio(char *arg0) {
     } else {
         var_f0_2 = mWidget__getWindowH(arg0);
     }
-    a = var_f21 + func_002D4980(arg0);
+    a = var_f21 + ui__readFloatAt0xB8_002D4980(arg0);
     temp_f2 = (a * (f32) (func_0057CE60(arg0 + 0xBC) - 1)) + (var_f21 * *(f32 *)(arg0 + 0xD4));
     neg = -*(f32 *)(arg0 + 0xEC);
     if (neg < 0.0f) return 0.0f;

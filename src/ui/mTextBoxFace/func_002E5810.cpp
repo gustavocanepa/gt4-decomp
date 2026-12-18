@@ -10,12 +10,12 @@ struct Str;
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *);
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, u32, u32, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, u32, u32, const char *);
 extern "C" Str *func_005C2630(Str *, u32, u32, const char *, u32);
 extern "C" Str *func_005CE388(Str *, u32, u32, const Str *, u32, u32);
 static inline char *grab(Rep *r) { if (r->selfish) return func_005C2560(r); ++r->ref; return (char *)(r+1); }
-static inline void deallocate(void *p, u32 n) { func_00326798(p,n,4,func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p,n,4,typeInfo__Char()->name); }
 static inline void rep_delete(void *p) { deallocate(p,sizeof(Rep)+((Rep *)p)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 struct Str {

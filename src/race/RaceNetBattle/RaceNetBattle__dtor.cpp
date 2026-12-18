@@ -13,7 +13,7 @@ extern "C" void func_00393738(void *, int);
 extern "C" void DynamicsConductor__dtor(void *, int);
 extern "C" void RaceInput__dtor(void *, int);
 extern "C" void func_0055FA30(void *, int);
-extern "C" void func_005F3210(void *, int);
+extern "C" void runtime__destroyAndDeleteIfOwned_005F3210(void *, int);
 extern "C" int func_005C1628(void *);
 
 extern "C" int RaceNetBattle__dtor(Obj *o, int flags) {
@@ -38,7 +38,7 @@ extern "C" int RaceNetBattle__dtor(Obj *o, int flags) {
     DynamicsConductor__dtor(q, 0);
     RaceInput__dtor((char *)o + 0xE480, 2);
     func_0055FA30((char *)o + 0xE440, 2);
-    func_005F3210(o, 0);
+    runtime__destroyAndDeleteIfOwned_005F3210(o, 0);
     if (flags & 1)
         return func_005C1628(o);
 }

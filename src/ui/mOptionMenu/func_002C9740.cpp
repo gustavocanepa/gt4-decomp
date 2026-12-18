@@ -8,9 +8,9 @@ struct Arg0 {
     S *unkC4;
 };
 
-extern "C" int func_00206868(S *arg0);
-extern "C" s32 func_0025C300(S *arg0);
-extern "C" s32 func_00265D98(Obj *arg0);
+extern "C" int ui__readWordAt0xA4_00206868(S *arg0);
+extern "C" s32 ui__readWordAt0x5C_0025C300(S *arg0);
+extern "C" s32 ui__testBit13At0x98(Obj *arg0);
 extern "C" u32 func_002661C8(S *arg0);
 
 extern "C" s32 func_002C9740(Arg0 *arg0, s32 arg1)
@@ -23,17 +23,17 @@ extern "C" s32 func_002C9740(Arg0 *arg0, s32 arg1)
 
     if (temp != 0) {
         var_s1 = 0;
-        var_s0 = (S *)func_00206868(temp);
+        var_s0 = (S *)ui__readWordAt0xA4_00206868(temp);
         var_s3 = 0;
         while (var_s0 != 0) {
-            if (func_00265D98((Obj *)var_s0) == 0) {
+            if (ui__testBit13At0x98((Obj *)var_s0) == 0) {
                 if (var_s1 >= arg1 && func_002661C8(var_s0) == 0) {
                     var_s3 = 1;
                     break;
                 }
                 var_s1++;
             }
-            var_s0 = (S *)func_0025C300(var_s0);
+            var_s0 = (S *)ui__readWordAt0x5C_0025C300(var_s0);
         }
         var_v0 = (var_s3 != 0) ? var_s1 : -1;
     }

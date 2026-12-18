@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct RefCounter { int count; void *vtable; };
 extern char mListItem__vtable[];
-extern "C" int RefCounter__structor_0(RefCounter *);
+extern "C" int RefCounter__initWordAt0x0AndPointerAt0x4_00328420(RefCounter *);
 struct ListItem : RefCounter {
     int f[5];
     union {
@@ -10,7 +10,7 @@ struct ListItem : RefCounter {
     } u;
 };
 extern "C" void mListItem__structor_1(ListItem *self) {
-    RefCounter__structor_0(self);
+    RefCounter__initWordAt0x0AndPointerAt0x4_00328420(self);
     self->u.half = 0;
     self->vtable = mListItem__vtable;
     self->u.bits.a = 0;

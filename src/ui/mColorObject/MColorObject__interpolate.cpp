@@ -9,11 +9,11 @@ static inline f32 vcall_60(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_00203118(void *arg0, int arg1);
+extern "C" void ui__destroyAndDeleteIfOwned(void *arg0, int arg1);
 extern "C" void func_00203148(void *arg0, f32 a, f32 b, f32 c, f32 d);
-extern "C" void func_00203620(void *arg0, int arg1);
-extern "C" void func_00203678(void *arg0, void *arg1);
-extern "C" void func_00204558(void *arg0, void *arg1);
+extern "C" void mColorObjectHandle__destroy(void *arg0, int arg1);
+extern "C" void mColorObject__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mColorObject__allocateHandle_00204558(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -32,9 +32,9 @@ extern "C" void MColorObject__interpolate(s32 *arg0, s32 arg1, char *arg2) {
     s32 newVal;
     s32 oldVal;
     if (arg1 >= 0x3) {
-        func_00203678(buf0, arg2);
+        mColorObject__initHandleFromCast(buf0, arg2);
         p_s4 = buf1;
-        func_00203678(p_s4, arg2 + 4);
+        mColorObject__initHandleFromCast(p_s4, arg2 + 4);
         t = vcall_60((char *)(*(s32 *)(arg2 + 8)));
         p_s3 = buf2;
         pb = (char *)p_s4[0] + 0x10;
@@ -46,7 +46,7 @@ extern "C" void MColorObject__interpolate(s32 *arg0, s32 arg1, char *arg2) {
                       *(f32 *)(pa + 0x8) * t + *(f32 *)(pb + 0x8) * u,
                       *(f32 *)(pa + 0xC) * t + *(f32 *)(pb + 0xC) * u);
         p_s1 = buf3;
-        func_00204558(p_s1, p_s3);
+        mColorObject__allocateHandle_00204558(p_s1, p_s3);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
@@ -58,9 +58,9 @@ extern "C" void MColorObject__interpolate(s32 *arg0, s32 arg1, char *arg2) {
             }
             *arg0 = newVal;
         }
-        func_00203620(p_s1, 0x2);
-        func_00203118(p_s3, 0x2);
-        func_00203620(p_s4, 0x2);
-        func_00203620(buf0, 0x2);
+        mColorObjectHandle__destroy(p_s1, 0x2);
+        ui__destroyAndDeleteIfOwned(p_s3, 0x2);
+        mColorObjectHandle__destroy(p_s4, 0x2);
+        mColorObjectHandle__destroy(buf0, 0x2);
     }
 }

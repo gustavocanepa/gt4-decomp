@@ -17,12 +17,12 @@ struct S00659988 {
 };
 
 extern char D_0069D188[];
-extern "C" s32 func_00326750(s32, s32, void *);
+extern "C" s32 adhoc__allocateAligned(s32, s32, void *);
 extern "C" void mTextBoxFace__structor_0(s32);
-extern "C" void func_002D4498(void *, void *);
+extern "C" void mScrollableHandle__initRetained(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002E4B80(void *, s32);
+extern "C" void mTextBoxFaceHandle__destroy(void *, s32);
 
 extern "C" void MTextBoxFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -32,10 +32,10 @@ extern "C" void MTextBoxFace__script_new(s32 *result) {
     s32 newObject;
     s32 oldObject;
     instanceAddress = objectStorage;
-    instance = func_00326750(0x3c8, 0x4, &D_0069D188);
+    instance = adhoc__allocateAligned(0x3c8, 0x4, &D_0069D188);
     mTextBoxFace__structor_0(instance);
     objectStorage[0] = instance;
-    func_002D4498(temporaryHandle, instanceAddress);
+    mScrollableHandle__initRetained(temporaryHandle, instanceAddress);
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -47,5 +47,5 @@ extern "C" void MTextBoxFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002E4B80(temporaryHandle, 0x2);
+    mTextBoxFaceHandle__destroy(temporaryHandle, 0x2);
 }

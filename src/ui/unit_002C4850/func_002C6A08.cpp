@@ -36,7 +36,7 @@ struct Self {
 
 extern "C" void func_00231508(s32 a, void *b);
 extern "C" void func_00231798(s32 a, void *b);
-extern "C" void func_00265E50(void *a, s32 b);
+extern "C" void ui__setBit14At0x98(void *a, s32 b);
 extern "C" void func_002C57D8(Self *s, s32 a, f32 x, f32 y) throw();
 extern "C" void func_002C5880(Self *s, s32 a, s32 b, f32 x, f32 y) throw();
 extern "C" s32 func_002C6180(Self *s, s32 a, s32 b, s32 c) throw();
@@ -53,8 +53,8 @@ extern "C" void func_002C6A08(Self *a, s32 arg1) {
             e->fn((char *)o + e->delta, a->f8);
         }
         func_00231798(a->f8, a->f10);
-        func_00265E50(a->f18, 1);
-        func_00265E50(a->f14, 1);
+        ui__setBit14At0x98(a->f18, 1);
+        ui__setBit14At0x98(a->f14, 1);
         f21 = a->y0;
         if (a->rows > 0) {
             do {
@@ -81,7 +81,7 @@ extern "C" void func_002C6A08(Self *a, s32 arg1) {
                 s3++;
             } while (s3 < a->rows);
         }
-        func_00265E50(a->f18, 0);
-        func_00265E50(a->f14, 0);
+        ui__setBit14At0x98(a->f18, 0);
+        ui__setBit14At0x98(a->f14, 0);
     }
 }

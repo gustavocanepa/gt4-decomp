@@ -15,7 +15,7 @@ struct File {
 };
 extern "C" int _IO_switch_to_get_mode(File *) throw();
 extern "C" void _IO_switch_to_main_get_area(File *) throw();
-extern "C" int func_00594728(File *) throw();
+extern "C" int libio__save_for_backup(File *) throw();
 extern "C" void _IO_free_backup_area(File *) throw();
 extern "C" int func_005949A8(File *fp) {
     if (fp->flags & 0x800)
@@ -28,7 +28,7 @@ extern "C" int func_005949A8(File *fp) {
             return *(unsigned char *)fp->read_ptr++;
     }
     if (fp->markers) {
-        if (func_00594728(fp)) return -1;
+        if (libio__save_for_backup(fp)) return -1;
     } else if (fp->save_base)
         _IO_free_backup_area(fp);
     return fp->vtable->uflow(fp);

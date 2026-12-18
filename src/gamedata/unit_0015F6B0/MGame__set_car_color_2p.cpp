@@ -1,8 +1,8 @@
-extern "C" void * func_0015F3E0(void *);
-extern "C" void func_0015F388(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void * mGame__initHandleFromCast(void *);
+extern "C" void mGameHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Sub {
     char pad0[0x48];
@@ -26,11 +26,11 @@ extern "C" void MGame__set_car_color_2p(void *arg0, void *arg1, int count, void 
     if (count > 0) {
         A a;
         B b;
-        func_0015F3E0(&a);
-        func_002FC8C8(&b, name);
+        mGame__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
         Sub *t = (Sub *)(a.p->q + 0x140);
-        t->value = func_002FE250(get(&b));
+        t->value = adhoc__readWordAt0x10_002FE250(get(&b));
         HInt__dtor(&b, 2);
-        func_0015F388(&a, 2);
+        mGameHandle__destroy(&a, 2);
     }
 }

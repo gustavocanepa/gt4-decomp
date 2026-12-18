@@ -11,7 +11,7 @@ extern "C" void func_00545EB8(int *,int *);
 extern "C" void func_00545FC0(int *,int *);
 extern "C" void func_005464B0(int *,int *,int *);
 extern "C" void func_00546668(int *,int *,int *,int *);
-extern "C" void func_005A2E98(const char *,int,const char *);
+extern "C" void newlib___assert(const char *,int,const char *);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
 extern char D_006C51B0[],D_006C51F8[];
 extern "C" void func_00542AE8(void *arg0,void *arg1) {
@@ -47,6 +47,6 @@ extern "C" void func_00542AE8(void *arg0,void *arg1) {
     } while(func_00544880(c));
     func_00544830(a,17);
     func_00546668(a,c,a,f);
-    if(!func_005448B8(a)) func_005A2E98(D_006C51B0,0x210,D_006C51F8);
+    if(!func_005448B8(a)) newlib___assert(D_006C51B0,0x210,D_006C51F8);
     func_005A4724(arg1,c,0x40);
 }

@@ -15,8 +15,8 @@ struct Obj {
 extern "C" s32 func_00145C08(Obj *arg0);
 extern "C" void func_00202C48(void *, s32);
 extern "C" void *func_002030E8(Vec4 *, void *);
-extern "C" void func_00203118(void *, s32);
-extern "C" s32 func_00441248(void *);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, s32);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441248(void *);
 extern "C" s32 func_00445AB8(s32, s32);
 
 extern "C" void func_00145D18(Obj *arg0, Vec4 *arg1) {
@@ -32,11 +32,11 @@ extern "C" void func_00145D18(Obj *arg0, Vec4 *arg1) {
         f32 one = 1.0f;
         do {
             temp_a1 = var_s1;
-            res = func_00445AB8(func_00441248(arg0->unk14), temp_a1);
+            res = func_00445AB8(race__passWordAt0x490AsSecondArg_00441248(arg0->unk14), temp_a1);
             var_s1 += 1;
             func_00202C48(sp, res);
             func_002030E8(var_s0, sp);
-            func_00203118(sp, 2);
+            ui__destroyAndDeleteIfOwned(sp, 2);
             f32 a = var_s0->x;
             f32 b = var_s0->y;
             f32 c = var_s0->z;

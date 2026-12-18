@@ -43,7 +43,7 @@ extern s32 D_00620784;
 extern s32 D_00620788;
 
 extern "C" Info *func_00359510(char *) throw();
-extern "C" Tmp *func_00359F50(Self *) throw();
+extern "C" Tmp *race__forwardWordAt0x10_00359F50(Self *) throw();
 extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_0057D380(f32);
 
@@ -80,7 +80,7 @@ extern "C" void func_0035D6B0(Self *self) {
         }
         if (isPos(info, i) && info->type == 1 && D_00620788 != 0) {
             f32 b = *(f32 *)(car + idxOf(info, i) * 4 + 0x2C4);
-            Tmp *o = func_00359F50(self);
+            Tmp *o = race__forwardWordAt0x10_00359F50(self);
             f32 ang = o->f30;
             b *= func_0057D380(ang);
             b -= o->f34 / func_0057D1F0(ang);

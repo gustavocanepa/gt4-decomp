@@ -39,7 +39,7 @@ struct Obj {
     s32 f5BC;
 };
 
-extern "C" s32 func_00453680(void *, s32);
+extern "C" s32 engine__initWordAt0x4AndPointerAt0x0(void *, s32);
 extern "C" void func_004539F0(void *, s32);
 extern "C" void func_004540E0(void *);
 
@@ -49,7 +49,7 @@ extern "C" int func_00450980(Obj *self)
     Slot *s = self->slots;
     s32 n = 3;
     self->f0 = 0;
-    func_00453680((char *)self + 4, (s32)self);
+    engine__initWordAt0x4AndPointerAt0x0((char *)self + 4, (s32)self);
     func_004539F0((char *)self + 0xC, (s32)self);
     self->f38 = 0;
     self->f5C = 0.5f;

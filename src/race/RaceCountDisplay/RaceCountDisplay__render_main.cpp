@@ -17,7 +17,7 @@ void func_0057DA20(char*,char*,...);
 float RaceDisplayUtil__wideOffset(int);
 void func_0044DDF8(Obj*,float,float,float);
 void func_0044E088(Obj*,const char*,...);
-float func_0044DC30(Obj*);
+float engine__readFloatAt0x24ViaPDISTD__global_font_manager(Obj*);
 float func_0044DFC8(Obj*,char*);
 void func_0044D988(Obj*);
 void func_004AA1D8(float,float,float,float);
@@ -43,7 +43,7 @@ extern "C" void RaceCountDisplay__render_main(Display *d) {
  float y=(float)d->y;
  func_0044DDF8(o,x,y,0.0f);
  func_0044E088(o,buf);
- float scale=1.0f / func_0044DC30(o);
+ float scale=1.0f / engine__readFloatAt0x24ViaPDISTD__global_font_manager(o);
  width=maxf(func_0044DFC8(o,buf)*scale,90.0f)+10.0f;
  if(d->texture) {
  func_0044D988(o);

@@ -3,10 +3,10 @@ typedef int s32; typedef unsigned int u32; typedef short s16; typedef signed cha
 #define M2C_FIELD(p,t,o) (*(t)((char *)(p)+(o)))
 extern "C" {
 void func_00102438(); void func_0033D080(char *); void func_0033DD18(char *); void RaceBase__initialize(char *); void RaceCourse__update(s32);
-void func_00395B60(char *); s32 func_00395C68(char *); void func_00396A48(char *); void func_00398400(char *,s32); void func_00398A70(char *);
+void func_00395B60(char *); s32 race__add0x1CToInput(char *); void func_00396A48(char *); void func_00398400(char *,s32); void func_00398A70(char *);
 void func_003B70C8(char *); void func_003C2070(char *); void func_003CEB90(char *,s32,s32,char *); void func_003E4DD0(char *);
-void func_003E7538(char *); void func_003E75E0(char *,s32); s32 func_00437260(s32); void func_0044E500(); void func_004635E0(s32);
-void func_00496008(s32); void pgluInitShimmer(s32,s32,s32);
+void func_003E7538(char *); void race__writeWordAt0x34(char *,s32); s32 func_00437260(s32); void engine__passAddress0x6A7D00AsArg0ToPgluMapShape(); void func_004635E0(s32);
+void network__writeWordAtGlobal0x624A30(s32); void pgluInitShimmer(s32,s32,s32);
 }
 struct VEntry { s16 delta; s16 index; void (*fn)(char *); };
 extern s32 D_00621B48,D_00621B44,RigidBodyManager__carCollision_,D_006D6054,D_00622F4C,D_00620200;
@@ -44,7 +44,7 @@ extern "C" void RacePS2Base__initialize(char *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 0x10) = temp_s1;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 0xC) = temp_s2;
     func_003E7538(temp_s0);
-    func_003E75E0(temp_s0, M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x68));
+    race__writeWordAt0x34(temp_s0, M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x68));
     temp_a1 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x80);
     M2C_FIELD(temp_s0, s32 *, 0x38) = temp_a1;
     func_003C2070(temp_s1);
@@ -57,16 +57,16 @@ extern "C" void RacePS2Base__initialize(char *arg0) {
     func_003E4DD0(temp_s2);
     func_00395B60(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80));
     temp_s0_2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), char **, 0x80);
-    func_00496008(0x7F7F7F7F);
+    network__writeWordAtGlobal0x624A30(0x7F7F7F7F);
     pgluInitShimmer(M2C_FIELD(arg0, s32 *, 0xD94), M2C_FIELD(arg0, s32 *, 0xD98), M2C_FIELD(temp_s0_2, s32 *, 0xB0));
     func_00398400(temp_s0_2, M2C_FIELD(arg0, s32 *, 0xD94));
     temp_a1_3 = arg0 + 0xDA0;
     M2C_FIELD(temp_a1_3, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x98);
     M2C_FIELD(temp_a1_3, s32 *, 0x80) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0x94);
     M2C_FIELD(temp_a1_3, s32 *, 0x88) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80), char **, 4), s32 *, 0xA0);
-    func_003CEB90(arg0 + 0x3628, func_00395C68(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80)), M2C_FIELD(arg0, s32 *, 0x70), M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80));
+    func_003CEB90(arg0 + 0x3628, race__add0x1CToInput(M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80)), M2C_FIELD(arg0, s32 *, 0x70), M2C_FIELD(M2C_FIELD(arg0, char **, 0x6C), char **, 0x80));
     func_003B70C8(arg0 + 0xCF68);
-    func_0044E500();
+    engine__passAddress0x6A7D00AsArg0ToPgluMapShape();
     temp_v0 = (VEntry *)(M2C_FIELD(arg0, char **, 0x64) + 0x338);
     temp_v0->fn(arg0 + temp_v0->delta);
     func_0033D080(arg0 + 0xCF88);

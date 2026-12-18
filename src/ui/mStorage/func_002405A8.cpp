@@ -17,23 +17,23 @@ struct S00659988 {
 };
 
 extern "C" void * mStorageHD__structor_0(void *);
-extern "C" void func_002403B0(void *, void *);
-extern "C" void func_00242498(void *, s32);
+extern "C" void mStorageHandle__copyRetained(void *, void *);
+extern "C" void mStorageHDHandle__destroy(void *, s32);
 extern "C" void * mStorageMC__structor_0(void *);
-extern "C" void func_00276530(void *, s32);
+extern "C" void mStorageMCHandle__destroy(void *, s32);
 
 extern "C" void * func_002405A8(s32 *arg0, void *arg1) {
     s32 buf0[4];
     if (arg1 == 0) {
         mStorageHD__structor_0(buf0);
         *(s32 *)((char *)buf0[0] + 0x10) = 0;
-        func_002403B0(arg0, buf0);
-        func_00242498(buf0, 0x2);
+        mStorageHandle__copyRetained(arg0, buf0);
+        mStorageHDHandle__destroy(buf0, 0x2);
     } else {
         mStorageMC__structor_0(buf0);
         *(s32 *)((char *)buf0[0] + 0x10) = (s32)arg1;
-        func_002403B0(arg0, buf0);
-        func_00276530(buf0, 0x2);
+        mStorageHandle__copyRetained(arg0, buf0);
+        mStorageMCHandle__destroy(buf0, 0x2);
     }
     return arg0;
 }

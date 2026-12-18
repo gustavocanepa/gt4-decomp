@@ -16,14 +16,14 @@ struct Self {
     int field2a0;
     Obj *obj;
 };
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" float func_002313E0(void *);
 extern "C" float func_00231400(void *);
 extern "C" float mWidget__getWindowW(void *);
 extern "C" float mWidget__getWindowH(void *);
 extern "C" void mCarFace__virtual_70(Self *self, void *arg1, int arg2) {
     Obj **holder = &self->obj;
-    mWidget__virtual_70(self, arg1, 0);
+    mWidget__noOp(self, arg1, 0);
     if (arg2 && *holder) {
         float x = func_002313E0(arg1);
         float y = func_00231400(arg1);

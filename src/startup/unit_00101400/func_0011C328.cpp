@@ -6,7 +6,7 @@ struct Arg1 { char pad[0x6C]; Src *src; };
 struct Ctx { s64 pad[9]; s64 f48; };
 extern "C" {
 s32 func_00110570(void *, s32);
-s32 func_0035E3F0(void *);
+s32 race__readWordAt0x71C(void *);
 void RaceEntryBase__sortByRank(void *);
 s32 RaceOrganization__getScore(void *, s32);
 void func_0042F350(void *, s32, s32, s32, s32);
@@ -28,7 +28,7 @@ extern "C" void func_0011C328(char *self, Arg1 *a1) {
     s32 r = func_00110570(s, 0);
     s32 cnt = func_004475A8(s->p70, r);
     u8 kind = r;
-    s32 v = func_0035E3F0(s->list->items[0]->p18);
+    s32 v = race__readWordAt0x71C(s->list->items[0]->p18);
     c->f48 = cnt + c->f48;
     func_00430A58(slot, 3, kind);
     func_00430A20(slot, RaceOrganization__getScore(s, 0));

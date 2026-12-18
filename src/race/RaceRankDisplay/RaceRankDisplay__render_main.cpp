@@ -7,7 +7,7 @@ extern Font D_00623838;
 extern char D_006A1400[],D_006A1408[];
 extern "C" {
 void func_001056A0(void *);
-void func_003A3EF0(void *);
+void race__passAddress0x6A1410AsArg1ToRaceDisplayObjectBase_selectTexture(void *);
 void func_003AF108(void *,float,float,float,float,int,int);
 float func_003AFD18(int,float,float);
 unsigned int func_003AFEC8(unsigned int,float);
@@ -30,7 +30,7 @@ static inline void approach(Self *const s,float target,float delta) {
  else if (delta<0.0f) { delta=minf(delta,-0.01f); s->current=maxf(s->current+delta,target); }
 }
 extern "C" void RaceRankDisplay__render_main(Self *s,Ctx *ctx) {
- if (!s->tex) func_003A3EF0(s);
+ if (!s->tex) race__passAddress0x6A1410AsArg1ToRaceDisplayObjectBase_selectTexture(s);
  float alpha=s->alpha*s->fade;
  func_004AA1D8(1.0f,1.0f,1.0f,alpha);
  func_0044DE80(&D_00623838,func_003AFEC8(0x80c8c8c8,alpha));

@@ -18,8 +18,8 @@ static inline f32 vcallf(VObjF *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_0022AD20(void *arg0, void *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void mRenderContext__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_00232120(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
@@ -38,7 +38,7 @@ extern "C" void MRenderContext__openOSKeyboard(s32 *arg0, void *arg1, s32 arg2, 
     s32 newVal;
     s32 oldVal;
     if (arg2 == 4) {
-        func_0022AD20(buf0, arg1);
+        mRenderContext__initHandleFromCast(buf0, arg1);
         v_s0 = buf0[0];
         f22 = vcallf(arg3[0]);
         f21 = vcallf(arg3[1]);
@@ -58,6 +58,6 @@ extern "C" void MRenderContext__openOSKeyboard(s32 *arg0, void *arg1, s32 arg2, 
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_0022ACC8(buf0, 0x2);
+        mRenderContextHandle__destroy(buf0, 0x2);
     }
 }

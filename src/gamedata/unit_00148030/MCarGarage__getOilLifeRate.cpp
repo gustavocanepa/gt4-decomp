@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_0013BDC0(void *, void *);
-extern "C" s32 func_00147D80(s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarage__initHandleFromCast(void *, void *);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 extern "C" f32 func_003437F0(s32);
 extern "C" void adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
@@ -14,9 +14,9 @@ extern "C" void MCarGarage__getOilLifeRate(s32 *arg0, void *arg1) {
     s32 v_s0;
     s32 newVal;
     s32 oldVal;
-    func_0013BDC0(buf0, arg1);
-    v_s0 = func_00147D80(buf0[0]) + 0x4A0;
-    func_0013BD68(buf0, 0x2);
+    mCarGarage__initHandleFromCast(buf0, arg1);
+    v_s0 = gamedata__readWordAt0x14_00147D80(buf0[0]) + 0x4A0;
+    mCarGarageHandle__destroy(buf0, 0x2);
     adhoc__boxFloat(buf0, func_003437F0(v_s0));
     if (arg0 != buf0) {
         newVal = buf0[0];

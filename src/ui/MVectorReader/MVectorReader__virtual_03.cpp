@@ -30,11 +30,11 @@ extern char D_00699888[];
 
 extern "C" s32 func_0020EEA0(void *arg1, Str *s);
 extern "C" void func_0020FC58(void *r, int depth);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_0057F260(const char *s) throw();
-extern "C" double func_005A2F70(const char *s);
+extern "C" double runtime__passZeroAsArg1_005A2F70(const char *s);
 extern "C" void func_005A48D8(void *p, s32 v, u32 n);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_005CD320(void *self, const char *s, u32 pos, u32 n);
 
@@ -62,7 +62,7 @@ extern "C" void MVectorReader__virtual_03(Holder *arg0, void *arg1, void *arg2) 
                 s.p[*(s32 *)(s.p - 0x10)] = 0;
                 c = s.p;
             }
-            v[i++] = (f32)func_005A2F70(c);
+            v[i++] = (f32)runtime__passZeroAsArg1_005A2F70(c);
             if (i >= 2) {
                 break;
             }
@@ -76,7 +76,7 @@ extern "C" void MVectorReader__virtual_03(Holder *arg0, void *arg1, void *arg2) 
             Rep *q = (Rep *)(s.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }

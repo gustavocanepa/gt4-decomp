@@ -1,5 +1,5 @@
 int func_00579358(void);
-void func_005792E8(void *, int);
+void libstream__writeWordAt0x0(void *, int);
 float mBlockTransition__getBlock(void *, float, float);
 void func_005A48D8(void *, int, int);
 void func_0052E510(void *);
@@ -49,7 +49,7 @@ int func_004F0590(Session *s, int wait) {
     int result = 0;
     int error;
 
-    func_005792E8(timer, func_00579358());
+    libstream__writeWordAt0x0(timer, func_00579358());
     do {
         func_005A48D8(&request, 0, 0x78);
         func_005A48D8(reply, 0, 0x18);

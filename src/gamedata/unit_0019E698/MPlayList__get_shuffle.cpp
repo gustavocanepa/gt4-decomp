@@ -12,8 +12,8 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_0019E4B0(void *arg0, s32 arg1);
-extern "C" void * func_0019E508(void *arg0, void *arg1);
+extern "C" void mPlayListHandle__destroy(void *arg0, s32 arg1);
+extern "C" void * mPlayList__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, s32 arg1);
 extern "C" void * adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 p);
@@ -28,12 +28,12 @@ extern "C" void MPlayList__get_shuffle(s32 *arg0, void *arg1, s32 arg2, char **a
     s32 oldVal;
     if (arg2 > 0) {
         v_s0 = vcall_58((char *)(*(s32 *)(char *)arg3));
-        func_0019E508(buf0, arg1);
+        mPlayList__initHandleFromCast(buf0, arg1);
         ((MPlayList_obj *)((s32 *)buf0[0])[4])->shuffle = v_s0 != 0;
-        func_0019E4B0(buf0, 2);
+        mPlayListHandle__destroy(buf0, 2);
     } else {
         p_s2 = buf1;
-        func_0019E508(p_s2, arg1);
+        mPlayList__initHandleFromCast(p_s2, arg1);
         adhoc__boxInt(buf0, ((MPlayList_obj *)((s32 *)p_s2[0])[4])->shuffle != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -47,6 +47,6 @@ extern "C" void MPlayList__get_shuffle(s32 *arg0, void *arg1, s32 arg2, char **a
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0019E4B0(p_s2, 0x2);
+        mPlayListHandle__destroy(p_s2, 0x2);
     }
 }

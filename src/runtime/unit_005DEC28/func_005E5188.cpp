@@ -28,11 +28,11 @@ public:
     void destroy(T *p) { p->~T(); }
 };
 extern "C" void func_002030A0(void *);
-extern "C" void func_00203118(void *, int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, int);
 struct Vec4 {
     float v[4];
     Vec4() { func_002030A0(this); }
-    ~Vec4() { func_00203118(this, 2); }
+    ~Vec4() { ui__destroyAndDeleteIfOwned(this, 2); }
 };
 typedef vector<Vec4, HeapAlloc<Vec4> > Vec;
 template <> void Vec::insert(Vec4 *, unsigned int, const Vec4 &) __asm__("func_005E4BF8");

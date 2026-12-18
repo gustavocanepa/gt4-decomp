@@ -5,7 +5,7 @@ struct Obj { int ref; void *vt; int a; void *b; int x,y,z,w; Tree tree; int end;
 extern char mWindowContext__vtable[];
 extern "C" void *hObject__structor_0(void *);
 extern "C" const char **func_005DF780();
-extern "C" void *func_00326750(unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
 extern "C" void mWindowContext__structor_0(Obj *o, int x, int z) {
     int spare[4];
     hObject__structor_0(o);
@@ -17,7 +17,7 @@ extern "C" void mWindowContext__structor_0(Obj *o, int x, int z) {
     o->y = 0;
     o->w = 0;
     t->root = 0;
-    Node *n = (Node *)func_00326750(0x18,4,*func_005DF780());
+    Node *n = (Node *)adhoc__allocateAligned(0x18,4,*func_005DF780());
     t->count = 0;
     t->root = n;
     t->flag = 0;

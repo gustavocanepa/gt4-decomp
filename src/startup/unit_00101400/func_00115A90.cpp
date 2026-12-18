@@ -83,11 +83,11 @@ extern "C" void func_00115F58(Info *);
 extern "C" void func_00115FE8(Run *);
 extern "C" void func_00116070(Hud *, Run *);
 extern "C" void func_001161A0(Hud *, Run *);
-extern "C" void func_001242B8(Hud *);
+extern "C" void gamedata__writeWordAtGlobal0x6187A8(Hud *);
 extern "C" void func_00127E60(Hud *);
-extern "C" void func_00127F70(Hud *, int);
+extern "C" void gamedata__destroyAndDeleteIfOwned(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
-extern "C" u32 func_0035E3F0(Drv *);
+extern "C" u32 race__readWordAt0x71C(Drv *);
 extern "C" void func_00387EF0(Run *, int, int);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void RaceMachineTestInformation__structor_0(Info *);
@@ -98,7 +98,7 @@ extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
 extern "C" void func_0042F448(char *, char *, int, u8, u8, int);
 extern "C" void func_0042FC98(char *, const char *);
-extern "C" s64 func_004454C0(char *);
+extern "C" s64 race__readDoublewordAt0x0(char *);
 extern "C" char *func_004472A0(void *);
 extern "C" s64 SPEC_DATABASE__RaceSpec__getCourseCode(void *);
 extern "C" void func_0044CA98(int, int, int, int);
@@ -134,7 +134,7 @@ extern "C" void func_00115A90(void) {
     func_00115F58(&info.i);
     Hud *hud = (Hud *)exception__structor_0(0x4F8);
     func_00127E60(hud);
-    func_001242B8(hud);
+    gamedata__writeWordAtGlobal0x6187A8(hud);
     Course *course = func_003B7850(&info.i);
     CAR(course)->f345C = D_00622F4C->f3D0;
     Run *run = (Run *)exception__structor_0(0x23740);
@@ -149,7 +149,7 @@ extern "C" void func_00115A90(void) {
     VCALL(run, 0x2C0)
     run->fF050 = 0;
     func_00116070(hud, run);
-    func_004454C0((char *)CAR(course) + 0x20);
+    race__readDoublewordAt0x0((char *)CAR(course) + 0x20);
     SPEC_DATABASE__RaceSpec__getCourseCode(course->p70);
     s32 running = 1;
     s32 top = 0;
@@ -182,7 +182,7 @@ extern "C" void func_00115A90(void) {
                         top = v;
                     }
                 } else {
-                    u32 t = func_0035E3F0(CAR(course)->f18);
+                    u32 t = race__readWordAt0x71C(CAR(course)->f18);
                     if (t < best) {
                         best = t;
                     }
@@ -234,9 +234,9 @@ extern "C" void func_00115A90(void) {
     if (run) {
         VCALLI(run, 8, 3)
     }
-    func_001242B8(0);
+    gamedata__writeWordAtGlobal0x6187A8(0);
     if (hud) {
-        func_00127F70(hud, 3);
+        gamedata__destroyAndDeleteIfOwned(hud, 3);
     }
     func_0044CB10();
     {

@@ -1,5 +1,5 @@
 /* Sums the usable bytes of 16 block chains (heads at +0xC, 4 bytes apart) while holding the lock at +0x4C
- * (func_005769F0 / func_00576A28, inferred lock / unlock). Each block spans from its address to the pointer at +4, minus a 0x10-byte
+ * (libstream__pass1AsArg1_005769F0 / libstream__pass1AsArg1_00576A28, inferred lock / unlock). Each block spans from its address to the pointer at +4, minus a 0x10-byte
  * header; the next block is at +0xC. Shape suggests an allocator's free-space total (inferred). */
 #include "types.h"
 
@@ -26,8 +26,8 @@ struct E00572B08 {
     s32 pC;
 };
 
-extern "C" void func_005769F0(s32 arg0);
-extern "C" void func_00576A28(s32 arg0);
+extern "C" void libstream__pass1AsArg1_005769F0(s32 arg0);
+extern "C" void libstream__pass1AsArg1_00576A28(s32 arg0);
 
 extern "C" s32 func_00572B08(s32 self) {
     s32 lock;
@@ -38,7 +38,7 @@ extern "C" s32 func_00572B08(s32 self) {
     s32 block;
 
     lock = self + 0x4C;
-    func_005769F0(lock);
+    libstream__pass1AsArg1_005769F0(lock);
     totalBytes = 0;
     chainHead = self + 0xC;
     chainsLeft = 0xF;
@@ -54,6 +54,6 @@ extern "C" s32 func_00572B08(s32 self) {
         chainsLeft -= 1;
         chainHead += 4;
     } while (chainsLeft >= 0);
-    func_00576A28(lock);
+    libstream__pass1AsArg1_00576A28(lock);
     return totalBytes;
 }

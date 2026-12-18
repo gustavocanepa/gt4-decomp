@@ -3,7 +3,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0021B328(void *, void *);              /* extern */
+s32 RefHandle__copyRetained_0021B328(void *, void *);              /* extern */
 
 struct func_005CA190_var_s0 {
     char pad0[0x4];
@@ -29,7 +29,7 @@ void *func_005CA190(void *arg0, s32 arg1, void *arg2) {
     if (var_s1 != arg1) {
         do {
             if (var_s0 != NULL) {
-                func_0021B328(var_s0, var_s1);
+                RefHandle__copyRetained_0021B328(var_s0, var_s1);
                 ((struct func_005CA190_var_s0 *)var_s0)->unk4 = (s32) ((struct func_005CA190_var_s1 *)var_s1)->unk4;
                 ((struct func_005CA190_var_s0 *)var_s0)->unk8 = (s32) ((struct func_005CA190_var_s1 *)var_s1)->unk8;
                 ((struct func_005CA190_var_s0 *)var_s0)->unkC = (s32) ((struct func_005CA190_var_s1 *)var_s1)->unkC;

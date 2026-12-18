@@ -35,7 +35,7 @@ struct Obj {
 struct Arg { char pad[0x10]; s32 u10; };
 
 extern "C" void func_00378CB8(Obj *) throw();
-extern "C" void func_00384A60(void *);
+extern "C" void race__clearWordTripleAt0x8_0x4_0x0(void *);
 extern "C" void func_00384B60(void *, f32, f32);
 extern "C" void func_00384E58(void *, void *, f32, f32, f32);
 
@@ -54,8 +54,8 @@ extern "C" void func_00382D40(Obj *self, Arg *params) {
     self->fC = 60.0f;
     self->u168 &= 0xFFFFFFFF00FFFFFFul;
     self->uE8 = 1;
-    func_00384A60(&self->m188);
-    func_00384A60(&self->m194);
+    race__clearWordTripleAt0x8_0x4_0x0(&self->m188);
+    race__clearWordTripleAt0x8_0x4_0x0(&self->m194);
     func_00384B60(&self->m1A0, zero, zero);
     func_00384B60(&self->m1AC, zero, zero);
 }

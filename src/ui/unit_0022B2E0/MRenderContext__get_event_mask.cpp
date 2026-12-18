@@ -22,12 +22,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0022AD20(void *);
+extern "C" void * mRenderContext__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
 
 struct func_0022B860_v_s0 {
     char pad0[0x6E8];
@@ -43,7 +43,7 @@ extern "C" void MRenderContext__get_event_mask(s32 *arg0, void *arg1, s32 arg2, 
     s32 v_s0;
     s32 t1;
     if (arg2 == 0) {
-        func_0022AD20(buf0);
+        mRenderContext__initHandleFromCast(buf0);
         p_s2 = buf1;
         adhoc__boxInt(p_s2, *(s32 *)((char *)buf0[0] + 0x6e8));
         if (arg0 != p_s2) {
@@ -58,14 +58,14 @@ extern "C" void MRenderContext__get_event_mask(s32 *arg0, void *arg1, s32 arg2, 
             *arg0 = newVal;
         }
         HInt__dtor(p_s2, 0x2);
-        func_0022ACC8(buf0, 0x2);
+        mRenderContextHandle__destroy(buf0, 0x2);
     } else {
         if (arg2 == 1) {
-            func_0022AD20(buf0);
+            mRenderContext__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
             ((struct func_0022B860_v_s0 *)v_s0)->unk6E8 = t1;
-            func_0022ACC8(buf0, 0x2);
+            mRenderContextHandle__destroy(buf0, 0x2);
         }
     }
 }

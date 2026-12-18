@@ -3,14 +3,14 @@
 extern char D_0069C0A8[];
 extern u32 PDISTD__LOCALE[];
 
-extern "C" void func_00312370(void *, void *);
-extern "C" u8 *func_00314920(u8 *);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *);
 extern "C" s32 func_0048EEB8(u32 *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00312318(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
 
 extern "C" void MLocale__set(s32 *arg0, s32 arg1, void *arg2) {
     s32 buf0[4];
@@ -20,8 +20,8 @@ extern "C" void MLocale__set(s32 *arg0, s32 arg1, void *arg2) {
     s32 newVal;
     s32 oldVal;
     if (arg1 > 0) {
-        func_00312370(buf0, arg2);
-        void **pp = (void **)func_00314920((u8 *)buf0[0]);
+        hString__initHandleFromCast(buf0, arg2);
+        void **pp = (void **)adhoc__add0x10ToInput_00314920((u8 *)buf0[0]);
         char *v1 = (char *)*pp;
         s32 len = *(s32 *)(v1 - 0x10);
         char *s;
@@ -46,6 +46,6 @@ extern "C" void MLocale__set(s32 *arg0, s32 arg1, void *arg2) {
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_00312318(buf0, 0x2);
+        hStringHandle__destroy(buf0, 0x2);
     }
 }

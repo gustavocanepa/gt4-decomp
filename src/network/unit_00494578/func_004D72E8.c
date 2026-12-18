@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004D91A8();                                /* extern */
+s32 expat__common();                                /* extern */
 
 extern char D_004D7360[];
 s32 func_004D72E8(s32 *arg0, s32 arg1) {
@@ -14,6 +14,6 @@ s32 func_004D72E8(s32 *arg0, s32 arg1) {
         *arg0 = (s32)D_004D7360;
         return 4;
     default:
-        return func_004D91A8();
+        return expat__common();
     }
 }

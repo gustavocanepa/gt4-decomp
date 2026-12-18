@@ -16,7 +16,7 @@ extern "C" float func_002313E0(void *);
 extern "C" float func_00231400(void *);
 extern "C" float func_00231420(void *);
 extern "C" float func_00231440(void *);
-extern "C" void mWidget__virtual_70(void *, void *, int);
+extern "C" void mWidget__noOp(void *, void *, int);
 extern "C" void func_004A1638(int);
 extern "C" void pglBlendFunc(int, float);
 extern "C" void pglDepthMask(int);
@@ -32,7 +32,7 @@ extern "C" void func_004AB040(int);
 extern "C" void mPhotoMapWindow__virtual_70(void *self, Node *w, int flag)
 {
     void *h;
-    mWidget__virtual_70(self, w, 0);
+    mWidget__noOp(self, w, 0);
     if (flag != 0) {
         h = func_00192E20(w);
         if (h != 0) {

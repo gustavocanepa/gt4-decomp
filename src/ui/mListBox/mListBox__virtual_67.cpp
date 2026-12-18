@@ -3,12 +3,12 @@ struct Str { char *p; };
 struct Heap { const char *name; };
 extern "C" void mTextFace__virtual_67(char *);
 extern "C" char *mWidget__getRootWindow(char *);
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" char *func_005C2560(Rep *);
 static inline void release(Str *s) {
  Rep *r = (Rep *)s->p - 1;
- if (--r->ref == 0) { int cap=r->cap+16; func_00326798(r,cap,4,func_005C11A8()->name); }
+ if (--r->ref == 0) { int cap=r->cap+16; adhoc__deallocateAligned(r,cap,4,typeInfo__Char()->name); }
 }
 static inline void assign(Str *s, Str *other) {
  if (other != s) {

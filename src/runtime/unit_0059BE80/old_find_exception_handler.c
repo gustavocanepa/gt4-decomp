@@ -2,7 +2,7 @@
  * tools/libmatch.py. Third-party code, see THIRD_PARTY.md for its license and origin.
  * licence: gcc-runtime (GPL with the GCC runtime exception, see THIRD_PARTY.md) */
 #define L_eh
-#define func_005BC5D8 func_005BC5D8
+#define runtime__forwardToAbort runtime__forwardToAbort
 #define func_005BEE38 func_005BEE38
 #define func_005BED78 func_005BED78
 #define func_005BCA88 func_005BCA88
@@ -13,8 +13,8 @@
 #define func_005BCBF8 func_005BCBF8
 #define func_005BC6C0 func_005BC6C0
 #define func_005BC6E8 func_005BC6E8
-#define func_005BCEF8 func_005BCEF8
-#define func_005BCEF0 func_005BCEF0
+#define runtime__readS16At0x4_005BCEF8 runtime__readS16At0x4_005BCEF8
+#define runtime__readS16At0x6_005BCEF0 runtime__readS16At0x6_005BCEF0
 #define func_005BECB0 func_005BECB0
 #define func_005BEC48 func_005BEC48
 #define func_005BECE0 func_005BECE0
@@ -387,7 +387,7 @@ Boston, MA 02111-1307, USA.  */
 # 22 "libgcc2.h"
 
 extern void func_005BC5F0 (void) __attribute__ ((__noreturn__));
-extern void func_005BC5D8 (void) __attribute__ ((__noreturn__));
+extern void runtime__forwardToAbort (void) __attribute__ ((__noreturn__));
 extern void *func_005BC608 (void *, void *, void *);
 extern void func_005BC638 (void);
 extern void *func_005BC6C0 (void);
@@ -407,8 +407,8 @@ extern void func_005BCB68 (void *);
 struct bb;
 
 struct exception_descriptor;
-extern short int func_005BCEF8 (struct exception_descriptor *);
-extern short int func_005BCEF0 (struct exception_descriptor *);
+extern short int runtime__readS16At0x4_005BCEF8 (struct exception_descriptor *);
+extern short int runtime__readS16At0x6_005BCEF0 (struct exception_descriptor *);
 
 # 85 "libgcc2.h"
 typedef int QItype __attribute__ ((mode (QI)));
@@ -600,7 +600,7 @@ static __inline__  int __gthread_mutex_unlock(__gthread_mutex_t *mutex)
 # 2978 "libgcc2.c" 2
 
 void
-func_005BC5D8 (void);
+runtime__forwardToAbort (void);
 
 extern void (*D_0065996C)(void) __attribute__ ((__noreturn__));
 
@@ -756,10 +756,10 @@ int
 func_005BCEA8 (void *rtime);
 
 short
-func_005BCEF0 (exception_descriptor *table);
+runtime__readS16At0x6_005BCEF0 (exception_descriptor *table);
 
 short
-func_005BCEF8 (exception_descriptor *table);
+runtime__readS16At0x4_005BCEF8 (exception_descriptor *table);
 
 static void *
 old_find_exception_handler (void *pc, old_exception_table *table)

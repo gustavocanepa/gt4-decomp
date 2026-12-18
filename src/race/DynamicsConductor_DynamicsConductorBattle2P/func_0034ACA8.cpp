@@ -100,7 +100,7 @@ s8 func_0034AAD8(s8) throw();
 void func_0034AC48(unsigned int, int *) throw();
 int func_0034ABC8(CarParam *, int) throw();
 u8 func_0034BC98(CarParam *, u8 *, u8 *, f32 *, f32 *);
-u8 func_003594E0(CarParam *);
+u8 race__readU8At0x2(CarParam *);
 DiffMap *func_003594E8(int);
 void func_0034BA30(CarParam *, int, f32 *, f32 *, f32 *);
 int func_003F1F98(GearSet *);
@@ -132,7 +132,7 @@ extern "C" void func_0034ACA8(CarParam *carParams, GearSet *drivetrain, Engine *
         }
     }
 
-    diffMap = func_003594E8(func_003594E0(carParams));
+    diffMap = func_003594E8(race__readU8At0x2(carParams));
     for (unsigned int t = 0; t < diffMap->n; t++) {
         if (diffMap->type[t] == 1) {
             int idx = diffMap->get(t);

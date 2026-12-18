@@ -77,10 +77,10 @@ extern char D_00619730[];
 extern char D_0069B630[];
 extern char D_008368D0[];
 extern char D_0069B6D0[];
-extern "C" void func_0029E938(void);
-extern "C" void func_0029E960(void);
-extern "C" void func_0029E988(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mGraphFace__createScriptClass(void);
+extern "C" void mGraphFace__registerScriptClass(void);
+extern "C" void mGraphFace__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 extern "C" void func_0057B168(void *, void *);
 
 extern "C" void adhocStatics_0029F998__dispatch(s32 initialize, s32 priority)
@@ -157,6 +157,6 @@ extern "C" void adhocStatics_0029F998__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0029F998, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0029F998, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0029F998, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619730, D_0069B630, 0x8c4, func_0029E938, func_0029E960, func_0029E988);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619730, D_0069B630, 0x8c4, mGraphFace__createScriptClass, mGraphFace__registerScriptClass, mGraphFace__clearScriptClass);
     if (priority == 0xFFFF && initialize == 1) func_0057B168(D_008368D0, D_0069B6D0);
 }

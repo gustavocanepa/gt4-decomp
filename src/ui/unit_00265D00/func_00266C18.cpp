@@ -29,12 +29,12 @@ struct List {
  CIt end() const {return node;}
  unsigned size() const {unsigned n=0;distance1(begin(),end(),n);return n;}
 };
-extern "C" void func_001FEF38(void *,void *);
-extern "C" void func_001FF1A0(void *);
+extern "C" void mActorHandle__copyRetained(void *,void *);
+extern "C" void RefHandle__initEmpty_001FF1A0(void *);
 extern "C" void *func_00266C18(void *ret,char *self,int idx) {
- if(idx<0 || (unsigned)idx>=((List *)(self+0x60))->size()) { func_001FF1A0(ret); return ret; }
+ if(idx<0 || (unsigned)idx>=((List *)(self+0x60))->size()) { RefHandle__initEmpty_001FF1A0(ret); return ret; }
  It it=((List *)(self+0x60))->begin();
  for(int i=0;i<idx;i++) it++;
- func_001FEF38(ret,&*it);
+ mActorHandle__copyRetained(ret,&*it);
  return ret;
 }

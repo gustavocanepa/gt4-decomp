@@ -3,7 +3,7 @@ typedef long s64;
 struct VEntry { short delta; short index; int (*fn)(void *, int *); };
 struct Obj { char pad[0x64]; VEntry *vt; int pad68; char *owner; };
 extern "C" char *func_00445450(s64 *);
-extern "C" s64 func_004454C0(s64 *);
+extern "C" s64 race__readDoublewordAt0x0(s64 *);
 extern "C" int func_00447CA0(s64, char *);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 extern "C" char *func_005A609C(char *, const char *);
@@ -16,7 +16,7 @@ extern "C" void RaceBase__createThumbnailBasic(Obj *self, char *out) {
     char *owner = self->owner;
     s64 *car = (s64 *)**(char ***)(*(char **)(owner + 0x60) + 8);
     car += 4;
-    *(s64 *)(out + 0) = func_004454C0(car);
+    *(s64 *)(out + 0) = race__readDoublewordAt0x0(car);
     *(s64 *)(out + 8) = *(s64 *)(owner + 0x78);
     out[0x50] = 0;
     out[0x90] = 0;

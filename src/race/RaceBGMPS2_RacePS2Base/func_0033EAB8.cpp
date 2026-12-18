@@ -38,7 +38,7 @@ void func_00397D48(char *);
 void func_00397DF8(char *);
 void func_003985A0(char *, char *);
 void func_00398650(char *, char *);
-void func_003B7B68(char *, s32);
+void race__writeWordAt0xA30(char *, s32);
 void func_003B80E8(char *, void *);
 void func_003B8848(char *);
 void func_003C2838(char *);
@@ -160,7 +160,7 @@ extern "C" void func_0033EAB8(char *self, void *buf, void *cur, void *aux, f32 t
     }
     if (I(self, 0xE344)) {
         char *rb = self + 0xDA0;
-        func_003B7B68(rb, 0);
+        race__writeWordAt0xA30(rb, 0);
         func_003B80E8(rb, buf);
         func_003985A0(scene, rb);
         { bool on = hasFlag(scene, 0x8000); V *e = method(self, 0x3F0); ((FnIF)e->fn)(self + e->d, on, t); }

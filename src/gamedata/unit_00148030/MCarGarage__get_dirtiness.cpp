@@ -13,9 +13,9 @@ struct VEntry {
 
 struct RefCounter;
 
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" s32 func_00147D80(s32 arg0);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32 arg0);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, f32 fparg0);
 extern "C" void RefCounter__retain(RefCounter *p);
@@ -33,9 +33,9 @@ extern "C" void MCarGarage__get_dirtiness(s32 *arg0, void *arg1, s32 arg2, Obj *
     s32 oldVal;
     char *w;
 
-    func_0013BDC0(buf, arg1);
-    w = (char *)func_00147D80(buf[0]) + 0x4A0;
-    func_0013BD68(buf, 2);
+    mCarGarage__initHandleFromCast(buf, arg1);
+    w = (char *)gamedata__readWordAt0x14_00147D80(buf[0]) + 0x4A0;
+    mCarGarageHandle__destroy(buf, 2);
     if (arg2 > 0) {
         func_003438A0((Obj *)w, vcall_60(*arg3));
     } else {

@@ -16,16 +16,16 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0013BDC0(void *);
-extern "C" s32 func_00147D80(s32);
-extern "C" s32 func_00441248(s32);
-extern "C" s32 func_004454C0(s32);
+extern "C" void mCarGarage__initHandleFromCast(void *);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441248(s32);
+extern "C" s32 race__readDoublewordAt0x0(s32);
 extern "C" s32 func_00448B48(s32, void *);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 
 extern "C" void MCarGarage__isTireSelectable(s32 *arg0) {
     s32 buf0[4];
@@ -40,8 +40,8 @@ extern "C" void MCarGarage__isTireSelectable(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s3 = buf5;
-    func_0013BDC0(p_s3);
-    if (func_00448B48(func_004454C0(func_00441248(func_00147D80(*p_s3))), buf0) != 0) {
+    mCarGarage__initHandleFromCast(p_s3);
+    if (func_00448B48(race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(*p_s3))), buf0) != 0) {
         p_s2 = buf6;
         adhoc__boxInt(p_s2, *(u8 *)((char *)buf3 + 0x0) != 0);
         if (arg0 != p_s2) {
@@ -72,5 +72,5 @@ extern "C" void MCarGarage__isTireSelectable(s32 *arg0) {
         }
         HInt__dtor(p_s2, 0x2);
     }
-    func_0013BD68(p_s3, 0x2);
+    mCarGarageHandle__destroy(p_s3, 0x2);
 }

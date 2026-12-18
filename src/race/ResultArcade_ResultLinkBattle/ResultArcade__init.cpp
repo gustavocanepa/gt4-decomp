@@ -27,8 +27,8 @@ extern "C" void func_003E0530(void *);
 extern "C" void RaceResultBase__init(void *, void *, u32);
 extern "C" s32 DynamicsConductor__getLimitTime(void *);
 extern "C" void func_00474F38(void *, s32, s32, s32);
-extern "C" void func_00475D78(void *, s32, void *);
-extern "C" void func_00475D88(void *, s32, void *);
+extern "C" void engine__writeWordPairAt0x34And0x30(void *, s32, void *);
+extern "C" void engine__writeWordPairAt0x3CAnd0x38(void *, s32, void *);
 extern "C" void *exception__structor_0(s32);
 
 extern "C" void ResultArcade__init(Self *self, Org *org, u32 mode) {
@@ -54,9 +54,9 @@ extern "C" void ResultArcade__init(Self *self, Org *org, u32 mode) {
         func_00474F38(o, self->f58, 0, self->f54);
         self->f5C = (Obj10 *)o;
         VEnt *e = &self->vt->e70;
-        func_00475D78(self->f5C, e->fn((char *)self + e->delta), self);
+        engine__writeWordPairAt0x34And0x30(self->f5C, e->fn((char *)self + e->delta), self);
         VEnt *e2 = &self->vt->e78;
-        func_00475D88(self->f5C, e2->fn((char *)self + e2->delta), self);
+        engine__writeWordPairAt0x3CAnd0x38(self->f5C, e2->fn((char *)self + e2->delta), self);
         self->f5C->f10 = 1;
     }
 }

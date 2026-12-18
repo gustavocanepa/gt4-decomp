@@ -16,16 +16,16 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002292F8(void *);
-extern "C" void func_00312370(void *, void *);
-extern "C" s32 func_00314920(s32);
+extern "C" void mProject__initHandleFromCast(void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__add0x10ToInput_00314920(s32);
 extern "C" s32 func_00229B48(s32, s32);
-extern "C" void func_00232BF0(void *, void *);
+extern "C" void mRootWindowHandle__initRetained(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00232C20(void *, s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_002292A0(void *, s32);
+extern "C" void mRootWindowHandle__destroy(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mProjectHandle__destroy(void *, s32);
 
 extern "C" void MProject__findPage(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -39,14 +39,14 @@ extern "C" void MProject__findPage(s32 *arg0, void *arg1, s32 arg2, char **arg3)
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_002292F8(buf0);
+        mProject__initHandleFromCast(buf0);
         p_s3 = buf1;
-        func_00312370(p_s3, arg3);
+        hString__initHandleFromCast(p_s3, arg3);
         v_s0 = buf0[0];
-        t1 = func_00229B48(v_s0, func_00314920(*p_s3));
+        t1 = func_00229B48(v_s0, adhoc__add0x10ToInput_00314920(*p_s3));
         p_s1 = buf2;
         buf3[0] = t1;
-        func_00232BF0(p_s1, buf3);
+        mRootWindowHandle__initRetained(p_s1, buf3);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
@@ -58,8 +58,8 @@ extern "C" void MProject__findPage(s32 *arg0, void *arg1, s32 arg2, char **arg3)
             }
             *arg0 = newVal;
         }
-        func_00232C20(p_s1, 0x2);
-        func_00312318(p_s3, 0x2);
-        func_002292A0(buf0, 0x2);
+        mRootWindowHandle__destroy(p_s1, 0x2);
+        hStringHandle__destroy(p_s3, 0x2);
+        mProjectHandle__destroy(buf0, 0x2);
     }
 }

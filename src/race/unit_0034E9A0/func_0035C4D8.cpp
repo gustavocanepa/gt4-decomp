@@ -1,10 +1,10 @@
 typedef unsigned char u8;typedef unsigned long long u64;
 struct Self;struct CarData;
 struct Buf {u64 key;void* data;int count;void* table;Buf() asm("func_00449D58");~Buf() asm("func_00449D78");};
-extern u64 func_004454C0(CarData*);
+extern u64 race__readDoublewordAt0x0(CarData*);
 extern int func_00449E10(Buf*,u64);
-extern int func_004462E0(CarData*);
-extern int func_00446320(CarData*);
+extern int database__readD_006235A8RowByteAt0x3A(CarData*);
+extern int database__readRowByteAt0x38(CarData*);
 extern u64 func_0044A048(Buf*,int,int);
 extern void func_0044A2A8(Buf*);
 extern u8 D_00620860[],D_00620870[];
@@ -17,8 +17,8 @@ extern "C" void func_0035C4D8(Self*s){
  do {
   u8*root=*(u8**)s;u8*list=*(u8**)(root+0x60);u8**cars=*(u8***)(list+8);
   CarData*car=(CarData*)(cars[index]+0x20);
-  func_00449E10(&buf,func_004454C0(car));
-  int a=func_004462E0(car),b=func_00446320(car);
+  func_00449E10(&buf,race__readDoublewordAt0x0(car));
+  int a=database__readD_006235A8RowByteAt0x3A(car),b=database__readRowByteAt0x38(car);
   ids[-1]=a;ids[0]=b;
   u8 low=firstOf(a),high=lastOf(a);
   bounds[-3]=low;bounds[-2]=high;int first=low,last=high;

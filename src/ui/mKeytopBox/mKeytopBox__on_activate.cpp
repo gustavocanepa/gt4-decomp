@@ -7,11 +7,11 @@ typedef int s32;
 
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" char *func_005A609C(char *dst, const char *src);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 struct TypeName {
     const char *name;
 };
-extern "C" TypeName *func_005C11A8(void);
+extern "C" TypeName *typeInfo__Char(void);
 
 /* the game's string: libstdc++ v2 basic_string */
 struct Rep {
@@ -26,7 +26,7 @@ struct Rep {
     void release() {
         if (--ref == 0) {
             s32 size = res + 0x10;
-            func_00326798(this, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -66,13 +66,13 @@ struct Value {
 };
 
 struct MString;
-extern "C" const String *func_002450D0(MString *s);
+extern "C" const String *ui__forwardWordAt0x104ToAdd0x8ToInput(MString *s);
 struct MStringRef {
     MString *p;
     MStringRef(const Value &v) __asm__("func_002434C8");
     MStringRef(const MStringRef &);
     ~MStringRef() __asm__("func_00243470");
-    const String &str() const { return *func_002450D0(p); }
+    const String &str() const { return *ui__forwardWordAt0x104ToAdd0x8ToInput(p); }
 };
 
 struct mInputField;
@@ -106,7 +106,7 @@ struct mKeytopBox {
 extern char mKeyboardBox__tf[];
 extern char mComposite__tf[];
 extern "C" void *__dynamic_cast_2(s32, void *, s32, void *, void *, void *);
-extern "C" mWidget *func_0025C2A0(mKeytopBox *self);
+extern "C" mWidget *ui__readWordAt0x54_0025C2A0(mKeytopBox *self);
 extern "C" void func_003069F8(mKeytopBox *self, Value *out, const SymID *name);
 
 static inline mKeyboardBox *keyboard_of(mWidget *w) {
@@ -119,7 +119,7 @@ static inline mKeyboardBox *keyboard_of(mWidget *w) {
 }
 
 extern "C" s32 mKeytopBox__on_activate(mKeytopBox *self) {
-    mKeyboardBox *box = keyboard_of(func_0025C2A0(self));
+    mKeyboardBox *box = keyboard_of(ui__readWordAt0x54_0025C2A0(self));
     if (box == 0) return 2;
     if (box->input.get() == 0) return 2;
 

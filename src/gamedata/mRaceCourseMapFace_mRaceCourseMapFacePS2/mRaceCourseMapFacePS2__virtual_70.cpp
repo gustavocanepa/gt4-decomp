@@ -52,7 +52,7 @@ struct Render {
 };
 
 extern "C" {
-void mWidget__virtual_70(Obj *, Render *, int);
+void mWidget__noOp(Obj *, Render *, int);
 void func_004AB040(u32);
 void func_004A1638(u32);
 void pglBlendFunc(signed char, f32);
@@ -92,7 +92,7 @@ static inline void draw(Render *r, V2 *xy, V2 *uv) {
 }
 
 extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
-    mWidget__virtual_70(self, r, 0);
+    mWidget__noOp(self, r, 0);
     if (self->view == 0) return;
     Surface *s = self->view->surface;
     if (s == 0) return;

@@ -8,8 +8,8 @@ struct Stk { char pad0[0x14]; Obj **arr; char pad1[8]; s32 top; };
 struct A1 { char pad0[0x2C]; Stk *stk; };
 struct A0 { char pad0[8]; s32 cnt; };
 
-extern "C" void func_002ED5C0(void *arg0, int arg1);
-extern "C" void *func_002EFC48(void *arg0, s32 arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, int arg1);
+extern "C" void *hArray__allocateHandle_002EFC48(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
@@ -19,7 +19,7 @@ extern "C" void mArrayPush__execute(A0 *arg0, A1 *arg1) {
     Stk *st;
     Obj **d;
 
-    func_002EFC48(&h, arg0->cnt);
+    hArray__allocateHandle_002EFC48(&h, arg0->cnt);
     if (arg0->cnt > 0) {
         Obj *o = h;
         do {
@@ -45,5 +45,5 @@ extern "C" void mArrayPush__execute(A0 *arg0, A1 *arg1) {
         *d = p;
     }
     st->top = st->top + 1;
-    func_002ED5C0(&h, 2);
+    hArrayHandle__destroy(&h, 2);
 }

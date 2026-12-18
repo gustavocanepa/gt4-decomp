@@ -2,7 +2,7 @@
 struct Elem { char pad[0x3F4]; int flag; float f3F8; float f3FC; char pad2[0x4F0 - 0x400]; };
 struct Obj { char pad[0xC]; Elem el[4]; };
 struct Cfg { char pad[0x54C]; float f54C; };
-extern "C" Cfg *func_0045B8A8(Obj *, int) throw();
+extern "C" Cfg *engine__forwardWordAt0x0_0045B8A8(Obj *, int) throw();
 extern "C" void func_0045C488(Elem *, float);
 extern "C" void func_0045C530(Elem *, int);
 extern "C" void func_0045C578(Elem *);
@@ -19,7 +19,7 @@ extern "C" void func_0045E028(Elem *);
 extern "C" void func_0045E570(Elem *);
 extern "C" void func_0045BF20(Obj *o, int i) {
  float f=1.0f;
- func_0045C488(&o->el[i],func_0045B8A8(o,i)->f54C);
+ func_0045C488(&o->el[i],engine__forwardWordAt0x0_0045B8A8(o,i)->f54C);
  func_0045C530(&o->el[i],0);
  for(int n=0;n<2;n++) {
   func_0045C578(&o->el[i]);
@@ -37,5 +37,5 @@ extern "C" void func_0045BF20(Obj *o, int i) {
  func_0045CA60(&o->el[i],f);
  func_0045DF80(&o->el[i]);
  func_0045C9F8(&o->el[i]);
- func_0045CC60(&o->el[i],func_0045B8A8(o,i));
+ func_0045CC60(&o->el[i],engine__forwardWordAt0x0_0045B8A8(o,i));
 }

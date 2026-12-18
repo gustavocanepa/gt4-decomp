@@ -4,7 +4,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00594100();                            /* extern */
+s32 libio__streambuf__doallocbuf();                            /* extern */
 
 struct func_00615768_arg0 {
     char pad0[0x1C];
@@ -13,6 +13,6 @@ struct func_00615768_arg0 {
 
 s32 func_00615768(struct func_00615768_arg0 *arg0) {
     if (arg0->unk1C == 0) {
-        func_00594100();
+        libio__streambuf__doallocbuf();
     }
 }

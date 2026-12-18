@@ -18,8 +18,8 @@ extern "C" void func_00346758(void *);
 extern "C" void func_003BDA08(void *);
 extern "C" s32 func_0033D958(s32);
 extern "C" s32 func_0055F420(s32);
-extern "C" void func_00109A28(void *, void *);
-extern "C" void func_00346808(void *, s32);
+extern "C" void startup__callWithNonzeroWordAt0x58(void *, void *);
+extern "C" void race__passResultAsSecondArgument_00346808(void *, s32);
 extern "C" void func_00346890(void *, s32);
 extern "C" void *func_00346A28(void *);
 extern "C" s32 func_005A48D8(void *, s32, s32);
@@ -59,18 +59,18 @@ extern "C" void RaceSolitaire__structor_0(char *self) {
     ent = (VEntry *)(*(char **)obj + 0x40);
     F(mE48C, s32, 0x194) = ent->fn(obj + ent->delta, 0);
     F(self, s32, 0x58) = (s32)(self + 0xE44C);
-    func_00109A28(self, mE48C);
+    startup__callWithNonzeroWordAt0x58(self, mE48C);
     {
         char *q = self + 0xE560;
         F(q, s32, 4) = 0;
-        func_00346808(q, 0);
+        race__passResultAsSecondArgument_00346808(q, 0);
     }
     F(mEFE0, s32, 4) = 2;
-    func_00346808(mEFE0, 1);
+    race__passResultAsSecondArgument_00346808(mEFE0, 1);
     func_00346890(mEFE0, 1);
     F(mE48C, char *, 0x148) = mEFE0;
     F(mEF70, s32, 4) = 2;
-    func_00346808(mEF70, 1);
+    race__passResultAsSecondArgument_00346808(mEF70, 1);
     func_00346890(mEF70, 2);
     {
         char *q = (char *)func_00346A28(mEF70);
@@ -81,7 +81,7 @@ extern "C" void RaceSolitaire__structor_0(char *self) {
     {
         char *q = self + 0xE740;
         F(q, s32, 4) = 0;
-        func_00346808(q, 1);
+        race__passResultAsSecondArgument_00346808(q, 1);
     }
     F(mE66C, s32, 0x1D0) = 1;
     F(self, s32, 0xE924) = 0;

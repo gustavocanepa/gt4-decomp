@@ -16,7 +16,7 @@ s32 func_00436640(void *);
 s32 func_00436740(void *);
 s32 func_00579358();
 s32 func_0057F238(void *, const char *);
-s32 func_005A2F88(void *);
+s32 newlib__atoi(void *);
 char *func_005A609C(char *, char *);
 }
 extern "C" void func_0010BE20() {
@@ -63,7 +63,7 @@ extern "C" void func_0010BE20() {
             if (func_0057F238(D_00622F4C + 0x3A41C, "terminate") == 0) more = 0;
             break;
         case 4:
-            if (func_00434918(demo, func_005A2F88(demo->name)) == 0) {
+            if (func_00434918(demo, newlib__atoi(demo->name)) == 0) {
                 if (func_0010BBB0(demo->sub, demo->f44, 0, last) == 0) more = 0;
             }
             break;

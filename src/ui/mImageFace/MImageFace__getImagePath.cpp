@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern "C" void func_002A0D20(void *arg0, s32 arg1);
-extern "C" void func_002A0D78(void *arg0);
-extern "C" s32 func_002A35F0(s32 arg0);
-extern "C" void func_00312318(s32 *arg0, s32 arg1);
-extern "C" void func_00314B20(s32 *arg0, s32 arg1);
+extern "C" void mImageFaceHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mImageFace__initHandleFromCast(void *arg0);
+extern "C" s32 ui__add0xB8ToInput(s32 arg0);
+extern "C" void hStringHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void hString__allocateHandle(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -15,11 +15,11 @@ extern "C" void MImageFace__getImagePath(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_002A0D78(sp);
+    mImageFace__initHandleFromCast(sp);
     {
-        s32 t = func_002A35F0(sp[0]);
+        s32 t = ui__add0xB8ToInput(sp[0]);
         p1 = sp10;
-        func_00314B20(p1, t);
+        hString__allocateHandle(p1, t);
     }
     if (arg0 != p1) {
         temp_s0 = *p1;
@@ -32,6 +32,6 @@ extern "C" void MImageFace__getImagePath(s32 *arg0) {
         }
         *arg0 = temp_s0;
     }
-    func_00312318(p1, 2);
-    func_002A0D20(sp, 2);
+    hStringHandle__destroy(p1, 2);
+    mImageFaceHandle__destroy(sp, 2);
 }

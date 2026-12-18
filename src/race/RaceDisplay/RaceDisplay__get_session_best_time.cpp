@@ -7,7 +7,7 @@ struct Mode { char pad[0x64]; char *vtable; };
 struct Race { char pad[0x84]; Mode *mode; char pad88[0x968 - 0x88]; int best_time; };
 struct RaceDisplay { int word; Race *race; };
 struct Session { char pad[0x18]; int id; };
-extern "C" int func_0035E3F0(int);
+extern "C" int race__readWordAt0x71C(int);
 
 extern "C" int RaceDisplay__get_session_best_time(RaceDisplay *self, Session *session) {
     Mode *mode = self->race->mode;
@@ -30,7 +30,7 @@ extern "C" int RaceDisplay__get_session_best_time(RaceDisplay *self, Session *se
         case 18: goto best;
         }
     }
-    return func_0035E3F0(session->id);
+    return race__readWordAt0x71C(session->id);
 best:
     return self->race->best_time;
 }

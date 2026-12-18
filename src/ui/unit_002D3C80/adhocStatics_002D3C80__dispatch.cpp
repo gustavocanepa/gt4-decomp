@@ -81,19 +81,19 @@ extern char D_006199C0[];
 extern char D_0069CA78[];
 extern char D_006199D8[];
 extern char D_0069CAD8[];
-extern "C" void func_002D06B0(void);
-extern "C" void func_002D06D8(void);
-extern "C" void func_002D0700(void);
-extern "C" void func_002D0CC0(void);
-extern "C" void func_002D0CE8(void);
-extern "C" void func_002D0D10(void);
-extern "C" void func_002D1200(void);
-extern "C" void func_002D1228(void);
-extern "C" void func_002D1250(void);
-extern "C" void func_002D2688(void);
-extern "C" void func_002D26B0(void);
-extern "C" void func_002D26D8(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mScrollArrow__createScriptClass(void);
+extern "C" void mScrollArrow__registerScriptClass(void);
+extern "C" void mScrollArrow__clearScriptClass(void);
+extern "C" void mScrollBase__createScriptClass(void);
+extern "C" void mScrollBase__registerScriptClass(void);
+extern "C" void mScrollBase__clearScriptClass(void);
+extern "C" void mScrollPinch__createScriptClass(void);
+extern "C" void mScrollPinch__registerScriptClass(void);
+extern "C" void mScrollPinch__clearScriptClass(void);
+extern "C" void mScrollWindow__createScriptClass(void);
+extern "C" void mScrollWindow__registerScriptClass(void);
+extern "C" void mScrollWindow__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_002D3C80__dispatch(s32 initialize, s32 priority)
 {
@@ -169,8 +169,8 @@ extern "C" void adhocStatics_002D3C80__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_002D3C80, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_002D3C80, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_002D3C80, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619990, D_0069CA28, 0xbc, func_002D06B0, func_002D06D8, func_002D0700);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006199A8, D_0069CA58, 0xb8, func_002D0CC0, func_002D0CE8, func_002D0D10);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006199C0, D_0069CA78, 0xbc, func_002D1200, func_002D1228, func_002D1250);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006199D8, D_0069CAD8, 0x134, func_002D2688, func_002D26B0, func_002D26D8);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619990, D_0069CA28, 0xbc, mScrollArrow__createScriptClass, mScrollArrow__registerScriptClass, mScrollArrow__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006199A8, D_0069CA58, 0xb8, mScrollBase__createScriptClass, mScrollBase__registerScriptClass, mScrollBase__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006199C0, D_0069CA78, 0xbc, mScrollPinch__createScriptClass, mScrollPinch__registerScriptClass, mScrollPinch__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006199D8, D_0069CAD8, 0x134, mScrollWindow__createScriptClass, mScrollWindow__registerScriptClass, mScrollWindow__clearScriptClass);
 }

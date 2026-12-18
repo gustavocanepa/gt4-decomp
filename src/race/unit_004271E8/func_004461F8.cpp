@@ -14,7 +14,7 @@ struct Obj {
 };
 
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__getRow(Global *g, s64 id, Info *info);
-extern "C" s32 func_00446820(Obj *self);
+extern "C" s32 database__readD_006235A8RowByteAt0x6_00446820(Obj *self);
 
 extern "C" s32 func_004461F8(Obj *self) {
     s32 r = 0;
@@ -26,7 +26,7 @@ extern "C" s32 func_004461F8(Obj *self) {
         switch (info.f11) {
         case 0:
         case 3:
-            if (func_00446820(self) > 0) {
+            if (database__readD_006235A8RowByteAt0x6_00446820(self) > 0) {
                 r = 1;
             }
             break;

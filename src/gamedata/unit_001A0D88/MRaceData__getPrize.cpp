@@ -22,13 +22,13 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_001A0B50(void *);
+extern "C" void mRaceData__initHandleFromCast(void *);
 extern "C" s32 func_004475A8(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001A0AF8(void *, s32);
+extern "C" void mRaceDataHandle__destroy(void *, s32);
 
 extern "C" void MRaceData__getPrize(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -39,7 +39,7 @@ extern "C" void MRaceData__getPrize(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_001A0B50(buf0);
+        mRaceData__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         v_s0 = v_s0 + 0x10;
         t1 = func_004475A8(v_s0, vcall_58((char *)(*(s32 *)(char *)arg3)));
@@ -57,6 +57,6 @@ extern "C" void MRaceData__getPrize(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_001A0AF8(buf0, 0x2);
+        mRaceDataHandle__destroy(buf0, 0x2);
     }
 }

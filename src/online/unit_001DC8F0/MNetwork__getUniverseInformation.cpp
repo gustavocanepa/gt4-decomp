@@ -20,23 +20,23 @@ extern char D_006959F0[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" Str *func_005C2630(Str *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void *func_001DC650(s32 *, void *);
-extern "C" void func_001DC5F8(s32 *, s32);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void *mNetwork__initHandleFromCast(s32 *, void *);
+extern "C" void mNetworkHandle__destroy(s32 *, s32);
 extern "C" s32 func_001F16A8(s32);
 extern "C" s32 func_001F16D0(s32);
 extern "C" const char *func_001F1330(s32, const char *);
 extern "C" bool func_001F1600(s32, Str *, s32, s32);
 extern "C" void func_001F1738(void *, s32);
-extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_002ED618(s32 *, s32 *);
+extern "C" void hArrayHandle__destroy(void *, s32);
+extern "C" void hArray__initHandleFromCast(s32 *, s32 *);
 extern "C" s32 hArray__size(s32);
 extern "C" s32 *HArray__operator_index(s32 *, s32);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(s32, const char *, const char *);
-extern "C" void func_0023B1D8(void *, s32);
+extern "C" void mShellHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(s32 *, s32);
 extern "C" void HInt__dtor(s32 *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -58,7 +58,7 @@ static inline void str_release(Str *s) {
     StringRep *q = (StringRep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -86,7 +86,7 @@ extern "C" void MNetwork__getUniverseInformation(s32 *ret, void *ctx, s32 argc, 
     const char *name;
     s32 kind;
 
-    func_001DC650(h0, ctx);
+    mNetwork__initHandleFromCast(h0, ctx);
     name = D_006959B0;
     if (argc > 0) {
         vcall_18(&u.s, args[0]);
@@ -97,7 +97,7 @@ extern "C" void MNetwork__getUniverseInformation(s32 *ret, void *ctx, s32 argc, 
     if (argc >= 2)
         kind = vcall_58(args[1]);
     if (!__builtin_expect(func_001F16A8(h0[0]), 0)) {
-        func_001DC5F8(h0, 2);
+        mNetworkHandle__destroy(h0, 2);
         return;
     }
     {
@@ -111,11 +111,11 @@ extern "C" void MNetwork__getUniverseInformation(s32 *ret, void *ctx, s32 argc, 
         bool miss = !func_001F1600(hv, ps, kind, 1);
         str_release(ps);
         if (miss || !func_001F16D0(h0[0]) || !func_001F16A8(h0[0])) {
-            func_001DC5F8(h0, 2);
+            mNetworkHandle__destroy(h0, 2);
             return;
         }
         ph1 = h1;
-        func_001DC650(ph1, ctx);
+        mNetwork__initHandleFromCast(ph1, ctx);
         func_001F1738(ps, ph1[0]);
         if (ret != (s32 *)ps) {
             newVal = *(s32 *)ps;
@@ -126,9 +126,9 @@ extern "C" void MNetwork__getUniverseInformation(s32 *ret, void *ctx, s32 argc, 
                 RefCounter__release(oldVal);
             *ret = newVal;
         }
-        func_002ED5C0(ps, 2);
-        func_001DC5F8(ph1, 2);
-        func_001DC5F8(h0, 2);
+        hArrayHandle__destroy(ps, 2);
+        mNetworkHandle__destroy(ph1, 2);
+        mNetworkHandle__destroy(h0, 2);
     }
 }
 
@@ -145,12 +145,12 @@ extern "C" void MNetwork__showUniverseInformation(s32 *ret, void *ctx, s32 argc,
     MNetwork__getUniverseInformation(ret, ctx, argc, args);
     if (*ret == 0)
         return;
-    func_002ED618(arr, ret);
+    hArray__initHandleFromCast(arr, ret);
     n = hArray__size(arr[0]);
     for (i = 0; i < n; i++) {
         s32 a, b, c, d, e;
         const char *name1, *name2, *name3;
-        func_002ED618(h, HArray__operator_index(arr, i));
+        hArray__initHandleFromCast(h, HArray__operator_index(arr, i));
         a = vcall_58(*(Obj **)HArray__operator_index(h, 0));
         vcall_18(&ub.t1, *(Obj **)HArray__operator_index(h, 1));
         name1 = c_str(&ub.t1);
@@ -170,9 +170,9 @@ extern "C" void MNetwork__showUniverseInformation(s32 *ret, void *ctx, s32 argc,
             s32 *pd = ub.dlg;
             func_0023B478(pd);
             func_0023CA78(pd[0], buf, D_006959E0);
-            func_0023B1D8(pd, 2);
+            mShellHandle__destroy(pd, 2);
         }
-        func_002ED5C0(h, 2);
+        hArrayHandle__destroy(h, 2);
     }
     adhoc__boxInt(h, 1);
     if (ret != h) {
@@ -186,5 +186,5 @@ extern "C" void MNetwork__showUniverseInformation(s32 *ret, void *ctx, s32 argc,
         *ret = newVal;
     }
     HInt__dtor(h, 2);
-    func_002ED5C0(arr, 2);
+    hArrayHandle__destroy(arr, 2);
 }

@@ -35,21 +35,21 @@ struct VObj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *);
 extern "C" s32 func_001F4BD8(void *, const char *, const char *);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -74,7 +74,7 @@ extern "C" void MNetwork__createGame(void **arg0, void *arg1, s32 arg2, VObj **a
     Str sp0;
     Str h;
     if (arg2 > 0) {
-        func_001DC650(&sp0);
+        mNetwork__initHandleFromCast(&sp0);
         Str *ph = &h;
         vcall18(ph, arg3[0]);
         const char *n1 = c_str(ph);
@@ -97,6 +97,6 @@ extern "C" void MNetwork__createGame(void **arg0, void *arg1, s32 arg2, VObj **a
             *arg0 = p;
         }
         HInt__dtor(ph, 2);
-        func_001DC5F8(&sp0, 2);
+        mNetworkHandle__destroy(&sp0, 2);
     }
 }

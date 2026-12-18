@@ -4,7 +4,7 @@
 void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
-s32 func_005941E8(s32);                             /* extern */
+s32 libio__streambuf__sungetc(s32);                             /* extern */
 
 struct func_00614A18_temp_a0 {
     s32 unk0;
@@ -17,7 +17,7 @@ void **func_00614A18(void **arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0->unk1A == 0) {
-        if (func_005941E8(temp_a0->unk0) == -1) {
+        if (libio__streambuf__sungetc(temp_a0->unk0) == -1) {
             M2C_FIELD(*arg0, u8 *, 0x1A) = 4U;
         }
     }

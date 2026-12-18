@@ -2,7 +2,7 @@
 
 extern "C" void func_001C95B0(void *arg0, s32 arg1);
 extern "C" void mWidget__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 extern "C" void free(s32 arg0);
 
 extern char mPhotoRenderFace__vtable[];
@@ -40,6 +40,6 @@ extern "C" void mPhotoRenderFace__dtor(void *arg0, s32 deleteFlags) {
     }
     mWidget__dtor(arg0, 0);
     if (deleteFlags & 1) {
-        func_00326798(arg0, 0x100, 4, (const char *)D_006923C8);
+        adhoc__deallocateAligned(arg0, 0x100, 4, (const char *)D_006923C8);
     }
 }

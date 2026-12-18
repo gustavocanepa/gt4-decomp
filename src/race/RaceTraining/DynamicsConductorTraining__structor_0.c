@@ -2,9 +2,9 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0033CF48();                                /* extern */
-s32 func_0038BB50(void *, s32);                 /* extern */
-s32 RaceLicenseBGM__structor_0(s32);                         /* extern */
+s32 race__readWordFromGlobal0x620208();                                /* extern */
+s32 race__writeWordAt0xE420(void *, s32);                 /* extern */
+s32 RaceLicenseBGM__construct(s32);                         /* extern */
 s32 RaceLicenseDisplay__structor_0(s32);                         /* extern */
 s32 ResultLicense__structor_0(void *);                      /* extern */
 s32 func_003E1B28(void *, void *);              /* extern */
@@ -40,16 +40,16 @@ void DynamicsConductorTraining__structor_0(void *arg0) {
     temp_s0 = arg0 + 0x137F0;
     ((struct DynamicsConductorTraining__structor_0_arg0 *)arg0)->unk64 = (s32)RaceTraining__vtable;
     temp_s1 = arg0 + 0x23938;
-    RaceLicenseBGM__structor_0(temp_s2);
+    RaceLicenseBGM__construct(temp_s2);
     DynamicsConductorLicense__structor_3(temp_s0);
     temp_s0->unk10140 = (s32)DynamicsConductorTraining__vtable;
     ResultLicense__structor_0(temp_s1);
     RaceLicenseDisplay__structor_0(temp_s4);
     ((struct DynamicsConductorTraining__structor_0_arg0 *)arg0)->unk74 = temp_s2;
     ((struct DynamicsConductorTraining__structor_0_arg0 *)arg0)->unk70 = temp_s0;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         func_003E1B28(temp_s1, arg0 + 0xE350);
     }
-    func_0038BB50(arg0, temp_s4);
+    race__writeWordAt0xE420(arg0, temp_s4);
     ((struct DynamicsConductorTraining__structor_0_arg0 *)arg0)->unkD68 = 3;
 }

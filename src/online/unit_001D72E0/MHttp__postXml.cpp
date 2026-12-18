@@ -22,22 +22,22 @@ static inline void vcall_18_ret(void *ret, char *o) {
     VEntry_18 *e = &((VObj_18 *)o)->vtbl[3];
     e->fn(ret, o + e->delta);
 }
-extern "C" void func_002ED618(void *, void *);
-extern "C" void func_001D6ED8(void *, void *);
+extern "C" void hArray__initHandleFromCast(void *, void *);
+extern "C" void mHttp__initHandleFromCast(void *, void *);
 extern "C" void func_001DA628(void *, s32, void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00208F18(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_001D6E80(void *, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void mDomNodeHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void mHttpHandle__destroy(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -53,10 +53,10 @@ extern "C" void MHttp__postXml(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 newVal;
     s32 oldVal;
     if (arg2 >= 0x2) {
-        func_002ED618(buf0, (char *)arg3 + 0x4);
+        hArray__initHandleFromCast(buf0, (char *)arg3 + 0x4);
         p_s4 = buf2;
         p_s3 = buf1;
-        func_001D6ED8(p_s4, arg1);
+        mHttp__initHandleFromCast(p_s4, arg1);
         v_s0 = *p_s4;
         p_s1 = &s3;
         vcall_18_ret((char *)p_s1, (char *)(*(s32 *)(char *)arg3));
@@ -72,9 +72,9 @@ extern "C" void MHttp__postXml(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
             }
             *arg0 = newVal;
         }
-        func_00208F18(p_s3, 0x2);
+        mDomNodeHandle__destroy(p_s3, 0x2);
         str_release(p_s1);
-        func_001D6E80(p_s4, 0x2);
-        func_002ED5C0(buf0, 0x2);
+        mHttpHandle__destroy(p_s4, 0x2);
+        hArrayHandle__destroy(buf0, 0x2);
     }
 }

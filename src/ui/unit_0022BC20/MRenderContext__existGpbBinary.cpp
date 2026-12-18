@@ -30,20 +30,20 @@ static inline s32 vcall_1D0(char *o, void *arg) {
     return e->fn(o + e->delta, arg);
 }
 
-extern "C" void func_0022ACC8(void *, s32);
-extern "C" void func_0022AD20(void *, void *);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -55,9 +55,9 @@ extern "C" void MRenderContext__existGpbBinary(s32 *arg0, void *arg1, s32 arg2, 
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0022AD20(buf0, arg1);
+        mRenderContext__initHandleFromCast(buf0, arg1);
         s0 = *(char **)((char *)buf0[0] + 0x10);
-        func_0022ACC8(buf0, 2);
+        mRenderContextHandle__destroy(buf0, 2);
         p_s1 = &s1;
         vcall_18_ret((char *)p_s1, (char *)(*(s32 *)(char *)arg3));
         {

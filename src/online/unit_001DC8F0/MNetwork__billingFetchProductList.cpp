@@ -22,13 +22,13 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_001DC650(void *);
+extern "C" void mNetwork__initHandleFromCast(void *);
 extern "C" s32 func_001F87D0(s32, s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 
 struct MNetwork__billingFetchProductList_arg3 {
     char pad0[0x4];
@@ -45,7 +45,7 @@ extern "C" void MNetwork__billingFetchProductList(s32 *arg0, void *arg1, s32 arg
     s32 oldVal;
     if (arg2 >= 0x2) {
         p_s4 = buf1;
-        func_001DC650(p_s4);
+        mNetwork__initHandleFromCast(p_s4);
         v_s1 = *p_s4;
         v_s0 = vcall_58((char *)(*(s32 *)(char *)arg3));
         adhoc__boxInt(buf0, func_001F87D0(v_s1, v_s0, vcall_58((char *)(((struct MNetwork__billingFetchProductList_arg3 *)arg3)->unk4))) != 0);
@@ -61,6 +61,6 @@ extern "C" void MNetwork__billingFetchProductList(s32 *arg0, void *arg1, s32 arg
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_001DC5F8(p_s4, 0x2);
+        mNetworkHandle__destroy(p_s4, 0x2);
     }
 }

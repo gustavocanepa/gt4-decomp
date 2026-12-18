@@ -8,23 +8,23 @@ struct Entry { short delta,index; int (*fn)(void *); };
 struct Obj { int x; Entry *vt; };
 struct Block { long data[152]; };
 extern Rep D_00659FA8;
-extern "C" void func_00174148(void *,void *) throw();
-extern "C" void func_001740F0(void *,int) throw();
-extern "C" void *func_001792D8(void *,void *);
-extern "C" void func_00179280(void *,int);
+extern "C" void mMemoryCardFile__initHandleFromCast(void *,void *) throw();
+extern "C" void mMemoryCardFileHandle__destroy(void *,int) throw();
+extern "C" void *mMemoryCardManager__initHandleFromCast(void *,void *);
+extern "C" void mMemoryCardManagerHandle__destroy(void *,int);
 extern "C" const char *GT4MC__getFileResultString(int);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(void *,u32,u32,const char *,u32);
-extern "C" void func_00314B20(void *,void *);
+extern "C" void hString__allocateHandle(void *,void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
-extern "C" void func_00312318(void *,int);
-extern "C" Type *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" void hStringHandle__destroy(void *,int);
+extern "C" Type *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 static inline void release(Str *s) {
  Rep *q=(Rep *)(s->p-16);
- if (--q->ref==0) { int size=q->cap+16; func_00326798(q,size,4,func_005C11A8()->name); }
+ if (--q->ref==0) { int size=q->cap+16; adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name); }
 }
 
 struct CallEntry {short delta,index; int (*fn)(void *,void *,const char *,void *,void *);};
@@ -37,8 +37,8 @@ static inline void assign(void **out,void **src) {
  if(out!=src) {void *v=src[0];if(v)RefCounter__retain(v);void *old=*out;if(old)RefCounter__release(old);*out=v;}
 }
 
-extern "C" void *func_00312370(void *,void *);
-extern "C" Str *func_00314920(void *);
+extern "C" void *hString__initHandleFromCast(void *,void *);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *);
 extern char D_00690D10[],D_00690D20[];
 static inline const char *cstr(Str *s) {
  char *p=s->p; int len=*(int *)(p-16);
@@ -49,11 +49,11 @@ static inline const char *cstr(Str *s) {
 extern "C" void MMemoryCardFile__saveNew(void **out,void *arg1,int argc,void **args) {
  struct Stack {void *h[4];void *file[4];void *val[4];Callback cb;void *ret[4];Str str;Str err;} sp;
  if(argc>=2) {
- func_00174148(sp.h,arg1);
+ mMemoryCardFile__initHandleFromCast(sp.h,arg1);
  void **pf=sp.file;
- func_001792D8(pf,args);
+ mMemoryCardManager__initHandleFromCast(pf,args);
  void **pv=sp.val;
- func_00312370(pv,args+1);
+ hString__initHandleFromCast(pv,args+1);
  void (*fp)(int *)=func_001742F0;
  char *data=(char *)*pf+0x10;
  Callback *pc=&sp.cb;
@@ -65,7 +65,7 @@ extern "C" void MMemoryCardFile__saveNew(void **out,void *arg1,int argc,void **a
  CallEntry *e=t->vt+4;
  void *first=f->a;
  void *self=(char *)t+e->delta;
- const char *name=cstr(func_00314920(*pv));
+ const char *name=cstr(adhoc__add0x10ToInput_00314920(*pv));
  int result=e->fn(self,first,name,((File *)*pf)->b,pc);
  Str *s=&sp.str;
  const char *text=GT4MC__getFileResultString(result);
@@ -74,14 +74,14 @@ extern "C" void MMemoryCardFile__saveNew(void **out,void *arg1,int argc,void **a
  s->p=d;
  func_005C2630(s,0,-1,text,func_0057F260(text));
  void **pr=sp.ret;
- func_00314B20(pr,s);
+ hString__allocateHandle(pr,s);
  assign(out,pr);
- func_00312318(pr,2);
+ hStringHandle__destroy(pr,2);
  release(s);
  pc->vt=D_0065CE00;
- func_00312318(pv,2);
- func_00179280(pf,2);
- func_001740F0(sp.h,2);
+ hStringHandle__destroy(pv,2);
+ mMemoryCardManagerHandle__destroy(pf,2);
+ mMemoryCardFileHandle__destroy(sp.h,2);
  return;
  }
  const char *text=D_00690D20;
@@ -90,8 +90,8 @@ extern "C" void MMemoryCardFile__saveNew(void **out,void *arg1,int argc,void **a
  if(r->sel)d=func_005C2560(r);else{d=(char *)(r+1);r->ref++;}
  s->p=d;
  func_005C2630(s,0,-1,text,func_0057F260(text));
- func_00314B20(sp.h,s);
+ hString__allocateHandle(sp.h,s);
  assign(out,sp.h);
- func_00312318(sp.h,2);
+ hStringHandle__destroy(sp.h,2);
  release(s);
 }

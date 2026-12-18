@@ -63,7 +63,7 @@ extern "C" Car* func_0034C190(Owner*,int);
 extern "C" float DynamicsConductor__GetCourseLength(Owner*);
 extern "C" int DynamicsConductor__IsExistStartV(Owner*);
 extern "C" int func_0034C470(Owner*);
-extern "C" float func_00359AD8(Owner*,int);
+extern "C" float race__forwardWordAt0x0_00359AD8(Owner*,int);
 extern "C" int func_00359AF0(Car*);
 extern "C" void Automobile__isDataLoggerActive(Car*,int,float,int,float,float);
 extern "C" void func_00359C10(Car*,int,int,int);
@@ -94,7 +94,7 @@ extern "C" int func_00358608(Owner* self,int index,float pos) {
      d->gate++;
     }
     if(func_00359AF0(car) && self->config->log0) {
-     float gate=func_00359AD8(self,d->logger);
+     float gate=race__forwardWordAt0x0_00359AD8(self,d->logger);
      if(pos<gate && gate<=old) {
       float ratio=(gate-pos)/distance;
       int subStep=(int)(ratio*50.0f);

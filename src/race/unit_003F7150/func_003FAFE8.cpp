@@ -1,12 +1,12 @@
 typedef unsigned char u8;typedef unsigned u32;
 struct Self;struct Input;
-extern u32 func_00427448(Input*);
+extern u32 race__readWordAt0xD8(Input*);
 extern u32 func_00427450(Input*);
 #define word(s,n) (*(u32*)((u8*)(s)+(n)))
 #define flt(s,n) (*(float*)((u8*)(s)+(n)))
 extern "C" void func_003FAFE8(Self*s){
  Input*input=*(Input**)((u8*)s+8);
- u32 pressed=func_00427448(input),held=func_00427450(input);
+ u32 pressed=race__readWordAt0xD8(input),held=func_00427450(input);
  word(s,16)=pressed;word(s,12)=held;
  if(held&0x400)word(s,40)=(word(s,40)&0xFFFFFF00)|1;
  if(held&0x800)word(s,40)=(word(s,40)&0xFF00FFFF)|0x10000;

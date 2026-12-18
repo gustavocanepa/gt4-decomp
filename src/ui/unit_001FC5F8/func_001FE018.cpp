@@ -7,7 +7,7 @@ struct S {
 };
 extern "C" void func_001FDE68(S *, s32) throw();
 extern "C" s32 pglGetField(void);
-extern "C" s32 func_0054EDA0(void *);
+extern "C" s32 libstream__isZeroAt0x404(void *);
 extern "C" s32 func_0054EF30(void *);
 extern "C" s32 func_0054EF70(void *);
 extern "C" void func_0054EFB0(void *);
@@ -38,7 +38,7 @@ extern "C" void func_001FE018(S *self) {
                         func_0054F5E0((long long)m1, (long long)m2);
                     }
                 }
-            } else if (func_0054EDA0(self->fB4) != 0 && self->fA4 > 0) {
+            } else if (libstream__isZeroAt0x404(self->fB4) != 0 && self->fA4 > 0) {
                 func_0054F5E0(0, -1ULL >> 1);
             }
         } else {

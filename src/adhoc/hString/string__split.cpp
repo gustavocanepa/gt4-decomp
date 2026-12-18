@@ -2,8 +2,8 @@
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -13,7 +13,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -75,12 +75,12 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_002ED5C0(void *arg0, int arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, int arg1);
 extern "C" void *func_002EEEB0(void *ret, void *self, s32 x);
-extern "C" void func_002EFBF0(void *arg0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_00312318(void *arg0, int arg1) throw();
-extern "C" void func_00312370(void *arg0) throw();
+extern "C" void hArray__allocateHandle_002EFBF0(void *arg0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void hString__initHandleFromCast(void *arg0) throw();
 extern "C" void func_00314B88(void *a, void *b, void *c);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
@@ -106,7 +106,7 @@ extern "C" void string__split(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
         H &h = *(H *)&w;
         Val v;
         Str s;
-        func_00312370(&h);
+        hString__initHandleFromCast(&h);
         void *o = *arg3;
         Str *ps = &s;
         void *hp = h.p;
@@ -125,19 +125,19 @@ extern "C" void string__split(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
             }
             *arg0 = newVal;
         }
-        func_002ED5C0(pv, 2);
+        hArrayHandle__destroy(pv, 2);
         {
             Rep *q = ((Rep *)ps->p) - 1;
             q->release();
         }
-        func_00312318(&h, 2);
+        hStringHandle__destroy(&h, 2);
         return;
     }
-    func_002EFBF0(&w);
+    hArray__allocateHandle_002EFBF0(&w);
     {
         Val t;
         func_002EEEB0(&t, (void *)w.p, arg1);
-        func_00309378(&t, 2);
+        RefHandle__destroy_00309378(&t, 2);
     }
     if (arg0 != &w.p) {
         newVal = w.p;
@@ -150,5 +150,5 @@ extern "C" void string__split(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(&w, 2);
+    hArrayHandle__destroy(&w, 2);
 }

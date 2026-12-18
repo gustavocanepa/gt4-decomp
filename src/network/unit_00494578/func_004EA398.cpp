@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* pdistd-http: close a connection: clear the header map, the buffer and the request string (second basic_string<char>
  * instantiation: replace strobe__Any__setMember) and the header map (an SGI _Rb_tree: clear() with
- * _M_erase func_0060D830 inline), then reopen. */
+ * _M_erase stl__Rb_tree__M_erase_0060D830 inline), then reopen. */
 typedef unsigned int u32;
 
 extern "C" u32 func_0057F260(const char *s);
@@ -25,7 +25,7 @@ struct Node {
 };
 
 struct Tree;
-extern "C" void func_0060D830(Tree *t, Node *x);
+extern "C" void stl__Rb_tree__M_erase_0060D830(Tree *t, Node *x);
 
 struct Tree {
     int alloc;
@@ -36,7 +36,7 @@ struct Tree {
     Node *&rightmost() { return header->right; }
     void clear() {
         if (node_count != 0) {
-            func_0060D830(this, root());
+            stl__Rb_tree__M_erase_0060D830(this, root());
             leftmost() = header;
             root() = 0;
             rightmost() = header;

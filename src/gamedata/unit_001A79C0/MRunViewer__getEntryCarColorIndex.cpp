@@ -8,11 +8,11 @@ struct S {
     char pad[0x10];
 };
 
-extern "C" void func_001A7728(void *arg0, int arg1);
-extern "C" void func_001A7780(void *arg0, void *arg1);
+extern "C" void mRunViewerHandle__destroy(void *arg0, int arg1);
+extern "C" void mRunViewer__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" int func_002FE250(S *arg0);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int adhoc__readWordAt0x10_002FE250(S *arg0);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
@@ -28,11 +28,11 @@ extern "C" void MRunViewer__getEntryCarColorIndex(s32 *arg0, void *arg1, s32 arg
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_001A7780(buf0, arg1);
+        mRunViewer__initHandleFromCast(buf0, arg1);
         p_s3 = buf1;
-        func_002FC8C8(p_s3, arg3);
+        hInt__initHandleFromCast(p_s3, arg3);
         base = *(s32 *)((char *)buf0[0] + 0x10);
-        idx = func_002FE250((S *)p_s3[0]);
+        idx = adhoc__readWordAt0x10_002FE250((S *)p_s3[0]);
         p_s1 = buf2;
         adhoc__boxInt(p_s1, *(void **)((char *)(idx * 0x44 + base) + 0x40));
         if (arg0 != p_s1) {
@@ -48,6 +48,6 @@ extern "C" void MRunViewer__getEntryCarColorIndex(s32 *arg0, void *arg1, s32 arg
         }
         HInt__dtor(p_s1, 0x2);
         HInt__dtor(p_s3, 0x2);
-        func_001A7728(buf0, 0x2);
+        mRunViewerHandle__destroy(buf0, 0x2);
     }
 }

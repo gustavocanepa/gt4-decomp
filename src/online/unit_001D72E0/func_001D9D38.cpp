@@ -4,14 +4,14 @@ struct VObj { char pad0[4]; char *vtbl; };
 struct VEntryCall { short delta; short index; void (*fn)(void *, s32 *, s32, void *); };
 struct Obj { char pad0[0xFC]; VObj *handler; s32 f100; };
 
-extern "C" void func_0030BB18(void *h);
-extern "C" void func_00309378(void *h, int flags);
+extern "C" void RefHandle__initEmpty_0030BB18(void *h);
+extern "C" void RefHandle__destroy_00309378(void *h, int flags);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
@@ -60,15 +60,15 @@ extern "C" s32 func_001D9D38(Obj *self, Value *arg1) {
             dst->p = newVal;
         }
 
-        func_0030BB18(ret);
+        RefHandle__initEmpty_0030BB18(ret);
         vcall20(*ph, ret, 2, args);
-        func_00309378(ret, 2);
+        RefHandle__destroy_00309378(ret, 2);
 
         {
             Value *q = args + 2;
             while (args != q) {
                 --q;
-                func_00309378(q, 2);
+                RefHandle__destroy_00309378(q, 2);
             }
         }
     }

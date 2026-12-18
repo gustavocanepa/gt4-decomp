@@ -41,17 +41,17 @@ struct VObj {
 extern Rep D_00659FA8;
 extern char D_006915D0[];
 
-extern "C" void func_0017FAD0(void *, int);
-extern "C" void *func_0017FB28(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mOptionHandle__destroy(void *, int);
+extern "C" void *mOption__initHandleFromCast(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" const char *func_00435E08(void *);
 extern "C" void func_00435E20(void *, const char *);
 extern "C" s32 func_0057F260(const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -59,7 +59,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -80,19 +80,19 @@ extern "C" void MOption__get_game_zone(void **out, void *object, s32 argCount, V
     if (argCount > 0) {
         Str t;
         HObj *hp;
-        func_0017FB28(&optionHandle, object);
+        mOption__initHandleFromCast(&optionHandle, object);
         hp = optionHandle.p;
         vcall18(&t, args[0]);
         const char *n = c_str(&t);
         func_00435E20(hp->f10 + 0x11C8, n);
         str_release(&t);
-        func_0017FAD0(&optionHandle, 2);
+        mOptionHandle__destroy(&optionHandle, 2);
         return;
     }
     {
         Str result;
         Str s;
-        func_0017FB28(&optionHandle, object);
+        mOption__initHandleFromCast(&optionHandle, object);
         Str *ps = &s;
         const char *src = func_00435E08(optionHandle.p->f10 + 0x11C8);
         Rep *r = &D_00659FA8;
@@ -106,7 +106,7 @@ extern "C" void MOption__get_game_zone(void **out, void *object, s32 argCount, V
         ps->p = d;
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
         Str *pr = &result;
-        func_00314B20(pr, ps);
+        hString__allocateHandle(pr, ps);
         if ((void *)out != (void *)pr) {
             void *p = pr->p;
             if (p != 0) {
@@ -117,8 +117,8 @@ extern "C" void MOption__get_game_zone(void **out, void *object, s32 argCount, V
             }
             *out = p;
         }
-        func_00312318(pr, 2);
+        hStringHandle__destroy(pr, 2);
         str_release(ps);
-        func_0017FAD0(&optionHandle, 2);
+        mOptionHandle__destroy(&optionHandle, 2);
     }
 }

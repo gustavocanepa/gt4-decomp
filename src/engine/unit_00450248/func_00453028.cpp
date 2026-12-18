@@ -10,7 +10,7 @@ extern "C" s32 *func_00451078(void *, int) throw();
 extern "C" void func_004519A8(void *) throw();
 extern "C" void func_004519D8(void *) throw();
 extern "C" void func_00453A28(void *, s32, void *, void *, void *);
-extern "C" void func_00453A48(void *);
+extern "C" void engine__clearWordPairAt0x10And0xC(void *);
 extern "C" void func_00455598(int, int, s32 *);
 extern "C" void ModelSet2__registerExternalTexSet(s32, s32);
 extern "C" void func_0049B448(s32);
@@ -71,7 +71,7 @@ extern "C" void func_00453028(char *arg0, s32 arg1)
         func_004AB040(0xE);
         func_0049B448(0);
         func_004519D8(arg0);
-        func_00453A48(s3);
+        engine__clearWordPairAt0x10And0xC(s3);
         func_004A5400();
         func_00107B00(sp40, 2);
         func_00105280(sp0, 2);

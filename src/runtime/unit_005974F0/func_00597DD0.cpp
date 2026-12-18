@@ -22,7 +22,7 @@
 typedef unsigned int __ULong;
 // Native allocator writes separate halfwords C/E; copy helper forwards E.
 struct _Bigint{unsigned opaque0;int _k,_maxwds;unsigned short opaqueC,opaqueE;int _wds;__ULong _x[0];};
-extern "C" _Bigint*func_005979F0(_Bigint*,int);
+extern "C" _Bigint*libio__Brealloc(_Bigint*,int);
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)b, ((unsigned short *)a)[0] = (unsigned short)c, a++)
 extern "C" _Bigint*func_00597DD0(_Bigint*ptr,_Bigint*a,_Bigint*b){
   _Bigint *c;
@@ -45,7 +45,7 @@ extern "C" _Bigint*func_00597DD0(_Bigint*ptr,_Bigint*a,_Bigint*b){
   wc = wa + wb;
   if (wc > a->_maxwds)
     k++;
-  c = func_005979F0(ptr,k);
+  c = libio__Brealloc(ptr,k);
   for (x = c->_x, xa = x + wc; x < xa; x++)
     *x = 0;
   xa = a->_x;

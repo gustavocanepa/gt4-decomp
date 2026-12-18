@@ -2,7 +2,7 @@
 
 struct Obj;
 
-extern "C" s32 func_0038D0C0(Obj *arg0);
+extern "C" s32 race__readWordAt0x50Via0x8OrZero(Obj *arg0);
 
 struct Ret {
     char pad[0x14];
@@ -10,5 +10,5 @@ struct Ret {
 };
 
 extern "C" f32 NormalCarGeometry__GetSteeringWheelNormal_Z(Obj *arg0) {
-    return ((Ret *)func_0038D0C0(arg0))->unk14;
+    return ((Ret *)race__readWordAt0x50Via0x8OrZero(arg0))->unk14;
 }

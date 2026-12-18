@@ -17,7 +17,7 @@ s32 func_00325948(s32 arg0, s32 *arg1, u32 arg2, s32 *arg3) {
     void *temp_a0;
 
     var_s4 = 0;
-    func_00576788(arg0);
+    acquireLock(arg0);
     temp_s0 = *arg3;
     temp_a0 = arg0 + ((((arg2 >> 3) ^ temp_s0) & 0x7FF) * 0xC);
     if ((((struct func_00325948_temp_a0 *)temp_a0)->unk30 == arg2) && (((struct func_00325948_temp_a0 *)temp_a0)->unk34 == temp_s0)) {
@@ -34,6 +34,6 @@ s32 func_00325948(s32 arg0, s32 *arg1, u32 arg2, s32 *arg3) {
         }
         var_s4 = 1;
     }
-    func_005767C0(arg0);
+    releaseLock(arg0);
     return var_s4;
 }

@@ -15,12 +15,12 @@ struct Obj {
     char unkD4[8];
 };
 extern "C" void func_00158A88(void *arg0) throw();
-extern "C" void *func_00441248(void *arg0);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *arg0);
 extern "C" s32 func_00445808(void *arg0);
 extern "C" s8 SPEC_DATABASE__CarEquipments__getVariationOrder(void *arg0);
 extern "C" s32 func_00445B28(void *self, s32 key, s32 *out);
 extern "C" void func_005A48D8(void *dst, int v, int n);
-extern "C" void *func_00147D80(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
 
 extern "C" void func_00158B78(Obj *self, void *arg1, s32 idx) {
     s32 col[4];
@@ -29,11 +29,11 @@ extern "C" void func_00158B78(Obj *self, void *arg1, s32 idx) {
     int i;
     void *h;
     func_005A48D8(self->unkD4, 0, 8);
-    h = func_00147D80(arg1);
-    if (idx < 0) idx = SPEC_DATABASE__CarEquipments__getVariationOrder(func_00441248(h));
-    m = func_00445808(func_00441248(h));
+    h = gamedata__readWordAt0x14_00147D80(arg1);
+    if (idx < 0) idx = SPEC_DATABASE__CarEquipments__getVariationOrder(race__passWordAt0x490AsSecondArg_00441248(h));
+    m = func_00445808(race__passWordAt0x490AsSecondArg_00441248(h));
     if (idx >= m) idx = m - 1;
-    if (func_00445B28(func_00441248(h), idx, col) != 0) {
+    if (func_00445B28(race__passWordAt0x490AsSecondArg_00441248(h), idx, col) != 0) {
         n = 0;
         for (i = 0; i < 4; i++) {
             if (col[i] & 0x01000000) n++;

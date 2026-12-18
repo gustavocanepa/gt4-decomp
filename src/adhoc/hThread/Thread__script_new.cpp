@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00319268(void *buf);
+extern "C" void hThread__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00318538(void *handle, s32 flags);
+extern "C" void hThreadHandle__destroy(void *handle, s32 flags);
 
 extern "C" void Thread__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_00319268(temporaryHandle);
+    hThread__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void Thread__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00318538(temporaryHandle, 2);
+    hThreadHandle__destroy(temporaryHandle, 2);
 }

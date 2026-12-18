@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_0030BB18(void *h);
-extern "C" void func_00309378(void *h, s32 flags);
+extern "C" void RefHandle__initEmpty_0030BB18(void *h);
+extern "C" void RefHandle__destroy_00309378(void *h, s32 flags);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -12,7 +12,7 @@ struct VEntryB { s16 delta; s16 index; s32 (*fn)(void *); };
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
@@ -65,16 +65,16 @@ extern "C" s32 FunctionCompare__less(ObjH *self, Value *arg1, Value *arg2) {
         }
 
         pr = ret;
-        func_0030BB18(pr);
+        RefHandle__initEmpty_0030BB18(pr);
         vcall20(self->handler, pr, 2, args);
         r = vcall58((char *)pr[0]) != 0;
-        func_00309378(pr, 2);
+        RefHandle__destroy_00309378(pr, 2);
 
         {
             Value *q = args + 2;
             while (args != q) {
                 --q;
-                func_00309378(q, 2);
+                RefHandle__destroy_00309378(q, 2);
             }
         }
     }

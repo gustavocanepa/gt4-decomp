@@ -1,11 +1,11 @@
-extern "C" void *func_00326750(int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(int size, int align, const char *name);
 extern "C" void mTransform__structor_0(void *obj);
-extern "C" void func_00309348(void *arg0, void *arg1);
+extern "C" void RefHandle__initRetained_00309348(void *arg0, void *arg1);
 
 extern "C" void func_0024BDB8(void *arg0) {
     void *s1 = arg0;
-    void *s0 = func_00326750(0x34, 4, "RefCounter");
+    void *s0 = adhoc__allocateAligned(0x34, 4, "RefCounter");
     mTransform__structor_0(s0);
     void *local = s0;
-    func_00309348(s1, &local);
+    RefHandle__initRetained_00309348(s1, &local);
 }

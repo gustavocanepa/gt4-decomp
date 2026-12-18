@@ -1,8 +1,8 @@
-extern "C" void func_0015D898(void *);
-extern "C" void func_0015D840(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mDemonstration__initHandleFromCast(void *);
+extern "C" void mDemonstrationHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x58];
@@ -29,10 +29,10 @@ extern "C" void MDemonstration__set_skip_time(void *arg0, void *arg1, void *arg2
 {
     A a;
     B b;
-    func_0015D898(&a);
+    mDemonstration__initHandleFromCast(&a);
     Target *t = a.p->target;
-    func_002FC8C8(&b, name);
-    t->value = func_002FE250(get(&b));
+    hInt__initHandleFromCast(&b, name);
+    t->value = adhoc__readWordAt0x10_002FE250(get(&b));
     HInt__dtor(&b, 2);
-    func_0015D840(&a, 2);
+    mDemonstrationHandle__destroy(&a, 2);
 }

@@ -77,13 +77,13 @@ extern char D_00618FA8[];
 extern char D_006974A0[];
 extern char D_00618FC0[];
 extern char D_00697518[];
-extern "C" void func_00209060(void);
-extern "C" void func_00209088(void);
-extern "C" void func_002090B0(void);
-extern "C" void func_0020A628(void);
-extern "C" void func_0020A650(void);
-extern "C" void func_0020A678(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mDomNode__createScriptClass(void);
+extern "C" void mDomNode__registerScriptClass(void);
+extern "C" void mDomNode__clearScriptClass(void);
+extern "C" void mDomNodeList__createScriptClass(void);
+extern "C" void mDomNodeList__registerScriptClass(void);
+extern "C" void mDomNodeList__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_0020AB78__dispatch(s32 initialize, s32 priority)
 {
@@ -159,6 +159,6 @@ extern "C" void adhocStatics_0020AB78__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0020AB78, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0020AB78, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0020AB78, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618FA8, D_006974A0, 0x34, func_00209060, func_00209088, func_002090B0);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618FC0, D_00697518, 0x20, func_0020A628, func_0020A650, func_0020A678);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618FA8, D_006974A0, 0x34, mDomNode__createScriptClass, mDomNode__registerScriptClass, mDomNode__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618FC0, D_00697518, 0x20, mDomNodeList__createScriptClass, mDomNodeList__registerScriptClass, mDomNodeList__clearScriptClass);
 }

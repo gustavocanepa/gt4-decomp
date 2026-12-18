@@ -23,10 +23,10 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" int func_00147D80(S *arg0);
-extern "C" void func_0043EA30(s32 a, s32 b);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int gamedata__readWordAt0x14_00147D80(S *arg0);
+extern "C" void race__writeByteAt0x15EByIndexAt0x490(s32 a, s32 b);
 
 static inline s32 vcall(VObj *o) {
     VEntry *e = &o->vtbl[11];
@@ -38,11 +38,11 @@ extern "C" void MCarGarage__setTCSCSetting(void *arg0, void *arg1, s32 arg2, Pai
     s32 a;
     s32 b;
 
-    func_0013BDC0(&h, arg1);
-    a = func_00147D80(h.p);
-    func_0013BD68(&h, 2);
+    mCarGarage__initHandleFromCast(&h, arg1);
+    a = gamedata__readWordAt0x14_00147D80(h.p);
+    mCarGarageHandle__destroy(&h, 2);
     b = vcall(arg3->b);
     if (vcall(arg3->a) == 0) {
-        func_0043EA30(a, b);
+        race__writeByteAt0x15EByIndexAt0x490(a, b);
     }
 }

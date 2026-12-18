@@ -1,4 +1,4 @@
-extern "C" void *func_0043A3F8(void *self);
+extern "C" void *race__storeAddress0x687E10At0x0(void *self);
 extern "C" void func_0043A1A0(void *self);
 extern "C" void func_00430750(void *self);
 extern "C" void func_0043ACC0(void *self);
@@ -8,7 +8,7 @@ extern "C" void func_00434590(void *self);
 extern "C" char D_00687E50[];
 
 extern "C" void func_0043A528(void *arg0) {
-    func_0043A3F8(arg0);
+    race__storeAddress0x687E10At0x0(arg0);
     *(void **)arg0 = D_00687E50;
     func_0043A1A0((char *)arg0 + 4);
     char *p = (char *)arg0 + 0xD8;

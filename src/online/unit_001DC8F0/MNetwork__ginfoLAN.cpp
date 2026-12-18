@@ -16,15 +16,15 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001DC650(void *);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
-extern "C" s32 func_001F6820(s32, s32);
+extern "C" void mNetwork__initHandleFromCast(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
+extern "C" s32 online__return1_001F6820(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 
 extern "C" void MNetwork__ginfoLAN(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -36,10 +36,10 @@ extern "C" void MNetwork__ginfoLAN(s32 *arg0, void *arg1, s32 arg2, char **arg3)
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_001DC650(buf0);
+        mNetwork__initHandleFromCast(buf0);
         p_s3 = buf1;
-        func_002FC8C8(p_s3, arg3);
-        t1 = func_001F6820(buf0[0], func_002FE250(*p_s3));
+        hInt__initHandleFromCast(p_s3, arg3);
+        t1 = online__return1_001F6820(buf0[0], adhoc__readWordAt0x10_002FE250(*p_s3));
         p_s1 = buf2;
         adhoc__boxInt(p_s1, t1 != 0);
         if (arg0 != p_s1) {
@@ -55,6 +55,6 @@ extern "C" void MNetwork__ginfoLAN(s32 *arg0, void *arg1, s32 arg2, char **arg3)
         }
         HInt__dtor(p_s1, 0x2);
         HInt__dtor(p_s3, 0x2);
-        func_001DC5F8(buf0, 0x2);
+        mNetworkHandle__destroy(buf0, 0x2);
     }
 }

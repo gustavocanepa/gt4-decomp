@@ -12,9 +12,9 @@ struct Buf {
 struct Stream { struct Buf *buf; };
 
 #define CTYPE_TABLE ((unsigned char *)0x6D0E79)
-extern void func_00593020(int tie);
-extern int func_00593150(struct Stream *);
-extern int func_005941C8(int, char);
+extern void libio__ostream__flush(int tie);
+extern int libio__istream__skip_ws(struct Stream *);
+extern int libio__streambuf__sputbackc(int, char);
 extern int _IO_getc(int);
 
 static inline int set_width(struct Buf *b, int nw) {
@@ -31,15 +31,15 @@ struct Stream *func_00591918(struct Stream *is, char *ptr) {
         is->buf->state |= 2;
         ok = 0;
     } else {
-        if (is->buf->tie) func_00593020(is->buf->tie);
-        ok = ((int)(is->buf->flags & 1) == 0) ? 1 : func_00593150(is);
+        if (is->buf->tie) libio__ostream__flush(is->buf->tie);
+        ok = ((int)(is->buf->flags & 1) == 0) ? 1 : libio__istream__skip_ws(is);
     }
     if (ok) {
         int fd = is->buf->fd;
         int ch;
         while ((ch = _IO_getc(fd)) != -1) {
             if ((CTYPE_TABLE[ch] & 8) || w == 1) {
-                func_005941C8(fd, ch);
+                libio__streambuf__sputbackc(fd, ch);
                 goto done;
             }
             *p++ = ch;

@@ -19,8 +19,8 @@ extern "C" void func_00408268(LC *, int, const char *) throw();
 extern "C" void LicenseConcourse__Camera__init(void *, int, const char *) throw();
 extern "C" void func_00408DB8(LC *, int, int, int) throw();
 extern "C" void func_00408EE0(LC *, int) throw();
-extern "C" float func_00409878();
-extern "C" float func_00409888();
+extern "C" float race__returnFloatBits0x40000000();
+extern "C" float race__returnFloatBits0x3F800000();
 
 extern "C" void LicenseConcourse__update_mode(LC *self, int a1, int a2, float dt) {
     int st = self->f24;
@@ -35,7 +35,7 @@ extern "C" void LicenseConcourse__update_mode(LC *self, int a1, int a2, float dt
         break;
     case 1:
         self->f20 = self->f20 + dt;
-        if (func_00409878() <= self->f20) {
+        if (race__returnFloatBits0x40000000() <= self->f20) {
             self->f20 = 0.0f;
             self->f24 = 2;
             func_00408DB8(self, 0, a2, func_0034C190(a1, 0));
@@ -68,7 +68,7 @@ extern "C" void LicenseConcourse__update_mode(LC *self, int a1, int a2, float dt
         break;
     case 2:
         self->f20 = self->f20 + dt;
-        if (func_00409888() <= self->f20) {
+        if (race__returnFloatBits0x3F800000() <= self->f20) {
             self->f20 = 0.0f;
             self->f24 = 3;
         }

@@ -1,8 +1,8 @@
-extern "C" void func_00221B28(void *);
-extern "C" void func_00221AD0(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mNetConf__initHandleFromCast(void *);
+extern "C" void mNetConfHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct VEntry { short delta; short index; void (*fn)(void *, int); };
 struct VObj { char pad0[4]; char *vtbl; };
@@ -21,14 +21,14 @@ extern "C" void MNetConf__set_use_auth(void *arg0, void *arg1, int count, void *
     if (count > 0) {
         A a;
         B b;
-        func_00221B28(&a);
-        func_002FC8C8(&b, name);
+        mNetConf__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
         VObj *o = a.p;
         VEntry *e = (VEntry *)(o->vtbl + 0x1D8);
         char *self = (char *)o + e->delta;
-        int arg = func_002FE250(get(&b)) != 0;
+        int arg = adhoc__readWordAt0x10_002FE250(get(&b)) != 0;
         e->fn(self, arg);
         HInt__dtor(&b, 2);
-        func_00221AD0(&a, 2);
+        mNetConfHandle__destroy(&a, 2);
     }
 }

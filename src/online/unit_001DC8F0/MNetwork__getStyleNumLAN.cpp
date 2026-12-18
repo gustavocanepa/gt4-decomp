@@ -16,16 +16,16 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001DC650(void *);
-extern "C" void func_00312370(void *, void *);
+extern "C" void mNetwork__initHandleFromCast(void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" s32 func_00314AD8(s32);
 extern "C" s32 func_001F6D60(s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 
 extern "C" void MNetwork__getStyleNumLAN(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -39,10 +39,10 @@ extern "C" void MNetwork__getStyleNumLAN(s32 *arg0, void *arg1, s32 arg2, char *
     s32 oldVal;
     if (arg2 > 0) {
         p_s4 = buf1;
-        func_001DC650(p_s4);
+        mNetwork__initHandleFromCast(p_s4);
         v_s0 = *p_s4;
         p_s3 = buf3;
-        func_00312370(p_s3, arg3);
+        hString__initHandleFromCast(p_s3, arg3);
         adhoc__boxInt(buf0, func_001F6D60(v_s0, func_00314AD8(*p_s3)));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -56,7 +56,7 @@ extern "C" void MNetwork__getStyleNumLAN(s32 *arg0, void *arg1, s32 arg2, char *
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_00312318(p_s3, 0x2);
-        func_001DC5F8(p_s4, 0x2);
+        hStringHandle__destroy(p_s3, 0x2);
+        mNetworkHandle__destroy(p_s4, 0x2);
     }
 }

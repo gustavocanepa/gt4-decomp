@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002ED618(void *);
+extern "C" void hArray__initHandleFromCast(void *);
 extern "C" void func_002EECD8(void *, s32, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 
 extern "C" void adhoc__unshift(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void adhoc__unshift(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 newVal;
     s32 oldVal;
     if (arg2 == 0x1) {
-        func_002ED618(buf0);
+        hArray__initHandleFromCast(buf0);
         p_s2 = buf1;
         func_002EECD8(p_s2, buf0[0], arg3);
         if (arg0 != p_s2) {
@@ -44,7 +44,7 @@ extern "C" void adhoc__unshift(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
             }
             *arg0 = newVal;
         }
-        func_00309378(p_s2, 0x2);
-        func_002ED5C0(buf0, 0x2);
+        RefHandle__destroy_00309378(p_s2, 0x2);
+        hArrayHandle__destroy(buf0, 0x2);
     }
 }

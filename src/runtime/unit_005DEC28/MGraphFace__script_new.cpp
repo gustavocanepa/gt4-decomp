@@ -3,7 +3,7 @@
 extern "C" void func_0029EAB8(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0029E7F0(void *handle, s32 flags);
+extern "C" void mGraphFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MGraphFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MGraphFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0029E7F0(temporaryHandle, 2);
+    mGraphFaceHandle__destroy(temporaryHandle, 2);
 }

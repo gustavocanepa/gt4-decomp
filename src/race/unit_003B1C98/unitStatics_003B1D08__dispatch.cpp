@@ -5,7 +5,7 @@ struct S {
     s32 unk4;
 };
 
-extern "C" void func_004574A0(S *arg0, s32 arg1);
+extern "C" void engine__resetVptrAndDeleteIfOwned_004574A0(S *arg0, s32 arg1);
 
 extern S D_00845370;
 extern char DriverCallback__vtable;
@@ -18,7 +18,7 @@ extern "C" void unitStatics_003B1D08__dispatch(s32 initialize, s32 priority) {
         }
         if (initialize == 0) {
             D_00845370.unk0 = &DriverCallback__vtable;
-            func_004574A0(&D_00845370, 0);
+            engine__resetVptrAndDeleteIfOwned_004574A0(&D_00845370, 0);
         }
     }
 }

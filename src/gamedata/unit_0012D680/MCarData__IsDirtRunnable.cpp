@@ -8,10 +8,10 @@ struct Obj {
     char pad[0x10];
 };
 
-extern "C" void func_00312370(void *, void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" char *func_00314AD8(void *);
 extern "C" int func_00448AD0(int, int);
-extern "C" void func_00312318(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -28,9 +28,9 @@ extern "C" void MCarData__IsDirtRunnable(s32 *arg0, s32 arg1, void *arg2) {
 
     if (arg1 > 0) {
         p_s1 = buf4;
-        func_00312370(p_s1, arg2);
+        hString__initHandleFromCast(p_s1, arg2);
         v_s0 = func_00448AD0((int)func_00314AD8((void *)p_s1[0]), (int)buf0);
-        func_00312318(p_s1, 2);
+        hStringHandle__destroy(p_s1, 2);
         if (v_s0 != 0) {
             adhoc__boxInt(p_s1, (void *)(s32)(*(s64 *)((char *)buf0 + 0x38) != -1));
             if (arg0 != p_s1) {

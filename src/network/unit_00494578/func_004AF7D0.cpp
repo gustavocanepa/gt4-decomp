@@ -9,10 +9,10 @@ struct Obj {
     VEntry *vtbl;
 };
 
-extern "C" Obj *func_004AFA78(void *self);
+extern "C" Obj *network__readWordAt0x38Via0x4(void *self);
 
 extern "C" int func_004AF7D0(void *self) {
-    Obj *o = func_004AFA78(self);
+    Obj *o = network__readWordAt0x38Via0x4(self);
     VEntry *e = &o->vtbl[18];
     return e->fn((char *)o + e->delta, self);
 }

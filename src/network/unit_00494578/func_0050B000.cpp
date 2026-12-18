@@ -11,8 +11,8 @@ extern int D_0064A308,D_0064A350,D_0064A354;
 struct Callbacks { F7 x0; char pad4[0x6c-4]; F1 x6c; char pad70[12]; F5 x7c; char pad80[0xd0-0x80]; F9 xd0; char padd4[0x124-0xd4]; F3 x124; };
 extern G D_008A0190;
 extern Callbacks D_008A03B8;
-extern "C" void func_0050A9C0(int) throw();
-extern "C" void func_0050AFE0(int) throw();
+extern "C" void network__writeWordAtGlobal0x64A33C(int) throw();
+extern "C" void network__writeWordAtGlobal0x64A34C(int) throw();
 extern "C" int func_0052E510(void *);
 extern "C" int func_0052E568(void *,void *);
 extern "C" int func_0050FE80(void);
@@ -22,11 +22,11 @@ extern "C" int func_0050B000(Params *p,int *out) {
  if (D_0064A308==1) { *out=-1; return -18; }
  D_0064A350=p->w15;
  D_0064A354=p->w13;
- func_0050A9C0(0);
+ network__writeWordAtGlobal0x64A33C(0);
  func_0052E510(&config);
  config.w[21]=p->w0;
- if (p->w11) { func_0050AFE0(p->w11); config.tail[0]=p->w12; }
- else func_0050AFE0(0);
+ if (p->w11) { network__writeWordAtGlobal0x64A34C(p->w11); config.tail[0]=p->w12; }
+ else network__writeWordAtGlobal0x64A34C(0);
  config.callback=func_0050AFA0;
  config.cb58=p->w14;
  config.w[1]=p->w13;

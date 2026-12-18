@@ -43,7 +43,7 @@ struct Easer {
 
 struct Face : VObject {};
 struct Holder;
-extern "C" int func_0024D1B0(Holder *h);
+extern "C" int ui__readWordAt0x10_0024D1B0(Holder *h);
 struct Holder : VObject {};
 struct HolderRef {
     Holder *p;
@@ -104,18 +104,18 @@ extern char D_006984C0[];
 extern char mLeaveEvent__vtable[];
 extern char mEnterEvent__vtable[];
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
 extern "C" Event *mEvent__structor_0(Event *e, Screen *s, void *target);
-extern "C" EventHandle *func_0028B180(EventHandle *h, const EventPtr &e);
-extern "C" void func_002ADEE0(EventHandle *h, int flags) throw();
-extern "C" void func_0028D8F0(EventHandle *h, int flags) throw();
-extern "C" void func_0024B248(EventHandle *h, int flags) throw();
+extern "C" EventHandle *mCrossingEventHandle__initRetained(EventHandle *h, const EventPtr &e);
+extern "C" void mLeaveEventHandle__destroy(EventHandle *h, int flags) throw();
+extern "C" void mEnterEventHandle__destroy(EventHandle *h, int flags) throw();
+extern "C" void mTransformHandle__destroy(EventHandle *h, int flags) throw();
 extern "C" void func_00250CE0(Window *w, EventHandle *h) throw();
-extern "C" Rect *func_002314A8(Screen *s);
+extern "C" Rect *ui__add0x710ToInput_002314A8(Screen *s);
 extern "C" void func_0022F3A8(Screen *s, int n);
 extern "C" void func_00231508(Screen *s, Face *f);
 extern "C" void func_00231798(Screen *s, Face *f);
-extern "C" void func_00265E50(Face *f, int n);
+extern "C" void ui__setBit14At0x98(Face *f, int n);
 extern "C" void func_00266830(Face *f, int n);
 extern "C" void func_00266900(Face *f, int n);
 extern "C" void func_00231A50(Screen *s, Rect *r);
@@ -130,7 +130,7 @@ extern "C" void func_00230CF8(Screen *s);
 extern "C" void func_0057B0F8(Easer *e, float to, float rate);
 extern "C" void func_002A3A18(Face *f, int *x, int *y);
 extern "C" void func_002A3A30(Face *f, int x, int y);
-extern "C" int func_00266590(void *t);
+extern "C" int ui__maskWordAt0x98With0xF(void *t);
 extern "C" void func_002665A0(Face *f, int n);
 extern "C" void func_00267808(EventHandle *h, Face *f);
 extern "C" void mWidget__getWindowSize(Face *f, float *w, float *h);
@@ -143,7 +143,7 @@ extern "C" void func_0025BA68(Face *f, float x, float y);
 struct NewLeave : EventPtr {
     NewLeave(Screen *s, void *target)
     {
-        Event *e = (Event *)func_00326750(0x20, 4, D_006984C0);
+        Event *e = (Event *)adhoc__allocateAligned(0x20, 4, D_006984C0);
         mEvent__structor_0(e, s, target);
         e->vt = mLeaveEvent__vtable;
         p = e;
@@ -153,7 +153,7 @@ struct NewLeave : EventPtr {
 struct NewEnter : EventPtr {
     NewEnter(Screen *s, void *target)
     {
-        Event *e = (Event *)func_00326750(0x20, 4, D_006984C0);
+        Event *e = (Event *)adhoc__allocateAligned(0x20, 4, D_006984C0);
         mEvent__structor_0(e, s, target);
         e->vt = mEnterEvent__vtable;
         p = e;
@@ -177,11 +177,11 @@ extern "C" void mEnterEvent__structor_0(Screen *self)
 
     self->depth = 0;
     self->frame++;
-    self->rect = *func_002314A8(self);
+    self->rect = *ui__add0x710ToInput_002314A8(self);
     self->stack[self->depth].set(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
     self->stack[self->depth].alpha = 1.0f;
 
-    if (self->holder.get() && func_0024D1B0(self->holder.get())) {
+    if (self->holder.get() && ui__readWordAt0x10_0024D1B0(self->holder.get())) {
         Holder *o = self->holder.p;
         VEntry *v = &o->vt[0x1C0 / 8];
         ((void (*)(void *, Screen *, FaceList *))v->fn)((char *)o + v->delta, self, &self->faces);
@@ -199,15 +199,15 @@ extern "C" void mEnterEvent__structor_0(Screen *self)
     }
 
     if (self->f1D10) {
-        func_00265E50(self->f1D10, 1);
+        ui__setBit14At0x98(self->f1D10, 1);
         func_00266830(self->f1D10, 0);
-        func_00231A50(self, func_002314A8(self));
+        func_00231A50(self, ui__add0x710ToInput_002314A8(self));
         func_00231508(self, self->f1D10);
         drawFace(self, self->f1D10);
         func_00231798(self, self->f1D10);
         func_00231C48(self);
         func_00266900(self->f1D10, 0);
-        func_00265E50(self->f1D10, 0);
+        ui__setBit14At0x98(self->f1D10, 0);
     }
 
     if (self->f6DC) {
@@ -216,17 +216,17 @@ extern "C" void mEnterEvent__structor_0(Screen *self)
             if (func_0022F2A0(self)) {
                 Window *win = self->window;
                 void *t = func_0022F2A0(self);
-                func_0028B180(&h, NewLeave(self, t));
+                mCrossingEventHandle__initRetained(&h, NewLeave(self, t));
                 func_00250CE0(win, &h);
-                func_002ADEE0(&h, 2);
+                mLeaveEventHandle__destroy(&h, 2);
             }
             func_0022F2F8(self, func_0022F350(self));
             if (func_0022F2A0(self)) {
                 Window *win = self->window;
                 void *t = func_0022F2A0(self);
-                func_0028B180(&h, NewEnter(self, t));
+                mCrossingEventHandle__initRetained(&h, NewEnter(self, t));
                 func_00250CE0(win, &h);
-                func_0028D8F0(&h, 2);
+                mEnterEventHandle__destroy(&h, 2);
             }
         }
     }
@@ -294,7 +294,7 @@ extern "C" void mEnterEvent__structor_0(Screen *self)
             }
         }
         if (func_0022F350(self))
-            func_002665A0(self->f1D0C, func_00266590(func_0022F350(self)));
+            func_002665A0(self->f1D0C, ui__maskWordAt0x98With0xF(func_0022F350(self)));
         else
             func_002665A0(self->f1D0C, 0);
         func_00267808(&h, self->f1D0C);
@@ -309,10 +309,10 @@ extern "C" void mEnterEvent__structor_0(Screen *self)
         func_00231508(self, self->f1D0C);
         drawFace(self, self->f1D0C);
         func_00231798(self, self->f1D0C);
-        func_0024B248(&h, 2);
+        mTransformHandle__destroy(&h, 2);
     }
 
-    if (self->holder.get() && func_0024D1B0(self->holder.get())) {
+    if (self->holder.get() && ui__readWordAt0x10_0024D1B0(self->holder.get())) {
         Holder *o = self->holder.p;
         VEntry *v = &o->vt[0x1C8 / 8];
         ((void (*)(void *, Screen *))v->fn)((char *)o + v->delta, self);

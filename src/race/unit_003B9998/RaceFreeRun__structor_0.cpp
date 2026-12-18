@@ -56,8 +56,8 @@ struct Region {
 extern char RaceFreeRun__vtable[];
 
 extern "C" {
-int func_0033CF48(void);
-void func_0038BB50(RaceFreeRun *self, void *p);
+int race__readWordFromGlobal0x620208(void);
+void race__writeWordAt0xE420(RaceFreeRun *self, void *p);
 void RaceDisplay__structor_0(void *p);
 void func_003BAB90(void *p);
 void RacePause__structor_0(void *p);
@@ -82,9 +82,9 @@ extern "C" void RaceFreeRun__structor_0(RaceFreeRun *self)
 
     self->mE408 = self->m24578;
     self->mE410 = self->m24680;
-    func_0038BB50(self, self->m1F308);
+    race__writeWordAt0xE420(self, self->m1F308);
     self->m70 = self->mF140;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         func_003C31C8(self->m1F2D0, self->mE350);
         func_003D8490(self->m23238, self->mE350);
         func_003DD4B8(self->m24578, self->mE350);

@@ -3,8 +3,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned int size_t;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, size_t size, size_t align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, size_t size, size_t align, const char *name);
 extern "C" size_t func_0057F260(const char *s);
 struct Rep;
 extern "C" char *func_005C2560(Rep *r);
@@ -42,7 +42,7 @@ struct String {
     s32 length() const { return rep()->len; }
 };
 struct GameAlloc {
-    static void deallocate(void *p, size_t n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void deallocate(void *p, size_t n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 };
 inline void Rep::operator delete(void *ptr) {
     GameAlloc::deallocate(ptr, sizeof(Rep) + reinterpret_cast<Rep *>(ptr)->res);
@@ -53,8 +53,8 @@ extern "C" s32 func_005C2A50(const String *, const String *, u32, u32);
 extern "C" s32 func_0030D8E0(String *);
 struct H;
 extern "C" H *func_002ECDE0(H *);
-extern "C" void func_002EA590(H *, s32);
-struct H { s32 v; H() { func_002ECDE0(this); } ~H() { func_002EA590(this,2); } };
+extern "C" void RefHandle__destroy_002EA590(H *, s32);
+struct H { s32 v; H() { func_002ECDE0(this); } ~H() { RefHandle__destroy_002EA590(this,2); } };
 extern "C" String *func_002EC3D0(String *, s32);
 
 static inline String &append(String &a,const String &b) { func_005CE388(&a,a.length(),0,&b,0,-1); return a; }

@@ -31,20 +31,20 @@ struct Str1 {
 extern char D_0069CE18[];
 
 extern "C" Str1 *func_002319C0(char *arg0);
-extern "C" void func_0023DDF0(void *arg0, int arg1);
-extern "C" void func_0023F8C8(s32 a0, const char *a1);
+extern "C" void mSoundHandle__destroy(void *arg0, int arg1);
+extern "C" void ui__forwardSecondArgument(s32 a0, const char *a1);
 extern "C" void func_0023FB80(void *arg0);
 extern "C" void HInt__dtor(void *h, int flags);
 extern "C" void adhoc__boxInt(void *h, s32 v);
-extern "C" void func_00309348(void *h, s32 *val);
-extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_0030BB18(void *h);
+extern "C" void RefHandle__initRetained_00309348(void *h, s32 *val);
+extern "C" void RefHandle__destroy_00309378(void *h, int flags);
+extern "C" void RefHandle__initEmpty_0030BB18(void *h);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
@@ -71,12 +71,12 @@ extern "C" void func_002DAB50(Obj *self, char *arg1) {
                 (*pp)[len] = 0;
                 str = *pp;
             }
-            func_0023F8C8(xv, str);
-            func_0023DDF0(x, 2);
+            ui__forwardSecondArgument(xv, str);
+            mSoundHandle__destroy(x, 2);
         }
         {
             s32 ret[4];
-            func_0030BB18(ret);
+            RefHandle__initEmpty_0030BB18(ret);
             Value args[2];
             s32 tmp[4];
             s32 v1;
@@ -86,7 +86,7 @@ extern "C" void func_002DAB50(Obj *self, char *arg1) {
             p0 = tmp;
             dst = args;
             v1 = (s32)arg1;
-            func_00309348(p0, &v1);
+            RefHandle__initRetained_00309348(p0, &v1);
             if (dst != (Value *)p0) {
                 newVal = *p0;
                 if (newVal != 0) {
@@ -98,7 +98,7 @@ extern "C" void func_002DAB50(Obj *self, char *arg1) {
                 }
                 dst->p = newVal;
             }
-            func_00309378(p0, 2);
+            RefHandle__destroy_00309378(p0, 2);
 
             dst = &args[1];
             adhoc__boxInt(p0, self->bc);
@@ -120,10 +120,10 @@ extern "C" void func_002DAB50(Obj *self, char *arg1) {
                 Value *q = args + 2;
                 while (args != q) {
                     --q;
-                    func_00309378(q, 2);
+                    RefHandle__destroy_00309378(q, 2);
                 }
             }
-            func_00309378(ret, 2);
+            RefHandle__destroy_00309378(ret, 2);
         }
     }
 }

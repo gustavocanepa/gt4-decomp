@@ -34,16 +34,16 @@ struct VObj {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_001F6C58(void *a, s32 b, char *buf);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
@@ -62,9 +62,9 @@ extern "C" void MNetwork__raceMenuPeekStyle(void **arg0, void *arg1, s32 arg2, V
         const char *src;
         s32 v = vcall(*arg3);
         ph = &h;
-        func_001DC650(ph, arg1);
+        mNetwork__initHandleFromCast(ph, arg1);
         func_001F6C58(ph->p, v, buf);
-        func_001DC5F8(ph, 2);
+        mNetworkHandle__destroy(ph, 2);
         {
             Rep *r = &D_00659FA8;
             char *d;
@@ -79,7 +79,7 @@ extern "C" void MNetwork__raceMenuPeekStyle(void **arg0, void *arg1, s32 arg2, V
             ps->p = d;
         }
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
-        func_00314B20(ph, ps);
+        hString__allocateHandle(ph, ps);
         if ((void *)arg0 != (void *)ph) {
             void *p = ph->p;
             if (p != 0) {
@@ -90,12 +90,12 @@ extern "C" void MNetwork__raceMenuPeekStyle(void **arg0, void *arg1, s32 arg2, V
             }
             *arg0 = p;
         }
-        func_00312318(ph, 2);
+        hStringHandle__destroy(ph, 2);
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 size = q->cap + 0x10;
-                func_00326798(q, size, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
             }
         }
     }

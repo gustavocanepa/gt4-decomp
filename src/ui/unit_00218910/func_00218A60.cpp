@@ -6,26 +6,26 @@ struct Obj {
     virtual void set(int value);
 };
 
-/* A handle class named after its destructor (func_00273CA0) so that _$_13func_00273CA0
-   resolves; its constructor (func_002740E0) is called explicitly. */
-struct func_00273CA0 {
+/* A handle class named after its destructor (RefHandle__destroy_00273CA0) so that _$_13func_00273CA0
+   resolves; its constructor (mMoviePS2__allocateHandle) is called explicitly. */
+struct RefHandle__destroy_00273CA0 {
     Obj *p;
-    ~func_00273CA0();
+    ~RefHandle__destroy_00273CA0();
 };
 
-extern "C" void func_002740E0(func_00273CA0 *h);
+extern "C" void mMoviePS2__allocateHandle(RefHandle__destroy_00273CA0 *h);
 
 /* The result class, named after its constructor so that __13func_0021D810... resolves. */
-struct func_0021D810 {
+struct RefHandle__copyRetained_0021D810 {
     int m0;
-    func_0021D810(func_00273CA0 *h);
-    func_0021D810(const func_0021D810 &o);
+    RefHandle__copyRetained_0021D810(RefHandle__destroy_00273CA0 *h);
+    RefHandle__copyRetained_0021D810(const RefHandle__copyRetained_0021D810 &o);
 };
 
-func_0021D810 func_00218A60(int value)
+RefHandle__copyRetained_0021D810 func_00218A60(int value)
 {
-    func_00273CA0 h;
-    func_002740E0(&h);
+    RefHandle__destroy_00273CA0 h;
+    mMoviePS2__allocateHandle(&h);
     h.p->set(value);
-    return func_0021D810(&h);
+    return RefHandle__copyRetained_0021D810(&h);
 }

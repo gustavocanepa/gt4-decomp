@@ -17,16 +17,16 @@ struct Obj_00109748 {
     virtual void v10();
 };
 
-extern "C" void func_00576788(void *lock);
-extern "C" void func_005767C0(void *lock);
+extern "C" void acquireLock(void *lock);
+extern "C" void releaseLock(void *lock);
 
 extern "C" void GranTurismo4__GameObjectBase__start(Obj_00109748 *o) {
-    func_00576788(o);
+    acquireLock(o);
     bool b = !o->m5C;
     if (b) {
         o->m5C = b;
         o->m60 = 0;
         o->v10();
     }
-    func_005767C0(o);
+    releaseLock(o);
 }

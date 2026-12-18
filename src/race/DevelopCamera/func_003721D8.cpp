@@ -2,9 +2,9 @@
 typedef unsigned long u64;
 
 extern "C" {
-int CameraBase__structor_0(void *);
+int CameraBase__storeAddress0x688450At0x0(void *);
 int func_005792D8(void *);
-int func_004009A8(void *);
+int race__storeAddress0x686118At0x24(void *);
 void func_004006F8(void *);
 int func_003FF910(void *);
 void *exception__structor_0(int);
@@ -23,15 +23,15 @@ void func_00380DA8(void *);
 void func_00382C98(void *);
 void func_00383400(void *);
 void func_00383C68(void *);
-void func_00379CB8(void *, void *);
-void func_0037BED8(void *, void *);
-void func_00380E40(void *, void *);
-void func_0037DBF0(void *, void *);
-void func_0037E4D0(void *, void *);
-void func_00381C88(void *, void *);
-void func_00382D38(void *, void *);
-void func_00383498(void *, void *);
-void func_00383D00(void *, void *);
+void race__writeWordAt0x1B4(void *, void *);
+void race__writeWordAt0x1AC(void *, void *);
+void race__writeWordAt0x180_00380E40(void *, void *);
+void race__writeWordAt0x188(void *, void *);
+void race__writeWordAt0x184_0037E4D0(void *, void *);
+void race__writeWordAt0x180_00381C88(void *, void *);
+void race__writeWordAt0x184_00382D38(void *, void *);
+void race__writeWordAt0x180_00383498(void *, void *);
+void race__writeWordAt0x180_00383D00(void *, void *);
 }
 extern char D_0067A078[];
 
@@ -70,11 +70,11 @@ inline void *&camera(Mgr *self, int i, int n) { return *(void **)(column(self, n
       void *p = exception__structor_0(size); ctor(p); *q = p; }
 
 extern "C" int func_003721D8(Mgr *self) {
-    CameraBase__structor_0(self);
+    CameraBase__storeAddress0x688450At0x0(self);
     self->vt = D_0067A078;
     func_005792D8(&self->sub);
     new (self->windows) Windows;
-    func_004009A8(self->mB80);
+    race__storeAddress0x686118At0x24(self->mB80);
     func_004006F8(self->mBC0);
     func_003FF910(self->mC04);
     self->mC20 &= (0xFFFFFF00FFFFFFFFUL);
@@ -101,17 +101,17 @@ extern "C" int func_003721D8(Mgr *self) {
         CREATE(12, 0x340, func_00383400);
         CREATE(13, 0x1C0, func_00383C68);
         camera(self, i, 14) = exception__structor_0(0x14);
-        func_00379CB8(camera(self, i, 0), &self->sub);
-        func_0037BED8(camera(self, i, 1), &self->sub);
-        func_00379CB8(camera(self, i, 9), &self->sub);
-        func_00380E40(camera(self, i, 10), &self->sub);
-        func_0037DBF0(camera(self, i, 4), &self->sub);
-        func_0037DBF0(camera(self, i, 5), &self->sub);
-        func_0037E4D0(camera(self, i, 6), &self->sub);
-        func_00381C88(camera(self, i, 7), &self->sub);
-        func_00382D38(camera(self, i, 11), &self->sub);
-        func_00383498(camera(self, i, 12), &self->sub);
-        func_00383D00(camera(self, i, 13), &self->sub);
+        race__writeWordAt0x1B4(camera(self, i, 0), &self->sub);
+        race__writeWordAt0x1AC(camera(self, i, 1), &self->sub);
+        race__writeWordAt0x1B4(camera(self, i, 9), &self->sub);
+        race__writeWordAt0x180_00380E40(camera(self, i, 10), &self->sub);
+        race__writeWordAt0x188(camera(self, i, 4), &self->sub);
+        race__writeWordAt0x188(camera(self, i, 5), &self->sub);
+        race__writeWordAt0x184_0037E4D0(camera(self, i, 6), &self->sub);
+        race__writeWordAt0x180_00381C88(camera(self, i, 7), &self->sub);
+        race__writeWordAt0x184_00382D38(camera(self, i, 11), &self->sub);
+        race__writeWordAt0x180_00383498(camera(self, i, 12), &self->sub);
+        race__writeWordAt0x180_00383D00(camera(self, i, 13), &self->sub);
     }
     return DevelopCamera__virtual_20(self, 0);
 }

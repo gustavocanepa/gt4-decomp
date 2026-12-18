@@ -39,21 +39,21 @@ struct Obj {
 
 extern char D_0068EE68[];
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_00145AD8(void *arg0, const char *name);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -72,7 +72,7 @@ extern "C" void MCarGarage__setCarCode(void **arg0, void *arg1, s32 arg2, void *
         s32 res;
         void *hp;
 
-        func_0013BDC0(&h, arg1);
+        mCarGarage__initHandleFromCast(&h, arg1);
         pu = &u;
         {
             Obj *o = *(Obj **)arg3;
@@ -95,6 +95,6 @@ extern "C" void MCarGarage__setCarCode(void **arg0, void *arg1, s32 arg2, void *
             *arg0 = p;
         }
         HInt__dtor(pu, 2);
-        func_0013BD68(&h, 2);
+        mCarGarageHandle__destroy(&h, 2);
     }
 }

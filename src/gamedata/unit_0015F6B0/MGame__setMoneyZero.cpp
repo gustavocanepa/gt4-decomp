@@ -10,16 +10,16 @@ struct Buf00163950 {
     char pad4[0xC];
 };
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void func_0015F3E0(void *arg0, void *arg1);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0043AF88(int a, int b);
 
 extern "C" void MGame__setMoneyZero(void *arg0, void *arg1) {
     struct Buf00163950 buf;
     struct Inner00163950 *p;
 
-    func_0015F3E0(&buf, arg1);
+    mGame__initHandleFromCast(&buf, arg1);
     p = buf.ptr;
     func_0043AF88(p->unk10 + 0x348, 0);
-    func_0015F388(&buf, 2);
+    mGameHandle__destroy(&buf, 2);
 }

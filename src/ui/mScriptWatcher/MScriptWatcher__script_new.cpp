@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002CEAC8(void *buf);
+extern "C" void mScriptWatcher__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002CE4E8(void *handle, s32 flags);
+extern "C" void mScriptWatcherHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MScriptWatcher__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002CEAC8(temporaryHandle);
+    mScriptWatcher__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MScriptWatcher__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002CE4E8(temporaryHandle, 2);
+    mScriptWatcherHandle__destroy(temporaryHandle, 2);
 }

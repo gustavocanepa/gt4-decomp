@@ -9,7 +9,7 @@ extern char D_006614F8[];
 extern char D_00660CD8[];
 extern "C" int func_001C6AA0(A *);
 extern "C" void func_001CBFE0(void *);
-extern "C" void func_001CC060(void *, int);
+extern "C" void media__resetVptrAndDeleteIfOwned_001CC060(void *, int);
 extern "C" int func_001D1038(void *, void *, int, int);
 extern "C" void func_001D11D0(void *, int);
 extern "C" B0 *func_001D16E0(void *, int);
@@ -34,13 +34,13 @@ extern "C" int func_001C6918(A *a) {
     po->f50 = dp;
     if (func_001D1038(po, &b0, 0, 0) != 0) {
         po->vptr = fin;
-        func_001CC060(po, 0);
+        media__resetVptrAndDeleteIfOwned_001CC060(po, 0);
         b0.vptr = D_00660CD8;
         return -1;
     }
     int n = fr.n;
     po->vptr = fin;
-    func_001CC060(po, 0);
+    media__resetVptrAndDeleteIfOwned_001CC060(po, 0);
     b0.vptr = D_00660CD8;
     return n;
 }

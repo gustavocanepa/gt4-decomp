@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_002AE968(void *arg0, int arg1);
-extern "C" void func_002AE9C0(void *arg0, void *arg1);
+extern "C" void mListBoxHandle__destroy(void *arg0, int arg1);
+extern "C" void mListBox__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 mListBox__get_total_item_count(char *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
@@ -16,7 +16,7 @@ extern "C" void MListBox__getItemCount(s32 *arg0, void *arg1, s32 arg2) {
         s32 newVal;
         s32 oldVal;
         s32 v;
-        func_002AE9C0(h, arg1);
+        mListBox__initHandleFromCast(h, arg1);
         v = mListBox__get_total_item_count(h[0]);
         buf0 = buf;
         adhoc__boxInt(buf0, v);
@@ -32,6 +32,6 @@ extern "C" void MListBox__getItemCount(s32 *arg0, void *arg1, s32 arg2) {
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 2);
-        func_002AE968(h, 2);
+        mListBoxHandle__destroy(h, 2);
     }
 }

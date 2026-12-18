@@ -15,9 +15,9 @@ struct Arg3 {
     ObjA *obj;
 };
 
-extern "C" void func_00255110(s32 *buf);
+extern "C" void mWidget__initHandleFromCast(s32 *buf);
 extern "C" void mWidget__setWindowY(s32 arg0, f32 arg1);
-extern "C" void func_002550B8(s32 *buf, s32 arg1);
+extern "C" void mWidgetHandle__destroy(s32 *buf, s32 arg1);
 
 extern "C" void MWidget__set_y(s32 arg0, s32 arg1, s32 arg2, Arg3 *arg3) {
     s32 buf[4];
@@ -26,11 +26,11 @@ extern "C" void MWidget__set_y(s32 arg0, s32 arg1, s32 arg2, Arg3 *arg3) {
     VEntry *entry;
     f32 result;
 
-    func_00255110(buf);
+    mWidget__initHandleFromCast(buf);
     s1 = buf[0];
     obj = arg3->obj;
     entry = obj->vtbl + 12;
     result = entry->fn((char *)obj + entry->delta);
     mWidget__setWindowY(s1, result);
-    func_002550B8(buf, 2);
+    mWidgetHandle__destroy(buf, 2);
 }

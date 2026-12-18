@@ -16,18 +16,18 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0020E640(void *);
-extern "C" void func_002F6748(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" struct S00659988 *func_005C1100(void);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void ui__dispatchVtableEntry54Via0x8(void *);
+extern "C" void hFileIOHandle__destroy(void *, s32);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Int(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" void func_005C1628(void *) throw();
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -38,19 +38,19 @@ extern "C" void func_0020E430(void *arg0, s32 arg1) {
     char *begin;
     s32 n;
 
-    func_0020E640(arg0);
+    ui__dispatchVtableEntry54Via0x8(arg0);
 
     v1 = o + 0x10;
     begin = *(char **)(v1 + 0x4);
     n = (*(s32 *)(v1 + 0xC) - (s32)begin) >> 2;
     *(volatile s32 *)&tmp[0] = (s32)begin;
     if (begin != 0) {
-        func_00326798(begin, n << 2, 4, func_005C1100()->name);
+        adhoc__deallocateAligned(begin, n << 2, 4, typeInfo__Int()->name);
     }
 
     str_release((Str *)(o + 0xC));
 
-    func_002F6748(o + 8, 2);
+    hFileIOHandle__destroy(o + 8, 2);
 
     str_release((Str *)o);
 

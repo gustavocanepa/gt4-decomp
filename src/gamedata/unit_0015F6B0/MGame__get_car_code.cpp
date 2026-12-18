@@ -40,26 +40,26 @@ struct OHandle {
 extern Rep D_00659FA8;
 extern char D_006901F0[];
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void *func_0015F3E0(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" Str *func_00314920(void *arg0);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void *mGame__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *arg0);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" void func_004307D0(char *dst, const char *src);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -84,19 +84,19 @@ extern "C" void MGame__get_car_code(void **out, void *gameObject, s32 n, void *n
     Handle result;
     Str text;
     if (n > 0) {
-        func_0015F3E0(&record, gameObject);
+        mGame__initHandleFromCast(&record, gameObject);
         {
             Handle *pt = &tmp;
-            func_00312370(pt, newValue);
+            hString__initHandleFromCast(pt, newValue);
             {
                 char *dst = *(char **)((char *)record.p + 0x10) + 0xD8;
-                func_004307D0(dst, c_str(func_00314920(pt->p)));
+                func_004307D0(dst, c_str(adhoc__add0x10ToInput_00314920(pt->p)));
             }
-            func_00312318(pt, 2);
+            hStringHandle__destroy(pt, 2);
         }
-        func_0015F388(&record, 2);
+        mGameHandle__destroy(&record, 2);
     } else {
-        func_0015F3E0(&record, gameObject);
+        mGame__initHandleFromCast(&record, gameObject);
         {
             Str *ps;
             const char *src;
@@ -113,7 +113,7 @@ extern "C" void MGame__get_car_code(void **out, void *gameObject, s32 n, void *n
             func_005C2630(ps, 0, -1, src, func_0057F260(src));
             {
                 Handle *ph = &result;
-                func_00314B20(ph, ps);
+                hString__allocateHandle(ph, ps);
                 if ((void *)out != (void *)ph) {
                     void *p = ph->p;
                     if (p != 0) {
@@ -124,10 +124,10 @@ extern "C" void MGame__get_car_code(void **out, void *gameObject, s32 n, void *n
                     }
                     *out = p;
                 }
-                func_00312318(ph, 2);
+                hStringHandle__destroy(ph, 2);
             }
             str_release(ps);
         }
-        func_0015F388(&record, 2);
+        mGameHandle__destroy(&record, 2);
     }
 }

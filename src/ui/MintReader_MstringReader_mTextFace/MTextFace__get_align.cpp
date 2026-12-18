@@ -5,8 +5,8 @@ struct Handle { Obj *p; char pad[12]; };
 struct Tmp { void *p; char pad[12]; };
 struct VEntry { short delta,index; int (*fn)(void *); };
 struct VObj { int data; VEntry *vtbl; };
-extern "C" int func_002434C8(Handle *,void *) throw();
-extern "C" void func_00243470(Handle *,int) throw();
+extern "C" int mTextFace__initHandleFromCast(Handle *,void *) throw();
+extern "C" void mTextFaceHandle__destroy(Handle *,int) throw();
 extern "C" void HInt__dtor(Tmp *,int);
 extern "C" void adhoc__boxInt(Tmp *,int);
 extern "C" void RefCounter__retain(void *);
@@ -27,7 +27,7 @@ extern "C" void MTextFace__get_align(Tmp *dst,void *arg1,int n,VObj **reader) {
  Handle h;
  Tmp t;
  if (n == 0) {
-  func_002434C8(&h,arg1);
+  mTextFace__initHandleFromCast(&h,arg1);
   Data *d = &h.p->d;
   if (d->valid != 0) {
    adhoc__boxInt(&t,d->value);
@@ -38,9 +38,9 @@ extern "C" void MTextFace__get_align(Tmp *dst,void *arg1,int n,VObj **reader) {
    assign(dst,&t);
    HInt__dtor(&t,2);
   }
-  func_00243470(&h,2);
+  mTextFaceHandle__destroy(&h,2);
  } else if (n == 1) {
-  func_002434C8(&h,arg1);
+  mTextFace__initHandleFromCast(&h,arg1);
   int value = vcall(*reader);
   if (value >= 0) {
    h.p->d.valid = n;
@@ -48,6 +48,6 @@ extern "C" void MTextFace__get_align(Tmp *dst,void *arg1,int n,VObj **reader) {
   } else {
    h.p->d.valid = 0;
   }
-  func_00243470(&h,2);
+  mTextFaceHandle__destroy(&h,2);
  }
 }

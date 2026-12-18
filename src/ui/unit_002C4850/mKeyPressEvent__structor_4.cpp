@@ -57,16 +57,16 @@ struct EventPtr {
     KeyEvent *p;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void mWindowEvent__structor_0(KeyEvent *event, Window *window, void *target);
-extern "C" EventHandle *func_002A95E0(EventHandle *handle, const EventPtr &event);
-extern "C" void func_002AA7B0(EventHandle *handle, int flags) throw();
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void mWindowEvent__construct(KeyEvent *event, Window *window, void *target);
+extern "C" EventHandle *mKeyEventHandle__initRetained(EventHandle *handle, const EventPtr &event);
+extern "C" void mKeyPressEventHandle__destroy(EventHandle *handle, int flags) throw();
 extern "C" void func_00250CE0(PadInput *self, EventHandle *handle) throw();
 extern "C" void func_00251070(PadInput *self, int port, short *x, short *y);
 extern "C" int func_00250FC0(PadInput *self, int port);
 extern "C" int func_002517E0(PadInput *self, int port);
 extern "C" void func_00251838(PadInput *self, int port);
-extern "C" int func_00251880(PadInput *self, int port);
+extern "C" int ui__readWordIndexedAt0x98Stride4(PadInput *self, int port);
 extern "C" void func_00251890(PadInput *self, int port, int held);
 extern "C" int func_00251098(PadInput *self, int port, int stick, int n);
 extern "C" void func_002512E8(PadInput *self, int port, int stick, int dir);
@@ -74,8 +74,8 @@ extern "C" int func_002C6180(OSKeyboard *self, int page, int row, int col);
 extern "C" int func_002C61B8(OSKeyboard *self, int n);
 extern "C" void func_002C6110(OSKeyboard *self);
 extern "C" void func_0023FB80(EventHandle *handle);
-extern "C" void func_0023F8C8(void *sound, const char *name);
-extern "C" void func_0023DDF0(EventHandle *handle, int flags) throw();
+extern "C" void ui__forwardSecondArgument(void *sound, const char *name);
+extern "C" void mSoundHandle__destroy(EventHandle *handle, int flags) throw();
 
 static inline int buttons(PadInput *o, int port)
 {
@@ -86,8 +86,8 @@ static inline int buttons(PadInput *o, int port)
 struct NewKeyPress : EventPtr {
     NewKeyPress(Window *w, void *target, int key, int source, float x, float y, int repeat)
     {
-        KeyEvent *e = (KeyEvent *)func_00326750(0x34, 4, D_0069C5A0);
-        mWindowEvent__structor_0(e, w, target);
+        KeyEvent *e = (KeyEvent *)adhoc__allocateAligned(0x34, 4, D_0069C5A0);
+        mWindowEvent__construct(e, w, target);
         e->key = key;
         e->source = source;
         e->x = x;
@@ -101,16 +101,16 @@ struct NewKeyPress : EventPtr {
 static inline void postPress(PadInput *pad, EventHandle &h, Window *w, void *target, int key, int source,
                              float x, float y)
 {
-    func_002A95E0(&h, NewKeyPress(w, target, key, source, x, y, 0));
+    mKeyEventHandle__initRetained(&h, NewKeyPress(w, target, key, source, x, y, 0));
     func_00250CE0(pad, &h);
-    func_002AA7B0(&h, 2);
+    mKeyPressEventHandle__destroy(&h, 2);
 }
 
 static inline void playSound(EventHandle &h)
 {
     func_0023FB80(&h);
-    func_0023F8C8(h.p, D_0069C670);
-    func_0023DDF0(&h, 2);
+    ui__forwardSecondArgument(h.p, D_0069C670);
+    mSoundHandle__destroy(&h, 2);
 }
 
 extern "C" int mKeyPressEvent__structor_4(OSKeyboard *self, int port, Window *w, void *target)
@@ -171,7 +171,7 @@ extern "C" int mKeyPressEvent__structor_4(OSKeyboard *self, int port, Window *w,
         }
         if (pressed & 0x4000)
             close = 1;
-        int held = func_00251880(pad, port);
+        int held = ui__readWordIndexedAt0x98Stride4(pad, port);
         if (released) {
             func_00251838(pad, port);
             held = 0;

@@ -11,10 +11,10 @@ struct Target {
     char *vtbl;
 };
 
-extern "C" Target *func_004AFA78(void *);
+extern "C" Target *network__readWordAt0x38Via0x4(void *);
 
 extern "C" s32 func_004AF9D8(void *self) {
-    Target *t = func_004AFA78(self);
+    Target *t = network__readWordAt0x38Via0x4(self);
     VEntry *e = (VEntry *)(t->vtbl + 0xB0);
     return e->fn((char *)t + e->delta, self);
 }

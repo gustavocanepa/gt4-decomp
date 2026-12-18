@@ -25,9 +25,9 @@ struct VEntryV {
 extern "C" void *func_003917D8(void);
 extern "C" void func_004511E0(void *arg0, f32 fparg0);
 extern "C" void func_00451370(void *arg0, f32 fparg0, s32 arg2);
-extern "C" void func_004513B8(void *arg0, s32 arg1);
+extern "C" void engine__writeWordAt0x7C(void *arg0, s32 arg1);
 extern "C" void func_004513C0(void *arg0, s32 arg1, f32 fparg0);
-extern "C" void func_00451408(void *arg0, s32 arg1, f32 fparg0);
+extern "C" void engine__writeFloatIndexedAt0x64Stride4(void *arg0, s32 arg1, f32 fparg0);
 extern "C" void func_00451550(void *arg0, s32 arg1, f32 fparg0);
 
 extern "C" void RaceCarModel__virtual_02(void *arg0) {
@@ -61,7 +61,7 @@ extern "C" void RaceCarModel__virtual_02(void *arg0) {
             if (f < zero) {
                 break;
             }
-            func_00451408(s1, i, f);
+            engine__writeFloatIndexedAt0x64Stride4(s1, i, f);
             i++;
         }
     }
@@ -69,7 +69,7 @@ extern "C" void RaceCarModel__virtual_02(void *arg0) {
         f32 dt = 0x1.111110p-6f;
         s32 v = *(s32 *)(s3 + 0x1680);
         p = (f32 *)(s3 + 0x1678);
-        func_004513B8(s1, v);
+        engine__writeWordAt0x7C(s1, v);
         func_004511E0(s1, dt);
         k = 0;
         do {

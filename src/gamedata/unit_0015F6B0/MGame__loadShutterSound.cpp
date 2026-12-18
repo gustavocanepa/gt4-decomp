@@ -32,18 +32,18 @@ struct Handle {
     int pad[3];
 };
 
-extern "C" void func_00312370(Handle *h, void *arg);
-extern "C" void func_00312318(Handle *h, int in_chrg);
-extern "C" String *func_00314920(void *p);
+extern "C" void hString__initHandleFromCast(Handle *h, void *arg);
+extern "C" void hStringHandle__destroy(Handle *h, int in_chrg);
+extern "C" String *adhoc__add0x10ToInput_00314920(void *p);
 extern "C" void func_004635E0(const char *s);
 
 extern "C" void MGame__loadShutterSound(void *self, void *a1, int count, void *arg)
 {
     if (count > 0) {
         Handle h;
-        func_00312370(&h, arg);
-        func_004635E0(func_00314920(h.p)->c_str());
-        func_00312318(&h, 2);
+        hString__initHandleFromCast(&h, arg);
+        func_004635E0(adhoc__add0x10ToInput_00314920(h.p)->c_str());
+        hStringHandle__destroy(&h, 2);
     } else {
         func_004635E0(0);
     }

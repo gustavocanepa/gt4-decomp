@@ -19,8 +19,8 @@ struct Obj {
 
 extern "C" char *func_00450B90(void *);
 extern "C" int GT4Model__CarModel__getWheelFileName(const char *, void *, s32);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005768D8(void *);
 extern "C" s32 func_00594470(const char *, const char *, unsigned int);
 
@@ -31,7 +31,7 @@ extern "C" s32 func_001561F0(Obj *self, const char *name) {
         void *s1 = self->f11C;
         q.type = 4;
         GT4Model__CarModel__getWheelFileName(name, q.rest, 1);
-        func_00576788(s1);
+        acquireLock(s1);
         if (self->f15C == 0) {
             self->f1DC = q;
             self->f15C = 1;
@@ -39,7 +39,7 @@ extern "C" s32 func_001561F0(Obj *self, const char *name) {
         } else {
             self->f1D8 = 0;
         }
-        func_005767C0(s1);
+        releaseLock(s1);
         r = 1;
     }
     return r;

@@ -1,0 +1,5 @@
+#include "types.h"
+
+extern "C" s32 engine__add0x20ToInput(s32 arg0) {
+    return arg0 + 0x20;
+}

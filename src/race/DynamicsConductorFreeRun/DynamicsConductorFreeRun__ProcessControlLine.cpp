@@ -11,7 +11,7 @@ extern Game *D_00622F4C;
 extern "C" char *func_0034C190(Self *,int);
 extern "C" void DynamicsConductor__ReportDifferenceFromRecord(Self *,int,u32);
 extern "C" void RaceDisplayGeneralTimeEvent__structor_1(Self *,int,int,int,u32,int);
-extern "C" int func_00426C38(char *);
+extern "C" int race__readWordAt0x40Via0x148OrZero(char *);
 extern "C" void func_00426C78(char *);
 extern "C" char *func_00346A28(void *);
 extern "C" void func_00426CA0(char *);
@@ -38,7 +38,7 @@ extern "C" void DynamicsConductorFreeRun__ProcessControlLine(Self *self,int inde
         Manager *mgr=owner->mgr;
         char *input=get(mgr,0x100);
         if(self->cbdc==0) {
-            int first=func_00426C38(input)==0;
+            int first=race__readWordAt0x40Via0x148OrZero(input)==0;
             func_00426C78(input);
             if(first) {
                 int better=0;

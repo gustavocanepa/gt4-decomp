@@ -17,19 +17,19 @@ struct S00659988 {
 };
 
 extern s32 D_00622F4C;
-extern "C" void * func_0013BDC0(void *, void *);
-extern "C" s32 func_00147D80(s32);
-extern "C" void * func_0016D848(void *, void *);
-extern "C" void func_0016D7F0(void *, s32);
+extern "C" void * mCarGarage__initHandleFromCast(void *, void *);
+extern "C" s32 gamedata__readWordAt0x14_00147D80(s32);
+extern "C" void * mGarage__initHandleFromCast(void *, void *);
+extern "C" void mGarageHandle__destroy(void *, s32);
 extern "C" s32 func_00146598(s32);
-extern "C" s32 func_00441280(s32);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441280(s32);
 extern "C" s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 extern "C" s32 func_00435800(s32, s32, s32, s32, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 
 struct MGarage__addUsedCar_v_s2 {
     char pad0[0x4A0];
@@ -49,18 +49,18 @@ extern "C" void MGarage__addUsedCar(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0013BDC0(buf0, arg3);
-        t1 = func_00147D80(buf0[0]);
+        mCarGarage__initHandleFromCast(buf0, arg3);
+        t1 = gamedata__readWordAt0x14_00147D80(buf0[0]);
         p_s5 = buf1;
         v_s2 = t1;
         v_s4 = ((struct MGarage__addUsedCar_v_s2 *)v_s2)->unk4A0;
-        func_0016D848(p_s5, arg1);
+        mGarage__initHandleFromCast(p_s5, arg1);
         v_s3 = *(s32 *)((char *)(*p_s5) + 0x10);
-        func_0016D7F0(p_s5, 0x2);
+        mGarageHandle__destroy(p_s5, 0x2);
         v_s1 = (0x10000 + D_00622F4C);
         v_s1 = *(s32 *)((char *)v_s1 - 0x43d8);
         v_s0 = func_00146598(buf0[0]);
-        adhoc__boxInt(p_s5, func_00435800(v_s3, v_s0, SPEC_DATABASE__CarEquipments__getVariationOrder(func_00441280(v_s2)), v_s1, v_s4));
+        adhoc__boxInt(p_s5, func_00435800(v_s3, v_s0, SPEC_DATABASE__CarEquipments__getVariationOrder(race__passWordAt0x490AsSecondArg_00441280(v_s2)), v_s1, v_s4));
         if (arg0 != p_s5) {
             newVal = *p_s5;
             if (newVal != 0) {
@@ -73,6 +73,6 @@ extern "C" void MGarage__addUsedCar(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(p_s5, 0x2);
-        func_0013BD68(buf0, 0x2);
+        mCarGarageHandle__destroy(buf0, 0x2);
     }
 }

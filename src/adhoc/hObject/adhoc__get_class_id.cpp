@@ -22,10 +22,10 @@ static inline s32 vcall_50(char *o) {
     VEntry_50 *e = &((VObj_50 *)o)->vtbl[10];
     return e->fn(o + e->delta);
 }
-extern "C" void func_002F29D8(void *, void *);
+extern "C" void hClassHandle__initRetained(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002F2A08(void *, s32);
+extern "C" void hClassHandle__destroy(void *, s32);
 
 extern "C" void adhoc__get_class_id(s32 *arg0, void *arg1) {
     s32 buf0[4];
@@ -37,7 +37,7 @@ extern "C" void adhoc__get_class_id(s32 *arg0, void *arg1) {
     p_s0 = buf1;
     t1 = vcall_50((char *)(*(s32 *)(char *)arg1));
     buf1[0] = t1;
-    func_002F29D8(buf0, p_s0);
+    hClassHandle__initRetained(buf0, p_s0);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -49,5 +49,5 @@ extern "C" void adhoc__get_class_id(s32 *arg0, void *arg1) {
         }
         *arg0 = newVal;
     }
-    func_002F2A08(buf0, 0x2);
+    hClassHandle__destroy(buf0, 0x2);
 }

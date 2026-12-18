@@ -8,13 +8,13 @@ struct VEnt { s16 delta; s16 pad; s32 (*fn)(void *); };
 struct VT { char pad[0x58]; VEnt e; };
 struct VO { char pad[4]; VT *vt; };
 extern "C" {
-void func_002ED5C0(void *, int);
+void hArrayHandle__destroy(void *, int);
 void *func_002EEEB0(void *, void *, void *);
-void func_002EFBF0(void *);
+void hArray__allocateHandle_002EFBF0(void *);
 void HInt__dtor(void *, int);
 void adhoc__boxInt(void *, s32);
-void func_00309348(void *, void *);
-void func_00309378(void *, s32);
+void RefHandle__initRetained_00309348(void *, void *);
+void RefHandle__destroy_00309378(void *, s32);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
 T func_00579898(s32);
@@ -30,22 +30,22 @@ void MCalendar__dayToDate(void **arg0, s32 arg1, VO **arg2) {
         void *b[4];
         void *c[4];
         void **ph = h;
-        func_002EFBF0(ph);
+        hArray__allocateHandle_002EFBF0(ph);
         void *s1 = ph[0];
         void **ptmp = tmp;
         adhoc__boxInt(a, t.lo);
         func_002EEEB0(ptmp, s1, a);
-        func_00309378(ptmp, 2);
+        RefHandle__destroy_00309378(ptmp, 2);
         HInt__dtor(a, 2);
         void *s1b = ph[0];
         adhoc__boxInt(b, (u8)t.hi);
         func_002EEEB0(ptmp, s1b, b);
-        func_00309378(ptmp, 2);
+        RefHandle__destroy_00309378(ptmp, 2);
         HInt__dtor(b, 2);
         void *s1c = ph[0];
         adhoc__boxInt(c, (u8)(t.hi >> 8));
         func_002EEEB0(ptmp, s1c, c);
-        func_00309378(ptmp, 2);
+        RefHandle__destroy_00309378(ptmp, 2);
         HInt__dtor(c, 2);
         if (arg0 != ph) {
             void *p = ph[0];
@@ -53,19 +53,19 @@ void MCalendar__dayToDate(void **arg0, s32 arg1, VO **arg2) {
             if (*arg0 != 0) RefCounter__release(*arg0);
             *arg0 = p;
         }
-        func_002ED5C0(ph, 2);
+        hArrayHandle__destroy(ph, 2);
     } else {
         void *hh[4];
         s32 z;
         z = 0;
-        func_00309348(hh, &z);
+        RefHandle__initRetained_00309348(hh, &z);
         if (arg0 != hh) {
             void *p = hh[0];
             if (p != 0) RefCounter__retain(p);
             if (*arg0 != 0) RefCounter__release(*arg0);
             *arg0 = p;
         }
-        func_00309378(hh, 2);
+        RefHandle__destroy_00309378(hh, 2);
     }
 }
 }

@@ -14,8 +14,8 @@ extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s) throw();
 extern "C" const char *HSymID__GetName(s32 id);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline StringRep *rep(const String *str) { return (StringRep *)str->dat - 1; }
 
@@ -30,7 +30,7 @@ static inline void str_release(String *s) {
     StringRep *q = rep(s);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 

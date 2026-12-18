@@ -5,11 +5,11 @@ struct Obj { char pad[12]; Str s; };
 struct Info { const char *name; };
 extern Rep D_00659FA8;
 extern char D_008386A8[], D_0069C110[];
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" char *func_005C2560(Rep *);
-extern "C" void func_005769F0(void *);
-extern "C" void func_00576A28(void *);
+extern "C" void libstream__pass1AsArg1_005769F0(void *);
+extern "C" void libstream__pass1AsArg1_00576A28(void *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *, unsigned, unsigned, const char *, unsigned);
 static inline Rep *rep(Str *s) { return (Rep *)(s->p - 16); }
@@ -17,7 +17,7 @@ static inline void release(Str *s) {
     Rep *r = rep(s);
     if (--r->ref == 0) {
         int size = r->cap + 16;
-        func_00326798(r, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(r, size, 4, typeInfo__Char()->name);
     }
 }
 static inline char *grab(Rep *r) {
@@ -35,10 +35,10 @@ static inline const char *c_str(Str *s) {
 extern "C" Str *func_002B71D0(Str *out, Obj *o) {
     Str s;
     s.p = grab(&D_00659FA8);
-    func_005769F0(D_008386A8);
+    libstream__pass1AsArg1_005769F0(D_008386A8);
     const char *src = c_str(&o->s);
     func_005C2630(&s, 0, -1, src, func_0057F260(src));
-    func_00576A28(D_008386A8);
+    libstream__pass1AsArg1_00576A28(D_008386A8);
     out->p = grab(rep(&s));
     release(&s);
     return out;

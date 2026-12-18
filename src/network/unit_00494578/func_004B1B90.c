@@ -2,8 +2,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004B1670(void *, s32);             /* extern */
-s32 func_004B1AA8(s32, s32);                /* extern */
+s32 network__destroyAndDeleteIfOwned_004B1670(void *, s32);             /* extern */
+s32 network__destroyAndDeleteIfOwned_004B1AA8(s32, s32);                /* extern */
 s32 func_004B3718(void *, s32);             /* extern */
 s32 func_005C1628(void *);                      /* extern */
 
@@ -15,9 +15,9 @@ struct func_004B1B90_arg0 {
 
 void func_004B1B90(void *arg0, s32 arg1) {
     ((struct func_004B1B90_arg0 *)arg0)->unkA4 = (s32)D_00689268;
-    func_004B1AA8(arg0 + 0xE8, 2);
+    network__destroyAndDeleteIfOwned_004B1AA8(arg0 + 0xE8, 2);
     func_004B3718(arg0 + 0xC4, 2);
-    func_004B1670(arg0, 0);
+    network__destroyAndDeleteIfOwned_004B1670(arg0, 0);
     if (arg1 & 1) {
         func_005C1628(arg0);
     }

@@ -52,7 +52,7 @@ extern "C" int func_00540F98(int, Args **);
 extern "C" int func_0057DA20(char *, const char *, ...);
 extern "C" int func_00594470(const char *, const char *, unsigned int);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
-extern "C" long func_005A7170(const char *, char **, int) throw();
+extern "C" long newlib__strtoul_005A7170(const char *, char **, int) throw();
 static inline int compare(double a, double b) { return D_0064B4B0->compare(a, b); }
 #define RESTART()     if (self->conn->phase == 0) {         self->conn->total = 0x20;         self->conn->index = 0;         self->cur = 0;         self->conn->phase = 1;         self->conn->found = 0;     } else {         self->conn->index = self->conn->total;     }
 
@@ -74,7 +74,7 @@ extern "C" int func_0053CE50(Self *self)
                     if (e2 == 0) {
                         e2 = func_00540F98(self->conn->handle, (Args **)&str);
                         if (e2 == 0) {
-                            self->conn->total = (int)func_005A7170(str, 0, 10);
+                            self->conn->total = (int)newlib__strtoul_005A7170(str, 0, 10);
                             self->conn->index = 0;
                             self->cur = 0;
                             self->conn->phase = 1;
@@ -97,12 +97,12 @@ extern "C" int func_0053CE50(Self *self)
                                 if (func_00594470(args->name[i], D_006C41B8, 256) == 0 && compare(self->id.value, tmp.value))
                                     client = 1;
                                 else if (func_00594470(args->name[i], D_006C41D0, 256) == 0) {
-                                    if (self->port == (int)func_005A7170(args->value[i], 0, 10))
+                                    if (self->port == (int)newlib__strtoul_005A7170(args->value[i], 0, 10))
                                         port = 1;
                                 } else if (func_00594470(args->name[i], D_006C41E0, 256) == 0 && func_00594470(args->value[i], D_006C41F0, 256) == 0)
                                     udp = 1;
                                 else if (func_00594470(args->name[i], D_006C41F8, 256) == 0)
-                                    ext = (int)func_005A7170(args->value[i], 0, 10);
+                                    ext = (int)newlib__strtoul_005A7170(args->value[i], 0, 10);
                             }
                             if (client && udp && port) {
                                 self->cur = ext;

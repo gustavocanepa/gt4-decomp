@@ -2,10 +2,10 @@
 
 extern "C" {
 extern s32 HSymbol__nil_00325BD0;                           /* extern */
-void func_00576788(s32 a0);                      /* extern */
-void func_005767C0(s32 a0);                      /* extern */
-void func_00323B30(s32 *a0, s32 *a1);            /* extern */
-void func_00323B60(s32 *a0, s32 a1);             /* extern */
+void acquireLock(s32 a0);                      /* extern */
+void releaseLock(s32 a0);                      /* extern */
+void RefHandle__initRetained_00323B30(s32 *a0, s32 *a1);            /* extern */
+void RefHandle__destroy_00323B60(s32 *a0, s32 a1);             /* extern */
 void RefCounter__retain(s32 p);                       /* extern */
 void RefCounter__release(s32 p);                       /* extern */
 
@@ -20,7 +20,7 @@ void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
     char *temp;
     s32 key;
 
-    func_00576788(arg0);
+    acquireLock(arg0);
     key = *arg2;
     temp = (char *)(arg0 + ((((arg1 >> 3) ^ key) & 0x7FF) * 0xC));
     pa = (s32 *)(temp + 0x30);
@@ -33,7 +33,7 @@ void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
             }
             dst = (s32 *)(temp + 0x38);
             zero = 0;
-            func_00323B30(buf, &zero);
+            RefHandle__initRetained_00323B30(buf, &zero);
             if (dst != buf) {
                 newVal = buf[0];
                 if (newVal != 0) {
@@ -45,9 +45,9 @@ void func_00325AE8(s32 arg0, u32 arg1, s32 *arg2) {
                 }
                 *dst = newVal;
             }
-            func_00323B60(buf, 2);
+            RefHandle__destroy_00323B60(buf, 2);
         }
     }
-    func_005767C0(arg0);
+    releaseLock(arg0);
 }
 }

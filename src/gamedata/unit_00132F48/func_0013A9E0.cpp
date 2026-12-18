@@ -21,18 +21,18 @@ struct Obj {
 };
 extern Rep D_00659FA8;
 extern "C" {
-void func_0013BD50(void *, void *);
+void mCarGarageHandle__copyRetained(void *, void *);
 s32 func_00145AB8(void *);
 const char *func_00145E30(void *);
-int func_00147D80(void *);
+int gamedata__readWordAt0x14_00147D80(void *);
 void func_00153B50(void *, void *);
-void func_00326798(void *, s32, s32, const char *);
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
-s32 func_00441248(s32);
+s32 race__passWordAt0x490AsSecondArg_00441248(s32);
 s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 s32 func_0057F260(const char *) throw();
-struct S00659988 *func_005C11A8(void);
+struct S00659988 *typeInfo__Char(void);
 char *func_005C2560(void *);
 void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -51,12 +51,12 @@ void func_0013A9E0(Obj *self, void **newHandle) {
     M *subObj = *subObjField;
     VEnt *slot = &subObj->vt->e1b0;
     char *slotThis = (char *)subObj + slot->delta;
-    slot->fn(slotThis, SPEC_DATABASE__CarEquipments__getVariationOrder(func_00441248(func_00147D80(*handleField))));
+    slot->fn(slotThis, SPEC_DATABASE__CarEquipments__getVariationOrder(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(*handleField))));
     const char *name = func_00145E30(*handleField);
     func_00153B50(*subObjField, embedded);
     {
         void *tmp[4];
-        func_0013BD50(tmp, handleField);
+        mCarGarageHandle__copyRetained(tmp, handleField);
         M *subObj2 = *subObjField;
         VEnt *slot2 = &subObj2->vt->e1c8;
         slot2->fn((char *)subObj2 + slot2->delta, tmp);
@@ -80,7 +80,7 @@ void func_0013A9E0(Obj *self, void **newHandle) {
     Rep *rep = (Rep *)nameStr.p - 1;
     if (--rep->ref == 0) {
         s32 size = rep->cap + 0x10;
-        func_00326798(rep, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(rep, size, 4, typeInfo__Char()->name);
     }
 }
 }

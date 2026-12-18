@@ -10,9 +10,9 @@ extern "C" {
 int func_004080B8(Obj *) throw(); int func_00407D28(float,float,float) throw();
 float func_00407FA0(Entry *,float,float) throw();
 void func_0040A1D0(void *,void *); void *func_00398758(void *,void *);
-void func_00427820(void *); void GT4_Motion__MotionSetPlayer__set(void *,void *,int);
+void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *); void GT4_Motion__MotionSetPlayer__set(void *,void *,int);
 void func_00428AD8(void *,int,int,int,float,float); void func_00428C00(void *,int,int,int,int,float,float);
-void func_004567E0(int); void pgluDepthOffset(float); void pglDepthMask(int);
+void engine__writeWordAtGlobal0x6238B4(int); void pgluDepthOffset(float); void pglDepthMask(int);
 void RaceEntryCar__update(int); void func_004A53F8(); void func_004A5400();
 void func_004A7698(void *); void func_004A7844(float,float,float); void func_004A7890(float,float,float); void func_004A79B0(float);
 }
@@ -28,7 +28,7 @@ extern "C" void Concourse__render(Obj *o,void *car) {
     func_0040A1D0((char*)(o->entries+i)+0x20,car);
     RaceEntryCar__update(0); func_004A53F8(); func_004A7844(*x,*y,*z);
     float degrees=angle*180.0f/3.14f; func_004A79B0(degrees);
-    func_00427820(buf); func_004A53F8();
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(buf); func_004A53F8();
     float *px=&pos[0]; func_00398758(car,pos); pos[3]=0;
     float *pz=&pos[2];
     float len=*px**px+*pz**pz;
@@ -45,11 +45,11 @@ extern "C" void Concourse__render(Obj *o,void *car) {
     pglDepthMask(1);RaceEntryCar__update(1);func_004A5400();RaceEntryCar__update(0);func_004A5400();
     if(scale!=1)func_004A7890(scale,scale,scale);
     GT4_Motion__MotionSetPlayer__set(buf,o->inner->model,o->inner->b);
-    if(flag>=0) {D_00845C20.b=flag;o->inner->model->state->p=&D_00845C20;func_004567E0(0);}
+    if(flag>=0) {D_00845C20.b=flag;o->inner->model->state->p=&D_00845C20;engine__writeWordAtGlobal0x6238B4(0);}
     else o->inner->model->state->p=0;
     if(vcall(o)) {Entry *p=o->entries+i; int id=p->id; int v=vcall(o); Entry *q=o->entries+i;func_00428C00(buf,id,v,0,0,q->alpha,0);}
     else {Entry *q=o->entries+i;func_00428AD8(buf,q->id,0,0,q->alpha,0);}
-    if(flag>=0)func_004567E0(1);
+    if(flag>=0)engine__writeWordAtGlobal0x6238B4(1);
     func_004A5400();
    }
   }

@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_0028BDA8(struct Buf00109C40 *arg0);
-extern "C" void func_0028D0B0(s32 arg0);
-extern "C" void func_0028BD50(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mDnas__initHandleFromCast(struct Buf00109C40 *arg0);
+extern "C" void ui__adjustArg0By0x10ToNoOp(s32 arg0);
+extern "C" void mDnasHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MDnas__ShutDown(void) {
     struct Buf00109C40 buf;
 
-    func_0028BDA8(&buf);
-    func_0028D0B0(buf.unk0);
-    func_0028BD50(&buf, 2);
+    mDnas__initHandleFromCast(&buf);
+    ui__adjustArg0By0x10ToNoOp(buf.unk0);
+    mDnasHandle__destroy(&buf, 2);
 }

@@ -8,9 +8,9 @@ static inline float root_(float x) { float r; __asm__("sqrt.s %0, %1" : "=f"(r) 
 static inline float sqrt_(float x) { float r; __asm__ volatile("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
 extern "C" void RacePS2Base__tf();
 extern "C" void RaceBase__tf();
-extern "C" f32 func_00345198(s32);
-extern "C" f32 func_003451A8(s32);
-extern "C" f32 func_003451B0(s32);
+extern "C" f32 race__readFloatAt0x658(s32);
+extern "C" f32 race__readFloatAt0x65C(s32);
+extern "C" f32 race__readFloatAt0x664(s32);
 extern "C" s32 func_0034A8B0(s32, f32 *, f32 *);
 extern "C" f32 func_0036F980(char *, f32) throw();
 extern "C" f32 func_0037A418(f32, f32, f32) throw() __attribute__((const));
@@ -211,8 +211,8 @@ extern "C" s32 func_0037A458(char *arg0, char *arg1, s32 arg2, char *arg3) {
         func_003853A0(arg0 + 0x1F4, var_f25);
         func_003853A0(arg0 + 0x200, var_f26);
     } else {
-        func_00384B70(arg0 + 0x1D0, func_00345198(temp_s4) * 0x1.0000000000000p-1f);
-        func_00384B70(arg0 + 0x1DC, 0x1.0000000000000p+1f * func_003451A8(temp_s4));
+        func_00384B70(arg0 + 0x1D0, race__readFloatAt0x658(temp_s4) * 0x1.0000000000000p-1f);
+        func_00384B70(arg0 + 0x1DC, 0x1.0000000000000p+1f * race__readFloatAt0x65C(temp_s4));
         func_003853A0(arg0 + 0x20C, temp_f22);
         func_003853A0(arg0 + 0x218, temp_f22);
         func_003853A0(arg0 + 0x224, temp_f22);
@@ -220,7 +220,7 @@ extern "C" s32 func_0037A458(char *arg0, char *arg1, s32 arg2, char *arg3) {
         func_003853A0(arg0 + 0x1F4, temp_f22);
         func_003853A0(arg0 + 0x200, temp_f22);
     }
-    var_f12 = func_003451B0(temp_s4) / 0x1.3999980000000p+3f;
+    var_f12 = race__readFloatAt0x664(temp_s4) / 0x1.3999980000000p+3f;
     if (var_f12 <= -0x1.8000000000000p+1f) {
         var_f12 = -0x1.8000000000000p+1f;
     }

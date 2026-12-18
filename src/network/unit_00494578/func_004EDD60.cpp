@@ -12,7 +12,7 @@ extern "C" char *func_004EE7A0(Obj*,int);
 extern "C" void func_0057DA20(char*,const char*,...);
 extern "C" int func_0057F238(const char*,const char*) throw();
 extern "C" int func_0057F260(const char*) throw();
-extern "C" int func_005A2F88(const char*) throw();
+extern "C" int newlib__atoi(const char*) throw();
 extern "C" void *func_005A48D8(void*,int,unsigned);
 extern "C" void func_005A6900(char*,const char*,unsigned);
 extern "C" void func_005A6AB0(char*,const char*,unsigned) throw();
@@ -45,7 +45,7 @@ extern "C" void func_004EDD60(Obj *o,int id,const char *name,const char *a,const
   char *p=func_004EE698(o,i);
   for(;;) {
    int c=*p; if(!c) break;
-   if(((unsigned char*)0x006D0E79)[c]&4) { int ix=func_005A2F88(p)-1; int *entry=flags.f+ix; *entry=1; break; }
+   if(((unsigned char*)0x006D0E79)[c]&4) { int ix=newlib__atoi(p)-1; int *entry=flags.f+ix; *entry=1; break; }
    p++;
   }
  }

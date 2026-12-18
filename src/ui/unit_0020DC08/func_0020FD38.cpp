@@ -26,14 +26,14 @@ struct Obj;
 extern "C" s32 func_0024DB78(Obj *arg0, Reader *arg1);
 extern "C" s32 func_005C2A50(Str *self, Str *other, u32 pos, u32 n);
 extern "C" char *func_005C2560(Rep *src);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 

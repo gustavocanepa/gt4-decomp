@@ -10,14 +10,14 @@ extern "C" Str *func_005CB368(Str *,unsigned,unsigned,unsigned,char);
 extern "C" const char *func_0048EDA0(unsigned);
 extern "C" void func_0057DA20(char *,const char *,...);
 extern "C" int func_00485E28(char *,const char *,int,int);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 static inline Rep *str_rep(Str *s) {return (Rep *)s->p-1;}
 static inline char *rep_data(Rep *r) {return (char *)(r+1);}
 static inline int str_length(Str *s) {return str_rep(s)->len;}
 static inline void str_terminate(Str *s) {rep_data(str_rep(s))[str_length(s)]=0;}
 static inline const char *c_str(Str *s) {if(str_length(s)==0)return D_00698458;str_terminate(s);return rep_data(str_rep(s));}
-static inline void release(Str *s) {Rep *q=str_rep(s);if(--q->ref==0) {int size=q->cap+0x10;func_00326798(q,size,4,func_005C11A8()->name);}}
+static inline void release(Str *s) {Rep *q=str_rep(s);if(--q->ref==0) {int size=q->cap+0x10;adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);}}
 extern "C" void func_00229DC8(char *p) {
  Str s;char buf[128];unsigned npos=-1;func_00229CD0(&s,p);
  unsigned pos=func_005DACE0(&s,'/',npos);

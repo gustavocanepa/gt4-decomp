@@ -2,7 +2,7 @@
 
 extern void func_0032E6F8(void *, void *, void *, void *);
 extern void func_003065F0(void *, void *);
-extern void func_0032E448(void *, s32);
+extern void RefHandle__destroy_0032E448(void *, s32);
 extern char D_00306840[];
 
 void func_00306848(void *arg0, void *arg1, void *arg2, void *arg3)
@@ -18,5 +18,5 @@ void func_00306848(void *arg0, void *arg1, void *arg2, void *arg3)
 
     func_0032E6F8(buf, arg1, arg2, arg3);
     func_003065F0(arg0, buf);
-    func_0032E448(buf, 2);
+    RefHandle__destroy_0032E448(buf, 2);
 }

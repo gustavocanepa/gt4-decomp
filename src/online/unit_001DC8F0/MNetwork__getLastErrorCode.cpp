@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern "C" void func_001DC5F8(void *arg0, s32 arg1);
-extern "C" void func_001DC650(void *arg0);
+extern "C" void mNetworkHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0);
 extern "C" void func_001F13C0(s32 *arg0, s32 arg1);
-extern "C" void func_00312318(s32 *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -14,7 +14,7 @@ extern "C" void MNetwork__getLastErrorCode(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_001DC650(sp);
+    mNetwork__initHandleFromCast(sp);
     p1 = sp10;
     func_001F13C0(p1, sp[0]);
     if (arg0 != p1) {
@@ -28,6 +28,6 @@ extern "C" void MNetwork__getLastErrorCode(s32 *arg0) {
         }
         *arg0 = temp_s0;
     }
-    func_00312318(p1, 2);
-    func_001DC5F8(sp, 2);
+    hStringHandle__destroy(p1, 2);
+    mNetworkHandle__destroy(sp, 2);
 }

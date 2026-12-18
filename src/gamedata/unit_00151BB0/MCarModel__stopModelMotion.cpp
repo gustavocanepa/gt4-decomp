@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_00151888(struct Buf00109C40 *arg0);
+extern "C" void mCarModel__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_00153EA8(s32 arg0);
-extern "C" void func_00151830(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mCarModelHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MCarModel__stopModelMotion(void) {
     struct Buf00109C40 buf;
 
-    func_00151888(&buf);
+    mCarModel__initHandleFromCast(&buf);
     func_00153EA8(buf.unk0);
-    func_00151830(&buf, 2);
+    mCarModelHandle__destroy(&buf, 2);
 }

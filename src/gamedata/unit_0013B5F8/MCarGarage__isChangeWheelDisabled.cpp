@@ -9,11 +9,11 @@ struct Dest {
     s32 w[8];
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" void *func_00147D80(void *arg0);
-extern "C" void *func_00441248(void *arg0);
-extern "C" void *func_004454C0(void *arg0);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *arg0);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void *arg0);
+extern "C" void *race__readDoublewordAt0x0(void *arg0);
 extern "C" int func_00448820(void *arg0, Dest *dest);
 extern "C" s32 func_00448980(Dest *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
@@ -38,8 +38,8 @@ extern "C" void MCarGarage__isChangeWheelDisabled(void **arg0, void *arg1) {
     Handle h0;
     Dest d;
     Handle h;
-    func_0013BDC0(&h0, arg1);
-    if (func_00448820(func_004454C0(func_00441248(func_00147D80(h0.p))), &d) != 0) {
+    mCarGarage__initHandleFromCast(&h0, arg1);
+    if (func_00448820(race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(gamedata__readWordAt0x14_00147D80(h0.p))), &d) != 0) {
         s32 v = func_00448980(&d);
         Handle *ph = &h;
         adhoc__boxInt(ph, v != 0);
@@ -51,5 +51,5 @@ extern "C" void MCarGarage__isChangeWheelDisabled(void **arg0, void *arg1) {
         assign(arg0, ph);
         HInt__dtor(ph, 2);
     }
-    func_0013BD68(&h0, 2);
+    mCarGarageHandle__destroy(&h0, 2);
 }

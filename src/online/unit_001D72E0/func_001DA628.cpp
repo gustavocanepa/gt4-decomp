@@ -3,8 +3,8 @@ typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s);
 
 struct Rep {
@@ -15,7 +15,7 @@ struct Rep {
     char *data() { return (char *)(this + 1); }
     char &operator[](u32 s) { return data()[s]; }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -65,10 +65,10 @@ extern "C" void func_004EA398(void *);
 extern "C" int func_001D94F0(void *, int, void *) throw();
 extern "C" int func_001D9A80(void *) throw();
 extern "C" void func_001D9AE0(String *, void *) throw();
-extern "C" void func_00208EE8(void *, const int &);
-extern "C" void func_00208F00(void *, const void *);
-extern "C" void func_0026C458(void *, int);
-extern "C" void func_0026CB90(void *);
+extern "C" void mDomNodeHandle__initRetained(void *, const int &);
+extern "C" void mDomNodeHandle__copyRetained(void *, const void *);
+extern "C" void mXmlHandle__destroy(void *, int);
+extern "C" void mXml__allocateHandle(void *);
 extern "C" int func_0026D320(void *, const char *, int, int);
 
 static inline void parse(void *obj, const String &s) {
@@ -83,7 +83,7 @@ struct Self { char pad0[0x10]; char sub[0x54]; String name; };
 extern "C" void *func_001DA628(void *arg0, Self *arg1, int arg2, void *arg3) {
     String h;
     if (func_001D94F0((void *)arg1, arg2, arg3) == 0) {
-        func_00208EE8(arg0, 0);
+        mDomNodeHandle__initRetained(arg0, 0);
         return arg0;
     }
     if (func_001D9A80((void *)arg1) == 0) {
@@ -91,11 +91,11 @@ extern "C" void *func_001DA628(void *arg0, Self *arg1, int arg2, void *arg3) {
             func_001D9AE0(&h, (void *)arg1);
             h.rep()->release();
         }
-        func_00208EE8(arg0, 0);
+        mDomNodeHandle__initRetained(arg0, 0);
         return arg0;
     }
     {
-        func_0026CB90(&h);
+        mXml__allocateHandle(&h);
         void *obj = h.dat;
         String *name = &arg1->name;
         const char *cs = name->c_str();
@@ -103,8 +103,8 @@ extern "C" void *func_001DA628(void *arg0, Self *arg1, int arg2, void *arg3) {
         arg1 = (Self *)arg1->sub;
         func_0026D320(obj, cs, len, 1);
         close_conn(arg1);
-        func_00208F00(arg0, h.dat + 0x10);
-        func_0026C458(&h, 2);
+        mDomNodeHandle__copyRetained(arg0, h.dat + 0x10);
+        mXmlHandle__destroy(&h, 2);
     }
     return arg0;
 }

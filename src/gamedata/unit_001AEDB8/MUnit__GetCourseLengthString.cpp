@@ -13,16 +13,16 @@ struct Obj { char pad[4]; void *vt; };
 extern Rep D_00659FA8;
 extern s32 PDISTD__UNIT_MANAGER[];
 extern void *D_00624984;
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" char *func_00472898(s32 *);
 extern "C" f32 func_00472C28(s32 *, f32);
 extern "C" void func_00490A40(void *, char *, const char *, int, const char *);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, u32, u32, const char *, u32);
 extern char D_00693038[];
@@ -51,19 +51,19 @@ extern "C" void MUnit__GetCourseLengthString(s32 *out, s32 argCount, Obj **args)
         }
         func_005C2630(textStrPtr, 0, -1, textPtr, func_0057F260(textPtr));
         s32 *resultPtr = result;
-        func_00314B20(resultPtr, textStrPtr);
+        hString__allocateHandle(resultPtr, textStrPtr);
         if (out != resultPtr) {
             s32 newHandle = *resultPtr;
             if (newHandle != 0) RefCounter__retain(newHandle);
             if (*out != 0) RefCounter__release(*out);
             *out = newHandle;
         }
-        func_00312318(resultPtr, 2);
+        hStringHandle__destroy(resultPtr, 2);
         {
             Rep *q = (Rep *)(textStrPtr->p - 0x10);
             if (--q->ref == 0) {
                 s32 size = q->cap + 0x10;
-                func_00326798(q, size, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
             }
         }
     }

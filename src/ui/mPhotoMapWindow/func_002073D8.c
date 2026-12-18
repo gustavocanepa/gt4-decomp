@@ -1,14 +1,14 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00265D98(s32);                             /* extern */
-s32 func_00265E40(s32);                             /* extern */
+s32 ui__testBit13At0x98(s32);                             /* extern */
+s32 ui__testBit14At0x98(s32);                             /* extern */
 s32 func_002662A0(s32);                             /* extern */
 
 s32 func_002073D8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
-    if ((func_00265D98(arg1) == 0) && (func_00265E40(arg1) != 0)) {
+    if ((ui__testBit13At0x98(arg1) == 0) && (ui__testBit14At0x98(arg1) != 0)) {
         if ((func_002662A0(arg0) == 0) || (var_v0 = 1, (func_002662A0(arg1) == 0))) {
             if ((func_002662A0(arg0) == 0) && (func_002662A0(arg1) == 0)) {
                 return 1;

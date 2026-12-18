@@ -10,8 +10,8 @@ struct Obj {
 };
 
 extern "C" void mImageFace__virtual_68(void);
-extern "C" void func_002106E0(Handle *, s32 *);
-extern "C" void func_00210710(Handle *, s32);
+extern "C" void RefHandle__initRetained_002106E0(Handle *, s32 *);
+extern "C" void RefHandle__destroy_00210710(Handle *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -32,9 +32,9 @@ static inline void assign(Handle *dst, Handle *src) {
     {                                   \
         Handle *d = &self->h[i];        \
         z = 0;                          \
-        func_002106E0(&tmp[0], &z);        \
+        RefHandle__initRetained_002106E0(&tmp[0], &z);        \
         assign(d, &tmp[0]);                \
-        func_00210710(&tmp[0], 2);         \
+        RefHandle__destroy_00210710(&tmp[0], 2);         \
     }
 
 extern "C" void mFrameImageFace__virtual_68(Obj *self) {

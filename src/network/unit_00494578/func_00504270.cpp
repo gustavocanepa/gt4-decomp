@@ -4,7 +4,7 @@ struct S { Obj *obj; Node *node; };
 extern Obj D_006497B0;
 extern "C" void func_00503A90(Obj*) throw();
 extern "C" Node *func_00503D80(Obj*,int,int) throw();
-extern "C" void func_00504528(S*);
+extern "C" void network__callWithNonzeroWordAt0x0(S*);
 extern "C" long func_00578560();
 extern "C" void func_00578B10(int);
 extern "C" int func_00504270(S *s,int a,int b) {
@@ -21,7 +21,7 @@ extern "C" int func_00504270(S *s,int a,int b) {
   long start=func_00578560();
   int v = 0x055d4a7f;
   while(!s->node->ready) {
-   func_00504528(s);
+   network__callWithNonzeroWordAt0x0(s);
    func_00578B10(10000);
    if(func_00578560()-start>v) return 0;
   }

@@ -1,0 +1,11 @@
+#include "types.h"
+void *memcpy(void *, const void *, unsigned int);
+
+struct func_0044FA88_arg0 {
+    char pad0[0x8C];
+    f32 unk8C;
+};
+
+void engine__writeFloatAt0x8C(struct func_0044FA88_arg0 *arg0, f32 fparg0) {
+    arg0->unk8C = fparg0;
+}

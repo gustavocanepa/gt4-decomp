@@ -22,8 +22,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_00248C48(void *);
-extern "C" void func_00248BF0(void *, s32);
+extern "C" void * mToolTipFace__initHandleFromCast(void *);
+extern "C" void mToolTipFaceHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -43,14 +43,14 @@ extern "C" void MToolTipFace__get_action_type(s32 *arg0, void *arg1, s32 arg2, c
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_00248C48(buf0);
+        mToolTipFace__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         t1 = vcall_58((char *)*(s32 *)arg3);
         ((struct MToolTipFace__get_action_type_v_s0 *)v_s0)->unk10C = t1;
-        func_00248BF0(buf0, 0x2);
+        mToolTipFaceHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_00248C48(p_s1);
+        mToolTipFace__initHandleFromCast(p_s1);
         adhoc__boxInt(buf0, *(s32 *)((char *)*p_s1 + 0x10c));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -64,6 +64,6 @@ extern "C" void MToolTipFace__get_action_type(s32 *arg0, void *arg1, s32 arg2, c
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_00248BF0(p_s1, 0x2);
+        mToolTipFaceHandle__destroy(p_s1, 0x2);
     }
 }

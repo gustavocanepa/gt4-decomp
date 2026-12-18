@@ -3,7 +3,7 @@ struct View { int data,count,pad[2]; };
 struct Entry { char pad[0x10]; short id; char pad12[2]; float distance; };
 extern "C" void func_00469F08(View *,void *,int);
 extern "C" Entry *func_00469FC8(View *,int);
-extern "C" float func_0046A0B0(void *);
+extern "C" float engine__forwardWordAt0x0ToRaceCourse_getCourseLength(void *);
 extern "C" float func_0046A0C8(void *,int *,int *,float,float,float);
 extern "C" int func_0046B480(void *,int,int,float,float *,float *,float *,int *,int *);
 extern "C" int func_0046BB48(void *,int);
@@ -13,7 +13,7 @@ extern "C" int func_0046ADE8(void **self,int kind,int *outId,float *outX,float *
  int i,id;
  View view;
  int otherId;
- float length=func_0046A0B0(self);
+ float length=engine__forwardWordAt0x0ToRaceCourse_getCourseLength(self);
  int key=func_0046BB48(self,kind);
  if(key==-1) return 0;
  func_00469F08(&view,self,key);

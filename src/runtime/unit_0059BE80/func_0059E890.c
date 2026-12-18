@@ -7,7 +7,7 @@ typedef union { float value; __int32_t word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
-extern float func_005A2E20(float);	/* fabsf */
+extern float newlib__fabsf(float);	/* fabsf */
 extern float func_0059F050(float);	/* __ieee754_sqrtf */
 
 static const float 
@@ -48,7 +48,7 @@ float func_0059E890(float x)
 		return x+x*w;
           }
 	}
-	w = one-func_005A2E20(x);
+	w = one-newlib__fabsf(x);
 	t = w*(float)0.5;
 	p = t*(pS0+t*(pS1+t*(pS2+t*(pS3+t*(pS4+t*pS5)))));
 	q = one+t*(qS1+t*(qS2+t*(qS3+t*qS4)));

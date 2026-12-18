@@ -15,8 +15,8 @@ struct Obj {
 };
 extern "C" void func_00158A88(void *arg0);
 extern "C" s32 func_00202CE8(s32 arg0);
-extern "C" void func_00203620(void *arg0, int arg1);
-extern "C" void func_00203678(void *arg0, void *arg1);
+extern "C" void mColorObjectHandle__destroy(void *arg0, int arg1);
+extern "C" void mColorObject__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void *func_002EFCB0(void *arg0, int arg1);
 extern "C" void func_005A48D8(void *dst, int v, int n);
 
@@ -29,18 +29,18 @@ extern "C" void func_001588C8(Obj *self, void *arg1) {
     func_005A48D8(self->unkD4, 0, 8);
     void *c0 = func_002EFCB0(arg1, 0);
     p = tmp;
-    func_00203678(p, c0);
+    mColorObject__initHandleFromCast(p, c0);
     col[0] = func_00202CE8(p[0] + 0x10);
-    func_00203620(p, 2);
-    func_00203678(p, func_002EFCB0(arg1, 1));
+    mColorObjectHandle__destroy(p, 2);
+    mColorObject__initHandleFromCast(p, func_002EFCB0(arg1, 1));
     col[1] = func_00202CE8(p[0] + 0x10);
-    func_00203620(p, 2);
-    func_00203678(p, func_002EFCB0(arg1, 2));
+    mColorObjectHandle__destroy(p, 2);
+    mColorObject__initHandleFromCast(p, func_002EFCB0(arg1, 2));
     col[2] = func_00202CE8(p[0] + 0x10);
-    func_00203620(p, 2);
-    func_00203678(p, func_002EFCB0(arg1, 3));
+    mColorObjectHandle__destroy(p, 2);
+    mColorObject__initHandleFromCast(p, func_002EFCB0(arg1, 3));
     col[3] = func_00202CE8(p[0] + 0x10);
-    func_00203620(p, 2);
+    mColorObjectHandle__destroy(p, 2);
     n = 0;
     for (i = 0; i < 4; i++) {
         if (col[i] & 0x01000000) n++;

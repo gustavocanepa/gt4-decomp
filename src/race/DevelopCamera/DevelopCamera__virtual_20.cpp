@@ -72,7 +72,7 @@ extern "C" void func_004009F0(void *, Car *);
 extern "C" void func_00400758(void *, s32 *);
 extern "C" void func_003FBAB0(void *, Car *, s32 *, s32);
 extern "C" void CameraSys__CameraControl__init(void *, s32, s32);
-extern "C" void func_00385290(void *);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00385290(void *);
 extern "C" void func_003FF750(void *, s32 *, s32);
 extern "C" f32 func_00578598(s32 *);
 
@@ -95,7 +95,7 @@ static inline void init_window(Window *w, Car *car, s32 *rnd, s32 index, s32 mod
     w->f130 = -1;
     w->f134 = 9;
     w->mode = mode;
-    func_00385290(w->f13C);
+    race__clearWordTripleAt0x8_0x0_0x4_00385290(w->f13C);
     w->index = index;
     w->f190 = -1;
     w->mount = -1;

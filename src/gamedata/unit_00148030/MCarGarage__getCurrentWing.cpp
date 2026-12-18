@@ -8,8 +8,8 @@ struct StringRef_00314B20;
 struct ArrayObj_002EEEB0;
 struct Rep_00659FA8;
 struct Heap_00659988 { const char *field_0; };
-extern "C" Heap_00659988 *func_005C11A8();
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" Heap_00659988 *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" char *func_005C2560(Rep_00659FA8 *);
 extern "C" u32 func_0057F260(const char *);
 extern "C" void RefCounter__retain(void *);
@@ -27,7 +27,7 @@ struct Rep_00659FA8 {
     void release() {
         if (--refs_8 == 0) {
             s32 size = capacity_4 + sizeof(Rep_00659FA8);
-            func_00326798(this, size, 4, func_005C11A8()->field_0);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->field_0);
         }
     }
 };
@@ -73,7 +73,7 @@ struct GarageRef_0013BDC0 : Ref_00309348 {
     GarageRef_0013BDC0(void *) __asm__("func_0013BDC0");
     ~GarageRef_0013BDC0() __asm__("func_0013BD68");
 };
-extern "C" void *func_00147D80(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
 typedef long long s64;
 extern "C" s64 func_00440AF0(void *);
 extern "C" void func_00446EF8(s64, char *);
@@ -84,7 +84,7 @@ extern "C" void MCarGarage__getCurrentWing(Ref_00309348 *destination, void *cont
         s64 id;
         {
             GarageRef_0013BDC0 garage(context);
-            id = func_00440AF0(func_00147D80(garage.field_0));
+            id = func_00440AF0(gamedata__readWordAt0x14_00147D80(garage.field_0));
         }
         char name[0x40];
         __builtin_memcpy(name, D_0068F798, 5);

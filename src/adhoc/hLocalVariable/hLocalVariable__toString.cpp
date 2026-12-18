@@ -45,18 +45,18 @@ extern char D_0069DB10[];
 extern "C" void func_0032B5C0(SS *arg0);
 extern "C" SS *func_0032B808(SS *arg0, const char *arg1);
 extern "C" SS *func_0032B658(SS *self, SS *str);
-extern "C" Str *func_0032B8C0(SS *arg0);
-extern "C" const char *func_00324818(SV *arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" Str *adhoc__returnArgument0_0032B8C0(SS *arg0);
+extern "C" const char *adhoc__forwardWordAt0x10ToHSymID_GetName(SV *arg0);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" Str *hLocalVariable__toString(Str *arg0, SV *arg1) {
     SS ss;
     SS tmp;
     func_0032B5C0(&ss);
     SS *t = func_0032B808(&ss, D_0069DAF0);
-    const char *nm = func_00324818(arg1);
+    const char *nm = adhoc__forwardWordAt0x10ToHSymID_GetName(arg1);
     func_0032B808(func_0032B808(t, nm), D_0069DB00);
     {
         Val *v = arg1->val;
@@ -71,14 +71,14 @@ extern "C" Str *hLocalVariable__toString(Str *arg0, SV *arg1) {
                 Rep *q = (Rep *)(*(s32 *)&pt->p - 0x10);
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
         }
     }
     func_0032B808(&ss, D_0069DB10);
     {
-        s32 p = *(s32 *)&func_0032B8C0(&ss)->p;
+        s32 p = *(s32 *)&adhoc__returnArgument0_0032B8C0(&ss)->p;
         Rep *r = (Rep *)(p - 0x10);
         s32 d = p;
         if (r->sel != 0) {
@@ -92,7 +92,7 @@ extern "C" Str *hLocalVariable__toString(Str *arg0, SV *arg1) {
         Rep *q = (Rep *)(*(s32 *)&ss.p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     return arg0;

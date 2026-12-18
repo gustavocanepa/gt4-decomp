@@ -11,8 +11,8 @@ struct Device {
 extern int D_006454DC;
 extern "C" int func_004EFA68(void) throw();
 extern "C" void func_00574EE8(void *);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_00576A48(void *);
 
 extern "C" void func_004EFAA8(Device *dev) {
@@ -24,10 +24,10 @@ extern "C" void func_004EFAA8(Device *dev) {
         if (dev->running && D_006454DC == 0)
             return func_00576A48(dev->event);
     } else if (func_004EFA68()) {
-        func_00576788(dev->lock);
+        acquireLock(dev->lock);
         if (dev->running)
             func_00574EE8(dev->event);
-        func_005767C0(dev->lock);
+        releaseLock(dev->lock);
         D_006454DC = 0;
     }
 }

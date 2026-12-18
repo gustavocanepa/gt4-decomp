@@ -12,11 +12,11 @@ struct Obj {
     VEntry *vtbl;
 };
 
-extern "C" void func_004AC640(Obj *o);
+extern "C" void network__forwardSecondArgumentToCallWithNonzeroWordAt0x48(Obj *o);
 
 extern "C" void func_004AC5D0(Obj *o) {
     VEntry *e = &o->vtbl[6];
     e->fn((char *)o + e->delta);
-    o->handler = func_004AC640;
+    o->handler = network__forwardSecondArgumentToCallWithNonzeroWordAt0x48;
     o->handlerArg = 0;
 }

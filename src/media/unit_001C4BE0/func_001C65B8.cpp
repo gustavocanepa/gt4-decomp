@@ -8,7 +8,7 @@
 
 typedef int s32;
 extern "C" void free(void *) throw();
-extern "C" void func_001CC060(void *, s32);
+extern "C" void media__resetVptrAndDeleteIfOwned_001CC060(void *, s32);
 extern "C" void func_001D11D0(void *, s32);
 extern "C" void *func_001D16E0(void *, s32);
 extern "C" s32 func_001C6A10(void *, s32, s32);

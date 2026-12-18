@@ -10,9 +10,9 @@ struct RacePhotoModeCameraManagerLayout {
 };
 
 extern "C" void DevelopCamera__virtual_24(void *arg0);
-extern "C" void func_0036FD88(void *arg0, f32 fparg0, f32 fparg1);
+extern "C" void race__writeFloatPairAt0xD4And0xD0(void *arg0, f32 fparg0, f32 fparg1);
 
 extern "C" void RacePhotoModeCameraManager__virtual_24(RacePhotoModeCameraManagerLayout *arg0) {
     DevelopCamera__virtual_24(arg0);
-    func_0036FD88(arg0->unkE28, arg0->unk9C0, arg0->unk9D4);
+    race__writeFloatPairAt0xD4And0xD0(arg0->unkE28, arg0->unk9C0, arg0->unk9D4);
 }

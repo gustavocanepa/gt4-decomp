@@ -3,7 +3,7 @@
 extern "C" void func_002CBED0(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002CB6A0(void *handle, s32 flags);
+extern "C" void mRandomHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MRandom__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MRandom__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002CB6A0(temporaryHandle, 2);
+    mRandomHandle__destroy(temporaryHandle, 2);
 }

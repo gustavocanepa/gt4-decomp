@@ -3,7 +3,7 @@
 extern "C" void func_00289900(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002896A8(void *handle, s32 flags);
+extern "C" void mCrossTransitionHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MCrossTransition__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MCrossTransition__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002896A8(temporaryHandle, 2);
+    mCrossTransitionHandle__destroy(temporaryHandle, 2);
 }

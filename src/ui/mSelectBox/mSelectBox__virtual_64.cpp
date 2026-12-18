@@ -5,8 +5,8 @@ struct Obj {
     s32 h;
 };
 
-extern "C" void func_002F9B08(void *arg0, s32 *arg1);
-extern "C" void func_002F9B38(void *arg0, int arg1);
+extern "C" void hFunctionObjectHandle__initRetained(void *arg0, s32 *arg1);
+extern "C" void hFunctionObjectHandle__destroy(void *arg0, int arg1);
 extern "C" void IfWidget__structor_0(Obj *self);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
@@ -19,7 +19,7 @@ extern "C" void mSelectBox__virtual_64(Obj *self) {
     s32 oldVal;
     IfWidget__structor_0(self);
     zero = 0;
-    func_002F9B08(buf, &zero);
+    hFunctionObjectHandle__initRetained(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -32,5 +32,5 @@ extern "C" void mSelectBox__virtual_64(Obj *self) {
         }
         *dst = newVal;
     }
-    func_002F9B38(buf, 2);
+    hFunctionObjectHandle__destroy(buf, 2);
 }

@@ -10,7 +10,7 @@ extern "C" float func_002313E0(View *);
 extern "C" float func_00231400(View *);
 extern "C" float func_00231420(View *);
 extern "C" float func_00231440(View *);
-extern "C" void mWidget__virtual_70(Self *,View *,int);
+extern "C" void mWidget__noOp(Self *,View *,int);
 extern "C" void func_00331E80(Image *,int,int,float,float,float,float,float);
 extern "C" void func_004A1638(int);
 extern "C" void pglFrontFace(int);
@@ -30,7 +30,7 @@ static inline void set(V4 *p,float x,float y,float z,float w) { p->x=x; p->y=y; 
 extern "C" void mPhotoRenderFace__virtual_70(Self *self,View *view,int draw) {
     V4 r;
     V4 origin;
-    mWidget__virtual_70(self,view,0);
+    mWidget__noOp(self,view,0);
     if (draw) {
         Context *c = func_00197798(view);
         if (c && c->busy) return;

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" void func_00312370(s32 *arg0);
+extern "C" void hString__initHandleFromCast(s32 *arg0);
 extern "C" void func_00314E38(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_00312318(s32 *arg0, s32 arg1);
-extern "C" void func_00312318(s32 *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void hStringHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void string__upcase(s32 *arg0) {
     s32 buf0[4];
@@ -14,7 +14,7 @@ extern "C" void string__upcase(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_00312370(p1);
+    hString__initHandleFromCast(p1);
     func_00314E38(buf0, *p1);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -27,6 +27,6 @@ extern "C" void string__upcase(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_00312318(buf0, 2);
-    func_00312318(p1, 2);
+    hStringHandle__destroy(buf0, 2);
+    hStringHandle__destroy(p1, 2);
 }

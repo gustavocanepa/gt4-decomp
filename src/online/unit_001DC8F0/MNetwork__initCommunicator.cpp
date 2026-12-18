@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_001DC650(struct Buf00109C40 *arg0);
+extern "C" void mNetwork__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_001F66B8(s32 arg0);
-extern "C" void func_001DC5F8(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mNetworkHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MNetwork__initCommunicator(void) {
     struct Buf00109C40 buf;
 
-    func_001DC650(&buf);
+    mNetwork__initHandleFromCast(&buf);
     func_001F66B8(buf.unk0);
-    func_001DC5F8(&buf, 2);
+    mNetworkHandle__destroy(&buf, 2);
 }

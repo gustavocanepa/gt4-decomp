@@ -104,25 +104,25 @@ struct Axis {
 } __attribute__((aligned(16)));
 
 extern "C" {
-f32 *func_00385BA8(void *);
-f32 *func_00385C58(void *);
-f32 *func_00385C68(void *);
-f32 *func_00385C78(void *);
-s32 *func_00385F80(void *);
-s32 *func_00385F90(void *);
-s32 *func_00385FB0(void *);
-s32 *func_00385FC0(void *);
-f32 *func_00386278(void *);
-f32 *func_00386288(void *);
-f32 *func_00386298(void *);
-f32 *func_003863A8(void *);
-f32 *func_003863B8(void *);
-f32 *func_003863C8(void *);
-f32 *func_00386438(void *);
-f32 *func_00386448(void *);
-f32 *func_00386458(void *);
-f32 *func_00386568(void *);
-f32 *func_00386578(void *);
+f32 *race__readWordAt0x0Plus0x34_00385BA8(void *);
+f32 *race__readWordAt0x0Plus0x58_00385C58(void *);
+f32 *race__readWordAt0x0Plus0x5C_00385C68(void *);
+f32 *race__readWordAt0x0Plus0x60_00385C78(void *);
+s32 *race__readWordAt0x0Plus0x1C_00385F80(void *);
+s32 *race__readWordAt0x0Plus0x20_00385F90(void *);
+s32 *race__readWordAt0x0Plus0x28_00385FB0(void *);
+s32 *race__readWordAt0x0Plus0x2C_00385FC0(void *);
+f32 *race__readWordAt0x0Plus0x30_00386278(void *);
+f32 *race__readWordAt0x0Plus0x34_00386288(void *);
+f32 *race__readWordAt0x0Plus0x38_00386298(void *);
+f32 *race__readWordAt0x0Plus0x7C_003863A8(void *);
+f32 *race__readWordAt0x0Plus0x80_003863B8(void *);
+f32 *race__readWordAt0x0Plus0x84_003863C8(void *);
+f32 *race__readWordAt0x0Plus0xA0_00386438(void *);
+f32 *race__readWordAt0x0Plus0xA4_00386448(void *);
+f32 *race__readWordAt0x0Plus0xA8_00386458(void *);
+f32 *race__readWordAt0x0Plus0xF4_00386568(void *);
+f32 *race__readWordAt0x0Plus0xF8_00386578(void *);
 s32 func_0040D5C8(Head *);
 s32 func_0040D600(Head *);
 Rival *func_0040D800(Nearby *, Car *, World *);
@@ -137,16 +137,16 @@ Vec func_00421DF8(const Vec &, f32, f32, f32);
 Vec Numerical_Math__Quaternion__rotate(const Vec &, const Vec &);
 f32 *func_00423AA0(f32 *, const Vec *, const Vec *, const Vec *);
 void *DRIVERSUPPORT_NAME__GetMotoristDynamicParameter();
-f32 func_0044F930(void *);
-f32 func_0044F940(void *);
-f32 func_0044F950(void *);
-f32 func_0044F960(void *);
-f32 func_0044F970(void *);
-f32 func_0044F980(void *);
-f32 func_0044FA00(void *);
-f32 func_0044FA10(void *);
-f32 func_0044FA20(void *);
-s32 func_0044FBE0(void *);
+f32 engine__readFloatAt0x38_0044F930(void *);
+f32 engine__readFloatAt0x3C_0044F940(void *);
+f32 engine__readFloatAt0x40_0044F950(void *);
+f32 engine__readFloatAt0x44(void *);
+f32 engine__readFloatAt0x48(void *);
+f32 engine__readFloatAt0x4C(void *);
+f32 engine__readFloatAt0x6C(void *);
+f32 engine__readFloatAt0x70(void *);
+f32 engine__readFloatAt0x74(void *);
+s32 engine__readWordAt0x100(void *);
 f32 func_0057D118(f32, f32);
 f32 func_0057D1F0(f32);
 f32 func_0057D2B8(f32);
@@ -167,7 +167,7 @@ static inline f32 random01(u32 *seed) {
 }
 static inline f32 randomRange(u32 *seed, f32 lo, f32 hi) { return (hi - lo) * random01(seed) + lo; }
 
-static inline f32 lookLimit(Head *h) { return h->cockpit ? func_0044F940(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) : func_0044F930(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()); }
+static inline f32 lookLimit(Head *h) { return h->cockpit ? engine__readFloatAt0x3C_0044F940(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) : engine__readFloatAt0x38_0044F930(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()); }
 static inline void rivalPosition(Rival *r, Vec &p) {
     p[0] = func_00344798(r, 0.0f);
     p[1] = func_003447F8(r, 0.0f);
@@ -177,10 +177,10 @@ static inline void scale(Vec &out, Vec v, f32 t) { Vec r(v); r[0] *= t; r.f.y *=
 extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
     f32 yaw = 0.0f;
     Axis axes[3];
-    axes[0].init(func_00386278(h->a8), func_00385C58(h->a0));
-    axes[1].init(func_00386288(h->a8), func_00385C68(h->a0));
-    axes[2].init(func_00386298(h->a8), func_00385C78(h->a0));
-    s32 prev = *func_00385F80(h->ac);
+    axes[0].init(race__readWordAt0x0Plus0x30_00386278(h->a8), race__readWordAt0x0Plus0x58_00385C58(h->a0));
+    axes[1].init(race__readWordAt0x0Plus0x34_00386288(h->a8), race__readWordAt0x0Plus0x5C_00385C68(h->a0));
+    axes[2].init(race__readWordAt0x0Plus0x38_00386298(h->a8), race__readWordAt0x0Plus0x60_00385C78(h->a0));
+    s32 prev = *race__readWordAt0x0Plus0x1C_00385F80(h->ac);
     Car *car = h->car;
     World *world = car->world;
     Nearby n;
@@ -189,119 +189,119 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
         f32 d2 = n.pos[0] * n.pos[0] + n.pos[1] * n.pos[1] + n.pos[2] * n.pos[2];
         s32 passing = 0;
         if (n.pos[2] > 0.0f && h->speed < -11.111111f) {
-            f32 rate = h->cockpit ? func_0044F960(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) : func_0044F950(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
-            if (d2 < 225.0f) *func_00386438(h->a8) += rate * h->dt;
-            else if (d2 < 625.0f) *func_00386438(h->a8) += rate * 0.5f * h->dt;
-            else if (d2 < 6400.0f) *func_00386438(h->a8) -= rate * 0.5f * h->dt;
-            if (*func_00386438(h->a8) > 1.0f) {
+            f32 rate = h->cockpit ? engine__readFloatAt0x44(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) : engine__readFloatAt0x40_0044F950(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+            if (d2 < 225.0f) *race__readWordAt0x0Plus0xA0_00386438(h->a8) += rate * h->dt;
+            else if (d2 < 625.0f) *race__readWordAt0x0Plus0xA0_00386438(h->a8) += rate * 0.5f * h->dt;
+            else if (d2 < 6400.0f) *race__readWordAt0x0Plus0xA0_00386438(h->a8) -= rate * 0.5f * h->dt;
+            if (*race__readWordAt0x0Plus0xA0_00386438(h->a8) > 1.0f) {
                 if (h->cockpit || func_0040D600(h)) {
-                    if (n.pos[0] > 0.0f) *func_00385FC0(h->ac) = 1;
-                    else *func_00385FC0(h->ac) = 0;
+                    if (n.pos[0] > 0.0f) *race__readWordAt0x0Plus0x2C_00385FC0(h->ac) = 1;
+                    else *race__readWordAt0x0Plus0x2C_00385FC0(h->ac) = 0;
                     passing = 1;
-                    *func_00385F80(h->ac) = 4;
+                    *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 4;
                 } else {
-                    *func_00386438(h->a8) = 0.95f;
+                    *race__readWordAt0x0Plus0xA0_00386438(h->a8) = 0.95f;
                 }
-            } else if (*func_00386438(h->a8) < 0.0f) {
-                *func_00386438(h->a8) = 0.0f;
+            } else if (*race__readWordAt0x0Plus0xA0_00386438(h->a8) < 0.0f) {
+                *race__readWordAt0x0Plus0xA0_00386438(h->a8) = 0.0f;
             }
         }
-        if (passing != 1 && *func_00385F90(h->ac) == -1 && n.pos[2] < 0.0f && n.vel.f.y < -11.111111f
-            && d2 > 25.0f && d2 < 625.0f && *func_00386448(h->a8) == 0.0f) {
-            *func_00385F90(h->ac) = near->id;
-            *func_00385F80(h->ac) = 6;
-            *func_00386448(h->a8) = 1.0f;
+        if (passing != 1 && *race__readWordAt0x0Plus0x20_00385F90(h->ac) == -1 && n.pos[2] < 0.0f && n.vel.f.y < -11.111111f
+            && d2 > 25.0f && d2 < 625.0f && *race__readWordAt0x0Plus0xA4_00386448(h->a8) == 0.0f) {
+            *race__readWordAt0x0Plus0x20_00385F90(h->ac) = near->id;
+            *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 6;
+            *race__readWordAt0x0Plus0xA4_00386448(h->a8) = 1.0f;
         }
     }
     if (h->cockpit) {
-        if (*func_00385F80(h->ac) == 1 && func_0040D5C8(h)) {
-            f32 *p = func_00386458(h->a8);
+        if (*race__readWordAt0x0Plus0x1C_00385F80(h->ac) == 1 && func_0040D5C8(h)) {
+            f32 *p = race__readWordAt0x0Plus0xA8_00386458(h->a8);
             *p -= randomRange(seed, 0.1f, 0.25f) * h->dt;
-            if (*func_00386458(h->a8) < 0.0f) {
-                *func_00385F80(h->ac) = 2;
-                *func_00386458(h->a8) = 1.0f;
+            if (*race__readWordAt0x0Plus0xA8_00386458(h->a8) < 0.0f) {
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 2;
+                *race__readWordAt0x0Plus0xA8_00386458(h->a8) = 1.0f;
             }
-        } else if (*func_00385F80(h->ac) == 2) {
-            f32 *p = func_00386458(h->a8);
+        } else if (*race__readWordAt0x0Plus0x1C_00385F80(h->ac) == 2) {
+            f32 *p = race__readWordAt0x0Plus0xA8_00386458(h->a8);
             *p -= randomRange(seed, 0.5f, 1.0f) * h->dt;
-            if (*func_00386458(h->a8) < 0.0f) {
-                *func_00385F80(h->ac) = 1;
-                *func_00386458(h->a8) = 1.0f;
+            if (*race__readWordAt0x0Plus0xA8_00386458(h->a8) < 0.0f) {
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
+                *race__readWordAt0x0Plus0xA8_00386458(h->a8) = 1.0f;
             }
         }
     }
     f32 limit = lookLimit(h);
     if (mode != 2) {
-        switch (*func_00385F80(h->ac)) {
+        switch (*race__readWordAt0x0Plus0x1C_00385F80(h->ac)) {
         case 0:
         case 1:
             if (h->fixed) {
-                *func_00385F80(h->ac) = 0;
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 0;
             } else if (-h->speed < limit) {
-                *func_00385F80(h->ac) = 3;
-                if (randomRange(seed, 0.0f, 1.0f) < 0.5f) *func_00385FC0(h->ac) = 0;
-                else *func_00385FC0(h->ac) = 1;
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 3;
+                if (randomRange(seed, 0.0f, 1.0f) < 0.5f) *race__readWordAt0x0Plus0x2C_00385FC0(h->ac) = 0;
+                else *race__readWordAt0x0Plus0x2C_00385FC0(h->ac) = 1;
             } else {
-                *func_00385F80(h->ac) = 1;
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
             }
             break;
         case 3:
-            if (limit <= -h->speed) *func_00385F80(h->ac) = 1;
+            if (limit <= -h->speed) *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
             break;
         case 4: {
-            f32 *p = func_00386438(h->a8);
-            *p -= func_0044F970(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
-            if (*func_00386438(h->a8) < 0.5f) *func_00385F80(h->ac) = 5;
+            f32 *p = race__readWordAt0x0Plus0xA0_00386438(h->a8);
+            *p -= engine__readFloatAt0x48(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
+            if (*race__readWordAt0x0Plus0xA0_00386438(h->a8) < 0.5f) *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 5;
             break;
         }
         case 5: {
-            f32 *p = func_00386438(h->a8);
-            *p -= func_0044F970(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
-            if (*func_00386438(h->a8) < 0.0f) {
-                *func_00386438(h->a8) = 0.0f;
-                *func_00385F80(h->ac) = 1;
+            f32 *p = race__readWordAt0x0Plus0xA0_00386438(h->a8);
+            *p -= engine__readFloatAt0x48(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
+            if (*race__readWordAt0x0Plus0xA0_00386438(h->a8) < 0.0f) {
+                *race__readWordAt0x0Plus0xA0_00386438(h->a8) = 0.0f;
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
             }
             break;
         }
         case 6: {
-            f32 *p = func_00386448(h->a8);
-            *p -= func_0044F980(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
-            if (*func_00386448(h->a8) < 0.5f) {
-                *func_00385F80(h->ac) = 7;
-                *func_00385F90(h->ac) = -1;
+            f32 *p = race__readWordAt0x0Plus0xA4_00386448(h->a8);
+            *p -= engine__readFloatAt0x4C(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
+            if (*race__readWordAt0x0Plus0xA4_00386448(h->a8) < 0.5f) {
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 7;
+                *race__readWordAt0x0Plus0x20_00385F90(h->ac) = -1;
             }
             break;
         }
         case 7: {
-            f32 *p = func_00386448(h->a8);
-            *p -= func_0044F980(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
-            if (*func_00386448(h->a8) < 0.0f) {
-                *func_00386448(h->a8) = 0.0f;
-                *func_00385F80(h->ac) = 1;
+            f32 *p = race__readWordAt0x0Plus0xA4_00386448(h->a8);
+            *p -= engine__readFloatAt0x4C(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) * h->dt * 0.5f;
+            if (*race__readWordAt0x0Plus0xA4_00386448(h->a8) < 0.0f) {
+                *race__readWordAt0x0Plus0xA4_00386448(h->a8) = 0.0f;
+                *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
             }
             break;
         }
         }
     } else {
-        *func_00385F80(h->ac) = 1;
+        *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
     }
 
     yaw = 0.0f; /* reset again before the gaze switch, as in the original */
     f32 maxYaw = 0.5235987f;
-    switch (*func_00385F80(h->ac)) {
+    switch (*race__readWordAt0x0Plus0x1C_00385F80(h->ac)) {
     case 0:
     case 1:
     case 5:
     case 7: {
         s32 seen = 0;
-        if (func_0044FBE0(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) == 1) mode = 1;
-        if (*func_00385F80(h->ac) == 0) mode = 1;
+        if (engine__readWordAt0x100(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) == 1) mode = 1;
+        if (*race__readWordAt0x0Plus0x1C_00385F80(h->ac) == 0) mode = 1;
         Vec target, d;
         f32 range;
         if (mode == 0) {
-            f32 v = absf(*func_00385BA8(h->a0));
-            if (v < func_0044FA10(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter())) *func_00386568(h->a8) += h->dt;
-            else *func_00386568(h->a8) = 0.0f;
+            f32 v = absf(*race__readWordAt0x0Plus0x34_00385BA8(h->a0));
+            if (v < engine__readFloatAt0x70(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter())) *race__readWordAt0x0Plus0xF4_00386568(h->a8) += h->dt;
+            else *race__readWordAt0x0Plus0xF4_00386568(h->a8) = 0.0f;
             if (func_00350CE8(h->car, &target) == 0) {
                 mode = 1;
             } else {
@@ -311,16 +311,16 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
                 d[2] = target.f.z - h->pz;
                 d = Numerical_Math__Quaternion__rotate(h->rot, d);
                 f32 angle = func_0057D118(d[0], -d[2]);
-                range = func_0044FA00(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+                range = engine__readFloatAt0x6C(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
                 if (absf(angle) < range
-                    || (range <= *func_00386578(h->a8) && angle <= -range)
-                    || (*func_00386578(h->a8) <= -range && range <= angle)) {
-                    *func_00386568(h->a8) = 0.0f;
+                    || (range <= *race__readWordAt0x0Plus0xF8_00386578(h->a8) && angle <= -range)
+                    || (*race__readWordAt0x0Plus0xF8_00386578(h->a8) <= -range && range <= angle)) {
+                    *race__readWordAt0x0Plus0xF4_00386568(h->a8) = 0.0f;
                 } else {
-                    f32 *t = func_00386568(h->a8);
-                    if (func_0044FA20(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) <= *t) mode = 1;
+                    f32 *t = race__readWordAt0x0Plus0xF4_00386568(h->a8);
+                    if (engine__readFloatAt0x74(DRIVERSUPPORT_NAME__GetMotoristDynamicParameter()) <= *t) mode = 1;
                 }
-                *func_00386578(h->a8) = angle;
+                *race__readWordAt0x0Plus0xF8_00386578(h->a8) = angle;
             }
         }
         s32 again;
@@ -341,9 +341,9 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
                     if (pitch > 0.5235987f) e[1] = 0x1.279a6ap-1f * flat + eye;
                     else if (pitch < -0.5235987f) e[1] = -0x1.279a6ap-1f * flat + eye;
                     else e[1] = func_0057D380(pitch) * flat + eye;
-                    *func_003863A8(h->a8) = e[0];
-                    *func_003863B8(h->a8) = e[1];
-                    *func_003863C8(h->a8) = e[2];
+                    *race__readWordAt0x0Plus0x7C_003863A8(h->a8) = e[0];
+                    *race__readWordAt0x0Plus0x80_003863B8(h->a8) = e[1];
+                    *race__readWordAt0x0Plus0x84_003863C8(h->a8) = e[2];
                 } else {
                     again = 1;
                     mode = 1;
@@ -355,7 +355,7 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
                 /* fall through */
             case 1: {
                 f32 s = minf(maxf(h->steer, -maxYaw), maxYaw);
-                if (*func_00385F80(h->ac) == 0) s *= 0.1f;
+                if (*race__readWordAt0x0Plus0x1C_00385F80(h->ac) == 0) s *= 0.1f;
                 func_0040DD38(h, s, 0.0f);
                 break;
             }
@@ -365,21 +365,21 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
     }
     case 3:
     case 4:
-        *func_00386568(h->a8) = 0.0f;
+        *race__readWordAt0x0Plus0xF4_00386568(h->a8) = 0.0f;
         if (h->geo->HasBackmirror()) {
-            *func_003863A8(h->a8) = h->geo->GetBackmirrorPosition_X(0.0f);
-            *func_003863B8(h->a8) = h->geo->GetBackmirrorPosition_Y(0.0f);
-            *func_003863C8(h->a8) = h->geo->GetBackmirrorPosition_Z(0.0f) - 0.5f;
+            *race__readWordAt0x0Plus0x7C_003863A8(h->a8) = h->geo->GetBackmirrorPosition_X(0.0f);
+            *race__readWordAt0x0Plus0x80_003863B8(h->a8) = h->geo->GetBackmirrorPosition_Y(0.0f);
+            *race__readWordAt0x0Plus0x84_003863C8(h->a8) = h->geo->GetBackmirrorPosition_Z(0.0f) - 0.5f;
         } else {
-            if (*func_00385FC0(h->ac) == 0) yaw = 0x1.921fb4p-1f;
-            else if (*func_00385FC0(h->ac) == 1) yaw = -0x1.921fb4p-1f;
+            if (*race__readWordAt0x0Plus0x2C_00385FC0(h->ac) == 0) yaw = 0x1.921fb4p-1f;
+            else if (*race__readWordAt0x0Plus0x2C_00385FC0(h->ac) == 1) yaw = -0x1.921fb4p-1f;
             func_0040DD38(h, yaw, 0.0f);
         }
         break;
     case 6:
         for (s32 i = 0; i < world->count; i++) {
             Rival *r = func_0034C190(world, i);
-            if (r->id != *func_00385F90(h->ac)) continue;
+            if (r->id != *race__readWordAt0x0Plus0x20_00385F90(h->ac)) continue;
             Vec d;
             rivalPosition(r, d);
             d[0] -= h->px;
@@ -391,9 +391,9 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
             if (l2 > 0.01f) {
                 Vec n;
                 s32 spare[4]; /* unused; reproduces the original frame layout */
-                *func_003863A8(h->a8) = d[0];
-                *func_003863B8(h->a8) = d[1];
-                *func_003863C8(h->a8) = d[2];
+                *race__readWordAt0x0Plus0x7C_003863A8(h->a8) = d[0];
+                *race__readWordAt0x0Plus0x80_003863B8(h->a8) = d[1];
+                *race__readWordAt0x0Plus0x84_003863C8(h->a8) = d[2];
                 f32 inv = 1.0f / l2;
                 scale(n, d, inv);
                 d = n;
@@ -406,23 +406,23 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
         }
         break;
     case 2:
-        if (*func_00386458(h->a8) == 1.0f) {
+        if (*race__readWordAt0x0Plus0xA8_00386458(h->a8) == 1.0f) {
             f32 a = randomRange(seed, -1.0f, 1.0f) * 0x1.921fb4p-1f;
             f32 b = randomRange(seed, -1.0f, 1.0f) * 0x1.41b2f4p-3f;
             func_0040DD38(h, a, b);
         }
         break;
     case 11:
-        *func_00385F80(h->ac) = 1;
+        *race__readWordAt0x0Plus0x1C_00385F80(h->ac) = 1;
         break;
     case 10:
-        *func_003863A8(h->a8) = h->geo->GetOppositeSeatPosition_X(0.0f);
-        *func_003863B8(h->a8) = h->geo->GetOppositeSeatPosition_Y(0.0f) + 0.8f;
-        *func_003863C8(h->a8) = h->geo->GetOppositeSeatPosition_Z(0.0f) - 0.5f;
+        *race__readWordAt0x0Plus0x7C_003863A8(h->a8) = h->geo->GetOppositeSeatPosition_X(0.0f);
+        *race__readWordAt0x0Plus0x80_003863B8(h->a8) = h->geo->GetOppositeSeatPosition_Y(0.0f) + 0.8f;
+        *race__readWordAt0x0Plus0x84_003863C8(h->a8) = h->geo->GetOppositeSeatPosition_Z(0.0f) - 0.5f;
         break;
     }
 
-    if (*func_00385F80(h->ac) != prev) {
+    if (*race__readWordAt0x0Plus0x1C_00385F80(h->ac) != prev) {
         axes[0].stop();
         axes[1].stop();
         axes[2].stop();
@@ -434,9 +434,9 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
     seat.f.y = h->geo->GetSeatPosition_Y(0.0f) + 0.8f;
     seat.f.z = h->geo->GetSeatPosition_Z(0.0f);
     Vec d;
-    d.f.x = *func_003863A8(h->a8) - seat.f.x;
-    d.f.y = *func_003863B8(h->a8) - seat.f.y;
-    d.f.z = *func_003863C8(h->a8) - seat.f.z;
+    d.f.x = *race__readWordAt0x0Plus0x7C_003863A8(h->a8) - seat.f.x;
+    d.f.y = *race__readWordAt0x0Plus0x80_003863B8(h->a8) - seat.f.y;
+    d.f.z = *race__readWordAt0x0Plus0x84_003863C8(h->a8) - seat.f.z;
     f32 l2 = d.f.x * d.f.x + d.f.y * d.f.y + d.f.z * d.f.z;
     if (l2 > 0.001f) {
         f32 r = rsqrt(l2);
@@ -472,7 +472,7 @@ extern "C" void func_0040DDC0(Head *h, s32 mode, u32 *seed) {
     d.f.x += seat.f.x;
     d.f.y += seat.f.y;
     d.f.z += seat.f.z;
-    if (*func_00385FB0(h->ac) == 1) {
+    if (*race__readWordAt0x0Plus0x28_00385FB0(h->ac) == 1) {
         axes[0].place(d.f.x);
         axes[1].place(d.f.y);
         axes[2].place(d.f.z);

@@ -17,7 +17,7 @@ extern "C" void func_00545FC0(u32 *, u32 *);
 extern "C" void func_00546038(u32 *, u32 *, u32);
 extern "C" void func_005460C8(u32 *, u32 *);
 extern "C" void func_005464B0(u32 *, u32 *, u32 *);
-extern "C" void func_005A2E98(const char *, int, const char *);
+extern "C" void newlib___assert(const char *, int, const char *);
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void func_00545558(u32 *dst, u32 *base, u32 *exponent, u32 *modulus) {
     u32 t[32], a[32], r[32], x[32];
@@ -25,12 +25,12 @@ extern "C" void func_00545558(u32 *dst, u32 *base, u32 *exponent, u32 *modulus) 
     nbits = func_00545A54(modulus);
     ebits = func_00545A54(exponent);
     if (func_00544880(modulus)) {
-        func_005A2E98("/usr/people/ikiuo/work/rtime/rtime-040920/rt_crypt/src/LargeInt.c", 0x3E4, "0");
+        newlib___assert("/usr/people/ikiuo/work/rtime/rtime-040920/rt_crypt/src/LargeInt.c", 0x3E4, "0");
         func_005A4724(dst, modulus, 0x80);
         return;
     }
     if (func_00544870(modulus)) {
-        func_005A2E98("/usr/people/ikiuo/work/rtime/rtime-040920/rt_crypt/src/LargeInt.c", 0x3EE, "0");
+        newlib___assert("/usr/people/ikiuo/work/rtime/rtime-040920/rt_crypt/src/LargeInt.c", 0x3EE, "0");
         func_00544EC8(dst, base, exponent, modulus);
         return;
     }

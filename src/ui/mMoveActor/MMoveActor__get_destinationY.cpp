@@ -22,8 +22,8 @@ static inline f32 vcall_60(char *o) {
     VEntry_60 *e = &((VObj_60 *)o)->vtbl[12];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002C03E0(void *);
-extern "C" void func_002C0388(void *, s32);
+extern "C" void * mMoveActor__initHandleFromCast(void *);
+extern "C" void mMoveActorHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -43,14 +43,14 @@ extern "C" void MMoveActor__get_destinationY(s32 *arg0, void *arg1, s32 arg2, ch
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_002C03E0(buf0);
+        mMoveActor__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         t1 = vcall_60((char *)*(s32 *)arg3);
         ((struct MMoveActor__get_destinationY_v_s0 *)v_s0)->unk2C = t1;
-        func_002C0388(buf0, 0x2);
+        mMoveActorHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_002C03E0(p_s1);
+        mMoveActor__initHandleFromCast(p_s1);
         adhoc__boxFloat(buf0, *(f32 *)((char *)*p_s1 + 0x2c));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -64,6 +64,6 @@ extern "C" void MMoveActor__get_destinationY(s32 *arg0, void *arg1, s32 arg2, ch
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 0x2);
-        func_002C0388(p_s1, 0x2);
+        mMoveActorHandle__destroy(p_s1, 0x2);
     }
 }

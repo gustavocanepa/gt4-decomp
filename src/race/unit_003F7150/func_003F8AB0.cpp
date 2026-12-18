@@ -11,7 +11,7 @@ extern "C" void func_0035DF80(void *,int,int,int);
 extern "C" void DynamicsConductor__ReportDifferenceFromRecord(void *,int,u32);
 extern "C" void RaceDisplayGeneralTimeEvent__structor_1(void *,int,int,u32,u32,int);
 extern "C" int ToyotaPrius_GetAverageGasMileage10(void *);
-extern "C" int func_003C0B80(void *);
+extern "C" int race__return5(void *);
 extern "C" u32 RaceOrganization__getLicenseRank(void *,int);
 extern int D_006244E8;
 struct Pair {int rank;u32 time;void set(int a,u32 b){rank=a;time=b;}};
@@ -29,7 +29,7 @@ extern "C" void func_003F8AB0(u8 *self,u8 *object,u32 time) {
             func_0035DF80(owner,5,state[0x440],2);
         } else {
             u8 *config=self+0xf818;
-            int n=func_003C0B80(owner);
+            int n=race__return5(owner);
             int rank=0;
             if(config[0x40]<3u) {
                 for(int i=0;i<n;i++) {

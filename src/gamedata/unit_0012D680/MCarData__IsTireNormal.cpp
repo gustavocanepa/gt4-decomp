@@ -37,8 +37,8 @@ struct VObj {
 
 extern char D_0068E7F8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -62,15 +62,15 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
 
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *arg0);
-extern "C" void func_00312318(void *arg0, s32 arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
 extern "C" const char *func_00314AD8(s32 arg0);
 static inline void empty(Str *s) {
     Rep *q = &D_00659FA8;
@@ -92,9 +92,9 @@ extern "C" void MCarData__IsTireNormal(s32 *arg0, s32 arg1, void *arg2) {
         s32 success;
         s32 newVal, oldVal;
         pu = &u;
-        func_00312370(pu, arg2);
+        hString__initHandleFromCast(pu, arg2);
         success = func_00448AD0(func_00314AD8(pu->h[0]), dest);
-        func_00312318(pu, 2);
+        hStringHandle__destroy(pu, 2);
         if (success) {
             adhoc__boxInt(pu, ((unsigned char *)dest)[0x30] != 0);
             if (arg0 != pu->h) {

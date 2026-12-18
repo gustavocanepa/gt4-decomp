@@ -52,15 +52,15 @@ extern "C" int func_0054A370(int) throw();
 extern "C" int func_0054A8A8(int, int) throw() __attribute__((const));
 extern "C" void func_00549858(char *, int, int) throw();
 extern "C" int func_00561F68(int, int, const char *, int, int, CardEntry *);
-extern "C" void func_00576788(char *);
-extern "C" void func_005767C0(char *);
+extern "C" void acquireLock(char *);
+extern "C" void releaseLock(char *);
 extern "C" int func_0057F238(const char *, const char *);
 extern "C" char *func_005A609C(char *, const char *);
 extern "C" void *func_005A48D8(void *, int, u32);
 
 extern "C" int func_0054B1A8(int id, const char *path, Entry *out, int start, u32 count) {
     int status = 1;
-    func_00576788(D_0064C3E4 + 0x34);
+    acquireLock(D_0064C3E4 + 0x34);
     if (func_0054A370(id)) {
         int q = id / 4;
         int r = id - q * 4;
@@ -138,6 +138,6 @@ extern "C" int func_0054B1A8(int id, const char *path, Entry *out, int start, u3
         status = func_0054A8A8(status, result);
         func_00549858((char *)slot, result, status);
     }
-    func_005767C0(D_0064C3E4 + 0x34);
+    releaseLock(D_0064C3E4 + 0x34);
     return status;
 }

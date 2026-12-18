@@ -1,10 +1,10 @@
-extern "C" void func_00576788(void *mutex); /* lock */
-extern "C" void func_005767C0(void *mutex); /* unlock */
+extern "C" void acquireLock(void *mutex); /* lock */
+extern "C" void releaseLock(void *mutex); /* unlock */
 
 struct ScopedLock {
     void *mutex;
-    ScopedLock(void *m) : mutex(m) { func_00576788(mutex); }
-    ~ScopedLock() { func_005767C0(mutex); }
+    ScopedLock(void *m) : mutex(m) { acquireLock(mutex); }
+    ~ScopedLock() { releaseLock(mutex); }
 };
 
 struct Obj {

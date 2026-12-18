@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002D8B08(void *);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void mSelectBox__initHandleFromCast(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void func_002DB048(s32, s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002D8AB0(void *, s32);
+extern "C" void mSelectBoxHandle__destroy(void *, s32);
 
 extern "C" void MSelectBox__set_index(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -29,12 +29,12 @@ extern "C" void MSelectBox__set_index(s32 *arg0, void *arg1, s32 arg2, char **ar
     s32 *p_s1;
     s32 v_s0;
     if (arg2 > 0) {
-        func_002D8B08(buf0);
+        mSelectBox__initHandleFromCast(buf0);
         p_s1 = buf1;
-        func_002FC8C8(p_s1, arg3);
+        hInt__initHandleFromCast(p_s1, arg3);
         v_s0 = buf0[0];
-        func_002DB048(v_s0, func_002FE250(*p_s1));
+        func_002DB048(v_s0, adhoc__readWordAt0x10_002FE250(*p_s1));
         HInt__dtor(p_s1, 0x2);
-        func_002D8AB0(buf0, 0x2);
+        mSelectBoxHandle__destroy(buf0, 0x2);
     }
 }

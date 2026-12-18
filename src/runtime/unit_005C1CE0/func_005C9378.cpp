@@ -23,17 +23,17 @@
 #include <stl_algo.h>
 
 /* Existing game helpers: copy/destroy a handle, then retain/release an object. */
-extern "C" void func_0013BD50(void *, const void *);
-extern "C" void func_0013BD68(void *, int);
+extern "C" void mCarGarageHandle__copyRetained(void *, const void *);
+extern "C" void mCarGarageHandle__destroy(void *, int);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 
 struct RefCountedHandle_005C9378 {
     void *object;
     RefCountedHandle_005C9378(const RefCountedHandle_005C9378 &other) {
-        func_0013BD50(this, &other);
+        mCarGarageHandle__copyRetained(this, &other);
     }
-    ~RefCountedHandle_005C9378() { func_0013BD68(this, 2); }
+    ~RefCountedHandle_005C9378() { mCarGarageHandle__destroy(this, 2); }
     RefCountedHandle_005C9378 &operator=(const RefCountedHandle_005C9378 &other) {
         if (this != &other) {
             /* Retain first: distinct handles may refer to the same object. */
@@ -47,10 +47,10 @@ struct RefCountedHandle_005C9378 {
 };
 
 struct TypeInfo { const char *name; };
-extern "C" void *func_005C1368();
-extern "C" void *func_00326750(int, int, const char *);
-extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void *func_005C5790(void *, const void *);
+extern "C" void *typeInfo__UnsignedShort();
+extern "C" void *adhoc__allocateAligned(int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
+extern "C" void *stl__vector__assign_op_005C5790(void *, const void *);
 extern "C" bool func_005C97E0(const unsigned short *, const unsigned short *,
                              const unsigned short *, const unsigned short *);
 
@@ -70,11 +70,11 @@ public:
     template <class U> TaggedSequenceAllocator_005C9378(const TaggedSequenceAllocator_005C9378<U> &) throw() {}
     ~TaggedSequenceAllocator_005C9378() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4,
-                                 ((TypeInfo *)func_005C1368())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4,
+                                 ((TypeInfo *)typeInfo__UnsignedShort())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)func_005C1368())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)typeInfo__UnsignedShort())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -84,7 +84,7 @@ public:
 struct SequenceKey_005C9378 {
     vector<unsigned short, TaggedSequenceAllocator_005C9378<unsigned short> > values;
     SequenceKey_005C9378 &operator=(const SequenceKey_005C9378 &other) {
-        if (this != &other) func_005C5790(this, &other);
+        if (this != &other) stl__vector__assign_op_005C5790(this, &other);
         return *this;
     }
 };

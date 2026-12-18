@@ -37,21 +37,21 @@ struct VEntryV {
 extern char D_00690A30[];
 extern void *D_00622F4C;
 
-extern "C" void func_0016D7F0(void *arg0, int arg1);
-extern "C" void func_0016D848(void *arg0, void *arg1);
+extern "C" void mGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mGarage__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_00435800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -76,9 +76,9 @@ extern "C" void MGarage__addNewCar(void **out, void *object, s32 argCount, void 
         s32 globalValue;
         s32 secondArg;
 
-        func_0016D848(&scratch, object);
+        mGarage__initHandleFromCast(&scratch, object);
         garage = *(s32 *)((char *)scratch.p + 0x10);
-        func_0016D7F0(&scratch, 2);
+        mGarageHandle__destroy(&scratch, 2);
         globalValue = *(s32 *)((char *)D_00622F4C + 0xBC28);
         if (argCount >= 3) {
             optionalArg = vcall58(args[2]);

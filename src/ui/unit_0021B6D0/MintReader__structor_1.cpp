@@ -14,8 +14,8 @@ struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *self, u32 pos, u32 n1, const char *s, u32 n2);
 
 static inline char *grab(Rep *r) {
@@ -29,7 +29,7 @@ static inline Str &assign(Str *str, const char *s) { return assign(str, s, func_
 static inline void construct(Str *str, const char *s) { str->dat = grab(&D_00659FA8); assign(str, s); }
 static inline void construct(Str *str) { str->dat = grab(&D_00659FA8); }
 static inline Rep *rep(const Str *str) { return (Rep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(Rep) + ((Rep *)ptr)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(Str *str) { release(rep(str)); }
@@ -39,7 +39,7 @@ extern "C" s32 func_0020FD38(void *a, Str *s, void *cb);
 extern "C" void MReaderBase__dtor(Cb *cb, s32 flags);
 extern "C" void func_0020FE28(Str *, void *, Str *);
 extern "C" void func_0021B790(char *, Str *) throw();
-extern "C" s32 MVector3Reader__structor_0(void *, char *);
+extern "C" s32 MVector3Reader__initWordAt0x4AndPointerAt0x0(void *, char *);
 extern "C" void MVector3Reader__dtor(void *, int);
 extern char D_00697E18[], D_00697E28[], D_00697E38[], D_00697E40[], D_00697E48[];
 extern void *MstringReader__vtable[], *MintReader__vtable[];
@@ -81,7 +81,7 @@ extern "C" s32 MintReader__structor_1(char *a0, void *a1) {
     }
     {
         construct(&u.l2.t, D_00697E38);
-        MVector3Reader__structor_0(&u.l2.cb, a0 + 8);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&u.l2.cb, a0 + 8);
         s32 r = func_0020FD38(a1, &u.l2.t, &u.l2.cb);
         MVector3Reader__dtor(&u.l2.cb, 2);
         destroy(&u.l2.t);
@@ -89,7 +89,7 @@ extern "C" s32 MintReader__structor_1(char *a0, void *a1) {
     }
     {
         construct(&u.l0.t, D_00697E40);
-        MVector3Reader__structor_0(&u.l0.cb, a0 + 20);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&u.l0.cb, a0 + 20);
         s32 r = func_0020FD38(a1, &u.l0.t, &u.l0.cb);
         MVector3Reader__dtor(&u.l0.cb, 2);
         destroy(&u.l0.t);
@@ -97,7 +97,7 @@ extern "C" s32 MintReader__structor_1(char *a0, void *a1) {
     }
     {
         construct(&u.l0.t, D_00697E48);
-        MVector3Reader__structor_0(&u.l0.cb, a0 + 32);
+        MVector3Reader__initWordAt0x4AndPointerAt0x0(&u.l0.cb, a0 + 32);
         s32 r = func_0020FD38(a1, &u.l0.t, &u.l0.cb);
         MVector3Reader__dtor(&u.l0.cb, 2);
         destroy(&u.l0.t);

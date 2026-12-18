@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-nsa-nosib */
-/* Returns 0 when func_004B3E40 reports 0; otherwise 1 if the mode value at +0x164 is one of 0, 2, 6 or 7, else 0.
- * What the mode values and func_004B3E40 mean is unknown. */
-extern "C" int func_004B3E40(void);
+/* Returns 0 when network__readWordFromGlobal0x634BC8 reports 0; otherwise 1 if the mode value at +0x164 is one of 0, 2, 6 or 7, else 0.
+ * What the mode values and network__readWordFromGlobal0x634BC8 mean is unknown. */
+extern "C" int network__readWordFromGlobal0x634BC8(void);
 
 struct func_002A64D8_arg0 {
     char pad0[0x164];
@@ -10,7 +10,7 @@ struct func_002A64D8_arg0 {
 
 extern "C" int func_002A64D8(void *obj) {
     struct func_002A64D8_arg0 *self = (struct func_002A64D8_arg0 *)obj;
-    int precondition = func_004B3E40();
+    int precondition = network__readWordFromGlobal0x634BC8();
     if (precondition == 0) {
         return precondition;
     }

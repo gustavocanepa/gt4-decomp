@@ -17,8 +17,8 @@ extern "C" Buf *func_004CA6C0(void *,unsigned) throw();
 extern "C" int func_004CA610(void *,Buf *,int) throw();
 extern "C" void func_004CA938(void *,Buf *);
 extern "C" It func_0060BF18(Tree *,const unsigned &);
-extern "C" It func_0060BF60(Tree *,It,const Value &);
-inline It Tree::insert(It pos,const Value &v) { return func_0060BF60(this,pos,v); }
+extern "C" It stl__Rb_tree__insert_unique_position_0060BF60(Tree *,It,const Value &);
+inline It Tree::insert(It pos,const Value &v) { return stl__Rb_tree__insert_unique_position_0060BF60(this,pos,v); }
 static inline bool equal(const It &a,const It &b) { return a.n == b.n; }
 static inline unsigned keyOf(const It &i) { return i.n->key; }
 static inline Buf *&access(Tree *t, unsigned &key) {

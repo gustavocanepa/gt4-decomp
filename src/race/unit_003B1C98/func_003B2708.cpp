@@ -159,7 +159,7 @@ void func_00416F88(Posture *);
 void func_00416FD8(Posture *, void *, Frame *, Input *, void *);
 void func_00415240(Frame *, Vec *);
 void func_004152B0(Frame *, s32, Vec *);
-Info *func_0038DC18(CarGeometry *);
+Info *race__adjustArg0By0x10ToReadWordAt0x8(CarGeometry *);
 s32 func_00459178(Info *);
 void *func_005A48D8(void *, s32, s32);
 s32 GetPitStopStatus(void *);
@@ -181,25 +181,25 @@ void func_00488528(Vec *, f32, f32, f32);
 void func_0048D530(Vec *, Vec *, Vec *);
 void func_0057D8A0(f32 *, f32 *, f32);
 Vec func_00421DF8(const Vec &, f32, f32, f32);
-f32 func_00385688(Params *); f32 func_00385698(Params *); f32 func_003856A8(Params *);
-f32 func_003856B8(Params *); f32 func_003856C8(Params *); f32 func_003856D8(Params *);
-f32 func_003856E8(Params *); f32 func_00385700(Params *); f32 func_00385738(Params *);
-f32 func_00385748(Params *); f32 func_00385758(Params *); f32 func_00385778(Params *);
-f32 func_00385788(Params *); f32 func_003857A8(Params *); f32 func_003857C0(Params *);
-f32 func_003857E8(Params *); f32 func_00385800(Params *); f32 func_00385828(Params *);
-f32 func_00385840(Params *); f32 func_00385858(Params *); f32 func_00385868(Params *);
-f32 func_00385878(Params *); f32 func_00385888(Params *); f32 func_00385898(Params *);
-f32 func_003858A8(Params *); f32 func_003858B8(Params *); f32 func_003858C8(Params *);
-f32 func_003858D8(Params *); f32 func_003858E8(Params *); f32 func_003858F8(Params *);
-f32 func_00385908(Params *); f32 func_00385918(Params *); f32 func_00385928(Params *);
-f32 func_00385938(Params *); f32 func_00385948(Params *); f32 func_00385958(Params *);
-f32 func_00385968(Params *); f32 func_00385998(Params *); f32 func_003859A8(Params *);
-f32 func_003859B8(Params *); f32 func_003859C8(Params *); f32 func_003859D8(Params *);
-f32 func_003859E8(Params *); f32 func_003859F8(Params *); f32 func_00385A08(Params *);
-f32 func_00385A18(Params *); f32 func_00385A38(Params *); f32 func_00385A48(Params *);
-f32 func_00385A58(Params *); f32 func_00385A68(Params *); f32 func_00385A88(Params *);
-f32 func_00385A98(Params *); f32 func_00385AA8(Params *); f32 func_00385AC0(Params *);
-f32 func_00385AD0(Params *);
+f32 race__readFloatAt0x0Via0x0_00385688(Params *); f32 race__readFloatAt0x4Via0x0_00385698(Params *); f32 race__readFloatAt0x8Via0x0_003856A8(Params *);
+f32 race__readFloatAt0xCVia0x0_003856B8(Params *); f32 race__readFloatAt0x10Via0x0_003856C8(Params *); f32 race__readFloatAt0x14Via0x0_003856D8(Params *);
+f32 race__readFloatAt0x18Via0x0_003856E8(Params *); f32 race__forwardWordAt0x0ToReadFloatAt0x1C(Params *); f32 race__readFloatAt0x28Via0x0_00385738(Params *);
+f32 race__readFloatAt0x2CVia0x0_00385748(Params *); f32 race__readFloatAt0x30Via0x0_00385758(Params *); f32 race__readFloatAt0x38Via0x0_00385778(Params *);
+f32 race__readFloatAt0x3CVia0x0_00385788(Params *); f32 race__forwardWordAt0x0ToReadFloatAt0x48(Params *); f32 race__forwardWordAt0x0ToReadFloatAt0x4C(Params *);
+f32 race__forwardWordAt0x0ToReadFloatAt0x40(Params *); f32 race__forwardWordAt0x0ToReadFloatAt0x44(Params *); f32 race__forwardWordAt0x0ToReadFloatAt0x50(Params *);
+f32 race__forwardWordAt0x0ToReadFloatAt0x54(Params *); f32 race__readFloatAt0x8CVia0x0(Params *); f32 race__readFloatAt0x90Via0x0(Params *);
+f32 race__readFloatAt0x58Via0x0_00385878(Params *); f32 race__readFloatAt0x5CVia0x0_00385888(Params *); f32 race__readFloatAt0x60Via0x0_00385898(Params *);
+f32 race__readFloatAt0x64Via0x0_003858A8(Params *); f32 race__readFloatAt0x68Via0x0(Params *); f32 race__readFloatAt0x6CVia0x0(Params *);
+f32 race__readFloatAt0x70Via0x0(Params *); f32 race__readFloatAt0x74Via0x0(Params *); f32 race__readFloatAt0x78Via0x0_003858F8(Params *);
+f32 race__readFloatAt0x7CVia0x0(Params *); f32 race__readFloatAt0x80Via0x0(Params *); f32 race__readFloatAt0x84Via0x0(Params *);
+f32 race__readFloatAt0x88Via0x0(Params *); f32 race__readFloatAt0x94Via0x0(Params *); f32 race__readFloatAt0x98Via0x0(Params *);
+f32 race__readFloatAt0x9CVia0x0(Params *); f32 race__readFloatAt0xA8Via0x0(Params *); f32 race__readFloatAt0xACVia0x0(Params *);
+f32 race__readFloatAt0xB0Via0x0(Params *); f32 race__readFloatAt0xB4Via0x0_003859C8(Params *); f32 race__readFloatAt0xB4Via0x0_003859D8(Params *);
+f32 race__readFloatAt0xB8Via0x0(Params *); f32 race__readFloatAt0xBCVia0x0(Params *); f32 race__readFloatAt0xC0Via0x0(Params *);
+f32 race__readFloatAt0xC4Via0x0(Params *); f32 race__readFloatAt0xCCVia0x0_00385A38(Params *); f32 race__readFloatAt0xCCVia0x0_00385A48(Params *);
+f32 race__readFloatAt0xD0Via0x0(Params *); f32 race__readFloatAt0xD4Via0x0(Params *); f32 race__readFloatAt0xDCVia0x0_00385A88(Params *);
+f32 race__readFloatAt0xDCVia0x0_00385A98(Params *); f32 race__readFloatAt0xE0Via0x0(Params *); f32 race__readFloatAt0xE4Via0x0(Params *);
+f32 race__readFloatAt0xE8Via0x0(Params *);
 }
 extern char D_006A2478[];
 
@@ -232,7 +232,7 @@ static inline f32 limit(f32 v, const f32 a, const f32 b) { f32 lo = a; f32 hi = 
 static inline f32 rangeMap(f32 x, f32 x0, f32 x1, f32 y0, f32 y1) { Linear map(x0, x1, y0, y1); f32 lo = y0, hi = y1; if (y1 < y0) { lo = y1; hi = y0; } return minf(maxf(map.at(x), lo), hi); }
 /* kind 5 seats crouch: the flag value comes through a const ref, so the select is formed after combine */
 static inline void setCrouch(Posture &p, s32 kind, const s32 &on) { if (kind == 5) p.i2E0 = on; }
-static inline void readPoint(Params *p, Point &d) { d[0] = func_00385878(p); d[1] = func_00385888(p); d[2] = func_00385898(p); }
+static inline void readPoint(Params *p, Point &d) { d[0] = race__readFloatAt0x58Via0x0_00385878(p); d[1] = race__readFloatAt0x5CVia0x0_00385888(p); d[2] = race__readFloatAt0x60Via0x0_00385898(p); }
 static inline f32 maxOf(const f32 &a, const f32 &b) { return a < b ? b : a; }
 static inline void setUnit(f32 &dst, f32 v) { dst = clamp(v, 0.0f, 1.0f); }
 static inline void limitAngle(Posture &p, f32 a) { if (!p.i2D8) { p.f268 = minf(maxf(a, p.f270), p.f26C); return; } p.f268 = a; }
@@ -250,13 +250,13 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     Frame frame;
     s32 index = driver == 0;
     Seat *seat = &((Seat *)seats)[index];
-    if (seat->valid == 0 || func_0038DC18(geo) == 0) {
+    if (seat->valid == 0 || race__adjustArg0By0x10ToReadWordAt0x8(geo) == 0) {
         self->busy = 0;
         return 0;
     }
     s32 rally = 0;
-    if (func_0038DC18(geo)->type == 0x11) rally = copilot != 0;
-    Offset *offset = func_0038DC18(geo)->offset;
+    if (race__adjustArg0By0x10ToReadWordAt0x8(geo)->type == 0x11) rally = copilot != 0;
+    Offset *offset = race__adjustArg0By0x10ToReadWordAt0x8(geo)->offset;
     f32 shift[3];
     func_005A48D8(shift, 0, sizeof(shift));
     if (offset) {
@@ -266,7 +266,7 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     }
     s32 view = 3;
     s32 look = 0;
-    unsigned char type = func_0038DC18(geo)->type;
+    unsigned char type = race__adjustArg0By0x10ToReadWordAt0x8(geo)->type;
     if (type == 5 && copilot) {
         view = 2;
     } else if (type == 0x11) {
@@ -288,7 +288,7 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     if (self->f7C0 > 0) return 0;
     s32 drawPosture = 1;
     s32 drawHands = 1;
-    s32 mode = func_00459178(func_0038DC18(geo));
+    s32 mode = func_00459178(race__adjustArg0By0x10ToReadWordAt0x8(geo));
     s32 result = 1;
     if (copilot) {
         switch (mode) {
@@ -334,8 +334,8 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     if (!driver) posture.i2D4 = other;
     if (kind == other) {
         func_00416F88(&posture);
-        seatY += func_003856D8(&params) * 0x1.999998p-7f;
-        f32 lean = func_003856D8(&params);
+        seatY += race__readFloatAt0x14Via0x0_003856D8(&params) * 0x1.999998p-7f;
+        f32 lean = race__readFloatAt0x14Via0x0_003856D8(&params);
         /* lean range: pi/10 (18 degrees), never negative (inferred). The compare of the two literals
          * (bound to const refs) is only resolved after cse2, so range is not folded into the map below. */
         f32 range = maxOf(0x1.41b2f4p-2f, 0.0f);
@@ -343,25 +343,25 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
         f32 lo = -0x1.999998p-4f, hi = 0x1.999998p-4f;
         f32 leaned = lean * -0x1.999998p-5f + seatZ;
         seatZ = leaned;
-        seatZ += minf(maxf(map.at(func_003856B8(&params)), lo), hi);
+        seatZ += minf(maxf(map.at(race__readFloatAt0xCVia0x0_003856B8(&params)), lo), hi);
     }
     if (kind == 3) {
         posture.i2E4 = other;
-        f32 extended = func_00385968(&params) + reach;
+        f32 extended = race__readFloatAt0x9CVia0x0(&params) + reach;
         reach = extended;
         posture.f26C = 0x1.921fb4p+0f;
     }
     if (kind == 4) {
         posture.i2E4 = 2;
-        reach += func_00385968(&params);
+        reach += race__readFloatAt0x9CVia0x0(&params);
     }
     if (crew == 0) crew = (Crew *)&defaults;
     func_003B1DB0(kind, crew, &params, car, geo);
-    if (func_003856C8(&params) > 0x1.47ae14p-7f) {
+    if (race__readFloatAt0x10Via0x0_003856C8(&params) > 0x1.47ae14p-7f) {
         lift = 0x1.47ae14p-7f;
-        seatY += func_003856C8(&params) - lift;
+        seatY += race__readFloatAt0x10Via0x0_003856C8(&params) - lift;
     } else {
-        f32 raised = func_003856C8(&params) + lift;
+        f32 raised = race__readFloatAt0x10Via0x0_003856C8(&params) + lift;
         lift = raised;
     }
     s32 lying = 3;
@@ -427,15 +427,15 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
             frame.hand = 0;
         } else if (geo->GetSteeringWheelCenter_X(t) < geo->GetShiftPosition_X(t)) {
             frame.hand = 2;
-            posture.f250[1] = func_003859D8(&params);
-            posture.f258[1] = func_00385A48(&params);
-            posture.f260[1] = func_00385A98(&params);
+            posture.f250[1] = race__readFloatAt0xB4Via0x0_003859D8(&params);
+            posture.f258[1] = race__readFloatAt0xCCVia0x0_00385A48(&params);
+            posture.f260[1] = race__readFloatAt0xDCVia0x0_00385A98(&params);
             near = 1;
         } else {
             frame.hand = 1;
-            posture.f250[0] = func_003859C8(&params);
-            posture.f258[0] = func_00385A38(&params);
-            posture.f260[0] = func_00385A88(&params);
+            posture.f250[0] = race__readFloatAt0xB4Via0x0_003859C8(&params);
+            posture.f258[0] = race__readFloatAt0xCCVia0x0_00385A38(&params);
+            posture.f260[0] = race__readFloatAt0xDCVia0x0_00385A88(&params);
             near = 0;
         }
     }
@@ -453,57 +453,57 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     frame.pos[2] = self->f7CC;
     frame.setUp(rotate(p, Vec(0.0f, 1.0f, 0.0f, 0.0f)));
     f32 brake = 1.0f;
-    frame.f130 = func_00385AA8(&params);
-    posture.f350 = func_00385AA8(&params);
+    frame.f130 = race__readFloatAt0xE0Via0x0(&params);
+    posture.f350 = race__readFloatAt0xE0Via0x0(&params);
     posture.f21C = crew->f4;
-    posture.f220 = func_003857A8(&params);
-    posture.f224 = func_003857C0(&params);
-    posture.f228 = func_003857E8(&params);
-    posture.f22C = func_00385800(&params);
-    posture.f230 = clamp(func_00385828(&params), 0.0f, 1.0f);
-    posture.f234 = clamp(func_00385840(&params), 0.0f, 1.0f);
+    posture.f220 = race__forwardWordAt0x0ToReadFloatAt0x48(&params);
+    posture.f224 = race__forwardWordAt0x0ToReadFloatAt0x4C(&params);
+    posture.f228 = race__forwardWordAt0x0ToReadFloatAt0x40(&params);
+    posture.f22C = race__forwardWordAt0x0ToReadFloatAt0x44(&params);
+    posture.f230 = clamp(race__forwardWordAt0x0ToReadFloatAt0x50(&params), 0.0f, 1.0f);
+    posture.f234 = clamp(race__forwardWordAt0x0ToReadFloatAt0x54(&params), 0.0f, 1.0f);
     if (kind == 5) {
-        posture.f238 = func_003858D8(&params) * func_00385A58(&params);
-        posture.f23C = func_003858E8(&params) * func_00385A58(&params);
-        posture.f240 = func_003858F8(&params) * func_00385A58(&params);
-        posture.f244 = func_00385908(&params) * func_00385A58(&params);
+        posture.f238 = race__readFloatAt0x70Via0x0(&params) * race__readFloatAt0xD0Via0x0(&params);
+        posture.f23C = race__readFloatAt0x74Via0x0(&params) * race__readFloatAt0xD0Via0x0(&params);
+        posture.f240 = race__readFloatAt0x78Via0x0_003858F8(&params) * race__readFloatAt0xD0Via0x0(&params);
+        posture.f244 = race__readFloatAt0x7CVia0x0(&params) * race__readFloatAt0xD0Via0x0(&params);
     } else {
-        posture.f238 = func_003858D8(&params);
-        posture.f23C = func_003858E8(&params);
-        posture.f240 = func_003858F8(&params);
-        posture.f244 = func_00385908(&params);
+        posture.f238 = race__readFloatAt0x70Via0x0(&params);
+        posture.f23C = race__readFloatAt0x74Via0x0(&params);
+        posture.f240 = race__readFloatAt0x78Via0x0_003858F8(&params);
+        posture.f244 = race__readFloatAt0x7CVia0x0(&params);
     }
-    posture.f248 = func_003859A8(&params);
+    posture.f248 = race__readFloatAt0xACVia0x0(&params);
     f32 &unit = posture.f08;
-    posture.f24C = func_003859B8(&params);
-    setUnit(unit, func_00385AC0(&params));
-    f32 stiff = func_00385AD0(&params);
+    posture.f24C = race__readFloatAt0xB0Via0x0(&params);
+    setUnit(unit, race__readFloatAt0xE4Via0x0(&params));
+    f32 stiff = race__readFloatAt0xE8Via0x0(&params);
     setCrouch(posture, kind, 1);
     posture.f0C = clamp(stiff, 0.0f, 1.0f);
-    f32 roll = func_003856A8(&params);
+    f32 roll = race__readFloatAt0x8Via0x0_003856A8(&params);
     if (kind != 1) {
-        f32 offset = reach + func_003856B8(&params);
+        f32 offset = reach + race__readFloatAt0xCVia0x0_003856B8(&params);
         f32 angle = offsetAngle(frame.Chair(), offset);
         limitAngle(posture, angle);
         posture.i200 = 1;
         posture.f5C = clampAbs(roll, 0x1.921fb4p-1f);
-        posture.f50 = clampAbs(roll * 0x1.999998p-3f + func_00385938(&params), 0x1.e28c6ep-1f);
+        posture.f50 = clampAbs(roll * 0x1.999998p-3f + race__readFloatAt0x88Via0x0(&params), 0x1.e28c6ep-1f);
     } else {
-        f32 offset = func_003856B8(&params) * 0x1.999998p-4f;
+        f32 offset = race__readFloatAt0xCVia0x0_003856B8(&params) * 0x1.999998p-4f;
         f32 angle = offsetAngle(frame.Chair(), offset);
         limitAngle(posture, angle);
         posture.i200 = 1;
         posture.f5C = clampAbs(roll, 0x1.921fb4p-1f);
-        posture.f50 = clampAbs((roll * 0x1.999998p-3f + func_00385938(&params)) * 0x1.999998p-4f, 0x1.e28c6ep-1f);
+        posture.f50 = clampAbs((roll * 0x1.999998p-3f + race__readFloatAt0x88Via0x0(&params)) * 0x1.999998p-4f, 0x1.e28c6ep-1f);
     }
     f32 blend = 0.0f;
-    posture.f54 = clampAbs(func_00385998(&params), 0x1.41b2f4p-2f);
-    posture.f2D0 = func_003859E8(&params);
-    posture.f74 = func_003859F8(&params);
-    f32 w0 = func_00385700(&params);
-    f32 w1 = func_00385A08(&params);
-    f32 w2 = func_00385A58(&params);
-    f32 phase = func_00385AA8(&params);
+    posture.f54 = clampAbs(race__readFloatAt0xA8Via0x0(&params), 0x1.41b2f4p-2f);
+    posture.f2D0 = race__readFloatAt0xB8Via0x0(&params);
+    posture.f74 = race__readFloatAt0xBCVia0x0(&params);
+    f32 w0 = race__forwardWordAt0x0ToReadFloatAt0x1C(&params);
+    f32 w1 = race__readFloatAt0xC0Via0x0(&params);
+    f32 w2 = race__readFloatAt0xD0Via0x0(&params);
+    f32 phase = race__readFloatAt0xE0Via0x0(&params);
     if (phase <= 1.0f) {
         blend = (1.0f - phase) * w0 + phase * w1;
     } else if (phase <= 2.0f) {
@@ -518,8 +518,8 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     Vec eye(0.0f, 0.0f, 0.0f);
     f32 gripNear, gripOther;
     if (driver && geo->IsFixedHandle() != 1) {
-        gripNear = near == 0 ? func_00385778(&params) : func_00385788(&params);
-        gripOther = other == 0 ? func_00385778(&params) : func_00385788(&params);
+        gripNear = near == 0 ? race__readFloatAt0x38Via0x0_00385778(&params) : race__readFloatAt0x3CVia0x0_00385788(&params);
+        gripOther = other == 0 ? race__readFloatAt0x38Via0x0_00385778(&params) : race__readFloatAt0x3CVia0x0_00385788(&params);
         if (drawPosture) {
             f32 hx, hy, hz;
             if (kind == 5) func_003B1FA8(crew, geo, &hx, &hy, &hz);
@@ -529,8 +529,8 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
             h[1] = hy;
             h[2] = hz;
             if (kind == 3) {
-                func_003B2370(geo, &head.f.x, &head.f.y, &head.f.z, func_00385A18(&params));
-                func_003B2440(&eye.f.x, &eye.f.y, &eye.f.z, func_00385A68(&params));
+                func_003B2370(geo, &head.f.x, &head.f.y, &head.f.z, race__readFloatAt0xC4Via0x0(&params));
+                func_003B2440(&eye.f.x, &eye.f.y, &eye.f.z, race__readFloatAt0xD4Via0x0(&params));
             }
             if (blend < 0.5f) {
                 f32 k = 2.0f * blend;
@@ -551,8 +551,8 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     posture.v300 = head;
     posture.v310 = eye;
     Posture &pose = posture;
-    f32 reachA = func_00385738(&params);
-    f32 reachB = func_00385748(&params);
+    f32 reachA = race__readFloatAt0x28Via0x0_00385738(&params);
+    f32 reachB = race__readFloatAt0x2CVia0x0_00385748(&params);
     posture.f320 = reachA;
     posture.f324 = reachB;
     pose.grip[near] = clamp(gripNear, 0.0f, 1.0f);
@@ -569,13 +569,13 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
             lean.f.y = crew->f5C * 0x1.f3b644p-5f;
             pedal.f.z = crew->f58 * -0x1.de353ep-2f;
             lean.f.z = crew->f5C * -0x1.de353ep-2f;
-            f32 t = func_004860E8(D_006A2478, 10, func_003856D8(&params)) * 0x1.999998p-4f;
+            f32 t = func_004860E8(D_006A2478, 10, race__readFloatAt0x14Via0x0_003856D8(&params)) * 0x1.999998p-4f;
             Vec tilt(0.0f, t, 0.0f);
             posture.v340 = tilt;
         } else {
             if ((unsigned)(kind - 3) >= 2 && geo->IsFixedFoot() != 1) {
-                f32 m = maxf(func_003856D8(&params), func_003856E8(&params));
-                f32 p = func_00385758(&params);
+                f32 m = maxf(race__readFloatAt0x14Via0x0_003856D8(&params), race__readFloatAt0x18Via0x0_003856E8(&params));
+                f32 p = race__readFloatAt0x30Via0x0_00385758(&params);
                 lean.f.y = m * -0x1.47ae14p-4f;
                 pedal.f.y = p * -0x1.47ae14p-4f;
             }
@@ -583,23 +583,23 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     }
     posture.v290 = lean;
     posture.v280 = pedal;
-    posture.f2A8 = func_00385858(&params);
-    posture.f2AC = func_00385868(&params);
-    posture.f68 = limit(func_003858A8(&params) * brake, 0.0f, 1.0f);
-    f32 h0 = func_00385698(&params);
-    f32 h1 = func_003858C8(&params);
-    posture.f64 = (h0 - h1) + func_003858B8(&params) * 0x1.999998p-4f + 0x1.657182p-4f;
-    f32 h2 = func_00385688(&params);
-    posture.f6C = h2 + func_003858B8(&params) * 0.25f;
+    posture.f2A8 = race__readFloatAt0x8CVia0x0(&params);
+    posture.f2AC = race__readFloatAt0x90Via0x0(&params);
+    posture.f68 = limit(race__readFloatAt0x64Via0x0_003858A8(&params) * brake, 0.0f, 1.0f);
+    f32 h0 = race__readFloatAt0x4Via0x0_00385698(&params);
+    f32 h1 = race__readFloatAt0x6CVia0x0(&params);
+    posture.f64 = (h0 - h1) + race__readFloatAt0x68Via0x0(&params) * 0x1.999998p-4f + 0x1.657182p-4f;
+    f32 h2 = race__readFloatAt0x0Via0x0_00385688(&params);
+    posture.f6C = h2 + race__readFloatAt0x68Via0x0(&params) * 0.25f;
     f32 sn, cs;
-    func_0057D8A0(&sn, &cs, -func_003858B8(&params));
+    func_0057D8A0(&sn, &cs, -race__readFloatAt0x68Via0x0(&params));
     Vec fwd = func_00421DF8(p, 0.0f, cs, sn);
     copy3(posture.v90, fwd);
     if (kind == 1) solve(posture, body, frame, 0);
     else solve(posture, body, frame, &input);
-    *(f32 *)((char *)self + 0x690) = func_00385918(&params);
-    *(f32 *)((char *)self + 0x694) = func_00385928(&params);
-    *(f32 *)(body + 0x688) = func_00385948(&params);
-    *(f32 *)(body + 0x68C) = func_00385958(&params);
+    *(f32 *)((char *)self + 0x690) = race__readFloatAt0x80Via0x0(&params);
+    *(f32 *)((char *)self + 0x694) = race__readFloatAt0x84Via0x0(&params);
+    *(f32 *)(body + 0x688) = race__readFloatAt0x94Via0x0(&params);
+    *(f32 *)(body + 0x68C) = race__readFloatAt0x98Via0x0(&params);
     return result;
 }

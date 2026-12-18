@@ -5,11 +5,11 @@ struct Obj {
     s32 unk698;
 };
 
-extern "C" void func_00576788(Obj *self);
-extern "C" void func_005767C0(Obj *self);
+extern "C" void acquireLock(Obj *self);
+extern "C" void releaseLock(Obj *self);
 
 extern "C" void func_001D2610(Obj *self, s32 value) {
-    func_00576788(self);
+    acquireLock(self);
     self->unk698 = value;
-    func_005767C0(self);
+    releaseLock(self);
 }

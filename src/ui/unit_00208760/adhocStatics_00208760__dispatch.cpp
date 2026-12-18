@@ -1,7 +1,7 @@
 /*
  * Static initialisation and destruction of a translation unit (gcc's
  * __static_initialization_and_destruction_0, inferred): the 72 ids of the shared header (0..0x47),
- * one global with a constructor and destructor, and the unit's registration with func_00325010.
+ * one global with a constructor and destructor, and the unit's registration with adhoc__initClassRegistration.
  *
  * The unit has one more destruction statement whose code does not survive optimisation; it
  * still decides the delay slot of the object-0x40 test (which 0xFFFF register cse keeps), so it
@@ -86,10 +86,10 @@ extern BuiltinSymbol HSymbol__OP_INVERT_00208760;
 extern char D_00618F90[];
 extern char D_00697348[];
 extern char D_0082AA00[];
-extern "C" void func_00204E78(void);
-extern "C" void func_00204EA0(void);
-extern "C" void func_00204EC8(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mComposite__createScriptClass(void);
+extern "C" void mComposite__registerScriptClass(void);
+extern "C" void mComposite__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 extern "C" void func_00574D78(void *);
 extern "C" void func_00574DA8(void *, s32);
 
@@ -168,7 +168,7 @@ extern "C" void adhocStatics_00208760__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00208760, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00208760, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00208760, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618F90, D_00697348, 0xb0, func_00204E78, func_00204EA0, func_00204EC8);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618F90, D_00697348, 0xb0, mComposite__createScriptClass, mComposite__registerScriptClass, mComposite__clearScriptClass);
     if (priority == 0xFFFF && initialize == 1) func_00574D78(D_0082AA00);
     if (priority == 0xFFFF && initialize == 0) func_00574DA8(D_0082AA00, 0x2);
     if (priority == 0xFFFF && initialize == 0) released((void *)&D_00618F90, 2);

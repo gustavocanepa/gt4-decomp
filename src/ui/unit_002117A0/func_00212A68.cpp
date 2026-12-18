@@ -3,8 +3,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned int size_t;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8(void) throw();
-extern "C" void func_00326798(void *ptr, size_t size, size_t align, const char *name) throw();
+extern "C" Heap *typeInfo__Char(void) throw();
+extern "C" void adhoc__deallocateAligned(void *ptr, size_t size, size_t align, const char *name) throw();
 extern "C" size_t func_0057F260(const char *s) throw();
 struct Rep;
 extern "C" char *func_005C2560(Rep *r);
@@ -42,7 +42,7 @@ struct String {
     s32 length() const { return rep()->len; }
 };
 struct GameAlloc {
-    static void deallocate(void *p, size_t n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void deallocate(void *p, size_t n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 };
 inline void Rep::operator delete(void *ptr) {
     GameAlloc::deallocate(ptr, sizeof(Rep) + reinterpret_cast<Rep *>(ptr)->res);
@@ -51,21 +51,21 @@ inline void Rep::operator delete(void *ptr) {
 
 struct Obj { int a; char *vt; };
 extern "C" const char *hModule__getName(Obj *);
-extern "C" Obj *func_00206868(Obj *);
-extern "C" Obj *func_0025C300(Obj *);
+extern "C" Obj *ui__readWordAt0xA4_00206868(Obj *);
+extern "C" Obj *ui__readWordAt0x5C_0025C300(Obj *);
 extern "C" void RefCounter__retain(Obj *);
 extern "C" void RefCounter__release(Obj *);
 struct H;
-extern "C" void func_002556B0(H *);
-extern "C" H *func_002550A0(H *, const H *);
-extern "C" void func_00255088(H *, Obj *const *);
-extern "C" void func_002550B8(H *, s32);
+extern "C" void RefHandle__initEmpty_002556B0(H *);
+extern "C" H *mWidgetHandle__copyRetained(H *, const H *);
+extern "C" void mWidgetHandle__initRetained(H *, Obj *const *);
+extern "C" void mWidgetHandle__destroy(H *, s32);
 struct H {
     Obj *p;
-    H() { func_002556B0(this); }
-    H(const H &o) { func_002550A0(this,&o); }
-    H(Obj *const &o) { func_00255088(this,&o); }
-    ~H() { func_002550B8(this,2); }
+    H() { RefHandle__initEmpty_002556B0(this); }
+    H(const H &o) { mWidgetHandle__copyRetained(this,&o); }
+    H(Obj *const &o) { mWidgetHandle__initRetained(this,&o); }
+    ~H() { mWidgetHandle__destroy(this,2); }
     H &operator=(const H &o) {
         if (this != &o) {
             Obj *p = o.p;
@@ -86,13 +86,13 @@ struct Iter {
 };
 struct Map;
 extern "C" Iter func_005D8D98(Map *, const String &) asm("func_005D8D98");
-extern "C" Iter func_005D8E18(Map *, Iter, const Pair &) asm("func_005D8E18");
+extern "C" Iter stl__Rb_tree__insert_unique_position_005D8E18(Map *, Iter, const Pair &) asm("func_005D8E18");
 extern "C" s32 func_005C2A50(const String *,const String *,u32,u32);
 struct Map {
     int count; Node *header;
     Iter lower_bound(const String &s) {return func_005D8D98(this,s);}
     Iter end() {return Iter(header);}
-    Iter insert(Iter pos,const Pair &v) { return func_005D8E18(this,pos,v); }
+    Iter insert(Iter pos,const Pair &v) { return stl__Rb_tree__insert_unique_position_005D8E18(this,pos,v); }
     H &operator[](const String &k) {
         Iter i = lower_bound(k);
         if (i.p == end().p || func_005C2A50(&k,&i.p->v.key,0,-1) < 0)
@@ -135,22 +135,22 @@ extern "C" void func_00212A68(Self *arg0, Obj *arg1, const String *arg2) {
         param->p = pos->p;
         func_005D8E18_raw((Iter*)st.ins,map,param,p);
         ((Iter*)st.tmp)->p = ((Iter*)st.ins)->p;
-        func_002550B8((H*)(st.pair+4),2);
+        mWidgetHandle__destroy((H*)(st.pair+4),2);
         p->key.~String();
         empty->~H();
     }
     H *dest = &pi->p->v.val;
     *(Obj**)st.ptr = arg1;
-    func_00255088(ph,(Obj**)st.ptr);
+    mWidgetHandle__initRetained(ph,(Obj**)st.ptr);
     *dest = *ph;
     ph->~H();
     VEnt *e = (VEnt *)(arg1->vt+0x1B0);
     if (e->fn((char*)arg1+e->delta)) {
         append(*(String*)st.key,D_00697A58);
-        Obj *child = func_00206868(arg1);
+        Obj *child = ui__readWordAt0xA4_00206868(arg1);
         while (child) {
             func_00212A68(arg0,child,(String*)st.key);
-            child = func_0025C300(child);
+            child = ui__readWordAt0x5C_0025C300(child);
         }
     }
     ((String*)st.key)->~String();

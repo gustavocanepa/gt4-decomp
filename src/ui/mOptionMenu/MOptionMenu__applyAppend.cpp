@@ -22,22 +22,22 @@ struct T {
     int pad[3];
 };
 
-extern "C" void func_002C7310(H *h, void *a);
-extern "C" void func_002C72B8(H *h, int in_chrg);
-extern "C" void func_0022AD20(T *t, void *a);
-extern "C" void func_0022ACC8(T *t, int in_chrg);
+extern "C" void mOptionMenu__initHandleFromCast(H *h, void *a);
+extern "C" void mOptionMenuHandle__destroy(H *h, int in_chrg);
+extern "C" void mRenderContext__initHandleFromCast(T *t, void *a);
+extern "C" void mRenderContextHandle__destroy(T *t, int in_chrg);
 
 extern "C" void MOptionMenu__applyAppend(void *self, void *a1, int count, void *arg) {
     if (count > 0) {
         T t;
-        func_0022AD20(&t, arg);
+        mRenderContext__initHandleFromCast(&t, arg);
         H h;
         H *ph = &h;
-        func_002C7310(ph, a1);
+        mOptionMenu__initHandleFromCast(ph, a1);
         Target *o = ph->p;
         VEntry *e = (VEntry *)(o->vtbl + 0x340);
         e->fn((char *)o + e->delta, t.get());
-        func_002C72B8(ph, 2);
-        func_0022ACC8(&t, 2);
+        mOptionMenuHandle__destroy(ph, 2);
+        mRenderContextHandle__destroy(&t, 2);
     }
 }

@@ -6,9 +6,9 @@ struct It { N *n; char pad[12]; };
 struct Pair { u32 k; s32 v; char pad[8]; };
 struct Tree { char pad[4]; N *hdr; };
 extern "C" N **func_005EEFE8(N **, Tree *, u32 *);
-extern "C" void func_005EF030(void *, Tree *, It *, Pair *);
-extern "C" void func_00323B48(void *, void *);
-extern "C" void func_00323B60(void *, int);
+extern "C" void stl__Rb_tree__insert_unique_position_005EF030(void *, Tree *, It *, Pair *);
+extern "C" void RefHandle__copyRetained_00323B48(void *, void *);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void func_00305F80(void *, u32 *, s32 *) throw();
@@ -43,11 +43,11 @@ extern "C" void func_00306180(char *self, u32 *key, s32 *val) {
         s32 *pv = &pr.v;
         pa->n = cur;
         pp->k = *key;
-        func_00323B48(pv, val);
+        RefHandle__copyRetained_00323B48(pv, val);
         It *pb = &b;
         pb->n = pa->n;
-        func_005EF030(out, tree, pb, pp);
-        func_00323B60(pv, 2);
+        stl__Rb_tree__insert_unique_position_005EF030(out, tree, pb, pp);
+        RefHandle__destroy_00323B60(pv, 2);
     }
     func_00305F80(self, key, val);
 }

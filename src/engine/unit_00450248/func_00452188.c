@@ -13,7 +13,7 @@ M2C_UNK func_004519A8(void *);                      /* extern */
 M2C_UNK func_004519D8(void *);                      /* extern */
 M2C_UNK func_004533A8(void *);                      /* extern */
 M2C_UNK func_00453A28(s32, s32, void *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_00453A48(s32);                         /* extern */
+M2C_UNK engine__clearWordPairAt0x10And0xC(s32);                         /* extern */
 M2C_UNK func_00455598(s32, M2C_UNK, s32 *);         /* extern */
 M2C_UNK ModelSet2__registerExternalTexSet(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_0049B448(M2C_UNK);                     /* extern */
@@ -43,7 +43,7 @@ void func_00452188(void *arg0, s32 arg1, s32 arg2) {
         func_00455598(*temp_v0, 0, temp_v0);
         func_0049B448(0);
         func_004519D8(arg0);
-        func_00453A48(temp_s4);
+        engine__clearWordPairAt0x10And0xC(temp_s4);
         ModelSet2__registerExternalTexSet(3, 0);
         ModelSet2__registerExternalTexSet(2, 0);
         ModelSet2__registerExternalTexSet(1, 0);

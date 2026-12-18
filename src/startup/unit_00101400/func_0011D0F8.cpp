@@ -4,7 +4,7 @@ struct V { short delta; short index; void *fn; };
 struct S { char pad[0x12C]; V *table; };
 
 extern "C" char *D_00622F4C;
-extern "C" void func_003BB440(S *arg0, char *arg1);
+extern "C" void race__passResultAsSecondArgument_003BB440(S *arg0, char *arg1);
 extern "C" void func_00444190(void *arg0);
 extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *arg0, s32 arg1);
 extern "C" void func_00444440(void *arg0, s32 arg1);
@@ -19,7 +19,7 @@ static inline void *vcall(S *o) {
 
 extern "C" void func_0011D0F8(S *arg0) {
     s64 buf[48];
-    func_003BB440(arg0, D_00622F4C + 0x44);
+    race__passResultAsSecondArgument_003BB440(arg0, D_00622F4C + 0x44);
     vcall(arg0);
     func_00444190(buf);
     V *e2 = (V *)((char *)arg0->table + 0x98);

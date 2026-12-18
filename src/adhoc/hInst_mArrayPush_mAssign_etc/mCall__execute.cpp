@@ -6,8 +6,8 @@ struct VObj { char pad[4]; VEntry *vtbl; };
 struct Items { char pad0[0x14]; s32 *list; char pad1[8]; s32 count; };
 struct Outer { char pad[0x2c]; Items *items; };
 struct Self { char pad[8]; s32 count; };
-extern "C" void func_00318508(void *, Outer **) throw();
-extern "C" void func_00318538(void *, s32) throw();
+extern "C" void hThreadHandle__initRetained(void *, Outer **) throw();
+extern "C" void hThreadHandle__destroy(void *, s32) throw();
 /* Layout backed by config/class_layout.json (mCall size 0x0C) and VM HThread:
  *   Self (mCall): 0x00..0x07 base, 0x08 arg count
  *   VObj: vtable slot 20 (0xa0 / 8) is call(HObject&, int, HObject const*)
@@ -26,7 +26,7 @@ extern "C" void mCall__execute(Self *self, Outer *outer) {
     Outer *ctx[4];
     s32 *p = pop(outer->items, self->count + 1);
     ctx[0] = outer;
-    func_00318508(result, ctx);
+    hThreadHandle__initRetained(result, ctx);
     vcall((VObj *)*p, result, self->count, p + 1);
-    func_00318538(result, 2);
+    hThreadHandle__destroy(result, 2);
 }

@@ -59,8 +59,8 @@ struct ArrayRef : Ref {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005C9BD0();
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, unsigned int, int, const char *);
 extern "C" unsigned int hArray__size(void *);
 extern "C" int func_00145EF0(void *);
 template<class T> struct Alloc {
@@ -77,10 +77,10 @@ template<class T> struct Alloc {
     ~Alloc() {}
     template<class U> Alloc(const Alloc<U> &) {}
     T *allocate(size_type count, const void * = 0) {
-        return (T *)func_00326750(count * sizeof(T), 4, func_005C9BD0()->name);
+        return (T *)adhoc__allocateAligned(count * sizeof(T), 4, func_005C9BD0()->name);
     }
     void deallocate(T *p, size_type count) {
-        if (p) func_00326798(p, count * sizeof(T), 4, func_005C9BD0()->name);
+        if (p) adhoc__deallocateAligned(p, count * sizeof(T), 4, func_005C9BD0()->name);
     }
     size_type max_size() const { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &value) { new(p) T(value); }

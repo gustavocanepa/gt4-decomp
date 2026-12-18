@@ -16,14 +16,14 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00576788(void *);
+extern "C" void acquireLock(void *);
 extern "C" void func_005EAF80(void *, void *, s32);
-extern "C" void func_00306E80(void *);
+extern "C" void RefHandle__initEmpty_00306E80(void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_005767C0(void *);
-extern "C" void func_003041A0(void *, void *);
-extern "C" void func_003041B8(void *, s32);
+extern "C" void releaseLock(void *);
+extern "C" void hModuleHandle__copyRetained(void *, void *);
+extern "C" void hModuleHandle__destroy(void *, s32);
 
 struct func_002EAC30_v_s0 {
     u8 pad0[0x4];
@@ -40,10 +40,10 @@ extern "C" void * func_002EAC30(s32 *arg0, void *arg1, s32 arg2) {
     s32 v_s0_s32;
     v_s2 = (char *)arg1 + 0x44;
     v_s0 = (char *)arg1 + 0x28;
-    func_00576788(v_s2);
+    acquireLock(v_s2);
     func_005EAF80(buf0, v_s0, arg2);
     p_s1 = buf1;
-    func_00306E80(p_s1);
+    RefHandle__initEmpty_00306E80(p_s1);
     buf2[0] = ((struct func_002EAC30_v_s0 *)v_s0)->unk4;
     if (buf0[0] != ((struct func_002EAC30_v_s0 *)v_s0)->unk4) {
         if ((char *)p_s1 != (char *)(buf0[0] + 0x14)) {
@@ -57,8 +57,8 @@ extern "C" void * func_002EAC30(s32 *arg0, void *arg1, s32 arg2) {
             *p_s1 = v_s0_s32;
         }
     }
-    func_005767C0(v_s2);
-    func_003041A0(arg0, p_s1);
-    func_003041B8(p_s1, 0x2);
+    releaseLock(v_s2);
+    hModuleHandle__copyRetained(arg0, p_s1);
+    hModuleHandle__destroy(p_s1, 0x2);
     return arg0;
 }

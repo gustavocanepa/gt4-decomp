@@ -1,9 +1,9 @@
 /*
  * Static initialisation and destruction of a ui translation unit (gcc's
  * __static_initialization_and_destruction_0, inferred): the 72 ids of the shared header
- * (0..0x47), the unit's registration with func_00325010 (callbacks func_002E2128/2150/2178),
+ * (0..0x47), the unit's registration with adhoc__initClassRegistration (callbacks mSwitchActor__createScriptClass/2150/2178),
  * then ten RGBA colours built with func_00203148 and destroyed in reverse order with
- * func_00203118.
+ * ui__destroyAndDeleteIfOwned.
  *
  * The unit has one more destruction statement whose code does not survive optimisation; it still
  * decides which statement's 0xFFFF register cse keeps for the last priority test (the second
@@ -104,13 +104,13 @@ extern "C" Color D_0083B6A8;
 extern "C" char D_00619A80[];
 extern "C" char D_0069D0A0[];
 
-extern "C" void func_002E2128(void);
-extern "C" void func_002E2150(void);
-extern "C" void func_002E2178(void);
-extern "C" void func_00325010(void *info, void *name, s32 size, void (*init)(void), void (*start)(void),
+extern "C" void mSwitchActor__createScriptClass(void);
+extern "C" void mSwitchActor__registerScriptClass(void);
+extern "C" void mSwitchActor__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *info, void *name, s32 size, void (*init)(void), void (*start)(void),
                               void (*finish)(void));
 extern "C" void func_00203148(Color *self, f32 r, f32 g, f32 b, f32 a);
-extern "C" void func_00203118(Color *self, s32 flags);
+extern "C" void ui__destroyAndDeleteIfOwned(Color *self, s32 flags);
 extern "C" s32 released(void *self, s32 flags) __attribute__((const));
 
 extern "C" void adhocStatics_002E3100__dispatch(s32 initialize, s32 priority)
@@ -188,7 +188,7 @@ extern "C" void adhocStatics_002E3100__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_002E3100, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_002E3100, 0x47);
     if (priority == 0xFFFF && initialize == 1)
-        func_00325010(D_00619A80, D_0069D0A0, 0x44, func_002E2128, func_002E2150, func_002E2178);
+        adhoc__initClassRegistration(D_00619A80, D_0069D0A0, 0x44, mSwitchActor__createScriptClass, mSwitchActor__registerScriptClass, mSwitchActor__clearScriptClass);
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B618, 1.0f, 1.0f, 1.0f, 1.0f);
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B628, 1.0f, 1.0f, 1.0f, 1.0f);
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B638, 0x1.cdd2fp-1f, 0x1.0d013ap-1f, 0.0f, 1.0f);
@@ -199,15 +199,15 @@ extern "C" void adhocStatics_002E3100__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B688, 0.25f, 0.25f, 0.25f, 1.0f);
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B698, 0.0f, 0.0f, 0.0f, 1.0f);
     if (priority == 0xFFFF && initialize == 1) func_00203148(&D_0083B6A8, 0.5f, 0.5f, 0.5f, 1.0f);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B6A8, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B698, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B688, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B678, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B668, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B658, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B648, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B638, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B628, 2);
-    if (priority == 0xFFFF && initialize == 0) func_00203118(&D_0083B618, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B6A8, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B698, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B688, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B678, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B668, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B658, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B648, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B638, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B628, 2);
+    if (priority == 0xFFFF && initialize == 0) ui__destroyAndDeleteIfOwned(&D_0083B618, 2);
     if (priority == 0xFFFF && initialize == 0) released(D_00619A80, 2);
 }

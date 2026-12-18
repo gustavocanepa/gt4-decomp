@@ -43,8 +43,8 @@ void func_00575DA0(void *) throw();
 void RaceChampionshipInformation__structor_0(Info *) throw();
 void func_001197B8(Info *) throw();
 void func_00127E60(Hud *) throw();
-void func_001242B8(Hud *) throw();
-void func_00127F70(Hud *,int) throw();
+void gamedata__writeWordAtGlobal0x6187A8(Hud *) throw();
+void gamedata__destroyAndDeleteIfOwned(Hud *,int) throw();
 Course *func_003B7850(Info *) throw();
 int RaceChampionship__structor_0(Run *) throw();
 void RaceFreePractice__structor_0(Run *) throw();
@@ -71,7 +71,7 @@ short Automobile__GetImplicitCurrentLap(void *) throw();
 void func_003C0008(Course *) throw();
 void func_0010FE40(const char *) throw();
 void func_003BFFE8(Course *) throw();
-u32 func_0035E3F0(void *) throw();
+u32 race__readWordAt0x71C(void *) throw();
 void func_00119BD8(Info *,int) throw();
 void func_003EF088(Info *) throw();
 void RaceCourse__clearData(void *) throw();
@@ -98,7 +98,7 @@ extern "C" void func_00118EF0() {
  func_001197B8(info);
  Hud *hud=(Hud *)exception__structor_0(0x4f8);
  func_00127E60(hud);
- func_001242B8(hud);
+ gamedata__writeWordAtGlobal0x6187A8(hud);
  Hud *mode=hud;
  Course *course=func_003B7850(info);
  CAR(course)->f345C=D_00622F4C->f3D0;
@@ -157,7 +157,7 @@ extern "C" void func_00118EF0() {
  func_0010F948(course);func_0010F770(course);func_0010F848(course);
  VCALLI(practice,0x328,0)
  func_0010FA58(course,&guard.a,&guard.b);
- u32 value=func_0035E3F0(CAR(course)->f18);
+ u32 value=race__readWordAt0x71C(CAR(course)->f18);
  VCALLI(practice,8,2)
  Championship *next=new(run) Championship;
  next->u6C=course;
@@ -212,7 +212,7 @@ extern "C" void func_00118EF0() {
  GranTurismo4__LoadingMode("race-end");
  VCALLI(run,8,2)
  func_00575DA0(mem);
- func_001242B8(0);
+ gamedata__writeWordAtGlobal0x6187A8(0);
  delete hud;
  func_0044CB10();
  if(info) {VCALLI(info,8,3)}

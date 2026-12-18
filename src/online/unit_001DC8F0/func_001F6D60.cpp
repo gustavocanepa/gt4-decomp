@@ -1,6 +1,6 @@
 extern char D_00645570[];
 extern int func_001F0DC0(int);
-extern int func_001F6A30(void *);
+extern int online__readWordFromGlobal0x646450_001F6A30(void *);
 extern char *func_004F9F70(void *, int);
 extern void func_004FA048(void *, char *);
 
@@ -14,7 +14,7 @@ int func_001F6D60(void *ctx, int player)
     if (kind == 3) {
         return 0;
     }
-    n = func_001F6A30(ctx);
+    n = online__readWordFromGlobal0x646450_001F6A30(ctx);
     count = 0;
     for (i = 0; i < n; i++) {
         char *entry = func_004F9F70(D_00645570, i);

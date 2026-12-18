@@ -38,8 +38,8 @@ struct VObj {
 
 extern char D_0068E7F8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 
@@ -61,7 +61,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,9 +70,9 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *arg0);
 extern "C" s32 func_0057F260(const char *arg0);
 extern "C" void func_005C2630(Str *arg0, s32 pos, s32 n, const char *text, s32 length);
-extern "C" void func_00314B20(void *arg0, Str *arg1);
-extern "C" void func_00312318(void *arg0, s32 arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
+extern "C" void hString__allocateHandle(void *arg0, Str *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, s32 arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
 static inline void empty(Str *s) {
     Rep *q = &D_00659FA8;
     char *p;
@@ -85,7 +85,7 @@ static inline void empty(Str *s) {
     s->p = p;
 }
 extern char D_0068E800[], D_0068BB20[], D_0068E810[];
-extern "C" Str *func_00314920(s32);
+extern "C" Str *adhoc__add0x10ToInput_00314920(s32);
 extern "C" const char *func_00447E38(const char *, s32 *);
 static inline void append(Str *s, const char *text) {
     s32 length = func_0057F260(text);
@@ -105,16 +105,16 @@ extern "C" void MCarData__GetCarLogoName(s32 *arg0, s32 arg1, void *arg2) {
         const char *name;
         const char *value;
         s32 newVal, oldVal;
-        func_00312370(&input, arg2);
+        hString__initHandleFromCast(&input, arg2);
         flag[0] = 0;
-        name = func_00447E38(c_str(func_00314920(input.h[0])), flag);
+        name = func_00447E38(c_str(adhoc__add0x10ToInput_00314920(input.h[0])), flag);
         if (!name) {
                 value = D_0068E800;
                 ps = &work.missing.str;
                 empty(ps);
                 func_005C2630(ps, 0, -1, value, func_0057F260(value));
                 pu = &work.missing.out;
-            func_00314B20(pu, ps);
+            hString__allocateHandle(pu, ps);
         if (arg0 != pu->h) {
             newVal = pu->h[0];
             if (newVal != 0) {
@@ -126,7 +126,7 @@ extern "C" void MCarData__GetCarLogoName(s32 *arg0, s32 arg1, void *arg2) {
             }
             *arg0 = newVal;
         }
-        func_00312318(pu, 2);
+        hStringHandle__destroy(pu, 2);
         release(ps);
                 goto done;
 
@@ -138,7 +138,7 @@ extern "C" void MCarData__GetCarLogoName(s32 *arg0, s32 arg1, void *arg2) {
                 append(ps, D_0068E810);
                 append(ps, name);
                 pu = &work.modified.out;
-            func_00314B20(pu, ps);
+            hString__allocateHandle(pu, ps);
         if (arg0 != pu->h) {
             newVal = pu->h[0];
             if (newVal != 0) {
@@ -150,7 +150,7 @@ extern "C" void MCarData__GetCarLogoName(s32 *arg0, s32 arg1, void *arg2) {
             }
             *arg0 = newVal;
         }
-        func_00312318(pu, 2);
+        hStringHandle__destroy(pu, 2);
         release(ps);
                 goto done;
 
@@ -161,7 +161,7 @@ plain:
             empty(ps);
             func_005C2630(ps, 0, -1, name, func_0057F260(name));
             pu = &work.plain.out;
-            func_00314B20(pu, ps);
+            hString__allocateHandle(pu, ps);
         if (arg0 != pu->h) {
             newVal = pu->h[0];
             if (newVal != 0) {
@@ -173,10 +173,10 @@ plain:
             }
             *arg0 = newVal;
         }
-        func_00312318(pu, 2);
+        hStringHandle__destroy(pu, 2);
         release(ps);
         }
 done:
-        func_00312318(&input, 2);
+        hStringHandle__destroy(&input, 2);
     }
 }

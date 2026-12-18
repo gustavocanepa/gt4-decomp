@@ -67,14 +67,14 @@ extern char mButtonReleaseEvent__vtable[];
 struct KeyPtr { KeyEvent *p; };
 struct ButtonPtr { ButtonEvent *p; };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void mWindowEvent__structor_0(void *event, Window *window, void *target);
-extern "C" EventHandle *func_002A95E0(EventHandle *handle, const KeyPtr &event);
-extern "C" EventHandle *func_0027F2F0(EventHandle *handle, const ButtonPtr &event);
-extern "C" void func_002AA7B0(EventHandle *handle, int flags) throw();
-extern "C" void func_002AB508(EventHandle *handle, int flags) throw();
-extern "C" void func_00280630(EventHandle *handle, int flags) throw();
-extern "C" void func_002811A0(EventHandle *handle, int flags) throw();
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void mWindowEvent__construct(void *event, Window *window, void *target);
+extern "C" EventHandle *mKeyEventHandle__initRetained(EventHandle *handle, const KeyPtr &event);
+extern "C" EventHandle *mButtonEventHandle__initRetained(EventHandle *handle, const ButtonPtr &event);
+extern "C" void mKeyPressEventHandle__destroy(EventHandle *handle, int flags) throw();
+extern "C" void mKeyReleaseEventHandle__destroy(EventHandle *handle, int flags) throw();
+extern "C" void mButtonPressEventHandle__destroy(EventHandle *handle, int flags) throw();
+extern "C" void mButtonReleaseEventHandle__destroy(EventHandle *handle, int flags) throw();
 extern "C" void func_00250CE0(PadInput *self, EventHandle *handle) throw();
 extern "C" void func_00230EC0(Window *window, float *x, float *y);
 extern "C" void func_00231020(Window *window, float x, float y);
@@ -96,8 +96,8 @@ static inline KeyboardState *keyboard(PadInput *o)
 struct NewKeyPress : KeyPtr {
     NewKeyPress(Window *w, void *target, int key, int source, float x, float y, int repeat)
     {
-        KeyEvent *e = (KeyEvent *)func_00326750(0x34, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        KeyEvent *e = (KeyEvent *)adhoc__allocateAligned(0x34, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->key = key;
         e->source = source;
         e->x = x;
@@ -111,8 +111,8 @@ struct NewKeyPress : KeyPtr {
 struct NewKeyRelease : KeyPtr {
     NewKeyRelease(Window *w, void *target, int key, int source, float x, float y)
     {
-        KeyEvent *e = (KeyEvent *)func_00326750(0x30, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        KeyEvent *e = (KeyEvent *)adhoc__allocateAligned(0x30, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->key = key;
         e->source = source;
         e->x = x;
@@ -125,8 +125,8 @@ struct NewKeyRelease : KeyPtr {
 struct NewButtonPress : ButtonPtr {
     NewButtonPress(Window *w, void *target, int button, int source, float x, float y)
     {
-        ButtonEvent *e = (ButtonEvent *)func_00326750(0x30, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        ButtonEvent *e = (ButtonEvent *)adhoc__allocateAligned(0x30, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->button = button;
         e->source = source;
         e->x = x;
@@ -139,8 +139,8 @@ struct NewButtonPress : ButtonPtr {
 struct NewButtonRelease : ButtonPtr {
     NewButtonRelease(Window *w, void *target, int button, int source, float x, float y)
     {
-        ButtonEvent *e = (ButtonEvent *)func_00326750(0x30, 4, D_006997D8);
-        mWindowEvent__structor_0(e, w, target);
+        ButtonEvent *e = (ButtonEvent *)adhoc__allocateAligned(0x30, 4, D_006997D8);
+        mWindowEvent__construct(e, w, target);
         e->button = button;
         e->source = source;
         e->x = x;
@@ -153,17 +153,17 @@ struct NewButtonRelease : ButtonPtr {
 static inline void postButtonPress(PadInput *self, EventHandle &h, Window *w, void *target, int button,
                                    int source, float x, float y)
 {
-    func_0027F2F0(&h, NewButtonPress(w, target, button, source, x, y));
+    mButtonEventHandle__initRetained(&h, NewButtonPress(w, target, button, source, x, y));
     func_00250CE0(self, &h);
-    func_00280630(&h, 2);
+    mButtonPressEventHandle__destroy(&h, 2);
 }
 
 static inline void postButtonRelease(PadInput *self, EventHandle &h, Window *w, void *target, int button,
                                      int source, float x, float y)
 {
-    func_0027F2F0(&h, NewButtonRelease(w, target, button, source, x, y));
+    mButtonEventHandle__initRetained(&h, NewButtonRelease(w, target, button, source, x, y));
     func_00250CE0(self, &h);
-    func_002811A0(&h, 2);
+    mButtonReleaseEventHandle__destroy(&h, 2);
 }
 
 extern "C" int mButtonPressEvent__structor_0(PadInput *self, int port, Window *w, void *target)
@@ -183,9 +183,9 @@ extern "C" int mButtonPressEvent__structor_0(PadInput *self, int port, Window *w
     if (k->pressedCount > 0) {
         for (int i = 0; i < k->pressedCount; i++) {
             key = k->pressed[i];
-            func_002A95E0(&h, NewKeyPress(w, target, key, source, x, y, self->lastKey == key));
+            mKeyEventHandle__initRetained(&h, NewKeyPress(w, target, key, source, x, y, self->lastKey == key));
             func_00250CE0(self, &h);
-            func_002AA7B0(&h, 2);
+            mKeyPressEventHandle__destroy(&h, 2);
         }
         self->lastKey = key;
         posted = 1;
@@ -193,9 +193,9 @@ extern "C" int mButtonPressEvent__structor_0(PadInput *self, int port, Window *w
     if (k->releasedCount > 0) {
         for (int i = 0; i < k->releasedCount; i++) {
             key = k->released[i];
-            func_002A95E0(&h, NewKeyRelease(w, target, key, source, x, y));
+            mKeyEventHandle__initRetained(&h, NewKeyRelease(w, target, key, source, x, y));
             func_00250CE0(self, &h);
-            func_002AB508(&h, 2);
+            mKeyReleaseEventHandle__destroy(&h, 2);
         }
         self->lastKey = 0xFFFFFF;
         posted = 1;

@@ -22,13 +22,13 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0022AD20(void *);
-extern "C" s32 func_002306C8(s32);
+extern "C" void mRenderContext__initHandleFromCast(void *);
+extern "C" s32 ui__readWordAt0x1D48(s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0022ACC8(void *, s32);
+extern "C" void mRenderContextHandle__destroy(void *, s32);
 extern "C" void func_002306D0(s32, s32);
 
 extern "C" void MRenderContext__get_cursor_visible(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
@@ -40,8 +40,8 @@ extern "C" void MRenderContext__get_cursor_visible(s32 *arg0, void *arg1, s32 ar
     s32 oldVal;
     s32 v_s0;
     if (arg2 == 0) {
-        func_0022AD20(buf0);
-        t1 = func_002306C8(buf0[0]);
+        mRenderContext__initHandleFromCast(buf0);
+        t1 = ui__readWordAt0x1D48(buf0[0]);
         p_s2 = buf1;
         adhoc__boxInt(p_s2, t1 != 0);
         if (arg0 != p_s2) {
@@ -56,13 +56,13 @@ extern "C" void MRenderContext__get_cursor_visible(s32 *arg0, void *arg1, s32 ar
             *arg0 = newVal;
         }
         HInt__dtor(p_s2, 0x2);
-        func_0022ACC8(buf0, 0x2);
+        mRenderContextHandle__destroy(buf0, 0x2);
     } else {
         if (arg2 == 1) {
-            func_0022AD20(buf0);
+            mRenderContext__initHandleFromCast(buf0);
             v_s0 = buf0[0];
             func_002306D0(v_s0, vcall_58((char *)(*(s32 *)(char *)arg3)) != 0);
-            func_0022ACC8(buf0, 0x2);
+            mRenderContextHandle__destroy(buf0, 0x2);
         }
     }
 }

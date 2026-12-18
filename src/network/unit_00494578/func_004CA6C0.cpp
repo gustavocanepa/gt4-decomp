@@ -3,7 +3,7 @@ struct Buf { unsigned short flags, refs; int value; };
 struct Node { Node *next, *prev; Buf *data; };
 extern "C" void free(void *) throw();
 extern "C" void func_004CB040(void *);
-extern "C" int func_0060BC60(void *, const int *);
+extern "C" int stl__Rb_tree__erase_key_0060BC60(void *, const int *);
 struct It {
     Node *n;
     char pad[12];
@@ -30,7 +30,7 @@ extern "C" Buf *func_004CA6C0(List *self, int value) {
     self->erase(self->begin());
     if ((unsigned short)(data->flags & 1)) func_004CB040(self);
     int t = data->value;
-    func_0060BC60((char *)self + 12, &t);
+    stl__Rb_tree__erase_key_0060BC60((char *)self + 12, &t);
     data->value = value;
     data->refs = 1;
     data->flags = 0;

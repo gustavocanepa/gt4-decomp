@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00333560(void *, s32, s32, s32, s32, s32, f32, s32); /* extern */
-s32 func_00334FA8();                            /* extern */
+s32 race__adjustArg0By0xF8();                            /* extern */
 s32 func_0033AA58(void *, s32, s32, s32);   /* extern */
 s32 GT4Model__BinStreamReader__read8u(void *);                          /* extern */
 s32 GT4Model__BinStreamReader__read8(void *);                          /* extern */
@@ -16,7 +16,7 @@ s32 func_0045B740(void *, void *);              /* extern */
 s32 func_0045B768(void *, void *, s32);     /* extern */
 s32 memcpy(s32, s32, s32);               /* extern */
 s32 memmove(s32, s32, s32);           /* extern */
-s32 func_005CD6E8(void *, s32, s32, s8 *);      /* extern */
+s32 stl__vector__insert_fill_005CD6E8(void *, s32, s32, s8 *);      /* extern */
 
 extern char D_0069F140;
 struct func_00335248_arg1 {
@@ -59,7 +59,7 @@ void func_00335248(void *arg0, struct func_00335248_arg1 *arg1, s32 arg2, s32 ar
     struct func_00335248_temp_s2 *temp_s2;
 
     temp_s2 = arg0 + 0xF8;
-    func_00334FA8();
+    race__adjustArg0By0xF8();
     temp_v1 = arg1->unk4 - arg1->unk0;
     temp_s1 = temp_s2->unk8;
     temp_s0 = temp_s2->unk4;
@@ -70,7 +70,7 @@ void func_00335248(void *arg0, struct func_00335248_arg1 *arg1, s32 arg2, s32 ar
         memmove(temp_s0_2, temp_s1, 0);
         temp_s2->unk8 = (s32) (temp_s2->unk8 - (temp_s1 - temp_s0_2));
     } else {
-        func_005CD6E8(temp_s2, temp_s1, temp_v1 - temp_a0, &sp10);
+        stl__vector__insert_fill_005CD6E8(temp_s2, temp_s1, temp_v1 - temp_a0, &sp10);
     }
     temp_a1 = arg1->unk0;
     memcpy(temp_s2->unk4, temp_a1, arg1->unk4 - temp_a1);

@@ -15,7 +15,7 @@ struct Obj {
     Inner *inner;
 };
 
-extern "C" void func_00593020(void *res);
+extern "C" void libio__ostream__flush(void *res);
 
 extern "C" s32 func_00614208(Obj *self) {
     Inner *in = self->inner;
@@ -23,7 +23,7 @@ extern "C" s32 func_00614208(Obj *self) {
         return 0;
     }
     if (in->res != 0) {
-        func_00593020(in->res);
+        libio__ostream__flush(in->res);
     }
     return 1;
 }

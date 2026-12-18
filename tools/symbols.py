@@ -330,8 +330,14 @@ BUILTINS = {"memcpy", "memset", "memcmp", "memmove", "strcpy", "strncpy", "strcm
 
 def rename_text(text, lookup=None):
     """Source text with every func_/D_ token replaced by its canonical name, string and character
-    literals untouched. lookup(addr, kind) -> name or None; default: name_of."""
-    lookup = lookup or (lambda addr, kind: name_of(addr))
+    literals untouched. lookup(addr, kind) -> name or None. By default a name must
+    also match the token kind. Some sources use D_ADDR for the bytes at a function
+    address (e.g. a callback table entry declared as extern char[]). Turning that
+    declaration into the function name loses the distinction on a round trip."""
+    if lookup is None:
+        def lookup(addr, kind):
+            name = name_of(addr)
+            return name if name and kind_of(name) == kind else None
     pattern = re.compile(STRING + "|" + CHAR + "|" + TOKEN.pattern)
 
     def sub(m):

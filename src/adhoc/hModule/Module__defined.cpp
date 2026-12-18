@@ -3,8 +3,8 @@ typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -14,7 +14,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -76,10 +76,10 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00304210(void *arg0) throw();
-extern "C" void func_003041B8(void *arg0, int arg1) throw();
-extern "C" void func_00323D08(void *arg0);
-extern "C" void func_00323B60(void *arg0, int arg1);
+extern "C" void hModule__initHandleFromCast(void *arg0) throw();
+extern "C" void hModuleHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void RefHandle__initEmpty_00323D08(void *arg0);
+extern "C" void RefHandle__destroy_00323B60(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, int arg1);
 extern "C" s32 HSymID__GetID(void *arg0);
@@ -107,9 +107,9 @@ extern "C" void Module__defined(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
         Val o10;
         Val v20;
         Str s30;
-        func_00304210(&h);
+        hModule__initHandleFromCast(&h);
         Val *po = &o10;
-        func_00323D08(po);
+        RefHandle__initEmpty_00323D08(po);
         void *o = *arg3;
         VEntry *e1 = &((VObj *)o)->vtbl[3];
         VEntry *e2 = &((VObj *)h.p)->vtbl[51];
@@ -136,7 +136,7 @@ extern "C" void Module__defined(s32 *arg0, s32 arg1, s32 mode, void **arg3) {
             *arg0 = newVal;
         }
         HInt__dtor(pv, 2);
-        func_00323B60(po, 2);
-        func_003041B8(&h, 2);
+        RefHandle__destroy_00323B60(po, 2);
+        hModuleHandle__destroy(&h, 2);
     }
 }

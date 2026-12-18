@@ -178,9 +178,9 @@ extern "C" void func_00464C80(Driver *, float) throw();
 extern "C" Params *func_00463BB8(Driver *) throw();
 extern "C" float func_00463EA8(Driver *) throw();
 extern "C" int func_00463E98(Driver *) throw();
-extern "C" int func_0045CC40(char *);
-extern "C" int func_0045CC48(char *);
-extern "C" int func_0045CC50(char *);
+extern "C" int engine__returnZero_0045CC40(char *);
+extern "C" int engine__readWordAt0x434(char *);
+extern "C" int engine__readWordAt0x438(char *);
 extern "C" float func_0057D2B8(float);
 extern "C" float func_0057D1F0(float);
 extern "C" float func_0057D118(float, float);
@@ -197,7 +197,7 @@ extern "C" Grip *func_00360F80(Body *, int, int);
 extern "C" void func_00464BB0(Driver *, float) throw();
 extern "C" void func_00464770(Driver *, float, float) throw();
 extern "C" Rival *func_0034C190(Race *, int);
-extern "C" float func_0046A0B0(void *);
+extern "C" float engine__forwardWordAt0x0ToRaceCourse_getCourseLength(void *);
 extern "C" Record *func_00469FC8(View *, int);
 extern "C" void func_00469AE8(Driver *);
 extern "C" float func_003F76E8(Car *, float);
@@ -260,9 +260,9 @@ extern "C" void func_00465078(Driver *self) {
     dir = 0;
     brake = 0;
     overshoot = 0.0f;
-    ahead = func_0045CC40(grid->slots[s->slot].status);
-    behind = func_0045CC48(grid->slots[s->slot].status);
-    beside = func_0045CC50(grid->slots[s->slot].status);
+    ahead = engine__returnZero_0045CC40(grid->slots[s->slot].status);
+    behind = engine__readWordAt0x434(grid->slots[s->slot].status);
+    beside = engine__readWordAt0x438(grid->slots[s->slot].status);
     float negSin = -func_0057D2B8(s->yaw);
     float cosYaw = func_0057D1F0(s->yaw);
     unsigned char phase = s->phase;
@@ -637,7 +637,7 @@ extern "C" void func_00465078(Driver *self) {
             }
             if (self->direction == 2) cruise = 0x1.bc71c4p+3f;
         } else {
-            float length = func_0046A0B0(course);
+            float length = engine__forwardWordAt0x0ToRaceCourse_getCourseLength(course);
             View view(self->course, 4);
             float distance = s->distance;
             int count = view.count;

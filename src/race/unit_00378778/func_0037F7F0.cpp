@@ -10,8 +10,8 @@ struct Obj { char pad[0x10]; Inner *unk10; };
 extern "C" f32 func_0036EA50(void *) throw();
 extern "C" f32 func_0036EA98(void *) throw();
 extern "C" f32 func_0036EB98(f32, f32) throw();
-extern "C" void func_003FC618(Obj *, f32 *);
-extern "C" void func_003FC658(Obj *, f32 *);
+extern "C" void race__adjustArg0By0x14_003FC618(Obj *, f32 *);
+extern "C" void race__adjustArg0By0x40(Obj *, f32 *);
 extern "C" void func_003FCE70(char *);
 struct CB { void run(void *, void *, float) __asm__("func_003FCEA8"); };
 extern "C" void func_003FD0A0(char *, f32 *, void *, f32);
@@ -41,8 +41,8 @@ extern "C" s32 func_0037F7F0(Obj *self, void *m, void *arg2, V3 *out) {
     void *o = in->unk18;
     func_003FCE70(buf);
     func_005A48D8(&A, 0, 12);
-    func_003FC618(self, B);
-    func_003FC658(self, C);
+    race__adjustArg0By0x14_003FC618(self, B);
+    race__adjustArg0By0x40(self, C);
     f32 d = func_003FD260(in, arg2);
     if (d < 0.01f)
         return 0;

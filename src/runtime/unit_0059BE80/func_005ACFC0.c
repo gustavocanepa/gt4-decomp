@@ -5,8 +5,8 @@
  * tools/libmatch.py. Third-party code, see THIRD_PARTY.md for its license and origin. */
 #define _Balloc func_005AC4D8
 #define _Bfree func_005AC580
-#define __assert func_005A2E98
-#define func_005A3130 func_005A3130
+#define __assert newlib___assert
+#define runtime__readWordFromimpure_ptr runtime__readWordFromimpure_ptr
 #define __ieee754_acos func_0059D330
 #define __ieee754_exp func_0059E3F0
 #define __ieee754_fmod func_0059EC30
@@ -18,74 +18,74 @@
 #define __kernel_rem_pio2 func_005A13D8
 #define __kernel_sin func_005A1F28
 #define __kernel_tan func_005A2160
-#define __mcmp func_005ACDC8
-#define __mdiff func_005ACE30
+#define __mcmp libio__cmp_005ACDC8
+#define __mdiff newlib__mdiff
 #define __mprec_bigtens D_006D22E8
 #define __mprec_tens D_006D2220
 #define __mprec_tinytens D_006D2310
 #define __muldi3 __muldi3
 #define func_00596420 func_005AA958
 #define __sclose func_005A5CD0
-#define __sflags func_005AC2A0
-#define __sfmoreglue func_005A34B8
-#define __sfp func_005A3530
-#define __sfvwrite func_005A3FC8
+#define __sflags newlib___sflags
+#define __sfmoreglue newlib___sfmoreglue
+#define __sfp newlib___sfp
+#define __sfvwrite newlib___sfvwrite
 #define __sinit func_005A3668
-#define __smakebuf func_005A44F0
+#define __smakebuf newlib___smakebuf
 #define __sread func_005A5B80
-#define __srefill func_005A56A0
-#define func_005A5820 func_005A5820
-#define __sseek func_005A5C68
-#define __submore func_005AD5D8
+#define __srefill newlib___srefill
+#define newlib___srget newlib___srget
+#define __sseek newlib___sseek
+#define __submore newlib___submore
 #define __svfscanf func_005A9CC8
-#define __swbuf func_005AAB30
-#define __swrite func_005A5BE8
-#define __swsetup func_005AACA0
+#define __swbuf newlib___swbuf
+#define __swrite newlib___swrite
+#define __swsetup newlib___swsetup
 #define __udivdi3 __udivdi3
 #define __umoddi3 __umoddi3
-#define _b2d func_005AD090
+#define _b2d newlib__b2d
 #define _calloc_r func_00575F70
 #define _cleanup func_005A3648
 #define _cleanup_r func_005A3628
 #define _close close
 #define _close_r func_005AADB0
 #define _ctype_ _ctype_
-#define _d2b func_005AD228
+#define _d2b newlib__d2b
 #define _dtoa_r func_005AB038
 #define _exit func_00100220
 #define _fopen_r func_005A3750
-#define func_00575F90 func_00575F90
+#define libstream__forwardSecondArgumentToFree libstream__forwardSecondArgumentToFree
 #define _fstat fstat
 #define func_005A3F68 func_005A3F68
 #define _fwalk func_005A43A8
 #define _getpid func_005A5EF4
 #define _getpid_r func_005A44C8
-#define _hi0bits func_005AC7E8
-#define _i2b func_005AC928
+#define _hi0bits libio__hi0bits_005AC7E8
+#define _i2b libio__i2b_005AC928
 #define _impure_ptr _impure_ptr
 #define _lo0bits func_005AC868
-#define _localeconv_r func_005AC3E8
+#define _localeconv_r runtime__addressOfGlobal0x6D21C8
 #define _lseek lseek
 #define _lseek_r func_005AC440
-#define _lshift func_005ACC70
-#define _malloc_r func_00575FB0
-#define _mbtowc_r func_005AC4A0
-#define _mprec_log10 func_005AD480
-#define _multadd func_005AC5B0
+#define _lshift newlib__lshift
+#define _malloc_r libstream__forwardSecondArgumentToMalloc
+#define _mbtowc_r newlib__mbtowc_r
+#define _mprec_log10 newlib__mprec_log10
+#define _multadd newlib__multadd
 #define _multiply func_005AC960
 #define _open open
 #define _open_r func_005A4998
 #define _perror_r func_005A49F8
-#define _pow5mult func_005ACB70
-#define _putchar_r func_005A4A88
-#define _puts_r func_005A4B50
-#define _ratio func_005AD3B0
+#define _pow5mult newlib__pow5mult
+#define _putchar_r newlib__putchar_r
+#define _puts_r newlib__puts_r
+#define _ratio newlib__ratio
 #define _read read
 #define _read_r func_005AD4F0
 #define _realloc_r func_00575FC8
-#define _s2b func_005AC6B8
+#define _s2b newlib__s2b
 #define _setlocale_r func_005AC358
-#define _snprintf_r func_005A5998
+#define _snprintf_r newlib__snprintf_r
 #define _strdup_r func_005A6250
 #define _strtol_r func_005A6F38
 #define _strtoul_r func_005A71A0
@@ -97,11 +97,11 @@
 #define abort func_005A2E68
 #define abs func_005A2E80
 #define atexit func_005A2ED0
-#define atof func_005A2F70
-#define atoi func_005A2F88
+#define atof runtime__passZeroAsArg1_005A2F70
+#define atoi newlib__atoi
 #define atol func_005A2FB0
 #define bcopy func_005A2FE8
-#define bsearch func_005A3008
+#define bsearch newlib__bsearch
 #define bzero func_005A30D8
 #define ceil func_0059C3B0
 #define copysign func_005A26C8
@@ -112,29 +112,29 @@
 #define dpmul dpmul
 #define dpsub dpsub
 #define dptoli dptoli
-#define exit func_005A3140
+#define exit newlib__exit
 #define expm1 func_005A2710
 #define fabs func_0059C6E8
-#define fabsf func_005A2E20
+#define fabsf newlib__fabsf
 #define fclose fclose
 #define fflush fflush
 #define fileno fileno
-#define finite func_005A2E48
-#define func_005A36F8 func_005A36F8
+#define finite newlib__finite
+#define newlib__fscanf newlib__fscanf
 #define floor func_0059C720
 #define fopen func_005A3830
-#define fprintf func_005A3858
-#define fputc func_005A38B0
-#define fputs func_005A3948
-#define fread func_005A3998
+#define fprintf newlib__fprintf
+#define fputc newlib__putc
+#define fputs newlib__fputs
+#define fread newlib__fread
 #define free func_005A3110
 #define frexp func_0059C938
 #define fseek fseek
 #define fwrite fwrite
 #define isatty isatty
-#define isinf func_005AD550
-#define isnan func_005AD598
-#define labs func_005A44E0
+#define isinf newlib__isinf
+#define isnan newlib__isnan
+#define labs newlib__labs
 #define ldexp func_0059CA20
 #define litodp litodp
 #define localeconv func_005AC420
@@ -147,42 +147,42 @@
 #define perror func_005A4A68
 #define putchar func_005A4B30
 #define puts func_005A4BD8
-#define qsort func_005A4BF8
+#define qsort newlib__qsort
 #define raise func_00575C68
 #define rand func_005A5600
-#define rindex func_005A5868
+#define rindex runtime__forwardToNewlib_strrchr
 #define scalbn func_0059CC60
 #define setlocale func_005AC3F8
 #define sin func_0059CE48
-#define snprintf func_005A5A30
+#define snprintf newlib__snprintf
 #define srand func_005A55E8
-#define sscanf func_005A5AD8
-#define strcasecmp func_005A5CF0
+#define sscanf newlib__sscanf
+#define strcasecmp newlib__strcasecmp
 #define strcmp func_0057F238
-#define strcoll func_005A6088
-#define strcspn func_005A61B0
+#define strcoll runtime__forwardToStrcmp
+#define strcspn newlib__strcspn
 #define strdup func_005A6230
 #define strerror func_005A62C0
 #define strlen func_0057F260
-#define strlwr func_005A67D8
-#define strncasecmp func_005A6828
-#define strpbrk func_005A6C70
-#define strrchr func_005A6CF8
-#define strspn func_005A6D48
-#define strstr func_005A6DC8
+#define strlwr newlib__strlwr
+#define strncasecmp newlib__strncasecmp
+#define strpbrk newlib__strpbrk
+#define strrchr newlib__strrchr
+#define strspn newlib__strspn
+#define strstr newlib__strstr
 #define strtod func_0057ECD0
 #define strtok func_005A6E50
-#define strtok_r func_005A6E70
-#define func_005A7170 func_005A7170
-#define strtoul func_005A73D0
-#define strupr func_005A7400
-#define strxfrm func_005A7450
+#define strtok_r newlib__strtok_r
+#define newlib__strtoul_005A7170 newlib__strtoul_005A7170
+#define strtoul newlib__strtoul_005A73D0
+#define strupr newlib__strupr
+#define strxfrm newlib__strxfrm
 #define tan func_0059D198
-#define ungetc func_005AD6C0
-#define vfiprintf func_005A75D0
-#define vfprintf func_005A8340
-#define vsnprintf func_005AAA58
-#define vsnprintf_r func_005AAAC8
+#define ungetc newlib__ungetc
+#define vfiprintf newlib__vfprintf_005A75D0
+#define vfprintf newlib__vfprintf_005A8340
+#define vsnprintf newlib__vsnprintf
+#define vsnprintf_r newlib__vsnprintf_r
 extern void _exit (int) __attribute__ ((__noreturn__));
 extern void exit (int) __attribute__ ((__noreturn__));
 extern void abort (void) __attribute__ ((__noreturn__));
@@ -911,7 +911,7 @@ double	_EXFUN(strtod,(const char *__n, char **_end_PTR));
 #ifndef __STRICT_ANSI__
 float	_EXFUN(strtodf,(const char *__n, char **_end_PTR));
 #endif
-long	_EXFUN(func_005A7170,(const char *__n, char **_end_PTR, int __base));
+long	_EXFUN(newlib__strtoul_005A7170,(const char *__n, char **_end_PTR, int __base));
 unsigned long _EXFUN(strtoul,(const char *_n_PTR, char **_end_PTR, int __base));
 unsigned long _EXFUN(_strtoul_r,(struct _reent *,const char *_n_PTR, char **_end_PTR, int __base));
 int	_EXFUN(system,(const char *__string));
@@ -943,7 +943,7 @@ _VOID	_EXFUN(cfree,(_PTR));
 char *	_EXFUN(_dtoa_r,(struct _reent *, double, int, int, int *, int*, char**));
 _PTR	_EXFUN(_malloc_r,(struct _reent *, size_t));
 _PTR	_EXFUN(_calloc_r,(struct _reent *, size_t, size_t));
-_VOID	_EXFUN(func_00575F90,(struct _reent *, _PTR));
+_VOID	_EXFUN(libstream__forwardSecondArgumentToFree,(struct _reent *, _PTR));
 _PTR	_EXFUN(_realloc_r,(struct _reent *, _PTR, size_t));
 _VOID	_EXFUN(_mstats_r,(struct _reent *, char *));
 int	_EXFUN(_system_r,(struct _reent *, const char *));
@@ -1729,7 +1729,7 @@ extern __IMPORT _CONST _LIB_VERSION_TYPE _LIB_VERSION;
 
 /* errno is not a global variable, because that would make using it
    non-reentrant.  Instead, its address is returned by the function
-   func_005A3130.  */
+   runtime__readWordFromimpure_ptr.  */
 
 #ifndef _SYS_ERRNO_H_
 #ifdef __cplusplus
@@ -1742,8 +1742,8 @@ extern __IMPORT _CONST _LIB_VERSION_TYPE _LIB_VERSION;
 #endif 
 
 #ifndef _REENT_ONLY
-#define errno (*func_005A3130())
-extern int *func_005A3130 _PARAMS ((void));
+#define errno (*runtime__readWordFromimpure_ptr())
+extern int *runtime__readWordFromimpure_ptr _PARAMS ((void));
 #endif
 
 

@@ -4,8 +4,8 @@ void func_00574D78(void *);
 void func_00574DA8(void *, int);
 void func_00574EB0(void *);
 void func_00574EE8(void *);
-void func_00576788(void *);
-void func_005767C0(void *);
+void acquireLock(void *);
+void releaseLock(void *);
 
 extern int D_006454DC;
 
@@ -38,14 +38,14 @@ void func_004EFB58(Device *dev) {
         int queued = 0;
 
         func_00574D78(waiter.event);
-        func_00576788(dev->lock);
+        acquireLock(dev->lock);
         if (dev->running) {
             waiter.next = dev->waiters;
             dev->waiters = &waiter;
             queued = 1;
             func_00574EE8(dev->event);
         }
-        func_005767C0(dev->lock);
+        releaseLock(dev->lock);
         D_006454DC = 0;
         if (queued) {
             func_00574EB0(waiter.event);

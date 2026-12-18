@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void *func_00496C28() throw();
+extern "C" void *network__addressOfGlobal0x849D60() throw();
 extern "C" void func_00497F98(void *,void *,float,float,float,float) throw();
 extern "C" void func_004A1638(int);
 extern "C" void pglBlendFunc(int,float);
@@ -23,7 +23,7 @@ extern "C" void func_004986D8(void *a,float *b,float x,float y,float z,float sca
   func_004A7844(b[0],b[1],b[2]);
   func_004A747C();
   func_004A7890(s,s,s);
-  func_00497F98(a,func_00496C28(),x,y,z,scale);
+  func_00497F98(a,network__addressOfGlobal0x849D60(),x,y,z,scale);
   func_004A5400();
   pglDepthMask(1);
   return func_004A1638(15);

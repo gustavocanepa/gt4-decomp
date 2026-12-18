@@ -9,7 +9,7 @@ inline void *operator new(unsigned int, void *p) { return p; }
 struct Obj { Str name; int line; int reader; Str other; Vec v; int a20, a24, a28, a2c; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *);
-extern "C" void func_002F7390(void *, int);
+extern "C" void hFileIO__allocateHandle(void *, int);
 static inline void construct(Str *s) {
     Rep *r = &D_00659FA8;
     char *d = (char *)(r + 1);
@@ -22,7 +22,7 @@ extern "C" int func_0020E348(Obj *o, int n) {
     Str *p = &o->other;
     construct(&o->name);
     o->line = 1;
-    func_002F7390(&o->reader, n);
+    hFileIO__allocateHandle(&o->reader, n);
     construct(p);
     new (&o->v) Vec;
     o->a28 = 1;

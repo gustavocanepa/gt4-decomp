@@ -45,10 +45,10 @@ struct MColor {
 typedef vector<MColor, GameAlloc<MColor> > ColorVector;
 // The old compiler ignores asm labels on this template specialization.
 // Bridge its ordinary member interface to the recovered out-of-line body.
-extern "C" void func_005E4BF8(ColorVector *, MColor *, unsigned int, const MColor *);
+extern "C" void stl__vector__insert_fill_005E4BF8(ColorVector *, MColor *, unsigned int, const MColor *);
 template<> inline void ColorVector::insert(MColor *position, unsigned int count,
                                           const MColor &value) {
-    func_005E4BF8(this, position, count, &value);
+    stl__vector__insert_fill_005E4BF8(this, position, count, &value);
 }
 class MReaderBase {
 public:

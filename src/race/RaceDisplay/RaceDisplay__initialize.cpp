@@ -238,7 +238,7 @@ PGLUtexSet *func_003A1E10(const char *textureName);
 void RaceDisplay__setObjectDisplaySwitch(RaceDisplay *, int, int);
 void func_003A3930(void *);
 void func_003A4308(TimeDisplay *, const char *label);
-void func_003A4650(LapTimesDisplay *);
+void race__clearWordPairAt0x1CAnd0x18(LapTimesDisplay *);
 void RaceMessageDisplay__setMessage(MessageDisplay *, const char *, float, float);
 void RaceMessageDisplay__setFont(MessageDisplay *, const char *, int);
 void RaceMessageDisplay__clear(MessageDisplay *);
@@ -250,7 +250,7 @@ void RaceRichCountDisplay__setTotal(LapCounter *, int);
 void func_003ADF00(Tooltip *);
 void func_003AE2B8(Tooltip *, int enabled);
 void RaceDisplayObjectBase__setLocation(void *, short x, short y);
-void RaceMiniMap__virtual_07(void *, short width, short height);
+void RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(void *, short width, short height);
 void RaceDisplayObjectBase__setAlignment(void *, int, int);
 void RaceDisplayObjectBase__selectTexture(void *, const char *);
 void func_003BECB0(MiniMap *, Organization *);
@@ -317,8 +317,8 @@ extern "C" void RaceDisplay__initialize(RaceDisplay *self) {
     RaceMessageDisplay__clear(resultScore);
     RaceDisplayObjectBase__setAlignment(resultLabel, 2, 2);
     RaceDisplayObjectBase__setAlignment(resultScore, 2, 2);
-    RaceMiniMap__virtual_07(resultLabel, 560, 0);
-    RaceMiniMap__virtual_07(resultScore, 560, 0);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(resultLabel, 560, 0);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(resultScore, 560, 0);
     RaceDisplayObjectBase__setLocation(resultLabel, 320, 264);
     RaceDisplayObjectBase__setLocation(resultScore, 320, 304);
     resultLabel->setVisible(true);
@@ -338,7 +338,7 @@ extern "C" void RaceDisplay__initialize(RaceDisplay *self) {
     RaceMessageDisplay__setFont(&self->automobileMessage, D_006A0470, 0);
     RaceCarIconDisplay__clear(self->carIcon);
     LapTimesDisplay *lapTimes = &self->lapTimes;
-    func_003A4650(lapTimes);
+    race__clearWordPairAt0x1CAnd0x18(lapTimes);
     self->formatClock.alternateFormat = true;
 
     TimeDisplay *firstRecord = &self->firstRecordTime;
@@ -436,6 +436,6 @@ extern "C" void RaceDisplay__initialize(RaceDisplay *self) {
     music->scaleY = 1.0f;
     music->field1C = 0;
     RaceDisplayObjectBase__setLocation(music, 41, 432);
-    RaceMiniMap__virtual_07(music, 0, 0);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(music, 0, 0);
     AutomaticFader__reset(&self->music.fader);
 }

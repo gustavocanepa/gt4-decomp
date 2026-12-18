@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001D6ED8(void *);
-extern "C" s32 func_004EBA10(s32);
+extern "C" void mHttp__initHandleFromCast(void *);
+extern "C" s32 network__readWordAt0x48(s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001D6E80(void *, s32);
+extern "C" void mHttpHandle__destroy(void *, s32);
 
 extern "C" void MHttp__get_error_code(s32 *arg0) {
     s32 buf0[4];
@@ -31,8 +31,8 @@ extern "C" void MHttp__get_error_code(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_001D6ED8(p_s2);
-    adhoc__boxInt(buf0, func_004EBA10(*p_s2 + 0x10));
+    mHttp__initHandleFromCast(p_s2);
+    adhoc__boxInt(buf0, network__readWordAt0x48(*p_s2 + 0x10));
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -45,5 +45,5 @@ extern "C" void MHttp__get_error_code(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_001D6E80(p_s2, 0x2);
+    mHttpHandle__destroy(p_s2, 0x2);
 }

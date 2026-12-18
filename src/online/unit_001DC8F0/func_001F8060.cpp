@@ -17,23 +17,23 @@ extern StringRep D_00659FA8;
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 
 extern "C" s32 func_001F1368(void *);
 extern void mUpdateContext__Sync(int);
 extern "C" s32 func_001F1368(void *);
 extern void mUpdateContext__Sync(int);
-extern "C" Handle *func_002EFBF0(Handle *);
+extern "C" Handle *hArray__allocateHandle_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002ED5A8(Handle *, Handle *);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
+extern "C" void hArrayHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__copyRetained(Handle *, Handle *);
 extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" void HInt__dtor(Handle *, int);
-extern "C" Handle *func_00314B20(Handle *, String *);
-extern "C" void func_00312318(Handle *, int);
+extern "C" Handle *hString__allocateHandle(Handle *, String *);
+extern "C" void hStringHandle__destroy(Handle *, int);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -60,7 +60,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -69,15 +69,15 @@ static inline void release(String *s) {
 
 static inline void *get(Handle *h) { return h->p; }
 static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
-    func_00314B20(v, s);
+    hString__allocateHandle(v, s);
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
-    func_00312318(v, 2);
+    RefHandle__destroy_00309378(tmp, 2);
+    hStringHandle__destroy(v, 2);
     release(s);
 }
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
+    RefHandle__destroy_00309378(tmp, 2);
     HInt__dtor(v, 2);
 }
 
@@ -96,7 +96,7 @@ extern Net D_00645570;
 extern "C" void func_005D34A8(void *v, Record *pos, const Record *x);
 extern "C" void func_005D3828(Record *first, Record *last, Record *, int depth);
 extern "C" void func_005D39E0(Record *first, Record *last);
-extern "C" S00659988 *func_005D4D48(void);
+extern "C" S00659988 *typeInfo__PDIRTIME__ClientTable(void);
 
 template <class I> inline Record *value_type(const I &) { return 0; }
 
@@ -137,7 +137,7 @@ struct RecVec {
     }
     void dealloc(Record *p, u32 n) {
         if (p)
-            func_00326798(p, n * sizeof(Record), 4, func_005D4D48()->name);
+            adhoc__deallocateAligned(p, n * sizeof(Record), 4, typeInfo__PDIRTIME__ClientTable()->name);
     }
     u32 size() const { return finish - start; }
     void push_back(const Record &x) {
@@ -171,20 +171,20 @@ extern "C" Handle *func_001F8060(Handle *ret) {
     Handle v3;
     Handle v4;
     u32 i = 0;
-    func_002EFBF0(&list);
+    hArray__allocateHandle_002EFBF0(&list);
     for (; i < vec.size(); i++) {
         Handle *ptmp = &tmp;
-        func_002EFBF0(&row);
+        hArray__allocateHandle_002EFBF0(&row);
         Record *r = &vec.start[i];
         { void *p = get(&row); construct(&s, r->name); add_str(p, &s, &v, ptmp); }
         { void *p = get(&row); adhoc__boxInt(&v2, r->a); add_int(p, &v2, ptmp); }
         { void *p = get(&row); adhoc__boxInt(&v3, r->b); add_int(p, &v3, ptmp); }
         { void *p = get(&row); adhoc__boxInt(&v4, r->key); add_int(p, &v4, ptmp); }
         func_002EEEB0(ptmp, list.p, &row);
-        func_00309378(ptmp, 2);
-        func_002ED5C0(&row, 2);
+        RefHandle__destroy_00309378(ptmp, 2);
+        hArrayHandle__destroy(&row, 2);
     }
-    func_002ED5A8(ret, &list);
-    func_002ED5C0(&list, 2);
+    hArrayHandle__copyRetained(ret, &list);
+    hArrayHandle__destroy(&list, 2);
     return ret;
 }

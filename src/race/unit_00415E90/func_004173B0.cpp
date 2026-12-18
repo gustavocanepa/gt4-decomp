@@ -200,7 +200,7 @@ struct SingleHandedHandleSolver : HandleSolverBase {
 
 extern "C" {
 void func_00421C58(Mat3 *out, const Quat *q);
-f32 func_0041B9D8(Joint *j);
+f32 race__readFloatAt0x40_0041B9D8(Joint *j);
 Joint *func_0041A988(Body *b, s32 i);
 f32 func_00416EB0(Params *p);
 f32 func_00417110(Params *p, Body *b, f32 len);
@@ -334,8 +334,8 @@ extern "C" s32 func_004173B0(Params *p, Body *b, Wheel *w, Grip *g) {
     f32 steer;
     if (p->rawSteer) steer = Angle(p->steer).value();
     else steer = normSteer(Angle(p->steer));
-    f32 len = func_0041B9D8(b) + func_0041B9D8(&b->spine[0].j) + func_0041B9D8(&b->spine[1].j) +
-              func_0041B9D8(&b->spine[2].j) + p->reach;
+    f32 len = race__readFloatAt0x40_0041B9D8(b) + race__readFloatAt0x40_0041B9D8(&b->spine[0].j) + race__readFloatAt0x40_0041B9D8(&b->spine[1].j) +
+              race__readFloatAt0x40_0041B9D8(&b->spine[2].j) + p->reach;
     Vec center = w->center;
     Vec gripL = w->gripL + p->gripOfsL;
     Vec gripR = w->gripR + p->gripOfsR;
@@ -369,7 +369,7 @@ extern "C" s32 func_004173B0(Params *p, Body *b, Wheel *w, Grip *g) {
         }
         f32 dz = posL[2] - arm[2];
         {
-            LinearMap m(func_0041B9D8(&b->upperL.j) + func_0041B9D8(&b->foreL.j) + func_0041B9D8(&b->handL.j), 0.0f, 0.0f, 1.0f);
+            LinearMap m(race__readFloatAt0x40_0041B9D8(&b->upperL.j) + race__readFloatAt0x40_0041B9D8(&b->foreL.j) + race__readFloatAt0x40_0041B9D8(&b->handL.j), 0.0f, 0.0f, 1.0f);
             dz = clampMap(m, dz, 0.0f, 1.0f) * -0x1.e28c6ep-2f;
             shL += dz;
             shR -= dz * 0.25f;
@@ -384,7 +384,7 @@ extern "C" s32 func_004173B0(Params *p, Body *b, Wheel *w, Grip *g) {
         }
         dz = posR[2] - arm[2];
         {
-            LinearMap m(func_0041B9D8(&b->upperR.j) + func_0041B9D8(&b->foreR.j) + func_0041B9D8(&b->handR.j), 0.0f, 0.0f, 1.0f);
+            LinearMap m(race__readFloatAt0x40_0041B9D8(&b->upperR.j) + race__readFloatAt0x40_0041B9D8(&b->foreR.j) + race__readFloatAt0x40_0041B9D8(&b->handR.j), 0.0f, 0.0f, 1.0f);
             dz = clampMap(m, dz, 0.0f, 1.0f) * -0x1.e28c6ep-2f;
             shR += dz;
             shL -= dz * 0.25f;

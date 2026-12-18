@@ -38,19 +38,19 @@ extern char D_006959E8[];
 extern "C" void MNetwork__getLastErrorCode(void *arg0);
 extern "C" void func_0023B478(void *arg0);
 extern "C" void func_0023CA78(void *arg0, const char *arg1, const char *arg2);
-extern "C" void func_0023B1D8(void *arg0, int arg1);
+extern "C" void mShellHandle__destroy(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, int arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -78,7 +78,7 @@ extern "C" void MNetwork__showLastErrorCode(void **arg0) {
         func_0023CA78(hp, c_str(ps), D_006959E8);
     }
     str_release(ps);
-    func_0023B1D8(&h, 2);
+    mShellHandle__destroy(&h, 2);
     adhoc__boxInt(&h, 1);
     if ((void *)arg0 != (void *)&h) {
         void *p = h.p;

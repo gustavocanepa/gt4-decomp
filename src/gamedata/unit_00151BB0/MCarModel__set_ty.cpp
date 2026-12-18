@@ -1,8 +1,8 @@
-extern "C" void func_00151888(void *);
-extern "C" void func_00151830(void *, int);
-extern "C" void func_002F7BC0(void *, void *);
+extern "C" void mCarModel__initHandleFromCast(void *);
+extern "C" void mCarModelHandle__destroy(void *, int);
+extern "C" void hFloat__initHandleFromCast(void *, void *);
 extern "C" void HFloat__dtor(void *, int);
-extern "C" float func_002F9158(int);
+extern "C" float adhoc__readFloatAt0x10(int);
 
 struct Target {
     char pad0[0x18];
@@ -25,11 +25,11 @@ extern "C" void MCarModel__set_ty(void *arg0, void *arg1, int count, void *name)
     if (count > 0) {
         A a;
         B b;
-        func_00151888(&a);
-        func_002F7BC0(&b, name);
+        mCarModel__initHandleFromCast(&a);
+        hFloat__initHandleFromCast(&b, name);
         Target *t = a.p;
-        t->value = func_002F9158(get(&b));
+        t->value = adhoc__readFloatAt0x10(get(&b));
         HFloat__dtor(&b, 2);
-        func_00151830(&a, 2);
+        mCarModelHandle__destroy(&a, 2);
     }
 }

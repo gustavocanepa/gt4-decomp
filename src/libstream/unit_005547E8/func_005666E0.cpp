@@ -37,8 +37,8 @@ struct Wheel {
     Info info;
 };
 
-extern "C" void func_00576788(int *);
-extern "C" void func_005767C0(int *);
+extern "C" void acquireLock(int *);
+extern "C" void releaseLock(int *);
 extern "C" int func_005554E0(Owner *o, int idx, Info *out);
 extern "C" short func_0055EF50(const void *words, int index);
 extern "C" void func_0055F250(PacketBuffer *destination, u32 type, const WordListBlock *words,
@@ -62,7 +62,7 @@ extern "C" PacketBuffer func_005666E0(Wheel *self)
     Info info;
     int type = 0;
 
-    func_00576788(&self->lock);
+    acquireLock(&self->lock);
     int state = func_005554E0(&D_0064CD00, self->index, &info);
     if (state == 2) {
         info.data[7] >>= 8;
@@ -123,6 +123,6 @@ extern "C" PacketBuffer func_005666E0(Wheel *self)
     bits.bits[2] = buttons >> 16;
     bits.bits[3] = buttons >> 24;
     func_0055F250(&result, type, &words, &bits, 0);
-    func_005767C0(&self->lock);
+    releaseLock(&self->lock);
     return result;
 }

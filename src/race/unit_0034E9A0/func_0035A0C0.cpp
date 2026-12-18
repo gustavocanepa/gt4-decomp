@@ -13,7 +13,7 @@ struct Self2 { char p0[0x160]; float f160; };
 extern "C" float func_00344888(Self *, float);
 extern "C" float func_00344B40(Self *, int, float);
 extern "C" Info *func_00359538(Self *) throw();
-extern "C" Pt *func_00359F50(Self *) throw();
+extern "C" Pt *race__forwardWordAt0x10_00359F50(Self *) throw();
 extern "C" float func_0057D118(float, float);
 extern "C" float func_0057D1F0(float);
 
@@ -22,7 +22,7 @@ extern "C" float func_0035A0C0(Self *self, float x) {
     Info *info = func_00359538(self);
     unsigned idx = info->b0D;
     float a = func_00344B40(self, idx, x);
-    Pt *pt = func_00359F50(self);
+    Pt *pt = race__forwardWordAt0x10_00359F50(self);
     if (info->b09 == 2) {
         a += func_00344B40(self, info->t24[idx], x);
         a *= 0.5f;

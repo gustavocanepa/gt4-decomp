@@ -20,7 +20,7 @@ struct String {
 };
 struct Node { s32 color; Node *parent; Node *left; Node *right; };
 struct Tree;
-extern "C" void func_0060D830(Tree *, Node *);
+extern "C" void stl__Rb_tree__M_erase_0060D830(Tree *, Node *);
 struct Tree {
     s32 cmp; Node *header; s32 count;
     Node *&root() const { return header->parent; }
@@ -28,7 +28,7 @@ struct Tree {
     Node *&rightmost() const { return header->right; }
     void clear() {
         if (count != 0) {
-            func_0060D830(this, root());
+            stl__Rb_tree__M_erase_0060D830(this, root());
             leftmost() = header;
             root() = 0;
             rightmost() = header;

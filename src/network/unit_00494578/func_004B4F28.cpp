@@ -5,7 +5,7 @@ struct Item { unsigned char x,type; unsigned short zero; int word; };
 extern char D_006B0458[];
 extern "C" {
 void func_004B4E50(Obj *) throw();
-void func_004B4CA0(Obj *, unsigned short *, int) throw();
+void network__pass1AsArg3(Obj *, unsigned short *, int) throw();
 int func_004B3FA0(unsigned short *,unsigned short *,int,int);
 unsigned short *func_004B48D0(unsigned short *,int,int);
 void func_004B47F0(unsigned short *,int) throw();
@@ -21,7 +21,7 @@ extern "C" void func_004B4F28(Obj *self) {
     unsigned short input[256];
     unsigned short buffer[256];
     func_004B4E50(self);
-    func_004B4CA0(self,input,256);
+    network__pass1AsArg3(self,input,256);
     int n=0;
     if (*input) {
         unsigned short *p=input;
@@ -37,11 +37,11 @@ extern "C" void func_004B4F28(Obj *self) {
             names=func_004B48D0(buffer,256,1);
         } else if (g->mode == 1) {
             count=1;
-            func_004B4CA0(self,buffer,256);
+            network__pass1AsArg3(self,buffer,256);
             names=buffer;
         } else if (g->mode == 2) {
             count=1;
-            func_004B4CA0(self,buffer,256);
+            network__pass1AsArg3(self,buffer,256);
             func_004B9438(buffer);
             names=buffer;
         }

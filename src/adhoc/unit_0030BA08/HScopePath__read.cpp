@@ -6,8 +6,8 @@
 #include <stl_uninitialized.h>
 #include <stl_vector.h>
 
-extern "C" void *func_00326750(int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 
 /* gcc 2.96's type_info: the name first, the vtable pointer after it */
 struct TypeInfo {
@@ -33,10 +33,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -54,13 +54,13 @@ struct Str;
 extern Rep D_00659FA8;
 extern char D_0069DEC0[], D_0069DEC8[], D_0069DED0[], D_0069DED8[];
 extern "C" char *func_005C2560(Rep *);
-extern "C" TypeInfo *func_005C11A8();
+extern "C" TypeInfo *typeInfo__Char();
 extern "C" u32 func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *,u32,u32,const char *,u32);
 extern "C" Str *func_005CE388(Str *,u32,u32,const Str *,u32,u32);
 extern "C" int func_005CD320(const Str *,const char *,u32,u32);
 inline char *Rep::grab() { if(sel) return func_005C2560(this); ++ref; return data(); }
-inline void Rep::release() { if(--ref==0) { int size=cap+16; func_00326798(this,size,4,func_005C11A8()->name); } }
+inline void Rep::release() { if(--ref==0) { int size=cap+16; adhoc__deallocateAligned(this,size,4,typeInfo__Char()->name); } }
 struct Str {
  char *p;
  Rep *rep() const { return (Rep *)p-1; }

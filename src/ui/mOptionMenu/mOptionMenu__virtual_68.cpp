@@ -17,12 +17,12 @@ extern char D_0069C760[];
 extern "C" char *func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,s32,s32,const char *,s32);
-extern "C" TI *func_005C11A8();
-extern "C" void func_00326798(void *,s32,s32,const char *);
-extern "C" void *func_002556B0(void *);
+extern "C" TI *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,s32,s32,const char *);
+extern "C" void *RefHandle__initEmpty_002556B0(void *);
 extern "C" s32 HSymID__GetID(void *);
 extern "C" void func_003069F8(void *,void *,void *);
-extern "C" void func_002550B8(void *,s32);
+extern "C" void mWidgetHandle__destroy(void *,s32);
 static inline void init(Str *s,const char *src) {
  Rep *r=&D_00659FA8; char *d;
  if (r->sel) d=func_005C2560(r);
@@ -32,12 +32,12 @@ static inline void init(Str *s,const char *src) {
 }
 static inline void destroy(Str *s) {
  Rep *q=(Rep *)(s->p-16);
- if (--q->ref==0) { s32 cap=q->cap+16; func_00326798(q,cap,4,func_005C11A8()->name); }
+ if (--q->ref==0) { s32 cap=q->cap+16; adhoc__deallocateAligned(q,cap,4,typeInfo__Char()->name); }
 }
-extern "C" void func_002F9B08(void *,s32 *);
-extern "C" void func_002F9B38(void *,s32);
+extern "C" void hFunctionObjectHandle__initRetained(void *,s32 *);
+extern "C" void hFunctionObjectHandle__destroy(void *,s32);
 extern "C" s32 func_00231F60(s32,s32);
-extern "C" void mTextFace__virtual_68(void *,s32);
+extern "C" void mTextFace__noOp(void *,s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 static inline void assign(s32 *dst,s32 *src) {
@@ -54,20 +54,20 @@ extern "C" void mOptionMenu__virtual_68(Obj *self,s32 arg1) {
  s32 id[4]; Str s;
  s32 zero0,zero1,zero2;
  { s32 *dst=&self->cc;
- zero0=0; func_002F9B08(&u,&zero0); assign(dst,u.v); func_002F9B38(&u,2); }
+ zero0=0; hFunctionObjectHandle__initRetained(&u,&zero0); assign(dst,u.v); hFunctionObjectHandle__destroy(&u,2); }
  { s32 *dst=&self->d0;
- zero1=0; func_002F9B08(&u,&zero1); assign(dst,u.v); func_002F9B38(&u,2); }
+ zero1=0; hFunctionObjectHandle__initRetained(&u,&zero1); assign(dst,u.v); hFunctionObjectHandle__destroy(&u,2); }
  { s32 *dst=&self->d4;
- zero2=0; func_002F9B08(&u,&zero2); assign(dst,u.v); func_002F9B38(&u,2); }
+ zero2=0; hFunctionObjectHandle__initRetained(&u,&zero2); assign(dst,u.v); hFunctionObjectHandle__destroy(&u,2); }
  func_00231F60(arg1,0);
  self->f104=0; self->fc=0; self->c0=0; self->c4=0; self->c8=0;
- func_002556B0(&u);
+ RefHandle__initEmpty_002556B0(&u);
  s32 *pid=id; Str *ps=&s;
  init(ps,D_0069C760);
  pid[0]=HSymID__GetID(ps);
  func_003069F8(self,&u,pid);
  destroy(ps);
  if (valid(&u.h)) { E3 *e=(E3 *)(self->vt+0x338); e->fn((char *)self+e->d,arg1,u.h.p); }
- mTextFace__virtual_68(self,arg1);
- func_002550B8(&u,2);
+ mTextFace__noOp(self,arg1);
+ mWidgetHandle__destroy(&u,2);
 }

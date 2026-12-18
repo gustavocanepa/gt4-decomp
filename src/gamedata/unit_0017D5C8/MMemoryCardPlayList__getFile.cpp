@@ -27,10 +27,10 @@ struct Owned {
     s32 f14;
 };
 
-extern "C" void func_001740F0(void *, int);
+extern "C" void mMemoryCardFileHandle__destroy(void *, int);
 extern "C" void mMemoryCardFile__structor_0(void *, void *);
-extern "C" void func_0017D268(void *, int) throw();
-extern "C" void func_0017D2C0(void *) throw();
+extern "C" void mMemoryCardPlayListHandle__destroy(void *, int) throw();
+extern "C" void mMemoryCardPlayList__initHandleFromCast(void *) throw();
 extern "C" s8 func_001CD860(void *);
 extern "C" void *func_001D1340(s32, int, void *);
 extern "C" char *func_001D3800(int);
@@ -42,7 +42,7 @@ extern "C" void MMemoryCardPlayList__getFile(Owned **out, int unused, int count,
     Hdr *a[4];
     char sp10[0x40];
     Owned *sp50[4];
-    func_0017D2C0(a);
+    mMemoryCardPlayList__initHandleFromCast(a);
     if (count > 0) {
         Obj *o = *pobj;
         VEnt *e = &o->vt->e;
@@ -65,9 +65,9 @@ extern "C" void MMemoryCardPlayList__getFile(Owned **out, int unused, int count,
                         RefCounter__release(*out);
                     *out = nv;
                 }
-                func_001740F0(ps, 2);
+                mMemoryCardFileHandle__destroy(ps, 2);
             }
         }
     }
-    func_0017D268(a, 2);
+    mMemoryCardPlayListHandle__destroy(a, 2);
 }

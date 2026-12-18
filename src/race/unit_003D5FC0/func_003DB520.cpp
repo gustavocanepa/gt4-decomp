@@ -14,8 +14,8 @@ struct Entry { short delta, pad; void *fn; };
 struct Found { char pad0[0x5c]; Entry *entry; };
 extern Rep D_00659E20;
 extern char D_006A3410[], D_006A3420[], D_006A3498[], D_006A34A0[];
-extern "C" void func_00608F30();
-extern "C" void func_00607408();
+extern "C" void typeInfo__strobe__SpriteInstance();
+extern "C" void typeInfo__strobe__PlaceObjectInstance();
 extern "C" int func_003D8C18(Owner *) throw();
 extern "C" void func_003DA518(int *,char *,const char *,int) throw();
 extern "C" Found *func_00480878(int,Str *);
@@ -44,7 +44,7 @@ extern "C" void func_003DB520(Owner *self) {
     Found *found=func_00480878(handle,&first.s);
     if(found) {
         Entry *entry=found->entry;
-        instance=__dynamic_cast_2(entry->fn,func_00608F30,0,(char *)found+entry->delta,func_00607408,found);
+        instance=__dynamic_cast_2(entry->fn,typeInfo__strobe__SpriteInstance,0,(char *)found+entry->delta,typeInfo__strobe__PlaceObjectInstance,found);
     }
     destroy(&first.s);
     if(instance) *(int *)(instance+0x74)=func_003D8C18(self);

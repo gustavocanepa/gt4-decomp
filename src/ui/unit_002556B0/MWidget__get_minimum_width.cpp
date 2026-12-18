@@ -14,9 +14,9 @@ struct VObj {
     VEntry *vtbl;
 };
 
-extern "C" void func_00255110(void *arg0, void *arg1);
-extern "C" f32 *func_0025BF60(s32 arg0);
-extern "C" void func_002550B8(void *arg0, int arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
+extern "C" f32 *ui__add0x44ToInput_0025BF60(s32 arg0);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
 extern "C" void RefCounter__retain(RefCounter *p);
@@ -28,9 +28,9 @@ extern "C" void MWidget__get_minimum_width(s32 *arg0, void *arg1, s32 arg2, void
     s32 newVal;
     s32 oldVal;
 
-    func_00255110(buf, arg1);
-    s2 = func_0025BF60(buf[0]);
-    func_002550B8(buf, 2);
+    mWidget__initHandleFromCast(buf, arg1);
+    s2 = ui__add0x44ToInput_0025BF60(buf[0]);
+    mWidgetHandle__destroy(buf, 2);
     if (arg2 == 0) {
         adhoc__boxFloat(buf, *s2);
         if (arg0 != buf) {

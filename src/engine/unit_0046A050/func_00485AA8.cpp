@@ -14,8 +14,8 @@ typedef int s128;
 typedef unsigned int u128;
 void *memcpy(void *, const void *, unsigned int);
 s32 func_004859A0(void *, s32);
-s32 func_00576788();
-s32 func_005767C0(void *);
+s32 acquireLock();
+s32 releaseLock(void *);
 s32 func_005A47D4(s32, s32, s32, s32);
 struct func_00485AA8_arg0
 {
@@ -30,7 +30,7 @@ void func_00485AA8(struct func_00485AA8_arg0 *arg0, s32 arg1)
   s32 temp_a3;
   s32 temp_v0;
   s32 var_v0;
-  func_00576788();
+  acquireLock();
   temp_v0 = func_004859A0(arg0, arg1);
   temp_a3 = temp_v0 * 0x10;
   if (temp_v0 >= 0)
@@ -44,5 +44,5 @@ void func_00485AA8(struct func_00485AA8_arg0 *arg0, s32 arg1)
     }
     arg0->unk38 = arg0->unk38 - 1;
   }
-  func_005767C0(arg0);
+  releaseLock(arg0);
 }

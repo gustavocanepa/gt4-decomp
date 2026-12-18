@@ -7,7 +7,7 @@ extern "C" f32 func_0042A4A8(void *a0, s32 a1, s32 a2);
 extern "C" void func_0042C300(void *a0, s32 a1, void *a2, f32 f12);
 extern "C" void func_0042C348(void *a0, s32 a1, void *a2, f32 f12, f32 f13);
 extern "C" void func_0049AC00(f32 f12, f32 f13, f32 f14, f32 f15);
-extern "C" void func_0042D820(void *a0, s32 a1);
+extern "C" void race__resetVptrAndDeleteIfOwned_0042D820(void *a0, s32 a1);
 extern char D_00687678[];
 
 extern "C" void func_00427E90(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 *out, f32 u12, f32 f13, f32 f14, f32 f15, f32 f16) {
@@ -47,6 +47,6 @@ extern "C" void func_00427E90(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 *out
         if (sp.flag != 0) {
             func_0049AC00(sp.c, f13, f14, f15);
         }
-        func_0042D820(&sp, 2);
+        race__resetVptrAndDeleteIfOwned_0042D820(&sp, 2);
     }
 }

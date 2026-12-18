@@ -5,15 +5,15 @@ struct Obj { char pad[0x30]; List lists[3]; Entry entries[32]; char pad954[4]; i
 struct Config { int a,b,c,d,e,f,g,h,i; void (*cb1)();void (*cb2)();void (*cb3)();Obj *obj; };
 extern "C" void func_00503850(void *) throw();
 extern "C" int func_00528BA8(void *,Config *);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
-extern "C" void func_0057CA70(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
+extern "C" void libstream__clearWordPairAt0x4And0x0_0057CA70(void *);
 extern "C" void func_0057CB00(void *,void *);
 extern "C" void func_005A48D8(void *,int,unsigned);
 extern "C" void func_00504180();
 extern "C" void func_00503FD0();
 extern "C" void func_00503F48();
-struct Guard { Obj *obj; Guard(Obj *p):obj(p) { func_00576788(p); } ~Guard() { func_005767C0(obj); } };
+struct Guard { Obj *obj; Guard(Obj *p):obj(p) { acquireLock(p); } ~Guard() { releaseLock(obj); } };
 extern "C" void func_00503B30(Obj *self) {
  Entry *cur=self->entries;
  List *list=&self->lists[0];
@@ -24,7 +24,7 @@ extern "C" void func_00503B30(Obj *self) {
  config.cb1=func_00504180;config.cb2=func_00503FD0;config.cb3=func_00503F48;
  config.g=0;config.obj=self;
  func_00528BA8(&self->handle,&config);
- func_0057CA70(list);func_0057CA70(&self->lists[1]);func_0057CA70(&self->lists[2]);
+ libstream__clearWordPairAt0x4And0x0_0057CA70(list);libstream__clearWordPairAt0x4And0x0_0057CA70(&self->lists[1]);libstream__clearWordPairAt0x4And0x0_0057CA70(&self->lists[2]);
  for(int i=0;i<32;i++,cur++) {
   int handle=self->handle;
   func_00503850(cur);

@@ -36,8 +36,8 @@ typedef pair<const Str,Str> Value;
 typedef _Rb_tree_node<Value> Node;
 typedef _Rb_tree<Str,Value,_Select1st<Value>,less<Str>,Alloc<Value> > Tree;
 typedef map<Str,Str,less<Str>,Alloc<Value> > Map;
-extern "C" Node *func_005D2FE8(Tree *,Node *,Node *);
-template<> inline Tree::_Link_type Tree::_M_copy(Tree::_Link_type x,Tree::_Link_type p){return func_005D2FE8(this,x,p);}
+extern "C" Node *stl__Rb_tree__M_copy_005D2FE8(Tree *,Node *,Node *);
+template<> inline Tree::_Link_type Tree::_M_copy(Tree::_Link_type x,Tree::_Link_type p){return stl__Rb_tree__M_copy_005D2FE8(this,x,p);}
 template<> inline Tree::_Rb_tree(const Tree &x)
  : _Base(x.get_allocator()), _M_node_count(0), _M_key_compare(x._M_key_compare) {
  if(x._M_root()==0) _M_empty_initialize();
@@ -96,7 +96,7 @@ struct Inflate {
  ~Inflate() __asm__("func_00574BA0");
 };
 extern "C" void func_004EA398(Conn *);
-extern "C" void *func_0032EEA0(void *,const void *,int);
+extern "C" void *adhoc__returnZero_0032EEA0(void *,const void *,int);
 extern "C" void MDnasInst__Personalize(Handle *out,void *worker,int n,void *arg) {
  if(n>0){
   Conn conn(HConn(arg).get());
@@ -109,10 +109,10 @@ extern "C" void MDnasInst__Personalize(Handle *out,void *worker,int n,void *arg)
    void *buf=malloc(size);
    {Inflate stream(buf,p,1);}
    func_004EA398(&conn);
-   *out=Handle(func_0032EEA0(Worker(worker).get(),buf,size));
+   *out=Handle(adhoc__returnZero_0032EEA0(Worker(worker).get(),buf,size));
    free(buf);
   } else {
-   *out=Handle(func_0032EEA0(Worker(worker).get(),p,len));
+   *out=Handle(adhoc__returnZero_0032EEA0(Worker(worker).get(),p,len));
    func_004EA398(&conn);
   }
  }

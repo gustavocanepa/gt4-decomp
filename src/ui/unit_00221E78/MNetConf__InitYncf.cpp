@@ -3,16 +3,16 @@
 struct VEntry { s16 delta; s16 index; void (*fn)(void *); };
 struct VObj { s32 m0; VEntry *vtbl; };
 struct Guard { VObj *p; s32 pad[3]; };
-extern "C" void func_00221B28(Guard *);
-extern "C" void func_00221AD0(Guard *, s32);
+extern "C" void mNetConf__initHandleFromCast(Guard *);
+extern "C" void mNetConfHandle__destroy(Guard *, s32);
 
 extern "C" void MNetConf__InitYncf(void) {
     Guard g;
-    func_00221B28(&g);
+    mNetConf__initHandleFromCast(&g);
     {
         VObj *o = g.p;
         VEntry *e = &o->vtbl[82];
         e->fn((char *)o + e->delta);
     }
-    func_00221AD0(&g, 2);
+    mNetConfHandle__destroy(&g, 2);
 }

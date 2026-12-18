@@ -6,21 +6,21 @@ struct Str {
     s32 get() const { return p; }
 };
 
-extern "C" void func_002434C8(void *arg0, void *arg1);
-extern "C" void func_00203678(void *arg0, void *arg1);
+extern "C" void mTextFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mColorObject__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void *func_002030E8(void *arg0, void *arg1);
-extern "C" void func_00203620(void *arg0, int arg1);
-extern "C" void func_00243470(void *arg0, int arg1);
+extern "C" void mColorObjectHandle__destroy(void *arg0, int arg1);
+extern "C" void mTextFaceHandle__destroy(void *arg0, int arg1);
 
 extern "C" void MTextFace__set_shadow_color(void *arg0, void *arg1, int argc, void *name)
 {
     if (argc > 0) {
         Str s;
-        func_002434C8(&s, arg1);
+        mTextFace__initHandleFromCast(&s, arg1);
         Str t;
-        func_00203678(&t, name);
+        mColorObject__initHandleFromCast(&t, name);
         func_002030E8((void *)(s.get() + 0xE0), (void *)(t.get() + 0x10));
-        func_00203620(&t, 2);
-        func_00243470(&s, 2);
+        mColorObjectHandle__destroy(&t, 2);
+        mTextFaceHandle__destroy(&s, 2);
     }
 }

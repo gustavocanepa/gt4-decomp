@@ -5,13 +5,13 @@ struct Buf {
     char pad[0xC];
 };
 
-extern "C" void func_00192A00(void *arg0, int arg1);
-extern "C" void func_00192A58(void *arg0, void *arg1);
+extern "C" void mPhotoMapWindowHandle__destroy(void *arg0, int arg1);
+extern "C" void mPhotoMapWindow__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00192EA8(s32 arg0, const char *arg1);
 
 extern "C" void func_001957B0(void *arg0, void *arg1) {
     struct Buf buf;
-    func_00192A58(&buf, arg1);
+    mPhotoMapWindow__initHandleFromCast(&buf, arg1);
     func_00192EA8(buf.val, "camera");
-    func_00192A00(&buf, 2);
+    mPhotoMapWindowHandle__destroy(&buf, 2);
 }

@@ -22,8 +22,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_001DC650(void *);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void * mNetwork__initHandleFromCast(void *);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -42,13 +42,13 @@ extern "C" void MNetwork__get_network_enable(s32 *arg0, void *arg1, s32 arg2, ch
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_001DC650(buf0);
+        mNetwork__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         ((struct MNetwork__get_network_enable_v_s0 *)v_s0)->unk10 = vcall_58((char *)*(s32 *)arg3) != 0;
-        func_001DC5F8(buf0, 0x2);
+        mNetworkHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_001DC650(p_s1);
+        mNetwork__initHandleFromCast(p_s1);
         adhoc__boxInt(buf0, *(s32 *)((char *)*p_s1 + 0x10) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -62,6 +62,6 @@ extern "C" void MNetwork__get_network_enable(s32 *arg0, void *arg1, s32 arg2, ch
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_001DC5F8(p_s1, 0x2);
+        mNetworkHandle__destroy(p_s1, 0x2);
     }
 }

@@ -23,8 +23,8 @@ struct AllocatorInfo {
 
 extern char D_0069CF88[];
 extern "C" void func_0023FB80(void *);
-extern "C" void func_0023F8C8(s32, void *);
-extern "C" void func_0023DDF0(void *, s32);
+extern "C" void ui__forwardSecondArgument(s32, void *);
+extern "C" void mSoundHandle__destroy(void *, s32);
 extern "C" void func_0057CE40(void *, s32);
 extern "C" void func_002DF3A0(void *, void *, s32);
 extern "C" void func_002306D0(void *, s32);
@@ -40,8 +40,8 @@ struct func_002DF7B0_arg0 {
 extern "C" void func_002DF7B0(s32 *arg0, void *arg1, s32 arg2) {
     s32 buf0[4];
     func_0023FB80(buf0);
-    func_0023F8C8(buf0[0], &D_0069CF88);
-    func_0023DDF0(buf0, 0x2);
+    ui__forwardSecondArgument(buf0[0], &D_0069CF88);
+    mSoundHandle__destroy(buf0, 0x2);
     if (arg2 != 0) {
         func_0057CE40((char *)arg0 + 0xcc, ((struct func_002DF7B0_arg0 *)arg0)->unkF8);
         func_002DF3A0(arg0, arg1, 0);

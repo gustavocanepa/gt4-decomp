@@ -11,17 +11,17 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_001B8248(void *arg0, int arg1);
-extern "C" void func_001B82A0(void *arg0, void *arg1);
+extern "C" void mEyetoyHandle__destroy(void *arg0, int arg1);
+extern "C" void mEyetoy__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" int func_002FE250(void *arg0);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *arg0);
 
 static inline Obj *hget(Handle *h) { return h->p; }
 
 static inline int chk(Handle *ph, void *a3) {
-    func_002FC8C8(ph, a3);
-    return func_002FE250(ph->p);
+    hInt__initHandleFromCast(ph, a3);
+    return adhoc__readWordAt0x10_002FE250(ph->p);
 }
 
 extern "C" void func_005CF070(void *arg0, void *arg1, s32 arg2, void *arg3, PM pmf) {
@@ -30,10 +30,10 @@ extern "C" void func_005CF070(void *arg0, void *arg1, s32 arg2, void *arg3, PM p
         Handle h;
         Handle *po = &o;
         Handle *ph;
-        func_001B82A0(po, arg1);
+        mEyetoy__initHandleFromCast(po, arg1);
         ph = &h;
         (hget(po)->*pmf)(chk(ph, arg3));
         HInt__dtor(ph, 2);
-        func_001B8248(po, 2);
+        mEyetoyHandle__destroy(po, 2);
     }
 }

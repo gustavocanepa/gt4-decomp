@@ -4,7 +4,7 @@ struct E { short delta,index; void *(*fn)(void *); };
 extern char D_0069A968[],D_0069A970[],D_0069A988[];
 extern "C" void func_005D4AD8(const char *,...);
 extern "C" const char *hModule__getName(void *);
-extern "C" int func_0028EA08(void *);
+extern "C" int ui__readWordAt0x18_0028EA08(void *);
 extern "C" int func_0028EA18(void *);
 extern "C" int mEvent__propagateEvent(void *,int,int);
 static inline void *vcall(O *o) {
@@ -16,7 +16,7 @@ extern "C" int mButtonEvent__dispatchEvent(O *o) {
     const char *name = hModule__getName(vcall(o));
     func_005D4AD8(D_0069A970,name,o->f14,o->f10);
     if (func_0028EA18(o) != 0) {
-        int t = func_0028EA08(o);
+        int t = ui__readWordAt0x18_0028EA08(o);
         mEvent__propagateEvent(o,t,func_0028EA18(o));
     }
     func_005D4AD8(D_0069A988);

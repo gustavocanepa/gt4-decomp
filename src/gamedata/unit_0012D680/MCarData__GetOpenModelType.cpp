@@ -37,10 +37,10 @@ struct VObj {
 
 extern char D_0068E7F8[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
-extern "C" unsigned char func_00448968(s32 *arg0);
+extern "C" unsigned char race__readU8At0x14(s32 *arg0);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -64,7 +64,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -82,7 +82,7 @@ extern "C" void MCarData__GetOpenModelType(s32 *arg0, s32 arg1, VObj **arg2) {
         found = func_004487D8(c_str(&pu->s), dest);
         release(&pu->s);
         if (found != 0) {
-            adhoc__boxInt(pu, func_00448968(dest));
+            adhoc__boxInt(pu, race__readU8At0x14(dest));
             if (arg0 != pu->h) {
                 newVal = pu->h[0];
                 if (newVal != 0) {

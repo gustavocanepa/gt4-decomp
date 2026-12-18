@@ -11,14 +11,14 @@ struct VObj { char pad0[4]; VEntry *vtbl; };
 
 extern char D_0069B600[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_0029D498(void *, int) throw();
-extern "C" void func_0029D4F0(void *) throw();
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mGpbHandle__destroy(void *, int) throw();
+extern "C" void mGpb__initHandleFromCast(void *) throw();
 extern "C" void func_0029DF18(void *, s32, const char *);
-extern "C" void func_003122E8(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hStringHandle__initRetained(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -40,7 +40,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -51,17 +51,17 @@ extern "C" void MGpb__get(s32 *arg0, s32 arg1, s32 arg2, VObj **arg3) {
         U *ph = &h;
         U t;
         s32 sp30;
-        func_0029D4F0(ph);
+        mGpb__initHandleFromCast(ph);
         s32 first = ph->h[0];
         vcall(&t, *arg3);
         func_0029DF18(&sp0, first, c_str(&t.s));
         release(&t.s);
-        func_0029D498(ph, 2);
+        mGpbHandle__destroy(ph, 2);
         s32 newVal;
         s32 oldVal;
         if (((Rep *)sp0.p)[-1].len == 0) {
             sp30 = 0;
-            func_003122E8(ph, &sp30);
+            hStringHandle__initRetained(ph, &sp30);
             if (arg0 != ph->h) {
                 newVal = ph->h[0];
                 if (newVal != 0) RefCounter__retain(newVal);
@@ -69,9 +69,9 @@ extern "C" void MGpb__get(s32 *arg0, s32 arg1, s32 arg2, VObj **arg3) {
                 if (oldVal != 0) RefCounter__release(oldVal);
                 *arg0 = newVal;
             }
-            func_00312318(ph, 2);
+            hStringHandle__destroy(ph, 2);
         } else {
-            func_00314B20(ph, &sp0);
+            hString__allocateHandle(ph, &sp0);
             if (arg0 != ph->h) {
                 newVal = ph->h[0];
                 if (newVal != 0) RefCounter__retain(newVal);
@@ -79,7 +79,7 @@ extern "C" void MGpb__get(s32 *arg0, s32 arg1, s32 arg2, VObj **arg3) {
                 if (oldVal != 0) RefCounter__release(oldVal);
                 *arg0 = newVal;
             }
-            func_00312318(ph, 2);
+            hStringHandle__destroy(ph, 2);
         }
         release(&sp0);
     }

@@ -18,7 +18,7 @@ void *func_00105378(void *, void *);
 void func_001054C0(void *, int, int, int, int);
 void func_001056A0(void *);
 int func_00105918(void *);
-void func_00372080(void *, int);
+void race__writeWordAt0x9BC(void *, int);
 void func_004A3078(int);
 void func_004A3230(int);
 void func_004A6140(int, int, int, int);
@@ -53,7 +53,7 @@ extern "C" void RaceSplitBattleBase__render(Obj *o, View *v) {
             func_00105250(local);
             func_00105378(local, v);
             reset(o);
-            func_00372080(get(o), 0);
+            race__writeWordAt0x9BC(get(o), 0);
             panel(o)[1] = 0;
             func_001054C0(local, 0, 0, w, h);
             Params *p = &o->params;
@@ -65,7 +65,7 @@ extern "C" void RaceSplitBattleBase__render(Obj *o, View *v) {
             p->scale = scale;
             draw(o, local, 1, 0x1.333332p+0f);
             draw2(o, local);
-            func_00372080(get(o), 1);
+            race__writeWordAt0x9BC(get(o), 1);
             panel(o)[1] = 1;
             func_001054C0(local, 0, h, w, h);
             p->x = 200.0f;
@@ -88,13 +88,13 @@ extern "C" void RaceSplitBattleBase__render(Obj *o, View *v) {
             func_00105378(local, v);
             setparams(o, 1.3f, 90.0f, 41.0f, 140.0f, 46.0f);
             reset(o);
-            func_00372080(get(o), 0);
+            race__writeWordAt0x9BC(get(o), 0);
             panel(o)[1] = 0;
             func_001054C0(local, 0, 0, w, h);
             draw(o, local, 1, 1.0f);
             func_001054C0(local, 0, 0, w, h);
             draw2(o, local);
-            func_00372080(get(o), 1);
+            race__writeWordAt0x9BC(get(o), 1);
             panel(o)[1] = 1;
             func_001054C0(local, w, 0, w, h);
             draw(o, local, 1, 1.0f);
@@ -106,7 +106,7 @@ extern "C" void RaceSplitBattleBase__render(Obj *o, View *v) {
             func_00105280(local, 2);
         }
     } else {
-        func_00372080(get(o), 0);
+        race__writeWordAt0x9BC(get(o), 0);
         panel(o)[1] = 0;
         E *e = o->vt + 0x348 / 8;
         ((void (*)(void *, void *, float))e->fn)((char *)o + e->delta, v, 0.0f);

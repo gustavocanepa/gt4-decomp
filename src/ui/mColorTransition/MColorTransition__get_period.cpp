@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_00286CC0(void *arg0, s32 arg1);
-extern "C" void func_00286D18(void *arg0);
+extern "C" void mColorTransitionHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mColorTransition__initHandleFromCast(void *arg0);
 extern "C" f32 func_002874C0(s32 arg0);
 extern "C" void HFloat__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(s32 *arg0, f32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MColorTransition__get_period(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_00286D18(sp);
+    mColorTransition__initHandleFromCast(sp);
     {
         f32 t = func_002874C0(sp[0]);
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MColorTransition__get_period(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HFloat__dtor(p1, 2);
-    func_00286CC0(sp, 2);
+    mColorTransitionHandle__destroy(sp, 2);
 }

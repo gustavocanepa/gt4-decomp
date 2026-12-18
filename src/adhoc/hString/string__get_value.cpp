@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00312370(void *buf);
+extern "C" void hString__initHandleFromCast(void *buf);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_00312318(void *buf, s32 arg1);
+extern "C" void hStringHandle__destroy(void *buf, s32 arg1);
 
 extern "C" void string__get_value(s32 *arg0) {
     s32 buf[4];
 
-    func_00312370(buf);
+    hString__initHandleFromCast(buf);
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {
@@ -20,5 +20,5 @@ extern "C" void string__get_value(s32 *arg0) {
         }
         *arg0 = s0;
     }
-    func_00312318(buf, 2);
+    hStringHandle__destroy(buf, 2);
 }

@@ -3,7 +3,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0038BB50(void *, void *);              /* extern */
+s32 race__writeWordAt0xE420(void *, void *);              /* extern */
 s32 func_00393700(s32);                         /* extern */
 s32 RaceDisplay__structor_0(void *);                      /* extern */
 s32 RacePause__structor_0(void *);                      /* extern */
@@ -48,7 +48,7 @@ void RaceMachineTest__structor_0(void *arg0) {
     temp_s1 = arg0 + 0x135D8;
     temp_s3 = arg0 + 0xE350;
     DynamicsConductorMachineTest__structor_1(temp_s1);
-    func_0038BB50(arg0, temp_s2);
+    race__writeWordAt0xE420(arg0, temp_s2);
     ((struct RaceMachineTest *)arg0)->unk70 = temp_s1;
     temp_s0->unk28 = 1;
     func_003C31C8(temp_s0, temp_s3);

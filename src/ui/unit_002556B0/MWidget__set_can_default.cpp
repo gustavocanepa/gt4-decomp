@@ -18,8 +18,8 @@ static inline s32 vcall_58(char *o) {
 
 struct Obj;
 
-extern "C" void func_002550B8(void *arg0, int arg1);
-extern "C" void func_00255110(void *arg0, void *arg1);
+extern "C" void mWidgetHandle__destroy(void *arg0, int arg1);
+extern "C" void mWidget__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00265FB8(Obj *arg0, s32 arg1);
 
 struct A {
@@ -33,7 +33,7 @@ extern "C" void MWidget__set_can_default(void *arg0, void *arg1, s32 arg2, void 
     if (arg2 != 0) {
         v = vcall_58((char *)*arg3) != 0;
     }
-    func_00255110(&a, arg1);
+    mWidget__initHandleFromCast(&a, arg1);
     func_00265FB8((Obj *)a.p, v);
-    func_002550B8(&a, 2);
+    mWidgetHandle__destroy(&a, 2);
 }

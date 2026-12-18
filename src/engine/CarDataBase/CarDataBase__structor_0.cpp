@@ -6,9 +6,9 @@ struct Obj {
 };
 
 extern char CarDataBase__vtable[];
-extern "C" s32 func_0044FFA0(Obj *arg0);
+extern "C" s32 engine__pass16AsArg2ToMemset(Obj *arg0);
 
 extern "C" s32 CarDataBase__structor_0(Obj *arg0) {
     arg0->vtbl = CarDataBase__vtable;
-    return func_0044FFA0(arg0);
+    return engine__pass16AsArg2ToMemset(arg0);
 }

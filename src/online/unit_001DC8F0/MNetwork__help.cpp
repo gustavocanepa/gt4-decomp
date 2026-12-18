@@ -18,14 +18,14 @@ extern char D_00695F60[];
 extern char D_00695F68[];
 extern Cmd D_00695E68[];
 
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, void *) throw();
-extern "C" void func_0023B1D8(void *, int) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
+extern "C" void mShellHandle__destroy(void *, int) throw();
 extern "C" void func_0023B478(void *) throw();
 extern "C" void func_0023CA78(void *, const char *, const char *) throw();
-extern "C" void func_00312318(void *, int) throw();
-extern "C" void func_00312370(void *, void *) throw();
-extern "C" Str *func_00314920(void *) throw();
+extern "C" void hStringHandle__destroy(void *, int) throw();
+extern "C" void hString__initHandleFromCast(void *, void *) throw();
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *) throw();
 extern "C" void func_0057DA20(void *, const char *, ...) throw();
 extern "C" s32 func_0057F238(const char *, const char *) throw();
 extern "C" void func_005A609C(void *, const char *) throw();
@@ -45,12 +45,12 @@ extern "C" void MNetwork__help(void *arg0, void *arg1, s32 arg2, void *arg3) {
     const char *cmd = 0;
     int i;
     Cmd *e;
-    func_001DC650(&sp0, arg1);
+    mNetwork__initHandleFromCast(&sp0, arg1);
     if (arg2 > 0) {
         Str *ph = &h;
-        func_00312370(ph, arg3);
-        cmd = c_str(func_00314920(ph->p));
-        func_00312318(ph, 2);
+        hString__initHandleFromCast(ph, arg3);
+        cmd = c_str(adhoc__add0x10ToInput_00314920(ph->p));
+        hStringHandle__destroy(ph, 2);
     }
     i = 0;
     if (cmd == 0) {
@@ -63,7 +63,7 @@ extern "C" void MNetwork__help(void *arg0, void *arg1, s32 arg2, void *arg3) {
             Str *ph = &h;
             func_0023B478(ph);
             func_0023CA78(ph->p, buf, D_006959E0);
-            func_0023B1D8(ph, 2);
+            mShellHandle__destroy(ph, 2);
         }
     } else {
     search:
@@ -76,20 +76,20 @@ extern "C" void MNetwork__help(void *arg0, void *arg1, s32 arg2, void *arg3) {
             Str *ph = &h;
             func_0023B478(ph);
             func_0023CA78(ph->p, buf, D_006959E0);
-            func_0023B1D8(ph, 2);
+            mShellHandle__destroy(ph, 2);
             func_005A609C(buf, e->help);
             func_005D4AD8(D_00695F58, buf);
             func_0023B478(ph);
             func_0023CA78(ph->p, buf, D_006959E0);
-            func_0023B1D8(ph, 2);
+            mShellHandle__destroy(ph, 2);
         } else {
             func_0057DA20(buf, D_00695F68, cmd);
             func_005D4AD8(D_00695F58, buf);
             Str *ph = &h;
             func_0023B478(ph);
             func_0023CA78(ph->p, buf, D_006959E0);
-            func_0023B1D8(ph, 2);
+            mShellHandle__destroy(ph, 2);
         }
     }
-    func_001DC5F8(&sp0, 2);
+    mNetworkHandle__destroy(&sp0, 2);
 }

@@ -23,8 +23,8 @@ struct mUpdateContextPS2 {
 };
 
 extern "C" void func_0022FBE0(Child *);
-extern "C" s32 func_00251BD0(mUpdateContextPS2 *);
-extern "C" Child *func_00251BD8(mUpdateContextPS2 *, s32);
+extern "C" s32 ui__readWordAt0xB8(mUpdateContextPS2 *);
+extern "C" Child *ui__readWordIndexedAt0xBCStride4(mUpdateContextPS2 *, s32);
 extern "C" void func_002531D8(mUpdateContextPS2 *);
 extern "C" u16 func_00552BB0(KeyReport *, s32, s32);
 extern "C" KeyReport func_00552C30(Keyboard *);
@@ -85,9 +85,9 @@ extern "C" void mUpdateContextPS2__virtual_63(mUpdateContextPS2 *self) {
             self->mouse.y = m.y;
         }
     }
-    s32 n = func_00251BD0(self);
+    s32 n = ui__readWordAt0xB8(self);
     for (s32 k = 0; k < n; k++) {
-        Child *c = func_00251BD8(self, k);
+        Child *c = ui__readWordIndexedAt0xBCStride4(self, k);
         if (c->active != 0) func_0022FBE0(c);
     }
     func_002531D8(self);

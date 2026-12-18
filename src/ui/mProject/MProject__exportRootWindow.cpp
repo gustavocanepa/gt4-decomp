@@ -15,9 +15,9 @@ struct Arg3 {
     ObjA *obj;
 };
 
-extern "C" void func_002292F8(s32 *buf);
+extern "C" void mProject__initHandleFromCast(s32 *buf);
 extern "C" void func_00229BF8(s32 arg0, s32 arg1);
-extern "C" void func_002292A0(s32 *buf, s32 arg1);
+extern "C" void mProjectHandle__destroy(s32 *buf, s32 arg1);
 
 extern "C" void MProject__exportRootWindow(s32 arg0, s32 arg1, s32 n, Arg3 *arg3) {
     if (n > 0) {
@@ -27,12 +27,12 @@ extern "C" void MProject__exportRootWindow(s32 arg0, s32 arg1, s32 n, Arg3 *arg3
         VEntry *entry;
         s32 result;
 
-        func_002292F8(buf);
+        mProject__initHandleFromCast(buf);
         s0 = buf[0];
         obj = arg3->obj;
         entry = obj->vtbl + 11;
         result = entry->fn((char *)obj + entry->delta);
         func_00229BF8(s0, result != 0);
-        func_002292A0(buf, 2);
+        mProjectHandle__destroy(buf, 2);
     }
 }

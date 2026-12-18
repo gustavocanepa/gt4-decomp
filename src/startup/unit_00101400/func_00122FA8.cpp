@@ -75,7 +75,7 @@ extern "C" void func_0011E400(Log *, char *, s32 *, f32, f32, s32) throw();
 extern "C" void func_0011E450(Log *) throw();
 extern "C" void func_00122B78(Self *, char *) throw();
 extern "C" void func_00122D38(Self *) throw();
-extern "C" s32 func_00346510(Sub *);
+extern "C" s32 race__readWordAt0x0Via0x48OrZero(Sub *);
 extern "C" void func_00387EF0(Race *, s32, s32);
 extern "C" s32 RaceBase__getSignal(Race *);
 extern "C" f32 RaceCourse__getCourseLength(void *);
@@ -102,7 +102,7 @@ static inline s32 pos(Sub *s) { return s->f40; }
 static inline bool update(Self *self, Sub *sub) {
     lock(self);
     self->f2AC = pos(sub);
-    self->f2B0 = func_00346510(sub);
+    self->f2B0 = race__readWordAt0x0Via0x48OrZero(sub);
     bool done = self->f2AC >= self->f2B0;
     unlock(self);
     return done;
@@ -134,10 +134,10 @@ extern "C" void func_00122FA8(Self *self) {
         }
         Log *p1 = &log1;
         func_0011E400(p1, buf->buf1, &buf->cnt[1], rate, len, z->f18);
-        s32 n0 = func_00346510(&c0->sub);
+        s32 n0 = race__readWordAt0x0Via0x48OrZero(&c0->sub);
         s32 n1 = 0;
         if (c1->f1D0 == 0) {
-            n1 = func_00346510(&c1->sub);
+            n1 = race__readWordAt0x0Via0x48OrZero(&c1->sub);
         }
         if (n0 <= n1) {
             c0 = c1;

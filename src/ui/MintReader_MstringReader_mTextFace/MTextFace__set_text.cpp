@@ -10,19 +10,19 @@ struct VEntry { short delta,index; void (*fn)(Str *,void *); };
 struct VObj { int data; VEntry *vtbl; };
 extern Rep D_00659FA8;
 extern char D_00699070[];
-extern "C" void func_002434C8(Handle *,void *) throw();
-extern "C" void func_00243470(Handle *,int) throw();
+extern "C" void mTextFace__initHandleFromCast(Handle *,void *) throw();
+extern "C" void mTextFaceHandle__destroy(Handle *,int) throw();
 extern "C" void func_00245270(Obj *,Str *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *,unsigned int,unsigned int,const char *,unsigned int);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 static inline void release(Str *s) {
  Rep *r = (Rep *)s->p - 1;
  if (--r->ref == 0) {
   int size = r->cap+16;
-  func_00326798(r,size,4,func_005C11A8()->name);
+  adhoc__deallocateAligned(r,size,4,typeInfo__Char()->name);
  }
 }
 static inline bool isNull(VObj **r) { return *r == 0; }
@@ -30,7 +30,7 @@ extern "C" void MTextFace__set_text(void *arg0,void *arg1,int n,VObj **reader) {
  if (n > 0) {
   Handle h;
   Str s;
-  func_002434C8(&h,arg1);
+  mTextFace__initHandleFromCast(&h,arg1);
   if (!isNull(reader)) {
    VEntry *e = &(*reader)->vtbl[3];
    Str *ps = &s;
@@ -55,6 +55,6 @@ extern "C" void MTextFace__set_text(void *arg0,void *arg1,int n,VObj **reader) {
    func_00245270(p,ps);
    release(ps);
   }
-  func_00243470(&h,2);
+  mTextFaceHandle__destroy(&h,2);
  }
 }

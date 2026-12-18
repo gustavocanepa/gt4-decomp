@@ -10,18 +10,18 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" s32 func_001792D8(struct Buf00109C40 *arg0);
+extern "C" s32 mMemoryCardManager__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_001D28A0(s32 arg0);
-extern "C" void func_001D2938(void);
-extern "C" void func_00179280(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void media__clearWordAtGlobal0x618D78(void);
+extern "C" void mMemoryCardManagerHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MMemoryCardManager__clearAutoSaveDisabled(void) {
     struct Buf00109C40 buf;
     struct Inner *p;
 
-    func_001792D8(&buf);
+    mMemoryCardManager__initHandleFromCast(&buf);
     p = buf.ptr;
     func_001D28A0(p->unk20);
-    func_001D2938();
-    func_00179280(&buf, 2);
+    media__clearWordAtGlobal0x618D78();
+    mMemoryCardManagerHandle__destroy(&buf, 2);
 }

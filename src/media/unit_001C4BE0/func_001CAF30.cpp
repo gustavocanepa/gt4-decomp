@@ -40,11 +40,11 @@ public:
 
 struct Vector { s32 a; u8 *begin; u8 *end; u8 *cap; };
 extern "C" void *func_005A47D4(void *, const void *, u32);
-extern "C" void func_005CD6E8(void *, u8 *, u32, const u8 *);
+extern "C" void stl__vector__insert_fill_005CD6E8(void *, u8 *, u32, const u8 *);
 extern "C" void func_001C74B8(void *);
-extern "C" void func_001C74F8(void *, s32);
+extern "C" void media__destroyAndDeleteIfOwned_001C74F8(void *, s32);
 extern "C" void func_001C7648(void *, void *, void *, void *);
-extern "C" void func_001C7688(void *, void *, s32);
+extern "C" void media__writeWordPairAt0x8F4And0x8F0(void *, void *, s32);
 extern "C" s32 func_0046C258(void *);
 extern "C" u32 func_0046F490(void *);
 extern "C" s32 func_00579F38(void *, void *, s32);
@@ -57,7 +57,7 @@ inline void resize(Vector *vec, u32 n, const u8 &fill) {
         func_005A47D4(resized, finish, 0);
         vec->end -= finish - resized;
     } else
-        func_005CD6E8(vec, finish, n - size, &fill);
+        stl__vector__insert_fill_005CD6E8(vec, finish, n - size, &fill);
 }
 
 struct Info {
@@ -80,7 +80,7 @@ struct Big {
     s32 f8DC;
     char pad8E0[0x900 - 0x8E0];
     Big() { func_001C74B8(this); }
-    ~Big() { func_001C74F8(this, 2); }
+    ~Big() { media__destroyAndDeleteIfOwned_001C74F8(this, 2); }
 };
 extern "C" void func_001CAF30(Vector *output, Info *imageInfo, Obj *extra, s32 setting) {
     s32 width = imageInfo->f10 * imageInfo->f18;
@@ -102,7 +102,7 @@ extern "C" void func_001CAF30(Vector *output, Info *imageInfo, Obj *extra, s32 s
         Sub *extraSource = &extra->sub;
         resize(&v2, extraSource->finish - extraSource->start + 4, 0);
         *(s32 *)v2.begin = func_00579F38(v2.begin + 4, extraSource->start, extraSource->finish - extraSource->start);
-        func_001C7688(&encoder, v2.begin, v2.end - v2.begin);
+        media__writeWordPairAt0x8F4And0x8F0(&encoder, v2.begin, v2.end - v2.begin);
     }
     if (func_0046C258(&encoder) != 0) {
         resize(output, func_0046F490(encoder.f85C), 0);

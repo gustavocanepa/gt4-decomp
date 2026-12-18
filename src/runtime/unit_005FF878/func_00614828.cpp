@@ -9,8 +9,8 @@ struct Ios {
     u8 state;           /* 0x1A */
 };
 struct Stream { Ios *ios; };
-extern "C" void *func_00593020(void *);
-extern "C" int func_00593150(Stream *);
+extern "C" void *libio__ostream__flush(void *);
+extern "C" int libio__istream__skip_ws(Stream *);
 /* istream::ipfx0(): the no-lookahead form of ipfx. */
 extern "C" int func_00614828(Stream *is) {
     Ios *ios = is->ios;
@@ -18,7 +18,7 @@ extern "C" int func_00614828(Stream *is) {
         ios->state |= 2;
         return 0;
     }
-    if (ios->tie) func_00593020(ios->tie);
-    if ((int)(is->ios->flags & 1)) return func_00593150(is);
+    if (ios->tie) libio__ostream__flush(ios->tie);
+    if ((int)(is->ios->flags & 1)) return libio__istream__skip_ws(is);
     return 1;
 }

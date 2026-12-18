@@ -24,20 +24,20 @@ struct mScaleBarLayout {
 extern Rep D_00659FA8;
 extern char D_00698B88[];
 extern char D_00698B98[];
-extern "C" void mSceneViewFace__virtual_63(void);
+extern "C" void mSceneViewFace__noOp(void);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void func_005C2630(void *, s32, s32, void *, s32);
 extern "C" s32 HSymID__GetID(void *);
 extern "C" void func_003069F8(void *, void *, void *);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -51,7 +51,7 @@ extern "C" void mScaleBar__virtual_63(mScaleBarLayout *arg0) {
     Str *p_s0;
     s32 t1;
     s32 t2;
-    mSceneViewFace__virtual_63();
+    mSceneViewFace__noOp();
     v_s1 = (char *)&D_00698B88;
     p_s0 = &s2;
     {

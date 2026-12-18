@@ -10,7 +10,7 @@ int func_003AFD78(int,int,int);
 int func_003AFEC8(int,float);
 void func_0044D920(void*,void*);
 void func_0044D988(void*);
-float func_0044DC30(void*);
+float engine__readFloatAt0x24ViaPDISTD__global_font_manager(void*);
 void func_0044DDF8(void*,float,float,float);
 void func_0044DE80(void*,unsigned);
 float func_0044DFC8(void*,void*);
@@ -27,7 +27,7 @@ extern "C" void RaceValueDisplay__render_main(Self *s) {
  void *o=D_00623838;
  func_0044DE80(o,initialColor);
  func_0044D920(o,s->font);
- scale=one / func_0044DC30(o);
+ scale=one / engine__readFloatAt0x24ViaPDISTD__global_font_manager(o);
  char *text=s->text;
  width=func_0044DFC8(o,text);
  int x=func_003AFD78(s->x,(int)width,s->fx);

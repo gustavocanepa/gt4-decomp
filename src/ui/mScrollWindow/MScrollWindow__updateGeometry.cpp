@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_002D2598(struct Buf00109C40 *arg0);
+extern "C" void mScrollWindow__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_002D2BF8(s32 arg0);
-extern "C" void func_002D2540(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mScrollWindowHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MScrollWindow__updateGeometry(void) {
     struct Buf00109C40 buf;
 
-    func_002D2598(&buf);
+    mScrollWindow__initHandleFromCast(&buf);
     func_002D2BF8(buf.unk0);
-    func_002D2540(&buf, 2);
+    mScrollWindowHandle__destroy(&buf, 2);
 }

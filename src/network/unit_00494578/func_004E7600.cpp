@@ -235,7 +235,7 @@ struct Iter {
 struct InsRes { Iter first; bool second; };
 struct Tree;
 extern "C" Iter func_0060D9A0(Tree *, const Str &);
-extern "C" InsRes func_0060DA68(Tree *, const Pair &);
+extern "C" InsRes stl__Rb_tree__insert_unique_0060DA68(Tree *, const Pair &);
 static inline void destroy(Pair *p) { p->~Pair(); }
 struct Tree {
     int alloc;
@@ -255,7 +255,7 @@ struct Map {
     Iter end() { return t.end(); }
     Iter find(const Str &k) { return t.find(k); }
     void erase(Iter pos) { t.erase(pos); }
-    InsRes insert(const Pair &x) { return func_0060DA68(&t, x); }
+    InsRes insert(const Pair &x) { return stl__Rb_tree__insert_unique_0060DA68(&t, x); }
 };
 struct Obj { char pad[0x58]; Map map; };
 extern "C" void func_004E7600(Obj *self, const char *key, const char *value) {

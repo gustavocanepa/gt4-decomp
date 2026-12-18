@@ -22,12 +22,12 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 extern "C" void func_001F2820(void *, s32, s32, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 
 struct MNetwork__getChannels_arg3 {
     char pad0[0x4];
@@ -51,7 +51,7 @@ extern "C" void MNetwork__getChannels(s32 *arg0, void *arg1, s32 arg2, char **ar
         v_s0 = vcall_58((char *)(((struct MNetwork__getChannels_arg3 *)arg3)->unk4));
     }
     p_s1 = buf1;
-    func_001DC650(p_s1, arg1);
+    mNetwork__initHandleFromCast(p_s1, arg1);
     func_001F2820(buf0, *p_s1, v_s4, v_s0);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -64,6 +64,6 @@ extern "C" void MNetwork__getChannels(s32 *arg0, void *arg1, s32 arg2, char **ar
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 0x2);
-    func_001DC5F8(p_s1, 0x2);
+    hArrayHandle__destroy(buf0, 0x2);
+    mNetworkHandle__destroy(p_s1, 0x2);
 }

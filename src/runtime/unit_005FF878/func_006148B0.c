@@ -3,7 +3,7 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00593020(s32, s32);                    /* extern */
+s32 libio__ostream__flush(s32, s32);                    /* extern */
 
 struct func_006148B0_temp_a0 {
     void *unk0;
@@ -33,7 +33,7 @@ s32 func_006148B0(void **arg0) {
     if (temp_a1 != 0) {
         temp_v0_2 = temp_a0->unk0;
         if (temp_v0_2->unk8 == temp_v0_2->unk4) {
-            func_00593020(temp_a1, temp_a1);
+            libio__ostream__flush(temp_a1, temp_a1);
         }
     }
     return 1;

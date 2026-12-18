@@ -175,12 +175,12 @@ typedef struct DecState {
 unsigned func_00567B38(SpeexBits *,int);
 int func_00567C48(SpeexBits *);
 void func_00567E90(const SpeexMode *,int,int *);
-void *func_00567F28(void *,const void *,int);
+void *libstream__forwardToMemmove(void *,const void *,int);
 void func_00567F40(const char *);
 void func_00567F48(const char *);
 void func_00567F58(float,int *,int);
 void func_00568010(SpeexBits *,int);
-int func_00568038(SpeexBits *,SpeexCallback *,void *);
+int libstream__returnZero_00568038(SpeexBits *,SpeexCallback *,void *);
 void func_0056A290(DecState *,short *,char *);
 void func_0056D3B0(short *,short *,int,char *);
 void func_0056D5D0(short *,int,short);
@@ -291,7 +291,7 @@ int func_0056A780(void *state, SpeexBits *bits, void *vout)
             return -1;
          } else if (m==14) 
          {
-            int ret = func_00568038(bits, st->speex_callbacks, state);
+            int ret = libstream__returnZero_00568038(bits, st->speex_callbacks, state);
             if (ret)
                return ret;
          } else if (m==13) 
@@ -317,8 +317,8 @@ int func_0056A780(void *state, SpeexBits *bits, void *vout)
    }
 
    
-   func_00567F28(st->inBuf, st->inBuf+st->frameSize, (st->bufSize-st->frameSize)*sizeof(spx_sig_t));
-   func_00567F28(st->excBuf, st->excBuf+st->frameSize, (st->bufSize-st->frameSize)*sizeof(spx_sig_t));
+   libstream__forwardToMemmove(st->inBuf, st->inBuf+st->frameSize, (st->bufSize-st->frameSize)*sizeof(spx_sig_t));
+   libstream__forwardToMemmove(st->excBuf, st->excBuf+st->frameSize, (st->bufSize-st->frameSize)*sizeof(spx_sig_t));
 
    
    if (st->submodes[st->submodeID] == NULL)

@@ -3,16 +3,16 @@
 #include <stl_alloc.h>
 #include <stl_construct.h>
 #include <stl_uninitialized.h>
-extern "C" void *func_00326750(unsigned int,int,const char *);
-extern "C" void func_00326798(void *,int,int,const char *);
-extern "C" void *func_005D4D48();
+extern "C" void *adhoc__allocateAligned(unsigned int,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
+extern "C" void *typeInfo__PDIRTIME__ClientTable();
 struct Elem { int w[11]; ~Elem() {} };
 template<> Elem *__uninitialized_copy_aux(Elem *,Elem *,Elem *,__false_type) __asm__("func_005D3CE8");
 struct Vec {
  int alloc; Elem *start,*finish,*end;
  unsigned int size() const {return finish-start;}
- Elem *allocate(unsigned int n) {return (Elem *)func_00326750(n*sizeof(Elem),4,*(const char **)func_005D4D48());}
- void deallocate(Elem *p,unsigned int n) {if(p)func_00326798(p,n*sizeof(Elem),4,*(const char **)func_005D4D48());}
+ Elem *allocate(unsigned int n) {return (Elem *)adhoc__allocateAligned(n*sizeof(Elem),4,*(const char **)typeInfo__PDIRTIME__ClientTable());}
+ void deallocate(Elem *p,unsigned int n) {if(p)adhoc__deallocateAligned(p,n*sizeof(Elem),4,*(const char **)typeInfo__PDIRTIME__ClientTable());}
 };
 extern "C" void func_005D34A8(Vec *v,Elem *position,const Elem &x) {
  if(v->finish!=v->end) {

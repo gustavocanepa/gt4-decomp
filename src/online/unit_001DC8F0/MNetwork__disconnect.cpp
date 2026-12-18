@@ -7,8 +7,8 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_001F16A8(s32 arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
@@ -32,9 +32,9 @@ extern "C" void MNetwork__disconnect(s32 *arg0, void *arg1) {
     Handle h0;
     Handle h1;
     s32 flag;
-    func_001DC650(&h0, arg1);
+    mNetwork__initHandleFromCast(&h0, arg1);
     flag = func_001F16A8(*(s32 *)&h0) ^ 1;
-    func_001DC5F8(&h0, 2);
+    mNetworkHandle__destroy(&h0, 2);
     if (flag != 0) {
         Handle *ph = &h1;
         adhoc__boxInt(ph, (void *)0);

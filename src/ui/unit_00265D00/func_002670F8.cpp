@@ -8,8 +8,8 @@ extern const unsigned char D_006D0E79[];
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" Str *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
-extern "C" Type *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Type *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 struct Str {
  char *p;
  Str(const char *text) {
@@ -31,7 +31,7 @@ struct Str {
   Rep *q=(Rep *)(p-16);
   if(--q->ref==0) {
    int cap=q->cap+16;
-   func_00326798(q,cap,4,func_005C11A8()->name);
+   adhoc__deallocateAligned(q,cap,4,typeInfo__Char()->name);
   }
  }
  void append(const char *text) {

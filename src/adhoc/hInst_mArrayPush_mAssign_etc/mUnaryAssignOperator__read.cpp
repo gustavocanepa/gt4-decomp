@@ -33,8 +33,8 @@ extern Rep D_00659FA8;
 extern "C" void func_002FFA40(void *arg0, Str *operatorName);
 extern "C" s32 HSymID__GetID(Str *operatorName);
 extern "C" char *func_005C2560(Rep *emptyRep);
-extern "C" struct HeapInfo *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct HeapInfo *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" void mUnaryAssignOperator__read(OperatorInstruction *self, void *reader) {
     Str operatorName;
@@ -65,7 +65,7 @@ extern "C" void mUnaryAssignOperator__read(OperatorInstruction *self, void *read
         Rep *rep = (Rep *)(operatorName.p - 0x10);
         if (--rep->ref == 0) {
             s32 size = rep->cap + 0x10;
-            func_00326798(rep, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(rep, size, 4, typeInfo__Char()->name);
         }
     }
 }

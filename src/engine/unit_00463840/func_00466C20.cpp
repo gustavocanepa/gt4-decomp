@@ -4,7 +4,7 @@ typedef float f32;typedef int s32;typedef signed char s8;typedef unsigned char u
 extern float D_00623F44;
 extern u8 D_00623FD8[];
 extern "C" char *func_00463BB8(void *) throw();                        /* extern */
-extern "C" char *func_00466C08(void *,s32,s32) throw();                   /* extern */
+extern "C" char *engine__forwardWordAt0xE4ToGetADPsource(void *,s32,s32) throw();                   /* extern */
 
 extern "C" void func_00466C20(void *arg0, s32 arg1, s32 arg2) {
     f32 *var_v1_3;
@@ -28,7 +28,7 @@ extern "C" void func_00466C20(void *arg0, s32 arg1, s32 arg2) {
     char *temp_s0;
     char *temp_v0;
 
-    temp_s0 = func_00466C08(arg0, arg2, arg1);
+    temp_s0 = engine__forwardWordAt0xE4ToGetADPsource(arg0, arg2, arg1);
     temp_v0 = func_00463BB8(arg0);
     temp_a3 = temp_v0 + 0x24;
     M2C_FIELD(temp_v0, f32 *, 0xC) = (f32) ((f32) (M2C_FIELD(temp_s0, u8 *, 3) * 5) * 0x1.47ae140000000p-7f);

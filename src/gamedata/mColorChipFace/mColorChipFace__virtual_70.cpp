@@ -25,10 +25,10 @@ struct Obj {
     PM pmf;
 };
 extern "C" void func_001598B8(Obj *self, void *context, void *arg2) throw();
-extern "C" void mWidget__virtual_70(Obj *self, void *context, s32 arg2);
+extern "C" void mWidget__noOp(Obj *self, void *context, s32 arg2);
 
 extern "C" void mColorChipFace__virtual_70(Obj *self, void *context, s32 flag) {
-    mWidget__virtual_70(self, context, 0);
+    mWidget__noOp(self, context, 0);
     if (flag != 0) {
         if (self->pmf != 0) {
             VCALL1(void, context, 0x1C0, 0);

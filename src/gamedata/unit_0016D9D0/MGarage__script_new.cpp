@@ -4,7 +4,7 @@ struct RefCounter;
 
 extern s32 D_00622F4C;
 extern "C" void func_00170A18(void *, void *);
-extern "C" void func_0016D7F0(void *, s32);
+extern "C" void mGarageHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -24,5 +24,5 @@ extern "C" void MGarage__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0016D7F0(temporaryHandle, 2);
+    mGarageHandle__destroy(temporaryHandle, 2);
 }

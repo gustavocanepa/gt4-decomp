@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_0021CAE8(void *);
-extern "C" void func_00312370(void *, void *);
+extern "C" void mModelStream__initHandleFromCast(void *);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" s32 func_00314AD8(s32);
 extern "C" void func_0021CFC8(s32, s32);
 extern "C" void func_0021CF28(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_0021CA90(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void mModelStreamHandle__destroy(void *, s32);
 
 extern "C" void MModelStream__load(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -30,13 +30,13 @@ extern "C" void MModelStream__load(s32 *arg0, void *arg1, s32 arg2, char **arg3)
     s32 *p_s1;
     s32 v_s0;
     if (arg2 > 0) {
-        func_0021CAE8(buf0);
+        mModelStream__initHandleFromCast(buf0);
         p_s1 = buf1;
-        func_00312370(p_s1, arg3);
+        hString__initHandleFromCast(p_s1, arg3);
         v_s0 = buf0[0];
         func_0021CFC8(v_s0, func_00314AD8(*p_s1));
         func_0021CF28(buf0[0]);
-        func_00312318(p_s1, 0x2);
-        func_0021CA90(buf0, 0x2);
+        hStringHandle__destroy(p_s1, 0x2);
+        mModelStreamHandle__destroy(buf0, 0x2);
     }
 }

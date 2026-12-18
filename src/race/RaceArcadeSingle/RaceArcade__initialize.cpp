@@ -40,7 +40,7 @@ extern "C" void func_0038BA90(Obj *, s32);
 extern "C" void func_0038BAB0(Obj *, void *);
 extern "C" void RaceDisplay__virtual_06(void *, s32);
 extern "C" void RaceSinglePlayer__initialize(Obj *, s32);
-extern "C" void func_003DF970(void *, void *);
+extern "C" void race__writeWordAt0x60(void *, void *);
 
 extern "C" void RaceArcade__initialize(Obj *self, s32 initArg) {
     func_0038B7C0(self, 0);
@@ -65,7 +65,7 @@ extern "C" void RaceArcade__initialize(Obj *self, s32 initArg) {
             pauseBlock->f34 = flagValue;
             func_0038B7C0(self, (char *)self + 0x22C38);
             func_0038B8D8(self, (char *)self + 0x22738);
-            func_003DF970((char *)self + 0x22738, (char *)self + 0x22708);
+            race__writeWordAt0x60((char *)self + 0x22738, (char *)self + 0x22708);
             func_0038B990(self, self->eE408);
             func_0038BAB0(self, (char *)self + 0x22C70);
             self->eE424->f14 = (char *)self + 0x22708;

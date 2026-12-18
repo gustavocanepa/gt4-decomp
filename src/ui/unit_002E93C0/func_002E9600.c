@@ -36,23 +36,23 @@ struct mDBox {
     s32 unkC4;
     s32 unkC8;
 };
-f32 func_00200EA8(void *);
-f32 func_00200EB8(void *);
-float func_00200EC8(void *);
-float func_00200ED8(void *);
+f32 ui__readFloatAt0xB0(void *);
+f32 ui__readFloatAt0xB4_00200EB8(void *);
+float ui__readFloatAt0xB8_00200EC8(void *);
+float ui__readFloatAt0xBC(void *);
 void func_002E9600(struct mDBox *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     f32 var_f0;
 
     if (arg0->unkC4 != 0) {
-        *arg1 = func_00200EA8(arg0);
-        *arg2 = func_00200EB8(arg0);
-        *arg3 = func_00200EC8(arg0);
-        var_f0 = func_00200ED8(arg0);
+        *arg1 = ui__readFloatAt0xB0(arg0);
+        *arg2 = ui__readFloatAt0xB4_00200EB8(arg0);
+        *arg3 = ui__readFloatAt0xB8_00200EC8(arg0);
+        var_f0 = ui__readFloatAt0xBC(arg0);
     } else {
-        *arg1 = func_00200EC8(arg0);
-        *arg2 = func_00200ED8(arg0);
-        *arg3 = func_00200EA8(arg0);
-        var_f0 = func_00200EB8(arg0);
+        *arg1 = ui__readFloatAt0xB8_00200EC8(arg0);
+        *arg2 = ui__readFloatAt0xBC(arg0);
+        *arg3 = ui__readFloatAt0xB0(arg0);
+        var_f0 = ui__readFloatAt0xB4_00200EB8(arg0);
     }
     *arg4 = var_f0;
 }

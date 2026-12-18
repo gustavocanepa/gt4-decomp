@@ -1,0 +1,9 @@
+#include "types.h"
+struct runtime__readWordAt0x4_00607638Layout {
+    char pad0[0x4];
+    s32 unk4;
+};
+
+extern "C" s32 runtime__readWordAt0x4_00607638(struct runtime__readWordAt0x4_00607638Layout *object) {
+    return object->unk4;
+}

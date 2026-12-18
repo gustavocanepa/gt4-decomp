@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0030BB18(void *buf);
+extern "C" void RefHandle__initEmpty_0030BB18(void *buf);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_00309378(void *buf, s32 arg1);
+extern "C" void RefHandle__destroy_00309378(void *buf, s32 arg1);
 
 extern "C" void Thread__script_init(s32 *arg0) {
     s32 buf[4];
 
-    func_0030BB18(buf);
+    RefHandle__initEmpty_0030BB18(buf);
     if (arg0 != buf) {
         s32 s0 = buf[0];
         if (s0 != 0) {
@@ -20,5 +20,5 @@ extern "C" void Thread__script_init(s32 *arg0) {
         }
         *arg0 = s0;
     }
-    func_00309378(buf, 2);
+    RefHandle__destroy_00309378(buf, 2);
 }

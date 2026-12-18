@@ -26,8 +26,8 @@ typedef pair<const unsigned int, int> Value;
 typedef _Rb_tree_node<Value> Node;
 typedef _Rb_tree<unsigned int, Value, _Select1st<Value>, less<unsigned int>, GameAlloc<Value> > Tree;
 typedef map<unsigned int, int, less<unsigned int>, GameAlloc<Value> > Map;
-extern "C" void func_005EEAF0(Tree *, Node *);
-template <> inline void Tree::_M_erase(Node *x) { func_005EEAF0(this, x); }
+extern "C" void stl__Rb_tree__M_erase_005EEAF0(Tree *, Node *);
+template <> inline void Tree::_M_erase(Node *x) { stl__Rb_tree__M_erase_005EEAF0(this, x); }
 struct M { char pad[0x10]; Hd h; char pad14[4]; Map t; };
 extern Hd HSymbol__nil_00306FB8;
 extern "C" void func_00305FB0(M *, const unsigned int *) throw();

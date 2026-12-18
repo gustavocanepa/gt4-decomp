@@ -8,14 +8,14 @@ struct S00659988 { const char *name; };
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, s32) throw();
-extern "C" void func_001DC650(void *, s32) throw();
+extern "C" void mNetworkHandle__destroy(void *, s32) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, s32) throw();
 extern "C" void func_001F9D88(void *, s32, const char *);
-extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hArrayHandle__destroy(void *, s32);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(RefCounter *);
 extern "C" void RefCounter__release(RefCounter *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline const char *cstr(Str *s) {
     char *d = s->p;
@@ -30,7 +30,7 @@ extern "C" void MNetwork__billingGetPurchaseDetail(s32 *dst, s32 a1, s32 n, Obj 
     struct F { s32 h[4]; s32 k[4]; Str s; } fr;
     if (n > 0) {
         s32 *pk = fr.k;
-        func_001DC650(pk, a1);
+        mNetwork__initHandleFromCast(pk, a1);
         s32 k0 = pk[0];
         Obj *o = *pobj;
         Str *ps = &fr.s;
@@ -46,12 +46,12 @@ extern "C" void MNetwork__billingGetPurchaseDetail(s32 *dst, s32 a1, s32 n, Obj 
                 RefCounter__release((RefCounter *)old);
             *dst = x;
         }
-        func_002ED5C0(fr.h, 2);
+        hArrayHandle__destroy(fr.h, 2);
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
-        func_001DC5F8(pk, 2);
+        mNetworkHandle__destroy(pk, 2);
     }
 }

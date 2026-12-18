@@ -5,7 +5,7 @@ struct VEntry { short delta; short pad; void (*fn)(void *self, s32 arg); };
 extern "C" s32 D_00622F4C;
 extern "C" char D_0068D068[];
 extern "C" void func_0010CEB8(void);
-extern "C" void func_0042FC10(void *arg0, void *arg1);
+extern "C" void race__adjustArg0By0xB8C(void *arg0, void *arg1);
 
 extern "C" void func_0010CF08(Obj *self) {
     VEntry *e = (VEntry *)((char *)self->f64 + 0x328);
@@ -17,7 +17,7 @@ extern "C" void func_0010CF08(Obj *self) {
         }
         if (v == 7) {
             func_0010CEB8();
-            return func_0042FC10((char *)(D_00622F4C + 0x3A368), D_0068D068);
+            return race__adjustArg0By0xB8C((char *)(D_00622F4C + 0x3A368), D_0068D068);
         }
     }
     VEntry *e2 = (VEntry *)((char *)self->f64 + 0x328);

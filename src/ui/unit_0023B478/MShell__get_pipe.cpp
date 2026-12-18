@@ -1,5 +1,5 @@
-extern "C" void *func_0023B230(void *h);
-extern "C" void func_0023B1D8(void *h, int in_chrg);
+extern "C" void *mShell__initHandleFromCast(void *h);
+extern "C" void mShellHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MShell__get_pipe(Ref *out)
 {
     Handle h;
-    func_0023B230(&h);
+    mShell__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_0023B1D8(&h, 2);
+    mShellHandle__destroy(&h, 2);
 }

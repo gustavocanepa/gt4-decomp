@@ -20,8 +20,8 @@ struct Out {
     s32 unk10;
 };
 
-extern "C" void func_0015F388(void *arg0, int arg1);
-extern "C" void func_0015F3E0(void *arg0, void *arg1);
+extern "C" void mGameHandle__destroy(void *arg0, int arg1);
+extern "C" void mGame__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0043AFB0(int a, int b);
 
 extern "C" void MGame__incMoney(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) {
@@ -34,8 +34,8 @@ extern "C" void MGame__incMoney(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) {
     obj = arg3->obj;
     entry = obj->vtbl + 11;
     result = entry->fn((char *)obj + entry->delta);
-    func_0015F3E0(buf, arg1);
+    mGame__initHandleFromCast(buf, arg1);
     outp = (Out *)buf[0];
     func_0043AFB0(outp->unk10 + 0x348, result);
-    func_0015F388(buf, 2);
+    mGameHandle__destroy(buf, 2);
 }

@@ -4,10 +4,10 @@ struct VObj { char pad0[4]; char *vtbl; };
 struct VEntryCall { short delta; short index; void (*fn)(void *, s32 *, s32, s32 *); };
 struct Obj { char pad0[0x1C]; s32 f1C; VObj *handler; s32 f24; };
 
-extern "C" void func_0030BB18(void *a0);
-extern "C" int func_0022AC98(void *a0, s32 *a1);
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" int mRenderContextHandle__initRetained(void *a0, s32 *a1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -29,12 +29,12 @@ extern "C" void mScriptWatcher__virtual_49(Obj *self) {
     s32 oldVal;
     VObj **ph = &self->handler;
     if (*ph != 0) {
-        func_0030BB18(args);
+        RefHandle__initEmpty_0030BB18(args);
         {
             p0 = tmp;
             dst = args;
             v1 = self->f1C;
-            func_0022AC98(p0, &v1);
+            mRenderContextHandle__initRetained(p0, &v1);
             if (dst != p0) {
                 newVal = *p0;
                 if (newVal != 0) {
@@ -46,17 +46,17 @@ extern "C" void mScriptWatcher__virtual_49(Obj *self) {
                 }
                 *dst = newVal;
             }
-            func_0022ACC8(p0, 2);
-            func_0030BB18(p0);
+            mRenderContextHandle__destroy(p0, 2);
+            RefHandle__initEmpty_0030BB18(p0);
             vcall20(*ph, p0, 1, args);
             self->f24 = self->f24 + 1;
-            func_00309378(p0, 2);
+            RefHandle__destroy_00309378(p0, 2);
         }
         {
             s32 *q = args + 1;
             while (args != q) {
                 --q;
-                func_00309378(q, 2);
+                RefHandle__destroy_00309378(q, 2);
             }
         }
     }

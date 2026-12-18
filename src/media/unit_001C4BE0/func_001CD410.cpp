@@ -6,7 +6,7 @@ struct A { char pad[0x4C]; char *vt; };
 struct B { char *vt; };
 struct C { s32 f0; s32 f4; s32 f8; };
 extern "C" void *func_005A47D4(s32, s32, s32) throw();
-extern "C" void func_005D0F50(C *, s32, s32, char *);
+extern "C" void stl__vector__insert_fill_005D0F50(C *, s32, s32, char *);
 #define VCALL(o, off, ...) (((VE *)((o)->vt + (off)))->fn((char *)(o) + ((VE *)((o)->vt + (off)))->off, __VA_ARGS__))
 static inline s32 callA(A *a, char *buf) {
     VE *e = (VE *)(a->vt + 0x78);
@@ -42,7 +42,7 @@ extern "C" s32 func_001CD410(A *a, B *b, C *c) {
         func_005A47D4(s3, s1, 0);
         c->f8 = c->f8 - (s1 - s3);
     } else {
-        func_005D0F50(c, s1, n - rem, pz);
+        stl__vector__insert_fill_005D0F50(c, s1, n - rem, pz);
     }
     readB(b, buf, c->f4, n);
     return callB(b, 0x28) != 0;

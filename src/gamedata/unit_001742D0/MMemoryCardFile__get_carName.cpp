@@ -48,16 +48,16 @@ extern char D_005D15A8[];
 extern char D_005D1260[];
 extern char D_00690D18[];
 
-extern "C" void func_00174148(void *arg0, void *arg1);
-extern "C" void func_001740F0(void *arg0, int arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void mMemoryCardFile__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mMemoryCardFileHandle__destroy(void *arg0, int arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" Inner *__dynamic_cast_2(void *arg0, const char *arg1, int arg2, void *arg3, const char *arg4, Inner *arg5);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
@@ -66,7 +66,7 @@ static inline void release(Str *ps)
     Rep *q = (Rep *)(ps->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -92,7 +92,7 @@ extern "C" void MMemoryCardFile__get_carName(s32 *out, void *fileHandle) {
     Inner *fileObject;
     Inner *gameData;
 
-    func_00174148(&file, fileHandle);
+    mMemoryCardFile__initHandleFromCast(&file, fileHandle);
     fileObject = ((Outer *)file.p)->in;
     gameData = 0;
     if (fileObject != 0) {
@@ -116,9 +116,9 @@ extern "C" void MMemoryCardFile__get_carName(s32 *out, void *fileHandle) {
         }
         func_005C2630(textPtr, 0, -1, name, func_0057F260(name));
         Handle *resultPtr = &result;
-        func_00314B20(resultPtr, textPtr);
+        hString__allocateHandle(resultPtr, textPtr);
         assign(out, resultPtr);
-        func_00312318(resultPtr, 2);
+        hStringHandle__destroy(resultPtr, 2);
         release(textPtr);
     } else {
         const char *defaultLiteral = D_00690D18;
@@ -136,10 +136,10 @@ extern "C" void MMemoryCardFile__get_carName(s32 *out, void *fileHandle) {
         }
         func_005C2630(textPtr, 0, -1, defaultLiteral, func_0057F260(defaultLiteral));
         Handle *resultPtr = &result;
-        func_00314B20(resultPtr, textPtr);
+        hString__allocateHandle(resultPtr, textPtr);
         assign(out, resultPtr);
-        func_00312318(resultPtr, 2);
+        hStringHandle__destroy(resultPtr, 2);
         release(textPtr);
     }
-    func_001740F0(&file, 2);
+    mMemoryCardFileHandle__destroy(&file, 2);
 }

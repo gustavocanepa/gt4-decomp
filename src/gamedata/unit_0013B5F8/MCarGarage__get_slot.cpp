@@ -28,10 +28,10 @@ struct func_00140C70_S {
     s32 unk490;
 };
 
-extern "C" void func_0013BDC0(void *, void *);
-extern "C" void *func_00147D80(s32);
-extern "C" void func_0043E2E8(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarage__initHandleFromCast(void *, void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(s32);
+extern "C" void race__writeWordAt0x490(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -46,13 +46,13 @@ extern "C" void MCarGarage__get_slot(s32 *arg0, void *arg1, s32 arg2, char **arg
     s32 oldVal;
     if (arg2 > 0) {
         t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
-        func_0013BDC0(buf0, arg1);
-        func_0043E2E8(func_00147D80(buf0[0]), t1);
-        func_0013BD68(buf0, 2);
+        mCarGarage__initHandleFromCast(buf0, arg1);
+        race__writeWordAt0x490(gamedata__readWordAt0x14_00147D80(buf0[0]), t1);
+        mCarGarageHandle__destroy(buf0, 2);
     } else {
         p_s2 = buf1;
-        func_0013BDC0(p_s2, arg1);
-        adhoc__boxInt(buf0, ((struct func_00140C70_S *)func_00147D80(*p_s2))->unk490);
+        mCarGarage__initHandleFromCast(p_s2, arg1);
+        adhoc__boxInt(buf0, ((struct func_00140C70_S *)gamedata__readWordAt0x14_00147D80(*p_s2))->unk490);
         if (arg0 != buf0) {
             newVal = buf0[0];
             if (newVal != 0) {
@@ -65,6 +65,6 @@ extern "C" void MCarGarage__get_slot(s32 *arg0, void *arg1, s32 arg2, char **arg
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0013BD68(p_s2, 0x2);
+        mCarGarageHandle__destroy(p_s2, 0x2);
     }
 }

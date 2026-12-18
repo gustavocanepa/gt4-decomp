@@ -1,7 +1,7 @@
-/* Dispatches to func_00266368 when the field at +0xC4 is nonzero, otherwise to func_00266398, passing the argument through and returning the result.
+/* Dispatches to ui__testBit3At0x9C when the field at +0xC4 is nonzero, otherwise to ui__testBit4At0x9C, passing the argument through and returning the result.
  * What the two callees do is unknown. */
-extern int func_00266368(int);
-extern int func_00266398(int);
+extern int ui__testBit3At0x9C(int);
+extern int ui__testBit4At0x9C(int);
 
 struct func_002E9540_arg0 {
     char pad0[0xC4];
@@ -11,7 +11,7 @@ struct func_002E9540_arg0 {
 int func_002E9540(void *obj, int value)
 {
     if (((struct func_002E9540_arg0 *)obj)->unkC4 != 0) {
-        return func_00266368(value);
+        return ui__testBit3At0x9C(value);
     }
-    return func_00266398(value);
+    return ui__testBit4At0x9C(value);
 }

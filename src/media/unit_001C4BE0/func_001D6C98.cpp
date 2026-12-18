@@ -14,7 +14,7 @@ extern "C" void func_00428670(void *, int, void *, int, float, float);
 extern "C" void func_00428568(void *, int, float, int, float);
 extern "C" void func_004523B0(float, float, float);
 extern "C" void func_004523E8(float, float, float, float);
-extern "C" void func_00452408(float);
+extern "C" void engine__writeFloatAtGlobal0x8465C0(float);
 extern "C" void func_001D6700(void *, void *);
 extern char D_00661FD8[];
 
@@ -34,7 +34,7 @@ extern "C" void func_001D6C98(A *a) {
         int i = 1;
         func_004523B0(-l.v[0], -l.v[1], -l.v[2]);
         func_004523E8(0.0f, 0.0f, 0.0f, 1.0f);
-        func_00452408(1.0f);
+        engine__writeFloatAtGlobal0x8465C0(1.0f);
         float *m = l.v;
         do {
             char *q = p;

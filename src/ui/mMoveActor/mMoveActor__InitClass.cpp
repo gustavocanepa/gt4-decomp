@@ -1,4 +1,4 @@
-/* Script-engine registration for MMoveActor: sets its name through the vtable, links it to its parent class (id from func_001FF0F8, whose class is not named in the source),
+/* Script-engine registration for MMoveActor: sets its name through the vtable, links it to its parent class (id from ui__readWordFromGlobal0x618F28, whose class is not named in the source),
  * then registers 2 methods, 7 attributes (getter/setter), 2 registrations on a global symbol object
  * so scripts can call into C++ (see knowledge/script-engine.md, section 3.3).
  * Each registration builds the member name as a refcounted string from a literal and releases it afterwards;
@@ -38,10 +38,10 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_002F3A30(Obj *cls, s32 parentClassId);
-extern "C" int func_001FF0F8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__writeWordAt0x2C(Obj *cls, s32 parentClassId);
+extern "C" int ui__readWordFromGlobal0x618F28(void);
 extern "C" void func_002F36E0(Obj *cls, void *symbol, void (*method)(void));
 extern "C" void func_002F3818(Obj *cls, Str *name, void (*method)(void));
 extern "C" void func_002F3860(Obj *cls, Str *name, void (*getter)(void), void (*setter)(void));
@@ -97,11 +97,11 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
-    func_002F3A30(cls, func_001FF0F8());
+    adhoc__writeWordAt0x2C(cls, ui__readWordFromGlobal0x618F28());
     func_00306780(cls, HSymbol__special_new_002C2108, MMoveActor__script_new);
     func_002F36E0(cls, HSymbol__special_init_002C2108, MMoveActor__script_init);
     {
@@ -122,7 +122,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -144,7 +144,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -166,7 +166,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -188,7 +188,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -210,7 +210,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -232,7 +232,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -254,7 +254,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -276,7 +276,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }
@@ -298,7 +298,7 @@ extern "C" void mMoveActor__InitClass(Obj *cls) {
             Rep *rep = (Rep *)(name.p - 0x10);
             if (--rep->ref == 0) {
                 s32 capacity = rep->cap + 0x10;
-                func_00326798(rep, capacity, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, capacity, 4, typeInfo__Char()->name);
             }
         }
     }

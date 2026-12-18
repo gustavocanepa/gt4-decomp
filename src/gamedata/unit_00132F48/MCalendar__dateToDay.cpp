@@ -19,8 +19,8 @@ static inline s32 vcall58(VObj *o) {
 extern "C" s32 func_005797A8(s32, s32, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00309348(void *, s32 *);
-extern "C" void func_00309378(void *, s32);
+extern "C" void RefHandle__initRetained_00309348(void *, s32 *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -41,7 +41,7 @@ extern "C" void MCalendar__dateToDay(s32 *ret, s32 argc, VObj **args) {
         HInt__dtor(result, 2);
     } else {
         s32 zero = 0;
-        func_00309348(result, &zero);
+        RefHandle__initRetained_00309348(result, &zero);
         if (ret != result) {
             s32 newVal = result[0];
             if (newVal != 0)
@@ -51,6 +51,6 @@ extern "C" void MCalendar__dateToDay(s32 *ret, s32 argc, VObj **args) {
                 RefCounter__release(oldVal);
             *ret = newVal;
         }
-        func_00309378(result, 2);
+        RefHandle__destroy_00309378(result, 2);
     }
 }

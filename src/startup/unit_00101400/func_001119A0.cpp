@@ -9,8 +9,8 @@ struct Self {
 #define SUB(a) ((Sub *)(a)->sub)
 extern char D_0068D3B8[];
 extern "C" void func_0010FE40(void *);
-extern "C" void func_0012BFC0(int);
-extern "C" void func_0012BFD0(int);
+extern "C" void gamedata__writeWordAtGlobal0x618840(int);
+extern "C" void gamedata__writeWordAtGlobal0x618844(int);
 extern "C" void func_00387EF0(void *, int, int);
 
 extern "C" void func_001119A0(Self *arg0) {
@@ -21,10 +21,10 @@ extern "C" void func_001119A0(Self *arg0) {
     SUB(arg0)->f0 = 0;
     arg0->fD48 = one;
     func_00387EF0(arg0, 4, 1);
-    func_0012BFC0((int)arg0);
-    func_0012BFD0(1);
+    gamedata__writeWordAtGlobal0x618840((int)arg0);
+    gamedata__writeWordAtGlobal0x618844(1);
     func_0010FE40(D_0068D3B8);
-    func_0012BFC0(0);
+    gamedata__writeWordAtGlobal0x618840(0);
     VEnt *e = &arg0->vt->e;
     e->fn((char *)arg0 + e->adj);
     arg0->fD48 = 0;

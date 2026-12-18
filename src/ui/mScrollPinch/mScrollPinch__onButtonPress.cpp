@@ -1,4 +1,4 @@
-/* mScrollPinch virtual 73 (press handler): keeps mWidget__onButtonPress result; on event kind 1 sets pressed, grabs the widget (func_0022F248, flag 0x10), passes a basic_string<char>(D_0069CAB0) temporary to func_002308E8, stores the press offset along the scroll axis and forwards to the target (func_002D2DC0 / func_002D2F08) */
+/* mScrollPinch virtual 73 (press handler): keeps mWidget__onButtonPress result; on event kind 1 sets pressed, grabs the widget (func_0022F248, flag 0x10), passes a basic_string<char>(D_0069CAB0) temporary to func_002308E8, stores the press offset along the scroll axis and forwards to the target (ui__adjustArg0By0xC4 / ui__adjustArg0By0xFC) */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -11,8 +11,8 @@ extern StringRep D_00659FA8;
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" void func_002308E8(void *a, String *s);
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -40,7 +40,7 @@ static inline void construct(String *str, const char *s) {
 }
 
 static inline StringRep *rep(const String *str) { return (StringRep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(StringRep) + ((StringRep *)ptr)->res); }
 static inline void release(StringRep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(String *str) { release(rep(str)); }
@@ -52,8 +52,8 @@ extern "C" s32 mWidget__onButtonPress(Pinch *a, Widget *b, Event *c);
 extern "C" void mWidget__setActive(Pinch *a, s32 b);
 extern "C" void func_0022F248(Widget *a, Pinch *b);
 extern "C" void func_0025BA38(Pinch *a, float *x, float *y);
-extern "C" s32 func_002D2DC0(void *t, Widget *b, Event *c);
-extern "C" s32 func_002D2F08(void *t, Widget *b, Event *c);
+extern "C" s32 ui__adjustArg0By0xC4(void *t, Widget *b, Event *c);
+extern "C" s32 ui__adjustArg0By0xFC(void *t, Widget *b, Event *c);
 
 extern "C" s32 mScrollPinch__onButtonPress(Pinch *a0, Widget *a1, Event *a2) {
     s32 r = mWidget__onButtonPress(a0, a1, a2);
@@ -76,8 +76,8 @@ extern "C" s32 mScrollPinch__onButtonPress(Pinch *a0, Widget *a1, Event *a2) {
         if (a0->target == 0)
             return 1;
         if (a0->vertical != 0)
-            return func_002D2DC0(a0->target, a1, a2);
-        return func_002D2F08(a0->target, a1, a2);
+            return ui__adjustArg0By0xC4(a0->target, a1, a2);
+        return ui__adjustArg0By0xFC(a0->target, a1, a2);
     }
     return r;
 }

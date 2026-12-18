@@ -70,15 +70,15 @@ struct ScriptArrayHandle_005C5D18 : ScriptHandle_005C5D18 {
 
 struct TypeInfoName_005C5D18 { const char *name; };
 extern "C" TypeInfoName_005C5D18 *func_005C9B90();
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, unsigned int, int, const char *);
 extern "C" unsigned int hArray__size(void *);
-extern "C" void *func_00147D80(void *);
+extern "C" void *gamedata__readWordAt0x14_00147D80(void *);
 /* The input has three 64-bit words; their meanings remain unidentified. */
 struct SortCallbackInput { long long words[3]; };
 /* The record selector returns a cell containing a full 64-bit database id. */
-extern "C" const long long *func_00441248(void *);
-extern "C" long long func_004454C0(const long long *);
+extern "C" const long long *race__passWordAt0x490AsSecondArg_00441248(void *);
+extern "C" long long race__readDoublewordAt0x0(const long long *);
 extern "C" int func_00448820(long long rowId, SortCallbackInput *);
 typedef int (*ScoreCallback)(const SortCallbackInput &);
 template<class T> struct TaggedSortAllocator_005C5D18 {
@@ -95,10 +95,10 @@ template<class T> struct TaggedSortAllocator_005C5D18 {
     ~TaggedSortAllocator_005C5D18() {}
     template<class U> TaggedSortAllocator_005C5D18(const TaggedSortAllocator_005C5D18<U> &) {}
     T *allocate(size_type count, const void * = 0) {
-        return (T *)func_00326750(count * sizeof(T), 4, func_005C9B90()->name);
+        return (T *)adhoc__allocateAligned(count * sizeof(T), 4, func_005C9B90()->name);
     }
     void deallocate(T *p, size_type count) {
-        if (p) func_00326798(p, count * sizeof(T), 4, func_005C9B90()->name);
+        if (p) adhoc__deallocateAligned(p, count * sizeof(T), 4, func_005C9B90()->name);
     }
     size_type max_size() const { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &value) { new(p) T(value); }
@@ -132,8 +132,8 @@ extern "C" void func_005C5D18(ScriptArrayHandle_005C5D18 array, int ascending, S
     for (unsigned int i = 0; i < values.size(); ++i) {
         SortCallbackInput input;
         /* Keep the temporary garage handle alive until the input is read. */
-        func_00448820(func_004454C0(func_00441248(
-            func_00147D80(GarageHandle_005C5D18(array[i])))), &input);
+        func_00448820(race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(
+            gamedata__readWordAt0x14_00147D80(GarageHandle_005C5D18(array[i])))), &input);
         values[i] = makeScoredHandle(array[i], (float)score(input));
     }
     sort(values.begin(), values.end(), AscendingScore_005C5D18());

@@ -1,15 +1,15 @@
 /* Real C++ constructor: base constructor, the compiler's own vtable store (_vt$10D_006898A8),
    two member objects, then the body. Classes without known names are named after their
    constructors or vtable so the references resolve (tools/symbols.py). */
-class func_0055F4B0 {
+class libstream__storeAddress0x689BD8At0x0 {
 public:
-    func_0055F4B0();
+    libstream__storeAddress0x689BD8At0x0();
     virtual void f0();
 };
 
-class func_00610AC8 {
+class runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_00610AC8 {
 public:
-    func_00610AC8(void *owner);
+    runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_00610AC8(void *owner);
     int v[3];
 };
 
@@ -19,14 +19,14 @@ public:
     int v[12];
 };
 
-extern "C" void func_00551C98(func_00610AC8 *m);
+extern "C" void func_00551C98(runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_00610AC8 *m);
 
-class D_006898A8 : public func_0055F4B0 {
+class D_006898A8 : public libstream__storeAddress0x689BD8At0x0 {
 public:
     D_006898A8(int id);
     virtual void f0();
 
-    func_00610AC8 link;
+    runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_00610AC8 link;
     func_00574D78 lock;
     int id;
     int pad44[15];

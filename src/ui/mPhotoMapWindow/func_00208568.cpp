@@ -4,9 +4,9 @@ typedef float f32;
 
 struct Rect { f32 x, y, w, h; Rect() {} Rect(const Rect &r) { x=r.x; y=r.y; w=r.w; h=r.h; } };
 
-extern "C" void *func_00206868(void *) throw();
+extern "C" void *ui__readWordAt0xA4_00206868(void *) throw();
 extern "C" void func_0025B500(void *, f32 *, f32 *, f32 *, f32 *);
-extern "C" void *func_0025C300(void *);
+extern "C" void *ui__readWordAt0x5C_0025C300(void *);
 
 static inline void init(Rect *r, f32 a, f32 b, f32 c, f32 d) {
     r->x = a;
@@ -28,7 +28,7 @@ static inline void unite(Rect *a, Rect *t) {
 extern "C" Rect func_00208568(void *obj) {
     Rect acc;
     init(&acc, 0.0f, 0.0f, 0.0f, 0.0f);
-    void *n = func_00206868(obj);
+    void *n = ui__readWordAt0xA4_00206868(obj);
     if (n != 0) {
         do {
             Rect t;
@@ -36,7 +36,7 @@ extern "C" Rect func_00208568(void *obj) {
             init(&t, 0.0f, 0.0f, 0.0f, 0.0f);
             func_0025B500(n, &t.x, &t.y, &t.w, &t.h);
             unite(&acc, pt);
-            n = func_0025C300(n);
+            n = ui__readWordAt0x5C_0025C300(n);
         } while (n != 0);
     }
     return acc;

@@ -8,7 +8,7 @@ struct VEntry_240 {
 
 extern "C" s32 DynamicsConductor__GetNumberOfPylonsToBeTouched(char *arg0);
 extern "C" char *func_0034C190(char *arg0, s32 arg1);
-extern "C" u32 func_0035E3F0(char *arg0);
+extern "C" u32 race__readWordAt0x71C(char *arg0);
 
 extern "C" s32 DynamicsConductor__updateSolitaire_atTermination(char *arg0) {
     char *s0 = *(char **)arg0;
@@ -37,12 +37,12 @@ extern "C" s32 DynamicsConductor__updateSolitaire_atTermination(char *arg0) {
         }
     }
 
-    if (func_0035E3F0(func_0034C190(arg0, 0)) == 0x157529FF) return 0;
+    if (race__readWordAt0x71C(func_0034C190(arg0, 0)) == 0x157529FF) return 0;
 
     if (*(s32 *)(arg0 + 0xF8A0) != one) {
         if (*(s8 *)(func_0034C190(arg0, 1) + 0x56A) == 0) {
-            u32 t1 = func_0035E3F0(func_0034C190(arg0, 0));
-            u32 t2 = func_0035E3F0(func_0034C190(arg0, 1));
+            u32 t1 = race__readWordAt0x71C(func_0034C190(arg0, 0));
+            u32 t2 = race__readWordAt0x71C(func_0034C190(arg0, 1));
             if (!(t1 < t2)) return 0;
         }
     }

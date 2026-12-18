@@ -4,33 +4,33 @@
  * Built as the newlib unit was, with -g (no soft-float call delay slot is filled), and with the EE's FLT_ROUNDS 0 (its FPU
  * rounds toward zero): _IO_strtod's exact fast path for short inputs (`FLT_ROUNDS == 1`) is not in the original.
  * licence: libio (GPLv2 with the libio special exception, see THIRD_PARTY.md) */
-#define Balloc func_00597910
-#define ratio func_00598740
+#define Balloc libio__Balloc
+#define ratio libio__ratio
 #define tens D_006CFDB0
 #define bigtens D_006CFE68
 #define tinytens D_006CFE90
 #define __infinity D_006D0100
 #define _IO_strtod func_00598818
-#define Bcopy func_005979A8
-#define Bfree func_00597970
+#define Bcopy libio__Bcopy
+#define Bfree libio__Bfree
 #define Binit func_005978E8
-#define Brealloc func_005979F0
-#define b2d func_00598480
-#define cmp func_005981C0
-#define d2b func_005985C8
-#define diff func_00598228
+#define Brealloc libio__Brealloc
+#define b2d libio__b2d
+#define cmp libio__cmp_005981C0
+#define d2b libio__d2b
+#define diff libio__diff
 #define free D_00575DA0
-#define hi0bits func_00597C58
-#define i2b func_00597D98
-#define lo0bits func_00597CD8
-#define lshift func_00598058
+#define hi0bits libio__hi0bits_00597C58
+#define i2b libio__i2b_00597D98
+#define lo0bits libio__lo0bits
+#define lshift libio__lshift
 #define malloc D_00575DC8
 #define mult func_00597DD0
 #define multadd func_00597A70
-#define pow5mult func_00597FE0
+#define pow5mult libio__pow5mult
 #define quorem func_00599788
-#define s2b func_00597B38
-#define ulp func_005983B8
+#define s2b libio__s2b
+#define ulp libio__ulp
 /*
 Copyright (C) 1993, 1994 Free Software Foundation
 
@@ -86,7 +86,7 @@ the executable file might be covered by the GNU General Public License. */
 
 /* errno is not a global variable, because that would make using it
    non-reentrant.  Instead, its address is returned by the function
-   func_005A3130.  */
+   runtime__readWordFromimpure_ptr.  */
 
 #ifndef _SYS_ERRNO_H_
 #ifdef __cplusplus
@@ -1986,8 +1986,8 @@ void _reclaim_reent _PARAMS ((struct _reent *));
 #endif
 
 #ifndef _REENT_ONLY
-#define errno (*func_005A3130())
-extern int *func_005A3130 _PARAMS ((void));
+#define errno (*runtime__readWordFromimpure_ptr())
+extern int *runtime__readWordFromimpure_ptr _PARAMS ((void));
 #endif
 
 

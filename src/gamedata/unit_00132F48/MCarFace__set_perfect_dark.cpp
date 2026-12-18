@@ -1,8 +1,8 @@
-extern "C" void func_00137DB8(void *);
-extern "C" void func_00137D60(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mCarFace__initHandleFromCast(void *);
+extern "C" void mCarFaceHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Value {
     int v;
@@ -30,11 +30,11 @@ extern "C" void MCarFace__set_perfect_dark(void *arg0, void *arg1, int count, vo
     if (count > 0) {
         A a;
         B b;
-        func_00137DB8(&a);
-        func_002FC8C8(&b, name);
+        mCarFace__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
         Target *t = a.p;
-        t->value.set(func_002FE250(get(&b)) != 0);
+        t->value.set(adhoc__readWordAt0x10_002FE250(get(&b)) != 0);
         HInt__dtor(&b, 2);
-        func_00137D60(&a, 2);
+        mCarFaceHandle__destroy(&a, 2);
     }
 }

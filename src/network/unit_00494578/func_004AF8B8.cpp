@@ -7,9 +7,9 @@ struct Mgr {
     virtual void v16(); virtual void v17(); virtual void v18();
     virtual int v19(int a, int b, int c);
 };
-extern "C" Mgr *func_004AFA78(void);
+extern "C" Mgr *network__readWordAt0x38Via0x4(void);
 
 extern "C" int func_004AF8B8(int a, int b)
 {
-    return func_004AFA78()->v19(a, b, 1);
+    return network__readWordAt0x38Via0x4()->v19(a, b, 1);
 }

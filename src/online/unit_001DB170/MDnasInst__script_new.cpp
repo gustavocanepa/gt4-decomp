@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_001DB170(void *buf);
+extern "C" void mDnasInst__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_001DAED0(void *handle, s32 flags);
+extern "C" void mDnasInstHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MDnasInst__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_001DB170(temporaryHandle);
+    mDnasInst__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MDnasInst__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_001DAED0(temporaryHandle, 2);
+    mDnasInstHandle__destroy(temporaryHandle, 2);
 }

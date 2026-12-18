@@ -17,7 +17,7 @@ extern "C" void DynamicsConductorFreePractice__structor_1(void *);
 extern "C" void func_00393700(void *);
 extern "C" s32 RacePause__structor_0(void *);
 extern "C" s32 func_003D7700(void *);
-extern "C" s32 func_0033CF48(void);
+extern "C" s32 race__readWordFromGlobal0x620208(void);
 extern "C" void func_003C31C8(void *, void *);
 extern "C" void func_003D8490(void *, void *);
 
@@ -38,7 +38,7 @@ extern "C" int RaceFreePractice__structor_0(char *arg0) {
     func_003D7700(b);
     *(char **)(arg0 + 0x70) = arg0 + 0x125C0;
     s32 v = 0xC;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         char *c = arg0 + 0xE350;
         func_003C31C8(a, c);
         func_003D8490(b, c);

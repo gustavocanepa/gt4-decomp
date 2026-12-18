@@ -2,8 +2,8 @@
 
 struct RefCounter;
 
-extern "C" void func_002F2A08(void *arg0, int arg1);
-extern "C" void func_002F2A60(void *arg0, void *arg1);
+extern "C" void hClassHandle__destroy(void *arg0, int arg1);
+extern "C" void hClass__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_002F3A88(s32 *arg0, s32 *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
@@ -19,8 +19,8 @@ extern "C" void func_002F2CB0(s32 *arg0, void *arg1, int arg2, void *arg3) {
     s32 newVal;
     s32 oldVal;
 
-    func_002F2A60(buf0, arg1);
-    func_002F2A60(buf1, arg3);
+    hClass__initHandleFromCast(buf0, arg1);
+    hClass__initHandleFromCast(buf1, arg3);
     v = func_002F3A88(buf0, buf1);
     p2 = buf2;
     adhoc__boxInt(p2, (void *)v);
@@ -36,6 +36,6 @@ extern "C" void func_002F2CB0(s32 *arg0, void *arg1, int arg2, void *arg3) {
         *arg0 = newVal;
     }
     HInt__dtor(p2, 2);
-    func_002F2A08(buf1, 2);
-    func_002F2A08(buf0, 2);
+    hClassHandle__destroy(buf1, 2);
+    hClassHandle__destroy(buf0, 2);
 }

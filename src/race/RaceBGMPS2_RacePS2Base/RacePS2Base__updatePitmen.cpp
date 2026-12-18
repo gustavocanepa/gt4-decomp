@@ -17,12 +17,12 @@ struct RacePS2Base {
 };
 
 extern "C" u32 func_00579330(s32 arg0);
-extern "C" void func_003CC7F8(void *arg0, s32 arg1);
+extern "C" void race__writeWordAt0x96D4(void *arg0, s32 arg1);
 extern "C" void func_003D03E0(void *arg0, s32 arg1, f32 arg2);
 
 extern "C" void RacePS2Base__updatePitmen(RacePS2Base *self, f32 t) {
     VEntry *e = self->vtbl + 26;
     s32 v = e->fn((char *)self + e->delta, 0);
-    func_003CC7F8(self->pitmen, func_00579330(v + 4));
+    race__writeWordAt0x96D4(self->pitmen, func_00579330(v + 4));
     func_003D03E0(self->pitmen, self->unk70, t);
 }

@@ -11,8 +11,8 @@ extern "C" int func_0057F260(const char *) throw();
 extern "C" int func_005FBDD0(Str *,const char *,unsigned int,unsigned int);
 extern "C" Camera *func_003C3FA0(Photo *) throw();
 extern "C" Value *func_003C4078(Value *,char *) throw();
-extern "C" int func_00374128(Camera *);
-extern "C" int func_00374120(Camera *);
+extern "C" int race__readWordAt0xC10(Camera *);
+extern "C" int race__readWordAt0xC08(Camera *);
 extern "C" int func_00374130(Camera *);
 extern "C" int func_003740A8(Camera *);
 extern "C" void func_004857C8(const char *);
@@ -40,10 +40,10 @@ extern "C" Value *PhotoPause__callFunction(Value *ret,Photo *self,Str *name,int 
   func_0057DA20(buf,"%c%.1f EV",f<0.0f?'-':'+',fptodp(0.05f+magnitude));
   func_003C4078(ret,buf);
  } else if(equal(name,"GETCURCAM")) {
-  func_0057DA20(buf,"%d",func_00374128(func_003C3FA0(self))+1);
+  func_0057DA20(buf,"%d",race__readWordAt0xC10(func_003C3FA0(self))+1);
   func_003C4078(ret,buf);
  } else if(equal(name,"GETNCAM")) {
-  func_0057DA20(buf,"%d",func_00374120(func_003C3FA0(self)));
+  func_0057DA20(buf,"%d",race__readWordAt0xC08(func_003C3FA0(self)));
   func_003C4078(ret,buf);
  } else if(equal(name,"ISPORTRAIT")) {
   number(ret,get(func_003C3FA0(self),18)>0.5f?1.0f:0.0f);

@@ -11,16 +11,16 @@ extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void func_0030F628(s32 *, void *, int);
 extern "C" int func_0030F648(void *);
-extern "C" void func_0030BB18(void *);
-extern "C" int func_00301828(void *, void *, void *);
-extern "C" void func_00301228(void *, int);
-extern "C" void func_00309378(void *, int);
-extern "C" void func_00323D08(void *);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" int hLocalVariable__allocateHandle(void *, void *, void *);
+extern "C" void hLocalVariableHandle__destroy(void *, int);
+extern "C" void RefHandle__destroy_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_00323D08(void *);
 extern "C" void func_00321E38(void *, void *, void *);
 extern "C" void func_002F3478(void *, void *, void *);
 extern "C" int func_00307D90(void *, void *, void *, void *);
-extern "C" void func_00307728(void *, int);
-extern "C" void func_00323B60(void *, int);
+extern "C" void hModuleVariableHandle__destroy(void *, int);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
 static inline int vcall(s32 p, int off) {
  Obj *o = (Obj *)p;
  VEntry *e = (VEntry *)((char *)o->vt + off);
@@ -53,19 +53,19 @@ extern "C" void mVariablePush__virtual_08(Self *self, Owner *owner) {
   int idx = self->idx;
   Items *it = owner->items;
   func_0030F628(sp.a, vec, 0);
-  func_0030BB18(sp.b);
-  func_00301828(sp.common, sp.a, sp.b);
+  RefHandle__initEmpty_0030BB18(sp.b);
+  hLocalVariable__allocateHandle(sp.common, sp.a, sp.b);
   s32 *v_vars = it->vars;
   s32 *dst = v_vars + idx;
   assign(dst, sp.common);
   push(owner->items, dst);
-  func_00301228(sp.common, 2);
-  func_00309378(sp.b, 2);
+  hLocalVariableHandle__destroy(sp.common, 2);
+  RefHandle__destroy_00309378(sp.b, 2);
   return;
  }
- func_00323D08(sp.common);
+ RefHandle__initEmpty_00323D08(sp.common);
  func_00321E38(owner, sp.common, vec);
- func_0030BB18(sp.c);
+ RefHandle__initEmpty_0030BB18(sp.c);
  if (vcall(sp.common[0], 0x58)) {
   Vec *v = &owner->rhs->vec;
   s32 *src = owner->items->vars + (((int)v->end - (int)v->begin) >> 2);
@@ -84,7 +84,7 @@ extern "C" void mVariablePush__virtual_08(Self *self, Owner *owner) {
  s32 *dst = v_vars2 + idx;
  assign(dst, sp.e);
  push(owner->items, dst);
- func_00307728(sp.e, 2);
- func_00309378(sp.c, 2);
- func_00323B60(sp.common, 2);
+ hModuleVariableHandle__destroy(sp.e, 2);
+ RefHandle__destroy_00309378(sp.c, 2);
+ RefHandle__destroy_00323B60(sp.common, 2);
 }

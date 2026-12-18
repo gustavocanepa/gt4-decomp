@@ -5,10 +5,10 @@ struct Str;
 extern "C" {
 extern Rep D_00659FA8;
 extern char D_00699FF8[];
-void *func_0025C298(void *) throw();
+void *ui__readWordAt0x54_0025C298(void *) throw();
 void *hModule__getName(void *);
-Type *func_005C11A8();
-void func_00326798(void *,int,int,const char *);
+Type *typeInfo__Char();
+void adhoc__deallocateAligned(void *,int,int,const char *);
 char *func_005C2560(Rep *);
 int func_0057F260(const char *) throw();
 Str *func_005C2630(Str *,unsigned,unsigned,const char *,unsigned);
@@ -34,7 +34,7 @@ struct Str {
   Rep *r=(Rep *)(p-16);
   if(--r->ref==0) {
    int size=r->cap+16;
-   func_00326798(r,size,4,func_005C11A8()->name);
+   adhoc__deallocateAligned(r,size,4,typeInfo__Char()->name);
   }
  }
  Str &operator=(const Str &s) {
@@ -42,7 +42,7 @@ struct Str {
    Rep *r=(Rep *)(p-16);
    if(--r->ref==0) {
     int size=r->cap+16;
-    func_00326798(r,size,4,func_005C11A8()->name);
+    adhoc__deallocateAligned(r,size,4,typeInfo__Char()->name);
    }
    char *d=s.p;
    Rep *r2=(Rep *)(d-16);
@@ -67,8 +67,8 @@ static inline Str add(const Str &s,const char *text) {
 extern "C" Str func_002670F8(void *) throw();
 extern "C" Str func_00267328(void *self, void *stop) {
  Str s;
- if(func_0025C298(self)!=stop) {
-  s=add(func_00267328(func_0025C298(self),stop),D_00699FF8);
+ if(ui__readWordAt0x54_0025C298(self)!=stop) {
+  s=add(func_00267328(ui__readWordAt0x54_0025C298(self),stop),D_00699FF8);
  }
  s.append(func_002670F8(hModule__getName(self)));
  return s;

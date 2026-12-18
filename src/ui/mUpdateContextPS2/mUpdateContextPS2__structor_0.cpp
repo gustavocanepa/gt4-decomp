@@ -9,7 +9,7 @@ extern "C" void MenuControl__structor_0(void *);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 extern "C" void func_00105250(char *);
 extern "C" void *func_005DA140();
-extern "C" void *func_00326750(unsigned int, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
 extern "C" void mUpdateContextPS2__structor_0(char *self) {
     int spare[4];
     Tree *t = (Tree *)(self + 0x424);
@@ -24,7 +24,7 @@ extern "C" void mUpdateContextPS2__structor_0(char *self) {
     func_00105250(self + 0x3E4);
     *(int *)(self + 0x420) = 0;
     t->head = 0;
-    Node *n = (Node *)func_00326750(0x1C, 4, *(const char **)func_005DA140());
+    Node *n = (Node *)adhoc__allocateAligned(0x1C, 4, *(const char **)func_005DA140());
     t->count = 0;
     t->head = n;
     t->cmp = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" void func_005A2F88(void *arg0);
+extern "C" void newlib__atoi(void *arg0);
 extern "C" char D_0069E1B0[];
 
 /* Layout backed by include/gt4/hString.h, config/class_layout.json and bastring.h:
@@ -26,7 +26,7 @@ struct hStringLayout {
     Str str;
 };
 
-extern "C" void func_005A2F88(void *arg0);
+extern "C" void newlib__atoi(void *arg0);
 extern "C" char D_0069E1B0[];
 
 extern "C" void hString__toInt(hStringLayout *self) {
@@ -41,6 +41,6 @@ extern "C" void hString__toInt(hStringLayout *self) {
         obj[off] = 0;
         a0v = s->p;
     }
-    func_005A2F88(a0v);
+    newlib__atoi(a0v);
 }
 

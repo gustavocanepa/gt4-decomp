@@ -34,17 +34,17 @@ struct Self {
 
 extern "C" void func_0013A370(Str *ret, void *arg1);
 extern "C" void func_0013ACC8(void *arg0, s32 arg1);
-extern "C" void func_00151830(void *arg0, int arg1);
+extern "C" void mCarModelHandle__destroy(void *arg0, int arg1);
 extern "C" void func_00151BD0(void *arg0);
-extern "C" void func_00210710(void *arg0, int arg1);
-extern "C" void func_0025A7E0(void *arg0, void *arg1);
+extern "C" void RefHandle__destroy_00210710(void *arg0, int arg1);
+extern "C" void ui__adjustArg1By0x30ToRefHandle_copyRetained(void *arg0, void *arg1);
 extern "C" void mTextFace__virtual_67(void *arg0);
-extern "C" void func_0026A118(void *arg0, int arg1);
+extern "C" void mWindowContextHandle__destroy(void *arg0, int arg1);
 extern "C" void func_0026A990(void *ret, s32 obj, Str *key, int cached, int a, int b);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void assign(s32 *dst, Handle *src) {
     if (dst != (s32 *)src) {
@@ -73,7 +73,7 @@ extern "C" void mCarFace__virtual_67(Self *arg0) {
     if (*p == 0) {
         func_00151BD0(&a);
         assign(p, (Handle *)&a);
-        func_00151830(&a, 2);
+        mCarModelHandle__destroy(&a, 2);
     }
     func_0013A370(&a, arg0);
     {
@@ -81,7 +81,7 @@ extern "C" void mCarFace__virtual_67(Self *arg0) {
         nonempty = q->len != 0;
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     if (nonempty) {
@@ -91,21 +91,21 @@ extern "C" void mCarFace__virtual_67(Self *arg0) {
             Handle *pr = &ref;
             Str *pb;
             s32 obj;
-            func_0025A7E0(ph, arg0);
+            ui__adjustArg1By0x30ToRefHandle_copyRetained(ph, arg0);
             obj = ph->p;
             pb = &b;
             func_0013A370(pb, arg0);
             func_0026A990(pr, obj, pb, 1, 0, 1);
             assign(p, pr);
-            func_00210710(pr, 2);
+            RefHandle__destroy_00210710(pr, 2);
             {
                 Rep *q = (Rep *)(pb->p - 0x10);
                 if (--q->ref == 0) {
                     s32 size = q->cap + 0x10;
-                    func_00326798(q, size, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
                 }
             }
-            func_0026A118(ph, 2);
+            mWindowContextHandle__destroy(ph, 2);
         }
     }
     func_0013ACC8(arg0, arg0->f2B4);

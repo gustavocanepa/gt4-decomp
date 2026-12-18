@@ -7,16 +7,16 @@ struct VObj { int pad; char *vt; };
 struct VE { short d,i; int (*fn)(void *); };
 extern char D_00698A18[];
 extern "C" int mWidget__onKeyPress(Obj*,Context*,Event*);
-extern "C" int func_00233E08(Obj*) throw();
+extern "C" int ui__testBit2At0xE8(Obj*) throw();
 extern "C" int func_00234810(Obj*,int,float,float) throw();
 extern "C" void *func_00235C00(Obj*);
-extern "C" void func_00277850(void*,Context*,void*);
-extern "C" void func_00282D80(void*,Context*,void*);
-extern "C" void func_00277438(void*,int);
-extern "C" void func_00282968(void*,int);
+extern "C" void mActivateEvent__allocateHandle(void*,Context*,void*);
+extern "C" void mCancelEvent__allocateHandle(void*,Context*,void*);
+extern "C" void mActivateEventHandle__destroy(void*,int);
+extern "C" void mCancelEventHandle__destroy(void*,int);
 extern "C" void func_0023FB80(void*);
-extern "C" void func_0023F8C8(int,const char*);
-extern "C" void func_0023DDF0(void*,int);
+extern "C" void ui__forwardSecondArgument(int,const char*);
+extern "C" void mSoundHandle__destroy(void*,int);
 static inline int vcall(VObj *o) { VE *e=(VE*)(o->vt+0x190);return e->fn((char*)o+e->d); }
 static inline int move(Obj*self,float x,float y,int*buf) {
     if(func_00234810(self,0,x,y)) {
@@ -28,8 +28,8 @@ static inline int move(Obj*self,float x,float y,int*buf) {
         const char *text;
         if(len==0) text=D_00698A18;
         else {str[len]=0;text=*p;}
-        func_0023F8C8(val,text);
-        func_0023DDF0(buf,2);
+        ui__forwardSecondArgument(val,text);
+        mSoundHandle__destroy(buf,2);
     }
     return 1;
 }
@@ -40,16 +40,16 @@ extern "C" int mRootWindow__onKeyPress(Obj*self,Context*ctx,Event*event) {
         switch(event->key) {
         case 0xFF0D:
             r=0;
-            func_00277850(buf,ctx,func_00235C00(self));
+            mActivateEvent__allocateHandle(buf,ctx,func_00235C00(self));
             r = vcall((VObj*)buf[0]) ? 2 : 0;
-            func_00277438(buf,2);
+            mActivateEventHandle__destroy(buf,2);
             break;
         case 0xFF1B: {
             r=0;
             void *p=func_00235C00(self);
-            func_00282D80(buf,ctx,p?p:self);
+            mCancelEvent__allocateHandle(buf,ctx,p?p:self);
             r = vcall((VObj*)buf[0]) ? 2 : 0;
-            func_00282968(buf,2);
+            mCancelEventHandle__destroy(buf,2);
             break;
         }
         case 0xFF52: case 0xFF97:
@@ -65,19 +65,19 @@ extern "C" int mRootWindow__onKeyPress(Obj*self,Context*ctx,Event*event) {
             if(ctx->mode) r=move(self,1.0f,0.0f,buf);
             break;
         case 0xFEFA:
-            if(func_00233E08(self)) r=move(self,event->x,event->y,buf);
+            if(ui__testBit2At0xE8(self)) r=move(self,event->x,event->y,buf);
             break;
         case 0xFEE4:
-            if(func_00233E08(self)) r=move(self,-0.70710677f,-0.70710677f,buf);
+            if(ui__testBit2At0xE8(self)) r=move(self,-0.70710677f,-0.70710677f,buf);
             break;
         case 0xFEE5:
-            if(func_00233E08(self)) r=move(self,0.70710677f,-0.70710677f,buf);
+            if(ui__testBit2At0xE8(self)) r=move(self,0.70710677f,-0.70710677f,buf);
             break;
         case 0xFEE6:
-            if(func_00233E08(self)) r=move(self,-0.70710677f,0.70710677f,buf);
+            if(ui__testBit2At0xE8(self)) r=move(self,-0.70710677f,0.70710677f,buf);
             break;
         case 0xFEE7:
-            if(func_00233E08(self)) r=move(self,0.70710677f,0.70710677f,buf);
+            if(ui__testBit2At0xE8(self)) r=move(self,0.70710677f,0.70710677f,buf);
             break;
         default: break;
         }

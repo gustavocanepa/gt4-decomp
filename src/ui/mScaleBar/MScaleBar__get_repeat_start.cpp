@@ -15,9 +15,9 @@ struct Obj {
     char pad0[4];
 };
 
-extern "C" void func_00236680(void *arg0, int arg1);
-extern "C" void func_002366D8(void *arg0, void *arg1);
-extern "C" f32 func_00238FE8(Obj *arg0);
+extern "C" void mScaleBarHandle__destroy(void *arg0, int arg1);
+extern "C" void mScaleBar__initHandleFromCast(void *arg0, void *arg1);
+extern "C" f32 ui__readFloatAt0xE8(Obj *arg0);
 extern "C" void func_00238FF0(Obj *arg0, f32 v);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
@@ -32,8 +32,8 @@ extern "C" void MScaleBar__get_repeat_start(s32 *arg0, void *arg1, s32 arg2, VOb
         s32 newVal;
         s32 oldVal;
         f32 f;
-        func_002366D8(h, arg1);
-        f = func_00238FE8(h[0]);
+        mScaleBar__initHandleFromCast(h, arg1);
+        f = ui__readFloatAt0xE8(h[0]);
         buf0 = buf;
         adhoc__boxFloat(buf0, f);
         if (arg0 != buf0) {
@@ -48,15 +48,15 @@ extern "C" void MScaleBar__get_repeat_start(s32 *arg0, void *arg1, s32 arg2, VOb
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 2);
-        func_00236680(h, 2);
+        mScaleBarHandle__destroy(h, 2);
     } else if (arg2 == 1) {
-        func_002366D8(h, arg1);
+        mScaleBar__initHandleFromCast(h, arg1);
         {
             Obj *hv = h[0];
             VObj *o = *arg3;
             VEntry *e = (VEntry *)(o->vtbl + 0x60);
             func_00238FF0(hv, e->fn((char *)o + e->delta));
         }
-        func_00236680(h, 2);
+        mScaleBarHandle__destroy(h, 2);
     }
 }

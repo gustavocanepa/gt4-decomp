@@ -8,15 +8,15 @@ struct Str { char *p; };
 struct S00659988 { const char *name; };
 
 extern void *mLocalizedText__vtable;
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__dtor(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -27,6 +27,6 @@ extern "C" void mLocalizedText__dtor(void *self, s32 flags) {
     str_release((Str *)((char *)self + 0x8));
     RefCounter__dtor(self, 0x0);
     if ((flags & 0x1) != 0) {
-        return func_00326798(self, 0x10, 0x4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0x10, 0x4, "RefCounter");
     }
 }

@@ -17,7 +17,7 @@ extern "C" void func_004AE268(void *, s32, Data *, s32, s32);
 extern "C" void func_004583D0(void *);
 extern "C" void func_00454698(void *, B *, s32, s32);
 extern "C" void func_00458290(s32, s32, s32);
-extern "C" void func_00453480(void *, s32);
+extern "C" void engine__writeWordAt0x5B8(void *, s32);
 extern "C" void RaceCarModel__virtual_14(Obj *o, s32 arg) {
     s32 buf[8];
     s32 flags = func_003EDAD8();
@@ -38,5 +38,5 @@ extern "C" void RaceCarModel__virtual_14(Obj *o, s32 arg) {
         VEntry *e = &o->vtbl[7];
         func_00458290(y, x, e->fn((char *)o + e->delta));
     }
-    func_00453480(o->car_model, x);
+    engine__writeWordAt0x5B8(o->car_model, x);
 }

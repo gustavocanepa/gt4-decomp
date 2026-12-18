@@ -30,7 +30,7 @@ extern char D_0069C440[];
 
 extern "C" void func_005D4AD8(const char *fmt, ...);
 extern "C" const char *hModule__getName(struct S00305570 *arg0);
-extern "C" s32 func_0028EA08(void *arg0);
+extern "C" s32 ui__readWordAt0x18_0028EA08(void *arg0);
 extern "C" void *func_0028EA18(void *arg0);
 
 static inline s32 vcall_50(char *o) {
@@ -50,7 +50,7 @@ extern "C" s32 mMotionEvent__dispatchEvent(char *arg0) {
         char *p = (char *)func_0028EA18(arg0);
         VEntry_2A8 *e = (VEntry_2A8 *)(*(char **)(p + 4) + 0x2A8);
         char *t = p + e->delta;
-        s32 a1 = func_0028EA08(arg0);
+        s32 a1 = ui__readWordAt0x18_0028EA08(arg0);
         r = e->fn(t, a1, arg0, 1);
     }
     func_005D4AD8(D_0069C440);

@@ -11,7 +11,7 @@ extern int D_00618844;
 extern Dim *PDISTD__global_font_manager;
 extern Views D_0061850C;
 extern char D_00821D18[];
-extern "C" void mWidget__virtual_70(Obj *,void *,int);
+extern "C" void mWidget__noOp(Obj *,void *,int);
 extern "C" void pglPushAttrib(int);
 extern "C" void RaceEntryCar__update(int);
 extern "C" void func_004A53F8();
@@ -33,7 +33,7 @@ static inline bool nonzero(int n) { return n != 0; }
 static inline void setDim(Dim *d,float w,float h) { d->w = w; d->h = h; }
 static inline View *current(Views *v) { return &v->views[v->current]; }
 extern "C" void mSceneViewFace__virtual_70(Obj *self, void *arg, int enabled) {
-    mWidget__virtual_70(self,arg,enabled);
+    mWidget__noOp(self,arg,enabled);
     if (enabled) {
         pglPushAttrib(0x8C7);
         RaceEntryCar__update(1);

@@ -15,15 +15,15 @@ struct Obj {
     Q f1DC;
 };
 
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_005768D8(void *);
 
 extern "C" s32 func_001564D8(Obj *self) {
     Q q;
     q.type = 3;
     char *s1 = self->f11C;
-    func_00576788(s1);
+    acquireLock(s1);
     if (self->f15C == 0) {
         self->f1DC = q;
         self->f15C = 1;
@@ -31,6 +31,6 @@ extern "C" s32 func_001564D8(Obj *self) {
     } else {
         self->f1D8 = 0;
     }
-    func_005767C0(s1);
+    releaseLock(s1);
     return 1;
 }

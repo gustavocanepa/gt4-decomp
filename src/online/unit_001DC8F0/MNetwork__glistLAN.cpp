@@ -1,10 +1,10 @@
 #include "types.h"
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, s32) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, s32) throw();
 extern "C" s32 func_001F66F8(s32, s32, s32);
 extern "C" void HInt__dtor(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 struct H { s32 p[4]; H(const H &); };
 extern "C" H adhoc__boxInt(s32);
 inline void *operator new(unsigned int, void *p) { return p; }
@@ -37,13 +37,13 @@ extern "C" void MNetwork__glistLAN(s32 *arg0, s32 arg1, s32 arg2, char *arg3) {
     s32 newVal;
     s32 oldVal;
     if (arg2 >= 2) {
-        func_001DC650(buf0, arg1);
+        mNetwork__initHandleFromCast(buf0, arg1);
         p_s4 = buf1;
-        func_002FC8C8(p_s4, arg3);
+        hInt__initHandleFromCast(p_s4, arg3);
         p_s3 = buf2;
-        func_002FC8C8(p_s3, arg3 + 4);
-        s0 = func_002FE250(*p_s4);
-        r = func_001F66F8(buf0[0], s0, func_002FE250(*p_s3));
+        hInt__initHandleFromCast(p_s3, arg3 + 4);
+        s0 = adhoc__readWordAt0x10_002FE250(*p_s4);
+        r = func_001F66F8(buf0[0], s0, adhoc__readWordAt0x10_002FE250(*p_s3));
         if (r == 0) {
             new (buf3) H(adhoc__boxInt(0));
             assign(arg0, buf3);
@@ -55,6 +55,6 @@ extern "C" void MNetwork__glistLAN(s32 *arg0, s32 arg1, s32 arg2, char *arg3) {
         }
         HInt__dtor(p_s3, 2);
         HInt__dtor(p_s4, 2);
-        func_001DC5F8(buf0, 2);
+        mNetworkHandle__destroy(buf0, 2);
     }
 }

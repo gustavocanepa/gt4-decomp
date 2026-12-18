@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_002B9830(void *);
+extern "C" void * mMagnifyActor__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002B97D8(void *, s32);
+extern "C" void mMagnifyActorHandle__destroy(void *, s32);
 
 extern "C" void MMagnifyActor__get_repeat(s32 *arg0) {
     s32 buf0[4];
@@ -29,7 +29,7 @@ extern "C" void MMagnifyActor__get_repeat(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_002B9830(buf0);
+    mMagnifyActor__initHandleFromCast(buf0);
     p_s2 = buf1;
     adhoc__boxInt(p_s2, *(s32 *)((char *)buf0[0] + 0x2c));
     if (arg0 != p_s2) {
@@ -44,5 +44,5 @@ extern "C" void MMagnifyActor__get_repeat(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(p_s2, 0x2);
-    func_002B97D8(buf0, 0x2);
+    mMagnifyActorHandle__destroy(buf0, 0x2);
 }

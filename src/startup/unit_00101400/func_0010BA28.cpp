@@ -31,7 +31,7 @@ extern "C" void RaceArcadeDemoInformation__structor_0(void *);
 extern "C" void RaceArcadeDemoInformation__dtor(void *, s32);
 extern "C" void RaceArcadeDemo__structor_0(void *);
 extern "C" Ctl *func_003B7850(void *);
-extern "C" void func_003BB440(void *, int);
+extern "C" void race__passResultAsSecondArgument_003BB440(void *, int);
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
 extern "C" void *exception__structor_0(s32);
@@ -43,7 +43,7 @@ extern "C" s32 func_0010BA28(int arg0, int arg1, int arg2, int arg3) {
     func_0010AF40(0);
     func_0044CA98(0x30000, 2, 6, 0xBC8000);
     RaceArcadeDemoInformation__structor_0(&info);
-    func_003BB440(&info, arg0);
+    race__passResultAsSecondArgument_003BB440(&info, arg0);
     info.f120 = arg1;
     Ctl *c = func_003B7850(&info);
     Dem *d = (Dem *)exception__structor_0(0x24140);

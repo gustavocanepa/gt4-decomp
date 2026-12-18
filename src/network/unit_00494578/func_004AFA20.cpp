@@ -11,10 +11,10 @@ struct Manager {
     VEntry *vtbl;
 };
 
-extern "C" Manager *func_004AFA78(void);
+extern "C" Manager *network__readWordAt0x38Via0x4(void);
 
 extern "C" s32 func_004AFA20(s32 a, s32 b) {
-    Manager *m = func_004AFA78();
+    Manager *m = network__readWordAt0x38Via0x4();
     VEntry *e = &m->vtbl[24];
     return e->fn((char *)m + e->delta, a, b);
 }

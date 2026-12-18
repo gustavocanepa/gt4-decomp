@@ -26,7 +26,7 @@ struct Quad {
     Pt p[4];
 };
 extern "C" void *func_002030A0(void *);
-extern "C" void func_00203118(void *, int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, int);
 extern "C" void mWidget__getWindowSize(void *, f32 *, f32 *);
 
 extern "C" void func_001598B8(void *self, void *painter, void *image) {
@@ -55,7 +55,7 @@ extern "C" void func_001598B8(void *self, void *painter, void *image) {
             char scratch[16];
             func_002030A0(scratch);
             VCALL1(void, painter, 0x198, scratch);
-            func_00203118(scratch, 2);
+            ui__destroyAndDeleteIfOwned(scratch, 2);
             VCALL0(void, painter, 0x1D0);
             VCALL1(void, painter, 0x1C0, 1);
             VCALL0(void, image, 0x68);

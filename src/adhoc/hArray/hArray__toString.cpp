@@ -11,13 +11,13 @@ typedef int s32;
  * own strings separated by commas, cut short once the text passes 128
  * characters. */
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 
 struct TypeInfo {
     const char *name;
 };
-extern "C" TypeInfo *func_005C11A8(void);
+extern "C" TypeInfo *typeInfo__Char(void);
 extern "C" TypeInfo *HObject__tf(void);
 
 template <class T> struct TypeTag;
@@ -38,10 +38,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, TypeTag<T>::tf()->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, TypeTag<T>::tf()->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, TypeTag<T>::tf()->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, TypeTag<T>::tf()->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -54,7 +54,7 @@ struct Rep {
     bool selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, unsigned n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, unsigned n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0) operator delete(this, sizeof(Rep) + res);
     }

@@ -4,16 +4,16 @@ struct Obj {
     char pad0[4];
 };
 
-extern "C" void func_001B9088(void *arg0, int arg1);
-extern "C" void *func_001B90E0(void *arg0, void *arg1);
-extern "C" void func_00309378(void *arg0, int arg1);
+extern "C" void mEyetoyFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void *mEyetoyFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, int arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
 struct Handle {
     void *p;
     char pad[0xC];
-    ~Handle() { func_00309378(this, 2); }
+    ~Handle() { RefHandle__destroy_00309378(this, 2); }
     Handle &operator=(const Handle &o) {
         if (this != &o) {
             void *q = o.p;
@@ -32,8 +32,8 @@ struct Handle {
 struct Holder {
     Obj *p;
     char pad[0xC];
-    Holder(void *a) { func_001B90E0(this, a); }
-    ~Holder() { func_001B9088(this, 2); }
+    Holder(void *a) { mEyetoyFace__initHandleFromCast(this, a); }
+    ~Holder() { mEyetoyFaceHandle__destroy(this, 2); }
     Obj *get() { return p; }
 };
 

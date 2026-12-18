@@ -12,10 +12,10 @@ extern "C" char *func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void func_005CE388(Str *, s32, s32, Str *, s32, s32);
 extern "C" s32 func_005CD320(Str *, const char *, s32, s32);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void *func_002F41E0(Ref *, const s32 &);
-extern "C" void func_002F4210(Ref *, s32);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void *hCodeHandle__initRetained(Ref *, const s32 &);
+extern "C" void hCodeHandle__destroy(Ref *, s32);
 extern "C" void func_002EA7D0(Ref *, s32, Str *);
 extern "C" void func_002EC430(void *, s32, Ref *, s32);
 extern "C" void RefCounter__retain(void *);
@@ -25,7 +25,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -40,7 +40,7 @@ static inline void assign(Ref *d, Ref *s) {
 
 extern "C" void *func_002EA5E8(void *a0, s32 a1, Str *a2, s32 a3) {
     Ref t;
-    func_002F41E0(&t, 0);
+    hCodeHandle__initRetained(&t, 0);
     {
         Rep *sr = (Rep *)(a2->p - 0x10);
         s32 n = sr->len;
@@ -64,11 +64,11 @@ extern "C" void *func_002EA5E8(void *a0, s32 a1, Str *a2, s32 a3) {
                 Ref u;
                 func_002EA7D0(&u, a1, a2);
                 assign(&t, &u);
-                func_002F4210(&u, 2);
+                hCodeHandle__destroy(&u, 2);
             }
         }
     }
     func_002EC430(a0, a1, &t, a3);
-    func_002F4210(&t, 2);
+    hCodeHandle__destroy(&t, 2);
     return a0;
 }

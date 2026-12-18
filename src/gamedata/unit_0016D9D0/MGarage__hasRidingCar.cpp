@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_0016D848(void *);
-extern "C" void func_0016D7F0(void *, s32);
+extern "C" void mGarage__initHandleFromCast(void *);
+extern "C" void mGarageHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -12,9 +12,9 @@ extern "C" void MGarage__hasRidingCar(s32 *arg0) {
     s32 v_s0;
     s32 flag;
     s32 t;
-    func_0016D848(buf0);
+    mGarage__initHandleFromCast(buf0);
     v_s0 = *(s32 *)((char *)buf0[0] + 0x10);
-    func_0016D7F0(buf0, 0x2);
+    mGarageHandle__destroy(buf0, 0x2);
     t = ~*(s32 *)((char *)((0x10000 + v_s0)) - 0x7e38);
     flag = 0;
     if (t < 0) {

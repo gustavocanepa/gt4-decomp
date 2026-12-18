@@ -18,8 +18,8 @@ static inline s32 vcall_58(char *o) {
 
 struct Obj;
 
-extern "C" void func_00291880(void *arg0, int arg1);
-extern "C" void func_002918D8(void *arg0, void *arg1);
+extern "C" void mFlashFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mFlashFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00293AE0(struct Obj *arg0, s32 arg1);
 
 struct A {
@@ -31,8 +31,8 @@ extern "C" void MFlashFace__set_cache(void *arg0, void *arg1, s32 arg2, char **a
     if (arg2 > 0) {
         A a;
         s32 v = vcall_58(*arg3) != 0;
-        func_002918D8(&a, arg1);
+        mFlashFace__initHandleFromCast(&a, arg1);
         func_00293AE0((struct Obj *)a.p, v);
-        func_00291880(&a, 2);
+        mFlashFaceHandle__destroy(&a, 2);
     }
 }

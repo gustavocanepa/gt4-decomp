@@ -1,11 +1,11 @@
 /* MRenderContext__startPage without the list opening call: builds a context handle from arg1, adds the object of
    each of the count names through a temporary handle and closes the list. Same guarded loop shape. */
-extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_0022ACC8(void *, int);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
+extern "C" void mRenderContextHandle__destroy(void *, int);
 extern "C" void func_0022F890(void *, void *);
 extern "C" void func_0022F948(void *);
-extern "C" void func_00232C78(void *, void *);
-extern "C" void func_00232C20(void *, int);
+extern "C" void mRootWindow__initHandleFromCast(void *, void *);
+extern "C" void mRootWindowHandle__destroy(void *, int);
 
 struct Handle {
     void *p;
@@ -19,7 +19,7 @@ extern "C" void MRenderContext__pushPage(void *arg0, void *arg1, int count, void
     if (count > 0) {
         Handle ctx;
         int i;
-        func_0022AD20(&ctx, arg1);
+        mRenderContext__initHandleFromCast(&ctx, arg1);
         Handle obj;
         Handle *pobj;
         i = 0;
@@ -27,12 +27,12 @@ extern "C" void MRenderContext__pushPage(void *arg0, void *arg1, int count, void
             pobj = &obj;
             for (; i < count; i++) {
                 void *list = ctx.p;
-                func_00232C78(&obj, &names[i]);
+                mRootWindow__initHandleFromCast(&obj, &names[i]);
                 func_0022F890(list, get(&obj));
-                func_00232C20(pobj, 2);
+                mRootWindowHandle__destroy(pobj, 2);
             }
         }
         func_0022F948(ctx.p);
-        func_0022ACC8(&ctx, 2);
+        mRenderContextHandle__destroy(&ctx, 2);
     }
 }

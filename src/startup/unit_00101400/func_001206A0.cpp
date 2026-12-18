@@ -53,7 +53,7 @@ extern "C" f32 func_001233E0(Obj *);
 extern "C" Rec *func_00123500(s32);
 struct String;
 extern "C" void func_00245270(void *, const String &);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void GranTurismo4__GetTimeString(u32, char *, u32);
 extern "C" char *func_00472680(s32 *);
 extern "C" f32 func_00472940(s32 *, f32);
@@ -61,7 +61,7 @@ extern "C" f32 func_0057D5A8(f32);
 extern "C" f32 func_0057D6C0(f32, f32);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" u32 func_0057F260(const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(StringRep *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -83,7 +83,7 @@ struct String {
         StringRep *q = (StringRep *)(dat - 0x10);
         if (--q->ref == 0) {
             s32 size = q->res + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 };

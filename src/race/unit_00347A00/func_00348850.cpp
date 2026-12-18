@@ -36,7 +36,7 @@ struct Input { u8 flags; u8 mode; char pad2[2]; s16 value; };
 extern "C" Info *func_00359510(Config *);
 extern "C" void func_00348588(f32 *p, f32 target, f32 step) throw();
 extern "C" void func_003485D0(Obj *, f32, int, f32, int) throw();
-extern "C" s8 func_003487F8(Obj *) throw();
+extern "C" s8 race__readS8At0x547(Obj *) throw();
 extern "C" f32 func_00348800(f32) throw();
 extern "C" int DynamicsConductor__getCourseType(char *);
 extern "C" f32 func_00359830(void *t, f32 x);
@@ -112,7 +112,7 @@ extern "C" void func_00348850(Obj *self, Input *in) {
     int assist = 1;
     if (in->mode == 4) {
         f32 m;
-        switch (func_003487F8(self)) {
+        switch (race__readS8At0x547(self)) {
         case 3:
             assist = 0;
         case 1:
@@ -207,7 +207,7 @@ extern "C" void func_00348850(Obj *self, Input *in) {
         f32 input = (f32)in->value * 0x1p-12f;
         st->f45C = input * 0x1.1c71c6p+0f;
         f32 out;
-        switch (func_003487F8(self)) {
+        switch (race__readS8At0x547(self)) {
         case 0 ... 3:
             func_00348588(&st->f49C, hi, D_00620248 * rate);
             func_00348588(&st->f498, lo, D_00620248 * rate);

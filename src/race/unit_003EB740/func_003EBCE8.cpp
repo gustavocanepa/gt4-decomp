@@ -20,7 +20,7 @@ struct F9 {
     float v[9];
 };
 
-extern "C" void func_00427820(void *o);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *o);
 extern "C" void GT4_Motion__MotionSetPlayer__set(void *o, int a, int b);
 extern "C" int func_00427CD8(void *o, void *out, int a, int b, float f0, float f1);
 extern "C" int func_00428298(void *o, void *out, int a, int b, float f0, float f1);
@@ -34,7 +34,7 @@ extern "C" void func_003EBCE8(In *in, void *arg1, void *arg2, Out *out) {
         out->f28 = 0;
         return;
     }
-    func_00427820(&o);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(&o);
     GT4_Motion__MotionSetPlayer__set(&o, 0, (int)arg1);
     if (func_00427CD8(&o, &tmp, in->f0, 0, in->f4, 0.0f) == 0) {
         out->f0 = 0;

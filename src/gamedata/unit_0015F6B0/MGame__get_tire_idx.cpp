@@ -22,8 +22,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0015F3E0(void *);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void * mGame__initHandleFromCast(void *);
+extern "C" void mGameHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -43,15 +43,15 @@ extern "C" void MGame__get_tire_idx(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0015F3E0(buf0);
+        mGame__initHandleFromCast(buf0);
         v_s0 = *(s32 *)((char *)buf0[0] + 0x10);
         v_s0 = v_s0 + 0xd8;
         t1 = vcall_58((char *)(*(s32 *)(char *)arg3));
         ((struct func_00160E00_v_s0 *)v_s0)->unk60 = t1;
-        func_0015F388(buf0, 0x2);
+        mGameHandle__destroy(buf0, 0x2);
     } else {
         p_s2 = buf1;
-        func_0015F3E0(p_s2);
+        mGame__initHandleFromCast(p_s2);
         adhoc__boxInt(buf0, *(s32 *)((char *)(*(s32 *)((char *)(*p_s2) + 0x10)) + 0x138));
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -65,6 +65,6 @@ extern "C" void MGame__get_tire_idx(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0015F388(p_s2, 0x2);
+        mGameHandle__destroy(p_s2, 0x2);
     }
 }

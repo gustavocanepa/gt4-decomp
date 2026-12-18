@@ -15,18 +15,18 @@ struct Self {
     char pad4[0x40];
     s32 f44;
 };
-extern "C" void func_002EFBF0(void *);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
 struct Arr { char pad[4]; char *vtbl; };
 struct Handle {
     Arr *p;
     char pad[0xC];
 };
 
-extern "C" void func_002EFBF0(void *);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
+extern "C" void hArrayHandle__destroy(void *, s32);
 extern "C" s32 hArray__size(void *);
-extern "C" void func_00312318(void *, s32);
-extern "C" void func_00312370(void *, void *);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" void hString__initHandleFromCast(void *, void *);
 extern "C" char *func_00314AD8(void *);
 extern "C" s32 func_0032A570(void *, s32);
 extern "C" s32 func_0057F260(const char *) throw();
@@ -66,10 +66,10 @@ extern "C" s32 GT4MC__DeviceDemo__getdir(Self *self, const char *path, Entry *ou
     {
     s32 n = 0;
     Handle h;
-    func_002EFBF0(&h);
+    hArray__allocateHandle_002EFBF0(&h);
     func_0032A570(&h, self->f44);
     if (h.p == 0) {
-        func_002ED5C0(&h, 2);
+        hArrayHandle__destroy(&h, 2);
         return 0;
     }
     s32 i = start;
@@ -81,16 +81,16 @@ extern "C" s32 GT4MC__DeviceDemo__getdir(Self *self, const char *path, Entry *ou
         Str s;
         void *item = v->fn((char *)h.p + v->delta, i++);
         Str *ps = &s;
-        func_00312370(ps, item);
+        hString__initHandleFromCast(ps, item);
         char *nm = func_00314AD8(ps->p);
         func_005A48D8(out, 0, 0x40);
         func_005A6AB0(out->name, nm, 0x20);
-        func_00312318(ps, 2);
+        hStringHandle__destroy(ps, 2);
         out++;
     }
     test:
     if (i < end && (u32)i < (u32)hArray__size(h.p)) goto body;
-    func_002ED5C0(&h, 2);
+    hArrayHandle__destroy(&h, 2);
     return n;
     }
 }

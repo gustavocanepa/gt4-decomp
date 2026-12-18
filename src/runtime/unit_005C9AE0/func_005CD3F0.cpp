@@ -11,8 +11,8 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_00192A00(void *arg0, int arg1);
-extern "C" void func_00192A58(void *arg0, void *arg1);
+extern "C" void mPhotoMapWindowHandle__destroy(void *arg0, int arg1);
+extern "C" void mPhotoMapWindow__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -25,7 +25,7 @@ extern "C" void func_005CD3F0(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
     Handle o;
     Handle *po = &o;
 
-    func_00192A58(po, arg1);
+    mPhotoMapWindow__initHandleFromCast(po, arg1);
     {
         void *r = (hget(po)->*pmf)();
         Handle *ph = &h;
@@ -42,5 +42,5 @@ extern "C" void func_005CD3F0(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
         }
         HInt__dtor(ph, 2);
     }
-    func_00192A00(po, 2);
+    mPhotoMapWindowHandle__destroy(po, 2);
 }

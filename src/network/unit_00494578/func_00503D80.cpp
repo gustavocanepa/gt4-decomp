@@ -7,16 +7,16 @@ extern "C" void func_00503FD0();
 extern "C" void func_00503F48();
 extern "C" int func_00522408(Request *, int);
 extern "C" int func_005293D0(void *, const Request *, void **);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_0057CB00(List *, Node *);
 extern "C" Node **func_0057CC10(List *);
 extern "C" void *func_005A48D8(void *, int, unsigned);
 struct Lock {
     Obj *self;
     char pad[12];
-    Lock(Obj *o) : self(o) { func_00576788(o); }
-    ~Lock() { func_005767C0(self); }
+    Lock(Obj *o) : self(o) { acquireLock(o); }
+    ~Lock() { releaseLock(self); }
 };
 extern "C" Node *func_00503D80(Obj *self, int arg1) {
     List *free = &self->free;

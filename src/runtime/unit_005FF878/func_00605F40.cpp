@@ -5,7 +5,7 @@ typedef unsigned int size_t;
 struct ostream;
 extern "C" ostream &func_00592BE0(ostream &os, const char *s);
 extern "C" ostream &func_00593218(ostream &os);
-extern "C" void func_005A3140(int status) __attribute__((noreturn));
+extern "C" void newlib__exit(int status) __attribute__((noreturn));
 extern "C" void *malloc(size_t n);
 
 struct ostream {
@@ -25,7 +25,7 @@ extern "C" void *func_00605F40(size_t n) {
         handler = D_00617A8C;
         if (0 == handler) {
             cerr << D_006AD4C0 << func_00593218;
-            func_005A3140(1);
+            newlib__exit(1);
         }
         (*handler)();
         result = malloc(n);

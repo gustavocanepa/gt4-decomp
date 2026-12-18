@@ -4,12 +4,12 @@ struct Vec4 {
     f32 v[4];
 };
 
-extern "C" void func_001298C8(void *arg0, void *arg1);
-extern "C" void func_00129870(void *arg0, s32 arg1);
+extern "C" void mRaceCourseMapFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mRaceCourseMapFaceHandle__destroy(void *arg0, s32 arg1);
 extern "C" struct Vec4 *func_002030E8(struct Vec4 *arg0, struct Vec4 *arg1);
-extern "C" void func_00203620(void *arg0, s32 arg1);
-extern "C" void func_00203678(void *arg0, s32 arg1);
-extern "C" void func_00204558(void *arg0, s32 arg1);
+extern "C" void mColorObjectHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mColorObject__initHandleFromCast(void *arg0, s32 arg1);
+extern "C" void mColorObject__allocateHandle_00204558(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -19,10 +19,10 @@ extern "C" void MRaceCourseMapFace__get_sector_color(s32 *arg0, void *arg1, s32 
     s32 newVal;
     s32 oldVal;
 
-    func_001298C8(buf0, arg1);
+    mRaceCourseMapFace__initHandleFromCast(buf0, arg1);
     if (arg2 == 0) {
         s32 *p = buf1;
-        func_00204558(p, buf0[0] + 0xB0);
+        mColorObject__allocateHandle_00204558(p, buf0[0] + 0xB0);
         if (arg0 != p) {
             newVal = *p;
             if (newVal != 0) {
@@ -34,13 +34,13 @@ extern "C" void MRaceCourseMapFace__get_sector_color(s32 *arg0, void *arg1, s32 
             }
             *arg0 = newVal;
         }
-        func_00203620(p, 2);
+        mColorObjectHandle__destroy(p, 2);
     } else if (arg2 == 1) {
         s32 *p = buf1;
-        func_00203678(p, arg3);
+        mColorObject__initHandleFromCast(p, arg3);
         func_002030E8((struct Vec4 *)((char *)buf0[0] + 0xB0),
                       (struct Vec4 *)((char *)p[0] + 0x10));
-        func_00203620(p, 2);
+        mColorObjectHandle__destroy(p, 2);
     }
-    func_00129870(buf0, 2);
+    mRaceCourseMapFaceHandle__destroy(buf0, 2);
 }

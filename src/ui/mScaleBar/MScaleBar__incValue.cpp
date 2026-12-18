@@ -7,19 +7,19 @@ static inline f32 vcall_60(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_002366D8(void *arg0, void *arg1);
-extern "C" f32 func_00238FA8(s32 arg0);
+extern "C" void mScaleBar__initHandleFromCast(void *arg0, void *arg1);
+extern "C" f32 ui__readFloatAt0xD8(s32 arg0);
 extern "C" s32 func_00239048(s32 arg0, f32 fparg0);
-extern "C" void func_00236680(void *arg0, int arg1);
+extern "C" void mScaleBarHandle__destroy(void *arg0, int arg1);
 
 extern "C" void MScaleBar__incValue(s32 arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
     f32 f;
-    func_002366D8(buf0, arg1);
-    f = func_00238FA8(buf0[0]);
+    mScaleBar__initHandleFromCast(buf0, arg1);
+    f = ui__readFloatAt0xD8(buf0[0]);
     if (arg2 > 0) {
         f = vcall_60((char *)(*(s32 *)(char *)arg3));
     }
     func_00239048(buf0[0], f);
-    func_00236680(buf0, 2);
+    mScaleBarHandle__destroy(buf0, 2);
 }

@@ -40,12 +40,12 @@ struct Self {
 extern char mCarModel__vtable[];
 extern char D_0068FBC0[];
 
-extern "C" void func_0021B340(void *arg0, int arg1);
-extern "C" void func_0021B5D0(void *arg0, int arg1);
+extern "C" void RefHandle__destroy_0021B340(void *arg0, int arg1);
+extern "C" void RefHandle__destroy_0021B5D0(void *arg0, int arg1);
 extern "C" void hObject__dtor(void *p, int flags);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" Name *MModelSet__tf(void);
-extern "C" Name *func_005CA378(void);
+extern "C" Name *typeInfo__mCarModel__MotionAlignSet(void);
 
 static inline void destroy_entries(Entry *&first, Entry *last) {
     Entry *p = first;
@@ -53,7 +53,7 @@ static inline void destroy_entries(Entry *&first, Entry *last) {
         do {
             Entry *cur = p;
             p++;
-            func_0021B340(cur, 2);
+            RefHandle__destroy_0021B340(cur, 2);
         } while (p != last);
     }
 }
@@ -64,14 +64,14 @@ static inline void destroy_refs(Ref *&first, Ref *last) {
         do {
             Ref *cur = p;
             p++;
-            func_0021B5D0(cur, 2);
+            RefHandle__destroy_0021B5D0(cur, 2);
         } while (p != last);
     }
 }
 
 extern "C" void mCarModel__dtor(Self *self, s32 flags) {
     self->vtbl = mCarModel__vtable;
-    func_0021B340(self->f88, 2);
+    RefHandle__destroy_0021B340(self->f88, 2);
     {
         EVec *v = &self->ev;
         Entry *b = v->begin;
@@ -82,7 +82,7 @@ extern "C" void mCarModel__dtor(Self *self, s32 flags) {
         {
             s32 n = ((char *)v->cap - (char *)b) >> 2;
             if (b != 0) {
-                func_00326798(b, n << 2, 4, func_005CA378()->name);
+                adhoc__deallocateAligned(b, n << 2, 4, typeInfo__mCarModel__MotionAlignSet()->name);
             }
         }
     }
@@ -96,12 +96,12 @@ extern "C" void mCarModel__dtor(Self *self, s32 flags) {
         {
             s32 n = ((char *)v->cap - (char *)b) >> 2;
             if (b != 0) {
-                func_00326798(b, n << 2, 4, MModelSet__tf()->name);
+                adhoc__deallocateAligned(b, n << 2, 4, MModelSet__tf()->name);
             }
         }
     }
     hObject__dtor(self, 0);
     if (flags & 1) {
-        func_00326798(self, 0x9C, 4, D_0068FBC0);
+        adhoc__deallocateAligned(self, 0x9C, 4, D_0068FBC0);
     }
 }

@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_004B1600();                            /* extern */
-s32 func_004B1A98(s32);                         /* extern */
+s32 network__storeAddress0x689358At0x0(s32);                         /* extern */
 s32 func_004B3790(void *);                      /* extern */
 
 extern char D_00689268[];
@@ -28,7 +28,7 @@ void func_004B1C10(void *arg0) {
     func_004B1600();
     ((struct func_004B1C10_arg0 *)arg0)->unkA4 = (s32)D_00689268;
     func_004B3790(temp_s2);
-    func_004B1A98(temp_s1);
+    network__storeAddress0x689358At0x0(temp_s1);
     ((struct func_004B1C10_arg0 *)arg0)->unkEC = 0;
     temp_s2->unkC = temp_s1;
 }

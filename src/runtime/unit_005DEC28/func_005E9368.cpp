@@ -20,9 +20,9 @@ struct Heap {
     const char *name;
 };
 
-extern "C" Heap *func_005C11A8(void) throw();
+extern "C" Heap *typeInfo__Char(void) throw();
 extern "C" char *func_005C2560(Rep *src) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 struct Str {
     char *p;
@@ -32,7 +32,7 @@ struct Str {
             Rep *q = rep();
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
             p = o.rep()->grab();
         }

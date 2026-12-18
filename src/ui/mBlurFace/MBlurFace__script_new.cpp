@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0027C5D0(void *buf);
+extern "C" void mBlurFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0027BBC8(void *handle, s32 flags);
+extern "C" void mBlurFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MBlurFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0027C5D0(temporaryHandle);
+    mBlurFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MBlurFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0027BBC8(temporaryHandle, 2);
+    mBlurFaceHandle__destroy(temporaryHandle, 2);
 }

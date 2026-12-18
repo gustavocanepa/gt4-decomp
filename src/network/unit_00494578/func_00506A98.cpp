@@ -10,7 +10,7 @@ extern char D_006C13E0[], D_006C1438[];
 extern "C" int func_0050A0E8(Item **, int);
 extern "C" int func_0050A268(Item **, int);
 extern "C" int func_0057F238(const char *, const char *) throw();
-extern "C" void func_005A2E98(const char *, int, const char *);
+extern "C" void newlib___assert(const char *, int, const char *);
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void *func_005A6AB0(void *, void *, int) throw();
 extern "C" void func_00506A98(int, int, int, Request *r) {
@@ -35,7 +35,7 @@ extern "C" void func_00506A98(int, int, int, Request *r) {
   for(unsigned i=0;i<D_0064A27C;i++) {
    if(func_0057F238((char *)&D_0064A274[i]->text,(char *)&r->text)==0) return;
   }
-  if(D_0064A27C>=256) func_005A2E98(D_006C13E0,0x297,D_006C1438);
+  if(D_0064A27C>=256) newlib___assert(D_006C13E0,0x297,D_006C1438);
   if(D_0064A27C<256) {
    if(func_0050A268(D_0064A274+D_0064A27C,r->size)!=-4) {
     func_005A6AB0(&D_0064A274[D_0064A27C]->text,&r->text,100);

@@ -17,24 +17,24 @@ extern char D_00645570[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_004F5D28(void *, s32);
-extern "C" char *func_004F5F28(void *);
+extern "C" char *network__readWordAt0x5A8Plus0x1D8_004F5F28(void *);
 extern "C" bool func_001F1368(void *);
 extern void mUpdateContext__Sync(int);
 extern "C" bool func_001F1368(void *);
 extern void mUpdateContext__Sync(int);
-extern "C" void func_002ED590(Handle *, int *);
-extern "C" Handle *func_002EFBF0(Handle *);
+extern "C" void hArrayHandle__initRetained(Handle *, int *);
+extern "C" Handle *hArray__allocateHandle_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002ED5A8(Handle *, Handle *);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
+extern "C" void hArrayHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__copyRetained(Handle *, Handle *);
 extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" void HInt__dtor(Handle *, int);
-extern "C" Handle *func_00314B20(Handle *, String *);
-extern "C" void func_00312318(Handle *, int);
+extern "C" Handle *hString__allocateHandle(Handle *, String *);
+extern "C" void hStringHandle__destroy(Handle *, int);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -61,7 +61,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,15 +70,15 @@ static inline void release(String *s) {
 
 static inline void *get(Handle *h) { return h->p; }
 static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
-    func_00314B20(v, s);
+    hString__allocateHandle(v, s);
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
-    func_00312318(v, 2);
+    RefHandle__destroy_00309378(tmp, 2);
+    hStringHandle__destroy(v, 2);
     release(s);
 }
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
+    RefHandle__destroy_00309378(tmp, 2);
     HInt__dtor(v, 2);
 }
 
@@ -101,10 +101,10 @@ extern "C" Handle *func_001F3418(Handle *ret, void *ctx, s32 id) {
     bool fail = !func_001F1368(ctx);
     if (fail) {
         zero = 0;
-        func_002ED590(ret, &zero);
+        hArrayHandle__initRetained(ret, &zero);
     } else {
-    char *e = func_004F5F28(D_00645570);
-    func_002EFBF0(&row);
+    char *e = network__readWordAt0x5A8Plus0x1D8_004F5F28(D_00645570);
+    hArray__allocateHandle_002EFBF0(&row);
     Handle *ptmp = &tmp;
     { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x20)); add_int(p, &v, ptmp); }
     { void *p = get(&row); adhoc__boxInt(&v2, *(s32 *)(e + 0x24)); add_int(p, &v2, ptmp); }
@@ -117,8 +117,8 @@ extern "C" Handle *func_001F3418(Handle *ret, void *ctx, s32 id) {
     { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x178)); add_int(p, &v, ptmp); }
     { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x17C)); add_int(p, &v, ptmp); }
     { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x180)); add_int(p, &v, ptmp); }
-    func_002ED5A8(ret, &row);
-    func_002ED5C0(&row, 2);
+    hArrayHandle__copyRetained(ret, &row);
+    hArrayHandle__destroy(&row, 2);
     }
     return ret;
 }

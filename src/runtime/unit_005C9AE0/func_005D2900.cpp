@@ -37,8 +37,8 @@ public:
     void destroy(T *p) { p->~T(); }
 };
 
-extern "C" u16 *func_005C7068(u16 *, unsigned int, const u16 &) throw();
-template <> inline u16 *fill_n(u16 *p, unsigned int n, const u16 &v) throw() { return func_005C7068(p, n, v); }
+extern "C" u16 *stl__vector__fill_n_005C7068(u16 *, unsigned int, const u16 &) throw();
+template <> inline u16 *fill_n(u16 *p, unsigned int n, const u16 &v) throw() { return stl__vector__fill_n_005C7068(p, n, v); }
 typedef vector<u16, PlainAlloc<u16> > Vec;
 struct Desc { u32 cap; u32 off; };
 extern "C" float func_00579548(void *);

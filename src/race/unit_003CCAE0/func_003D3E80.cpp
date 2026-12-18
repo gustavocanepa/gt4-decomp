@@ -21,10 +21,10 @@ extern "C" s32 func_003D3D98(void *,f32,f32) throw();
 extern "C" s32 func_003D3DA8(void *,f32,f32) throw();
 extern "C" s32 func_003D3DD0(void *,f32) throw();
 extern "C" s32 func_003D3E00(void *,f32) throw();
-extern "C" void func_003D3E70(void *,s32) throw();
+extern "C" void race__writeWordPairAt0x30And0x68(void *,s32) throw();
 extern "C" f32 func_003F3708(void *);
 extern "C" f32 func_003F3720(void *);
-extern "C" f32 func_003F3738(void *);
+extern "C" f32 race__readFloatAt0x8Via0x10_003F3738(void *);
 extern "C" void func_004573B8(s32,s32 *,void *);
 extern "C" f32 func_0057D118(f32,f32);
 
@@ -228,7 +228,7 @@ extern "C" void func_003D3E80(Obj *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 self
                 arg0->time = (f32) (arg0->time + fparg0);
                 if (func_003CCB60(arg4, 0x0.0p+0f, 0x1.8000000000000p-1f) <= arg0->time) {
                     arg0->time = 0x0.0p+0f;
-                    func_003D3E70(arg0, 1);
+                    race__writeWordPairAt0x30And0x68(arg0, 1);
                     var_f0_2 = func_003CCB60(arg4, 0x1.8000000000000p-1f, 0x1.0000000000000p+0f);
                     var_v0_2 = 0xB;
                     arg0->rate = var_f0_2;
@@ -276,7 +276,7 @@ extern "C" void func_003D3E80(Obj *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 self
             }
             break;
         case 15:
-            func_003D3E70(arg0, 0);
+            race__writeWordPairAt0x30And0x68(arg0, 0);
             arg0->state = 0x10U;
             func_003D3830(arg0, arg4, arg0->id, arg1);
             /* fallthrough */
@@ -330,7 +330,7 @@ extern "C" void func_003D3E80(Obj *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 self
                     float y = *oy;
                     temp_f0_6 = cy - (y + ty);
                     if (!(((temp_f20_7 * temp_f20_7) + (temp_f0_6 * temp_f0_6)) >= 0x1.9000000000000p+8f)) {
-                        rect.set(-func_003F3738(temp_v0_6) * 0x1.0p-1f, -func_003F3708(temp_v0_6), func_003F3738(temp_v0_6) * 0x1.0p-1f, func_003F3720(temp_v0_6));
+                        rect.set(-race__readFloatAt0x8Via0x10_003F3738(temp_v0_6) * 0x1.0p-1f, -func_003F3708(temp_v0_6), race__readFloatAt0x8Via0x10_003F3738(temp_v0_6) * 0x1.0p-1f, func_003F3720(temp_v0_6));
                         float *px = &rect.v[4], *py = &rect.v[5];
                         float x = *ox, y = *oy;
                         *px = M2C_FIELD(temp_s2_2,float *,0x78DC)*x + M2C_FIELD(temp_s2_2,float *,0x78E0)*y + M2C_FIELD(temp_s2_2,float *,0x78E4);

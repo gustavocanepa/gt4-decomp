@@ -59,7 +59,7 @@ typedef vector<char, PlainAlloc40<char> > Buf;
 struct Data { char pad[0xC80]; u32 count; };
 struct Obj { char pad[0x50]; Data *data; };
 extern "C" Result func_001CD410(Obj *, int, Buf *) throw();
-extern "C" void func_001D1438(Data *);
+extern "C" void media__clearWordAt0xC80(Data *);
 extern "C" void func_001D1440(Data *, Data *);
 
 extern "C" int func_001D1038(Obj *self, int arg1, int unused, int arg3) {
@@ -72,7 +72,7 @@ extern "C" int func_001D1038(Obj *self, int arg1, int unused, int arg3) {
     if (self->data) {
         func_001D1440(self->data, (Data *)v.begin());
         if (self->data->count > 400) {
-            func_001D1438(self->data);
+            media__clearWordAt0xC80(self->data);
             return 2;
         }
     }

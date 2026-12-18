@@ -22,12 +22,12 @@ static inline s32 vcall_1b0(char *o) {
     VEntry_1b0 *e = &((VObj_1b0 *)o)->vtbl[54];
     return e->fn(o + e->delta);
 }
-extern "C" void func_00255110(void *);
+extern "C" void mWidget__initHandleFromCast(void *);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002550B8(void *, s32);
+extern "C" void mWidgetHandle__destroy(void *, s32);
 
 extern "C" void MWidget__get_is_composite(s32 *arg0) {
     s32 buf0[4];
@@ -36,7 +36,7 @@ extern "C" void MWidget__get_is_composite(s32 *arg0) {
     s32 t1;
     s32 newVal;
     s32 oldVal;
-    func_00255110(buf0);
+    mWidget__initHandleFromCast(buf0);
     t1 = vcall_1b0((char *)buf0[0]);
     p_s2 = buf1;
     adhoc__boxInt(p_s2, t1 != 0);
@@ -52,5 +52,5 @@ extern "C" void MWidget__get_is_composite(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(p_s2, 0x2);
-    func_002550B8(buf0, 0x2);
+    mWidgetHandle__destroy(buf0, 0x2);
 }

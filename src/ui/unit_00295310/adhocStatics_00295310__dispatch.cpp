@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_00295310;
 extern BuiltinSymbol HSymbol__OP_INVERT_00295310;
 extern char D_00619688[];
 extern char D_0069B2C8[];
-extern "C" void func_00294EC0(void);
-extern "C" void func_00294EE8(void);
-extern "C" void func_00294F10(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mFocusLeaveEvent__createScriptClass(void);
+extern "C" void mFocusLeaveEvent__registerScriptClass(void);
+extern "C" void mFocusLeaveEvent__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_00295310__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_00295310__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00295310, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00295310, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00295310, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619688, D_0069B2C8, 0x20, func_00294EC0, func_00294EE8, func_00294F10);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619688, D_0069B2C8, 0x20, mFocusLeaveEvent__createScriptClass, mFocusLeaveEvent__registerScriptClass, mFocusLeaveEvent__clearScriptClass);
 }

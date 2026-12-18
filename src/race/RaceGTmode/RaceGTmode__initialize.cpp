@@ -23,7 +23,7 @@ extern "C" void func_0038BAB0(Obj *, void *);
 extern "C" void RaceDisplay__virtual_06(Z *, s32);
 extern "C" void RaceDisplay__setExternalStartLogo(Z *, s32);
 extern "C" void RaceSinglePlayer__initialize(Obj *, s32);
-extern "C" void func_003DF970(void *, void *);
+extern "C" void race__writeWordAt0x60(void *, void *);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(s32);
 extern "C" s32 func_00594470(s32, const char *, u32);
 extern "C" void RaceGTmode__initialize(Obj *self, s32 arg1) {
@@ -48,7 +48,7 @@ extern "C" void RaceGTmode__initialize(Obj *self, s32 arg1) {
         p->f34 = flag;
         func_0038B7C0(self, (char *)self + 0x22738);
         func_0038B8D8(self, (char *)self + 0x23BCC);
-        func_003DF970((char *)self + 0x23BCC, (char *)self + 0x22708);
+        race__writeWordAt0x60((char *)self + 0x23BCC, (char *)self + 0x22708);
         func_0038B990(self, self->e408);
         func_0038BAB0(self, (char *)self + 0x22770);
         self->e424->f14 = (char *)self + 0x22708;

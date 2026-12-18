@@ -77,13 +77,13 @@ extern char D_00618B78[];
 extern char D_00692A78[];
 extern char D_00618B90[];
 extern char D_00692B18[];
-extern "C" void func_001A4950(void);
-extern "C" void func_001A4978(void);
-extern "C" void func_001A49A0(void);
-extern "C" void func_001A5E10(void);
-extern "C" void func_001A5E38(void);
-extern "C" void func_001A5E60(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mRaceRecordUnit__createScriptClass(void);
+extern "C" void mRaceRecordUnit__registerScriptClass(void);
+extern "C" void mRaceRecordUnit__clearScriptClass(void);
+extern "C" void mRaceRecord__createScriptClass(void);
+extern "C" void mRaceRecord__registerScriptClass(void);
+extern "C" void mRaceRecord__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_001A6F60__dispatch(s32 initialize, s32 priority)
 {
@@ -159,6 +159,6 @@ extern "C" void adhocStatics_001A6F60__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_001A6F60, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_001A6F60, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_001A6F60, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618B78, D_00692A78, 0x14, func_001A4950, func_001A4978, func_001A49A0);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618B90, D_00692B18, 0x14, func_001A5E10, func_001A5E38, func_001A5E60);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618B78, D_00692A78, 0x14, mRaceRecordUnit__createScriptClass, mRaceRecordUnit__registerScriptClass, mRaceRecordUnit__clearScriptClass);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618B90, D_00692B18, 0x14, mRaceRecord__createScriptClass, mRaceRecord__registerScriptClass, mRaceRecord__clearScriptClass);
 }

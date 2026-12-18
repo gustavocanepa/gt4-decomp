@@ -17,7 +17,7 @@ struct func_0038F240_self {
 
 extern "C" float func_003983E0(void *, float, float);
 extern "C" void func_004523E8(float, float, float, float);
-extern "C" void func_00452408(float);
+extern "C" void engine__writeFloatAtGlobal0x8465C0(float);
 
 extern "C" void func_0038F240(func_0038F240_self *self)
 {
@@ -25,5 +25,5 @@ extern "C" void func_0038F240(func_0038F240_self *self)
     func_0038F240_sub *v = self->sub;
     float inv = 1.0f / v->f38;
     func_004523E8(v->a60 * inv, v->a64 * inv, v->a68 * inv, v->a6C);
-    func_00452408(t);
+    engine__writeFloatAtGlobal0x8465C0(t);
 }

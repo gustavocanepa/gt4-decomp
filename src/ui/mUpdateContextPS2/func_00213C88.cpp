@@ -15,9 +15,9 @@ struct HeapName {
     const char *name;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" int func_005C2A50(const void *self, const void *other, unsigned int pos, unsigned int n);
 extern char D_0069E910[];
 extern "C" char *func_005C2560(Rep *);
@@ -46,7 +46,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     bool operator<(const Str &o) const { return func_005C2A50(this, &o, 0, (unsigned int)-1) < 0; }
@@ -74,19 +74,19 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
 
-extern "C" void func_0048F2B0(void *self, int in_charge);
+extern "C" void engine__destroyAndDeleteIfOwned_0048F2B0(void *self, int in_charge);
 extern "C" void func_0048F448(void *self);
-extern "C" void func_0048F270(void *);
+extern "C" void engine__clearWordPairAt0x4And0x0_0048F270(void *);
 extern "C" void func_0048F280(void *, const void *);
 extern "C" void *func_0048F298(void *, const void *);
 
@@ -94,10 +94,10 @@ extern "C" void *func_0048F298(void *, const void *);
 struct Buffers {
     void *a;
     void *b;
-    Buffers() { func_0048F270(this); }
+    Buffers() { engine__clearWordPairAt0x4And0x0_0048F270(this); }
     Buffers(const Buffers &o) { func_0048F280(this, &o); }
     Buffers &operator=(const Buffers &o) { return *(Buffers *)func_0048F298(this, &o); }
-    ~Buffers() { func_0048F2B0(this, 2); }
+    ~Buffers() { engine__destroyAndDeleteIfOwned_0048F2B0(this, 2); }
     void release() { func_0048F448(this); }
 };
 
@@ -122,8 +122,8 @@ template <> inline Tree::iterator Tree::find(const Str &key) { return func_005D9
 
 extern "C" Tree::iterator func_005D9290(Tree *, const Str &);
 template <> inline Tree::iterator Tree::lower_bound(const Str &key) { return func_005D9290(this, key); }
-extern "C" Tree::iterator func_005D9310(Tree *, const Tree::iterator &, const Value &);
-template <> inline Tree::iterator Tree::insert_unique(Tree::iterator pos, const Value &v) { return func_005D9310(this, pos, v); }
+extern "C" Tree::iterator stl__Rb_tree__insert_unique_position_005D9310(Tree *, const Tree::iterator &, const Value &);
+template <> inline Tree::iterator Tree::insert_unique(Tree::iterator pos, const Value &v) { return stl__Rb_tree__insert_unique_position_005D9310(this, pos, v); }
 extern "C" void func_00213C88(mUpdateContextPS2 *self, const Str &name, const Buffers &value) {
     Map *m = &self->buffers;
     if (m->find(name) == m->end()) {

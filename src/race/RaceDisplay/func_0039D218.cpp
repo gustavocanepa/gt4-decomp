@@ -19,7 +19,7 @@ struct Holder {
 struct Src { char pad[0x10]; char *p10; char pad14[4]; Src *p18; };
 
 extern s32 D_006244E8;
-extern "C" void func_0036CED0(void *, void *, void *, void *, void *);
+extern "C" void race__forwardWordAt0x10_0036CED0(void *, void *, void *, void *, void *);
 extern "C" s32 func_003F1F78(void *);
 extern "C" s32 func_003F3790(void *);
 
@@ -44,7 +44,7 @@ extern "C" void func_0039D218(Holder *self, s32 idx) {
     s32 sp0, sp4, sp8, spC;
     Src **tbl = *(Src ***)(*(char **)(self->p4 + 0x60) + 8);
     Src *s2 = tbl[idx]->p18;
-    func_0036CED0(s2, &sp0, &sp4, &spC, &sp8);
+    race__forwardWordAt0x10_0036CED0(s2, &sp0, &sp4, &spC, &sp8);
     s32 nz = sp0 != 0;
     if (self->w) {
         vc_ff(self->w, 0x80, 0.0f, (f32)sp8);

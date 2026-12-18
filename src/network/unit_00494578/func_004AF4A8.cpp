@@ -1,6 +1,6 @@
 struct Obj;
-extern "C" void func_00576788(Obj *o);
-extern "C" void func_005767C0(Obj *o);
+extern "C" void acquireLock(Obj *o);
+extern "C" void releaseLock(Obj *o);
 extern "C" void func_00576968(Obj *o);
 extern "C" void func_004AED70(void *p, Obj *o);
 extern "C" void func_004AF568(Obj *o);
@@ -15,7 +15,7 @@ struct Obj {
 };
 
 extern "C" void func_004AF4A8(Obj *o) {
-    func_00576788(o);
+    acquireLock(o);
     bool b = o->state != 3;
     if (b) {
         o->state = 3;
@@ -24,7 +24,7 @@ extern "C" void func_004AF4A8(Obj *o) {
     if (o->m50)
         func_004AED70(o->m50, o);
     void *p = o->m60;
-    func_005767C0(o);
+    releaseLock(o);
     if (p)
         func_004AF568(o);
 }

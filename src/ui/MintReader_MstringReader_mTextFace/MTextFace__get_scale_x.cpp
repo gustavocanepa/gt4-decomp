@@ -8,8 +8,8 @@ static inline f32 vcall_60(char *o) {
 }
 
 extern "C" void * adhoc__boxFloat(void *, f32);
-extern "C" void * func_002434C8(void *, void *);
-extern "C" void func_00243470(void *, s32);
+extern "C" void * mTextFace__initHandleFromCast(void *, void *);
+extern "C" void mTextFaceHandle__destroy(void *, s32);
 extern "C" void HFloat__dtor(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -37,7 +37,7 @@ extern "C" void MTextFace__get_scale_x(s32 *arg0, void *arg1, s32 arg2, VObj_60 
     f32 t1;
     if (arg2 <= 0) {
         p_s1 = buf1;
-        func_002434C8(p_s1, arg1);
+        mTextFace__initHandleFromCast(p_s1, arg1);
         adhoc__boxFloat(buf0, ((TextFaceObj *)(*p_s1))->data.unk2C);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -51,14 +51,14 @@ extern "C" void MTextFace__get_scale_x(s32 *arg0, void *arg1, s32 arg2, VObj_60 
             *arg0 = newVal;
         }
         HFloat__dtor(buf0, 0x2);
-        func_00243470(p_s1, 0x2);
+        mTextFaceHandle__destroy(p_s1, 0x2);
     } else {
-        func_002434C8(buf0, arg1);
+        mTextFace__initHandleFromCast(buf0, arg1);
         v_s0 = (TextFaceObj *)buf0[0];
         s0 = &v_s0->data;
         t1 = vcall_60((char *)*arg3);
         s0->unk2C = t1;
         s0->unk34 = t1;
-        func_00243470(buf0, 0x2);
+        mTextFaceHandle__destroy(buf0, 0x2);
     }
 }

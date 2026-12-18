@@ -22,34 +22,34 @@ extern "C" void func_002C57D0(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" void func_002117A0(void *);
 extern "C" void func_00219030(void *,void *,int);
-extern "C" void func_00211408(void *,int);
-extern "C" void func_002292A0(void *,int);
-extern "C" void func_0024C808(void *,int);
+extern "C" void mManagerHandle__destroy(void *,int);
+extern "C" void mProjectHandle__destroy(void *,int);
+extern "C" void mTransitionHandle__destroy(void *,int);
 extern "C" void RefCounter__releaseWeak(void *);
 extern "C" void func_00574DA8(void *,int);
 extern "C" const char **func_005DB330();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" void hObject__dtor(void *,int);
 static inline void arrdestroy(IA *p) {p->~IA();}
-static inline void vd(IV *v, void **scratch) { int *start=(int *)v->a; int n=((int *)v->c-start);*scratch=start;if(start)func_00326798(start,n*4,4,*func_005DB330()); }
+static inline void vd(IV *v, void **scratch) { int *start=(int *)v->a; int n=((int *)v->c-start);*scratch=start;if(start)adhoc__deallocateAligned(start,n*4,4,*func_005DB330()); }
 inline Prefix::~Prefix() {
  Prefix *p=this; void *spare[4]; void *scratch[4];
- func_0024C808(&p->f6d8,2);
+ mTransitionHandle__destroy(&p->f6d8,2);
  if(p->f88)RefCounter__releaseWeak((void *)p->f88);
  if(p->f84)RefCounter__releaseWeak((void *)p->f84);
  if(p->f80)RefCounter__releaseWeak((void *)p->f80);
  if(p->f7c)RefCounter__releaseWeak((void *)p->f7c);
  if(p->f78)RefCounter__releaseWeak((void *)p->f78);
  func_00574DA8(p->f48,2);
- {IV *v=&p->v34;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)func_00326798(start,n*4,4,*func_005DB330());}
- {IV *v=&p->v24;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)func_00326798(start,n*4,4,*func_005DB330());}
- {IV *v=&p->v14;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)func_00326798(start,n*4,4,*func_005DB330());}
+ {IV *v=&p->v34;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)adhoc__deallocateAligned(start,n*4,4,*func_005DB330());}
+ {IV *v=&p->v24;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)adhoc__deallocateAligned(start,n*4,4,*func_005DB330());}
+ {IV *v=&p->v14;int *start=(int *)v->a;int n=(int *)v->c-start;scratch[0]=start;if(start)adhoc__deallocateAligned(start,n*4,4,*func_005DB330());}
  hObject__dtor(p,0);
 }
-inline void R::operator delete(void *p) {func_00326798(p,0x1d5c,4,D_006984C0);}
+inline void R::operator delete(void *p) {adhoc__deallocateAligned(p,0x1d5c,4,D_006984C0);}
 R::~R() {
  R *p=this; void *tmp[4];
  p->vt=mRenderContext__vtable;func_002C57D0(p->f1d58);RefCounter__release(p->f1d58);
  if(p->f1d08) {R *q=p->f1d08;E *e=(E *)((char *)q->vt+0x2d8);e->fn((char *)q+e->delta,p);}
- Handle *h=&p->f1d04;func_002117A0(tmp);func_00219030(tmp[0],h,1);func_00211408(tmp,2);
+ Handle *h=&p->f1d04;func_002117A0(tmp);func_00219030(tmp[0],h,1);mManagerHandle__destroy(tmp,2);
 }

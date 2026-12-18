@@ -24,18 +24,18 @@ extern char D_00698000[];
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void * func_005C2630(void *, s32, s32, const char *, s32);
-extern "C" void func_0021D7F8(void *, s32 *) throw();
-extern "C" void func_0021D828(void *, s32) throw();
+extern "C" void RefHandle__initRetained_0021D7F8(void *, s32 *) throw();
+extern "C" void RefHandle__destroy_0021D828(void *, s32) throw();
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(char *p) {
     Rep *q = (Rep *)(p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -44,7 +44,7 @@ extern "C" void func_0021FE08(Obj *self) {
     s32 zero;
     s32 *h = &self->h;
     zero = 0;
-    func_0021D7F8(buf, &zero);
+    RefHandle__initRetained_0021D7F8(buf, &zero);
     if (h != (s32 *)buf) {
         s32 newVal = ((s32 *)buf)[0];
         if (newVal != 0) {
@@ -56,7 +56,7 @@ extern "C" void func_0021FE08(Obj *self) {
         }
         *h = newVal;
     }
-    func_0021D828(buf, 2);
+    RefHandle__destroy_0021D828(buf, 2);
     char **dst = &self->str;
     char **p = buf;
     const char *s = D_00698000;

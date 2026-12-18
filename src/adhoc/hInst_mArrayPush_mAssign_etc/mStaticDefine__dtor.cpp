@@ -13,18 +13,18 @@ struct mStaticDefineLayout {
     void *target;
 };
 
-extern "C" void func_00323B60(void *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_00323B60(void *arg0, s32 arg1);
 extern "C" void mDefine__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *mStaticDefine__vtable;
 
 extern "C" void mStaticDefine__dtor(void *arg0, s32 deleteFlags) {
     mStaticDefineLayout *self = (mStaticDefineLayout *)arg0;
     self->vtable = &mStaticDefine__vtable;
-    func_00323B60(&self->target, 2);
+    RefHandle__destroy_00323B60(&self->target, 2);
     mDefine__dtor(arg0, 0);
     if (deleteFlags & 1) {
-        return func_00326798(arg0, 0x10, 4, "RefCounter");
+        return adhoc__deallocateAligned(arg0, 0x10, 4, "RefCounter");
     }
 }

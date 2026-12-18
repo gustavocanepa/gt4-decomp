@@ -1,7 +1,7 @@
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0035E3F0(s32);                             /* extern */
+s32 race__readWordAt0x71C(s32);                             /* extern */
 
 struct func_003B4FA0_arg0 {
     char pad0[0x18];
@@ -11,5 +11,5 @@ struct func_003B4FA0_arg0 {
 };
 
 void func_003B4FA0(struct func_003B4FA0_arg0 *arg0) {
-    arg0->unk11E4 = func_0035E3F0(arg0->unk18);
+    arg0->unk11E4 = race__readWordAt0x71C(arg0->unk18);
 }

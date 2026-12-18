@@ -14,13 +14,13 @@ struct Obj {
     Vec tgt;
     s32 flags;
 };
-extern "C" void mColorChipFace__virtual_69(Obj *, void *, int);
+extern "C" void mColorChipFace__noOp(Obj *, void *, int);
 extern "C" void func_002BD068(Obj *, Vec *) throw();
 extern "C" void func_002BD258(Obj *, Vec *) throw();
-extern "C" Vec *func_0021A850(MModel *);
+extern "C" Vec *ui__add0x3CToInput_0021A850(MModel *);
 
 extern "C" void mModelFace__virtual_69(Obj *self, void *p1, int flag) {
-    mColorChipFace__virtual_69(self, p1, 0);
+    mColorChipFace__noOp(self, p1, 0);
     if (flag != 0) {
         Wid *w = self->w;
         if (w != 0) {
@@ -30,7 +30,7 @@ extern "C" void mModelFace__virtual_69(Obj *self, void *p1, int flag) {
                     Vec *t = &self->tgt;
                     func_002BD068(self, t);
                     if (self->flags & 1) {
-                        Vec *m = func_0021A850(&self->model);
+                        Vec *m = ui__add0x3CToInput_0021A850(&self->model);
                         bool ok = true;
                         for (int i=0; i<3; ++i) {
                             Vec *target = &self->tgt;

@@ -12,19 +12,19 @@ struct H { Item *p; char pad[0xC]; };
 
 extern char D_00692A98[];
 
-extern "C" void func_001A5CC8(void *, int) throw();
-extern "C" void *func_001A5D20(void *, void *) throw();
+extern "C" void mRaceRecordHandle__destroy(void *, int) throw();
+extern "C" void *mRaceRecord__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" s32 func_00431328(s32, s32, s32, s32);
 extern "C" s32 func_00431C60(const char *);
 extern "C" char *func_005A6AB0(char *, const char *, s32) throw();
-extern "C" s32 func_005A2F88(const char *) throw();
+extern "C" s32 newlib__atoi(const char *) throw();
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -39,7 +39,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -69,12 +69,12 @@ extern "C" void MRaceRecord__isMissionClear(void **arg0, void *arg1, s32 n, Obj 
             char *p = buf + i;
             if (*p == ',') {
                 *p = 0;
-                first = func_005A2F88(buf);
-                second = func_005A2F88(p + 1);
+                first = newlib__atoi(buf);
+                second = newlib__atoi(p + 1);
                 break;
             }
         }
-        func_001A5D20(buf, arg1);
+        mRaceRecord__initHandleFromCast(buf, arg1);
         adhoc__boxInt(&s, (void *)(func_00431328(((H *)buf)->p->i10, style, first, second) != 0));
         if ((void *)arg0 != (void *)&s) {
             void *nv = s.p;
@@ -83,6 +83,6 @@ extern "C" void MRaceRecord__isMissionClear(void **arg0, void *arg1, s32 n, Obj 
             *arg0 = nv;
         }
         HInt__dtor(&s, 2);
-        func_001A5CC8(buf, 2);
+        mRaceRecordHandle__destroy(buf, 2);
     }
 }

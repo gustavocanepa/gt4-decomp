@@ -47,12 +47,12 @@ template<> inline Tree::iterator Tree::find(const unsigned &k) { return func_006
 extern "C" void func_004CA938(void*,void*) throw();
 extern "C" void func_004CB040(void*) throw();
 extern "C" void func_004CB490(void*) throw();
-extern "C" void func_00576788(void*);
-extern "C" void func_005767C0(void*);
+extern "C" void acquireLock(void*);
+extern "C" void releaseLock(void*);
 struct Guard {
  void *p;
- Guard(void *v):p(v) {func_00576788(p);}
- ~Guard() {func_005767C0(p);}
+ Guard(void *v):p(v) {acquireLock(p);}
+ ~Guard() {releaseLock(p);}
 };
 struct Owner { void *vtable; void *list; Map map; int unused; char mutex[48]; };
 static inline Map::iterator lookup(Map *m,unsigned key) { return m->find(key); }

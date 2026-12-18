@@ -4,10 +4,10 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00208428(s32);                             /* extern */
-s32 func_00265E50(s32, s32);                /* extern */
+s32 ui__setBit14At0x98(s32, s32);                /* extern */
 s32 func_002C8198(void *, s32);                 /* extern */
-s32 func_00309378(void *, s32);             /* extern */
-s32 func_0030BB18(void *);                      /* extern */
+s32 RefHandle__destroy_00309378(void *, s32);             /* extern */
+s32 RefHandle__initEmpty_0030BB18(void *);                      /* extern */
 s32 func_0057CD90(void *, s32, s32);        /* extern */
 
 void mOptionMenu__virtual_103(void *arg0, s32 arg1) {
@@ -16,10 +16,10 @@ void mOptionMenu__virtual_103(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0030BB18(sp);
+    RefHandle__initEmpty_0030BB18(sp);
     temp_v1 = ((struct mOptionMenu *)arg0)->unkC0;
     if (temp_v1 != 0) {
-        func_00265E50(temp_v1, 0);
+        ui__setBit14At0x98(temp_v1, 0);
     }
     temp_a0 = ((struct mOptionMenu *)arg0)->unkC4;
     if (temp_a0 != 0) {
@@ -30,5 +30,5 @@ void mOptionMenu__virtual_103(void *arg0, s32 arg1) {
         }
     }
     ((struct mOptionMenu *)arg0)->unkFC = 0;
-    func_00309378(sp, 2);
+    RefHandle__destroy_00309378(sp, 2);
 }

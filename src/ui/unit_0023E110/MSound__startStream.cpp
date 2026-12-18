@@ -9,10 +9,10 @@ struct VObj { char pad0[4]; VEntry *vtbl; };
 
 extern char D_00698E18[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_0023DDF0(void *, int) throw();
-extern "C" void func_0023DE48(void *, void *) throw();
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mSoundHandle__destroy(void *, int) throw();
+extern "C" void mSound__initHandleFromCast(void *, void *) throw();
 extern "C" void func_0023FA78(void *, const char *, const char *);
 
 static inline void vcall(void *ret, VObj *o) {
@@ -33,7 +33,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -42,7 +42,7 @@ extern "C" void MSound__startStream(void *arg0, void *arg1, s32 arg2, VObj **arg
         struct { s32 h[12]; } h;
         U a;
         U b;
-        func_0023DE48(&h, arg1);
+        mSound__initHandleFromCast(&h, arg1);
         void *obj = (void *)h.h[0];
         vcall(&a, arg3[0]);
         const char *s1 = c_str(&a.s);
@@ -51,6 +51,6 @@ extern "C" void MSound__startStream(void *arg0, void *arg1, s32 arg2, VObj **arg
         const char *s2 = c_str(&b.s);
         release(&b.s);
         func_0023FA78(obj, s1, s2);
-        func_0023DDF0(&h, 2);
+        mSoundHandle__destroy(&h, 2);
     }
 }

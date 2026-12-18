@@ -6,10 +6,10 @@ struct Vec3 {
     f32 &operator[](int i) { return v[i]; }
 };
 
-extern "C" Vec3 *func_0021A850(u8 *arg0);
+extern "C" Vec3 *ui__add0x3CToInput_0021A850(u8 *arg0);
 
 extern "C" void func_002BD068(u8 *self, Vec3 *delta) {
-    Vec3 *rot = func_0021A850(self + 0xA0);
+    Vec3 *rot = ui__add0x3CToInput_0021A850(self + 0xA0);
     if ((*delta)[0] != 0.0f) {
         (*rot)[0] += (*delta)[0];
         while ((*rot)[0] < 0.0f) (*rot)[0] += 360.0f;

@@ -8,12 +8,12 @@ extern "C" void *hObject__structor_0(Obj *);
 extern "C" Type *func_005DD7F0();
 extern "C" Type *func_005DD830();
 extern "C" Type *func_005DD870();
-extern "C" void *func_00326750(unsigned,int,const char *);
+extern "C" void *adhoc__allocateAligned(unsigned,int,const char *);
 extern "C" void *func_005A48D8(void *,int,unsigned);
 extern "C" void func_00574D78(void *);
 extern "C" void func_00203148(float *,float,float,float,float);
 static inline void init(List *p,const char *name) {
- p->head=(Node*)func_00326750(12,4,name);
+ p->head=(Node*)adhoc__allocateAligned(12,4,name);
  p->head->next=p->head; p->head->prev=p->head;
 }
 extern "C" void mUpdateContext__structor_0(Obj *self) {

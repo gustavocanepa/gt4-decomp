@@ -5,13 +5,13 @@ struct VT { char pad[0x38]; VE2 e38; VE e40; };
 struct Obj { char pad[0xA4]; VT *vt; };
 struct Node { Obj *obj; int pad; Node *next; };
 extern Node *D_006318B0;
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern char D_00631880[];
 extern "C" int func_004ACE58(int a0, int a1) {
     int r = 0;
     Node *n;
-    func_00576788(D_00631880);
+    acquireLock(D_00631880);
     n = D_006318B0;
     if (n != 0) {
         do {
@@ -25,6 +25,6 @@ extern "C" int func_004ACE58(int a0, int a1) {
             n = n->next;
         } while (n != 0);
     }
-    func_005767C0(D_00631880);
+    releaseLock(D_00631880);
     return r;
 }

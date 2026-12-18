@@ -10,13 +10,13 @@ int func_003D8B78() throw();
 void func_003D9158(void *) throw();
 void func_003D91C0(void *) throw();
 void func_003D92B0(void *) throw();
-void func_003DA0B8(void *, int) throw();
+void race__writeWordAt0x78(void *, int) throw();
 void func_003DA0E0(int, float) throw();
 void func_001074D0(char *, int, int, int, int);
-void func_00107AB8(int);
+void startup__writeWordAtGlobal0x6186E4(int);
 int RaceTooltipDisplay__render_main_2(void *);
 void func_003EC0B0(int, int, int, int);
-void func_0044E390(void *, float, float);
+void engine__writeFloatPairAt0x1CAnd0x18_0044E390(void *, float, float);
 void func_004A1638(int);
 void pglColorMask1ui(int);
 void func_004A3078(int);
@@ -41,7 +41,7 @@ extern "C" void func_003DA150(char *arg0) {
     s32 var_a2;
     u8 *var_s2;
 
-    if (func_003D8B78() == 0) return func_00107AB8(1);
+    if (func_003D8B78() == 0) return startup__writeWordAtGlobal0x6186E4(1);
     {
         if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x34) == 1) {
@@ -77,9 +77,9 @@ extern "C" void func_003DA150(char *arg0) {
                 RaceEntryCar__update(0);
                 func_004A7454();
                 var_f12 = scale(&D_006184D0);
-                func_0044E390(D_00623838, var_f12, 1.0f);
+                engine__writeFloatPairAt0x1CAnd0x18_0044E390(D_00623838, var_f12, 1.0f);
                 RaceTooltipDisplay__render_main_2(var_s2);
-                func_0044E390(D_00623838, 1.0f, 1.0f);
+                engine__writeFloatPairAt0x1CAnd0x18_0044E390(D_00623838, 1.0f, 1.0f);
             }
             temp_f12 = M2C_FIELD(arg0, f32 *, 0x80);
             if ((temp_f12 <= 0x0.0p+0f) && (M2C_FIELD(arg0, s32 *, 0x28) != M2C_FIELD(arg0, s32 *, 0x2C))) {
@@ -101,7 +101,7 @@ extern "C" void func_003DA150(char *arg0) {
                 M2C_FIELD(arg0, s32 *, 0x30) = 0;
             }
             if ((M2C_FIELD(arg0, f32 *, 0x80) == -0x1.0000000000000p+0f) && (M2C_FIELD(arg0, s32 *, 0x28) == 1)) {
-                func_003DA0B8(arg0, 4);
+                race__writeWordAt0x78(arg0, 4);
             }
             temp_f12_2 = absf(M2C_FIELD(arg0, f32 *, 0x80));
             if (temp_f12_2 < 0x1.0000000000000p+0f) {
@@ -116,7 +116,7 @@ extern "C" void func_003DA150(char *arg0) {
                         func_001074D0((char *)&D_006184D0, 1, 1, 0x280, 0x1C0);
                         func_004AB040(0x16);
                     }
-                    func_003DA0B8(arg0, 1);
+                    race__writeWordAt0x78(arg0, 1);
                     break;
                 case 1:                             /* switch 2 */
                     if (M2C_FIELD(D_00622F4C, s32 *, 0x3A360) == 0) {

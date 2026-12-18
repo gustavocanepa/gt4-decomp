@@ -29,20 +29,20 @@ struct VObj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, void *) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = ((Rep **)s)[0] - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -79,7 +79,7 @@ extern "C" void MNetwork__filePut(void **arg0, void *ctx, int n, VObj **args) {
     if (n > 0) {
         Str t;
         Parsed parsed;
-        func_001DC650(&h, ctx);
+        mNetwork__initHandleFromCast(&h, ctx);
         Str *pt = &t;
         vcall18(pt, args[0]);
         const char *name = c_str(pt);
@@ -98,7 +98,7 @@ extern "C" void MNetwork__filePut(void **arg0, void *ctx, int n, VObj **args) {
             func_004AE230(pp, name, 0);
             if (pp->error) {
                 set_result(arg0, pt, 0);
-                func_001DC5F8(&h, 2);
+                mNetworkHandle__destroy(&h, 2);
                 return;
             }
             own = 1;
@@ -109,22 +109,22 @@ extern "C" void MNetwork__filePut(void **arg0, void *ctx, int n, VObj **args) {
         if (!func_001F7720(h.p, name, len, mode)) {
             set_result(arg0, pt, 0);
             if (own) free((void *)data);
-            func_001DC5F8(&h, 2);
+            mNetworkHandle__destroy(&h, 2);
             return;
         }
         if (!func_001F77A0(h.p, data, len)) {
             set_result(arg0, pt, 0);
             if (own) free((void *)data);
-            func_001DC5F8(&h, 2);
+            mNetworkHandle__destroy(&h, 2);
             return;
         }
         if (own) free((void *)data);
         if (!func_001F7810(h.p)) {
             set_result(arg0, pt, 0);
-            func_001DC5F8(&h, 2);
+            mNetworkHandle__destroy(&h, 2);
             return;
         }
         set_result(arg0, pt, 1);
-        func_001DC5F8(&h, 2);
+        mNetworkHandle__destroy(&h, 2);
     }
 }

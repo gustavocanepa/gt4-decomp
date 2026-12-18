@@ -7,7 +7,7 @@ struct Date_0042E660 {
 };
 
 extern "C" void func_005A6AB0(char *dst, const char *src);
-extern "C" s32 func_005A5A30(char *buf, s32 size, const char *fmt, ...);
+extern "C" s32 newlib__snprintf(char *buf, s32 size, const char *fmt, ...);
 extern "C" char D_006A4FC0[];
 extern "C" char D_006A4FC8[];
 
@@ -15,5 +15,5 @@ extern "C" void func_0042E660(Date_0042E660 *date, char *buf, s32 size) {
     if (date == 0) {
         return func_005A6AB0(buf, D_006A4FC0);
     }
-    func_005A5A30(buf, size, D_006A4FC8, date->year, date->month, date->day);
+    newlib__snprintf(buf, size, D_006A4FC8, date->year, date->month, date->day);
 }

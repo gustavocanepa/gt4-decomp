@@ -22,8 +22,8 @@ extern "C" s32 func_0045B348(void *, void *);
 extern "C" s32 GT4Model__BinStreamReader__read8u(void *);
 extern "C" s32 func_0045B228(void *);
 extern "C" void func_003B6B08(void *, s32, s32);
-extern "C" void func_003B6B38(void *, s32);
-extern "C" void func_003B6B58(void *, s32);
+extern "C" void race__adjustArg0By0x35AC(void *, s32);
+extern "C" void race__adjustArg0By0x35BC(void *, s32);
 extern "C" s32 GT4Model__BinStreamReader__read8(void *);
 extern "C" void func_0045B740(void *, void *);
 
@@ -54,8 +54,8 @@ extern "C" void func_0033A8C0(s32 *arg0, struct func_0033A8C0_arg1 *arg1) {
         v_s2 = func_0045B228(arg0);
         func_003B6B08(arg1, 0x1, v_s0);
         func_003B6B08(arg1, 0, v_s0);
-        func_003B6B38(arg1, v_s1);
-        func_003B6B58(arg1, v_s2);
+        race__adjustArg0By0x35AC(arg1, v_s1);
+        race__adjustArg0By0x35BC(arg1, v_s2);
         if (v_s3 > 0) {
             arg1->unk345C = GT4Model__BinStreamReader__read8(arg0);
         }

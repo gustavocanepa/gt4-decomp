@@ -1,5 +1,5 @@
 /* If the member at +0xE4 is set: wraps (arg2 != 0) in a script value (adhoc__boxInt), builds a call record from the member, 2 and arg1 (func_0020D738),
- * passes it to func_002319A0 together with arg1 and then releases both temporaries. Purpose unknown; looks like firing a script event (inferred from the shape). */
+ * passes it to ui__forwardWordAt0x10_002319A0 together with arg1 and then releases both temporaries. Purpose unknown; looks like firing a script event (inferred from the shape). */
 #include "types.h"
 
 struct Rep {
@@ -20,8 +20,8 @@ struct S00659988 {
 
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void func_0020D738(void *, void *, s32, void *, s32);
-extern "C" void func_002319A0(void *, void *);
-extern "C" void func_0020D1B8(void *, s32);
+extern "C" void ui__forwardWordAt0x10_002319A0(void *, void *);
+extern "C" void mFunctionEventHandle__destroy(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 
 extern "C" void func_001943E0(s32 *self, void *target, s32 flag) {
@@ -34,8 +34,8 @@ extern "C" void func_001943E0(s32 *self, void *target, s32 flag) {
         adhoc__boxInt(boolValue, flag != 0);
         recordPtr = record;
         func_0020D738(recordPtr, member, 0x2, target, boolValue[0]);
-        func_002319A0(target, recordPtr);
-        func_0020D1B8(recordPtr, 0x2);
+        ui__forwardWordAt0x10_002319A0(target, recordPtr);
+        mFunctionEventHandle__destroy(recordPtr, 0x2);
         HInt__dtor(boolValue, 0x2);
     }
 }

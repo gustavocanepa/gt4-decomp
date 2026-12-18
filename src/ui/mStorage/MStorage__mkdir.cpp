@@ -11,13 +11,13 @@ struct Hold2 { s32 *p; char pad[12]; };
 
 extern char D_00698F10[];
 
-extern "C" void func_002403C8(void *, int) throw();
-extern "C" void func_00240420(void *, void *) throw();
+extern "C" void mStorageHandle__destroy(void *, int) throw();
+extern "C" void mStorage__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00312370(void *, void *);
-extern "C" Str *func_00314920(void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -35,14 +35,14 @@ extern "C" void MStorage__mkdir(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
         Hold sp0;
         Hold2 a;
         Hold2 b;
-        func_00240420(&sp0, arg1);
+        mStorage__initHandleFromCast(&sp0, arg1);
         Hold2 *pa = &a;
-        func_00312370(pa, arg3);
+        hString__initHandleFromCast(pa, arg3);
         Obj *o = sp0.p;
         VEntry *e = (VEntry *)(o->vtbl + 0x1D8);
         s16 d = e->delta;
         void *adj = (char *)o + d;
-        Str *str = func_00314920(pa->p);
+        Str *str = adhoc__add0x10ToInput_00314920(pa->p);
         const char *cs = c_str(str);
         int result = e->fn(adj, cs) != 0;
         Hold2 *pb = &b;
@@ -54,7 +54,7 @@ extern "C" void MStorage__mkdir(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             *arg0 = nv;
         }
         HInt__dtor(pb, 2);
-        func_00312318(pa, 2);
-        func_002403C8(&sp0, 2);
+        hStringHandle__destroy(pa, 2);
+        mStorageHandle__destroy(&sp0, 2);
     }
 }

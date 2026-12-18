@@ -1,7 +1,7 @@
 /* Script native for MUtility.GetMoneyString (inferred from the symbol name): returns the first int argument formatted as money text.
  * With argc > 0 it reads the int through vtable slot 0x58 of args[0], formats it into a 0x40-byte buffer with func_0042E7C8(value, buf, 0x40)
  * (buf0..buf3 are the four 16-byte pieces of that one buffer), copies the C string into a fresh std::string (empty-rep clone,
- * then replace(0, npos, text, string length)), wraps it in a string handle (func_00314B20) and stores that handle into ret with the
+ * then replace(0, npos, text, string length)), wraps it in a string handle (hString__allocateHandle) and stores that handle into ret with the
  * retain-new / release-old idiom. arg1 and arg2 are declared as a void pointer and an s32 because that is how the compiler saw argc and the args pointer. */
 #include "types.h"
 
@@ -32,18 +32,18 @@ extern "C" void func_0042E7C8(s32, void *, s32);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void func_005C2630(void *, s32, s32, void *, s32);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -77,7 +77,7 @@ extern "C" void MUtility__GetMoneyString(s32 *ret, void *argc, s32 args) {
         }
         func_005C2630(str, 0, -0x1, text, func_0057F260(text));
         resultPtr = resultHandle;
-        func_00314B20(resultPtr, str);
+        hString__allocateHandle(resultPtr, str);
         if (ret != resultPtr) {
             newVal = *resultPtr;
             if (newVal != 0) {
@@ -89,7 +89,7 @@ extern "C" void MUtility__GetMoneyString(s32 *ret, void *argc, s32 args) {
             }
             *ret = newVal;
         }
-        func_00312318(resultPtr, 0x2);
+        hStringHandle__destroy(resultPtr, 0x2);
         str_release(str);
     }
 }

@@ -6,7 +6,7 @@ struct Obj { char pad[0x170]; s32 f170; s32 f174; s32 f178; };
 
 extern "C" s32 D_00622F4C;
 extern "C" Elem *func_003EEC70(void *arg0, s32 arg1);
-extern "C" void func_003EF348(void *arg0, char *arg1);
+extern "C" void race__adjustArg0By0x130(void *arg0, char *arg1);
 extern "C" void func_003EF388(void *arg0);
 extern "C" void func_00444440(void *arg0, s64 arg1);
 extern "C" void func_00445880(void *arg0, s32 arg1);
@@ -18,7 +18,7 @@ extern "C" void func_00119AE8(void *arg0) {
     E *p = (E *)((char *)base + 0x38C28);
     ((Obj *)arg0)->f170 = a2[0x29];
     ((Obj *)arg0)->f174 = a2[0x2A];
-    func_003EF348(arg0, (char *)base + 0x38C00);
+    race__adjustArg0By0x130(arg0, (char *)base + 0x38C00);
     func_003EF388(arg0);
     do {
         Elem *s0 = func_003EEC70(arg0, i);

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 
 struct Obj {
     char pad0[0x1C8];
@@ -17,10 +17,10 @@ struct A {
 extern "C" void MNetwork__imClose(void *arg0, void *arg1)
 {
     A a;
-    func_001DC650(&a, arg1);
+    mNetwork__initHandleFromCast(&a, arg1);
     a.p->unk1CC = -1;
-    func_001DC5F8(&a, 2);
-    func_001DC650(&a, arg1);
+    mNetworkHandle__destroy(&a, 2);
+    mNetwork__initHandleFromCast(&a, arg1);
     a.p->unk1C8 = 0;
-    func_001DC5F8(&a, 2);
+    mNetworkHandle__destroy(&a, 2);
 }

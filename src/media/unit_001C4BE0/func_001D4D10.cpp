@@ -3,7 +3,7 @@
 extern "C" void func_001D4BC8(void *, u32, void *, int, int);
 extern "C" void func_001D4CA8(void *, u32, void *, u32, float);
 extern "C" u32 func_00572C90(void *, u32);
-extern "C" void func_005792E8(void *, u32);
+extern "C" void libstream__writeWordAt0x0(void *, u32);
 extern "C" u32 func_00579358();
 extern "C" int func_00579420(void *, u32);
 extern "C" void func_005D2680(void *, u32, void *, void *);
@@ -21,7 +21,7 @@ extern "C" void func_001D4D10(H *block, int payloadSize, u32 key, int extraPass,
     u32 nonce = func_00579358();
     block->k0 = nonce;
     func_00579420(keyState, block->k4 + nonce);
-    func_005792E8(keyState2, block->k4 ^ block->k0);
+    libstream__writeWordAt0x0(keyState2, block->k4 ^ block->k0);
     func_005D2680(payload, processedSize, keyState, keyState2);
     func_001D4CA8(((char *)block + 4), mixedSize, ((char *)block + 4), 4, mixParamA);
     if (extraPass != 0) {

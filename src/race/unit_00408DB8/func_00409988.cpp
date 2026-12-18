@@ -1,7 +1,7 @@
-/* The element class has no known name: named after its constructor (func_00409940) so that
+/* The element class has no known name: named after its constructor (race__forwardToConcourseLighting_Unit_clear) so that
    __13func_00409940 resolves. */
-struct func_00409940 {
-    func_00409940();
+struct race__forwardToConcourseLighting_Unit_clear {
+    race__forwardToConcourseLighting_Unit_clear();
     char pad[0x50];
 };
 
@@ -10,7 +10,7 @@ struct func_00409988 {
     float a;
     float b;
     int c;
-    func_00409940 e[4];
+    race__forwardToConcourseLighting_Unit_clear e[4];
     func_00409988();
 };
 

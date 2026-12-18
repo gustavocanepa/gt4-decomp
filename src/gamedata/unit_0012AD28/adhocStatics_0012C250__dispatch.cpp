@@ -1,7 +1,7 @@
 /*
  * Static initialisation and destruction of a translation unit (gcc's
  * __static_initialization_and_destruction_0, inferred): the 72 ids of the shared header (0..0x47),
- * one global with a constructor and destructor, and the unit's registration with func_00325010.
+ * one global with a constructor and destructor, and the unit's registration with adhoc__initClassRegistration.
  *
  * The unit has one more destruction statement whose code does not survive optimisation; it
  * still decides the delay slot of the object-0x40 test (which 0xFFFF register cse keeps), so it
@@ -86,11 +86,11 @@ extern BuiltinSymbol HSymbol__OP_INVERT_0012C250;
 extern char D_00821D18[];
 extern char D_00618830[];
 extern char D_0068E788[];
-extern "C" void func_0012B5E0(void);
-extern "C" void func_0012B608(void);
-extern "C" void func_0012B630(void);
-extern "C" void func_00576090(void *);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mSceneViewFace__createScriptClass(void);
+extern "C" void mSceneViewFace__registerScriptClass(void);
+extern "C" void mSceneViewFace__clearScriptClass(void);
+extern "C" void libstream__forwardToClearWordPairAt0x4And0x0(void *);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 extern "C" void func_005760A8(void *, s32);
 
 extern "C" s32 released(void *self, s32 flags) __attribute__((const));
@@ -168,8 +168,8 @@ extern "C" void adhocStatics_0012C250__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_0012C250, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_0012C250, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_0012C250, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00576090(D_00821D18);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618830, D_0068E788, 0xc0, func_0012B5E0, func_0012B608, func_0012B630);
+    if (priority == 0xFFFF && initialize == 1) libstream__forwardToClearWordPairAt0x4And0x0(D_00821D18);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618830, D_0068E788, 0xc0, mSceneViewFace__createScriptClass, mSceneViewFace__registerScriptClass, mSceneViewFace__clearScriptClass);
     if (priority == 0xFFFF && initialize == 0) func_005760A8(D_00821D18, 0x2);
     if (priority == 0xFFFF && initialize == 0) released((void *)&D_00618830, 2);
 }

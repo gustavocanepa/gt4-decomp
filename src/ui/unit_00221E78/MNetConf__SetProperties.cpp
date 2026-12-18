@@ -5,15 +5,15 @@ struct RefCounter;
 struct VEntry_330 { s16 delta; s16 index; void *(*fn)(void *, void *, void *); };
 struct VObj_330 { char pad0[4]; VEntry_330 *vtbl; };
 
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 extern "C" void adhoc__boxInt(void *arg0, void *arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_00221AD0(void *arg0, int arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
+extern "C" void mNetConfHandle__destroy(void *arg0, int arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
 
 extern "C" void MNetConf__SetProperties(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 buf0[4];
@@ -30,17 +30,17 @@ extern "C" void MNetConf__SetProperties(s32 *arg0, void *arg1, s32 arg2, void *a
     s32 newVal;
     s32 oldVal;
 
-    func_00312370(buf0, arg3);
+    hString__initHandleFromCast(buf0, arg3);
     p_s5 = buf1;
-    func_00312370(p_s5, (char *)arg3 + 4);
+    hString__initHandleFromCast(p_s5, (char *)arg3 + 4);
     p_s4 = buf3;
-    func_00221B28(p_s4, arg1);
+    mNetConf__initHandleFromCast(p_s4, arg1);
     obj = (char *)*p_s4;
     e = &((VObj_330 *)obj)->vtbl[102];
     obj = obj + e->delta;
-    r0 = func_00314920((u8 *)buf0[0]);
+    r0 = adhoc__add0x10ToInput_00314920((u8 *)buf0[0]);
     {
-        u8 *r1 = func_00314920((u8 *)p_s5[0]);
+        u8 *r1 = adhoc__add0x10ToInput_00314920((u8 *)p_s5[0]);
         t1 = e->fn(obj, r0, r1);
     }
     p_s1 = buf2;
@@ -57,7 +57,7 @@ extern "C" void MNetConf__SetProperties(s32 *arg0, void *arg1, s32 arg2, void *a
         *arg0 = newVal;
     }
     HInt__dtor(p_s1, 0x2);
-    func_00221AD0(p_s4, 0x2);
-    func_00312318(p_s5, 0x2);
-    func_00312318(buf0, 0x2);
+    mNetConfHandle__destroy(p_s4, 0x2);
+    hStringHandle__destroy(p_s5, 0x2);
+    hStringHandle__destroy(buf0, 0x2);
 }

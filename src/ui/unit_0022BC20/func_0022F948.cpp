@@ -6,11 +6,11 @@ struct Obj {
     char lock[4];
 };
 
-extern "C" void func_00576788(void *lock);
-extern "C" void func_005767C0(void *lock);
+extern "C" void acquireLock(void *lock);
+extern "C" void releaseLock(void *lock);
 
 extern "C" void func_0022F948(Obj *self) {
-    func_00576788(self->lock);
+    acquireLock(self->lock);
     self->flag = 1;
-    func_005767C0(self->lock);
+    releaseLock(self->lock);
 }

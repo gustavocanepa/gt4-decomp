@@ -7,8 +7,8 @@ struct Obj {
 
 extern char D_00846328[];
 
-extern "C" void func_0057B1A8(void *arg0, u8 arg1);
+extern "C" void lookupPairValueOrZero(void *arg0, u8 arg1);
 
 extern "C" void func_00436810(struct Obj *arg0) {
-    func_0057B1A8(D_00846328, arg0->unk10);
+    lookupPairValueOrZero(D_00846328, arg0->unk10);
 }

@@ -46,7 +46,7 @@ extern "C" void func_004768C0(Val *) throw();
 extern "C" void func_00476768(Val *, Val *) throw();
 extern "C" void *func_00476790(void *, void *) throw();
 extern "C" void func_004767E8(Val *) throw();
-extern "C" s32 func_00477298(Val *);
+extern "C" s32 engine__readWordAt0x4_00477298(Val *);
 extern "C" s32 func_0047A858(s32);
 extern "C" void func_00480F78(void *);
 extern "C" void func_00480FA0(void *, s32);
@@ -94,13 +94,13 @@ extern "C" void func_00476D40(Val *result, Val *source, s32 extra2, u32 count, s
     func_00476768(valueSlot, source);
     func_004767E8(valueSlot);
     if ((source->type ^ 13) == 0) {
-        mapNode->unk10 = func_0047A858(func_00477298(valueSlot));
+        mapNode->unk10 = func_0047A858(engine__readWordAt0x4_00477298(valueSlot));
     }
     result->v = mapObject;
     switch (source->type) {
     case 13: {
         s32 *pt = tmp;
-        s32 value = func_00477298(source);
+        s32 value = engine__readWordAt0x4_00477298(source);
         func_0047A5D8(pt, value, extra2, result, count, extra4, owner);
         func_004768C0((Val *)pt);
         break;

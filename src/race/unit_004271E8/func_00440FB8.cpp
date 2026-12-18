@@ -8,21 +8,21 @@ extern "C" void func_00343578(void*,float);
 extern "C" void func_00343698(void*,float);
 extern "C" void func_003438A0(void*,float);
 extern "C" void func_00343978(void*,float);
-extern "C" void *func_00441248(void*);
+extern "C" void *race__passWordAt0x490AsSecondArg_00441248(void*);
 extern "C" int func_00441298(void*,int);
-extern "C" long func_004454C0(void*);
+extern "C" long race__readDoublewordAt0x0(void*);
 extern "C" int func_00445808(void*);
 extern "C" int func_00448820(long,Spec*);
-extern "C" void func_005792E8(int*,int);
+extern "C" void libstream__writeWordAt0x0(int*,int);
 extern "C" float mBlockTransition__getBlock(int*,float,float);
 extern "C" void func_00440FB8(char *self,int seed,int variation,int amount) {
  int rng[4]; Spec spec;
  char *sub=self+0x4a0;
- func_005792E8(rng,seed);
- if(variation<0) variation=(int)mBlockTransition__getBlock(rng,0.0f,(float)func_00445808(func_00441248(self)));
+ libstream__writeWordAt0x0(rng,seed);
+ if(variation<0) variation=(int)mBlockTransition__getBlock(rng,0.0f,(float)func_00445808(race__passWordAt0x490AsSecondArg_00441248(self)));
  func_00441298(self,variation);
  if(amount<0) {
-  func_00448820(func_004454C0(func_00441248(self)),&spec);
+  func_00448820(race__readDoublewordAt0x0(race__passWordAt0x490AsSecondArg_00441248(self)),&spec);
   int year=spec.year-1990;
   if(year<0) year=0;
   year=year>=15 ? 14 : year;

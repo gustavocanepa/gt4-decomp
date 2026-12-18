@@ -11,8 +11,8 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_00278F38(void *arg0, int arg1);
-extern "C" void func_00278F90(void *arg0, void *arg1);
+extern "C" void mBlinkActorHandle__destroy(void *arg0, int arg1);
+extern "C" void mBlinkActor__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float arg1);
 extern "C" void RefCounter__retain(void *p);
@@ -25,7 +25,7 @@ extern "C" void func_005E3D70(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
     Handle o;
     Handle *po = &o;
 
-    func_00278F90(po, arg1);
+    mBlinkActor__initHandleFromCast(po, arg1);
     {
         float r = (hget(po)->*pmf)();
         Handle *ph = &h;
@@ -42,5 +42,5 @@ extern "C" void func_005E3D70(void **arg0, void *arg1, s32 arg2, s32 arg3, PM pm
         }
         HFloat__dtor(ph, 2);
     }
-    func_00278F38(po, 2);
+    mBlinkActorHandle__destroy(po, 2);
 }

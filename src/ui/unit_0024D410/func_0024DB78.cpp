@@ -45,9 +45,9 @@ extern char D_006995B8[];
 
 extern "C" s32 func_0020EEA0(Reader *r, Str *s);
 extern "C" void func_0020FC58(Reader *r, int depth);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" s32 func_005A2F88(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" s32 newlib__atoi(const char *s);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 
 static inline const char *c_str(Str *s) {
@@ -63,7 +63,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -91,7 +91,7 @@ extern "C" s32 func_0024DB78(Obj *arg0, Reader *arg1) {
         e->fn((char *)arg0 + e->delta, arg1, &s);
     } else if (r == 0x5B) {
         func_0020EEA0(arg1, &s);
-        cnt = func_005A2F88(c_str(&s));
+        cnt = newlib__atoi(c_str(&s));
         func_0020EEA0(arg1, &s);
         func_0020EEA0(arg1, &s);
         if (cnt > 0) {

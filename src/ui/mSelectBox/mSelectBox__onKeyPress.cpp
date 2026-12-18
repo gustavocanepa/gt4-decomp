@@ -41,36 +41,36 @@ struct Event { char pad[0x20]; int key; };
 extern "C" int func_002DB188(Obj *, int);
 extern "C" int func_002DB240(Obj *, int);
 extern "C" int mWidget__onKeyPress(Obj *, int, Event *);
-extern "C" int func_00265D00(Obj *);
+extern "C" int ui__testBit12At0x98(Obj *);
 extern "C" void func_002DAB50(Obj *, int) throw();
 
-extern "C" void *func_002FA120(void *arg0);
-extern "C" void func_002F9B38(void *arg0, int arg1);
+extern "C" void *RefHandle__initEmpty_002FA120(void *arg0);
+extern "C" void hFunctionObjectHandle__destroy(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *h, int flags);
 extern "C" void adhoc__boxInt(void *h, s32 v);
 extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
-extern "C" void func_00309348(void *h, s32 *val);
-extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_0030BB18(void *h);
+extern "C" void RefHandle__initRetained_00309348(void *h, s32 *val);
+extern "C" void RefHandle__destroy_00309378(void *h, int flags);
+extern "C" void RefHandle__initEmpty_0030BB18(void *h);
 extern "C" s32 HSymID__GetID(Str *s);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 extern "C" s32 func_0057F260(const char *s) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 struct MethodHandle {
     s32 p;
     s32 pad[3];
-    MethodHandle() { func_002FA120(this); }
-    ~MethodHandle() { func_002F9B38(this, 2); }
+    MethodHandle() { RefHandle__initEmpty_002FA120(this); }
+    ~MethodHandle() { hFunctionObjectHandle__destroy(this, 2); }
 };
 
 static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
@@ -83,7 +83,7 @@ static inline void vcall20(VObj *o, s32 *ret, s32 n, void *args) {
         Value *q = args + 2;                    \
         while (args != q) {                     \
             --q;                                \
-            func_00309378(q, 2);                \
+            RefHandle__destroy_00309378(q, 2);                \
         }                                       \
     }
 
@@ -100,7 +100,7 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
         else if (key == 0xFF54 || key == 0xFF99) changed = func_002DB188(self, 1);
         else unknown = 1;
     }
-    if (func_00265D00(self)) {
+    if (ui__testBit12At0x98(self)) {
         if (changed) func_002DAB50(self, arg1);
         else if (!unknown) {
 
@@ -130,12 +130,12 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }
     if (h.p != 0) {
-        func_0030BB18(pv);
+        RefHandle__initEmpty_0030BB18(pv);
         {
             Value args[2];
             s32 tmp[4];
@@ -146,7 +146,7 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
             p0 = tmp;
             dst = args;
             v1 = arg1;
-            func_00309348(p0, &v1);
+            RefHandle__initRetained_00309348(p0, &v1);
             if (dst != (Value *)p0) {
                 newVal = *p0;
                 if (newVal != 0) {
@@ -158,7 +158,7 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
                 }
                 dst->p = newVal;
             }
-            func_00309378(p0, 2);
+            RefHandle__destroy_00309378(p0, 2);
 
             dst = &args[1];
             adhoc__boxInt(p0, self->bc);
@@ -177,7 +177,7 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
 
             vcall20((VObj *)h.p, pv, 2, args);
             DESTROY_ARGS();
-            func_00309378(pv, 2);
+            RefHandle__destroy_00309378(pv, 2);
         }
     }
 

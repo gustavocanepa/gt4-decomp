@@ -19,7 +19,7 @@ struct Self {
     void *org;
 };
 
-extern "C" void func_00372080(void *, s32);
+extern "C" void race__writeWordAt0x9BC(void *, s32);
 extern "C" s32 func_00373DA0(void *, s32);
 extern "C" void RaceDisplay__commonPreUpdate(void *);
 extern "C" void func_0039DA80(void *);
@@ -60,7 +60,7 @@ extern "C" void RaceSplitBattleBase__update_display(Self *self, float f) {
     Obj *o = (Obj *)tc0(self, 0x4C8);
     do {
         Disp *d = (Disp *)tc1(self, 0xD0, 0);
-        func_00372080(d, i);
+        race__writeWordAt0x9BC(d, i);
         o->f4 = i;
         c1v(o, 0x50, i);
         c1v(o, 0x58, *(s16 *)((char *)d + d->cnt * 0x19C + 0x1C));

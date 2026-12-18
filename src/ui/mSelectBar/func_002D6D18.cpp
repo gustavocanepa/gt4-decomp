@@ -41,33 +41,33 @@ struct Obj {
 extern Rep D_00659FA8;
 extern char D_0069CCB8[];
 
-extern "C" void *func_002FA120(void *arg0);
-extern "C" void func_002F9B38(void *arg0, int arg1);
+extern "C" void *RefHandle__initEmpty_002FA120(void *arg0);
+extern "C" void hFunctionObjectHandle__destroy(void *arg0, int arg1);
 extern "C" void HInt__dtor(void *h, int flags);
 extern "C" void adhoc__boxInt(void *h, s32 v);
 extern "C" void func_003069F8(Obj *obj, void *h, s32 *val);
-extern "C" void func_00309348(void *h, s32 *val);
-extern "C" void func_00309378(void *h, int flags);
-extern "C" void func_0030BB18(void *h);
+extern "C" void RefHandle__initRetained_00309348(void *h, s32 *val);
+extern "C" void RefHandle__destroy_00309378(void *h, int flags);
+extern "C" void RefHandle__initEmpty_0030BB18(void *h);
 extern "C" s32 HSymID__GetID(Str *s);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
 struct Value {
     s32 p;
-    Value() { func_0030BB18(this); }
+    Value() { RefHandle__initEmpty_0030BB18(this); }
 };
 
 struct MethodHandle {
     s32 p;
     s32 pad[3];
-    MethodHandle() { func_002FA120(this); }
-    ~MethodHandle() { func_002F9B38(this, 2); }
+    MethodHandle() { RefHandle__initEmpty_002FA120(this); }
+    ~MethodHandle() { hFunctionObjectHandle__destroy(this, 2); }
 };
 
 static inline void vcall20(VObj *o, s32 *result, s32 n, void *args) {
@@ -80,7 +80,7 @@ static inline void vcall20(VObj *o, s32 *result, s32 n, void *args) {
         Value *argEnd = args + 2;               \
         while (args != argEnd) {                \
             --argEnd;                           \
-            func_00309378(argEnd, 2);           \
+            RefHandle__destroy_00309378(argEnd, 2);           \
         }                                       \
     }
 
@@ -111,12 +111,12 @@ extern "C" void func_002D6D18(Obj *self, s32 argValue) {
             Rep *rep = (Rep *)(namePtr->p - 0x10);
             if (--rep->ref == 0) {
                 s32 blockSize = rep->blockSize + 0x10;
-                func_00326798(rep, blockSize, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(rep, blockSize, 4, typeInfo__Char()->name);
             }
         }
     }
     if (method.p != 0) {
-        func_0030BB18(resultPtr);
+        RefHandle__initEmpty_0030BB18(resultPtr);
         {
             Value args[2];
             s32 scratch[4];
@@ -127,7 +127,7 @@ extern "C" void func_002D6D18(Obj *self, s32 argValue) {
             tmpValue = scratch;
             argSlot = args;
             boxedArg = argValue;
-            func_00309348(tmpValue, &boxedArg);
+            RefHandle__initRetained_00309348(tmpValue, &boxedArg);
             if (argSlot != (Value *)tmpValue) {
                 newVal = *tmpValue;
                 if (newVal != 0) {
@@ -139,7 +139,7 @@ extern "C" void func_002D6D18(Obj *self, s32 argValue) {
                 }
                 argSlot->p = newVal;
             }
-            func_00309378(tmpValue, 2);
+            RefHandle__destroy_00309378(tmpValue, 2);
 
             argSlot = &args[1];
             adhoc__boxInt(tmpValue, self->bc);
@@ -158,7 +158,7 @@ extern "C" void func_002D6D18(Obj *self, s32 argValue) {
 
             vcall20((VObj *)method.p, resultPtr, 2, args);
             DESTROY_ARGS();
-            func_00309378(resultPtr, 2);
+            RefHandle__destroy_00309378(resultPtr, 2);
         }
     }
 }

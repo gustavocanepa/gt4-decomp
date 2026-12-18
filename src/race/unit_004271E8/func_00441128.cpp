@@ -13,10 +13,10 @@ typedef Dest S;
 
 extern char D_006A6988[];
 
-extern "C" s32 func_00441280(Obj *arg0);
+extern "C" s32 race__passWordAt0x490AsSecondArg_00441280(Obj *arg0);
 extern "C" s32 func_00445350(Obj *arg0);
 extern "C" int func_004487D8(void *arg0, Dest *dest);
-extern "C" s32 func_00448868(S *arg0);
+extern "C" s32 race__readWordAt0x8_00448868(S *arg0);
 
 extern "C" s32 func_00441128(Obj *arg0) {
     char *a0 = D_006A6988 + 4;
@@ -42,9 +42,9 @@ extern "C" s32 func_00441128(Obj *arg0) {
         i++;
     }
 
-    r = func_00441280(arg0);
+    r = race__passWordAt0x490AsSecondArg_00441280(arg0);
     r = func_00445350((Obj *)r);
     func_004487D8((void *)r, &d);
-    v = func_00448868(&d);
+    v = race__readWordAt0x8_00448868(&d);
     return (s32)((f32)v * f20);
 }

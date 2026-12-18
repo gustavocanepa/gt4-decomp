@@ -34,22 +34,22 @@ struct Obj {
 
 extern char D_0068FFA0[];
 
-extern "C" void func_0015AA68(void *arg0, int arg1) throw();
+extern "C" void mCourseRecordUnitHandle__destroy(void *arg0, int arg1) throw();
 extern "C" void func_0015AD00(void *arg0, void *arg1) throw();
-extern "C" void func_0015C6B8(void *arg0, int arg1) throw();
-extern "C" void func_0015C710(void *arg0, void *arg1) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
+extern "C" void mCourseRecordHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void mCourseRecord__initHandleFromCast(void *arg0, void *arg1) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name) throw();
 extern "C" void RefCounter__retain(void *p) throw();
 extern "C" void RefCounter__release(void *p) throw();
 extern "C" s32 func_00433C78(Obj *arg0, s32 arg1) throw();
 extern "C" s32 func_00433C98(const char *name) throw();
-extern "C" struct S00659988 *func_005C11A8(void) throw();
+extern "C" struct S00659988 *typeInfo__Char(void) throw();
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -67,7 +67,7 @@ extern "C" void MCourseRecord__getMTUnit(void **arg0, void *arg1, s32 arg2, void
         Str *ps;
         int res;
 
-        func_0015C710(&h, arg1);
+        mCourseRecord__initHandleFromCast(&h, arg1);
         {
             Obj *o = *(Obj **)arg3;
             Obj *x;
@@ -79,7 +79,7 @@ extern "C" void MCourseRecord__getMTUnit(void **arg0, void *arg1, s32 arg2, void
             res = func_00433C78(x, func_00433C98(c_str(ps)));
         }
         str_release(ps);
-        func_0015C6B8(&h, 2);
+        mCourseRecordHandle__destroy(&h, 2);
         if (res != 0) {
             func_0015AD00(&h, (void *)res);
             if ((void *)arg0 != (void *)&h) {
@@ -92,7 +92,7 @@ extern "C" void MCourseRecord__getMTUnit(void **arg0, void *arg1, s32 arg2, void
                 }
                 *arg0 = p;
             }
-            func_0015AA68(&h, 2);
+            mCourseRecordUnitHandle__destroy(&h, 2);
         }
     }
 }

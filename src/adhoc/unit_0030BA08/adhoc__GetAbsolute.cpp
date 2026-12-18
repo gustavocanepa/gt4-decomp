@@ -29,18 +29,18 @@ static inline void vcall_18_ret(void *ret, char *o) {
     e->fn(ret, o + e->delta);
 }
 extern "C" void func_0030D390(void *, void *, void *) throw();
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -60,7 +60,7 @@ extern "C" void adhoc__GetAbsolute(s32 *arg0, s32 arg1, void *arg2) {
         vcall_18_ret((char *)p_s4, (char *)args[1]);
         func_0030D390(&s3, &s0, p_s4);
         p_s1 = buf2;
-        func_00314B20(p_s1, &s3);
+        hString__allocateHandle(p_s1, &s3);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
@@ -72,7 +72,7 @@ extern "C" void adhoc__GetAbsolute(s32 *arg0, s32 arg1, void *arg2) {
             }
             *arg0 = newVal;
         }
-        func_00312318(p_s1, 0x2);
+        hStringHandle__destroy(p_s1, 0x2);
         str_release(&s3);
         str_release(p_s4);
         str_release(&s0);

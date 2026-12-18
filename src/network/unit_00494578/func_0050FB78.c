@@ -17,7 +17,7 @@ struct Catalog {
 extern struct Catalog *D_0064A55C;
 extern char D_006C2238[], D_006C20D8[], D_006C2260[], D_006C2270[], D_006C2158[];
 extern int func_0057D9C0(const char *, ...);
-extern void func_005A2E98(const char *, int, const char *);
+extern void newlib___assert(const char *, int, const char *);
 int func_0050FB78(void) {
     struct Iterator *it;
     struct Product *p;
@@ -29,7 +29,7 @@ int func_0050FB78(void) {
         do {
             status = it->get(it, &p);
             if(status == 0) {
-                if(p == 0) func_005A2E98(D_006C20D8, 0x2ae, D_006C2260);
+                if(p == 0) newlib___assert(D_006C20D8, 0x2ae, D_006C2260);
                 func_0057D9C0(D_006C2270, p, p->id, p->id68, p->id6c, p->text, p->text138, p->text148, p->extra);
             } else {
                 func_0057D9C0(D_006C2158, status);

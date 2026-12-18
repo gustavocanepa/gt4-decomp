@@ -7,7 +7,7 @@ struct Obj { int head; Entry *vt; };
 struct Info { char pad[0x30]; float x,y; };
 extern Info *PDISTD__global_font_manager;
 extern "C" void *func_00202C48(void *, unsigned int);
-extern "C" void func_00203118(void *, int);
+extern "C" void ui__destroyAndDeleteIfOwned(void *, int);
 extern "C" float func_00490830(Info *);
 extern "C" float func_00490860(Info *);
 extern "C" void func_002A8170(void *, Obj *o, unsigned int n) {
@@ -19,7 +19,7 @@ extern "C" void func_002A8170(void *, Obj *o, unsigned int n) {
     func_00202C48(buf,n);
     E1 *e1 = (E1 *)((char *)o->vt+0x198);
     e1->fn((char *)o+e1->delta,buf);
-    func_00203118(buf,2);
+    ui__destroyAndDeleteIfOwned(buf,2);
     Info *p = PDISTD__global_font_manager;
     x = p->x;
     float h = func_00490860(p);

@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" int func_00238F58(void *);
+extern "C" int ui__readWordAt0xC0_00238F58(void *);
 extern "C" int func_00238B28(void *self, int key) {
-    if (func_00238F58(self)) {
+    if (ui__readWordAt0xC0_00238F58(self)) {
         switch (key) {
         case 0xFEE5:
         case 0xFEE7:

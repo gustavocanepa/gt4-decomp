@@ -82,10 +82,10 @@ struct Context {
     s32 m1D48;
 };
 
-extern "C" int func_005767A8(void *lock);
-extern "C" void func_005767C0(void *lock);
+extern "C" int libstream__passZeroAsArg1_005767A8(void *lock);
+extern "C" void releaseLock(void *lock);
 extern "C" PageObj *func_002319C0(Context *);
-extern "C" int func_00233D28(PageObj *);
+extern "C" int ui__testBit3At0xE8(PageObj *);
 extern "C" void *mCrossingEvent__GetClassID(void);
 extern "C" void *mWindowEvent__GetClassID(void);
 extern "C" void func_00250B98(Root *, void *);
@@ -101,13 +101,13 @@ extern "C" void func_0022F3A8(Context *, int);
 
 template <>
 void PageList::_M_insert_aux(PageObj **pos, PageObj *const &x) __asm__("func_005DAE00");
-extern "C" void func_005DAF98(PageList *dst, const PageList *src);
+extern "C" void stl__vector__assign_op_005DAF98(PageList *dst, const PageList *src);
 static inline void assign(PageList &dst, const PageList &src) {
-    if (&dst != &src) func_005DAF98(&dst, &src);
+    if (&dst != &src) stl__vector__assign_op_005DAF98(&dst, &src);
 }
 
 extern "C" void func_0022FBE0(Context *self) {
-    if (func_005767A8(self->lock)) {
+    if (libstream__passZeroAsArg1_005767A8(self->lock)) {
         if (self->hasPending) {
             self->hasPending = 0;
             for (PageList::iterator it = self->pending.begin(), end = self->pending.end(); it != end; ++it)
@@ -117,7 +117,7 @@ extern "C" void func_0022FBE0(Context *self) {
         PageObj *before = func_002319C0(self);
         self->active.clear();
         for (PageList::iterator it = self->pages.begin(), end = self->pages.end(); it != end; ++it) {
-            if (!func_00233D28(*it))
+            if (!ui__testBit3At0xE8(*it))
                 self->active.push_back(*it);
         }
         assign(self->pages, self->active);
@@ -130,7 +130,7 @@ extern "C" void func_0022FBE0(Context *self) {
             if (flags & 1) func_00251838(root, 0);
             if (flags & 2) func_00251838(root, 1);
         }
-        func_005767C0(self->lock);
+        releaseLock(self->lock);
     }
     if (self->m6E0 == 0) {
         for (PageList::iterator it = self->active.begin(), end = self->active.end(); it != end; ++it) {

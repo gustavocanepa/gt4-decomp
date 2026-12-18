@@ -9,7 +9,7 @@ struct Obj {
     s32 n;
 };
 
-extern "C" s32 func_0025C2A0(S *arg0);
+extern "C" s32 ui__readWordAt0x54_0025C2A0(S *arg0);
 extern "C" void func_0025BA38(struct C *arg0, int arg1, int arg2);
 
 extern "C" s32 func_0026EEF8(void *arg0, Obj *arg1, Obj *arg2) {
@@ -17,8 +17,8 @@ extern "C" s32 func_0026EEF8(void *arg0, Obj *arg1, Obj *arg2) {
     s32 s0;
     s32 s1;
 
-    s0 = func_0025C2A0(arg1->p);
-    s1 = func_0025C2A0(arg2->p);
+    s0 = ui__readWordAt0x54_0025C2A0(arg1->p);
+    s1 = ui__readWordAt0x54_0025C2A0(arg2->p);
     if (s0 != s1) {
         func_0025BA38((struct C *)s0, (int)&f[0], (int)&f[1]);
         func_0025BA38((struct C *)s1, (int)&f[2], (int)&f[3]);

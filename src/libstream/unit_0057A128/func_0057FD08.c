@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.9-991111 */
 struct D { short s0; short s2; short s4; short s6; int w8; int wc; };
-extern struct D *func_0057FE98(void);
+extern struct D *libstream__addressOfGlobal0x655E80(void);
 extern void func_005AD8A0(int, int, int);
 extern void func_005AD9A0(int, int);
 extern int func_005ADFE0(int);
@@ -11,7 +11,7 @@ void func_0057FD08(short mode, short a1, short a2, short a3) {
     struct D *d;
     switch (mode) {
     case 0:
-        d = func_0057FE98();
+        d = libstream__addressOfGlobal0x655E80();
         CSR = 0x200;
         d->s0 = a1;
         d->s2 = a2;
@@ -29,7 +29,7 @@ void func_0057FD08(short mode, short a1, short a2, short a3) {
         CSR = 0x100;
         return;
     case 5:
-        d = func_0057FE98();
+        d = libstream__addressOfGlobal0x655E80();
         d->s4 = (a3 != 0);
         d->s0 = a1;
         d->s2 = a2;

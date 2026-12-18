@@ -9,7 +9,7 @@ unsigned func_003AFEC8(unsigned,float);
 void RaceDisplayUtil__timeToString(char *,int);
 void func_0044D920(void *,void *);
 void func_0044D988(void *);
-float func_0044DC30(void *);
+float engine__readFloatAt0x24ViaPDISTD__global_font_manager(void *);
 void func_0044DDF8(void *,float,float,float);
 void func_0044DE80(void *,unsigned);
 float func_0044DFC8(void *,void *);
@@ -25,7 +25,7 @@ extern "C" void RaceLapTimesDisplay__render_main(Self *s) {
  func_0044D920(&D_00623838,D_006A1460);
  float spacing=(float)func_0044E3F8(&D_00623838)*s->spacing;
  int start=s->count-s->rows; if(start<0) start=0;
- float scale=1.0f/func_0044DC30(&D_00623838);
+ float scale=1.0f/engine__readFloatAt0x24ViaPDISTD__global_font_manager(&D_00623838);
  float y=(float)s->x;
  float x=y+RaceDisplayUtil__wideOffset(s->fx);
  y=(float)s->y;

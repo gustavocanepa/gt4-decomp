@@ -23,8 +23,8 @@ struct RecursiveMutex {
 
 extern "C" void func_00576100(InterruptSection *);
 extern "C" void func_00576140(InterruptSection *);
-extern "C" void func_00576788(void *mutex);
-extern "C" void func_005767C0(void *mutex);
+extern "C" void acquireLock(void *mutex);
+extern "C" void releaseLock(void *mutex);
 extern "C" void *func_005A4724(void *, const void *, unsigned int);
 
 struct ScopedInterruptGuard {
@@ -35,8 +35,8 @@ struct ScopedInterruptGuard {
 
 struct ScopedRecursiveMutex {
     void *mutex;
-    ScopedRecursiveMutex(void *m) : mutex(m) { func_00576788(mutex); }
-    ~ScopedRecursiveMutex() { func_005767C0(mutex); }
+    ScopedRecursiveMutex(void *m) : mutex(m) { acquireLock(mutex); }
+    ~ScopedRecursiveMutex() { releaseLock(mutex); }
 };
 
 struct CSFifoBase : FifoBase {

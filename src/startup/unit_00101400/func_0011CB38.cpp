@@ -82,9 +82,9 @@ extern "C" void func_00110800(Run *, s32 *, u32 *);
 extern "C" void func_0011D0F8(Info *);
 extern "C" void func_0011D1B8(Run *);
 extern "C" void func_0011D340(Hud *, Run *);
-extern "C" void func_001242B8(Hud *);
+extern "C" void gamedata__writeWordAtGlobal0x6187A8(Hud *);
 extern "C" void func_00127E60(Hud *);
-extern "C" void func_00127F70(Hud *, int);
+extern "C" void gamedata__destroyAndDeleteIfOwned(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" void func_001D3AD0(Rec *);
 extern "C" u32 DynamicsConductor__CurrentTotalTime(void *);
@@ -99,7 +99,7 @@ extern "C" void func_003C0008(Course *);
 extern "C" void func_003C08C0(Course *, int, int);
 extern "C" void func_003C0B30(Course *);
 extern "C" void func_0042FC98(char *, const char *);
-extern "C" s64 func_004454C0(char *);
+extern "C" s64 race__readDoublewordAt0x0(char *);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s64 SPEC_DATABASE__RaceSpec__getCourseCode(void *);
 extern "C" void func_0044CA98(int, int, int, int);
@@ -134,7 +134,7 @@ extern "C" s32 func_0011CB38(void) {
     func_0011D0F8(&info.i);
     Hud *hud = (Hud *)exception__structor_0(0x4F8);
     func_00127E60(hud);
-    func_001242B8(hud);
+    gamedata__writeWordAtGlobal0x6187A8(hud);
     Course *course = func_003B7850(&info.i);
     CAR(course)->f345C = D_00622F4C->f3D0;
     Run *run = (Run *)exception__structor_0(0x24F00);
@@ -157,7 +157,7 @@ extern "C" s32 func_0011CB38(void) {
     VCALL(run, 0x2C0)
     run->fF050 = 1;
     func_0011D340(hud, run);
-    carCode = func_004454C0((char *)CAR(course) + 0x20);
+    carCode = race__readDoublewordAt0x0((char *)CAR(course) + 0x20);
     courseCode = SPEC_DATABASE__RaceSpec__getCourseCode(course->p70);
     s32 label = SPEC_DATABASE__RaceSpec__getRaceLabel(course->p70);
     SettingSerialize__structor_0(run, label);
@@ -275,9 +275,9 @@ extern "C" s32 func_0011CB38(void) {
     if (run) {
         VCALLI(run, 8, 3)
     }
-    func_001242B8(0);
+    gamedata__writeWordAtGlobal0x6187A8(0);
     if (hud) {
-        func_00127F70(hud, 3);
+        gamedata__destroyAndDeleteIfOwned(hud, 3);
     }
     func_0044CB10();
     return result;

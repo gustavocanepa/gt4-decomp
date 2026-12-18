@@ -3,9 +3,9 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 *func_005A3130();                               /* extern */
+s32 *runtime__readWordFromimpure_ptr();                               /* extern */
 
 s32 func_005AE4C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    *func_005A3130() = 5;
+    *runtime__readWordFromimpure_ptr() = 5;
     return -1;
 }

@@ -15,8 +15,8 @@
 
 struct TypeInfo { const char *name; };
 extern "C" void *MRegion__tf();
-extern "C" void *func_00326750(int, int, const char *);
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void *adhoc__allocateAligned(int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 
 /* 16-byte float quadruple with the game's guarded assignment. */
 struct Vec4 {
@@ -49,10 +49,10 @@ public:
     template <class U> TaggedAllocator(const TaggedAllocator<U> &) throw() {}
     ~TaggedAllocator() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)MRegion__tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)MRegion__tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)MRegion__tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)MRegion__tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }

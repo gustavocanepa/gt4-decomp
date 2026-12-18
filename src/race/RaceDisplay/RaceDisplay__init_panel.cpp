@@ -12,7 +12,7 @@ struct Global { char pad[32]; int mode; };
 extern Global D_006184D0;
 extern "C" int func_003A18A8(char *,int) throw();
 extern "C" void RaceDisplayObjectBase__setLocation(Obj *,short,short);
-extern "C" void RaceMiniMap__virtual_07(Obj *,short,short);
+extern "C" void RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(Obj *,short,short);
 static inline void vc(Obj *p,int off,int a,int b) {
  Vt *v=(Vt *)((char *)p->vt+off);
  ((void (*)(void *,int,int))v->fn)((char *)p+v->delta,a,b);
@@ -44,5 +44,5 @@ extern "C" void RaceDisplay__init_panel(char *self,int arg1) {
  p->p->flags=(p->p->flags&~255)|1;
  }
  RaceDisplayObjectBase__setLocation(p6,D_006184D0.mode ? -107:0,480);
- RaceMiniMap__virtual_07(p6,D_006184D0.mode ? 854:640,42);
+ RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(p6,D_006184D0.mode ? 854:640,42);
 }

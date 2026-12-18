@@ -4,8 +4,8 @@ struct func_00378CB8 {
     func_00378CB8(const Src *s);
     char pad[0x18C];
 };
-struct func_00384A60 {
-    func_00384A60();
+struct race__clearWordTripleAt0x8_0x4_0x0 {
+    race__clearWordTripleAt0x8_0x4_0x0();
     int d[3];
 };
 extern "C" void *func_005A48D8(void *p, int c, unsigned int n);
@@ -19,8 +19,8 @@ struct Obj {
     unsigned long m180;
 };
 struct func_0037DBF8 : func_00378CB8 {
-    func_00384A60 a;
-    func_00384A60 b;
+    race__clearWordTripleAt0x8_0x4_0x0 a;
+    race__clearWordTripleAt0x8_0x4_0x0 b;
     char z[12];
     int m1B0;
     func_0037DBF8(const Src *s);

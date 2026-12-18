@@ -28,7 +28,7 @@ extern "C" void func_004FAF28(void *);
 extern "C" void RacePS2Base__raceEnd(void *);
 extern "C" void RaceDisplay__update(void *, float);
 extern "C" void RaceOrganization__raceRealTimeUpdate(void *, float);
-extern "C" s32 RaceLanControlManager__virtual_04(void *) throw();
+extern "C" s32 RaceLanControlManager__readWordAt0x70(void *) throw();
 extern "C" s64 func_00578560(void);
 extern "C" void func_00337260(void *) throw();
 
@@ -47,7 +47,7 @@ extern "C" s32 RaceLanBattle__virtual_72(Self *self) {
         RaceOrganization__raceRealTimeUpdate(self->f6C, f);
         return 0;
     }
-    if (RaceLanControlManager__virtual_04(subp(self)) == 0) {
+    if (RaceLanControlManager__readWordAt0x70(subp(self)) == 0) {
         if ((func_00578560() - self->fE460) > 0x4C4B3F || D_0064652C != 0) {
             func_00337260(self);
         }

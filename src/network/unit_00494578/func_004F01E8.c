@@ -1,4 +1,4 @@
-void func_00576090(void);
+void libstream__forwardToClearWordPairAt0x4And0x0(void);
 void func_00574D78(void *);
 void func_004EFC30(void *);
 void func_0060EA00(void *);
@@ -12,7 +12,7 @@ extern int D_00621FF0;
 
 void func_004F01E8(char *self) {
     *(char **)(self + 0x3FAC) = D_00689638;
-    func_00576090();
+    libstream__forwardToClearWordPairAt0x4And0x0();
     func_00574D78(self + 8);
     *(int *)(self + 0x38) = 0;
     *(int *)(self + 0x3C) = 0;

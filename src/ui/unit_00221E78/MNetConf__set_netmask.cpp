@@ -33,11 +33,11 @@ struct VObj {
 
 extern char D_006980F0[];
 
-extern "C" void func_00221AD0(void *arg0, int arg1);
-extern "C" void func_00221B28(void *arg0, void *arg1);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" u8 *func_00314920(u8 *arg0);
+extern "C" void mNetConfHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetConf__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" u8 *adhoc__add0x10ToInput_00314920(u8 *arg0);
 
 static inline s32 get(B *b) {
     return b->v[0];
@@ -56,14 +56,14 @@ extern "C" void MNetConf__set_netmask(void *arg0, void *arg1, s32 arg2, void *ar
         const char *v;
         s32 len;
 
-        func_00221B28(&a, arg1);
-        func_00312370(&b, arg3);
+        mNetConf__initHandleFromCast(&a, arg1);
+        hString__initHandleFromCast(&b, arg3);
         pa = &a;
         bv = get(&b);
         o = (VObj *)pa->p;
         e = (VEntry *)(o->vtbl + 0x218);
         self = (char *)o + e->delta;
-        s = (Str *)func_00314920((u8 *)bv);
+        s = (Str *)adhoc__add0x10ToInput_00314920((u8 *)bv);
         v = D_006980F0;
         len = ((Rep *)s->p)[-1].len;
         if (len != 0) {
@@ -71,7 +71,7 @@ extern "C" void MNetConf__set_netmask(void *arg0, void *arg1, s32 arg2, void *ar
             v = s->p;
         }
         e->fn(self, (void *)v);
-        func_00312318(&b, 2);
-        func_00221AD0(&a, 2);
+        hStringHandle__destroy(&b, 2);
+        mNetConfHandle__destroy(&a, 2);
     }
 }

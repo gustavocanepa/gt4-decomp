@@ -8,8 +8,8 @@ static inline s32 vcall(char *o) {
     VE *e = (VE *)((char *)((VO *)o)->vtbl + 0x58);
     return e->fn(o + e->delta);
 }
-extern "C" void *func_002918D8(void *) throw();
-extern "C" void func_00291880(void *, s32) throw();
+extern "C" void *mFlashFace__initHandleFromCast(void *) throw();
+extern "C" void mFlashFaceHandle__destroy(void *, s32) throw();
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -24,14 +24,14 @@ extern "C" void MFlashFace__get_pause(s32 *arg0, void *arg1, s32 arg2, char **ar
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_002918D8(buf0);
+        mFlashFace__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         t1 = vcall((char *)*(s32 *)arg3);
         ((Obj *)v_s0)->disk = t1 != 0;
-        func_00291880(buf0, 2);
+        mFlashFaceHandle__destroy(buf0, 2);
     } else {
         p_s1 = buf1;
-        func_002918D8(p_s1);
+        mFlashFace__initHandleFromCast(p_s1);
         adhoc__boxInt(buf0, ((Obj *)*p_s1)->disk);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -41,6 +41,6 @@ extern "C" void MFlashFace__get_pause(s32 *arg0, void *arg1, s32 arg2, char **ar
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 2);
-        func_00291880(p_s1, 2);
+        mFlashFaceHandle__destroy(p_s1, 2);
     }
 }

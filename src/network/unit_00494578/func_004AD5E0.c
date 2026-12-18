@@ -3,8 +3,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00576788(void *);                      /* extern */
-s32 func_005767C0(void *);                      /* extern */
+s32 acquireLock(void *);                      /* extern */
+s32 releaseLock(void *);                      /* extern */
 s32 func_0057CC80(s32, void *);                 /* extern */
 
 struct func_004AD5E0_arg1 {
@@ -16,10 +16,10 @@ void func_004AD5E0(s32 arg0, void *arg1) {
     void *temp_s2;
 
     temp_s2 = arg0 + 0x10;
-    func_00576788(temp_s2);
-    func_00576788(arg1);
+    acquireLock(temp_s2);
+    acquireLock(arg1);
     func_0057CC80(arg0 + 0x58, arg1 + 0x3C);
     ((struct func_004AD5E0_arg1 *)arg1)->unk80 = 0;
-    func_005767C0(arg1);
-    func_005767C0(temp_s2);
+    releaseLock(arg1);
+    releaseLock(temp_s2);
 }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" void func_00255110(s32 *arg0);
-extern "C" void func_0025A7E0(s32 *arg0, s32 arg1);
+extern "C" void mWidget__initHandleFromCast(s32 *arg0);
+extern "C" void ui__adjustArg1By0x30ToRefHandle_copyRetained(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" void func_0026A118(s32 *arg0, s32 arg1);
-extern "C" void func_002550B8(s32 *arg0, s32 arg1);
+extern "C" void mWindowContextHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mWidgetHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MWidget__get_context(s32 *arg0) {
     s32 buf0[4];
@@ -14,8 +14,8 @@ extern "C" void MWidget__get_context(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_00255110(p1);
-    func_0025A7E0(buf0, *p1);
+    mWidget__initHandleFromCast(p1);
+    ui__adjustArg1By0x30ToRefHandle_copyRetained(buf0, *p1);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -27,6 +27,6 @@ extern "C" void MWidget__get_context(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_0026A118(buf0, 2);
-    func_002550B8(p1, 2);
+    mWindowContextHandle__destroy(buf0, 2);
+    mWidgetHandle__destroy(p1, 2);
 }

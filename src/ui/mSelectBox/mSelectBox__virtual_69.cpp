@@ -12,11 +12,11 @@ struct mSelectBox {
     f32 unkE8;
     f32 unkEC;
 };
-extern "C" s32 func_00206868(void *);
+extern "C" s32 ui__readWordAt0xA4_00206868(void *);
 extern "C" void mWidget__getWindowSize(void *, f32 *, f32 *);
 extern "C" void func_0025B4C8(void *, f32, f32);
-extern "C" void *func_0025C300(void *);
-extern "C" void mColorChipFace__virtual_69(mSelectBox *, s32, s32);
+extern "C" void *ui__readWordAt0x5C_0025C300(void *);
+extern "C" void mColorChipFace__noOp(mSelectBox *, s32, s32);
 extern "C" f32 func_002DA2B0(mSelectBox *) throw();
 
 extern "C" void mSelectBox__virtual_69(mSelectBox *self, s32 arg1) {
@@ -24,10 +24,10 @@ extern "C" void mSelectBox__virtual_69(mSelectBox *self, s32 arg1) {
     s32 i;
     void *w;
     f32 a, b;
-    mColorChipFace__virtual_69(self, arg1, 0);
+    mColorChipFace__noOp(self, arg1, 0);
     if (self->unkD4 != 1.0f) {
         i = 0;
-        w = (void *)func_00206868(self);
+        w = (void *)ui__readWordAt0xA4_00206868(self);
         if (w != 0) {
             s32 *pBC = &self->unkBC;
             do {
@@ -41,7 +41,7 @@ extern "C" void mSelectBox__virtual_69(mSelectBox *self, s32 arg1) {
                 mWidget__getWindowSize(w, &sp[0], &sp[1]);
                 f32 r = self->unkD0;
                 func_0025B4C8(w, sp[0] + (a - sp[0]) * r, sp[1] + (b - sp[1]) * r);
-                w = func_0025C300(w);
+                w = ui__readWordAt0x5C_0025C300(w);
             } while (w != 0);
         }
     }

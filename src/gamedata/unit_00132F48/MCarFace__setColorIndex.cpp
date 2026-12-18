@@ -15,8 +15,8 @@ struct Arg3 {
     ObjA *obj;
 };
 
-extern "C" void func_00137D60(void *arg0, int arg1);
-extern "C" void func_00137DB8(void *arg0, void *arg1);
+extern "C" void mCarFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0013A9A8(void *arg0, int arg1);
 
 extern "C" void MCarFace__setColorIndex(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) {
@@ -28,7 +28,7 @@ extern "C" void MCarFace__setColorIndex(s32 arg0, void *arg1, s32 arg2, Arg3 *ar
     obj = arg3->obj;
     entry = obj->vtbl + 11;
     result = entry->fn((char *)obj + entry->delta);
-    func_00137DB8(buf, arg1);
+    mCarFace__initHandleFromCast(buf, arg1);
     func_0013A9A8((void *)buf[0], result);
-    func_00137D60(buf, 2);
+    mCarFaceHandle__destroy(buf, 2);
 }

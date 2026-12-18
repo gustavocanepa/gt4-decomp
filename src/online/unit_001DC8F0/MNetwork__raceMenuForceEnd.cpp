@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_001DC5F8(s32 *arg0, s32 arg1);
-extern "C" void func_001DC650(s32 *arg0);
+extern "C" void mNetworkHandle__destroy(s32 *arg0, s32 arg1);
+extern "C" void mNetwork__initHandleFromCast(s32 *arg0);
 extern "C" s32 func_001F6AC0(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MNetwork__raceMenuForceEnd(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_001DC650(sp);
+    mNetwork__initHandleFromCast(sp);
     {
         s32 t = func_001F6AC0(sp[0]) != 0;
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MNetwork__raceMenuForceEnd(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HInt__dtor(p1, 2);
-    func_001DC5F8(sp, 2);
+    mNetworkHandle__destroy(sp, 2);
 }

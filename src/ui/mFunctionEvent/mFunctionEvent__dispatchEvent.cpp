@@ -58,12 +58,12 @@ extern char D_006977B0[];
 
 extern "C" void func_005D4AD8(const char *fmt, ...);
 extern "C" void hModule__getName(s32 arg0);
-extern "C" s32 func_0028EA08(void *arg0);
+extern "C" s32 ui__readWordAt0x18_0028EA08(void *arg0);
 extern "C" s32 func_0028EA18(void *arg0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_0030BB18(void *arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *arg0);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 typedef s32 (*Fn1)(void *);
 typedef void (*Fn2)(void *, void *, s32);
@@ -81,7 +81,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" s32 mFunctionEvent__dispatchEvent(mFunctionEvent *self) {
@@ -94,7 +94,7 @@ extern "C" s32 mFunctionEvent__dispatchEvent(mFunctionEvent *self) {
         func_005D4AD8(D_00697780, ((s32 (*)(s32))hModule__getName)(r), self->unk14, self->unk10);
     }
     {
-        s32 a = func_0028EA08(self);
+        s32 a = ui__readWordAt0x18_0028EA08(self);
         s32 b = func_0028EA18(self);
         VEntry *e = (VEntry *)(self->vtbl + 0x198);
         ((Fn2)e->fn)((char *)self + e->delta, (void *)a, b);
@@ -106,7 +106,7 @@ extern "C" s32 mFunctionEvent__dispatchEvent(mFunctionEvent *self) {
     }
     func_005D4AD8(D_00697798, c_str(&s));
     release(&s);
-    func_0030BB18(&s);
+    RefHandle__initEmpty_0030BB18(&s);
     {
         Vec *v = &self->vec;
         Callee *o = *h;
@@ -116,6 +116,6 @@ extern "C" s32 mFunctionEvent__dispatchEvent(mFunctionEvent *self) {
         ((FnV)e->fn)((char *)o + e->delta, &s, n, b);
     }
     func_005D4AD8(D_006977B0);
-    func_00309378(&s, 2);
+    RefHandle__destroy_00309378(&s, 2);
     return 1;
 }

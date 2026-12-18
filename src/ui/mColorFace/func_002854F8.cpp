@@ -44,7 +44,7 @@ struct Vobj {
 
 extern "C" void func_002030A0(V4 *p);
 extern "C" V4 *func_002030E8(V4 *dst, V4 *src);
-extern "C" void func_00203118(V4 *p, int n);
+extern "C" void ui__destroyAndDeleteIfOwned(V4 *p, int n);
 extern "C" void mWidget__getWindowSize(void *w, f32 *a, f32 *b);
 
 extern "C" void func_002854F8(char *arg0, Vobj *arg1) {
@@ -92,7 +92,7 @@ extern "C" void func_002854F8(char *arg0, Vobj *arg1) {
     if (arr != cc) {
         do {
             cc--;
-            func_00203118(cc, 2);
+            ui__destroyAndDeleteIfOwned(cc, 2);
         } while (arr != cc);
     }
 }

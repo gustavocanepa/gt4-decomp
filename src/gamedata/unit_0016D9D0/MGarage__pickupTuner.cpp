@@ -8,16 +8,16 @@ struct H { char *p; s32 pad[3]; };
 struct Ob { s32 pad0; char *vt; };
 extern char D_00690A30[];
 extern char D_00690A38[];
-extern "C" s32 func_0016D848(void *, s32) throw();
-extern "C" void func_0016D7F0(void *, s32) throw();
+extern "C" s32 mGarage__initHandleFromCast(void *, s32) throw();
+extern "C" void mGarageHandle__destroy(void *, s32) throw();
 extern "C" void func_001705E0(void *, s32, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s32 func_00448E28(const char *);
 extern "C" s32 func_0057F238(const char *, const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 static inline Rep *str_rep(H *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
 static inline s32 str_length(H *s) { return str_rep(s)->len; }
@@ -29,7 +29,7 @@ static inline const char *c_str(H *s) {
 }
 static inline void release(H *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 extern "C" void MGarage__pickupTuner(s32 *out, s32 arg1, s32 n, Ob **arg3) {
     H s;
@@ -44,7 +44,7 @@ extern "C" void MGarage__pickupTuner(s32 *out, s32 arg1, s32 n, Ob **arg3) {
         if (func_0057F238(cs, D_00690A38) != 0) s5 = func_00448E28(cs);
     }
     H *hp = &h;
-    func_0016D848(hp, arg1);
+    mGarage__initHandleFromCast(hp, arg1);
     func_001705E0(&s, (s32)hp->p, s5);
     if (out != (s32 *)&s) {
         s32 nv = (s32)s.p;
@@ -52,6 +52,6 @@ extern "C" void MGarage__pickupTuner(s32 *out, s32 arg1, s32 n, Ob **arg3) {
         if (*out) RefCounter__release(*out);
         *out = nv;
     }
-    func_002ED5C0(&s, 2);
-    func_0016D7F0(hp, 2);
+    hArrayHandle__destroy(&s, 2);
+    mGarageHandle__destroy(hp, 2);
 }

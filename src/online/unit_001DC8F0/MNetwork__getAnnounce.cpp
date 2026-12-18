@@ -17,11 +17,11 @@ extern char D_006959D8[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" Str *func_005C2630(Str *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void *func_001DC650(s32 *, void *);
-extern "C" void func_001DC5F8(s32 *, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void *mNetwork__initHandleFromCast(s32 *, void *);
+extern "C" void mNetworkHandle__destroy(s32 *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 extern "C" s32 func_005CD320(Str *, const char *, u32, u32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -42,7 +42,7 @@ static inline void str_release(Str *s) {
     StringRep *q = (StringRep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -72,7 +72,7 @@ extern "C" void MNetwork__getAnnounce(s32 *ret, void *ctx, s32 argc, Obj **args)
     Str s;
     s32 mode;
 
-    func_001DC650(h0, ctx);
+    mNetwork__initHandleFromCast(h0, ctx);
     mode = 0;
     if (argc > 0) {
         s32 eq;
@@ -93,6 +93,6 @@ extern "C" void MNetwork__getAnnounce(s32 *ret, void *ctx, s32 argc, Obj **args)
             RefCounter__release(oldVal);
         *ret = newVal;
     }
-    func_002ED5C0(pv, 2);
-    func_001DC5F8(h0, 2);
+    hArrayHandle__destroy(pv, 2);
+    mNetworkHandle__destroy(h0, 2);
 }

@@ -1,5 +1,5 @@
 /* Script native for MCourseRecord.create (inferred from the symbol name): asks the record table to create an entry for a course name and returns whether that worked.
- * The context handle (func_0015C710) holds an object with the table at +0x10; the name is args[0] read as a string through vtable slot 0x18.
+ * The context handle (mCourseRecord__initHandleFromCast) holds an object with the table at +0x10; the name is args[0] read as a string through vtable slot 0x18.
  * func_00433AA0(table, name) != 0 gives the success flag, which adhoc__boxInt boxes into an int handle and stores into out with retain-new / release-old.
  * Needs argc > 0. The handle h is reused for the context first and for the boxed result afterwards, hence a single declaration. */
 #include "types.h"
@@ -38,13 +38,13 @@ struct S00659988 {
 
 extern char D_0068FFA0[];
 
-extern "C" void func_0015C710(void *out, void *arg);
-extern "C" void func_0015C6B8(void *arg0, int flags);
+extern "C" void mCourseRecord__initHandleFromCast(void *out, void *arg);
+extern "C" void mCourseRecordHandle__destroy(void *arg0, int flags);
 extern "C" void adhoc__boxInt(void *out, s32 value);
 extern "C" void HInt__dtor(void *arg0, int flags);
 extern "C" s32 func_00433AA0(s32 arg0, const char *ctx);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -52,7 +52,7 @@ static inline void str_release(Str *nameStr) {
     Rep *q = (Rep *)(nameStr->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -73,14 +73,14 @@ extern "C" void MCourseRecord__create(s32 *out, void *ctx, s32 argc, Obj **args)
             VEntry *slot18;
             Obj *table;
 
-            func_0015C710(&handle, ctx);
+            mCourseRecord__initHandleFromCast(&handle, ctx);
             table = *(Obj **)((char *)handle.p + 0x10);
             nameArg = *args;
             slot18 = (VEntry *)(nameArg->vtbl + 0x18);
             slot18->fn(&nameStr, (char *)nameArg + slot18->delta);
             created = func_00433AA0((s32)table, c_str(&nameStr)) != 0;
             str_release(&nameStr);
-            func_0015C6B8(&handle, 2);
+            mCourseRecordHandle__destroy(&handle, 2);
         }
 
         s32 newVal;

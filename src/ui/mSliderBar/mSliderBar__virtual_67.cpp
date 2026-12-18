@@ -5,26 +5,26 @@ struct Str { char *p; char pad[12]; };
 struct Info { const char *name; };
 extern Rep D_00659FA8;
 extern char D_0069CF60[],D_0069CF68[],D_0069CF70[];
-extern "C" void *func_0030BB18(void *);
+extern "C" void *RefHandle__initEmpty_0030BB18(void *);
 extern "C" char *func_005C2560(Rep *);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005C2630(Str *,int,int,const char *,int);
 extern "C" int HSymID__GetID(Str *);
 extern "C" void func_003069F8(void *,void *,void *);
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
-extern "C" void *func_00255110(void *,void *);
-extern "C" void func_002550B8(void *,int);
-extern "C" void func_00309378(void *,int);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
+extern "C" void *mWidget__initHandleFromCast(void *,void *);
+extern "C" void mWidgetHandle__destroy(void *,int);
+extern "C" void RefHandle__destroy_00309378(void *,int);
 extern "C" void mTextFace__virtual_67(Obj *);
-extern "C" void func_00265E50(void *,int);
+extern "C" void ui__setBit14At0x98(void *,int);
 extern "C" void mSliderBar__virtual_67(Obj *o) {
  int handle[4];
  int name[4];
  Str a,b,c;
  void *parent=o;
  mTextFace__virtual_67(o);
- func_0030BB18(handle);
+ RefHandle__initEmpty_0030BB18(handle);
  if(o->popup) {
   int *pn2=name;
   Rep *r=&D_00659FA8;
@@ -40,14 +40,14 @@ extern "C" void mSliderBar__virtual_67(Obj *o) {
   Rep *q=(Rep *)(ps->p-0x10);
   if(--q->ref==0) {
    int size=q->cap+0x10;
-   func_00326798(q,size,4,func_005C11A8()->name);
+   adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);
   }
   if(__builtin_expect(handle[0],0)) {
-   func_00255110(pn2,handle);
+   mWidget__initHandleFromCast(pn2,handle);
    parent=(void *)pn2[0];
    o->child=parent;
-   func_00265E50(parent,0);
-   func_002550B8(pn2,2);
+   ui__setBit14At0x98(parent,0);
+   mWidgetHandle__destroy(pn2,2);
   }
  }
  o->flag=0;
@@ -66,12 +66,12 @@ extern "C" void mSliderBar__virtual_67(Obj *o) {
   Rep *q=(Rep *)(ps->p-0x10);
   if(--q->ref==0) {
    int size=q->cap+0x10;
-   func_00326798(q,size,4,func_005C11A8()->name);
+   adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);
   }
   if(__builtin_expect(handle[0],0)) {
-   func_00255110(pn,handle);
+   mWidget__initHandleFromCast(pn,handle);
    o->a=(void *)pn[0];
-   func_002550B8(pn,2);
+   mWidgetHandle__destroy(pn,2);
   }
  }
  {
@@ -88,13 +88,13 @@ extern "C" void mSliderBar__virtual_67(Obj *o) {
   Rep *q=(Rep *)(ps->p-0x10);
   if(--q->ref==0) {
    int size=q->cap+0x10;
-   func_00326798(q,size,4,func_005C11A8()->name);
+   adhoc__deallocateAligned(q,size,4,typeInfo__Char()->name);
   }
   if(__builtin_expect(handle[0],0)) {
-   func_00255110(pn,handle);
+   mWidget__initHandleFromCast(pn,handle);
    o->b=(void *)pn[0];
-   func_002550B8(pn,2);
+   mWidgetHandle__destroy(pn,2);
   }
  }
- func_00309378(handle,2);
+ RefHandle__destroy_00309378(handle,2);
 }

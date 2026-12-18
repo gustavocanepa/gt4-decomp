@@ -83,20 +83,20 @@ struct Camera {
 };
 extern "C" void PauseBase__clearTimeCount(Self *);
 extern "C" void func_003C49C8(Self *) throw();
-extern "C" Root *func_003C3F98(Self *) throw();
+extern "C" Root *race__readWordAt0x20_003C3F98(Self *) throw();
 extern "C" Race *__dynamic_cast_2(void *,void *,int,void *,void *,Root *);
 extern "C" int RaceMonitor__isFullScreenMode(void *);
 extern "C" void func_004857C8(const char *);
 extern "C" Camera *func_003C3FA0(Self *) throw();
 extern "C" int GetPitStopStatus(void *);
-extern "C" int func_00333550();
+extern "C" int race__readWordFromGlobal0x6201A8();
 extern "C" void *DisplayRText__getRTextStr(const char *);
 extern "C" void func_0038BC98(Race *,void *,int,float);
 extern "C" void func_003C4928(Self *) throw();
 extern "C" void func_00475488(void *,float);
 extern "C" int RaceInput__getButtonDown(void *);
 extern "C" int func_00426A90(void *);
-extern "C" int func_00426A88(void *);
+extern "C" int race__readWordAt0x174(void *);
 extern "C" int func_00436640(void *);
 extern "C" void PhotoPause__deleteAnimInst(Self *) throw();
 extern "C" void func_003335F8(Sub *,int,int,int,int,int,float);
@@ -119,11 +119,11 @@ extern "C" int PhotoPause__update(Self *self, void *input, Context *context) {
  }
  if(!self->active) {
   Race *race=0;
-  Root *r=func_003C3F98(self);
+  Root *r=race__readWordAt0x20_003C3F98(self);
   if(r) race=__dynamic_cast_2(r->vt->fn,RaceBasic__tf,0,(char*)r+r->vt->delta,RacePS2Base__tf,r);
   void *monitor=race ? race->monitor : 0;
   if(monitor && RaceMonitor__isFullScreenMode(monitor)) {func_004857C8(D_006A2C78); return 3;}
-  if(GetPitStopStatus(func_003C3FA0(self)->v44()->data) && !func_00333550()) {
+  if(GetPitStopStatus(func_003C3FA0(self)->v44()->data) && !race__readWordFromGlobal0x6201A8()) {
    if(race) func_0038BC98(race,DisplayRText__getRTextStr(D_006A2C80),0,3.0f);
    return 3;
   }
@@ -134,7 +134,7 @@ extern "C" int PhotoPause__update(Self *self, void *input, Context *context) {
   func_00436640((char*)D_00622F4C+0x38cb0); self->disabled=1; return 1;
  }
  if(func_00426A90(input)&0x20) {if(++self->mode>=3) self->mode=0;}
- int buttons=func_00426A88(input);
+ int buttons=race__readWordAt0x174(input);
  // Simultaneous direction inputs cancel the selected adjustment.
  int count=0;
  self->choice=-1;
@@ -160,7 +160,7 @@ extern "C" int PhotoPause__update(Self *self, void *input, Context *context) {
   // Capture setup completes this update; return directly from this path.
   return 1;
  } else {
-  if(cam->v39(0)) func_003C2940((char*)func_003C3F98(self)+0x3238);
+  if(cam->v39(0)) func_003C2940((char*)race__readWordAt0x20_003C3F98(self)+0x3238);
   PauseBase__clearTimeCount(self);
  }
  }

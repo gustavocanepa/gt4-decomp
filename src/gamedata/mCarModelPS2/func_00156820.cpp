@@ -1,10 +1,10 @@
 #include "types.h"
-extern "C" s32 func_0049CE00(void);
+extern "C" s32 network__readWordFromGlobal0x84AF60(void);
 extern "C" void ModelSet2__registerExternalTexSet(s32, s32);
 extern "C" void func_00456918(float);
 extern "C" void ModelSet2__texLOD(s32);
-extern "C" void func_004568B0(float);
-extern "C" void func_004568A0(float);
+extern "C" void engine__writeFloatAtGlobal0x6238A0(float);
+extern "C" void engine__writeFloatAtGlobal0x62389C(float);
 extern "C" void func_004AB040(s32);
 extern "C" void func_004A1638(s32);
 extern "C" void pglFrontFace(s32);
@@ -18,11 +18,11 @@ extern "C" void pglCounterMatrix(void *);
 extern "C" void func_004A5400(void);
 extern "C" void func_00156820(s32 enabled) {
     char temporary[0x40];
-    ModelSet2__registerExternalTexSet(0, func_0049CE00());
+    ModelSet2__registerExternalTexSet(0, network__readWordFromGlobal0x84AF60());
     func_00456918(1.0f);
     ModelSet2__texLOD(0);
-    func_004568B0(1.3f);
-    func_004568A0(1.1f);
+    engine__writeFloatAtGlobal0x6238A0(1.3f);
+    engine__writeFloatAtGlobal0x62389C(1.1f);
     func_004AB040(8);
     func_004A1638(15);
     pglFrontFace(0);

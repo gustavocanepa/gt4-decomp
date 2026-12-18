@@ -20,13 +20,13 @@ struct Str {
 extern Rep D_00659FA8;
 extern char D_0069E1B0[];
 
-extern "C" Str *func_00314920(void *arg0) throw();
-extern "C" void func_00314B20(void *arg0, void *arg1) throw();
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *arg0) throw();
+extern "C" void hString__allocateHandle(void *arg0, void *arg1) throw();
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_005CB5A0(Str *s, s32 size, s32 save);
 
 static inline char *str_at(Str *s, s32 i) {
@@ -41,7 +41,7 @@ static inline char *str_at(Str *s, s32 i) {
 extern "C" void *func_00314E38(void *arg0, void *arg1) {
     Str s;
     Str *ps = &s;
-    Str *t = func_00314920(arg1);
+    Str *t = adhoc__add0x10ToInput_00314920(arg1);
     const char *c;
     s32 len = *(s32 *)(t->p - 0x10);
     if (len == 0) {
@@ -73,12 +73,12 @@ extern "C" void *func_00314E38(void *arg0, void *arg1) {
             }
         }
     }
-    func_00314B20(arg0, &s);
+    hString__allocateHandle(arg0, &s);
     {
         Rep *q = (Rep *)(s.p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
     return arg0;

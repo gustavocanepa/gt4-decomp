@@ -83,14 +83,14 @@ typedef s64 M2C_UNK64;
 
 #endif
 
-s32 func_00531CC8();                                /* extern */
+s32 network__readWordAt0x5CViaGlobal0x64B47C();                                /* extern */
 
 s32 func_0052F7E8(s32 *arg0) {
     s32 var_v0;
 
     var_v0 = 0x17;
     if (arg0 != NULL) {
-        *arg0 = func_00531CC8();
+        *arg0 = network__readWordAt0x5CViaGlobal0x64B47C();
         var_v0 = 0;
     }
     return var_v0;

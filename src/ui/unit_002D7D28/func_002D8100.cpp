@@ -1,16 +1,16 @@
 /* Rebuilds the per-node flag array self->flags (one byte per node of the list owned by self). For each node it calls virtual slot +0xA8 of *source with the node and its index wrapped in two ref-counted handles and stores whether the returned handle is non-null. What the flag means is unknown. The Handle temporaries mimic the original's ref-counted values, which is why the loop body is heavy. */
 #include "types.h"
 
-extern "C" void func_0030BB18(void *arg0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *arg0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 
 struct Handle {
     void *p;
-    Handle() { func_0030BB18(this); }
+    Handle() { RefHandle__initEmpty_0030BB18(this); }
     void *get() const { return p; }
-    ~Handle() { func_00309378(this, 2); }
+    ~Handle() { RefHandle__destroy_00309378(this, 2); }
     Handle &operator=(const Handle &rhs) {
         if (this != &rhs) {
             void *np = rhs.p;
@@ -47,20 +47,20 @@ struct VObj {
     struct VEntry *vtbl;
 };
 
-extern "C" s32 func_00206880(struct Self *arg0);
-extern "C" void *func_00206868(struct Self *arg0);
-extern "C" void *func_0025C300(void *arg0);
+extern "C" s32 ui__readWordAt0xA0(struct Self *arg0);
+extern "C" void *ui__readWordAt0xA4_00206868(struct Self *arg0);
+extern "C" void *ui__readWordAt0x5C_0025C300(void *arg0);
 extern "C" void free(void *arg0);
 extern "C" u8 *malloc(s32 arg0);
-extern "C" void func_00309348(struct Handle16 *arg0, void **arg1);
+extern "C" void RefHandle__initRetained_00309348(struct Handle16 *arg0, void **arg1);
 extern "C" void adhoc__boxInt(struct Handle16 *arg0, s32 arg1);
 extern "C" void HInt__dtor(struct Handle16 *arg0, s32 arg1);
 extern "C" void func_002FE2E0(struct Handle16 *arg0);
-extern "C" s32 func_002FE250(void *arg0);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(void *arg0);
 
 extern "C" void func_002D8100(struct Self *self, struct VObj **source) {
     if (*source != 0) {
-        s32 count = func_00206880(self);
+        s32 count = ui__readWordAt0xA0(self);
         if (count > 0) {
             void *oldFlags = self->flags;
             s32 i;
@@ -74,14 +74,14 @@ extern "C" void func_002D8100(struct Self *self, struct VObj **source) {
             for (i = 0; i < count; i++) {
                 self->flags[i] = 0;
             }
-            for (index = 0, listNode = func_00206868(self); listNode != 0; listNode = func_0025C300(listNode), index++) {
+            for (index = 0, listNode = ui__readWordAt0xA4_00206868(self); listNode != 0; listNode = ui__readWordAt0x5C_0025C300(listNode), index++) {
                 Handle args[2];
                 Handle16 result;
                 void *nodeRef;
                 nodeRef = listNode;
-                func_00309348(&result, &nodeRef);
+                RefHandle__initRetained_00309348(&result, &nodeRef);
                 args[0] = *(Handle *)&result;
-                func_00309378(&result, 2);
+                RefHandle__destroy_00309378(&result, 2);
                 adhoc__boxInt(&result, index);
                 args[1] = *(Handle *)&result;
                 HInt__dtor(&result, 2);
@@ -91,7 +91,7 @@ extern "C" void func_002D8100(struct Self *self, struct VObj **source) {
                     struct VEntry *slot = (struct VEntry *)((char *)object->vtbl + 0xA8);
                     slot->fn((char *)object + slot->delta, &result, 2, args);
                 }
-                self->flags[index] = func_002FE250(((Handle *)&result)->get()) != 0;
+                self->flags[index] = adhoc__readWordAt0x10_002FE250(((Handle *)&result)->get()) != 0;
                 HInt__dtor(&result, 2);
             }
         }

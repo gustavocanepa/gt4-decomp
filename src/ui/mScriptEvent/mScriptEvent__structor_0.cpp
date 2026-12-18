@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* mScriptEvent constructor: mEvent base ctor (receives this, arg1, arg2 unchanged), vptr,
-   string member copy-constructed (grab), then tail call to func_002ED5A8. */
+   string member copy-constructed (grab), then tail call to hArrayHandle__copyRetained. */
 typedef int s32;
 
 extern "C" char *func_005C2560(void *rep);
@@ -34,7 +34,7 @@ static inline String *String_copy(String *self, const String &str)
 }
 
 extern "C" void *mEvent__structor_0(void *self, s32 a1, s32 a2);
-extern "C" s32 func_002ED5A8(void *p, s32 a);
+extern "C" s32 hArrayHandle__copyRetained(void *p, s32 a);
 extern "C" char mScriptEvent__vtable[];
 
 struct mScriptEvent {
@@ -49,5 +49,5 @@ extern "C" s32 mScriptEvent__structor_0(mScriptEvent *self, s32 arg1, s32 arg2, 
     mEvent__structor_0(self, arg1, arg2);
     self->vtbl = mScriptEvent__vtable;
     String_copy(&self->str, *s);
-    return func_002ED5A8((char *)self + 0x24, arg4);
+    return hArrayHandle__copyRetained((char *)self + 0x24, arg4);
 }

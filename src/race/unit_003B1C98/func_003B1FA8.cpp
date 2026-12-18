@@ -43,7 +43,7 @@ public:
     virtual float GetSteeringWheelNormal_Z(float) const;
 };
 
-extern "C" GeometryInfo *func_0038DC00(CarGeometry *);
+extern "C" GeometryInfo *race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(CarGeometry *);
 extern "C" void func_00487830(Quaternion *, const Vec *, float);
 extern "C" void func_00421D30(const Quaternion *, float *, float, float, float);
 extern "C" void Numerical_Math__Quaternion__rotate(Vec *, const Quaternion *, const Vec *);
@@ -61,7 +61,7 @@ extern "C" void func_003B1FA8(Crew *crew, CarGeometry *geo,
     Vec axis;
     Angle modelPitch, mirroredPitch;
     Vec offset;
-    GeometryInfo *info = func_0038DC00(geo);
+    GeometryInfo *info = race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(geo);
 
     float x = geo->GetSteeringWheelNormal_X(0.0f);
     float y = geo->GetSteeringWheelNormal_Y(0.0f);

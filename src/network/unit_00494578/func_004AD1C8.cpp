@@ -1,6 +1,6 @@
 struct D_00688D48;
-struct func_0060A738 {
-    func_0060A738(D_00688D48 *owner);
+struct runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060A738 {
+    runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060A738(D_00688D48 *owner);
     int d[3];
 };
 struct func_00574D78 {
@@ -17,7 +17,7 @@ struct Pair {
 };
 
 struct D_00688D48 {
-    func_0060A738 link;
+    runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060A738 link;
     int m0C;
     func_00574D78 m10;
     func_0060A480 m40;

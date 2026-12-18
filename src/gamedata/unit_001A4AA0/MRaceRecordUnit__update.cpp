@@ -11,10 +11,10 @@ struct HO { char pad[0x10]; s32 f10; };
 
 extern char D_00692A98[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_001A4808(void *, int) throw();
-extern "C" void func_001A4860(void *, void *) throw();
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mRaceRecordUnitHandle__destroy(void *, int) throw();
+extern "C" void mRaceRecordUnit__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_00430990(const char *);
 extern "C" s32 func_00431C60(const char *);
 extern "C" void func_00430A58(s32, s32, s32);
@@ -36,7 +36,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
 }
 
@@ -51,8 +51,8 @@ extern "C" void MRaceRecordUnit__update(void *arg0, void *arg1, s32 arg2, VObj *
         release(&a);
         s32 r1 = func_00430990(s1);
         s32 r2 = func_00431C60(s2);
-        func_001A4860(&a, arg1);
+        mRaceRecordUnit__initHandleFromCast(&a, arg1);
         func_00430A58(((HO *)a.p)->f10, r1, r2);
-        func_001A4808(&a, 2);
+        mRaceRecordUnitHandle__destroy(&a, 2);
     }
 }

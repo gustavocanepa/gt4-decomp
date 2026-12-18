@@ -37,14 +37,14 @@ struct Owner {
 typedef void (*FnS)(Str *, void *);
 typedef s32 (*FnR)(void *, Str *);
 
-extern "C" void func_00221AD0(void *, s32) throw();
-extern "C" void func_00221B28(void *, s32) throw();
+extern "C" void mNetConfHandle__destroy(void *, s32) throw();
+extern "C" void mNetConf__initHandleFromCast(void *, s32) throw();
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 extern "C" void MNetConf__DeleteAll(s32 *arg0, s32 arg1, s32 count, Obj **arg3) {
     s32 hv[4];
@@ -53,7 +53,7 @@ extern "C" void MNetConf__DeleteAll(s32 *arg0, s32 arg1, s32 count, Obj **arg3) 
     if (count > 0) {
         s32 *po = own;
         Str *ps;
-        func_00221B28(po, arg1);
+        mNetConf__initHandleFromCast(po, arg1);
         {
             Owner *ow = (Owner *)po[0];
             Obj *o = *arg3;
@@ -79,9 +79,9 @@ extern "C" void MNetConf__DeleteAll(s32 *arg0, s32 arg1, s32 count, Obj **arg3) 
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_00221AD0(po, 2);
+        mNetConfHandle__destroy(po, 2);
     }
 }

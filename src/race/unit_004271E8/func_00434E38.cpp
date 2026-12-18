@@ -3,7 +3,7 @@ struct W { unsigned long b0 : 1; unsigned long b1 : 1; unsigned long b2 : 7; uns
 struct O { long f0; W w; union { long f10; struct { int lo, f14; } q; }; };
 extern "C" void func_00434D80(O *) throw();
 extern "C" void func_00434FD0(void *, void *);
-extern "C" void func_0043A408(void *, int);
+extern "C" void race__resetVptrAndDeleteIfOwned_0043A408(void *, int);
 extern "C" void *func_0043DC20(void *);
 extern "C" void func_00440EC8(void *, long);
 extern "C" void func_00440F78(void *);

@@ -65,7 +65,7 @@ extern "C" Rec *func_00123500(s32);
 extern "C" s32 func_00123640(Obj *, s32);
 extern "C" s32 func_00123660(Obj *, s32);
 extern "C" s32 func_001236A0(Obj *, s32);
-extern "C" void func_004906F8(Font *, s32);
+extern "C" void engine__writeWordAt0x4C(Font *, s32);
 extern "C" void func_00490700(Font *, s32, s32, s32, s32);
 extern "C" void func_004A1638(s32);
 extern "C" void pglBlendFunc(s32, f32);
@@ -121,7 +121,7 @@ extern "C" void func_00120CF0(Obj *self, s32 arg1, Rect *rc) {
         old74 = f->f74;
     }
     resetBox(PDISTD__global_font_manager);
-    func_004906F8(PDISTD__global_font_manager, 0);
+    engine__writeWordAt0x4C(PDISTD__global_font_manager, 0);
     PDISTD__global_font_manager->f50 = 0;
     PDISTD__global_font_manager->f68 = 0;
     PDISTD__global_font_manager->f74 = 1;

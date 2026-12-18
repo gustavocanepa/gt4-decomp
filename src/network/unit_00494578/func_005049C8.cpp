@@ -1,5 +1,5 @@
-extern "C" void func_00504630(int) throw();
-extern "C" int func_00504640(void) throw();
+extern "C" void network__writeWordAtGlobal0x853480(int) throw();
+extern "C" int network__readWordFromGlobal0x853480(void) throw();
 extern "C" void func_00504728(void *) throw();
 extern "C" void func_005048D8(void *) throw();
 extern "C" void func_005049B8(int *) throw();
@@ -15,8 +15,8 @@ struct L {
 extern "C" int func_005049C8(void) {
     L l;
     int r = 0;
-    if (func_00504640() == 1) {
-        func_00504630(0);
+    if (network__readWordFromGlobal0x853480() == 1) {
+        network__writeWordAtGlobal0x853480(0);
         func_005049B8(&l.code);
         if (l.code == 0) {
             func_005048D8(l.a);
@@ -25,8 +25,8 @@ extern "C" int func_005049C8(void) {
         }
         if (r != 0) return -5;
     } else {
-        if (func_00504640() == 3) return -14;
-        if (func_00504640() == 2) return -5;
+        if (network__readWordFromGlobal0x853480() == 3) return -14;
+        if (network__readWordFromGlobal0x853480() == 2) return -5;
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-nosib */
-extern "C" void func_0050A9C0(int) throw();
-extern "C" int func_0050A9D0(void) throw();
+extern "C" void network__writeWordAtGlobal0x64A33C(int) throw();
+extern "C" int network__readWordFromGlobal0x64A33C(void) throw();
 extern "C" int func_0050AA68(void *) throw();
 extern "C" void func_0050AB40(int *) throw();
 extern "C" void func_0050AB50(void *) throw();
@@ -19,12 +19,12 @@ extern "C" int func_0050ABA8(void) {
     L l;
     char *pb;
     int r = 0;
-    if (func_0050A9D0() == 2) {
-        func_0050A9C0(0);
+    if (network__readWordFromGlobal0x64A33C() == 2) {
+        network__writeWordAtGlobal0x64A33C(0);
         return -0xA;
     }
-    if (func_0050A9D0() == 1) {
-        func_0050A9C0(0);
+    if (network__readWordFromGlobal0x64A33C() == 1) {
+        network__writeWordAtGlobal0x64A33C(0);
         func_0050AB40(&l.code);
         pb = l.b;
         if (l.code != 0x12) {

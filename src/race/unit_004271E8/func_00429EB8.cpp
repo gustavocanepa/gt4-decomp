@@ -21,7 +21,7 @@ struct Dst {
     int w10;
     int w14;
 };
-extern "C" u16 func_0042A3C0(u16 *);
+extern "C" u16 race__readU16At0x0(u16 *);
 extern "C" Src *func_0042A3C8(void *, int);
 extern "C" int func_00429EB8(Dst *out, O *o, int idx, int id) {
     if (idx >= 0 && id >= 0) {
@@ -30,7 +30,7 @@ extern "C" int func_00429EB8(Dst *out, O *o, int idx, int id) {
         if (e >= 0) {
             Blk *b = (Blk *)((char *)o->blks + (rec->s4 << 4));
             char *el = b->data + (e << 5);
-            int n = func_0042A3C0((u16 *)el);
+            int n = race__readU16At0x0((u16 *)el);
             int r = 0;
             if (id < n) {
                 Src *s = func_0042A3C8(el, id);

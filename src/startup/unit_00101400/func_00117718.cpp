@@ -27,7 +27,7 @@ struct Self {
 };
 extern "C" void func_00110CB8(void *, void *);
 extern "C" char *func_00445450(char *);
-extern "C" s64 func_004454C0(char *);
+extern "C" s64 race__readDoublewordAt0x0(char *);
 extern "C" s32 func_00445AE8(char *, s32);
 extern "C" s32 SPEC_DATABASE__CarEquipments__getDriveTrainType(char *);
 extern "C" s32 func_00445EE8(char *);
@@ -37,7 +37,7 @@ extern "C" char *func_00445FB8(char *);
 extern "C" char *SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" char *func_004472A0(void *);
 extern "C" s32 func_00448820(s64, void *);
-extern "C" s16 func_004488A0(void *);
+extern "C" s16 race__readS16At0xC(void *);
 extern "C" u32 func_00448908(void *);
 extern "C" char *func_005A609C(char *, const char *);
 
@@ -56,9 +56,9 @@ extern "C" void func_00117718(Self *self, W *w) {
     self->f4D0 = func_00445F70(c);
     func_005A609C(self->s4D4, func_00445FB8(c));
     self->f4E4 = SPEC_DATABASE__CarEquipments__getDriveTrainType(c);
-    func_00448820(func_004454C0(c), &d);
+    func_00448820(race__readDoublewordAt0x0(c), &d);
     self->f4E8 = func_00448908(&d);
-    s32 v = func_004488A0(&d);
+    s32 v = race__readS16At0xC(&d);
     self->f4B0 = 0;
     self->f4EC = v;
     self->f470 = one;

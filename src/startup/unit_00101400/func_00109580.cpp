@@ -2,8 +2,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00576788(s32);                         /* extern */
-s32 func_005767C0(s32);                         /* extern */
+s32 acquireLock(s32);                         /* extern */
+s32 releaseLock(s32);                         /* extern */
 
 struct func_00109580_var_s0 {
     s32 unk0;
@@ -17,7 +17,7 @@ void func_00109580(void **arg0, s32 (*arg1)(s32)) {
     void *var_s0;
 
     temp_s2 = (s32)((char *)arg0 + 0xC);
-    func_00576788(temp_s2);
+    acquireLock(temp_s2);
     var_s0 = *arg0;
     if (var_s0 != NULL) {
         do {
@@ -26,5 +26,5 @@ void func_00109580(void **arg0, s32 (*arg1)(s32)) {
             arg1(temp_a0);
         } while (var_s0 != NULL);
     }
-    func_005767C0(temp_s2);
+    releaseLock(temp_s2);
 }

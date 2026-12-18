@@ -10,16 +10,16 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" s32 func_001792D8(struct Buf00109C40 *arg0);
-extern "C" void func_001D26D8(s32 arg0);
-extern "C" void func_00179280(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" s32 mMemoryCardManager__initHandleFromCast(struct Buf00109C40 *arg0);
+extern "C" void media__pass2AsArg1(s32 arg0);
+extern "C" void mMemoryCardManagerHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MMemoryCardManager__requestPause(void) {
     struct Buf00109C40 buf;
     struct Inner *p;
 
-    func_001792D8(&buf);
+    mMemoryCardManager__initHandleFromCast(&buf);
     p = buf.ptr;
-    func_001D26D8(p->unk20);
-    func_00179280(&buf, 2);
+    media__pass2AsArg1(p->unk20);
+    mMemoryCardManagerHandle__destroy(&buf, 2);
 }

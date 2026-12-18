@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_00137DB8(s32 *arg0);
+extern "C" void mCarFace__initHandleFromCast(s32 *arg0);
 extern "C" s32 func_0013A960(s32 arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
-extern "C" void func_00137D60(s32 *arg0, s32 arg1);
+extern "C" void mCarFaceHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MCarFace__get_car_color(s32 *arg0) {
     s32 buf0[4];
@@ -15,7 +15,7 @@ extern "C" void MCarFace__get_car_color(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_00137DB8(p1);
+    mCarFace__initHandleFromCast(p1);
     adhoc__boxInt(buf0, func_0013A960(*p1));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -29,5 +29,5 @@ extern "C" void MCarFace__get_car_color(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_00137D60(p1, 2);
+    mCarFaceHandle__destroy(p1, 2);
 }

@@ -12,8 +12,8 @@ struct Str {
     char pad[0xC];
 };
 
-extern "C" void func_001978D0(void *);
-extern "C" void func_00197878(void *, s32);
+extern "C" void mPhotoRenderFace__initHandleFromCast(void *);
+extern "C" void mPhotoRenderFaceHandle__destroy(void *, s32);
 extern "C" void adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -33,9 +33,9 @@ extern "C" void MPhotoRenderFace__get_imageHeight(s32 *arg0) {
     s32 oldVal;
     f32 f;
 
-    func_001978D0(buf0);
+    mPhotoRenderFace__initHandleFromCast(buf0);
     v_s0 = *(s32 *)((char *)buf0[0] + 0xEC);
-    func_00197878(buf0, 0x2);
+    mPhotoRenderFaceHandle__destroy(buf0, 0x2);
     f = 0.0f;
     if (v_s0 != 0) {
         f = (f32)(((struct MPhotoRenderFace__get_imageHeight_v_s0 *)v_s0)->unk14 *

@@ -1,5 +1,0 @@
-extern int D_0086F7D8;
-
-int func_0054FE98(void) {
-    return D_0086F7D8;
-}

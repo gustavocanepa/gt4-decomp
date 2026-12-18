@@ -19,7 +19,7 @@ void func_00393548(int,int,float,float);
 void RaceTooltipDisplay__update(void *,float);
 void RaceDisplayObjectBase__update(void *);
 int RaceEventQueue__check(void *,int,int *,int);
-void func_003BEE58(void *,float);
+void race__adjustArg0By0x48ToOscillator_update(void *,float);
 int func_003D8B78() throw();
 int func_003D8C48(Obj *) throw();
 void func_003D9470(Obj *,float);
@@ -67,7 +67,7 @@ extern "C" void func_003D8DB8(Obj *p,int extraArg) {
   p->f90=(p->f90+step)&31;
   float dt=(float)step*0x1.111110p-6f;
   if(object) func_00475488(object,dt);
-  func_003BEE58((char *)p+0x298,dt);
+  race__adjustArg0By0x48ToOscillator_update((char *)p+0x298,dt);
   RaceDisplayObjectBase__update((char *)p+0x300);
   RaceDisplayObjectBase__update((char *)p+0x328);
   RaceTooltipDisplay__update((char *)p+0x358,dt);

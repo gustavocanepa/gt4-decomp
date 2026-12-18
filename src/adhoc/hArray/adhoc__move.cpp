@@ -22,9 +22,9 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_002ED618(void *);
+extern "C" void hArray__initHandleFromCast(void *);
 extern "C" void func_002F0138(s32, s32, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 
 struct adhoc__move_arg3 {
     u8 pad0[0x4];
@@ -36,10 +36,10 @@ extern "C" void adhoc__move(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 v_s1;
     s32 v_s0;
     if (arg2 == 0x2) {
-        func_002ED618(buf0);
+        hArray__initHandleFromCast(buf0);
         v_s1 = buf0[0];
         v_s0 = vcall_58((char *)(*(s32 *)(char *)arg3));
         func_002F0138(v_s1, v_s0, vcall_58((char *)(((struct adhoc__move_arg3 *)arg3)->unk4)));
-        func_002ED5C0(buf0, 0x2);
+        hArrayHandle__destroy(buf0, 0x2);
     }
 }

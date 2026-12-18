@@ -4,13 +4,13 @@ struct O {
     int m954;
 };
 extern "C" void func_00503C48(O *) throw();
-extern "C" void func_00576788(O *) throw();
-extern "C" void func_005767C0(O *) throw();
+extern "C" void acquireLock(O *) throw();
+extern "C" void releaseLock(O *) throw();
 
 struct Guard {
     O *o;
-    Guard(O *p) : o(p) { func_00576788(p); }
-    ~Guard() { func_005767C0(o); }
+    Guard(O *p) : o(p) { acquireLock(p); }
+    ~Guard() { releaseLock(o); }
 };
 
 extern "C" void func_00503AE0(O *o) {

@@ -12,17 +12,17 @@ struct H { Item *p; char pad[0xC]; };
 
 extern char D_00693BE8[];
 
-extern "C" void func_001BFE50(void *, int) throw();
-extern "C" void *func_001BFEA8(void *, void *) throw();
+extern "C" void mFavoriteHandle__destroy(void *, int) throw();
+extern "C" void *mFavorite__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" s32 func_004303B0(s32, s64);
 extern "C" s32 func_00447BB8(const char *);
 extern "C" s32 func_00447C78(const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -35,7 +35,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void MFavorite__has(void **arg0, void *arg1, s32 n, Obj **arg3) {
@@ -51,7 +51,7 @@ extern "C" void MFavorite__has(void **arg0, void *arg1, s32 n, Obj **arg3) {
         if (id == -1)
             id = func_00447C78(cs);
         H *ph = &h;
-        func_001BFEA8(ph, arg1);
+        mFavorite__initHandleFromCast(ph, arg1);
         adhoc__boxInt(&s, (void *)(~func_004303B0(ph->p->i10, id) != 0));
         if ((void *)arg0 != (void *)&s) {
             void *nv = s.p;
@@ -60,6 +60,6 @@ extern "C" void MFavorite__has(void **arg0, void *arg1, s32 n, Obj **arg3) {
             *arg0 = nv;
         }
         HInt__dtor(&s, 2);
-        func_001BFE50(ph, 2);
+        mFavoriteHandle__destroy(ph, 2);
     }
 }

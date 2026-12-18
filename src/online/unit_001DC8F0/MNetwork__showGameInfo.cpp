@@ -38,25 +38,25 @@ extern char D_00695AA0[];
 extern char D_006959E0[];
 
 extern "C" void MNetwork__getGameInfo(void *, void *, void *, void *);
-extern "C" void func_0023B1D8(void *, int);
+extern "C" void mShellHandle__destroy(void *, int);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(void *, const char *, const char *);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002EFBF0(void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
 extern "C" VObj **HArray__operator_index(void *, s32);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" void func_0057DA20(char *, const char *, ...);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = ((Rep **)s)[0] - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -84,7 +84,7 @@ extern "C" void MNetwork__showGameInfo(void **arg0, void *arg1, void *arg2, void
     Str hB0;
     s32 v4;
     Str *p10;
-    func_002EFBF0(&h10);
+    hArray__allocateHandle_002EFBF0(&h10);
     MNetwork__getGameInfo(&h10, arg1, arg2, arg3);
     p10 = &h10;
     if (p10->p == 0) {
@@ -123,7 +123,7 @@ extern "C" void MNetwork__showGameInfo(void **arg0, void *arg1, void *arg2, void
         str_release(p20);
         func_0023B478(pB0);
         func_0023CA78(pB0->p, buf, D_006959E0);
-        func_0023B1D8(pB0, 2);
+        mShellHandle__destroy(pB0, 2);
         adhoc__boxInt(pB0, 1);
         if ((void *)arg0 != (void *)pB0) {
             void *p = pB0->p;
@@ -137,5 +137,5 @@ extern "C" void MNetwork__showGameInfo(void **arg0, void *arg1, void *arg2, void
         }
         HInt__dtor(pB0, 2);
     }
-    func_002ED5C0(&h10, 2);
+    hArrayHandle__destroy(&h10, 2);
 }

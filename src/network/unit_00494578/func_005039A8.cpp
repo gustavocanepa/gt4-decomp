@@ -9,7 +9,7 @@ struct func_005039A8_obj {
 extern char D_006897A0[];
 
 extern "C" void func_005037F0(void *, s32);
-extern "C" void func_0057CA38(void *, s32);
+extern "C" void libstream__resetVptrAndDeleteIfOwned_0057CA38(void *, s32);
 extern "C" void func_00574DA8(void *, s32);
 extern "C" void func_005C1628(void *);
 
@@ -32,13 +32,13 @@ extern "C" void func_005039A8(void *self, s32 deleteFlags) {
     }
     list48 = (struct func_005039A8_obj *)((char *)self + 0x48);
     list48->unk8 = (s32)D_006897A0;
-    func_0057CA38(list48, 0);
+    libstream__resetVptrAndDeleteIfOwned_0057CA38(list48, 0);
     list3C = (struct func_005039A8_obj *)((char *)self + 0x3C);
     list3C->unk8 = (s32)D_006897A0;
-    func_0057CA38(list3C, 0);
+    libstream__resetVptrAndDeleteIfOwned_0057CA38(list3C, 0);
     list30 = (struct func_005039A8_obj *)((char *)self + 0x30);
     list30->unk8 = (s32)D_006897A0;
-    func_0057CA38(list30, 0);
+    libstream__resetVptrAndDeleteIfOwned_0057CA38(list30, 0);
     func_00574DA8(self, 2);
     if ((deleteFlags & 0x1) != 0) {
         return func_005C1628(self);

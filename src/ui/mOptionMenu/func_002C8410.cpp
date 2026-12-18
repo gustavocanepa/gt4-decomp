@@ -2,9 +2,9 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00206868(s32);                             /* extern */
-s32 func_0025C300(s32);                             /* extern */
-s32 func_00265D98(s32);                             /* extern */
+s32 ui__readWordAt0xA4_00206868(s32);                             /* extern */
+s32 ui__readWordAt0x5C_0025C300(s32);                             /* extern */
+s32 ui__testBit13At0x98(s32);                             /* extern */
 s32 func_00265F10(s32, s32);                /* extern */
 s32 mWidget__setActive(s32, s32);                /* extern */
 
@@ -19,14 +19,14 @@ void func_002C8410(void *arg0, s32 arg1) {
 
     temp_a0 = ((struct func_002C8410_arg0 *)arg0)->unkC4;
     if (temp_a0 != 0) {
-        var_s0 = func_00206868(temp_a0);
+        var_s0 = ui__readWordAt0xA4_00206868(temp_a0);
         if (var_s0 != 0) {
             do {
-                if (func_00265D98(var_s0) == 0) {
+                if (ui__testBit13At0x98(var_s0) == 0) {
                     mWidget__setActive(var_s0, 0);
                     func_00265F10(var_s0, 1);
                 }
-                var_s0 = func_0025C300(var_s0);
+                var_s0 = ui__readWordAt0x5C_0025C300(var_s0);
             } while (var_s0 != 0);
         }
     }

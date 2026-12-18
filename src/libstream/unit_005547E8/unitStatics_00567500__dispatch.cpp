@@ -9,7 +9,7 @@ extern char D_00655290[];
 extern char D_00689CD8[];
 
 extern "C" void func_00566DA8(void *a0);
-extern "C" void func_005659F8(struct S001C4BA8 *arg0, s32 arg1);
+extern "C" void libstream__resetVptrAndDeleteIfOwned_005659F8(struct S001C4BA8 *arg0, s32 arg1);
 
 extern "C" void unitStatics_00567500__dispatch(s32 initialize, s32 priority)
 {
@@ -20,7 +20,7 @@ extern "C" void unitStatics_00567500__dispatch(s32 initialize, s32 priority)
         if (initialize == 0) {
             struct S001C4BA8 *w = (struct S001C4BA8 *)D_00655290;
             w->f68 = D_00689CD8;
-            func_005659F8(w, 0);
+            libstream__resetVptrAndDeleteIfOwned_005659F8(w, 0);
         }
     }
 }

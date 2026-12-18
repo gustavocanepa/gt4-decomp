@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_00197048;
 extern BuiltinSymbol HSymbol__OP_INVERT_00197048;
 extern char D_00618A60[];
 extern char D_00692158[];
-extern "C" void func_00192B48(void);
-extern "C" void func_00192B70(void);
-extern "C" void func_00192B98(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mPhotoMapWindow__createScriptClass(void);
+extern "C" void mPhotoMapWindow__registerScriptClass(void);
+extern "C" void mPhotoMapWindow__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_00197048__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_00197048__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00197048, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00197048, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00197048, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00618A60, D_00692158, 0x164, func_00192B48, func_00192B70, func_00192B98);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00618A60, D_00692158, 0x164, mPhotoMapWindow__createScriptClass, mPhotoMapWindow__registerScriptClass, mPhotoMapWindow__clearScriptClass);
 }

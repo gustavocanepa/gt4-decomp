@@ -31,7 +31,7 @@ static inline void construct(String *str, const char *s) {
 }
 
 extern char D_0069DED8[]; /* "" */
-extern "C" void func_0030C5D8(char *buf, const char *s) throw();
+extern "C" void stl__vector__copy_ctor_0030C5D8(char *buf, const char *s) throw();
 extern "C" void func_0030CCF0(char *buf, char *a, char *b) throw();
 extern "C" int func_0030D8E0(String *s);
 
@@ -59,8 +59,8 @@ extern "C" String *func_0030D200(String *ret, const String *a, String *b) {
             char buf1[0x400];
             char buf2[0x400];
             char buf3[0x400];
-            func_0030C5D8(buf1, c_str(a));
-            func_0030C5D8(buf2, c_str(b));
+            stl__vector__copy_ctor_0030C5D8(buf1, c_str(a));
+            stl__vector__copy_ctor_0030C5D8(buf2, c_str(b));
             func_0030CCF0(buf3, buf1, buf2);
             construct(ret, buf3);
         }

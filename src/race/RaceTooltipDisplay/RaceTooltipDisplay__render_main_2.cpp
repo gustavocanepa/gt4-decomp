@@ -20,7 +20,7 @@ struct Self {
 extern "C" void RaceMessageDisplay__render_main(void *) throw();
 extern "C" void RaceEventDisplay__render_main(void *) throw();
 extern "C" void RaceDisplayObjectBase__setLocation(void *, s32, s32);
-extern "C" void RaceMiniMap__virtual_07(void *, s32, s32);
+extern "C" void RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(void *, s32, s32);
 extern "C" void RaceDisplayUtil__fillRectangle(f32, f32, f32, f32);
 extern "C" s32 func_003AFEC8(u32, f32);
 extern "C" void func_004AA168(s32);
@@ -41,11 +41,11 @@ extern "C" void RaceTooltipDisplay__render_main_2(Self *self) {
             f32 b = self->fC;
             s1->fC = b * a;
             RaceDisplayObjectBase__setLocation(s1, self->s4 + (self->s8 >> 1), s0);
-            RaceMiniMap__virtual_07(s1, (self->s8 * 15) >> 4, 0);
+            RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(s1, (self->s8 * 15) >> 4, 0);
             RaceMessageDisplay__render_main(s1);
             s2->fC = self->fC;
             RaceDisplayObjectBase__setLocation(s2, self->s4 + (self->s8 >> 1), s0);
-            RaceMiniMap__virtual_07(s2, (self->s8 * 15) >> 4, 0);
+            RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(s2, (self->s8 * 15) >> 4, 0);
             RaceEventDisplay__render_main(s2);
         }
     }

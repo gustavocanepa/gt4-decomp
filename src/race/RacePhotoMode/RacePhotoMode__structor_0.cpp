@@ -12,7 +12,7 @@ extern char RacePhotoModeCameraManager__vtable[];
 inline char *offset(void *p, int n) { return (char *)(n + (unsigned)p); }
 extern "C" void *RacePS2Base__structor_0(void *);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
-extern "C" void PhotoModeInput__structor_0(void *);
+extern "C" void PhotoModeInput__construct(void *);
 extern "C" int func_00575E60(int, int);
 extern "C" int func_00377C98(void *);
 extern "C" int func_0033D958(int);
@@ -27,7 +27,7 @@ extern "C" void RacePhotoMode__structor_0(Cam *o)
     RacePS2Base__structor_0(o);
     o->vt64 = RacePhotoMode__vtable;
     DynamicsConductorSinglePlayer__structor_1(s2);
-    PhotoModeInput__structor_0(s3);
+    PhotoModeInput__construct(s3);
     o->i1E634 = 0;
     o->i1E650 = 0;
     o->i1E654 = 0;

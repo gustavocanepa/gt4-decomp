@@ -43,7 +43,7 @@ struct ViewInfo {
     f32 fov;
 };
 
-extern "C" s32 func_00379440(void);
+extern "C" s32 race__return1_00379440(void);
 extern "C" f32 func_0035C788(void *);
 extern "C" void func_0036E950(f32 *, f32 *, f32 *);
 extern "C" void func_0036E9D8(f32 *) throw();
@@ -83,7 +83,7 @@ extern "C" s32 func_0037DC78(char *self, char *owner, s32 unused, char *car) {
     s32 active;
     s32 forced;
     char *race = 0;
-    func_00379440();
+    race__return1_00379440();
     active = 0;
     u8 wasActive = M2C_FIELD(self, u8 *, 0x180);
     if (M2C_FIELD(owner, char **, 0x84))

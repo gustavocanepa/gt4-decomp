@@ -8,7 +8,7 @@ extern "C" void func_0038BA90(void *, void *);
 extern "C" void func_0038BAB0(void *, void *);
 extern "C" void RaceDisplay__virtual_06(void *, s32);
 extern "C" void RaceSinglePlayer__initialize(void *, s32);
-extern "C" void func_003DF970(void *, void *);
+extern "C" void race__writeWordAt0x60(void *, void *);
 
 extern "C" void RaceChampionship__initialize(char *a, s32 arg1) {
     char *s3 = a + 0xE440;
@@ -38,7 +38,7 @@ extern "C" void RaceChampionship__initialize(char *a, s32 arg1) {
         *(char **)(*(char **)(a + 0xE424) + 0x14) = s2;
         func_0038BA90(a, *(void **)(a + 0xE410));
         func_0038B8D8(a, s0);
-        func_003DF970(s0, s2);
+        race__writeWordAt0x60(s0, s2);
     }
     RaceDisplay__virtual_06(s3, 1);
     *(char **)(s3 + 8) = a + 0x22708;

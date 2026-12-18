@@ -4,7 +4,7 @@ void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
 extern "C" {
-void func_003DD7D0(s32 *arg0);              /* extern */
+void race__clearWordAt0x0_003DD7D0(s32 *arg0);              /* extern */
 void func_003BB858(char *arg0);             /* extern */
 
 struct func_003C0108_list {
@@ -19,8 +19,8 @@ void func_003C0108(char *arg0) {
     s32 items;
     struct func_003C0108_list *l;
 
-    func_003DD7D0((s32 *)(arg0 + 0x920));
-    func_003DD7D0((s32 *)(arg0 + 0x924));
+    race__clearWordAt0x0_003DD7D0((s32 *)(arg0 + 0x920));
+    race__clearWordAt0x0_003DD7D0((s32 *)(arg0 + 0x924));
     i = 0;
     func_003BB858(arg0 + 0x928);
     l = *(struct func_003C0108_list **)(arg0 + 0x60);

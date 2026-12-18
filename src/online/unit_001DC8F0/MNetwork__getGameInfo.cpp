@@ -5,19 +5,19 @@ static inline s32 vcall(char *o) {
     VEntry *e = &((VObj *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_001DC650(void *, void *) throw();
-extern "C" void func_001DC5F8(void *, s32) throw();
-extern "C" s32 func_001F4C88(s32);
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
+extern "C" void mNetworkHandle__destroy(void *, s32) throw();
+extern "C" s32 online__readWordFromGlobal0x645FAC(s32);
 extern "C" void *func_001F3418(void *, s32, s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void MNetwork__getGameInfo(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4], buf1[4];
     s32 t1, nv, ov;
     s32 *p;
-    func_001DC650(buf0, arg1);
-    t1 = func_001F4C88(buf0[0]);
+    mNetwork__initHandleFromCast(buf0, arg1);
+    t1 = online__readWordFromGlobal0x645FAC(buf0[0]);
     if (arg2 > 0) t1 = vcall(*arg3);
     p = buf1;
     func_001F3418(p, buf0[0], t1);
@@ -28,6 +28,6 @@ extern "C" void MNetwork__getGameInfo(s32 *arg0, void *arg1, s32 arg2, char **ar
         if (ov != 0) RefCounter__release(ov);
         *arg0 = nv;
     }
-    func_002ED5C0(p, 2);
-    func_001DC5F8(buf0, 2);
+    hArrayHandle__destroy(p, 2);
+    mNetworkHandle__destroy(buf0, 2);
 }

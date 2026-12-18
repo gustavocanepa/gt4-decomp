@@ -35,12 +35,12 @@ struct Map {
  iterator end() { return t.end(); }
 };
 extern "C" int func_004CC380(void*,Data*,void*,unsigned,int);
-extern "C" void func_00576788(void*);
-extern "C" void func_005767C0(void*);
+extern "C" void acquireLock(void*);
+extern "C" void releaseLock(void*);
 struct Guard {
  void *p;
- Guard(void *v):p(v) {func_00576788(p);}
- ~Guard() {func_005767C0(p);}
+ Guard(void *v):p(v) {acquireLock(p);}
+ ~Guard() {releaseLock(p);}
 };
 struct Owner { void *vtable; void *list; Map map; int unused; char mutex[48]; };
 extern "C" int func_004CCFC0(Owner *s,int key,void *buf,unsigned len) {

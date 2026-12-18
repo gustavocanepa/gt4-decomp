@@ -4,7 +4,7 @@ struct Vec4 { f32 x, y, z, w; };
 struct B { s32 f0; Vec4 v4; };
 
 extern "C" void func_00203160(void *, void *);
-extern "C" B *func_0021A7A8(void *) throw();
+extern "C" B *ui__readWordAt0x14(void *) throw();
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
@@ -16,7 +16,7 @@ extern "C" void *func_005A48D8(void *, int, u32);
 
 extern "C" void MModel__virtual_01(void *self, s32 arg1) {
     Vec4 v;
-    B *base = func_0021A7A8(self);
+    B *base = ui__readWordAt0x14(self);
     if (base->f0 != 0) {
         s32 i = 0;
         func_005A48D8(&v, 0, 0x10);

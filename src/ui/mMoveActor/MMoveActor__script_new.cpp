@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002C0610(void *buf);
+extern "C" void mMoveActor__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002C0388(void *handle, s32 flags);
+extern "C" void mMoveActorHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MMoveActor__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002C0610(temporaryHandle);
+    mMoveActor__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MMoveActor__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002C0388(temporaryHandle, 2);
+    mMoveActorHandle__destroy(temporaryHandle, 2);
 }

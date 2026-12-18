@@ -41,7 +41,7 @@ public:
 
 typedef signed char s8; typedef float f32;
 extern "C" void *func_001C74B8(void *);
-extern "C" void func_001C74F8(void *,int);
+extern "C" void media__destroyAndDeleteIfOwned_001C74F8(void *,int);
 extern "C" void func_001C7648(void *,void *,void *,void *);
 extern "C" void func_00331608(void *) throw();
 extern "C" void func_00331930(void *,int,int) throw();
@@ -52,7 +52,7 @@ extern "C" u32 func_0046F490(void *);
 extern "C" void func_00575DA0(int) throw();
 
 extern "C" void *func_005A47D4(int,int,u32) throw();
-extern "C" void func_005CD6E8(void *,int,u32,s8 *);
+extern "C" void stl__vector__insert_fill_005CD6E8(void *,int,u32,s8 *);
 struct Dimensions { s32 x,y,w,h; };
 struct Body { vector<unsigned char, PlainAlloc<unsigned char> > v; Dimensions d; s32 type; Body(const Body &r):v(r.v) { d.x=r.d.x; d.y=r.d.y; d.w=r.d.w; d.h=r.d.h; type=r.type; } };
 struct Record { Body body; f32 scale; };
@@ -84,7 +84,7 @@ static inline void resize(Buffer *v, u32 n, const unsigned char &x)
         func_005A47D4((int)p, (int)finish, 0);
         v->finish -= finish - p;
     } else {
-        func_005CD6E8(v, (int)finish, n - size, (s8 *)&x);
+        stl__vector__insert_fill_005CD6E8(v, (int)finish, n - size, (s8 *)&x);
     }
 }
 
@@ -118,5 +118,5 @@ extern "C" void func_00335678(Owner *self) {
         resize(buf, func_0046F490(&big.body[0x85C]), 0);
     else
         resize(buf, 0, 0);
-    func_001C74F8(&big, 2);
+    media__destroyAndDeleteIfOwned_001C74F8(&big, 2);
 }

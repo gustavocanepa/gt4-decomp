@@ -22,20 +22,20 @@ struct Obj {
 extern Rep D_00659FA8;
 extern char D_0068EE18[];
 extern "C" {
-void func_0013BD50(void *, void *);
-void func_0013BD68(void *, int);
+void mCarGarageHandle__copyRetained(void *, void *);
+void mCarGarageHandle__destroy(void *, int);
 void func_00148080(void *, const char *);
 s32 func_00145AB8(void *);
 const char *func_00145E30(void *);
-int func_00147D80(void *);
+int gamedata__readWordAt0x14_00147D80(void *);
 void func_00153B50(void *, void *);
-void func_00326798(void *, s32, s32, const char *);
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
-s32 func_00441248(s32);
+s32 race__passWordAt0x490AsSecondArg_00441248(s32);
 s32 SPEC_DATABASE__CarEquipments__getVariationOrder(s32);
 s32 func_0057F260(const char *) throw();
-struct S00659988 *func_005C11A8(void);
+struct S00659988 *typeInfo__Char(void);
 char *func_005C2560(void *);
 void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -55,7 +55,7 @@ void func_0013A730(Obj *self, Str *name) {
         if (*handleField != 0) RefCounter__release(*handleField);
         *handleField = found;
     }
-    func_0013BD68(lookup.h, 2);
+    mCarGarageHandle__destroy(lookup.h, 2);
     M **subObjField = &self->m;
     if (__builtin_expect((int)*subObjField, 0)) {
         (*subObjField)->f98 = 1;
@@ -65,7 +65,7 @@ void func_0013A730(Obj *self, Str *name) {
         slot->fn((char *)subObj + slot->delta, 0);
         const char *name = func_00145E30(*handleField);
         func_00153B50(*subObjField, embedded);
-        func_0013BD50(lookup.h, handleField);
+        mCarGarageHandle__copyRetained(lookup.h, handleField);
         M *subObj2 = *subObjField;
         VEnt *slot2 = &subObj2->vt->e1c8;
         slot2->fn((char *)subObj2 + slot2->delta, lookup.h);
@@ -87,7 +87,7 @@ void func_0013A730(Obj *self, Str *name) {
         Rep *rep = (Rep *)lookup.st.p - 1;
         if (--rep->ref == 0) {
             s32 size = rep->cap + 0x10;
-            func_00326798(rep, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(rep, size, 4, typeInfo__Char()->name);
         }
     }
 }

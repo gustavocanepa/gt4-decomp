@@ -5,8 +5,8 @@ struct H {
     s32 p10;
 };
 
-extern "C" void func_0015AA68(void *arg0, int arg1);
-extern "C" void *func_0015AAC0(void *arg0);
+extern "C" void mCourseRecordUnitHandle__destroy(void *arg0, int arg1);
+extern "C" void *mCourseRecordUnit__initHandleFromCast(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -24,7 +24,7 @@ extern "C" void MCourseRecordUnit__getRankNum(s32 *arg0) {
     s32 v;
     s32 newVal;
     s32 oldVal;
-    func_0015AAC0(tmp);
+    mCourseRecordUnit__initHandleFromCast(tmp);
     v = func_00433470(get(tmp)->p10);
     pb = buf0;
     adhoc__boxInt(pb, v);
@@ -40,5 +40,5 @@ extern "C" void MCourseRecordUnit__getRankNum(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(pb, 2);
-    func_0015AA68(tmp, 2);
+    mCourseRecordUnitHandle__destroy(tmp, 2);
 }

@@ -1,15 +1,15 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Type { const char *name; };
 extern "C" {
-void func_001FEF38(void *, const void *);
-void func_001FEF50(void *,int);
-void *func_001FF1A0(void *);
-void *func_00326750(unsigned,int,const char *);
-void func_00326798(void *,int,int,const char *);
+void mActorHandle__copyRetained(void *, const void *);
+void mActorHandle__destroy(void *,int);
+void *RefHandle__initEmpty_001FF1A0(void *);
+void *adhoc__allocateAligned(unsigned,int,const char *);
+void adhoc__deallocateAligned(void *,int,int,const char *);
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
-void func_005769F0(void *);
-void func_00576A28(void *);
+void libstream__pass1AsArg1_005769F0(void *);
+void libstream__pass1AsArg1_00576A28(void *);
 Type *func_005DEA88();
 extern char D_008309D8[];
 }
@@ -17,9 +17,9 @@ inline void *operator new(unsigned int,void *p) throw() {return p;}
 struct Handle {
  void *p;
  int isNull() const { return p==0; }
- Handle() { func_001FF1A0(this); }
- Handle(const Handle &v) { func_001FEF38(this,&v); }
- ~Handle() {func_001FEF50(this,2);}
+ Handle() { RefHandle__initEmpty_001FF1A0(this); }
+ Handle(const Handle &v) { mActorHandle__copyRetained(this,&v); }
+ ~Handle() {mActorHandle__destroy(this,2);}
  Handle &operator=(const Handle &v) {
   void *n=v.p;
   if(this!=&v) {
@@ -65,7 +65,7 @@ struct List {
  CIt end() const {return node;}
  unsigned size() const {unsigned n=0;distance1(begin(),end(),n);return n;}
  Node *create(const Handle &v) {
-  Node *p=(Node *)func_00326750(12,4,func_005DEA88()->name);
+  Node *p=(Node *)adhoc__allocateAligned(12,4,func_005DEA88()->name);
   new(&p->data) Handle(v);
   return p;
  }
@@ -85,14 +85,14 @@ struct List {
   next->prev=prev;
   pos.node->data.~Handle();
   Node *n=pos.node;
-  func_00326798(n,12,4,func_005DEA88()->name);
+  adhoc__deallocateAligned(n,12,4,func_005DEA88()->name);
   return It(next);
  }
 };
 extern "C" void func_00266D20(char *self,Handle *value,int index) {
  if(index>=0) {
   List *list=(List *)(self+0x60);
-  func_005769F0(D_008309D8);
+  libstream__pass1AsArg1_005769F0(D_008309D8);
   if((unsigned)index<list->size()) {
    It iter=list->begin();
    for(int i=0;i<index;++i) iter++;
@@ -103,6 +103,6 @@ extern "C" void func_00266D20(char *self,Handle *value,int index) {
    for(int i=0;i<n;++i) list->push_back(Handle());
    list->push_back(*value);
   }
-  func_00576A28(D_008309D8);
+  libstream__pass1AsArg1_00576A28(D_008309D8);
  }
 }

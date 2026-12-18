@@ -1,5 +1,5 @@
-extern "C" void *func_001792D8(void *h);
-extern "C" void func_00179280(void *h, int in_chrg);
+extern "C" void *mMemoryCardManager__initHandleFromCast(void *h);
+extern "C" void mMemoryCardManagerHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MMemoryCardManager__get_progress(Ref *out)
 {
     Handle h;
-    func_001792D8(&h);
+    mMemoryCardManager__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_00179280(&h, 2);
+    mMemoryCardManagerHandle__destroy(&h, 2);
 }

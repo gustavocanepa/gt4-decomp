@@ -3,10 +3,10 @@ struct Str { char *p; };
 struct Obj { int a; char pad[12]; void *data; char pad2[12]; };
 extern char D_00697A98[];
 extern "C" void *func_002147D8(void *, Str *, int *) throw();
-extern "C" void func_00291018(void *, int *);
-extern "C" void func_00291030(void *, Obj *);
-extern "C" void func_00272708(Obj *, int);
-extern "C" void func_00272828(Obj *);
+extern "C" void RefHandle__initRetained_00291018(void *, int *);
+extern "C" void RefHandle__copyRetained_00291030(void *, Obj *);
+extern "C" void RefHandle__destroy_00272708(Obj *, int);
+extern "C" void mFlashPS2__allocateHandle(Obj *);
 extern "C" void func_00272880(int, void *, int);
 extern "C" void func_004AE230(Obj *, const char *, int);
 
@@ -28,7 +28,7 @@ extern "C" void *mUpdateContextPS2__virtual_70(void *ret, void *self, Str *name,
         func_004AE230(po, c_str(name), 1);
         if (__builtin_expect(po->a, 0)) {
             z1 = 0;
-            func_00291018(ret, &z1);
+            RefHandle__initRetained_00291018(ret, &z1);
             return ret;
         } else {
             p = o.data;
@@ -38,14 +38,14 @@ extern "C" void *mUpdateContextPS2__virtual_70(void *ret, void *self, Str *name,
         p = func_002147D8(self, name, &sp0);
         if (p == 0) {
             z2 = 0;
-            func_00291018(ret, &z2);
+            RefHandle__initRetained_00291018(ret, &z2);
             return ret;
         }
     }
     Obj *out = &o;
-    func_00272828(out);
+    mFlashPS2__allocateHandle(out);
     func_00272880(out->a, p, sp0);
-    func_00291030(ret, out);
-    func_00272708(out, 2);
+    RefHandle__copyRetained_00291030(ret, out);
+    RefHandle__destroy_00272708(out, 2);
     return ret;
 }

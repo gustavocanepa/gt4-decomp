@@ -1,5 +1,5 @@
 /* Script accessor MGame.get_assist_tcs_2p (inferred from the symbol name): second player's TCS flag, setter when an argument is given, getter otherwise.
- * Same block as the ASM accessor (state at +0x10 of the handle from func_0015F3E0, second-player assist block at state+0x140) but the word at +0x58
+ * Same block as the ASM accessor (state at +0x10 of the handle from mGame__initHandleFromCast, second-player assist block at state+0x140) but the word at +0x58
  * of the block (state+0x198), i.e. the next flag after ASM's +0x54. Setter: (args[0] via vtable slot 0x58) != 0 into the word; getter: adhoc__boxInt boxes (word != 0)
  * and the result is assigned to ret with retain-new / release-old. TCS meaning inferred from the name. */
 #include "types.h"
@@ -26,8 +26,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_0015F3E0(void *);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void mGame__initHandleFromCast(void *);
+extern "C" void mGameHandle__destroy(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -38,9 +38,9 @@ extern "C" void MGame__get_assist_tcs_2p(s32 *ret, void *ctx, s32 argc, char **a
     s32 assistBlock;
     s32 newVal;
     s32 oldVal;
-    func_0015F3E0(handle);
+    mGame__initHandleFromCast(handle);
     assistBlock = *(s32 *)((char *)handle[0] + 0x10) + 0x140;
-    func_0015F388(handle, 0x2);
+    mGameHandle__destroy(handle, 0x2);
     if (argc > 0) {
         *(s32 *)((char *)assistBlock + 0x58) = vcall_58((char *)(*(s32 *)(char *)args)) != 0;
     } else {

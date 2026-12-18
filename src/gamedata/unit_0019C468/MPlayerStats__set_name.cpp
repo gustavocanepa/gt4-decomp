@@ -26,11 +26,11 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_0019C180(void *arg0, int arg1);
-extern "C" void func_0019C1D8(void *arg0, void *arg1);
+extern "C" void mPlayerStatsHandle__destroy(void *arg0, int arg1);
+extern "C" void mPlayerStats__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0019DB28(s32 arg0, Str *arg1);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 extern "C" void MPlayerStats__set_name(void *arg0, void *arg1, void *arg2, Obj **arg3) {
     Str s;
@@ -41,14 +41,14 @@ extern "C" void MPlayerStats__set_name(void *arg0, void *arg1, void *arg2, Obj *
         e->fn(&s, (char *)o + e->delta);
     }
     s32 *pb = buf;
-    func_0019C1D8(pb, arg1);
+    mPlayerStats__initHandleFromCast(pb, arg1);
     func_0019DB28(*pb, &s);
-    func_0019C180(pb, 2);
+    mPlayerStatsHandle__destroy(pb, 2);
     {
         Rep *q = (Rep *)(s.p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
 }

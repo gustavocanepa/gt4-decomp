@@ -1,5 +1,5 @@
-extern "C" void func_00576788(void *m);
-extern "C" void func_005767C0(void *m);
+extern "C" void acquireLock(void *m);
+extern "C" void releaseLock(void *m);
 extern "C" void func_00574EE8(void *m);
 
 struct VEntry {
@@ -25,13 +25,13 @@ struct Obj {
 extern "C" void func_00109BA8(Obj *self)
 {
     void *m = self->lock;
-    func_00576788(m);
+    acquireLock(m);
     Sub *s = self->sub;
     if (s != 0) {
         VEntry *e = (VEntry *)(s->vt + 0x208);
         e->fn((char *)s + e->delta);
     }
-    func_005767C0(m);
+    releaseLock(m);
     func_00574EE8(m);
     if (self->f60 != 0) {
         VEntry *e = (VEntry *)(self->vt64 + 0x48);

@@ -28,7 +28,7 @@ struct mSelectBox {
 
 extern "C" f32 mWidget__getWindowW(struct C *arg0);
 extern "C" f32 mWidget__getWindowH(struct C *arg0);
-extern "C" f32 func_002D4980(Obj *arg0);
+extern "C" f32 ui__readFloatAt0xB8_002D4980(Obj *arg0);
 extern "C" s32 func_0057CE60(Obj *arg0);
 
 extern "C" f32 func_002D6598(struct mSelectBox *arg0) {
@@ -56,7 +56,7 @@ extern "C" f32 func_002D6598(struct mSelectBox *arg0) {
     } else {
         f20 = mWidget__getWindowH((struct C *)arg0);
     }
-    f22 = f21 + func_002D4980((Obj *)arg0);
+    f22 = f21 + ui__readFloatAt0xB8_002D4980((Obj *)arg0);
     sub = (Obj *)((char *)arg0 + 0xBC);
     n = func_0057CE60(sub) - 1;
     temp2 = f21 * arg0->unkD4;
@@ -67,7 +67,7 @@ extern "C" f32 func_002D6598(struct mSelectBox *arg0) {
         if (arg0->unkD8 == 0) {
             var_f1 = (f20 - f3) * 0x1.0p-1f;
         } else if (arg0->unkD8 == 1) {
-            var_f1 = func_002D4980((Obj *)arg0);
+            var_f1 = ui__readFloatAt0xB8_002D4980((Obj *)arg0);
         }
     } else {
         temp2 = temp2 * 0x1.0p-1f;

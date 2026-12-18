@@ -7,7 +7,7 @@ void *memcpy(void *, const void *, unsigned int);
 #define M2C_ARRAY(base, T, off, idx) (((struct { char pad[off]; T a[1]; } *)(base))->a[idx])
 
 void *func_00359538(void *);
-s32 func_00359F50(void *);
+s32 race__forwardWordAt0x10_00359F50(void *);
 f32 func_0035A008(f32, f32);
 
 struct func_003F7E20_temp_v0 {
@@ -37,7 +37,7 @@ f32 func_003F7E20(void *arg0, s32 arg1) {
         var_v0 = M2C_ARRAY(temp_v0, s8, 0x3C, arg1) > 0;
     }
     if (var_v0 != 0) {
-        var_f0 = temp_s1->unk468 * func_0035A008(M2C_FIELD(func_00359F50(arg0), f32 *, 0x30), temp_s1->unk56C - temp_s1->unk578);
+        var_f0 = temp_s1->unk468 * func_0035A008(M2C_FIELD(race__forwardWordAt0x10_00359F50(arg0), f32 *, 0x30), temp_s1->unk56C - temp_s1->unk578);
     }
     return var_f0;
 }

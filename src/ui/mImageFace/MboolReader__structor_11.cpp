@@ -14,14 +14,14 @@ extern char MstringReader__vtable[], MboolReader__vtable[], D_0066CC48[];
 extern "C" char *func_005C2560(StringRep *);
 extern "C" String *func_005C2630(String *,u32,u32,const char *,u32);
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *,u32,u32,const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,u32,u32,const char *);
 extern "C" int MfloatReader__structor_6(void *,void *);
 extern "C" int func_0020FD38(void *,String *,void *);
 extern "C" void MReaderBase__dtor(void *,int);
 extern "C" String *func_0020FE28(String *,void *,String *);
 extern "C" void func_002A35F8(void *,String *);
-extern "C" int MVectorReader__structor_0(void *,void *);
+extern "C" int MVectorReader__initWordAt0x4AndPointerAt0x0(void *,void *);
 extern "C" void MVectorReader__dtor(void *,int);
 extern "C" void func_002A39F0(void *,int,int);
 extern "C" void func_002A3A30(void *,int,int);
@@ -59,7 +59,7 @@ static inline void construct(String *str) {
 
 static inline StringRep *rep(const String *str) { return (StringRep *)str->dat - 1; }
 static inline void copy(String *str, const String *src) { str->dat = grab(rep(src)); }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(StringRep) + ((StringRep *)ptr)->res); }
 static inline void release(StringRep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(String *str) { release(rep(str)); }
@@ -100,12 +100,12 @@ extern "C" int MboolReader__structor_11(Face *self, void *reader) {
  if(result5) { assign_vec(&self->uv[0],f.a.vec.start[0].a[0],f.a.vec.start[0].a[1]); assign_vec(&self->uv[1],f.a.vec.start[1].a[0],f.a.vec.start[1].a[1]); assign_vec(&self->uv[2],f.a.vec.start[2].a[0],f.a.vec.start[2].a[1]); assign_vec(&self->uv[3],f.a.vec.start[3].a[0],f.a.vec.start[3].a[1]); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 
  int result6;
- { construct(&f.f.s,D_0069B800); Cb *cb=&f.g.cb; MVectorReader__structor_0(cb,&f.d.v);
+ { construct(&f.f.s,D_0069B800); Cb *cb=&f.g.cb; MVectorReader__initWordAt0x4AndPointerAt0x0(cb,&f.d.v);
  result6=func_0020FD38(reader,&f.f.s,cb); MVectorReader__dtor(cb,2); destroy(&f.f.s); }
  if(result6) { func_002A39F0(self,(int)get_x(&f.d.v),(int)get_y(&f.d.v)); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 
  int result7;
- { construct(&f.h.s,D_0069B810); Cb *cb=&f.i.cb; MVectorReader__structor_0(cb,&f.f.v);
+ { construct(&f.h.s,D_0069B810); Cb *cb=&f.i.cb; MVectorReader__initWordAt0x4AndPointerAt0x0(cb,&f.f.v);
  result7=func_0020FD38(reader,&f.h.s,cb); MVectorReader__dtor(cb,2); destroy(&f.h.s); }
  if(result7) { func_002A3A30(self,(int)get_x(&f.f.v),(int)get_y(&f.f.v)); destroy_vec(&f.a.vec); destroy(&f.path.s); return 1; }
 destroy_vec(&f.a.vec); destroy(&f.path.s); return 0; }

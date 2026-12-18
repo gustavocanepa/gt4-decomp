@@ -1,15 +1,15 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef unsigned int u32;
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
-extern "C" void func_00312370(void *, void *) throw();
-extern "C" void func_00312318(void *, int) throw();
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__initHandleFromCast(void *, void *) throw();
+extern "C" void hStringHandle__destroy(void *, int) throw();
+extern "C" void hString__allocateHandle(void *, void *);
 struct Rep { u32 len, cap, ref, selfish;
- static void operator delete(void *p,u32 n) { func_00326798(p,n,4,func_005C11A8()->name); }
+ static void operator delete(void *p,u32 n) { adhoc__deallocateAligned(p,n,4,typeInfo__Char()->name); }
  void release() { if(--ref==0) operator delete(this,sizeof(Rep)+cap); }
 };
 struct Str { char *p; char pad[12]; };
@@ -60,12 +60,12 @@ extern "C" void string__substr(H *out,H *src,int mode,void **args) {
  H h2;
  Str s2;
  if(mode==0) {
- func_00312370(&s,src);
+ hString__initHandleFromCast(&s,src);
  H *p=&h0;
- func_00312370(p,src);
+ hString__initHandleFromCast(p,src);
  assign(out,p);
- func_00312318(p,2);
- func_00312318(&s,2);
+ hStringHandle__destroy(p,2);
+ hStringHandle__destroy(&s,2);
  return;
  }
  if(mode==1) {
@@ -74,9 +74,9 @@ extern "C" void string__substr(H *out,H *src,int mode,void **args) {
  Str *ps=&s1;
  substring(ps,&s,start,-1);
  H *p=&h1;
- func_00314B20(p,ps);
+ hString__allocateHandle(p,ps);
  assign(out,p);
- func_00312318(p,2);
+ hStringHandle__destroy(p,2);
  release(ps);
  release(&s);
  } else {
@@ -86,9 +86,9 @@ extern "C" void string__substr(H *out,H *src,int mode,void **args) {
  Str *ps=&s2;
  substring(ps,&s,start,count);
  H *p=&h2;
- func_00314B20(p,ps);
+ hString__allocateHandle(p,ps);
  assign(out,p);
- func_00312318(p,2);
+ hStringHandle__destroy(p,2);
  release(ps);
  release(&s);
  }

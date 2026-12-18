@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004628C0(s32);                             /* extern */
+s32 engine__add0x20ToInput(s32);                             /* extern */
 s32 func_00559B60(s32, s32);                    /* extern */
 s32 func_00559C30(s32, s32);                    /* extern */
 s32 func_00559CC8();                                /* extern */
@@ -21,7 +21,7 @@ s32 func_00462900(struct func_00462900_arg0 *arg0) {
     s32 temp_v0;
 
     if (arg0->unk20 == 0) {
-        temp_s0 = func_004628C0(arg0->unk4);
+        temp_s0 = engine__add0x20ToInput(arg0->unk4);
         temp_v0 = func_00559CC8();
         arg0->unk20 = temp_v0;
         func_00559B60(temp_v0, temp_s0);

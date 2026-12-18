@@ -27,17 +27,17 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_00137D60(void *arg0, int arg1);
-extern "C" void func_00137DB8(void *arg0);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mCarFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarFace__initHandleFromCast(void *arg0);
 extern "C" void func_0013A3D8(s32 arg0, Str *arg1);
 
 extern "C" void MCarFace__setImagePath(void *arg0, s32 arg1, s32 n, Obj **args) {
     s32 tmp[4];
     Str s;
     Str *ps;
-    func_00137DB8(tmp);
+    mCarFace__initHandleFromCast(tmp);
     {
         Obj *o = *args;
         s32 h;
@@ -52,8 +52,8 @@ extern "C" void MCarFace__setImagePath(void *arg0, s32 arg1, s32 n, Obj **args) 
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
-    func_00137D60(tmp, 2);
+    mCarFaceHandle__destroy(tmp, 2);
 }

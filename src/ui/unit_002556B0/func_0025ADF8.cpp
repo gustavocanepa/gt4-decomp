@@ -14,9 +14,9 @@ struct HeapName {
     const char *name;
 };
 
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" HeapName *func_005C11A8(void);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" HeapName *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" void *func_005DEAC8(void);
@@ -60,7 +60,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -87,10 +87,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -129,23 +129,23 @@ struct Face {
     s32 pad;
     char *vt;
 };
-extern "C" Face *func_0025C2A0(Face *);
-extern "C" Face *func_00206868(Face *);
-extern "C" Face *func_0025C300(Face *);
-extern "C" HSymID *func_00305548(Face *);
+extern "C" Face *ui__readWordAt0x54_0025C2A0(Face *);
+extern "C" Face *ui__readWordAt0xA4_00206868(Face *);
+extern "C" Face *ui__readWordAt0x5C_0025C300(Face *);
+extern "C" HSymID *adhoc__add0x10ToInput_00305548(Face *);
 extern "C" void func_005D4AD8(const char *, ...);
 extern "C" void func_0057DA20(char *, const char *, ...) throw();
 extern "C" char *func_005A609C(char *, const char *);
 
 extern "C" HSymID func_0025ADF8(Face *self, const Str &name) {
     HSymID id = HSymID__GetID(name);
-    Face *root = func_0025C2A0(self);
+    Face *root = ui__readWordAt0x54_0025C2A0(self);
     if (root == 0) return id;
     Set used;
     VEntry *e = (VEntry *)(root->vt + 0x1B0);
     if (e->fn((char *)root + e->delta)) {
-        for (Face *p = func_00206868(root); p != 0; p = func_0025C300(p)) {
-            if (p != self) used.insert(*func_00305548(p));
+        for (Face *p = ui__readWordAt0xA4_00206868(root); p != 0; p = ui__readWordAt0x5C_0025C300(p)) {
+            if (p != self) used.insert(*adhoc__add0x10ToInput_00305548(p));
         }
     }
     Set::iterator it = used.find(id);

@@ -16,7 +16,7 @@ extern "C" int func_0054D820(int, void (*)(), void *);
 extern "C" void func_0054FDD0(Obj *, int);
 extern "C" void *func_00564610(void *, int, int, int, int);
 extern "C" int func_005ADAA0(Thread *);
-extern "C" void func_0054DB18(int);
+extern "C" void network__writeWordAtGlobal0x86F61C(int);
 extern "C" void func_005AEDE0(int, State *);
 extern "C" void func_0054F7E0(State *self, int n, int stride, int arg3, int extra) {
  Thread thr;
@@ -45,7 +45,7 @@ extern "C" void func_0054F7E0(State *self, int n, int stride, int arg3, int extr
  thr.x20=0;
  int tid=func_005ADAA0(&thr);
  self->thread=tid;
- func_0054DB18(tid);
+ network__writeWordAtGlobal0x86F61C(tid);
  D_0064C4C4=1;
  func_005AEDE0(tid,self);
 }

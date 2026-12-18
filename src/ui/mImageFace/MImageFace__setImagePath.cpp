@@ -27,10 +27,10 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_002A0D20(void *arg0, int arg1);
-extern "C" void func_002A0D78(void *arg0, void *arg1);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" void mImageFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mImageFace__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_002A35F8(Obj *self, Str *src);
 
 extern "C" void MImageFace__setImagePath(void *arg0, void *arg1, s32 n, Obj **args) {
@@ -39,7 +39,7 @@ extern "C" void MImageFace__setImagePath(void *arg0, void *arg1, s32 n, Obj **ar
     Str *ps;
     s32 h;
     if (n == 1) {
-        func_002A0D78(tmp, arg1);
+        mImageFace__initHandleFromCast(tmp, arg1);
         {
             Obj *o = *args;
             VEntry *e;
@@ -53,9 +53,9 @@ extern "C" void MImageFace__setImagePath(void *arg0, void *arg1, s32 n, Obj **ar
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_002A0D20(tmp, 2);
+        mImageFaceHandle__destroy(tmp, 2);
     }
 }

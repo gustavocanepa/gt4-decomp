@@ -1,13 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Mutex { int w[2]; };
 
-extern "C" void func_00576788(Mutex *m);
-extern "C" void func_005767C0(Mutex *m);
+extern "C" void acquireLock(Mutex *m);
+extern "C" void releaseLock(Mutex *m);
 
 struct ScopedLock {
     Mutex *m;
-    ScopedLock(Mutex *mutex) : m(mutex) { func_00576788(m); }
-    ~ScopedLock() { func_005767C0(m); }
+    ScopedLock(Mutex *mutex) : m(mutex) { acquireLock(m); }
+    ~ScopedLock() { releaseLock(m); }
 };
 
 struct Range {

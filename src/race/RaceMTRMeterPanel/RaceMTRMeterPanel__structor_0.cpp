@@ -22,7 +22,7 @@ struct Self {
 extern char RaceMTRMeterPanel__vtable[];
 extern "C" s32 RaceDisplayObjectBase__structor_0(void *);
 extern "C" void RaceMTRMeter__structor_0(void *) throw();
-extern "C" void func_003AC3D8(void *, int) throw();
+extern "C" void race__writeWordPairAt0x6CAnd0x18(void *, int) throw();
 
 static inline void vc(Meter *m, s32 off, s32 a, s32 b) {
     VEntry *e = (VEntry *)(m->vt + off);
@@ -44,7 +44,7 @@ extern "C" void RaceMTRMeterPanel__structor_0(Self *arg0) {
     p = arg0->m;
     i = 0;
     do {
-        func_003AC3D8(p, i);
+        race__writeWordPairAt0x6CAnd0x18(p, i);
         i++;
         vc(p, 0x38, 0, 0);
         vc(p, 0x40, 0x80, 0x80);

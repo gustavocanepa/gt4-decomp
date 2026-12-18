@@ -8,7 +8,7 @@ struct Obj {
 };
 extern char D_00689740[];
 extern "C" s32 func_00500DD8(void *) throw();
-extern "C" void func_005041A0(void *);
+extern "C" void network__clearWordPairAt0x4And0x0(void *);
 extern "C" int func_00500F70(Obj *self) {
     s32 i = 15;
     func_00500DD8(self);
@@ -17,7 +17,7 @@ extern "C" int func_00500F70(Obj *self) {
     char *a0 = p;
     do {
         i -= 1;
-        func_005041A0(a0);
+        network__clearWordPairAt0x4And0x0(a0);
         p += 8;
         a0 = p;
     } while (i != -1);

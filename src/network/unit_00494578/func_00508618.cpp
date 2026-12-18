@@ -31,16 +31,16 @@ extern "C" void func_005087D0(void);
 extern "C" void func_00507A68(void);
 extern "C" void func_00506A98(void);
 extern "C" int func_0050A338(int);
-extern "C" int func_0050A958(void);
-extern "C" int func_0050A968(void);
+extern "C" int network__readWordFromGlobal0x64A30C(void);
+extern "C" int network__readWordFromGlobal0x64A308(void);
 extern "C" int func_0050B460(int, int, int, Msg *);
 extern "C" void func_0053B310(char *, unsigned *);
 
 extern "C" int func_00508618(int arg0, Cfg cfg, int arg2, int arg3) {
     Msg m;
     unsigned sp40;
-    if (D_00853538 == 0 || func_0050A968() != 1) return -5;
-    if (func_0050A958() == 0) return -6;
+    if (D_00853538 == 0 || network__readWordFromGlobal0x64A308() != 1) return -5;
+    if (network__readWordFromGlobal0x64A30C() == 0) return -6;
     if (D_0064A260 == 5) {
         func_0053B310(D_00853548, &sp40);
         if (sp40 < 0x1F) return -10;

@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_002C3E80;
 extern BuiltinSymbol HSymbol__OP_INVERT_002C3E80;
 extern char D_006198E0[];
 extern char D_0069C4F0[];
-extern "C" void func_002C29C0(void);
-extern "C" void func_002C29E8(void);
-extern "C" void func_002C2A10(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mMusic__createScriptClass(void);
+extern "C" void mMusic__registerScriptClass(void);
+extern "C" void mMusic__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_002C3E80__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_002C3E80__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_002C3E80, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_002C3E80, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_002C3E80, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006198E0, D_0069C4F0, 0x24, func_002C29C0, func_002C29E8, func_002C2A10);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006198E0, D_0069C4F0, 0x24, mMusic__createScriptClass, mMusic__registerScriptClass, mMusic__clearScriptClass);
 }

@@ -2,7 +2,7 @@
 /* Inferred from its callers (MOption__clearButtonFunction and the other button/analog config
  * methods): resolves the config list a script call names. The first argument is an index, the
  * second a name; the name's C string is taken (and the temporary string released), the option
- * object is reached through the handle func_0017FB28 builds, and its table at +0x11D0 yields the
+ * object is reached through the handle mOption__initHandleFromCast builds, and its table at +0x11D0 yields the
  * group for the index (virtual slot 0x40), which yields the list for the name (slot 0x20). */
 typedef int s32;
 typedef short s16;
@@ -20,10 +20,10 @@ struct Inner { char pad[0x10]; Owner *owner; };
 struct Handle { Inner *p; s32 pad[3]; };
 
 extern char D_00692090[];
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_0017FB28(Handle *, s32);
-extern "C" void func_0017FAD0(Handle *, s32) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void mOption__initHandleFromCast(Handle *, s32);
+extern "C" void mOptionHandle__destroy(Handle *, s32) throw();
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -38,7 +38,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 static inline s32 to_int(VObj *o) {
@@ -60,9 +60,9 @@ extern "C" List *func_001908C0(s32 self, Arg *args) {
         str_release(&name);
     }
     Handle h;
-    func_0017FB28(&h, self);
+    mOption__initHandleFromCast(&h, self);
     Table *table = &h.p->owner->table;
-    func_0017FAD0(&h, 2);
+    mOptionHandle__destroy(&h, 2);
     VEntry *e = (VEntry *)(table->vtbl + 0x40);
     Table *group = ((Table *(*)(void *, s32))e->fn)((char *)table + e->delta, index);
     VEntry *f = (VEntry *)(group->vtbl + 0x20);

@@ -75,7 +75,7 @@ extern const char D_006D16A0[];
 extern const char D_006D16C8[];
 extern const char D_006D16E0[];
 extern const char D_006D16F8[];
-extern "C" const char *func_005A74C8(int code);
+extern "C" const char *runtime__returnZero_005A74C8(int code);
 
 extern "C" const char *func_005A62C0(int code) {
     const char *s;
@@ -157,7 +157,7 @@ extern "C" const char *func_005A62C0(int code) {
     case 122: s = D_006D16C8; break;
     case 116: s = D_006D16E0; break;
     default:
-        s = func_005A74C8(code);
+        s = runtime__returnZero_005A74C8(code);
         if (s == 0)
             s = D_006D16F8;
         break;

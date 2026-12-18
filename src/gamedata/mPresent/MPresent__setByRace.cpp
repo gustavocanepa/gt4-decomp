@@ -20,8 +20,8 @@ struct Out {
     s32 unk10;
 };
 
-extern "C" void func_0019F9B0(void *arg0, int arg1);
-extern "C" void func_0019FA08(void *arg0, void *arg1);
+extern "C" void mPresentHandle__destroy(void *arg0, int arg1);
+extern "C" void mPresent__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_00439DE0(s32 arg0, s32 arg1);
 
 extern "C" void MPresent__setByRace(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) {
@@ -35,9 +35,9 @@ extern "C" void MPresent__setByRace(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) 
         obj = arg3->obj;
         entry = obj->vtbl + 11;
         result = entry->fn((char *)obj + entry->delta);
-        func_0019FA08(buf, arg1);
+        mPresent__initHandleFromCast(buf, arg1);
         outp = (Out *)buf[0];
         func_00439DE0(outp->unk10, result);
-        func_0019F9B0(buf, 2);
+        mPresentHandle__destroy(buf, 2);
     }
 }

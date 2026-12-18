@@ -16,8 +16,8 @@ struct Obj {
     char *vtbl;
 };
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
 extern "C" s32 func_0044A288(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, int arg1);
@@ -46,7 +46,7 @@ extern "C" void MCarGarage__isRemovedNormalType(void **arg0, void *arg1, s32 n, 
     if (n > 0) {
         Handle h0;
         Handle h;
-        func_0013BDC0(&h0, arg1);
+        mCarGarage__initHandleFromCast(&h0, arg1);
         {
             s32 v = func_0044A288(vcall(*args));
             Handle *ph = &h;
@@ -54,6 +54,6 @@ extern "C" void MCarGarage__isRemovedNormalType(void **arg0, void *arg1, s32 n, 
             assign(arg0, ph);
             HInt__dtor(ph, 2);
         }
-        func_0013BD68(&h0, 2);
+        mCarGarageHandle__destroy(&h0, 2);
     }
 }

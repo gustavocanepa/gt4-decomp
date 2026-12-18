@@ -1,11 +1,11 @@
 struct Mutex;
-extern "C" void func_00576788(Mutex *m);
-extern "C" void func_005767C0(Mutex *m);
+extern "C" void acquireLock(Mutex *m);
+extern "C" void releaseLock(Mutex *m);
 
 struct Guard {
     Mutex *m;
-    Guard(Mutex *mutex) : m(mutex) { func_00576788(m); }
-    ~Guard() { func_005767C0(m); }
+    Guard(Mutex *mutex) : m(mutex) { acquireLock(m); }
+    ~Guard() { releaseLock(m); }
 };
 
 struct Table;

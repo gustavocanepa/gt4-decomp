@@ -10,8 +10,8 @@ typedef int s32; typedef long s64; typedef signed char s8; typedef float f32;
 extern "C" {
 void func_0036F710(void *,float,float,float,float) throw();
 float func_0036F778(void *,float) throw();
-void func_0036F948(void *,float,float,float,float) throw();
-void func_0036F968(void *,float) throw(); void func_0036F970(void *,float) throw(); void func_0036F978(void *,float) throw();
+void race__adjustArg0By0x8_0036F948(void *,float,float,float,float) throw();
+void race__writeFloatAt0x0(void *,float) throw(); void race__writeFloatAt0x4(void *,float) throw(); void race__writeFloatAt0x24(void *,float) throw();
 void func_00378CB8(void *,void *) throw(); float func_00578598(void *);
 void *func_005A48D8(void *,int,unsigned);
 }
@@ -52,15 +52,15 @@ extern "C" void func_0037E4D8(char *self, void *baseParam, s32 param2, s32 param
     func_0036F710(self + 0x228, 0x1.999998p-4f, func_00578598(rng) * 0x1.3333320000000p-2f, 1.0f, 0x1.47ae14p-7f);
     M2C_FIELD(self, f32 *, 0x244) = (f32) (func_0036F778(((s8 *)&sp_), func_00578598(rng)) * 0x1.9999980000000p-1f);
     M2C_FIELD(self, f32 *, 0x248) = (f32) (func_0036F778(((s8 *)&sp_), func_00578598(rng)) * 0x1.9999980000000p-1f);
-    func_0036F948(curveBlock, 0x1.999998p-4f, 0x1.3333320000000p-2f, 1.0f, 0x1.47ae14p-7f);
-    func_0036F968(curveBlock, 0x0.0p+0f);
-    func_0036F970(curveBlock, 0x0.0p+0f);
-    func_0036F978(curveBlock, 0x1.0000000000000p-1f);
+    race__adjustArg0By0x8_0036F948(curveBlock, 0x1.999998p-4f, 0x1.3333320000000p-2f, 1.0f, 0x1.47ae14p-7f);
+    race__writeFloatAt0x0(curveBlock, 0x0.0p+0f);
+    race__writeFloatAt0x4(curveBlock, 0x0.0p+0f);
+    race__writeFloatAt0x24(curveBlock, 0x1.0000000000000p-1f);
     if (func_00578598(rng) < 0x1.3333320000000p-1f) {
-        func_0036F948(curveBlock, 0x1.999998p-4f, func_00578598(rng) * 0x1.3333320000000p-2f, 1.0f, 0x1.47ae14p-7f);
-        func_0036F968(curveBlock, (func_00578598(rng) * 0x1.4000000000000p+5f) - 0x1.4000000000000p+4f);
-        func_0036F970(curveBlock, (func_00578598(rng) * 0x1.4000000000000p+5f) - 0x1.4000000000000p+4f);
-        func_0036F978(curveBlock, (func_00578598(rng) * 0x1.0000000000000p-1f) + 0x1.9999980000000p-3f);
+        race__adjustArg0By0x8_0036F948(curveBlock, 0x1.999998p-4f, func_00578598(rng) * 0x1.3333320000000p-2f, 1.0f, 0x1.47ae14p-7f);
+        race__writeFloatAt0x0(curveBlock, (func_00578598(rng) * 0x1.4000000000000p+5f) - 0x1.4000000000000p+4f);
+        race__writeFloatAt0x4(curveBlock, (func_00578598(rng) * 0x1.4000000000000p+5f) - 0x1.4000000000000p+4f);
+        race__writeFloatAt0x24(curveBlock, (func_00578598(rng) * 0x1.0000000000000p-1f) + 0x1.9999980000000p-3f);
     }
     M2C_FIELD(self, f32 *, 0x224) = 0x0.0p+0f;
     if (func_00578598(rng) < 0x1.3333320000000p-3f) {

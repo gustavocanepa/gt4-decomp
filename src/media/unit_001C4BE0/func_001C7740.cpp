@@ -7,8 +7,8 @@ struct Obj {
     int count; Pair pairs[3];
     void *dest; int size; int used;
 };
-extern "C" int func_001C7730(void *) throw();
-extern "C" float func_001C7738(void *) throw();
+extern "C" int media__readWordAt0x0(void *) throw();
+extern "C" float media__readFloatAt0x0(void *) throw();
 extern "C" void func_0046E920(Stream *, int);
 extern "C" int func_0046EA08(Stream *);
 extern "C" void func_0046EB40(Stream *, void *, int);
@@ -32,19 +32,19 @@ extern "C" int func_001C7740(Obj *o, int type) {
         left -= 4;
         func_0046EB40(s, buf, 4);
         if (s->error) goto error;
-        if (func_001C7730(buf) != 1) break;
+        if (media__readWordAt0x0(buf) != 1) break;
         if (left < 4) break;
         left -= 4;
         func_0046EB40(s, buf, 4);
         if (s->error) goto error;
-        n = func_001C7730(buf);
+        n = media__readWordAt0x0(buf);
         if ((unsigned)n >= 4) break;
         for (int i = 0; i < n; i++) {
             if (left < 8) goto done;
             func_0046EB40(s, buf, 8);
             left -= 8;
-            o->pairs[i].x = func_001C7738(buf);
-            o->pairs[i].y = func_001C7738(buf + 4);
+            o->pairs[i].x = media__readFloatAt0x0(buf);
+            o->pairs[i].y = media__readFloatAt0x0(buf + 4);
         }
         o->count = n;
         break;

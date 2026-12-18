@@ -41,16 +41,16 @@ extern char D_0068E7F8[];
 
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
 extern "C" int func_004487D8(const char *arg0, s32 *dest);
-extern "C" u8 func_004488A8(s32 *a0);
+extern "C" u8 race__readU8At0xE(s32 *a0);
 extern "C" int func_00448E50(int arg0);
 extern "C" s32 func_0057F260(const char *s);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -70,7 +70,7 @@ static inline void release(Str *s) {
     Rep *q = (Rep *)s->p - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -90,7 +90,7 @@ extern "C" void MCarData__GetCountry(void **arg0, s32 arg1, VObj **arg2) {
         vcall(&u.s, *arg2);
         func_004487D8(c_str(&u.s), dest);
         release(&u.s);
-        src = (const char *)func_00448E50(func_004488A8(dest));
+        src = (const char *)func_00448E50(race__readU8At0xE(dest));
         ps = &s;
         {
             Rep *r = &D_00659FA8;
@@ -104,7 +104,7 @@ extern "C" void MCarData__GetCountry(void **arg0, s32 arg1, VObj **arg2) {
             ps->p = d;
         }
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
-        func_00314B20(pu, ps);
+        hString__allocateHandle(pu, ps);
         if ((void *)arg0 != (void *)pu) {
             void *p = pu->s.p;
             if (p != 0) {
@@ -115,7 +115,7 @@ extern "C" void MCarData__GetCountry(void **arg0, s32 arg1, VObj **arg2) {
             }
             *arg0 = p;
         }
-        func_00312318(pu, 2);
+        hStringHandle__destroy(pu, 2);
         release(ps);
     }
 }

@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_001DC650(void *);
+extern "C" void mNetwork__initHandleFromCast(void *);
 extern "C" void func_001F49E0(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
+extern "C" void mNetworkHandle__destroy(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_002ED5C0(void *, s32);
+extern "C" void hArrayHandle__destroy(void *, s32);
 
 extern "C" void MNetwork__getGameListFilter(s32 *arg0) {
     s32 buf0[4];
@@ -30,9 +30,9 @@ extern "C" void MNetwork__getGameListFilter(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s0 = buf1;
-    func_001DC650(p_s0);
+    mNetwork__initHandleFromCast(p_s0);
     func_001F49E0(buf0, *p_s0);
-    func_001DC5F8(p_s0, 0x2);
+    mNetworkHandle__destroy(p_s0, 0x2);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -44,5 +44,5 @@ extern "C" void MNetwork__getGameListFilter(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_002ED5C0(buf0, 0x2);
+    hArrayHandle__destroy(buf0, 0x2);
 }

@@ -1,10 +1,10 @@
 struct Obj;
-extern "C" float func_00355D80(Obj *o);
+extern "C" float race__readFloatAt0x788(Obj *o);
 extern "C" void func_00355E40(Obj *o, float d);
-extern "C" void func_00355D60(Obj *o, float v);
+extern "C" void race__writeFloatAt0x788(Obj *o, float v);
 
 extern "C" float func_00355F08(Obj *o, float x) {
-    float have = func_00355D80(o);
+    float have = race__readFloatAt0x788(o);
     func_00355E40(o, -x);
     if (have < x) {
         float d = x - have;
@@ -13,6 +13,6 @@ extern "C" float func_00355F08(Obj *o, float x) {
     } else {
         have -= x;
     }
-    func_00355D60(o, have);
+    race__writeFloatAt0x788(o, have);
     return x;
 }

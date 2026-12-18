@@ -17,7 +17,7 @@ extern char D_006C3B40[];
 
 char *func_005A6E50(char *s, const char *delim);
 int func_0053B5E0(const char *a, const char *b, int n);
-long func_005A7170(const char *s, char **end, int base);
+long newlib__strtoul_005A7170(const char *s, char **end, int base);
 char *func_0053B538(char **s, const char *delim);
 int func_0053B508(int c) __attribute__((const));
 int func_0057F260(const char *s);
@@ -39,7 +39,7 @@ int func_0053B858(char *buf, func_0053B858_Resp *resp) {
         if (line == 0) {
             if (func_0053B5E0(tok, "http/1.", 7) != 0) goto out;
             val = tok + 9;
-            status = func_005A7170(tok + 9, 0, 10);
+            status = newlib__strtoul_005A7170(tok + 9, 0, 10);
             resp->status = status;
             if (status != 200) goto out;
         } else {
@@ -59,7 +59,7 @@ int func_0053B858(char *buf, func_0053B858_Resp *resp) {
             switch (i) {
             case 0:
                 if (func_0053B5E0(func_0053B538(&val, "="), "max-age", 7) == 0) {
-                    resp->maxAge = func_005A7170(val, 0, 10);
+                    resp->maxAge = newlib__strtoul_005A7170(val, 0, 10);
                 }
                 break;
             case 1:
@@ -81,7 +81,7 @@ int func_0053B858(char *buf, func_0053B858_Resp *resp) {
                 func_005A6AB0(resp->date, val, 0x200);
                 break;
             case 7:
-                resp->contentLength = func_005A7170(val, 0, 10);
+                resp->contentLength = newlib__strtoul_005A7170(val, 0, 10);
                 break;
             case 8:
                 func_005A6AB0(resp->contentLanguage, val, 0x200);

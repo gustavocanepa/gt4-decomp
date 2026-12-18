@@ -15,7 +15,7 @@ struct Pad {
 
 extern "C" s32 func_003FAB98(s32);
 extern "C" s32 func_00426A90(char *);
-extern "C" s32 func_00426A88(char *);
+extern "C" s32 race__readWordAt0x174(char *);
 
 extern "C" void func_003FB1E0(Pad *p) {
     char *dev = p->dev;
@@ -26,7 +26,7 @@ extern "C" void func_003FB1E0(Pad *p) {
     p->port = *(s32 *)(dev + 0x1C4);
     busy = func_003FAB98(p->port);
     trig = func_00426A90(dev);
-    held = func_00426A88(dev);
+    held = race__readWordAt0x174(dev);
     p->trig = trig;
     p->held = held;
     if (held & 1) {

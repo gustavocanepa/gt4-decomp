@@ -4,7 +4,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_00592418(void **, u64, s32);       /* extern */
-s32 func_00593020(s32);                         /* extern */
+s32 libio__ostream__flush(s32);                         /* extern */
 
 struct func_00592860_temp_v1 {
     char pad0[0x4];
@@ -23,7 +23,7 @@ void **func_00592860(void **arg0, s64 arg1) {
     if (temp_v1->unk1A == 0) {
         temp_v0 = temp_v1->unk4;
         if (temp_v0 != 0) {
-            func_00593020(temp_v0);
+            libio__ostream__flush(temp_v0);
         }
         var_a0 = 1;
     }

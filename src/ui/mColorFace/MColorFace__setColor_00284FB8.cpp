@@ -16,14 +16,14 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00284B70(void *);
-extern "C" void func_00203678(void *, void *);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void mColorFace__initHandleFromCast(void *);
+extern "C" void mColorObject__initHandleFromCast(void *, void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void func_00286210(s32, s32, s32);
-extern "C" void func_00203620(void *, s32);
-extern "C" void func_00284B18(void *, s32);
+extern "C" void mColorObjectHandle__destroy(void *, s32);
+extern "C" void mColorFaceHandle__destroy(void *, s32);
 
 extern "C" void MColorFace__setColor(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -34,17 +34,17 @@ extern "C" void MColorFace__setColor(s32 *arg0, void *arg1, s32 arg2, char **arg
     s32 *p_s0;
     if (arg2 > 0) {
         v_s3 = -0x1;
-        func_00284B70(buf0);
+        mColorFace__initHandleFromCast(buf0);
         p_s2 = buf1;
-        func_00203678(p_s2, arg3);
+        mColorObject__initHandleFromCast(p_s2, arg3);
         p_s0 = buf2;
         if (!((arg2 < 0x2))) {
-            func_002FC8C8(p_s0, (char **)(arg3 + 1));
-            v_s3 = func_002FE250(*p_s0);
+            hInt__initHandleFromCast(p_s0, (char **)(arg3 + 1));
+            v_s3 = adhoc__readWordAt0x10_002FE250(*p_s0);
             HInt__dtor(p_s0, 0x2);
         }
         func_00286210(buf0[0], *p_s2 + 0x10, v_s3);
-        func_00203620(p_s2, 0x2);
-        func_00284B18(buf0, 0x2);
+        mColorObjectHandle__destroy(p_s2, 0x2);
+        mColorFaceHandle__destroy(buf0, 0x2);
     }
 }

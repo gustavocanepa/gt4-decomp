@@ -1,6 +1,6 @@
 typedef int s32;
 
-extern s32 func_00441248(s32 a);
+extern s32 race__passWordAt0x490AsSecondArg_00441248(s32 a);
 extern s32 func_00445738(s32 a);
 
 struct func_001465B8_arg0 {
@@ -9,5 +9,5 @@ struct func_001465B8_arg0 {
 };
 
 s32 func_001465B8(void *arg0) {
-    return func_00445738(func_00441248(((struct func_001465B8_arg0 *)arg0)->unk14));
+    return func_00445738(race__passWordAt0x490AsSecondArg_00441248(((struct func_001465B8_arg0 *)arg0)->unk14));
 }

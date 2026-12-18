@@ -16,9 +16,9 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_0023DDF0(void *arg0, int arg1);
-extern "C" void func_0023DE48(void *arg0, void *arg1);
-extern "C" void func_0023FB28(void *arg0, s32 arg1);
+extern "C" void mSoundHandle__destroy(void *arg0, int arg1);
+extern "C" void mSound__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void ui__forwardWordAt0x14ToCallWithNonzeroWordAt0x14(void *arg0, s32 arg1);
 
 struct A {
     void *p;
@@ -29,8 +29,8 @@ extern "C" void MSound__pauseStream(void *arg0, void *arg1, s32 arg2, char **arg
     if (arg2 == 1) {
         A a;
         s32 v = vcall_58(*arg3) != 0;
-        func_0023DE48(&a, arg1);
-        func_0023FB28(a.p, v);
-        func_0023DDF0(&a, 2);
+        mSound__initHandleFromCast(&a, arg1);
+        ui__forwardWordAt0x14ToCallWithNonzeroWordAt0x14(a.p, v);
+        mSoundHandle__destroy(&a, 2);
     }
 }

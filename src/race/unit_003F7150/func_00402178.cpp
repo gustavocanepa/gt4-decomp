@@ -1,9 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Same family as func_00401048: the limit p is clamped to [0, 0.4] in place; the magnitude of
- * the value func_0040CEA0(self) below 0.5 returns a fresh reading, below
+ * the value race__readFloatAt0x60Via0x0_0040CEA0(self) below 0.5 returns a fresh reading, below
  * p + 0.5 gives 0.5, and above it is mapped linearly from [p + 0.5, 1] onto [0.5, 1] and
  * clamped to [0, 1]; the sign is restored. Map is a two-point line (slope k, offset c). */
-extern "C" float func_0040CEA0(void *);
+extern "C" float race__readFloatAt0x60Via0x0_0040CEA0(void *);
 static inline float max_s(float a, float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline float min_s(float a, float b) { float r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 struct Pair { float a, b; };
@@ -22,10 +22,10 @@ static inline void clamp_in(float *v, float lo, float hi) { *v = min_s(max_s(*v,
 extern "C" float func_00402178(void *self, float p) {
     float zero = 0.0f;
     clamp_in(&p, zero, 0.4f);
-    float x = func_0040CEA0(self);
+    float x = race__readFloatAt0x60Via0x0_0040CEA0(self);
     float sign = 1.0f;
     if (x < zero) { x = -x; sign = -1.0f; }
-    if (x < 0.5f) return func_0040CEA0(self);
+    if (x < 0.5f) return race__readFloatAt0x60Via0x0_0040CEA0(self);
     float t = p + 0.5f;
     if (x < t) return sign * 0.5f;
     Map line(t, 1.0f, 0.5f, 1.0f);

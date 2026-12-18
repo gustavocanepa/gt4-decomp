@@ -6,7 +6,7 @@ struct Obj {
 };
 extern "C" void func_00576100(void *lock);
 extern "C" void func_00576140(void *lock);
-extern "C" void func_004AC470(void *p);
+extern "C" void network__forwardToFree(void *p);
 extern "C" char D_0084D5A0[];
 
 extern "C" void func_004AFD50(Obj *o)
@@ -20,5 +20,5 @@ extern "C" void func_004AFD50(Obj *o)
     }
     func_00576140(D_0084D5A0);
     if (p)
-        func_004AC470(p);
+        network__forwardToFree(p);
 }

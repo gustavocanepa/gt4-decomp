@@ -10,15 +10,15 @@ struct S00659988 { const char *name; };
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, s32) throw();
-extern "C" void func_001DC650(void *, s32) throw();
+extern "C" void mNetworkHandle__destroy(void *, s32) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, s32) throw();
 extern "C" s32 func_001F7648(s32, const char *);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(RefCounter *);
 extern "C" void RefCounter__release(RefCounter *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -31,13 +31,13 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void MNetwork__sayGame(s32 *dst, s32 a1, s32 n, Obj **pobj) {
     struct F { s32 h[4]; Str s; } fr;
     if (n > 0) {
-        func_001DC650(fr.h, a1);
+        mNetwork__initHandleFromCast(fr.h, a1);
         Obj *o = *pobj;
         VE *e = (VE *)(o->vtbl + 0x18);
         e->fn(&fr.s, (char *)o + e->delta);
@@ -56,6 +56,6 @@ extern "C" void MNetwork__sayGame(s32 *dst, s32 a1, s32 n, Obj **pobj) {
             *dst = x;
         }
         HInt__dtor(ps, 2);
-        func_001DC5F8(fr.h, 2);
+        mNetworkHandle__destroy(fr.h, 2);
     }
 }

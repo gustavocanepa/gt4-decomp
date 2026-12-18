@@ -7,8 +7,8 @@
    _S_heap_size 0x617A84) get their addresses from tools/resolve_symbols.py. */
 #include <stl_config.h>
 extern "C" void *func_00575DC8(unsigned int);
-extern "C" void func_005A3140(int) __attribute__((noreturn));
+extern "C" void newlib__exit(int) __attribute__((noreturn));
 #define malloc func_00575DC8
-#define __THROW_BAD_ALLOC func_005A3140(1)
+#define __THROW_BAD_ALLOC newlib__exit(1)
 #include <stl_alloc.h>
 template char *__default_alloc_template<false, 0>::_S_chunk_alloc(size_t, int &);

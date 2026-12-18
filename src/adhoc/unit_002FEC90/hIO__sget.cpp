@@ -36,8 +36,8 @@ struct VObj {
 
 extern Rep D_00659FA8;
 
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005CB368(Str *s, s32 pos, s32 n1, s32 n2, char c);
 
@@ -52,7 +52,7 @@ static inline void release(Str *s) {
     Rep *q = s->rep();
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 

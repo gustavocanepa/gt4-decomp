@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_00248C48(struct Buf00109C40 *arg0);
+extern "C" void mToolTipFace__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_00249FB8(s32 arg0);
-extern "C" void func_00248BF0(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mToolTipFaceHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MToolTipFace__attach(void) {
     struct Buf00109C40 buf;
 
-    func_00248C48(&buf);
+    mToolTipFace__initHandleFromCast(&buf);
     func_00249FB8(buf.unk0);
-    func_00248BF0(&buf, 2);
+    mToolTipFaceHandle__destroy(&buf, 2);
 }

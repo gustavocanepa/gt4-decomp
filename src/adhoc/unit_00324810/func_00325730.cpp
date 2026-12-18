@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern int HSymbol__nil_00325BD0;
-extern "C" void func_00323D08(void *);
+extern "C" void RefHandle__initEmpty_00323D08(void *);
 extern "C" int func_00325860(void *);
 extern "C" void func_00574D78(void *);
 
@@ -26,7 +26,7 @@ extern "C" int func_00325730(void *arg0) {
         --n;
         p->b = HSymbol__nil_00325BD0;
         ++p;
-        func_00323D08(h);
+        RefHandle__initEmpty_00323D08(h);
     } while (n != -1);
     return func_00325860(arg0);
 }

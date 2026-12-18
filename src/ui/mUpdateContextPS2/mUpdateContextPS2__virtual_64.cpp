@@ -31,8 +31,8 @@ struct Color {
 extern Viewport D_006184D0;
 extern Ring D_00618588;
 
-extern "C" s32 func_00251BD0(void *);
-extern "C" char *func_00251BD8(void *, s32);
+extern "C" s32 ui__readWordAt0xB8(void *);
+extern "C" char *ui__readWordIndexedAt0xBCStride4(void *, s32);
 extern "C" void func_00105378(void *, void *);
 extern "C" void func_00105528(void *);
 extern "C" void func_001054A0(void *, s32);
@@ -41,7 +41,7 @@ extern "C" void pglDepthMask(s32);
 extern "C" void func_004A2930(s32, s32, s32, s32);
 extern "C" void func_002030C0(Color *, void *);
 extern "C" u32 func_00202EA8(Color *, float);
-extern "C" void func_00203118(Color *, s32);
+extern "C" void ui__destroyAndDeleteIfOwned(Color *, s32);
 extern "C" void func_004A3078(u32);
 extern "C" void func_004A3230(s32);
 extern "C" void func_004AB040(s32);
@@ -63,10 +63,10 @@ extern "C" void mUpdateContextPS2__virtual_64(char *self)
     if (*(s32 *)(self + 0xE4) != 0)
         return;
     i = 0;
-    n = func_00251BD0(self);
+    n = ui__readWordAt0xB8(self);
     if (n > 0) {
         do {
-            char *o = func_00251BD8(self, i++);
+            char *o = ui__readWordIndexedAt0xBCStride4(self, i++);
             if (*(s32 *)(o + 0x6E4) != 0) {
                 VEntry *e = (VEntry *)(*(char **)(o + 4) + 0x190);
                 e->fn(o + e->delta);
@@ -90,7 +90,7 @@ extern "C" void mUpdateContextPS2__virtual_64(char *self)
         func_004A2930(1, 1, 1, 1);
         func_002030C0(&c, self + 0x118);
         rgb = func_00202EA8(&c, 1.0f);
-        func_00203118(&c, 2);
+        ui__destroyAndDeleteIfOwned(&c, 2);
         func_004A3078((rgb & 0xFFFFFF) | 0x80000000);
         func_004A3230(1);
     } else {
@@ -113,7 +113,7 @@ extern "C" void mUpdateContextPS2__virtual_64(char *self)
     func_004A2930(1, 1, 1, 0);
     if (n > 0) {
         do {
-            char *o = func_00251BD8(self, i);
+            char *o = ui__readWordIndexedAt0xBCStride4(self, i);
             i++;
             if (*(s32 *)(o + 0x6E4) != 0)
                 mEnterEvent__structor_0(o);

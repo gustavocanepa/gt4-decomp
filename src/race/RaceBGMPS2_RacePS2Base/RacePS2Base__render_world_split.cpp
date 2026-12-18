@@ -13,8 +13,8 @@ extern "C" int func_00105250(void *);                   /* extern */
 extern "C" void func_00105280(void *, int);          /* extern */
 extern "C" int func_001052E0(void *, int, int, int); /* extern */
 extern "C" void func_001053F8(void *, s32);              /* extern */
-extern "C" void func_00105440(void *, s32);              /* extern */
-extern "C" void func_00105450(void *, s32);              /* extern */
+extern "C" void startup__writeWordTripleAt0x18_0x8_0x10(void *, s32);              /* extern */
+extern "C" void startup__writeWordTripleAt0x1C_0xC_0x14(void *, s32);              /* extern */
 extern "C" void func_001054A0(void *, int);          /* extern */
 extern "C" int func_00105528(void *);                   /* extern */
 extern "C" void func_001056A0(void *);                   /* extern */
@@ -31,7 +31,7 @@ extern "C" void func_00397D48(void *);                      /* extern */
 extern "C" void func_00397DF8(void *);                      /* extern */
 extern "C" void func_003985A0(void *, void *);              /* extern */
 extern "C" void func_00398650(void *, void *);              /* extern */
-extern "C" void func_003B7B68(void *, int);             /* extern */
+extern "C" void race__writeWordAt0xA30(void *, int);             /* extern */
 extern "C" void func_003B80E8(void *, void *);           /* extern */
 extern "C" void func_003B8848(void *);                      /* extern */
 extern "C" void func_003B88C8(void *);                      /* extern */
@@ -41,7 +41,7 @@ extern "C" void func_003E5338(void *);                      /* extern */
 extern "C" void func_003E7CC8(void *, void *, int, s16); /* extern */
 extern "C" void func_0044E9A0(void *, void *, void *, s32, int, int, f32); /* extern */
 extern "C" int ModelSet2__texLOD(int);                     /* extern */
-extern "C" void func_00456828(f32);                         /* extern */
+extern "C" void engine__writeFloatAtGlobal0x6238AC(f32);                         /* extern */
 extern "C" int ModelSet2__texLevel(int);                     /* extern */
 extern "C" void func_00456918(f32);                     /* extern */
 extern "C" void func_004A1638(int);                     /* extern */
@@ -81,17 +81,17 @@ extern "C" void RacePS2Base__render_world_split(char *arg0, char *arg1, s32 arg2
     temp_s5 = M2C_FIELD(temp_v1, char *(**)(char *, int), 4)(arg0 + M2C_FIELD(temp_v1, s16 *, 0), 0);
     func_00105250(((s8 *)&sp_));
     sp_.sp4 = 0;
-    func_00105440(((s8 *)&sp_), M2C_FIELD(arg1, s32 *, 0x18));
-    func_00105450(((s8 *)&sp_), M2C_FIELD(arg1, s32 *, 0x1C) * 2);
+    startup__writeWordTripleAt0x18_0x8_0x10(((s8 *)&sp_), M2C_FIELD(arg1, s32 *, 0x18));
+    startup__writeWordTripleAt0x1C_0xC_0x14(((s8 *)&sp_), M2C_FIELD(arg1, s32 *, 0x1C) * 2);
     func_001054A0(((s8 *)&sp_), (D_006184D0.f1c != 0) ? 9 : 0);
     func_00105528(((s8 *)&sp_));
     func_00105250(&sp_.sp40);
     sp_.sp44 = 0x31;
-    func_00105440(&sp_.sp40, M2C_FIELD(arg1, s32 *, 0x18));
-    func_00105450(&sp_.sp40, M2C_FIELD(arg1, s32 *, 0x1C) * 2);
+    startup__writeWordTripleAt0x18_0x8_0x10(&sp_.sp40, M2C_FIELD(arg1, s32 *, 0x18));
+    startup__writeWordTripleAt0x1C_0xC_0x14(&sp_.sp40, M2C_FIELD(arg1, s32 *, 0x1C) * 2);
     func_001054A0(&sp_.sp40, (D_006184D0.f1c != 0) ? 9 : 0);
     func_001053F8(&sp_.sp40, D_006184D0.f134);
-    func_00456828(M2C_FIELD(temp_s3, f32 *, 0x50));
+    engine__writeFloatAtGlobal0x6238AC(M2C_FIELD(temp_s3, f32 *, 0x50));
     func_001052E0(&sp_.sp80, 2, 0x100, 0x100);
     if ((arg2 == 0) || !hasFlag(0x100000, M2C_FIELD(temp_s3, s32 *, 0x10))) {
         func_0044E9A0(&sp_.sp80, temp_s4, temp_s5, sp_.sp0, 0x80, 0x100, 0);
@@ -161,7 +161,7 @@ extern "C" void RacePS2Base__render_world_split(char *arg0, char *arg1, s32 arg2
             M2C_FIELD(temp_v0_5, void (**)(char *, void *, int), 4)(arg0 + M2C_FIELD(temp_v0_5, s16 *, 0), ((s8 *)&sp_), 1);
         }
     }
-    func_003B7B68(temp_s6, 1);
+    race__writeWordAt0xA30(temp_s6, 1);
     func_003B80E8(temp_s6, ((s8 *)&sp_));
     func_003985A0(temp_s3, temp_s6);
     temp_a1 = M2C_FIELD(temp_s3, s32 *, 0x10);

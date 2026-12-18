@@ -6,10 +6,10 @@ struct Item {
 };
 
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8(void);
+extern "C" Heap *typeInfo__Char(void);
 extern "C" Heap *MListItem__tf(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_002F9B38(void *, s32);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void hFunctionObjectHandle__destroy(void *, s32);
 extern "C" void mScrollable__dtor(void *, s32);
 extern char mListBox__vtable[];
 
@@ -40,7 +40,7 @@ struct Vec {
         Item *b2 = begin;
         s32 n = cap - b2;
         if (b2)
-            func_00326798(b2, n * 4, 4, MListItem__tf()->name);
+            adhoc__deallocateAligned(b2, n * 4, 4, MListItem__tf()->name);
     }
 };
 
@@ -59,12 +59,12 @@ extern "C" void mListBox__dtor(Obj *self, s32 flags) {
         Rep *q = (Rep *)(self->str) - 1;
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
-    func_002F9B38((char *)self + 0x118, 2);
-    func_002F9B38((char *)self + 0x114, 2);
-    func_002F9B38((char *)self + 0x110, 2);
+    hFunctionObjectHandle__destroy((char *)self + 0x118, 2);
+    hFunctionObjectHandle__destroy((char *)self + 0x114, 2);
+    hFunctionObjectHandle__destroy((char *)self + 0x110, 2);
     if (self->arr) {
         Vec *e = self->arr + 2;
         Vec *a = self->arr;
@@ -75,5 +75,5 @@ extern "C" void mListBox__dtor(Obj *self, s32 flags) {
     }
     mScrollable__dtor(self, 0);
     if (flags & 1)
-        func_00326798(self, 0x158, 4, "RefCounter");
+        adhoc__deallocateAligned(self, 0x158, 4, "RefCounter");
 }

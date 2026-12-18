@@ -66,8 +66,8 @@ struct Iter {
 struct InsRes { Iter first; bool second; };
 struct Tree;
 extern "C" Iter func_0060DF98(Tree *, const Str &);
-extern "C" Iter func_0060E018(Tree *, Iter, const Pair &);
-extern "C" InsRes func_0060DA68(Tree *, const Pair &);
+extern "C" Iter stl__Rb_tree__insert_unique_position_0060E018(Tree *, Iter, const Pair &);
+extern "C" InsRes stl__Rb_tree__insert_unique_0060DA68(Tree *, const Pair &);
 struct Tree {
     int alloc;
     Node *header;
@@ -78,8 +78,8 @@ struct Map {
     Tree t;
     Iter end() { return t.end(); }
     Iter lower_bound(const Str &k) { return func_0060DF98(&t, k); }
-    Iter insert(Iter pos, const Pair &x) { return func_0060E018(&t, pos, x); }
-    InsRes insert(const Pair &x) { return func_0060DA68(&t, x); }
+    Iter insert(Iter pos, const Pair &x) { return stl__Rb_tree__insert_unique_position_0060E018(&t, pos, x); }
+    InsRes insert(const Pair &x) { return stl__Rb_tree__insert_unique_0060DA68(&t, x); }
     Str &operator[](const Str &k) {
         Iter i = lower_bound(k);
         if (i == end() || k < (*i).first)

@@ -1,6 +1,6 @@
 #include "types.h"
 
-/* 8-byte element: the first word is copied by func_0013BD50, the float at +4 is read directly. */
+/* 8-byte element: the first word is copied by mCarGarageHandle__copyRetained, the float at +4 is read directly. */
 struct Node {
     s32 h;
     float v;
@@ -20,7 +20,7 @@ struct Frame {
     s32 pad1[2];
 };
 
-extern "C" void func_0013BD50(Tmp *dst, Node *src);
+extern "C" void mCarGarageHandle__copyRetained(Tmp *dst, Node *src);
 extern "C" void func_005C8E20(Node *arg0, Tmp *arg1, u8 arg2);
 
 extern "C" void func_005C7DF0(Node *first, Node *last, s32 unused, u8 tag) {
@@ -31,7 +31,7 @@ extern "C" void func_005C7DF0(Node *first, Node *last, s32 unused, u8 tag) {
     if (p != last) {
         Tmp *pt = &f.t;
         do {
-            func_0013BD50(pt, p);
+            mCarGarageHandle__copyRetained(pt, p);
             float v = p->v;
             Node *cur = p;
             p++;

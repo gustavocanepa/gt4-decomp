@@ -5,9 +5,9 @@ void func_00529650(int key, int a);
 void func_00525AF8(int *obj, int a, int b);
 void func_00525C58(int *obj, int a, int b);
 void func_00525D20(int *obj, int a, int b);
-void func_00525E60(int *obj, int a, int b);
-void func_00525E80(int *obj, int a, int b);
-void func_00525EA0(int *obj, int a, int b);
+void network__pass3AsArg2_00525E60(int *obj, int a, int b);
+void network__pass3AsArg2_00525E80(int *obj, int a, int b);
+void network__pass3AsArg2_00525EA0(int *obj, int a, int b);
 }
 
 extern "C" void func_005256A8(int key, int a, unsigned int sel, int b, int *obj) {
@@ -28,13 +28,13 @@ extern "C" void func_005256A8(int key, int a, unsigned int sel, int b, int *obj)
         fn = func_00525D20;
         break;
     case 4:
-        fn = func_00525E60;
+        fn = network__pass3AsArg2_00525E60;
         break;
     case 3:
-        fn = func_00525E80;
+        fn = network__pass3AsArg2_00525E80;
         break;
     case 5:
-        fn = func_00525EA0;
+        fn = network__pass3AsArg2_00525EA0;
         break;
     }
     if (fn)

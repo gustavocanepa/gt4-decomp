@@ -7,8 +7,8 @@ struct VEntry { short delta, index; void (*fn)(Str *, void *); };
 struct Obj { int unused; char *vt; };
 extern char D_006959D8[];
 extern Block D_008297E0;
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 static inline Rep *rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *data(Rep *r) { return (char *)(r + 1); }
 static inline const char *c_str(Str *s) {
@@ -26,7 +26,7 @@ extern "C" void MNetwork__setDnasSignature(void *arg0, void *arg1, int arg2, Obj
     Rep *q = (Rep *)(*(int *)&s.p - 0x10);
     if (--q->ref == 0) {
         int cap = q->cap + 0x10;
-        func_00326798(q, cap, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
     }
     D_008297E0 = *(const Block *)name;
 }

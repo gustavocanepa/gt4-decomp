@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002FA120(void *);
+extern "C" void RefHandle__initEmpty_002FA120(void *);
 extern "C" void func_0020D738(void *, void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0020D1B8(void *, s32);
-extern "C" void func_002F9B38(void *, s32);
+extern "C" void mFunctionEventHandle__destroy(void *, s32);
+extern "C" void hFunctionObjectHandle__destroy(void *, s32);
 
 extern "C" void MFunctionEvent__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -31,7 +31,7 @@ extern "C" void MFunctionEvent__script_new(s32 *result) {
     s32 newObject;
     s32 oldObject;
     p_s2 = buf2;
-    func_002FA120(p_s2);
+    RefHandle__initEmpty_002FA120(p_s2);
     func_0020D738(temporaryHandle, p_s2, 0);
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
@@ -44,6 +44,6 @@ extern "C" void MFunctionEvent__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0020D1B8(temporaryHandle, 0x2);
-    func_002F9B38(p_s2, 0x2);
+    mFunctionEventHandle__destroy(temporaryHandle, 0x2);
+    hFunctionObjectHandle__destroy(p_s2, 0x2);
 }

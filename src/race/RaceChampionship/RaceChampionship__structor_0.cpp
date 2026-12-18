@@ -2,7 +2,7 @@
 typedef int s32;
 extern char RaceChampionship__vtable[];
 extern char ResultChampionship__vtable[];
-extern "C" s32 func_0033CF48(void);
+extern "C" s32 race__readWordFromGlobal0x620208(void);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
 extern "C" void func_00393700(void *);
 extern "C" void func_003BAB90(void *);
@@ -41,7 +41,7 @@ extern "C" int RaceChampionship__structor_0(char *arg0) {
     *(char **)(arg0 + 0xE408) = s1;
     *(char **)(arg0 + 0xE410) = s0;
     *(char **)(arg0 + 0x70) = arg0 + 0x125C0;
-    if (func_0033CF48() == 0) {
+    if (race__readWordFromGlobal0x620208() == 0) {
         char *b = arg0 + 0xE350;
         *(s32 *)(s3 + 0x2C) = 1;
         func_003C31C8(s3, b);

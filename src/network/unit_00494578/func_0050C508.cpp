@@ -4,7 +4,7 @@ extern char D_008A0400[];
 extern char D_008A01D8[];
 extern "C" void func_0050AA88();
 extern "C" void func_0050A9A0(void*) throw();
-extern "C" void func_0050A9C0(int) throw();
+extern "C" void network__writeWordAtGlobal0x64A33C(int) throw();
 extern "C" void func_0050AAE8(int,const void*) throw();
 extern "C" int func_0050B460(int,int,int,void*) throw();
 extern "C" int func_0052EFC0(void*);
@@ -27,11 +27,11 @@ extern "C" int func_0050C508(char *self,int arg1,int arg2) {
         if(func_0052EFC0(&task)) return -2;
         func_0050A9A0(task.data);
         task.fn = func_0050AA88;
-        func_0050A9C0(3);
+        network__writeWordAtGlobal0x64A33C(3);
         func_0050AAE8(0x2c,self);
         r = func_0052F010(&task,out);
         if(r) {
-            func_0050A9C0(0);
+            network__writeWordAtGlobal0x64A33C(0);
             return -2;
         }
         return r;

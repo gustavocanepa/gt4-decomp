@@ -12,8 +12,8 @@ extern "C" void func_005AD9A0(int, int);
 extern "C" void func_00557AF0();
 extern "C" void func_00578500(int);
 extern "C" void func_005783A0(int);
-extern "C" void func_00576788(int);
-extern "C" void func_005767C0(int);
+extern "C" void acquireLock(int);
+extern "C" void releaseLock(int);
 extern char D_00872280[];
 extern "C" void func_00557B18(Thread *t) {
     t->handle = func_005782E8(0, 0xFF);
@@ -21,11 +21,11 @@ extern "C" void func_00557B18(Thread *t) {
     if (t->stop == 0) {
         do {
             func_00578500(t->handle);
-            func_00576788((int)D_00872280);
+            acquireLock((int)D_00872280);
             void (*hook)(int) = t->hook;
             int arg = t->hookArg;
             if (hook != 0) hook(arg);
-            func_005767C0((int)D_00872280);
+            releaseLock((int)D_00872280);
         } while (t->stop == 0);
     }
     t->stop = 0;

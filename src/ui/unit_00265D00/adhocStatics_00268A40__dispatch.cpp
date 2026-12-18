@@ -9,23 +9,23 @@ extern char D_008309D8[], D_00830A18[], D_00619360[], D_00699948[];
 extern "C" void func_00574D78(void *);
 extern "C" void func_00574DA8(void *, int);
 extern "C" void func_0025C560(void *);
-extern "C" void func_005DE970(Map *, Node *);
+extern "C" void stl__Rb_tree__M_erase_005DE970(Map *, Node *);
 extern "C" const char **func_005DEB18();
-extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_00255200();
-extern "C" void func_00255228();
-extern "C" void func_00255250();
-extern "C" void func_00325010(void *, void *, int, void (*)(), void (*)(), void (*)());
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
+extern "C" void mWidget__createScriptClass();
+extern "C" void mWidget__registerScriptClass();
+extern "C" void mWidget__clearScriptClass();
+extern "C" void adhoc__initClassRegistration(void *, void *, int, void (*)(), void (*)(), void (*)());
 static inline void destroy(Map *const self) {
     if (self->count != 0) {
-        func_005DE970(self, self->head->parent);
+        stl__Rb_tree__M_erase_005DE970(self, self->head->parent);
         self->head->left = self->head;
         self->head->parent = 0;
         self->head->right = self->head;
         self->count = 0;
     }
     Node *p = self->head;
-    func_00326798(p, 0x1c, 4, *func_005DEB18());
+    adhoc__deallocateAligned(p, 0x1c, 4, *func_005DEB18());
 }
 extern BuiltinSymbol HSymbol__OP_NOT_00268A40;
 extern BuiltinSymbol HSymbol__OP_NE_00268A40;
@@ -173,7 +173,7 @@ extern "C" void adhocStatics_00268A40__dispatch(s32 initialize, s32 priority) {
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00268A40, 70);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00268A40, 71);
     if (priority == 0xFFFF && initialize == 1) func_00574D78(D_008309D8);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_00619360, D_00699948, 0xa0, func_00255200, func_00255228, func_00255250);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_00619360, D_00699948, 0xa0, mWidget__createScriptClass, mWidget__registerScriptClass, mWidget__clearScriptClass);
     if (priority == 0xFFFF && initialize == 1) func_0025C560(&D_00830A08);
     if (priority == 0xFFFF && initialize == 1) func_00574D78(D_00830A18);
     if (priority == 0xFFFF && initialize == 0) func_00574DA8(D_00830A18, 2);

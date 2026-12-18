@@ -5,8 +5,8 @@ struct H {
     s32 p10;
 };
 
-extern "C" void func_001711F0(void *arg0, int arg1);
-extern "C" void *func_00171248(void *arg0);
+extern "C" void mLicenseRecordUnitHandle__destroy(void *arg0, int arg1);
+extern "C" void *mLicenseRecordUnit__initHandleFromCast(void *arg0);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
@@ -24,7 +24,7 @@ extern "C" void MLicenseRecordUnit__getRankNum(s32 *arg0) {
     s32 v;
     s32 newVal;
     s32 oldVal;
-    func_00171248(tmp);
+    mLicenseRecordUnit__initHandleFromCast(tmp);
     v = func_004321B8(get(tmp)->p10);
     pb = buf0;
     adhoc__boxInt(pb, v);
@@ -40,5 +40,5 @@ extern "C" void MLicenseRecordUnit__getRankNum(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(pb, 2);
-    func_001711F0(tmp, 2);
+    mLicenseRecordUnitHandle__destroy(tmp, 2);
 }

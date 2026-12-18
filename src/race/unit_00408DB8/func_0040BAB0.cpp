@@ -5,7 +5,7 @@ struct Data { char pad[0xE0]; unsigned char v[4]; };
 struct Out { char pad[0x10]; float x0,x1,z0,z1,y0,y1,y2,y3; };
 extern Factors D_006A4530;
 extern "C" void CarGeometry__structor_0(Geo *,void *,int);
-extern "C" int func_0038DC00(Geo *);
+extern "C" int race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(Geo *);
 extern "C" unsigned char *func_00359538(void *);
 extern "C" float func_00344AA8(void *,int,float);
 extern "C" float func_00344C08(void *,int,float);
@@ -15,7 +15,7 @@ extern "C" void func_0040BAB0(Out *o,void *a) {
  Factors f=D_006A4530;
  Geo geo;
  CarGeometry__structor_0(&geo,a,0);
- int p=func_0038DC00(&geo);
+ int p=race__adjustArg0By0x10ToReadWordAt0x50Via0x8OrZero(&geo);
  if(p) {
  unsigned char *cp=(unsigned char *)(p+0xE0);
  for(int i=0;i<4;i++,cp++) {

@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Rep { int len, cap, ref, sel; };
 struct Info { const char *name; };
-extern "C" Info *func_005C11A8();
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" Info *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 extern "C" char *func_005C2560(Rep *);
 static inline char *data(Rep *r) { return (char *)(r+1); }
 static inline char *grab(Rep *r) {
@@ -20,7 +20,7 @@ struct Str {
         Rep *r = rep();
         if (--r->ref == 0) {
             int size = r->cap + 16;
-            func_00326798(r, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(r, size, 4, typeInfo__Char()->name);
         }
     }
     Str &operator=(const Str &s) {

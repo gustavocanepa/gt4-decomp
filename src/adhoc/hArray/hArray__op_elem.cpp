@@ -9,15 +9,15 @@ static inline s32 vcall(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_002F0DB8(void *arg0, int arg1);
-extern "C" void func_002F1410(void *arg0, void *arg1, void *arg2);
+extern "C" void hArrayElementHandle__destroy(void *arg0, int arg1);
+extern "C" void hArrayElement__allocateHandle(void *arg0, void *arg1, void *arg2);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
 extern "C" void hArray__op_elem(void *a0, s32 *result, s32 a2, s32 a3, char **other) {
     s32 buf[4];
     s32 v = vcall(*other);
-    func_002F1410(buf, (void *)a2, (void *)v);
+    hArrayElement__allocateHandle(buf, (void *)a2, (void *)v);
     if (result != buf) {
         s32 newVal = buf[0];
         if (newVal != 0) {
@@ -29,5 +29,5 @@ extern "C" void hArray__op_elem(void *a0, s32 *result, s32 a2, s32 a3, char **ot
         }
         *result = newVal;
     }
-    func_002F0DB8(buf, 2);
+    hArrayElementHandle__destroy(buf, 2);
 }

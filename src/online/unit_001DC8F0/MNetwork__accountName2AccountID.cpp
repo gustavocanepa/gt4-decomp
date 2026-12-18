@@ -34,21 +34,21 @@ struct Obj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
 extern "C" int func_001F61D8(void *ctx, const char *name);
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,7 +70,7 @@ extern "C" void MNetwork__accountName2AccountID(void **arg0, void *arg1, s32 arg
         void *hp;
 
         pc = &ctx;
-        func_001DC650(pc, arg1);
+        mNetwork__initHandleFromCast(pc, arg1);
         hp = pc->p;
         {
             Obj *o = *(Obj **)arg3;
@@ -92,6 +92,6 @@ extern "C" void MNetwork__accountName2AccountID(void **arg0, void *arg1, s32 arg
         }
         HInt__dtor(&res, 2);
         str_release(ps);
-        func_001DC5F8(pc, 2);
+        mNetworkHandle__destroy(pc, 2);
     }
 }

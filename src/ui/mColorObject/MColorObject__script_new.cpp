@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00204500(void *buf);
+extern "C" void mColorObject__allocateHandle_00204500(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00203620(void *handle, s32 flags);
+extern "C" void mColorObjectHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MColorObject__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_00204500(temporaryHandle);
+    mColorObject__allocateHandle_00204500(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MColorObject__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00203620(temporaryHandle, 2);
+    mColorObjectHandle__destroy(temporaryHandle, 2);
 }

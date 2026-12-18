@@ -18,13 +18,13 @@ struct Obj00500DD8 {
 extern char D_00689770[];
 
 extern "C" s32 func_00500EB0(Obj00500DD8 *arg0);
-extern "C" void func_005041A0(void *arg0);
-extern "C" void func_0060F150(void *a0, void *a1);
+extern "C" void network__clearWordPairAt0x4And0x0(void *arg0);
+extern "C" void runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060F150(void *a0, void *a1);
 
 extern "C" s32 func_00500DD8(Obj00500DD8 *arg0) {
     arg0->m48 = (s32)D_00689770;
-    func_0060F150(arg0, arg0);
-    func_005041A0((char *)arg0 + 0xC);
+    runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060F150(arg0, arg0);
+    network__clearWordPairAt0x4And0x0((char *)arg0 + 0xC);
     arg0->m24 = 0x272E;
     arg0->m28 = -1;
     arg0->m2C = -1;

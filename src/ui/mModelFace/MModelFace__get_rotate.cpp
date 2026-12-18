@@ -34,12 +34,12 @@ struct Obj {
     char pad0[4];
 };
 
-extern "C" u8 *func_0021A850(u8 *arg0);
+extern "C" u8 *ui__add0x3CToInput_0021A850(u8 *arg0);
 extern "C" void func_0021A858(char *arg0, struct Vec3 *arg1);
-extern "C" void func_002BAAE0(void *arg0, int arg1);
-extern "C" void func_002BAB38(void *arg0, void *arg1);
-extern "C" void func_002ED5C0(void *arg0, int arg1);
-extern "C" void func_002EFC48(void *arg0, s32 arg1);
+extern "C" void mModelFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mModelFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void hArrayHandle__destroy(void *arg0, int arg1);
+extern "C" void hArray__allocateHandle_002EFC48(void *arg0, s32 arg1);
 extern "C" s32 *HArray__operator_index(void *arg0, s32 arg1);
 extern "C" void HFloat__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxFloat(void *arg0, float fparg0);
@@ -59,10 +59,10 @@ extern "C" void MModelFace__get_rotate(s32 *arg0, void *arg1, s32 arg2, struct V
         f32 *v;
         s32 newVal;
         s32 oldVal;
-        func_002BAB38(h, arg1);
-        v = (f32 *)func_0021A850((u8 *)h[0] + 0xA0);
+        mModelFace__initHandleFromCast(h, arg1);
+        v = (f32 *)ui__add0x3CToInput_0021A850((u8 *)h[0] + 0xA0);
         arr0 = arr;
-        func_002EFC48(arr0, 3);
+        hArray__allocateHandle_002EFC48(arr0, 3);
         e = HArray__operator_index(arr0, 0);
         buf0 = buf;
         adhoc__boxFloat(buf0, v[0]);
@@ -77,12 +77,12 @@ extern "C" void MModelFace__get_rotate(s32 *arg0, void *arg1, s32 arg2, struct V
         ASSIGN(e, buf0);
         HFloat__dtor(buf0, 2);
         ASSIGN(arg0, arr0);
-        func_002ED5C0(arr0, 2);
-        func_002BAAE0(h, 2);
+        hArrayHandle__destroy(arr0, 2);
+        mModelFaceHandle__destroy(h, 2);
     } else if (arg2 == 1) {
         struct Vec3 vec;
         struct Vec3 *pv;
-        func_002BAB38(h, arg1);
+        mModelFace__initHandleFromCast(h, arg1);
         {
             struct VObj *o = *arg3;
             struct VEntryGet *e = (struct VEntryGet *)(o->u.vtbl + 0x68);
@@ -107,6 +107,6 @@ extern "C" void MModelFace__get_rotate(s32 *arg0, void *arg1, s32 arg2, struct V
             pv->z = e2->fn((char *)q + e2->delta);
         }
         func_0021A858((char *)h[0] + 0xA0, pv);
-        func_002BAAE0(h, 2);
+        mModelFaceHandle__destroy(h, 2);
     }
 }

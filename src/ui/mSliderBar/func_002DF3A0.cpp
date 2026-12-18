@@ -11,15 +11,15 @@ struct Obj {
     s32 unkCC;
 };
 
-extern "C" void func_0023DDF0(void *, s32);
-extern "C" void func_0023F8C8(s32, const char *);
+extern "C" void mSoundHandle__destroy(void *, s32);
+extern "C" void ui__forwardSecondArgument(s32, const char *);
 extern "C" void func_0023FB80(void *);
-extern "C" s32 func_00265D00(void *);
+extern "C" s32 ui__testBit12At0x98(void *);
 extern "C" void HInt__dtor(void *, s32);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00309348(void *, void *);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__initRetained_00309348(void *, void *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 extern "C" void RefCounter__retain(RefCounter *);
 extern "C" void RefCounter__release(RefCounter *);
 
@@ -37,25 +37,25 @@ static inline void assign(s32 *dst, s32 *src) {
     }
 }
 
-struct Value { s32 p; Value() { func_0030BB18(this); } };
+struct Value { s32 p; Value() { RefHandle__initEmpty_0030BB18(this); } };
 extern "C" void func_002DF3A0(Obj *self, s32 a1, s32 a2) {
     s32 a[4];
     if (a2 != 0) {
         func_0023FB80(a);
-        func_0023F8C8(a[0], D_0069CF80);
-        func_0023DDF0(a, 2);
+        ui__forwardSecondArgument(a[0], D_0069CF80);
+        mSoundHandle__destroy(a, 2);
     }
     Vt **handle;
-    if (func_00265D00(self) != 0 && *(handle = &self->unkC8) != 0) {
-        func_0030BB18(a);
+    if (ui__testBit12At0x98(self) != 0 && *(handle = &self->unkC8) != 0) {
+        RefHandle__initEmpty_0030BB18(a);
         Value b[2];
         s32 tmp[4];
         s32 *d = tmp;
         Value *dst = b;
         s32 t = a1;
-        func_00309348(d, &t);
+        RefHandle__initRetained_00309348(d, &t);
         assign(&dst->p, d);
-        func_00309378(d, 2);
+        RefHandle__destroy_00309378(d, 2);
         dst = &b[1];
         adhoc__boxInt(d, self->unkCC);
         assign(&dst->p, d);
@@ -66,8 +66,8 @@ extern "C" void func_002DF3A0(Obj *self, s32 a1, s32 a2) {
         Value *p = b+2;
         while (b != p) {
             --p;
-            func_00309378(p, 2);
+            RefHandle__destroy_00309378(p, 2);
         }
-        func_00309378(a, 2);
+        RefHandle__destroy_00309378(a, 2);
     }
 }

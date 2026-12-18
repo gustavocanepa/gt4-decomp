@@ -31,8 +31,8 @@ extern s32 D_006201A8;
 extern s32 D_006201AC;
 
 extern "C" void func_003323B0(void *, s32);
-extern "C" void func_003336B8(Obj *);
-extern "C" void func_00333C40(Obj *);
+extern "C" void stl__vector__insert_fill_003336B8(Obj *);
+extern "C" void stl__vector__insert_fill_00333C40(Obj *);
 extern "C" void func_00334B28(Obj *);
 extern "C" void func_00397438(s32);
 
@@ -43,9 +43,9 @@ extern "C" void func_00333808(Obj *self, s32 useVariantB) {
             self->u10 = D_006201AC;
         }
         if (useVariantB != 0) {
-            func_00333C40(self);
+            stl__vector__insert_fill_00333C40(self);
         } else {
-            func_003336B8(self);
+            stl__vector__insert_fill_003336B8(self);
         }
         if (useVariantB == 0) {
             self->g->fCF5C = 0x1.111110p-6f / (f32)self->subStepCount;

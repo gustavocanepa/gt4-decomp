@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_002A0D78(void *);
+extern "C" void * mImageFace__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_002A0D20(void *, s32);
+extern "C" void mImageFaceHandle__destroy(void *, s32);
 
 extern "C" void MImageFace__get_cache(s32 *arg0) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void MImageFace__get_cache(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_002A0D78(p_s2);
+    mImageFace__initHandleFromCast(p_s2);
     adhoc__boxInt(buf0, (*(s32 *)((char *)*p_s2 + 0xc8) & 0x1));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -44,5 +44,5 @@ extern "C" void MImageFace__get_cache(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_002A0D20(p_s2, 0x2);
+    mImageFaceHandle__destroy(p_s2, 0x2);
 }

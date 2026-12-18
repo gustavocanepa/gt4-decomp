@@ -22,14 +22,14 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void func_002366D8(void *);
-extern "C" s32 func_00238F68(s32);
+extern "C" void mScaleBar__initHandleFromCast(void *);
+extern "C" s32 ui__readWordAt0x100(s32);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00236680(void *, s32);
-extern "C" void func_00238F70(s32, s32);
+extern "C" void mScaleBarHandle__destroy(void *, s32);
+extern "C" void ui__writeWordAt0x100(s32, s32);
 
 extern "C" void MScaleBar__get_popup(s32 *arg0, void *arg1, s32 arg2, char **arg3) {
     s32 buf0[4];
@@ -40,8 +40,8 @@ extern "C" void MScaleBar__get_popup(s32 *arg0, void *arg1, s32 arg2, char **arg
     s32 oldVal;
     s32 v_s0;
     if (arg2 == 0) {
-        func_002366D8(buf0);
-        t1 = func_00238F68(buf0[0]);
+        mScaleBar__initHandleFromCast(buf0);
+        t1 = ui__readWordAt0x100(buf0[0]);
         p_s2 = buf1;
         adhoc__boxInt(p_s2, t1 != 0);
         if (arg0 != p_s2) {
@@ -56,13 +56,13 @@ extern "C" void MScaleBar__get_popup(s32 *arg0, void *arg1, s32 arg2, char **arg
             *arg0 = newVal;
         }
         HInt__dtor(p_s2, 0x2);
-        func_00236680(buf0, 0x2);
+        mScaleBarHandle__destroy(buf0, 0x2);
     } else {
         if (arg2 == 1) {
-            func_002366D8(buf0);
+            mScaleBar__initHandleFromCast(buf0);
             v_s0 = buf0[0];
-            func_00238F70(v_s0, vcall_58((char *)(*(s32 *)(char *)arg3)) != 0);
-            func_00236680(buf0, 0x2);
+            ui__writeWordAt0x100(v_s0, vcall_58((char *)(*(s32 *)(char *)arg3)) != 0);
+            mScaleBarHandle__destroy(buf0, 0x2);
         }
     }
 }

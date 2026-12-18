@@ -16,11 +16,11 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_00123838(void *);
-extern "C" void func_002FC8C8(void *, void *);
-extern "C" s32 func_002FE250(s32);
+extern "C" void mLoggerControl__initHandleFromCast(void *);
+extern "C" void hInt__initHandleFromCast(void *, void *);
+extern "C" s32 adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001237E0(void *, s32);
+extern "C" void mLoggerControlHandle__destroy(void *, s32);
 
 struct MLoggerControl__setTotalTime_v_s1 {
     char pad0[0x8C];
@@ -37,14 +37,14 @@ extern "C" void MLoggerControl__setTotalTime(s32 *arg0, void *arg1, s32 arg2, ch
     s32 *p_s0;
     s32 v_s1;
     if (arg2 >= 0x2) {
-        func_00123838(buf0);
+        mLoggerControl__initHandleFromCast(buf0);
         p_s0 = buf1;
-        func_002FC8C8(p_s0, arg3);
-        v_s1 = func_002FE250(*p_s0);
+        hInt__initHandleFromCast(p_s0, arg3);
+        v_s1 = adhoc__readWordAt0x10_002FE250(*p_s0);
         HInt__dtor(p_s0, 0x2);
         v_s1 = (v_s1 << 2);
         v_s1 = (v_s1 + buf0[0]);
         ((struct MLoggerControl__setTotalTime_v_s1 *)v_s1)->unk8C = ((struct MLoggerControl__setTotalTime_arg3 *)arg3)->unk4;
-        func_001237E0(buf0, 0x2);
+        mLoggerControlHandle__destroy(buf0, 0x2);
     }
 }

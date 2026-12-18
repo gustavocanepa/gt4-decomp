@@ -25,7 +25,7 @@ extern "C" void LicenseConcourse__Camera__init(void *, int, int) throw();
 extern "C" void func_00408DB8(LC *, int, char *, int) throw();
 extern "C" void func_00408EE0(LC *, int) throw();
 extern "C" void func_00408F38(LC *, float) throw();
-extern "C" Player *func_00427820(Player *);
+extern "C" Player *race__clearWordTripleAt0x8_0x0_0x4_00427820(Player *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(Player *, int, int);
 extern "C" int GT4_Motion__MotionSetPlayer__getSkinningBufferSize(Player *);
 extern "C" int func_00575E60(int, int);
@@ -57,7 +57,7 @@ extern "C" void LicenseConcourse__init(LC *self, int arg1, char *arg2) {
         func_00408268(self, 1, "license_stand_staff_1");
         func_00408268(self, 2, "license_stand_staff_2");
         if (self->f80 == 0) {
-            func_00427820(&pl);
+            race__clearWordTripleAt0x8_0x0_0x4_00427820(&pl);
             GT4_Motion__MotionSetPlayer__set(&pl, self->f4->fC, self->f4->f4);
             int a = GT4_Motion__MotionSetPlayer__getSkinningBufferSize(&pl);
             GT4_Motion__MotionSetPlayer__set(&pl, self->f4->f10, self->f4->f4);

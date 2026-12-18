@@ -56,7 +56,7 @@ the executable file might be covered by the GNU General Public License. */
 
 /* errno is not a global variable, because that would make using it
    non-reentrant.  Instead, its address is returned by the function
-   func_005A3130.  */
+   runtime__readWordFromimpure_ptr.  */
 
 #ifndef _SYS_ERRNO_H_
 #ifdef __cplusplus
@@ -1956,8 +1956,8 @@ void _reclaim_reent _PARAMS ((struct _reent *));
 #endif
 
 #ifndef _REENT_ONLY
-#define errno (*func_005A3130())
-extern int *func_005A3130 _PARAMS ((void));
+#define errno (*runtime__readWordFromimpure_ptr())
+extern int *runtime__readWordFromimpure_ptr _PARAMS ((void));
 #endif
 
 

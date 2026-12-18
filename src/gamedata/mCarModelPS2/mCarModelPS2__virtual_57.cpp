@@ -13,10 +13,10 @@ struct Handle { char *p; };
 extern "C" {
 void func_00154BB8(void*) throw(); void func_00154CA8(void*,int) throw(); int func_00156660(void*) throw();
 void func_00157378(void*,int,int); void func_001574E8(void*);
-void func_00201F18(void*,void*); void func_002030A0(void*); void *func_002030E8(void*,void*); void func_00203118(void*,int); void func_0021B528(void*,float,float);
+void func_00201F18(void*,void*); void func_002030A0(void*); void *func_002030E8(void*,void*); void ui__destroyAndDeleteIfOwned(void*,int); void func_0021B528(void*,float,float);
 void func_00156698(); void func_001567F8(); void func_00156A80();
 void CompatibleModel__structor_0(int,int,int,void*,void*,void*,void(*)(),void*,float,float,void(*)(),void*,int,void(*)(),void*);
-void func_00427698(void*); void func_00427820(void*); void GT4_Motion__MotionSetPlayer__set(void*,int,void*);
+void func_00427698(void*); void race__clearWordTripleAt0x8_0x0_0x4_00427820(void*); void GT4_Motion__MotionSetPlayer__set(void*,int,void*);
 int func_004278B8(void*,int); void func_00427A70(void*,int,float,int,float); int func_00427E18(void*,int); int func_00428298(void*,void*,int,int,float,float); int func_004283D0(void*,int); void func_00428670(void*,int,void*,int,float,float);
 int func_00429360(void*,int,void*,float*,float,float); float func_0042A100(void*,int); float func_0042A190(void*,int);
 void func_004A53F8(); void func_004A5400(); void func_004A7454(); void func_004A7550(void*);
@@ -33,7 +33,7 @@ void mCarModelPS2__virtual_57(char *self,int a1,int a2,int a3,char *a4,char *a5,
    func_00427698(motion);
    char *state=handle->p+0x10;
    Player player;
-   func_00427820(&player); GT4_Motion__MotionSetPlayer__set(&player,0,motion);
+   race__clearWordTripleAt0x8_0x0_0x4_00427820(&player); GT4_Motion__MotionSetPlayer__set(&player,0,motion);
    float t=func_0042A100(&player,I(state,8));
    func_0021B528(state,t,func_0042A190(&player,I(state,8)));
    func_00429360(&player,I(state,8),D_0068FDF0,&fade,F(state,4),0.0f);
@@ -60,7 +60,7 @@ void mCarModelPS2__virtual_57(char *self,int a1,int a2,int a3,char *a4,char *a5,
    if(func_00429360(&player,I(state,8),D_0068FE00,&angle,F(state,4),0.0f)) {
     if(angle<0) angle=0; if(angle>1) angle=1;
     Vec4 v; func_002030A0(&v); v.set(0,0,0,angle);
-    func_002030E8(a6+0x58,&v); func_00203118(&v,2);
+    func_002030E8(a6+0x58,&v); ui__destroyAndDeleteIfOwned(&v,2);
    }
   }
  }

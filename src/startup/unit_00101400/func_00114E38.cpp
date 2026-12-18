@@ -71,15 +71,15 @@ extern "C" void func_00110800(Run *, s32 *, u32 *);
 extern "C" void func_001151F0(Info *);
 extern "C" void func_00115290(Run *);
 extern "C" void func_00115310(Hud *, Run *);
-extern "C" void func_001242B8(Hud *);
+extern "C" void gamedata__writeWordAtGlobal0x6187A8(Hud *);
 extern "C" void func_00127E60(Hud *);
-extern "C" void func_00127F70(Hud *, int);
+extern "C" void gamedata__destroyAndDeleteIfOwned(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" u32 DynamicsConductor__CurrentTotalTime(void *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
-extern "C" void RaceTrainingInformation__structor_0(Info *);
+extern "C" void RaceTrainingInformation__construct(Info *);
 extern "C" void RaceTrainingInformation__dtor(Info *, s32);
 extern "C" void DynamicsConductorTraining__structor_0(Run *);
 extern "C" void func_0042FC98(char *, const char *);
@@ -96,7 +96,7 @@ struct Guard {
 
 struct InfoObj {
     Info i;
-    InfoObj() { RaceTrainingInformation__structor_0(&i); }
+    InfoObj() { RaceTrainingInformation__construct(&i); }
     ~InfoObj() { RaceTrainingInformation__dtor(&i, 2); }
 };
 
@@ -113,7 +113,7 @@ extern "C" s32 func_00114E38(void) {
     func_001151F0(&info.i);
     Hud *hud = (Hud *)exception__structor_0(0x4F8);
     func_00127E60(hud);
-    func_001242B8(hud);
+    gamedata__writeWordAtGlobal0x6187A8(hud);
     Course *course = func_003B7850(&info.i);
     CAR(course)->f345C = D_00622F4C->f3D0;
     Run *run = (Run *)exception__structor_0(0x28300);
@@ -195,9 +195,9 @@ extern "C" s32 func_00114E38(void) {
     if (run) {
         VCALLI(run, 8, 3)
     }
-    func_001242B8(0);
+    gamedata__writeWordAtGlobal0x6187A8(0);
     if (hud) {
-        func_00127F70(hud, 3);
+        gamedata__destroyAndDeleteIfOwned(hud, 3);
     }
     func_0044CB10();
     return res;

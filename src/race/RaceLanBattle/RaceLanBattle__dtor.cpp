@@ -19,7 +19,7 @@ extern "C" void PauseBase__dtor(void *, s32);
 extern "C" void ResultArcade__dtor(void *, s32);
 extern "C" void RaceInput__dtor(void *, s32);
 extern "C" void func_005C1628(void *) throw();
-extern "C" void func_005F3210(void *, s32);
+extern "C" void runtime__destroyAndDeleteIfOwned_005F3210(void *, s32);
 
 extern "C" void RaceLanBattle__dtor(char *self, s32 flags) {
     Elem8 *arr = (Elem8 *)(self + 0x1F4D8);
@@ -54,6 +54,6 @@ extern "C" void RaceLanBattle__dtor(char *self, s32 flags) {
         }
     }
     RaceLanControlManager__dtor(self + 0xE488, 2);
-    func_005F3210(self, 0);
+    runtime__destroyAndDeleteIfOwned_005F3210(self, 0);
     if (flags & 1) return func_005C1628(self);
 }

@@ -25,9 +25,9 @@ struct Heap {
     const char *name;
 };
 
-extern "C" Heap *func_005C11A8(void) throw();
+extern "C" Heap *typeInfo__Char(void) throw();
 extern "C" char *func_005C2560(Rep *src) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 
 struct Str {
     char *p;
@@ -37,7 +37,7 @@ struct Str {
         Rep *q = rep();
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     Str &operator=(const Str &o) {
@@ -45,7 +45,7 @@ struct Str {
             Rep *q = rep();
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
             p = o.rep()->grab();
         }
@@ -59,8 +59,8 @@ struct Item {
     s32 v[4];
 };
 
-extern "C" void *func_005E9730();
-extern "C" void *func_00326750(unsigned int, int, const char *);
+extern "C" void *typeInfo__mOSKeyboard__Key();
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
 template<> Item *__uninitialized_copy_aux(Item *,Item *,Item *,__false_type) __asm__("func_005E94B8");
 template<> Item *__uninitialized_fill_n_aux(Item *,unsigned int,const Item &,__false_type) __asm__("func_005E95C8");
 template<> void fill(Item *,Item *,const Item &) __asm__("func_005E9368");
@@ -68,8 +68,8 @@ static inline const unsigned int &maxn(const unsigned int &a, const unsigned int
 struct Vec {
  int alloc; Item *start,*finish,*end;
  unsigned int size() const {return finish-start;}
- Item *allocate(unsigned int n) {return (Item *)func_00326750(n*sizeof(Item),4,*(const char **)func_005E9730());}
- void deallocate(Item *p,unsigned int n) {if(p)func_00326798(p,n*sizeof(Item),4,*(const char **)func_005E9730());}
+ Item *allocate(unsigned int n) {return (Item *)adhoc__allocateAligned(n*sizeof(Item),4,*(const char **)typeInfo__mOSKeyboard__Key());}
+ void deallocate(Item *p,unsigned int n) {if(p)adhoc__deallocateAligned(p,n*sizeof(Item),4,*(const char **)typeInfo__mOSKeyboard__Key());}
 };
 extern "C" void func_005E8E40(Vec *v,Item *position,unsigned int n,const Item &x) {
  if(n!=0) {

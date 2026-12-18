@@ -58,7 +58,7 @@ void func_0044D9B8(Font *f, const char *name);
 void func_0044DE80(Font *f, unsigned int color);
 float func_0044DFC8(Font *f, const char *s);
 void func_0044E088(Font *f, const char *fmt, ...);
-void func_0044E390(Font *f, float sx, float sy);
+void engine__writeFloatPairAt0x1CAnd0x18_0044E390(Font *f, float sx, float sy);
 int func_0044E3B0(Font *f, int w, int h);
 void func_004A1638(int mode);
 void func_004A2750(int mode, float ref);
@@ -128,7 +128,7 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     Font *font = &D_00623838;
     float sx = font->sx;
     float sy = font->sy;
-    func_0044E390(font, 1.0f, 1.0f);
+    engine__writeFloatPairAt0x1CAnd0x18_0044E390(font, 1.0f, 1.0f);
     func_0044D9B8(font, D_006A1460);
     func_0044E3B0(font, w, h);
     func_0044D950(font);
@@ -173,6 +173,6 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     RaceEntryCar__update(1);
     func_004A5400();
     RaceEntryCar__update(0);
-    func_0044E390(&D_00623838, sx, sy);
+    engine__writeFloatPairAt0x1CAnd0x18_0044E390(&D_00623838, sx, sy);
     func_004A5688();
 }

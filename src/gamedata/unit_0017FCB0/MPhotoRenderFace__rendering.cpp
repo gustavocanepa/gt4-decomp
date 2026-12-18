@@ -1,8 +1,8 @@
-extern "C" void func_001978D0(void *);
-extern "C" void func_00197878(void *, int);
+extern "C" void mPhotoRenderFace__initHandleFromCast(void *);
+extern "C" void mPhotoRenderFaceHandle__destroy(void *, int);
 extern "C" void func_0019AA10(int, int);
-extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_0022ACC8(void *, int);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
+extern "C" void mRenderContextHandle__destroy(void *, int);
 
 struct B {
     int v[4];
@@ -16,10 +16,10 @@ extern "C" void MPhotoRenderFace__rendering(void *arg0, void *arg1, void *arg2, 
     B b;
     int x;
 
-    func_001978D0(a);
+    mPhotoRenderFace__initHandleFromCast(a);
     x = a[0];
-    func_0022AD20(&b, arg3);
+    mRenderContext__initHandleFromCast(&b, arg3);
     func_0019AA10(x, get(&b));
-    func_0022ACC8(&b, 2);
-    func_00197878(a, 2);
+    mRenderContextHandle__destroy(&b, 2);
+    mPhotoRenderFaceHandle__destroy(a, 2);
 }

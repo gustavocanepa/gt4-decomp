@@ -2,7 +2,7 @@
 
 extern "C" void RaceCarModel__virtual_01(s32 *arg0);
 extern "C" void RaceDriverModel__dtor(void *arg0, s32 arg1);
-extern "C" void func_004574A0(void *arg0, s32 arg1);
+extern "C" void engine__resetVptrAndDeleteIfOwned_004574A0(void *arg0, s32 arg1);
 extern "C" void func_005C1628(char *arg0);
 
 extern char RaceCarModel__vtable[];
@@ -37,10 +37,10 @@ extern "C" void RaceCarModel__dtor(char *self, s32 deleteFlags) {
     RaceDriverModel__dtor(self + 0x5E0, 2);
     tb = (struct func_0038F9B8_b *)(self + 0x24);
     tb->unk0 = (s32)D_006885F0;
-    func_004574A0(tb, 0);
+    engine__resetVptrAndDeleteIfOwned_004574A0(tb, 0);
     tb = (struct func_0038F9B8_b *)(self + 0x1C);
     tb->unk0 = (s32)D_00688628;
-    func_004574A0(tb, 0);
+    engine__resetVptrAndDeleteIfOwned_004574A0(tb, 0);
     ((struct func_0038F9B8_a *)self)->unk8 = (s32)VehicleModel__vtable;
     if (deleteFlags & 1) {
         return func_005C1628(self);

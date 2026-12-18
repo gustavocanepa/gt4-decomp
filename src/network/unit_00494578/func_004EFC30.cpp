@@ -3,7 +3,7 @@
 extern char D_00689608[];
 
 extern "C" void func_004EFF48(void *p);
-extern "C" s32 func_0057FBE0(void);
+extern "C" s32 libstream__readWordFromGlobal0x655DE8(void);
 
 struct Obj {
     s32 f0;
@@ -15,7 +15,7 @@ struct Obj {
 
 extern "C" void func_004EFC30(struct Obj *self) {
     self->f10C = D_00689608;
-    self->f0 = func_0057FBE0();
+    self->f0 = libstream__readWordFromGlobal0x655DE8();
     self->f4 = 0x20;
     self->f8 = 0x40;
     func_004EFF48(self->pad);

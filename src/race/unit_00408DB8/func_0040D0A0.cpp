@@ -15,14 +15,14 @@ extern "C" float func_00344798(Car*,float);
 extern "C" float func_003447F8(Car*,float);
 extern "C" float func_00344828(Car*,float);
 extern "C" float func_00344DA8(Car*,int,float);
-extern "C" int func_00343B30(Car*);
-extern "C" int func_00385F20(void*);
-extern "C" float func_00386160(void*);
-extern "C" float func_00386170(void*);
-extern "C" float func_00386180(void*);
-extern "C" float func_00386190(void*);
-extern "C" float func_003861A0(void*);
-extern "C" float func_003861B0(void*);
+extern "C" int race__forwardWordAt0x4_00343B30(Car*);
+extern "C" int race__readWordAt0x28Via0x0(void*);
+extern "C" float race__readFloatAt0x3CVia0x0_00386160(void*);
+extern "C" float race__readFloatAt0x40Via0x0_00386170(void*);
+extern "C" float race__readFloatAt0x44Via0x0_00386180(void*);
+extern "C" float race__readFloatAt0x48Via0x0_00386190(void*);
+extern "C" float race__readFloatAt0x4CVia0x0_003861A0(void*);
+extern "C" float race__readFloatAt0x50Via0x0_003861B0(void*);
 extern "C" V Numerical_Math__Quaternion__rotate(Q*,const V&);
 extern "C" void func_00488528(Q*,float,float,float);
 extern V D_00622B50,D_00622B20,D_00622B00,D_00622B30,D_00622B10,D_00622B40;
@@ -50,10 +50,10 @@ s->e0.x=virt(f,2);s->e0.y=virt(f,3);s->e0.z=virt(f,4);
 *bx+=func_00344798(car,0.0f);*by+=func_003447F8(car,0.0f);*bz+=func_00344828(car,0.0f);
 V v;
 float *cx,*cy,*cz;
-if(func_00385F20(d)==1){cx=&s->c0.x;cy=&s->c0.y;cz=&s->c0.z;float *p=car->pos; v.x=p[0];v.y=p[2];v.z=-p[1];float x=v.x,y=v.y,z=v.z;*cx=x;*cy=y;*cz=z;}
-else {cx=&s->c0.x;cy=&s->c0.y;cz=&s->c0.z;*cx=(*bx-func_00386160(c))*s->idt;*cy=(*by-func_00386170(c))*s->idt;*cz=(*bz-func_00386180(c))*s->idt;}
+if(race__readWordAt0x28Via0x0(d)==1){cx=&s->c0.x;cy=&s->c0.y;cz=&s->c0.z;float *p=car->pos; v.x=p[0];v.y=p[2];v.z=-p[1];float x=v.x,y=v.y,z=v.z;*cx=x;*cy=y;*cz=z;}
+else {cx=&s->c0.x;cy=&s->c0.y;cz=&s->c0.z;*cx=(*bx-race__readFloatAt0x3CVia0x0_00386160(c))*s->idt;*cy=(*by-race__readFloatAt0x40Via0x0_00386170(c))*s->idt;*cz=(*bz-race__readFloatAt0x44Via0x0_00386180(c))*s->idt;}
 V *d0=&s->d0,*f0=&s->f0,*v100=&s->v100;
-s->d0.x=(*cx-func_00386190(c))*s->idt;s->d0.y=(*cy-func_003861A0(c))*s->idt;s->d0.z=(*cz-func_003861B0(c))*s->idt;
+s->d0.x=(*cx-race__readFloatAt0x48Via0x0_00386190(c))*s->idt;s->d0.y=(*cy-race__readFloatAt0x4CVia0x0_003861A0(c))*s->idt;s->d0.z=(*cz-race__readFloatAt0x50Via0x0_003861B0(c))*s->idt;
 *f0=Numerical_Math__Quaternion__rotate(inv,*c0);*v100=Numerical_Math__Quaternion__rotate(inv,*d0);
-float k=func_00344DA8(s->car,0,0.0f);k+=func_00344DA8(s->car,1,0.0f);s->avg=k*0.5f;s->ready=func_00343B30(s->car)!=0;
+float k=func_00344DA8(s->car,0,0.0f);k+=func_00344DA8(s->car,1,0.0f);s->avg=k*0.5f;s->ready=race__forwardWordAt0x4_00343B30(s->car)!=0;
 }

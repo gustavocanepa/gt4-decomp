@@ -16,9 +16,9 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_00291880(void *arg0, int arg1);
-extern "C" void func_002918D8(void *arg0, void *arg1);
-extern "C" void func_00293B40(void *arg0, s32 arg1);
+extern "C" void mFlashFaceHandle__destroy(void *arg0, int arg1);
+extern "C" void mFlashFace__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void ui__setBit2At0xB4(void *arg0, s32 arg1);
 
 struct A {
     void *p;
@@ -29,8 +29,8 @@ extern "C" void MFlashFace__set_block(void *arg0, void *arg1, s32 arg2, void **a
     A a;
     if (arg2 > 0) {
         s32 v = vcall_58((char *)*arg3) != 0;
-        func_002918D8(&a, arg1);
-        func_00293B40(a.p, v);
-        func_00291880(&a, 2);
+        mFlashFace__initHandleFromCast(&a, arg1);
+        ui__setBit2At0xB4(a.p, v);
+        mFlashFaceHandle__destroy(&a, 2);
     }
 }

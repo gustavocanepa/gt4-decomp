@@ -12,14 +12,14 @@ extern "C" int func_00578B50(unsigned int,int);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
 extern "C" int func_0054F748();
 extern "C" int func_00578CF0(int,int);
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 extern "C" void func_0057B348(void *,int,int,int);
-extern "C" int func_00578610(int);
+extern "C" int libstream__subtract0x40FromInput(int);
 extern "C" int func_00578968(Callback *,Buffer *,int);
 extern "C" int func_005788B8(int);
 extern "C" void func_0054DB78(void *);
-struct Guard { void *lock; Guard(void *p) : lock(p) { func_00576788(lock); } ~Guard() { func_005767C0(lock); } };
+struct Guard { void *lock; Guard(void *p) : lock(p) { acquireLock(lock); } ~Guard() { releaseLock(lock); } };
 extern "C" void mpegif__structor_0(Self *s,int arg1,int arg2) {
  void *base=(char *)s+0x380;
  s->vt=mpegif__vtable;
@@ -73,7 +73,7 @@ extern "C" void mpegif__structor_0(Self *s,int arg1,int arg2) {
  pc->self=s;
  pb->ptr=s->f3d4;
  pb->size=0x2000;
- int t=func_00578968(pc,pb,func_00578610(func_00578B50(2,1)));
+ int t=func_00578968(pc,pb,libstream__subtract0x40FromInput(func_00578B50(2,1)));
  s->f3cc=t;
  func_005788B8(t);
 }

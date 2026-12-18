@@ -2,11 +2,11 @@
 struct Obj { s32 v; };
 static inline void ctor(Obj *const self, s32 n) { self->v = n; }
 extern char D_00851180[];
-extern "C" void func_004B22A8(void *);
-extern "C" void func_004B2240(void *, s32) throw();
+extern "C" void network__storeAddress0x689380At0x0(void *);
+extern "C" void network__destroyAndDeleteIfOwned_004B2240(void *, s32) throw();
 
 extern "C" void unitStatics_004B3600__dispatch(s32 initialize, s32 priority)
 {
-    if (priority == 0xFFFF && initialize == 1) func_004B22A8(D_00851180);
-    if (priority == 0xFFFF && initialize == 0) func_004B2240(D_00851180, 0x2);
+    if (priority == 0xFFFF && initialize == 1) network__storeAddress0x689380At0x0(D_00851180);
+    if (priority == 0xFFFF && initialize == 0) network__destroyAndDeleteIfOwned_004B2240(D_00851180, 0x2);
 }

@@ -17,12 +17,12 @@ struct S00659988 {
 };
 
 extern char D_00699060[];
-extern "C" s32 func_00326750(s32, s32, void *);
+extern "C" s32 adhoc__allocateAligned(s32, s32, void *);
 extern "C" void mTextFace__structor_0(s32);
-extern "C" void func_00255088(void *, void *);
+extern "C" void mWidgetHandle__initRetained(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00243470(void *, s32);
+extern "C" void mTextFaceHandle__destroy(void *, s32);
 
 extern "C" void MTextFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -32,10 +32,10 @@ extern "C" void MTextFace__script_new(s32 *result) {
     s32 newObject;
     s32 oldObject;
     instanceAddress = objectStorage;
-    instance = func_00326750(0x120, 0x4, &D_00699060);
+    instance = adhoc__allocateAligned(0x120, 0x4, &D_00699060);
     mTextFace__structor_0(instance);
     objectStorage[0] = instance;
-    func_00255088(temporaryHandle, instanceAddress);
+    mWidgetHandle__initRetained(temporaryHandle, instanceAddress);
     if (result != temporaryHandle) {
         newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -47,5 +47,5 @@ extern "C" void MTextFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00243470(temporaryHandle, 0x2);
+    mTextFaceHandle__destroy(temporaryHandle, 0x2);
 }

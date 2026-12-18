@@ -8,16 +8,16 @@ struct Obj {int pad; char *vt;};
 struct VE {short delta,index; void (*fn)(Str *,void *);};
 extern char D_00690A30[];
 extern char D_00690A38[];
-extern "C" Name *func_005C11A8();
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Name *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" int func_0057F238(const char *,const char *) throw();
 extern "C" int func_00448E28(const char *);
 extern "C" int func_00448DC8(const char *);
 extern "C" int func_00145F70(const char *);
-extern "C" void func_0016D848(H *,void *) throw();
-extern "C" void func_0016D7F0(H *,int) throw();
+extern "C" void mGarage__initHandleFromCast(H *,void *) throw();
+extern "C" void mGarageHandle__destroy(H *,int) throw();
 extern "C" H *func_00170088(H *,void *,int,int,int);
-extern "C" void func_002ED5C0(H *,int);
+extern "C" void hArrayHandle__destroy(H *,int);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
@@ -31,7 +31,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 static inline void vstr(Str *s,Obj *o) {
  VE *e=(VE *)(o->vt+24);
@@ -63,7 +63,7 @@ extern "C" void MGarage__pickup(H *ret,void *arg1,int n,Obj **args) {
   if(func_0057F238(text,D_00690A38)!=0) c=func_00145F70(text);
  }
  H *pg=&garage;
- func_0016D848(pg,arg1);
+ mGarage__initHandleFromCast(pg,arg1);
  func_00170088(&u.h,pg->p,a,b,c);
  if(ret!=&u.h) {
   void *p=u.h.p;
@@ -71,6 +71,6 @@ extern "C" void MGarage__pickup(H *ret,void *arg1,int n,Obj **args) {
   if(ret->p)RefCounter__release(ret->p);
   ret->p=p;
  }
- func_002ED5C0(&u.h,2);
- func_0016D7F0(pg,2);
+ hArrayHandle__destroy(&u.h,2);
+ mGarageHandle__destroy(pg,2);
 }

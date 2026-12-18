@@ -32,19 +32,19 @@ struct Src {
     Blob b;
 };
 
-extern "C" void func_0029B9C8(void *, int);
-extern "C" void func_0029BAF8(void *);
-extern "C" void func_0029C9E8(void *, int);
-extern "C" void func_0029CA40(void *);
+extern "C" void mGameInputDataHandle__destroy(void *, int);
+extern "C" void mGameInputData__allocateHandle(void *);
+extern "C" void mGamePortHandle__destroy(void *, int);
+extern "C" void mGamePort__initHandleFromCast(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 
 extern "C" void MGamePort__get_data(void **arg0) {
     Src *a[4];
     Node *b[4];
-    func_0029CA40(a);
+    mGamePort__initHandleFromCast(a);
     Node **pb = b;
-    func_0029BAF8(pb);
+    mGameInputData__allocateHandle(pb);
     Node *d = pb[0];
     Src *s = a[0];
     Inner *in = s->in;
@@ -59,6 +59,6 @@ extern "C" void MGamePort__get_data(void **arg0) {
             RefCounter__release(*arg0);
         *arg0 = nv;
     }
-    func_0029B9C8(pb, 2);
-    func_0029C9E8(a, 2);
+    mGameInputDataHandle__destroy(pb, 2);
+    mGamePortHandle__destroy(a, 2);
 }

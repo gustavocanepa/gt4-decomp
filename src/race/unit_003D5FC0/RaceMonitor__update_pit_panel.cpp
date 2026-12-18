@@ -8,8 +8,8 @@ struct Entry { short delta,pad; void *fn; };
 struct Found { char pad[0x5c]; Entry *entry; };
 extern Rep D_00659E20;
 extern char D_006A34B0[],D_006A34C0[],D_006A3398[],D_006A3368[],D_006A34D0[],D_006A34D8[];
-extern "C" void func_00608F30();
-extern "C" void func_00607408();
+extern "C" void typeInfo__strobe__SpriteInstance();
+extern "C" void typeInfo__strobe__PlaceObjectInstance();
 extern "C" char *strobe__toUpper(Rep *);
 extern "C" Str *strobe__Any__setMember(Str *,u32,u32,const char *,u32);
 extern "C" u32 func_0057F260(const char *) throw();
@@ -36,7 +36,7 @@ extern "C" void RaceMonitor__update_pit_panel(Owner *self,int enabled) {
  construct(ps0,D_006A34B0);
  char *panel=0;
  Found *f=func_00480878(handle,&u.str);
- if(f) { Entry *e=f->entry; panel=__dynamic_cast_2(e->fn,func_00608F30,0,(char *)f+e->delta,func_00607408,f); }
+ if(f) { Entry *e=f->entry; panel=__dynamic_cast_2(e->fn,typeInfo__strobe__SpriteInstance,0,(char *)f+e->delta,typeInfo__strobe__PlaceObjectInstance,f); }
  destroy(&u.str);
  int count=0;
  if(panel) {

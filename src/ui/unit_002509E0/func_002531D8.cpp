@@ -5,8 +5,8 @@ struct EntryV { short delta,index; void (*fn)(void *); };
 struct Obj { int ref; char *vt; char pad[0xd8]; int idle; };
 struct Window { char pad[0x6e4]; int active,flags; };
 struct Handle { void *p; int pad[3]; };
-extern "C" int func_00251BD0(Obj *) throw();
-extern "C" Window *func_00251BD8(Obj *,int) throw();
+extern "C" int ui__readWordAt0xB8(Obj *) throw();
+extern "C" Window *ui__readWordIndexedAt0xBCStride4(Obj *,int) throw();
 extern "C" void *func_002319C0(Window *);
 extern "C" void func_00230EC0(Window *,float *,float *);
 extern "C" int func_002320F0(Window *);
@@ -17,8 +17,8 @@ extern "C" void *func_0022F1F0(Window *);
 extern "C" void *func_0022F350(Window *);
 extern "C" void func_002BFA70(Handle *,Window *,void *,float,float);
 extern "C" void func_00250CE0(Obj *,Handle *) throw();
-extern "C" void func_002BF4E8(Handle *,int);
-extern "C" void func_00251048(Obj *,int,int) throw();
+extern "C" void mMotionEventHandle__destroy(Handle *,int);
+extern "C" void ui__writeWordIndexedAt0x24Stride4(Obj *,int,int) throw();
 extern "C" void func_00251058(Obj *,int,int,float) throw();
 static inline int buttons(Obj *o,int i) { EntryI *e=(EntryI *)(o->vt+0x1d8); return e->fn((char*)o+e->delta,i); }
 static inline float axis(Obj *o,int i,int j) { EntryF *e=(EntryF *)(o->vt+0x1e0); return e->fn((char*)o+e->delta,i,j); }
@@ -27,9 +27,9 @@ extern "C" void func_002531D8(Obj *self) {
  Handle h;
  int changed=0;
  int k=0;
- int n=func_00251BD0(self);
+ int n=ui__readWordAt0xB8(self);
  for(;k<n;k++) {
-  Window *w=func_00251BD8(self,k);
+  Window *w=ui__readWordIndexedAt0xBCStride4(self,k);
   if(w->active) {
    void *obj=func_002319C0(w);
    if(obj) {
@@ -53,7 +53,7 @@ extern "C" void func_002531D8(Obj *self) {
        changed=1;
        func_002BFA70(&h,w,target,x2,y2);
        func_00250CE0(self,&h);
-       func_002BF4E8(&h,2);
+       mMotionEventHandle__destroy(&h,2);
       }
      }
     }
@@ -61,7 +61,7 @@ extern "C" void func_002531D8(Obj *self) {
   }
  }
  for(int i=0;i<2;i++) {
-  func_00251048(self,i,buttons(self,i));
+  ui__writeWordIndexedAt0x24Stride4(self,i,buttons(self,i));
   for(int j=0;j<4;j++) func_00251058(self,i,j,axis(self,i,j));
  }
  if(changed) self->idle=0;

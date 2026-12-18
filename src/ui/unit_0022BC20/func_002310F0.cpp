@@ -22,15 +22,15 @@ struct Obj {
     Ref ref;
 };
 
-extern "C" void func_0024C7D8(Ref *r, const int *value);
-extern "C" void func_0024C808(Ref *r, int in_chrg);
+extern "C" void mTransitionHandle__initRetained(Ref *r, const int *value);
+extern "C" void mTransitionHandle__destroy(Ref *r, int in_chrg);
 
 extern "C" void func_002310F0(Obj *self, int value)
 {
     Ref *r = &self->ref;
     Ref tmp;
     int v = value;
-    func_0024C7D8(&tmp, &v);
+    mTransitionHandle__initRetained(&tmp, &v);
     r->assign(tmp);
-    func_0024C808(&tmp, 2);
+    mTransitionHandle__destroy(&tmp, 2);
 }

@@ -1,8 +1,8 @@
-extern "C" void func_0020B398(void *);
-extern "C" void func_0020B340(void *, int);
-extern "C" void func_002F7BC0(void *, void *);
+extern "C" void mFadeActor__initHandleFromCast(void *);
+extern "C" void mFadeActorHandle__destroy(void *, int);
+extern "C" void hFloat__initHandleFromCast(void *, void *);
 extern "C" void HFloat__dtor(void *, int);
-extern "C" float func_002F9158(int);
+extern "C" float adhoc__readFloatAt0x10(int);
 
 struct Target {
     char pad0[0x2C];
@@ -26,13 +26,13 @@ extern "C" void MFadeActor__set_over(void *arg0, void *arg1, int count, void *na
     if (count > 0) {
         A a;
         B b;
-        func_0020B398(&a);
-        func_002F7BC0(&b, name);
+        mFadeActor__initHandleFromCast(&a);
+        hFloat__initHandleFromCast(&b, name);
         Target *t = a.p;
-        float f = func_002F9158(get(&b));
+        float f = adhoc__readFloatAt0x10(get(&b));
         t->value2 = f;
         t->value = f;
         HFloat__dtor(&b, 2);
-        func_0020B340(&a, 2);
+        mFadeActorHandle__destroy(&a, 2);
     }
 }

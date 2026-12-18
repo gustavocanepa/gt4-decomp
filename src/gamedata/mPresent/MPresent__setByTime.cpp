@@ -20,9 +20,9 @@ struct Out {
     s32 unk10;
 };
 
-extern "C" void func_0019F9B0(void *arg0, int arg1);
-extern "C" void func_0019FA08(void *arg0, void *arg1);
-extern "C" void func_00439E18(s32 arg0, s32 arg1);
+extern "C" void mPresentHandle__destroy(void *arg0, int arg1);
+extern "C" void mPresent__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void race__adjustArg1By0x364_00439E18(s32 arg0, s32 arg1);
 
 extern "C" void MPresent__setByTime(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) {
     s32 buf[4];
@@ -35,9 +35,9 @@ extern "C" void MPresent__setByTime(s32 arg0, void *arg1, s32 arg2, Arg3 *arg3) 
         obj = arg3->obj;
         entry = obj->vtbl + 11;
         result = entry->fn((char *)obj + entry->delta);
-        func_0019FA08(buf, arg1);
+        mPresent__initHandleFromCast(buf, arg1);
         outp = (Out *)buf[0];
-        func_00439E18(outp->unk10, result);
-        func_0019F9B0(buf, 2);
+        race__adjustArg1By0x364_00439E18(outp->unk10, result);
+        mPresentHandle__destroy(buf, 2);
     }
 }

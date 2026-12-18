@@ -19,10 +19,10 @@ struct Obj {
     V v;
 };
 
-extern "C" s32 func_00575D00(void);
+extern "C" s32 libstream__passAddress0x8744D0AsArg0_00575D00(void);
 extern "C" void *func_005A47D4(void *, const void *, unsigned) throw();
 extern "C" void func_005CD968(void *);
-extern "C" void func_005CD9E8(void *, char *, u32, char *);
+extern "C" void stl__vector__insert_fill_005CD9E8(void *, char *, u32, char *);
 
 static inline void body(Obj *self, u32 n) {
     struct { u32 p; char c; } L;
@@ -38,7 +38,7 @@ static inline void body(Obj *self, u32 n) {
     v->f20 = 3;
     v->f18 = 1;
     v->f1C = 1;
-    u32 avail = func_00575D00();
+    u32 avail = libstream__passAddress0x8744D0AsArg0_00575D00();
     if (total != n) {
         func_005CD968(v);
         if (!(avail < n)) {
@@ -52,7 +52,7 @@ static inline void body(Obj *self, u32 n) {
                 L.p = (u32)mid;
                 v->e8 = v->e8 - (e - mid);
             } else {
-                func_005CD9E8(v, e, n - used, &L.c);
+                stl__vector__insert_fill_005CD9E8(v, e, n - used, &L.c);
             }
         }
     }

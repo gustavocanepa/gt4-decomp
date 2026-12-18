@@ -22,21 +22,21 @@ static inline void vcall_18_ret(void *ret, char *o) {
     VEntry_18 *e = &((VObj_18 *)o)->vtbl[3];
     e->fn(ret, o + e->delta);
 }
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 extern "C" s32 func_001F6018(s32, void *);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_001DC5F8(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mNetworkHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -52,7 +52,7 @@ extern "C" void MNetwork__accountUpdateStats(s32 *arg0, void *arg1, s32 arg2, ch
     if (arg2 > 0) {
         vcall_18_ret((char *)&s0, (char *)(*(s32 *)(char *)arg3));
         p_s3 = buf2;
-        func_001DC650(p_s3, arg1);
+        mNetwork__initHandleFromCast(p_s3, arg1);
         t1 = func_001F6018(*p_s3, &s0);
         p_s1 = buf1;
         adhoc__boxInt(p_s1, t1 != 0);
@@ -68,7 +68,7 @@ extern "C" void MNetwork__accountUpdateStats(s32 *arg0, void *arg1, s32 arg2, ch
             *arg0 = newVal;
         }
         HInt__dtor(p_s1, 0x2);
-        func_001DC5F8(p_s3, 0x2);
+        mNetworkHandle__destroy(p_s3, 0x2);
         str_release(&s0);
     }
 }

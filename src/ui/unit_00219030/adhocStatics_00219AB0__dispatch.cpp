@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct BuiltinSymbol { int id; };
 static inline void initBuiltinSymbol(BuiltinSymbol *const self, int id) { self->id = id; }
-extern "C" int func_00325010(void *,void *,int,void (*)(),void (*)(),void (*)());
+extern "C" int adhoc__initClassRegistration(void *,void *,int,void (*)(),void (*)(),void (*)());
 extern "C" void func_00328800(void *,int,int);
 extern "C" void func_00328860(void *,int);
 extern char D_00663FF0[], D_00664018[];
@@ -103,17 +103,17 @@ extern Container D_0082BBB8;
 extern Container D_0082C200;
 extern Container D_0082C848;
 extern char D_00619008[], D_00697948[];
-extern "C" void func_00211340();
-extern "C" void func_00211368();
-extern "C" void func_00211390();
+extern "C" void mManager__createScriptClass();
+extern "C" void mManager__registerScriptClass();
+extern "C" void mManager__clearScriptClass();
 extern char D_00619020[], D_00697A68[];
-extern "C" void func_00213548();
-extern "C" void func_00213570();
-extern "C" void func_00213598();
+extern "C" void mUpdateContextPS2__createScriptClass();
+extern "C" void mUpdateContextPS2__registerScriptClass();
+extern "C" void mUpdateContextPS2__clearScriptClass();
 extern char D_00619038[], D_00697AF0[];
-extern "C" void func_00215788();
-extern "C" void func_002157B0();
-extern "C" void func_002157D8();
+extern "C" void mRenderContextPS2__createScriptClass();
+extern "C" void mRenderContextPS2__registerScriptClass();
+extern "C" void mRenderContextPS2__clearScriptClass();
 extern "C" void adhocStatics_00219AB0__dispatch(int initialize,int priority) {
  if(priority==0xffff && initialize==1) initBuiltinSymbol(&HSymbol__OP_NOT_00219AB0,0);
  if(priority==0xffff && initialize==1) initBuiltinSymbol(&HSymbol__OP_NE_00219AB0,1);
@@ -187,9 +187,9 @@ extern "C" void adhocStatics_00219AB0__dispatch(int initialize,int priority) {
  if(priority==0xffff && initialize==1) initBuiltinSymbol(&HSymbol__OP_OR_00219AB0,69);
  if(priority==0xffff && initialize==1) initBuiltinSymbol(&HSymbol__OP_OROR_00219AB0,70);
  if(priority==0xffff && initialize==1) initBuiltinSymbol(&HSymbol__OP_INVERT_00219AB0,71);
- if(priority==0xffff && initialize==1) func_00325010(D_00619008,D_00697948,48,func_00211340,func_00211368,func_00211390);
- if(priority==0xffff && initialize==1) func_00325010(D_00619020,D_00697A68,1076,func_00213548,func_00213570,func_00213598);
- if(priority==0xffff && initialize==1) func_00325010(D_00619038,D_00697AF0,7596,func_00215788,func_002157B0,func_002157D8);
+ if(priority==0xffff && initialize==1) adhoc__initClassRegistration(D_00619008,D_00697948,48,mManager__createScriptClass,mManager__registerScriptClass,mManager__clearScriptClass);
+ if(priority==0xffff && initialize==1) adhoc__initClassRegistration(D_00619020,D_00697A68,1076,mUpdateContextPS2__createScriptClass,mUpdateContextPS2__registerScriptClass,mUpdateContextPS2__clearScriptClass);
+ if(priority==0xffff && initialize==1) adhoc__initClassRegistration(D_00619038,D_00697AF0,7596,mRenderContextPS2__createScriptClass,mRenderContextPS2__registerScriptClass,mRenderContextPS2__clearScriptClass);
  if(priority==0xffff && initialize==1) construct(&D_0082B570,D_00619048);
  if(priority==0xffff && initialize==1) construct(&D_0082BBB8,D_00619048);
  if(priority==0xffff && initialize==1) construct(&D_0082C200,D_00619048);

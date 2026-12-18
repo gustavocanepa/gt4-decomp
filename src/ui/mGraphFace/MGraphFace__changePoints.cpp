@@ -12,10 +12,10 @@ struct VObj { char pad0[4]; char *vtbl; };
 struct Hold { Hdr *p; char pad[12]; };
 struct Arr { VObj *p; char pad[12]; };
 
-extern "C" void func_0029E7F0(void *, int) throw();
-extern "C" void func_0029E848(void *, void *) throw();
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void mGraphFaceHandle__destroy(void *, int) throw();
+extern "C" void mGraphFace__initHandleFromCast(void *, void *) throw();
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(void *);
 
 static inline void *vc70(VObj *o, s32 i) {
@@ -35,12 +35,12 @@ static inline Pair *point(Pair *base, s32 index) { return base + index; }
 
 extern "C" void MGraphFace__changePoints(void *arg0, void *arg1, s32 arg2, VObj **arg3) {
     Hold sp0;
-    func_0029E848(&sp0, arg1);
+    mGraphFace__initHandleFromCast(&sp0, arg1);
     if (arg2 > 0) {
         Arr h;
         Arr *ph = &h;
         Pair *base = sp0.p->p;
-        func_002ED618(ph, arg3);
+        hArray__initHandleFromCast(ph, arg3);
         s32 cnt = hArray__size(ph->p);
         s32 start = 0;
         if (arg2 >= 2) {
@@ -56,17 +56,17 @@ extern "C" void MGraphFace__changePoints(void *arg0, void *arg1, s32 arg2, VObj 
                 void *r = vc70(ph->p, j);
                 Pair *dst = point(base, i);
                 j++;
-                func_002ED618(pt, r);
+                hArray__initHandleFromCast(pt, r);
                 VObj *x = *(VObj **)vc70(pt->p, 0);
                 float f = vc60(x);
                 VObj *y = *(VObj **)vc70(pt->p, 1);
                 float g = vc60(y);
                 dst->a = f;
                 dst->b = g;
-                func_002ED5C0(pt, 2);
+                hArrayHandle__destroy(pt, 2);
             }
         }
-        func_002ED5C0(ph, 2);
+        hArrayHandle__destroy(ph, 2);
     }
-    func_0029E7F0(&sp0, 2);
+    mGraphFaceHandle__destroy(&sp0, 2);
 }

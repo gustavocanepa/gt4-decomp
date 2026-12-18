@@ -4,13 +4,13 @@ struct func_003B08C8 {
     func_003B08C8();
 };
 
-struct func_003B05A8 {
+struct race__clearWordTripleAt0x54_0x0_0x8_003B05A8 {
     char data[0x60];
-    func_003B05A8();
+    race__clearWordTripleAt0x54_0x0_0x8_003B05A8();
 };
 
 struct Slot : func_003B08C8 {
-    func_003B05A8 sub;
+    race__clearWordTripleAt0x54_0x0_0x8_003B05A8 sub;
 };
 
 /* No known name: named after its vtable (0x006792C0). */

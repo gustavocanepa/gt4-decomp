@@ -1,14 +1,14 @@
 struct Obj { char pad[0x178]; int key; };
 struct Handle;
 extern "C" {
-void func_0013BDC0(Handle *h, void *src);
-void func_0013BD68(Handle *h, int flags);
+void mCarGarage__initHandleFromCast(Handle *h, void *src);
+void mCarGarageHandle__destroy(Handle *h, int flags);
 }
 struct Handle {
     Obj *p;
     int pad[3];
-    Handle(void *x) { func_0013BDC0(this, x); }
-    ~Handle() { func_0013BD68(this, 2); }
+    Handle(void *x) { mCarGarage__initHandleFromCast(this, x); }
+    ~Handle() { mCarGarageHandle__destroy(this, 2); }
     Obj *operator->() { return p; }
 };
 

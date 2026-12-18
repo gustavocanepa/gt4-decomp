@@ -29,24 +29,24 @@ struct VObj {
 
 extern char D_006959D8[];
 
-extern "C" void func_001DC5F8(void *, int);
-extern "C" void func_001DC650(void *, void *);
+extern "C" void mNetworkHandle__destroy(void *, int);
+extern "C" void mNetwork__initHandleFromCast(void *, void *);
 extern "C" void func_001F7CB8(void *, void *, const char *, s32, s32, s32, s32, s32);
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void hArrayHandle__destroy(void *, int);
 extern "C" s32 hArray__size(void *);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" s32 func_002FC840(void *, void *);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" s32 RefHandle__initRetained_002FC840(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = ((Rep **)s)[0] - 1;
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -69,7 +69,7 @@ extern "C" void MNetwork__fileExists(void **arg0, void *arg1, s32 arg2, VObj **a
         Str h;
         Str *pt;
         const char *c;
-        func_001DC650(&sp0, arg1);
+        mNetwork__initHandleFromCast(&sp0, arg1);
         pt = &t;
         vcall18(pt, *arg3);
         c = c_str(pt);
@@ -78,7 +78,7 @@ extern "C" void MNetwork__fileExists(void **arg0, void *arg1, s32 arg2, VObj **a
         if (pt->p == 0) {
             Str *ph = &h;
             s32 zero = 0;
-            func_002FC840(ph, &zero);
+            RefHandle__initRetained_002FC840(ph, &zero);
             if ((void *)arg0 != (void *)ph) {
                 void *p = ph->p;
                 if (p != 0) {
@@ -90,8 +90,8 @@ extern "C" void MNetwork__fileExists(void **arg0, void *arg1, s32 arg2, VObj **a
                 *arg0 = p;
             }
             HInt__dtor(ph, 2);
-            func_002ED5C0(pt, 2);
-            func_001DC5F8(&sp0, 2);
+            hArrayHandle__destroy(pt, 2);
+            mNetworkHandle__destroy(&sp0, 2);
         } else {
             Str *ph;
             s32 nz = hArray__size(pt->p) != 0;
@@ -108,8 +108,8 @@ extern "C" void MNetwork__fileExists(void **arg0, void *arg1, s32 arg2, VObj **a
                 *arg0 = p;
             }
             HInt__dtor(ph, 2);
-            func_002ED5C0(pt, 2);
-            func_001DC5F8(&sp0, 2);
+            hArrayHandle__destroy(pt, 2);
+            mNetworkHandle__destroy(&sp0, 2);
         }
     }
 }

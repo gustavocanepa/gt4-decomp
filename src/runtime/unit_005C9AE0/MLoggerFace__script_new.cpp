@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_001BC728(void *buf);
+extern "C" void mLoggerFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_001BC5F8(void *handle, s32 flags);
+extern "C" void mLoggerFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MLoggerFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_001BC728(temporaryHandle);
+    mLoggerFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MLoggerFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_001BC5F8(temporaryHandle, 2);
+    mLoggerFaceHandle__destroy(temporaryHandle, 2);
 }

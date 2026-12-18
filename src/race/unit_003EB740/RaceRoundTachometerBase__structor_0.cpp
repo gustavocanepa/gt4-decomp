@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern "C" void *RaceRoundMeterBase__structor_0(void *);
-extern "C" void func_003EC5A8(char *, const char *);
+extern "C" void race__adjustArg0By0x86C(char *, const char *);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 extern char RaceRoundTachometerBase__vtable[];
 extern char D_006A3CE8[];
@@ -18,7 +18,7 @@ extern "C" int RaceRoundTachometerBase__structor_0(char *arg0) {
     *(int *)(arg0 + 0x898) = 0x80000099;
     *(int *)(arg0 + 0x860) = 0;
     *(int *)(arg0 + 0x894) = 0;
-    func_003EC5A8(arg0, D_006A3CE8);
+    race__adjustArg0By0x86C(arg0, D_006A3CE8);
     *(int *)(arg0 + 0x28) = 0x80000000;
     *(int *)(arg0 + 0x2C) = 0x80FFFFFF;
 }

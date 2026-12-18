@@ -10,7 +10,7 @@ inline Camera *camera(Race *o) { Ventry *e=o->vt+0x4b0/8; return ((Camera *(*)(v
 inline int active(Camera *o) { Ventry *e=o->vt+0x238/8; return ((int(*)(void *))e->fn)((char*)o+e->delta); }
 extern char *D_00622F4C;
 extern "C" {
-void mWidget__virtual_70(void *,View *,int);
+void mWidget__noOp(void *,View *,int);
 Race *func_001BD3C8(View *) throw();
 float func_002313E0(View *); float func_00231400(View *); float func_00231420(View *); float func_00231440(View *);
 void RaceEntryCar__update(int); void func_004A53F8(); void pglPushAttrib(int); void pglColorMask1ui(int); void func_004A3078(int); void pglClearDepth(float); void pglFrontFace(int);
@@ -26,7 +26,7 @@ void func_004A5400(); void func_00105280(void *,int);
 }
 extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) {
  Rect input;
- mWidget__virtual_70(arg0,view,0);
+ mWidget__noOp(arg0,view,0);
  if(enabled) {
  Race *race=func_001BD3C8(view);
  if(race) {

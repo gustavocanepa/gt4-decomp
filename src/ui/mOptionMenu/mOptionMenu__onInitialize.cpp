@@ -9,8 +9,8 @@ typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -20,7 +20,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -69,15 +69,15 @@ extern "C" int HSymID__GetID(const String *);
 struct Sym { int id; Sym(const String &s) { id = HSymID__GetID(&s); } };
 struct Handle { void *ptr; char pad[12]; };
 extern "C" {
-void func_002550B8(void *, int);
-void func_00255110(void *, void *);
+void mWidgetHandle__destroy(void *, int);
+void mWidget__initHandleFromCast(void *, void *);
 void mWidget__setWindowY(void *, float);
 void mTextFace__virtual_67();
-void func_002E6B58(void *, int);
-void func_002E6BB0(void *, void *);
+void mVBoxHandle__destroy(void *, int);
+void mVBox__initHandleFromCast(void *, void *);
 void func_003069F8(void *, void *, const Sym *);
-void func_00309378(void *, int);
-int func_0030BB18(void *);
+void RefHandle__destroy_00309378(void *, int);
+int RefHandle__initEmpty_0030BB18(void *);
 }
 struct VEntry { short delta; short pad; void (*fn)(void *,int); };
 struct Obj { int x; VEntry *vt; char pad[0xb8]; void *popup,*vbox,*shadow; int open,closed,changed; };
@@ -89,41 +89,41 @@ sym->ptr=(void *)HSymID__GetID((String *)str);
 }
 inline void release(Handle *str) { ((Rep *)str->ptr-1)->release(); }
 inline void convert(Handle *t, Handle *h, Obj *o) {
-func_00255110(t,h); o->popup=t->ptr; mWidget__setWindowY(t->ptr,0.0f); func_002550B8(t,2);
+mWidget__initHandleFromCast(t,h); o->popup=t->ptr; mWidget__setWindowY(t->ptr,0.0f); mWidgetHandle__destroy(t,2);
 }
 inline void convertShadow(Handle *t, Handle *h, Obj *o) {
-func_00255110(t,h); o->shadow=t->ptr; mWidget__setWindowY(t->ptr,0.0f); func_002550B8(t,2);
+mWidget__initHandleFromCast(t,h); o->shadow=t->ptr; mWidget__setWindowY(t->ptr,0.0f); mWidgetHandle__destroy(t,2);
 }
 inline void convertBox(Handle *t, Handle *h, Obj *o) {
-func_002E6BB0(t,h); o->vbox=t->ptr; mWidget__setWindowY(t->ptr,0.0f); func_002E6B58(t,2);
+mVBox__initHandleFromCast(t,h); o->vbox=t->ptr; mWidget__setWindowY(t->ptr,0.0f); mVBoxHandle__destroy(t,2);
 }
 extern "C" void mOptionMenu__onInitialize(Obj *o, int a) {
 struct Frame { Handle h,t,s,u,v,w,x,y; } f;
 mTextFace__virtual_67();
 if (!o->popup) {
-func_0030BB18(&f.h);
+RefHandle__initEmpty_0030BB18(&f.h);
 initSym(&f.t,&f.s,D_0069C770);
 func_003069F8(o,&f.h,(Sym *)&f.t);
 release(&f.s);
 if(f.h.ptr) { convert(&f.t,&f.h,o); }
-func_00309378(&f.h,2);
+RefHandle__destroy_00309378(&f.h,2);
 }
 if(o->popup) {
 if(!o->vbox) {
-func_0030BB18(&f.h);
+RefHandle__initEmpty_0030BB18(&f.h);
 initSym(&f.u,&f.v,D_0069C778);
 func_003069F8(o->popup,&f.h,(Sym *)&f.u);
 release(&f.v);
 if(f.h.ptr) { convertBox(&f.u,&f.h,o); }
-func_00309378(&f.h,2);
+RefHandle__destroy_00309378(&f.h,2);
 }
 if(o->popup && !o->shadow) {
-func_0030BB18(&f.h);
+RefHandle__initEmpty_0030BB18(&f.h);
 initSym(&f.w,&f.x,D_0069C780);
 func_003069F8(o->popup,&f.h,(Sym *)&f.w);
 release(&f.x);
 if(f.h.ptr) { convertShadow(&f.w,&f.h,o); }
-func_00309378(&f.h,2);
+RefHandle__destroy_00309378(&f.h,2);
 }
 }
 VEntry *v=o->vt+104; v->fn((char *)o+v->delta,a);

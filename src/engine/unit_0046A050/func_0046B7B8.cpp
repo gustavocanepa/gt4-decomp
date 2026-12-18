@@ -20,7 +20,7 @@ struct PathPoint {
     f32 dist;
 };
 
-extern "C" f32 func_0046A0B0(void *, void *, s32);
+extern "C" f32 engine__forwardWordAt0x0ToRaceCourse_getCourseLength(void *, void *, s32);
 extern "C" void func_00469F08(PathView *, void *, void *);
 extern "C" PathPoint *func_00469FC8(PathView *, s32);
 
@@ -38,7 +38,7 @@ extern "C" s32 func_0046B7B8(void *arg0, void *arg1, s32 arg2, f32 d, f32 *ox, f
 
     i = 0;
     j = 0;
-    len = func_0046A0B0(arg0, arg1, arg2);
+    len = engine__forwardWordAt0x0ToRaceCourse_getCourseLength(arg0, arg1, arg2);
     t = 0.0f;
     if (oid0 != 0) {
         *oid0 = 0;

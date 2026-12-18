@@ -7,7 +7,7 @@ extern void *D_0062399C;
 extern int D_006239A0;
 extern char D_00846640[];
 extern char D_006AB3D8[], D_006AB3E0[], D_006AB3E8[];
-extern "C" void *func_004624F0();
+extern "C" void *engine__addressOfGlobal0x68BAA0();
 extern "C" void func_0057DA20(char *,const char *,...);
 extern "C" int func_004AE230(void *,const char *,int);
 extern "C" void func_00460488(Node *,void (*)(void *),int);
@@ -19,7 +19,7 @@ extern "C" void func_0045FDF8() {
  struct Loader { char pad[0x10]; Node *node; char pad14[0xc]; } loader;
  if(D_00623998==0) {
   unsigned i=0;
-  func_0057DA20(path,D_006AB3D8,D_006AB3E0,func_004624F0(),D_006AB3E8);
+  func_0057DA20(path,D_006AB3D8,D_006AB3E0,engine__addressOfGlobal0x68BAA0(),D_006AB3E8);
   func_004AE230(&loader,path,1);
   Node *node=loader.node;
   func_00460488(node,0,0);

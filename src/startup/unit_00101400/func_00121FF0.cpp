@@ -57,7 +57,7 @@ extern "C" void func_00120540(f32, f32, f32, f32);
 extern "C" void func_001205D8(f32 *, f32 *, f32, f32);
 extern "C" void func_00490290(Font *, const char *);
 extern "C" void func_00490518(Font *, f32, f32, f32, f32);
-extern "C" void func_004906F8(Font *, s32);
+extern "C" void engine__writeWordAt0x4C(Font *, s32);
 extern "C" void func_00490700(Font *, s32, s32, s32, s32);
 extern "C" f32 func_00490830(Font *);
 extern "C" f32 func_00490860(Font *);
@@ -155,7 +155,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
             func_00490950(PDISTD__global_font_manager, speedMphFormat, (s32)(va * 0x1.3E249p-1f * 10.0f));
         }
         resetBox(PDISTD__global_font_manager);
-        func_004906F8(PDISTD__global_font_manager, 0);
+        engine__writeWordAt0x4C(PDISTD__global_font_manager, 0);
     }
     if (arg2 != 0) {
         f32 px = mid;

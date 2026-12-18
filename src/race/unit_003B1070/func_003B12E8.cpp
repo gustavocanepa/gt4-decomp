@@ -6,12 +6,12 @@ extern "C" void func_003B0898(void *,const float *) throw();
 extern "C" void func_003B1070(char *,char *) throw();
 extern "C" void func_003B11A8(char *) throw();
 extern "C" void func_003B1248(char *,char *,void *) throw();
-extern "C" int func_003B1850();
+extern "C" int race__return20();
 extern "C" void func_00418A58(void *,void *);
 extern "C" void ModelSet2__begin(void *,void *);
 extern "C" void ModelSet2__end(void *);
 extern "C" int ModelSet2___render(void *,int,void *);
-extern "C" void func_004567E0(int);
+extern "C" void engine__writeWordAtGlobal0x6238B4(int);
 extern "C" float func_00486600(float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float *,float,float,float,float,float,float,float,float,float,float,float,float,float,float,float,float);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
@@ -39,7 +39,7 @@ extern "C" void func_003B12E8(char *self,char *matrices) {
  func_004A7988(*(float *)(self+0x7d0)*180.0f*0x1.45f306p-2f);
  func_004A79D8(*(float *)(self+0x7d8)*180.0f*0x1.45f306p-2f);
  }
- func_004567E0(0);ModelSet2__begin(*(void **)self,0);func_003B1070(self,matrices);
+ engine__writeWordAtGlobal0x6238B4(0);ModelSet2__begin(*(void **)self,0);func_003B1070(self,matrices);
  int *index=(int *)(self+0x6c4);
  if(*(int *)(self+0x6b4)) {
  if(((Header *)index)[-1].state>=0) func_003B0898(self+0x6c0,(float *)(matrices+(*index<<6)));
@@ -50,10 +50,10 @@ extern "C" void func_003B12E8(char *self,char *matrices) {
  int i=0;
  float *ap=a;
  func_00486600(b,b+1,b+2,b+3,b+4,b+5,b+6,b+7,b+8,b+9,b+10,b+11,b+12,b+13,b+14,b+15,ap[0],ap[1],ap[2],ap[3],ap[4],ap[5],ap[6],ap[7],ap[8],ap[9],ap[10],ap[11],ap[12],ap[13],ap[14],ap[15]);
- func_003B1248(self,matrices,b);pglSaveSkinningMatrix(matrices,func_003B1850());func_004A53F8();func_004A7698(ap);
+ func_003B1248(self,matrices,b);pglSaveSkinningMatrix(matrices,race__return20());func_004A53F8();func_004A7698(ap);
  for(;i<*(short *)(self+0x762);i++) ModelSet2___render(*(void **)self,*(short *)(self+0x760)+i,*(void **)(self+0x6b0));
  func_004A5400();
  }
- ModelSet2__end(*(void **)self);func_004567E0(1);
+ ModelSet2__end(*(void **)self);engine__writeWordAtGlobal0x6238B4(1);
  if(*(int *)(self+0x7b4)) func_004A5400();
 }

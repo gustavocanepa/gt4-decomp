@@ -19,7 +19,7 @@ extern "C" void func_003D6908(void *, void *);
 extern "C" void func_003D6930(void *);
 extern "C" void func_003D6980(void *, void *, float);
 extern "C" void func_004568C0(void *);
-extern "C" void *func_0049CE00(void *, float);
+extern "C" void *network__readWordFromGlobal0x84AF60(void *, float);
 
 extern "C" void func_00341068(char *arg0, char *arg1, void *arg2, float fp0) {
     char sp[0xF0];
@@ -33,7 +33,7 @@ extern "C" void func_00341068(char *arg0, char *arg1, void *arg2, float fp0) {
     if (e->fn(arg0 + e->delta) == 0) {
         func_003D6980(p40, *(void **)(arg1 + 0x2880), fp0);
     } else {
-        void *s1 = func_0049CE00(p40, fp0);
+        void *s1 = network__readWordFromGlobal0x84AF60(p40, fp0);
         GSBuffer__getTexture(sp, sp + 0xC0);
         func_004568C0(sp + 0xC0);
         func_003D6930(p40);

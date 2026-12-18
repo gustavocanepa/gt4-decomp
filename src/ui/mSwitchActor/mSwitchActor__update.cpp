@@ -4,9 +4,9 @@ struct Obj { char p[0x14]; void *face; Widget *a,*b,*c; int count; float x,y,w,h
 struct VE { short delta,index; void (*fn)(void *,const char *); };
 struct VF { short delta,index; void (*fn)(void *,float); };
 extern "C" unsigned int func_002661C8(void *);
-extern "C" int func_00265FE0(void *);
+extern "C" int ui__maskWordAt0x98With0x1(void *);
 extern "C" int func_00266088(void *);
-extern "C" void *func_0025C2A0(void *);
+extern "C" void *ui__readWordAt0x54_0025C2A0(void *);
 extern "C" float mWidget__getWindowW(void *);
 extern "C" float mWidget__getWindowH(void *);
 extern "C" void mWidget__setWindowPosition(void *,float,float);
@@ -16,19 +16,19 @@ static inline void fade(Widget *w,float f) { VF *e=(VF *)(w->vt+0x1d0); e->fn((c
 extern "C" void mSwitchActor__update(Obj *o) {
  if(o->a) {
   if(func_002661C8(o->face)) {
-   if(func_00265FE0(o->face)) set(o->a,D_0083B678);
+   if(ui__maskWordAt0x98With0x1(o->face)) set(o->a,D_0083B678);
    else set(o->a,D_0083B688);
   } else {
-   if(func_00265FE0(o->face)) set(o->a,D_0083B638);
+   if(ui__maskWordAt0x98With0x1(o->face)) set(o->a,D_0083B638);
    else set(o->a,D_0083B648);
   }
  }
  if(o->b) {
   if(func_002661C8(o->face)) {
-   if(func_00265FE0(o->face)) set(o->b,D_0083B698);
+   if(ui__maskWordAt0x98With0x1(o->face)) set(o->b,D_0083B698);
    else set(o->b,D_0083B6A8);
   } else {
-   if(func_00265FE0(o->face)) set(o->b,D_0083B658);
+   if(ui__maskWordAt0x98With0x1(o->face)) set(o->b,D_0083B658);
    else set(o->b,D_0083B668);
   }
  }
@@ -48,9 +48,9 @@ extern "C" void mSwitchActor__update(Obj *o) {
  if(o->speed<0.0f && f<0.0f) { o->amount=0.0f; o->speed=0.0f; f=o->amount; }
  float square=f*f;
  if(o->face) {
-  if (func_0025C2A0(o->face)) {
-      float cx=mWidget__getWindowW(func_0025C2A0(o->face))*0.5f;
-      float cy=mWidget__getWindowH(func_0025C2A0(o->face))*0.5f;
+  if (ui__readWordAt0x54_0025C2A0(o->face)) {
+      float cx=mWidget__getWindowW(ui__readWordAt0x54_0025C2A0(o->face))*0.5f;
+      float cy=mWidget__getWindowH(ui__readWordAt0x54_0025C2A0(o->face))*0.5f;
       float hw,hh,scale;
       hw=o->w*0.5f;
       float x=o->x+hw;

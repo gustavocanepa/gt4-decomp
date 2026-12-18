@@ -6,8 +6,8 @@ void *memcpy(void *, const void *, unsigned int);
 s32 func_00575950(void *);                      /* extern */
 s32 func_00575A38(void *);                      /* extern */
 s32 func_00575A40(void *);                      /* extern */
-s32 func_00576788();                            /* extern */
-s32 func_005767C0(void *);                      /* extern */
+s32 acquireLock();                            /* extern */
+s32 releaseLock(void *);                      /* extern */
 
 struct func_005755C0_arg0 {
     char pad0[0x50];
@@ -15,11 +15,11 @@ struct func_005755C0_arg0 {
 };
 
 void func_005755C0(struct func_005755C0_arg0 *arg0) {
-    func_00576788();
+    acquireLock();
     if (arg0->unk50 != 0) {
         func_00575950(arg0);
         func_00575A38(arg0);
         func_00575A40(arg0);
     }
-    func_005767C0(arg0);
+    releaseLock(arg0);
 }

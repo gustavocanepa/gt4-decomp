@@ -3,7 +3,7 @@
 extern "C" void func_002C3E28(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002C2878(void *handle, s32 flags);
+extern "C" void mMusicHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MMusic__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MMusic__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002C2878(temporaryHandle, 2);
+    mMusicHandle__destroy(temporaryHandle, 2);
 }

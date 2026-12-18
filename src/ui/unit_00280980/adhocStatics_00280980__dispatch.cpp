@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_00280980;
 extern BuiltinSymbol HSymbol__OP_INVERT_00280980;
 extern char D_006194F0[];
 extern char D_0069A9D8[];
-extern "C" void func_00280568(void);
-extern "C" void func_00280590(void);
-extern "C" void func_002805B8(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mButtonPressEvent__createScriptClass(void);
+extern "C" void mButtonPressEvent__registerScriptClass(void);
+extern "C" void mButtonPressEvent__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_00280980__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_00280980__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00280980, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00280980, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00280980, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006194F0, D_0069A9D8, 0x30, func_00280568, func_00280590, func_002805B8);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006194F0, D_0069A9D8, 0x30, mButtonPressEvent__createScriptClass, mButtonPressEvent__registerScriptClass, mButtonPressEvent__clearScriptClass);
 }

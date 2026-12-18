@@ -6,7 +6,7 @@ extern "C" void func_00538988(void);
 extern "C" void func_00542A28(void);
 extern "C" void func_00543FD0(void);
 extern "C" void func_00544488(void);
-extern "C" void func_00542D98(void);
+extern "C" void network__addressOfGlobal0x6C5198(void);
 extern "C" void func_00542EB8(void);
 extern "C" void func_00543008(void);
 extern "C" void func_005430F0(void);
@@ -39,7 +39,7 @@ extern "C" void func_005426D8(void) {
     p->f[1] = func_00542A28;
     p->f[2] = func_00543FD0;
     p->f[3] = func_00544488;
-    p->f[4] = func_00542D98;
+    p->f[4] = network__addressOfGlobal0x6C5198;
     p->f[5] = func_00542EB8;
     p->f[6] = func_00543008;
     p->f[7] = func_005430F0;

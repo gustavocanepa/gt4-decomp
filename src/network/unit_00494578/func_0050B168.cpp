@@ -21,7 +21,7 @@ extern int D_0064A354;
 extern G190 D_008A0190;
 struct Callbacks { F7 w0; char pad4[0x6c-4]; F1 w6C; char pad70[12]; F5 w7C; char pad80[0xd0-0x80]; F9 wD0; char padd4[0x124-0xd4]; F3 w124; };
 extern Callbacks D_008A03B8;
-extern "C" void func_0050A9C0(int) throw();
+extern "C" void network__writeWordAtGlobal0x64A33C(int) throw();
 extern "C" int func_0050FE80(void);
 
 extern "C" int func_0050B168(A *a, int *out) {
@@ -31,7 +31,7 @@ extern "C" int func_0050B168(A *a, int *out) {
     }
     D_0064A350 = a->w28;
     D_0064A354 = 0;
-    func_0050A9C0(0);
+    network__writeWordAtGlobal0x64A33C(0);
     D_008A0190.w6C = a->w4;
     D_008A03B8.w6C = a->w0;
     D_008A0190.w124 = a->wC;

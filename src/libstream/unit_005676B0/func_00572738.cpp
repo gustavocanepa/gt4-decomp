@@ -22,8 +22,8 @@ extern "C" void func_005722F8(void *, void *) throw();
 extern "C" void func_005723D8(void *, void *) throw();
 extern "C" void *func_005725A8(void *, s32, s32) throw();
 extern "C" void func_00572930(void *, void *);
-extern "C" void func_005769F0(void *);
-extern "C" void func_00576A28(void *);
+extern "C" void libstream__pass1AsArg1_005769F0(void *);
+extern "C" void libstream__pass1AsArg1_00576A28(void *);
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 
 static inline s32 equal(s32 a, s32 b) { return a == b; }
@@ -48,7 +48,7 @@ extern "C" u32 func_00572738(Heap *h, u32 p, s32 size, s32 a3) {
     if (ok == 0) return 0;
     void *lk = &h->lock;
     u32 r = p;
-    func_005769F0(lk);
+    libstream__pass1AsArg1_005769F0(lk);
     s32 s6 = (size + 0xF) & ~0xF;
     Blk *nx = (Blk *)b->end;
     size = s6 + 0x10;
@@ -61,7 +61,7 @@ extern "C" u32 func_00572738(Heap *h, u32 p, s32 size, s32 a3) {
             if (d >= (u32)size) r = expand(h, b, p, (u32)size, s6);
         }
     }
-    func_00576A28(lk);
+    libstream__pass1AsArg1_00576A28(lk);
     if (r == 0) {
     r = (u32)func_005725A8(h, (u32)size, a3);
     if (r != 0) {

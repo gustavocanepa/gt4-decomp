@@ -10,8 +10,8 @@ extern Samples D_00621008[8];
 extern "C" void func_0036F000(float *,const void *,const float *) throw();
 extern "C" float func_003F3708(void *);
 extern "C" float func_003F3720(void *);
-extern "C" float func_003F3738(void *);
-extern "C" float func_003F3748(void *);
+extern "C" float race__readFloatAt0x8Via0x10_003F3738(void *);
+extern "C" float race__readFloatAt0xCVia0x10(void *);
 extern "C" void func_003FCE70(void *);
 extern "C" void func_003FCEA8(void *,void *,void *,float);
 extern "C" void func_00374B58(char *self,char *cam,Bounds *out,void *other,float a,float b,float c) {
@@ -26,8 +26,8 @@ extern "C" void func_00374B58(char *self,char *cam,Bounds *out,void *other,float
  func_003FCE70(&w);
  float k=func_003F3708(other)*b;
  float m=func_003F3720(other);
- float n=func_003F3738(other)*0.5f;
- float scale=func_003F3748(other);
+ float n=race__readFloatAt0x8Via0x10_003F3738(other)*0.5f;
+ float scale=race__readFloatAt0xCVia0x10(other);
  float *px=pos.x,*py=pos.y,*pz=pos.z;
  Samples *s=D_00621008;
  for(;i<8;i++,s++) {

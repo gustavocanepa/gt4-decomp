@@ -7,11 +7,11 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_0024E3D0(void *arg0, void *arg1);
-extern "C" s32 func_00251BD8(s32 arg0, s32 arg1);
-extern "C" s32 func_0022AC98(s32 *arg0, s32 *arg1);
-extern "C" void func_0022ACC8(void *arg0, int arg1);
-extern "C" void func_0024E378(void *arg0, int arg1);
+extern "C" void mUpdateContext__initHandleFromCast(void *arg0, void *arg1);
+extern "C" s32 ui__readWordIndexedAt0xBCStride4(s32 arg0, s32 arg1);
+extern "C" s32 mRenderContextHandle__initRetained(s32 *arg0, s32 *arg1);
+extern "C" void mRenderContextHandle__destroy(void *arg0, int arg1);
+extern "C" void mUpdateContextHandle__destroy(void *arg0, int arg1);
 extern "C" void RefCounter__retain(s32 p);
 extern "C" void RefCounter__release(s32 p);
 
@@ -26,13 +26,13 @@ extern "C" void MUpdateContext__getRenderContext(s32 *arg0, void *arg1, s32 arg2
     s32 newVal;
     s32 oldVal;
     if (arg2 == 0x1) {
-        func_0024E3D0(buf0, arg1);
+        mUpdateContext__initHandleFromCast(buf0, arg1);
         v_s0 = buf0[0];
         p20 = sp20;
-        r = func_00251BD8(v_s0, vcall_58((char *)*(s32 *)arg3));
+        r = ui__readWordIndexedAt0xBCStride4(v_s0, vcall_58((char *)*(s32 *)arg3));
         p_s1 = buf1;
         sp20[0] = r;
-        func_0022AC98(p_s1, p20);
+        mRenderContextHandle__initRetained(p_s1, p20);
         if (arg0 != p_s1) {
             newVal = *p_s1;
             if (newVal != 0) {
@@ -44,7 +44,7 @@ extern "C" void MUpdateContext__getRenderContext(s32 *arg0, void *arg1, s32 arg2
             }
             *arg0 = newVal;
         }
-        func_0022ACC8(p_s1, 0x2);
-        func_0024E378(buf0, 0x2);
+        mRenderContextHandle__destroy(p_s1, 0x2);
+        mUpdateContextHandle__destroy(buf0, 0x2);
     }
 }

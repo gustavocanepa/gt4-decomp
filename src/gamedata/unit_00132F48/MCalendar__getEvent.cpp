@@ -6,8 +6,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 struct Heap { const char *name; };
-extern "C" Heap *func_005C11A8();
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" Heap *typeInfo__Char();
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" u32 func_0057F260(const char *) throw();
@@ -20,7 +20,7 @@ struct Rep {
     {
         if (--ref == 0) {
             s32 size = cap + sizeof(Rep);
-            func_00326798(this, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(this, size, 4, typeInfo__Char()->name);
         }
     }
 };

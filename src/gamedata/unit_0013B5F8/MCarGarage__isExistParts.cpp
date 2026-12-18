@@ -20,8 +20,8 @@ struct Arg3 {
 struct Local {
     char pad0[0x18];
 };
-extern "C" void func_0013BD68(void *, int) throw();
-extern "C" void func_0013BDC0(void *, s32) throw();
+extern "C" void mCarGarageHandle__destroy(void *, int) throw();
+extern "C" void mCarGarage__initHandleFromCast(void *, s32) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(RefCounter *p);
@@ -38,7 +38,7 @@ extern "C" void MCarGarage__isExistParts(s32 *arg0, s32 arg1, s32 arg2, Arg3 *ar
     s32 buf1[4];
     if (arg2 >= 2) {
         s32 s0;
-        func_0013BDC0(buf0, arg1);
+        mCarGarage__initHandleFromCast(buf0, arg1);
         s0 = vcall_58(arg3->a);
         s32 r2 = vcall_58(arg3->b);
         s32 res = ~func_0044A048((char *)buf0[0] + 0x18, s0, r2) != 0;
@@ -56,6 +56,6 @@ extern "C" void MCarGarage__isExistParts(s32 *arg0, s32 arg1, s32 arg2, Arg3 *ar
             *arg0 = v;
         }
         HInt__dtor(p, 2);
-        func_0013BD68(buf0, 2);
+        mCarGarageHandle__destroy(buf0, 2);
     }
 }

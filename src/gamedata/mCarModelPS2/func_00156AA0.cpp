@@ -8,8 +8,8 @@ extern "C" {
 void func_00156820(int) throw(); void func_00156920(int) throw();
 void func_004A53F8(); void func_004A5400(); void func_004A7550(void*); void func_004A7454(); void func_004A7A54(); void func_004A7774(void*);
 float func_00364C40(void*,int,float,float); float func_00364D78(void*,int); float func_00364C60(void*,int,float,float);
-int func_00364F70(void*,int); int func_00364F80(void*,int);
-void func_004A7844(float,float,float); void func_004A79B0(float); void func_004A7890(float,float,float); void func_0021B328(void*,void*);
+int race__readS16At0x12Via0x0(void*,int); int race__readS16At0x14Via0x0(void*,int);
+void func_004A7844(float,float,float); void func_004A79B0(float); void func_004A7890(float,float,float); void RefHandle__copyRetained_0021B328(void*,void*);
 void func_00156AA0(Obj *self,int enabled) {
  char matrix[64];
  if (!self->active && !self->other) return;
@@ -30,8 +30,8 @@ void func_00156AA0(Obj *self,int enabled) {
   float z=func_00364C60(&self->data,0,0.0f,0.0f);
   float w=func_00364C60(&self->data,2,0.0f,0.0f);
   float mid=(z+w)*0.5f;
-  float front=func_00364F70(&self->data,0)*0x1.0624dcp-10f;
-  float back=func_00364F80(&self->data,0)*0x1.0624dcp-10f;
+  float front=race__readS16At0x12Via0x0(&self->data,0)*0x1.0624dcp-10f;
+  float back=race__readS16At0x14Via0x0(&self->data,0)*0x1.0624dcp-10f;
   for(unsigned i=0;i<count;i++) {
    Entry *e=&self->entries[i];
    if(e->flag && enabled) continue;
@@ -53,7 +53,7 @@ void func_00156AA0(Obj *self,int enabled) {
    func_004A79B0(angle);
    float sx=self->scale; float sy=0.0f; if (!e->flag) sy=sx;
    func_004A7890(sx,sy,sx);
-   func_0021B328(matrix,e);
+   RefHandle__copyRetained_0021B328(matrix,e);
    Model *p=*m; V *v=p->vt+11; v->fn((char*)p+v->delta,matrix,enabled);
    func_004A5400();
   }

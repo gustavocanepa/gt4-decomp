@@ -22,12 +22,12 @@ struct Handle {
 };
 
 extern "C" {
-void func_0013BDC0(Handle *h);
-void func_0013BD68(Handle *h, int flags);
-void *func_00147D80(void *p);
+void mCarGarage__initHandleFromCast(Handle *h);
+void mCarGarageHandle__destroy(Handle *h, int flags);
+void *gamedata__readWordAt0x14_00147D80(void *p);
 int func_0043EB60(void *ctx, int);
 int func_0043EB90(void *ctx);
-int func_0043EBB8(void *ctx);
+int race__readU8At0x132ByIndexAt0x490(void *ctx);
 int func_0043EBE0(void *ctx);
 void adhoc__boxInt(void *, s32);
 void RefCounter__retain(s32);
@@ -40,9 +40,9 @@ extern "C" void MCarGarage__getGearSetting(s32 *ret, int a1, int a2, VObj **args
         Handle h;
         s32 buf[4];
     } t;
-    func_0013BDC0(&t.h);
-    void *ctx = func_00147D80(t.h.p);
-    func_0013BD68(&t.h, 2);
+    mCarGarage__initHandleFromCast(&t.h);
+    void *ctx = gamedata__readWordAt0x14_00147D80(t.h.p);
+    mCarGarageHandle__destroy(&t.h, 2);
     int r;
     switch (vcall11(args[0])) {
     case 0:
@@ -73,7 +73,7 @@ extern "C" void MCarGarage__getGearSetting(s32 *ret, int a1, int a2, VObj **args
         r = func_0043EB90(ctx);
         break;
     case 9:
-        r = func_0043EBB8(ctx);
+        r = race__readU8At0x132ByIndexAt0x490(ctx);
         break;
     case 10:
         r = func_0043EBE0(ctx);

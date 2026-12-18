@@ -19,13 +19,13 @@ struct S00659988 {
 struct Obj001465D8;
 struct RefCounter;
 
-extern "C" void func_0013BDC0(void *);
+extern "C" void mCarGarage__initHandleFromCast(void *);
 extern "C" f32 func_001465D8(struct Obj001465D8 *);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(RefCounter *);
 extern "C" void RefCounter__release(RefCounter *);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0013BD68(void *, s32);
+extern "C" void mCarGarageHandle__destroy(void *, s32);
 
 extern "C" void MCarGarage__getCurrentPower(s32 *arg0) {
     s32 buf0[4];
@@ -34,7 +34,7 @@ extern "C" void MCarGarage__getCurrentPower(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_0013BDC0(p_s2);
+    mCarGarage__initHandleFromCast(p_s2);
     adhoc__boxInt(buf0, (s32)(func_001465D8((struct Obj001465D8 *)*p_s2) + 0x1.0p-1f));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -48,5 +48,5 @@ extern "C" void MCarGarage__getCurrentPower(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_0013BD68(p_s2, 0x2);
+    mCarGarageHandle__destroy(p_s2, 0x2);
 }

@@ -49,8 +49,8 @@ struct Log {
 extern "C" f32 func_0011E310(f32, f32, f32, f32, f32) throw() __attribute__((const));
 extern "C" f32 func_0011E348(f32, f32, f32, f32, f32, f32) throw() __attribute__((const));
 extern "C" s16 Automobile__GetImplicitCurrentLap(Car *);
-extern "C" f32 func_00344698(Car *);
-extern "C" f32 func_003446A0(Car *);
+extern "C" f32 race__readFloatAt0x58C(Car *);
+extern "C" f32 race__readFloatAt0x590(Car *);
 extern "C" f32 func_00344798(Car *, f32);
 extern "C" f32 func_00344828(Car *, f32);
 
@@ -64,8 +64,8 @@ extern "C" void func_0011E450(Log *self) {
         f32 pos = self->car->f5A8;
         f32 speed = self->car->f6C8;
         u8 gear = self->car->f624;
-        f32 a = func_00344698(self->car);
-        f32 b = func_003446A0(self->car);
+        f32 a = race__readFloatAt0x58C(self->car);
+        f32 b = race__readFloatAt0x590(self->car);
         f32 c = func_00344798(self->car, zero);
         f32 d = func_00344828(self->car, zero);
         lap--;

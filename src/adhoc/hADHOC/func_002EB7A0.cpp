@@ -5,13 +5,13 @@
  * compiled (func_002EA7D0, from the name with its extension replaced by D_0069D298) and, when
  * the compiled code is not empty, executed (func_002EC430); the old directory is restored.
  * The strings are gcc 2.96's bastring.h basic_string with its members inline; Handle is the
- * script's ref-counted code holder, initialised through func_00309348 (which returns this). */
+ * script's ref-counted code holder, initialised through RefHandle__initRetained_00309348 (which returns this). */
 typedef unsigned int u32;
 
 struct Heap { const char *name; };
 
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *ptr, int size, int align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *ptr, int size, int align, const char *name);
 extern "C" u32 func_0057F260(const char *s) throw();
 
 struct Rep {
@@ -21,7 +21,7 @@ struct Rep {
     u32 selfish;
     char *data() { return (char *)(this + 1); }
     inline char *grab();
-    static void operator delete(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+    static void operator delete(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
     void release() {
         if (--ref == 0)
             operator delete(this, sizeof(Rep) + res);
@@ -77,15 +77,15 @@ extern char D_0069D298[], D_0069D2A8[];
 struct Alloc { Alloc() {} Alloc(const Alloc &) {} ~Alloc() {} };
 struct Sym {int x; ~Sym() {}};
 struct Vec { int unused; Sym *begin, *end, *cap; Vec(const Alloc &a = Alloc()) : begin(0), end(0), cap(0) {} ~Vec(); };
-extern "C" void *func_00326750(u32,int,const char *);
+extern "C" void *adhoc__allocateAligned(u32,int,const char *);
 struct Code { char pad[0x2c]; Vec v;
  Code(const Vec &v = Vec()) __asm__("func_002F45F8");
- static void *operator new(u32 n) {return func_00326750(n,4,D_0069D2A8);}
+ static void *operator new(u32 n) {return adhoc__allocateAligned(n,4,D_0069D2A8);}
  static Code *create(const Vec &v = Vec()) { return new Code(v); }
 };
 struct CodePtr { Code *p; CodePtr(Code *q) : p(q) {} };
-extern "C" void *func_00309348(void *, const void *);
-struct Handle { Code *p; Handle(const Handle &); Handle(const CodePtr &r) { func_00309348(this, &r); } ~Handle(); Handle &operator=(const Handle &); };
+extern "C" void *RefHandle__initRetained_00309348(void *, const void *);
+struct Handle { Code *p; Handle(const Handle &); Handle(const CodePtr &r) { RefHandle__initRetained_00309348(this, &r); } ~Handle(); Handle &operator=(const Handle &); };
 struct Context { char pad[0x38]; int value; int spare; String path; };
 extern "C" int func_00305620(int);
 extern "C" void func_00305678(int,int);
@@ -95,15 +95,15 @@ extern "C" u32 func_005DACE0(const String *,char,u32);
 
 extern "C" Heap *HSymID__tf();
 extern "C" Handle func_002EA7D0(Context *,String *) throw();
-extern "C" void func_002F4210(Handle *,int);
+extern "C" void hCodeHandle__destroy(Handle *,int);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 struct Value { int p; Value(const Value &); ~Value(); };
 extern "C" Value func_002EC430(Context *,Handle *,int *);
-extern "C" void func_00309378(Value *,int);
-inline Value::~Value() {func_00309378(this,2);}
+extern "C" void RefHandle__destroy_00309378(Value *,int);
+inline Value::~Value() {RefHandle__destroy_00309378(this,2);}
 
-inline Handle::~Handle() {func_002F4210(this,2);}
+inline Handle::~Handle() {hCodeHandle__destroy(this,2);}
 inline Handle &Handle::operator=(const Handle &s) {
  if(this!=&s) { Code *q=s.p; if(q)RefCounter__retain(q); if(p)RefCounter__release(p); p=q; } return *this;
 }
@@ -113,7 +113,7 @@ static inline void destroy(Sym *p,Sym *last) {destroy_aux(p,last,value_type(&p))
 static inline void destroy_vec(Vec *v) {
  destroy(v->begin,v->end);
  Sym *b=v->begin; int n=v->cap-b;
- if(b) func_00326798(b,n*4,4,HSymID__tf()->name);
+ if(b) adhoc__deallocateAligned(b,n*4,4,HSymID__tf()->name);
 }
 inline Vec::~Vec() {destroy_vec(this);}
 extern "C" int func_002EB7A0(Context *ctx, String *name, int *env) {

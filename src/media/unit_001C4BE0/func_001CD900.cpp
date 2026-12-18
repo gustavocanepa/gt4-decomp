@@ -10,12 +10,12 @@ struct Stamp {
     int getD() const { return d; }
 };
 
-extern "C" long func_001CD840(void *self);
+extern "C" long media__adjustArg0By0x24ToAdjustArg0By0xD(void *self);
 
 extern "C" int func_001CD900(void *self, int *pat)
 {
     union { long v; Stamp s; } u;
-    u.v = func_001CD840(self);
+    u.v = media__adjustArg0By0x24ToAdjustArg0By0xD(self);
     int r = 0;
     if ((pat[0] < 0 || pat[0] == u.s.getA()) &&
         (pat[1] < 0 || pat[1] == u.s.getB()) &&

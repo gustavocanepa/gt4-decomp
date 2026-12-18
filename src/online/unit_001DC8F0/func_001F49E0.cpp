@@ -8,12 +8,12 @@ extern int func_004F5B10(void *);
 extern char *func_004F5D00(void *, int);
 extern void mUpdateContext__Sync(int);
 extern int func_001F1368(void *);
-extern "C" void func_002ED590(Handle *, int *);
-extern "C" Handle *func_002EFBF0(Handle *);
+extern "C" void hArrayHandle__initRetained(Handle *, int *);
+extern "C" Handle *hArray__allocateHandle_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002ED5A8(Handle *, Handle *);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
+extern "C" void hArrayHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__copyRetained(Handle *, Handle *);
 extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" void HInt__dtor(Handle *, int);
 
@@ -21,7 +21,7 @@ static inline void add_int(void *array, Handle *v, Handle *tmp, int value)
 {
     adhoc__boxInt(v, value);
     func_002EEEB0(tmp, array, v);
-    func_00309378(tmp, 2);
+    RefHandle__destroy_00309378(tmp, 2);
     HInt__dtor(v, 2);
 }
 
@@ -41,24 +41,24 @@ Handle *func_001F49E0(Handle *ret, void *ctx)
         mUpdateContext__Sync(1);
     if (!func_001F1368(ctx)) {
         zero = 0;
-        func_002ED590(ret, &zero);
+        hArrayHandle__initRetained(ret, &zero);
         return ret;
     }
-    func_002EFBF0(&list);
+    hArray__allocateHandle_002EFBF0(&list);
     count = *(int *)(*(char **)(D_00645570 + 0x5A8) + 0x5B30);
     for (i = 0; i < count; i++) {
         char *entry = func_004F5D00(D_00645570, i);
         Handle *prow = &row;
         Handle *pt = &tmp;
-        func_002EFBF0(prow);
+        hArray__allocateHandle_002EFBF0(prow);
         add_int(prow->p, &v1, pt, *(int *)(entry + 0x1C));
         add_int(prow->p, &v2, pt, *(int *)(entry + 0x20));
         add_int(prow->p, &v3, pt, *(int *)(entry + 0x24));
         func_002EEEB0(pt, list.p, prow);
-        func_00309378(pt, 2);
-        func_002ED5C0(prow, 2);
+        RefHandle__destroy_00309378(pt, 2);
+        hArrayHandle__destroy(prow, 2);
     }
-    func_002ED5A8(ret, &list);
-    func_002ED5C0(&list, 2);
+    hArrayHandle__copyRetained(ret, &list);
+    hArrayHandle__destroy(&list, 2);
     return ret;
 }

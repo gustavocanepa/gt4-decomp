@@ -21,7 +21,7 @@ struct Lic {
 static inline void setLow(unsigned *p, unsigned v, unsigned m) { *p = (*p & m) | v; }
 extern "C" void RaceDisplay__virtual_33();
 extern "C" void RaceDisplayObjectBase__setLocation(void *, int, int);
-extern "C" void RaceMiniMap__virtual_07(void *, int, int);
+extern "C" void RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(void *, int, int);
 extern "C" void RaceDisplayObjectBase__setAlignment(void *, int, int);
 
 extern "C" void RaceLicenseDisplay__virtual_33(Lic *o)
@@ -64,10 +64,10 @@ extern "C" void RaceLicenseDisplay__virtual_33(Lic *o)
     } while (i >= 0);
     char *s0 = o->s42C8;
     RaceDisplayObjectBase__setAlignment(s0, 6, 1);
-    RaceMiniMap__virtual_07(s0, 0x64, 0);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(s0, 0x64, 0);
     char *s1 = o->s4360;
     RaceDisplayObjectBase__setLocation(s0, 0x87, 0x4A);
     RaceDisplayObjectBase__setAlignment(s1, 6, 0);
-    RaceMiniMap__virtual_07(s1, 0x1E, 0x23);
+    RaceMiniMap__writeHalfwordPairAt0xAAnd0x8(s1, 0x1E, 0x23);
     RaceDisplayObjectBase__setLocation(s1, 0x87, 0x14);
 }

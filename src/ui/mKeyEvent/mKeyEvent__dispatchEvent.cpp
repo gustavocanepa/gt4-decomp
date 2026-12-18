@@ -7,11 +7,11 @@ struct VEntryN { s16 delta; s16 index; const char *(*fn)(void *); };
 struct VEntryD { s16 delta; s16 index; s32 (*fn)(void *, s32, void *, s32); };
 struct VObj { char pad0[4]; char *vtbl; char pad8[8]; s32 f10; s32 f14; };
 
-extern "C" void func_00231940(s32, s32);
-extern "C" s32 func_0027F2B8(void) ;
-extern "C" s32 func_0028EA08(void *);
+extern "C" void ui__forwardWordAt0x10_00231940(s32, s32);
+extern "C" s32 ui__readWordFromGlobal0x6194D0(void) ;
+extern "C" s32 ui__readWordAt0x18_0028EA08(void *);
 extern "C" VObj *func_0028EA18(void *);
-extern "C" s32 func_002A95A8(void) throw();
+extern "C" s32 ui__readWordFromGlobal0x6197A0(void) throw();
 extern "C" const char *hModule__getName(const char *);
 extern "C" void func_005D4AD8(const char *, ...);
 
@@ -24,12 +24,12 @@ extern "C" s32 mKeyEvent__dispatchEvent(VObj *self) {
         VObj *o = func_0028EA18(self);
         VEntryD *e = (VEntryD *)(o->vtbl + 0x2A8);
         void *adj = (char *)o + e->delta;
-        result = e->fn(adj, func_0028EA08(self), self, 0);
+        result = e->fn(adj, ui__readWordAt0x18_0028EA08(self), self, 0);
         if (result == 2) {
-            s32 a = func_0028EA08(self);
-            func_00231940(a, func_002A95A8());
-            s32 b = func_0028EA08(self);
-            func_00231940(b, func_0027F2B8());
+            s32 a = ui__readWordAt0x18_0028EA08(self);
+            ui__forwardWordAt0x10_00231940(a, ui__readWordFromGlobal0x6197A0());
+            s32 b = ui__readWordAt0x18_0028EA08(self);
+            ui__forwardWordAt0x10_00231940(b, ui__readWordFromGlobal0x6194D0());
         }
     }
     func_005D4AD8("}\n");

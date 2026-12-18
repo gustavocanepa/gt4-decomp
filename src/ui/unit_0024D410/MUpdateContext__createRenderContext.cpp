@@ -15,8 +15,8 @@ struct Arg3 {
     ObjA *obj;
 };
 
-extern "C" void func_0024E3D0(void *buf, s32 arg);
-extern "C" void func_0024E378(void *buf, s32 arg);
+extern "C" void mUpdateContext__initHandleFromCast(void *buf, s32 arg);
+extern "C" void mUpdateContextHandle__destroy(void *buf, s32 arg);
 extern "C" void func_00251998(s32 a, s32 b);
 
 extern "C" void MUpdateContext__createRenderContext(s32 unused, s32 arg1, s32 arg2, Arg3 *arg3) {
@@ -26,8 +26,8 @@ extern "C" void MUpdateContext__createRenderContext(s32 unused, s32 arg1, s32 ar
         s32 result = entry->fn((char *)obj + entry->delta);
         s32 buf[4];
 
-        func_0024E3D0(buf, arg1);
+        mUpdateContext__initHandleFromCast(buf, arg1);
         func_00251998(buf[0], result);
-        func_0024E378(buf, 2);
+        mUpdateContextHandle__destroy(buf, 2);
     }
 }

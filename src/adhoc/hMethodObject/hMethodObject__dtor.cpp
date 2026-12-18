@@ -14,20 +14,20 @@ struct hMethodObjectLayout {
     void *method;
 };
 
-extern "C" void func_003038E0(void *arg0, s32 arg1);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_003038E0(void *arg0, s32 arg1);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void hObject__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *hMethodObject__vtable;
 
 extern "C" void hMethodObject__dtor(void *arg0, s32 deleteFlags) {
     hMethodObjectLayout *self = (hMethodObjectLayout *)arg0;
     self->vtable = &hMethodObject__vtable;
-    func_003038E0(&self->method, 2);
-    func_00309378(&self->target, 2);
+    RefHandle__destroy_003038E0(&self->method, 2);
+    RefHandle__destroy_00309378(&self->target, 2);
     hObject__dtor(arg0, 0);
     if (deleteFlags & 1) {
-        return func_00326798(arg0, 0x18, 4, "RefCounter");
+        return adhoc__deallocateAligned(arg0, 0x18, 4, "RefCounter");
     }
 }

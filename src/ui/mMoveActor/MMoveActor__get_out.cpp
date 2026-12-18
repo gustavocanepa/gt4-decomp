@@ -22,8 +22,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_002C03E0(void *);
-extern "C" void func_002C0388(void *, s32);
+extern "C" void * mMoveActor__initHandleFromCast(void *);
+extern "C" void mMoveActorHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -42,13 +42,13 @@ extern "C" void MMoveActor__get_out(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_002C03E0(buf0);
+        mMoveActor__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         ((struct MMoveActor__get_out_v_s0 *)v_s0)->unk54 = vcall_58((char *)*(s32 *)arg3) != 0;
-        func_002C0388(buf0, 0x2);
+        mMoveActorHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_002C03E0(p_s1);
+        mMoveActor__initHandleFromCast(p_s1);
         adhoc__boxInt(buf0, *(s32 *)((char *)*p_s1 + 0x54) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -62,6 +62,6 @@ extern "C" void MMoveActor__get_out(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_002C0388(p_s1, 0x2);
+        mMoveActorHandle__destroy(p_s1, 0x2);
     }
 }

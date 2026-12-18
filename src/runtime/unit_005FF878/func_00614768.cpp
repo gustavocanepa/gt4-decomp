@@ -11,8 +11,8 @@ struct Ios {
     u8 state;           /* 0x1A */
 };
 struct Stream { Ios *ios; };
-extern "C" void *func_00593020(void *);
-extern "C" int func_00593150(Stream *);
+extern "C" void *libio__ostream__flush(void *);
+extern "C" int libio__istream__skip_ws(Stream *);
 extern "C" int func_00614768(Stream *is, int need) {
     Ios *ios = is->ios;
     if (ios->state) {
@@ -20,9 +20,9 @@ extern "C" int func_00614768(Stream *is, int need) {
         return 0;
     }
     if (ios->tie && (need == 0 || ios->sb->readEnd - ios->sb->readPtr < need))
-        func_00593020(ios->tie);
+        libio__ostream__flush(ios->tie);
     if (need == 0) {
-        if ((int)(is->ios->flags & 1)) return func_00593150(is);
+        if ((int)(is->ios->flags & 1)) return libio__istream__skip_ws(is);
     }
     return 1;
 }

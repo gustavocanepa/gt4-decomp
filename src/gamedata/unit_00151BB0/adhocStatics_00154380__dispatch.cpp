@@ -75,10 +75,10 @@ extern BuiltinSymbol HSymbol__OP_OROR_00154380;
 extern BuiltinSymbol HSymbol__OP_INVERT_00154380;
 extern char D_006188D0[];
 extern char D_0068FBA0[];
-extern "C" void func_00151768(void);
-extern "C" void func_00151790(void);
-extern "C" void func_001517B8(void);
-extern "C" void func_00325010(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
+extern "C" void mCarModel__createScriptClass(void);
+extern "C" void mCarModel__registerScriptClass(void);
+extern "C" void mCarModel__clearScriptClass(void);
+extern "C" void adhoc__initClassRegistration(void *, void *, s32, void (*)(void), void (*)(void), void (*)(void));
 
 extern "C" void adhocStatics_00154380__dispatch(s32 initialize, s32 priority)
 {
@@ -154,5 +154,5 @@ extern "C" void adhocStatics_00154380__dispatch(s32 initialize, s32 priority)
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OR_00154380, 0x45);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_OROR_00154380, 0x46);
     if (priority == 0xFFFF && initialize == 1) initBuiltinSymbol(&HSymbol__OP_INVERT_00154380, 0x47);
-    if (priority == 0xFFFF && initialize == 1) func_00325010(D_006188D0, D_0068FBA0, 0x9c, func_00151768, func_00151790, func_001517B8);
+    if (priority == 0xFFFF && initialize == 1) adhoc__initClassRegistration(D_006188D0, D_0068FBA0, 0x9c, mCarModel__createScriptClass, mCarModel__registerScriptClass, mCarModel__clearScriptClass);
 }

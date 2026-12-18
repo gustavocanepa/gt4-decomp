@@ -16,8 +16,8 @@ struct Opt {
     f32 f11C;
 };
 
-extern "C" void mColorChipFace__virtual_69(void *, s32, s32);
-extern "C" f32 func_00267DB0(void *);
+extern "C" void mColorChipFace__noOp(void *, s32, s32);
+extern "C" f32 ui__readFloatAt0x88(void *);
 extern "C" void mWidget__setOpacity(void *, f32);
 extern "C" void *func_0057B0F8(void *, f32, f32);
 extern "C" void func_0025BA08(void *, f32);
@@ -27,10 +27,10 @@ extern "C" void func_0025B538(void *, f32, f32, f32, f32);
 extern "C" void mOptionMenu__virtual_69(Opt *arg0, s32 arg1) {
     f32 sv[4];
 
-    mColorChipFace__virtual_69(arg0, arg1, 0);
+    mColorChipFace__noOp(arg0, arg1, 0);
     if (arg0->fc != 0) {
         if (arg0->c0 != 0) {
-            f32 t = func_00267DB0(arg0->c0);
+            f32 t = ui__readFloatAt0x88(arg0->c0);
             if (t < 1.0f) {
                 f32 x = t + 0x1.999998p-4f;
                 if (x >= 1.0f) {

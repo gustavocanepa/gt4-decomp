@@ -5,7 +5,7 @@ struct S {
     s32 unk4;
 };
 
-extern "C" void func_004574A0(S *arg0, s32 arg1);
+extern "C" void engine__resetVptrAndDeleteIfOwned_004574A0(S *arg0, s32 arg1);
 
 extern S D_00845C20;
 extern char ConcourseCallback__vtable;
@@ -18,7 +18,7 @@ extern "C" void unitStatics_00409898__dispatch(s32 initialize, s32 priority) {
         }
         if (initialize == 0) {
             D_00845C20.unk0 = &ConcourseCallback__vtable;
-            func_004574A0(&D_00845C20, 0);
+            engine__resetVptrAndDeleteIfOwned_004574A0(&D_00845C20, 0);
         }
     }
 }

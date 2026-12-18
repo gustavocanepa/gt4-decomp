@@ -7,8 +7,8 @@ struct Obj { char pad[0x10]; Inner *unk10; };
 
 extern "C" f32 func_003F3708(void *);
 extern "C" f32 func_003F3720(void *);
-extern "C" float func_003F3738(void *);
-extern "C" f32 func_003F3748(void *);
+extern "C" float race__readFloatAt0x8Via0x10_003F3738(void *);
+extern "C" f32 race__readFloatAt0xCVia0x10(void *);
 extern "C" void func_003FCE70(char *);
 extern "C" void func_003FD0A0(f32 *, f32 *, void *, f32);
 extern "C" void func_005F5040(float *, float *);
@@ -34,8 +34,8 @@ extern "C" s32 func_0037F640(Obj *arg0, s32 arg1, f32 *m, f32 *v, f32 t) {
     func_005F5040(p, v);
     f32 a = func_003F3708(o) * 1.05f;
     f32 b = func_003F3720(o) * 1.05f;
-    f32 c = func_003F3738(o) * 1.05f * 0.5f;
-    f32 d = func_003F3748(o) * 1.05f;
+    f32 c = race__readFloatAt0x8Via0x10_003F3738(o) * 1.05f * 0.5f;
+    f32 d = race__readFloatAt0xCVia0x10(o) * 1.05f;
     if (*pz < -a)
         ok = 0;
     if (b < *pz)

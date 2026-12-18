@@ -46,8 +46,8 @@ extern "C" void func_00101930(void);
 extern "C" void func_00101A10(void);
 extern "C" void func_001026D0(void);
 extern "C" void func_00102738(void);
-extern "C" void func_00101AF0(void);
-extern "C" void func_001027B0(void);
+extern "C" void startup__passAddress0x64CD00AsArg0(void);
+extern "C" void startup__passZeroAsArg0(void);
 extern "C" void func_00101B18(void);
 
 extern ModuleValue D_00655880;
@@ -126,7 +126,7 @@ extern "C" void unitStatics_00101E28__dispatch(int initialize, int priority) {
         }
         {
             module = &modules[6];
-            func_00577188(&callback, (int)func_00101AF0, 0);
+            func_00577188(&callback, (int)startup__passAddress0x64CD00AsArg0, 0);
             func_005772E8(module, lgdevModuleName, &callback);
         }
         func_00577340(&modules[7], powoffModuleName, 0, &D_00655880, &D_00655880);
@@ -138,7 +138,7 @@ extern "C" void unitStatics_00101E28__dispatch(int initialize, int priority) {
         func_00577340(&modules[0], D_006182BC, D_006182C0, &D_00655880, &D_00655880);
         {
             module = &modules[1];
-            func_00577188(&callback, (int)func_001027B0, 0);
+            func_00577188(&callback, (int)startup__passZeroAsArg0, 0);
             func_00577290(module, &callback);
         }
         func_00577198(&modules[2]);

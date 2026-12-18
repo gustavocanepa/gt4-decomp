@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_0017FB28(void *);
+extern "C" void * mOption__initHandleFromCast(void *);
 extern "C" void * func_0019E698(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_0019E4B0(void *, s32);
-extern "C" void func_0017FAD0(void *, s32);
+extern "C" void mPlayListHandle__destroy(void *, s32);
+extern "C" void mOptionHandle__destroy(void *, s32);
 
 extern "C" void MOption__get_bgm_playlist(s32 *arg0) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void MOption__get_bgm_playlist(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_0017FB28(p_s2);
+    mOption__initHandleFromCast(p_s2);
     func_0019E698(buf0, *(s32 *)((char *)*p_s2 + 0x10) + 0x90);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -43,6 +43,6 @@ extern "C" void MOption__get_bgm_playlist(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_0019E4B0(buf0, 0x2);
-    func_0017FAD0(p_s2, 0x2);
+    mPlayListHandle__destroy(buf0, 0x2);
+    mOptionHandle__destroy(p_s2, 0x2);
 }

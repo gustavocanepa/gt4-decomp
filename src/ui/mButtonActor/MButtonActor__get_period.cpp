@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" void func_0027E120(void *arg0, s32 arg1);
-extern "C" void func_0027E178(void *arg0);
+extern "C" void mButtonActorHandle__destroy(void *arg0, s32 arg1);
+extern "C" void mButtonActor__initHandleFromCast(void *arg0);
 extern "C" f32 func_0027E8A8(s32 arg0);
 extern "C" void HFloat__dtor(s32 *arg0, s32 arg1);
 extern "C" void adhoc__boxFloat(s32 *arg0, f32 arg1);
@@ -15,7 +15,7 @@ extern "C" void MButtonActor__get_period(s32 *arg0) {
     s32 temp_a0;
     s32 temp_s0;
 
-    func_0027E178(sp);
+    mButtonActor__initHandleFromCast(sp);
     {
         f32 t = func_0027E8A8(sp[0]);
         p1 = sp10;
@@ -33,5 +33,5 @@ extern "C" void MButtonActor__get_period(s32 *arg0) {
         *arg0 = temp_s0;
     }
     HFloat__dtor(p1, 2);
-    func_0027E120(sp, 2);
+    mButtonActorHandle__destroy(sp, 2);
 }

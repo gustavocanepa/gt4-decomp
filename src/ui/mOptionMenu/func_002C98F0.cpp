@@ -5,7 +5,7 @@ struct M {
     float f108; float f10c; V v110; float f11c;
 };
 extern "C" void func_0025BAA0(void *, float *, float *, float *, float *);
-extern "C" int func_002C8180(void *) throw();
+extern "C" int ui__passWordAt0xD8AsSecondArg(void *) throw();
 extern "C" int func_002C9740(void *, int) throw();
 extern "C" int func_002C97E8(void *, int) throw();
 extern "C" void func_0057CE40(void *, int);
@@ -28,7 +28,7 @@ extern "C" int func_002C98F0(M *self, int arg1) {
                 s4 = 0;
             }
         }
-        void *o = (void *)func_002C8180(self);
+        void *o = (void *)ui__passWordAt0xD8AsSecondArg(self);
         if (o != 0) {
             float a[4], b[4];
             func_0025BAA0(o, &a[0], &a[1], &a[2], &a[3]);

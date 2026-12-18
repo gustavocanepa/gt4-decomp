@@ -13,9 +13,9 @@ struct Vec4 {
 struct Elem { s32 a,b; Vec4 p,q; s32 c; };
 typedef unsigned int size_t;
 struct Heap { const char *name; };
-extern "C" Heap *func_005DBC80() throw();
-extern "C" void *func_00326750(unsigned int,int,const char *);
-extern "C" void func_00326798(void *,int,int,const char *);
+extern "C" Heap *typeInfo__MENU__NavigateP() throw();
+extern "C" void *adhoc__allocateAligned(unsigned int,int,const char *);
+extern "C" void adhoc__deallocateAligned(void *,int,int,const char *);
 extern "C" Elem *func_005E0DE0(Elem *,Elem *,Elem *,int);
 static inline Elem *copy_range(Elem *first,Elem *last,Elem *result) {
     return func_005E0DE0(first,last,result,(int)value_type(result));
@@ -27,7 +27,7 @@ static inline void destroy_range(Elem *first,Elem *last) {
     destroy_aux(first,last,value_type(first));
 }
 static inline void dealloc(Elem *p,int n) {
-    if(p) func_00326798(p,n*44,4,func_005DBC80()->name);
+    if(p) adhoc__deallocateAligned(p,n*44,4,typeInfo__MENU__NavigateP()->name);
 }
 static inline void construct(Elem *p,const Elem &value) { new(p) Elem(value); }
 struct Vector { int alloc; Elem *begin,*end,*cap; };
@@ -41,7 +41,7 @@ extern "C" void func_005DFB88(Vector *v,Elem *pos,const Elem &x) {
     } else {
         unsigned int oldsize=v->end-v->begin;
         unsigned int len=oldsize!=0?2*oldsize:1;
-        Elem *start=(Elem *)func_00326750(len*44,4,func_005DBC80()->name);
+        Elem *start=(Elem *)adhoc__allocateAligned(len*44,4,typeInfo__MENU__NavigateP()->name);
         Elem *finish=start;
         finish=copy_range(v->begin,pos,start);
         construct(finish,x);

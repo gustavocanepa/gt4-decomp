@@ -11,17 +11,17 @@ struct Handle {
     char pad[0xC];
 };
 
-extern "C" void func_00192A00(void *arg0, int arg1);
-extern "C" void func_00192A58(void *arg0, void *arg1);
+extern "C" void mPhotoMapWindowHandle__destroy(void *arg0, int arg1);
+extern "C" void mPhotoMapWindow__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" int func_002FE250(void *arg0);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *arg0);
 
 static inline Obj *hget(Handle *h) { return h->p; }
 
 static inline bool chk(Handle *ph, void *a3) {
-    func_002FC8C8(ph, a3);
-    return func_002FE250(ph->p) != 0;
+    hInt__initHandleFromCast(ph, a3);
+    return adhoc__readWordAt0x10_002FE250(ph->p) != 0;
 }
 
 extern "C" void func_005CD4F0(void *arg0, void *arg1, s32 arg2, void *arg3, PM pmf) {
@@ -30,10 +30,10 @@ extern "C" void func_005CD4F0(void *arg0, void *arg1, s32 arg2, void *arg3, PM p
         Handle h;
         Handle *po = &o;
         Handle *ph;
-        func_00192A58(po, arg1);
+        mPhotoMapWindow__initHandleFromCast(po, arg1);
         ph = &h;
         (hget(po)->*pmf)(chk(ph, arg3));
         HInt__dtor(ph, 2);
-        func_00192A00(po, 2);
+        mPhotoMapWindowHandle__destroy(po, 2);
     }
 }

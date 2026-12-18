@@ -1,9 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void *func_0026DB50(char *);
+extern "C" void *ui__adjustArg0By0x14_0026DB50(char *);
 extern "C" int func_0055EFC8(void *, int);
 
 extern "C" int mUpdateContextPS2__virtual_58(char *self, int idx) {
-    void *p = func_0026DB50(self + idx * 0xD4 + 0x1A0);
+    void *p = ui__adjustArg0By0x14_0026DB50(self + idx * 0xD4 + 0x1A0);
     int r = func_0055EFC8(p, 0) != 0;
     if (func_0055EFC8(p, 1)) r |= 0x2;
     if (func_0055EFC8(p, 2)) r |= 0x4;

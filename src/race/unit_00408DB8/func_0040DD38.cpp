@@ -1,2 +1,2 @@
-struct S{char pad[8];int*p;char pad2[8];void*q;};extern "C" int func_003863A8(int*),func_003863B8(int*),func_003863C8(int*);extern "C" void func_0040DC08(void*,float,float,float*,float*,float*);
-extern "C" void func_0040DD38(S*s,float a,float b){int x=func_003863A8(s->p);int y=func_003863B8(s->p);int z=func_003863C8(s->p);func_0040DC08(s->q,a,b,(float*)x,(float*)y,(float*)z);}
+struct S{char pad[8];int*p;char pad2[8];void*q;};extern "C" int race__readWordAt0x0Plus0x7C_003863A8(int*),race__readWordAt0x0Plus0x80_003863B8(int*),race__readWordAt0x0Plus0x84_003863C8(int*);extern "C" void func_0040DC08(void*,float,float,float*,float*,float*);
+extern "C" void func_0040DD38(S*s,float a,float b){int x=race__readWordAt0x0Plus0x7C_003863A8(s->p);int y=race__readWordAt0x0Plus0x80_003863B8(s->p);int z=race__readWordAt0x0Plus0x84_003863C8(s->p);func_0040DC08(s->q,a,b,(float*)x,(float*)y,(float*)z);}

@@ -9,13 +9,13 @@
 extern "C" void RefCounter__cleanup();
 extern "C" void RefCounter__retain(void*);
 extern "C" void RefCounter__release(void*);
-extern "C" void func_002ED590(void*,const int&);
-extern "C" void func_002ED5C0(void*,int);
-extern "C" void func_00304188(void*,const int&);
-extern "C" void func_003041B8(void*,int);
+extern "C" void hArrayHandle__initRetained(void*,const int&);
+extern "C" void hArrayHandle__destroy(void*,int);
+extern "C" void hModuleHandle__initRetained(void*,const int&);
+extern "C" void hModuleHandle__destroy(void*,int);
 extern "C" void func_002EB798(void*,void*) throw();
 extern "C" void func_005EB300(void*,void*);
-extern "C" void func_005EB460(void*,void*);
+extern "C" void stl__Rb_tree__M_erase_005EB460(void*,void*);
 extern "C" void func_005EB3D0(void*);
 extern int D_00620178[2];
 template<class T> class GameAlloc {
@@ -36,7 +36,7 @@ typedef pair<const Key,void*> Value;
 typedef _Rb_tree<Key,Value,_Select1st<Value>,less<Key>,GameAlloc<Value> > Tree;
 typedef _Rb_tree_node<Value> Node;
 typedef map<Key,void*,less<Key>,GameAlloc<Value> > Map;
-template<> inline void Tree::_M_erase(Node *n) {func_005EB460(this,n);}
+template<> inline void Tree::_M_erase(Node *n) {stl__Rb_tree__M_erase_005EB460(this,n);}
 struct Key2 { unsigned int v; bool operator<(const Key2&o) const {return v<o.v;} };
 typedef pair<const Key2,int> Value2;
 typedef _Rb_tree<Key2,Value2,_Select1st<Value2>,less<Key2>,GameAlloc<Value2> > Tree2;
@@ -54,9 +54,9 @@ extern "C" void hADHOC__cleanup(Obj *o) {
  RefCounter__cleanup();
  if(D_00620178[1]) {
   D_00620178[1]=0;
-  { H h;func_002ED590(&h,0);assign(&o->h74,&h);func_002ED5C0(&h,2); }
-  { H h;func_00304188(&h,0);assign(&o->h3c,&h);func_003041B8(&h,2); }
-  { H h;func_00304188(&h,0);assign(&o->h38,&h);func_003041B8(&h,2); }
+  { H h;hArrayHandle__initRetained(&h,0);assign(&o->h74,&h);hArrayHandle__destroy(&h,2); }
+  { H h;hModuleHandle__initRetained(&h,0);assign(&o->h3c,&h);hModuleHandle__destroy(&h,2); }
+  { H h;hModuleHandle__initRetained(&h,0);assign(&o->h38,&h);hModuleHandle__destroy(&h,2); }
   o->m2.clear();
   func_005EB3D0(&o->l2);
   { List::reverse_iterator it=o->l.rbegin();

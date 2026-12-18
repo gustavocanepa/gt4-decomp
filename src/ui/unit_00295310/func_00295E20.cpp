@@ -11,13 +11,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void func_002106E0(void *arg0, s32 *arg1);
-extern "C" void func_00210710(void *arg0, int arg1);
+extern "C" void RefHandle__initRetained_002106E0(void *arg0, s32 *arg1);
+extern "C" void RefHandle__destroy_00210710(void *arg0, int arg1);
 extern "C" void func_00265F48(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 
 extern "C" void func_00295E20(char *arg0, char **arg1) {
@@ -33,7 +33,7 @@ extern "C" void func_00295E20(char *arg0, char **arg1) {
         Rep *q = (Rep *)(*s2 - 0x10);
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
         char *v = *arg1;
         Rep *r = (Rep *)(v - 0x10);
@@ -47,7 +47,7 @@ extern "C" void func_00295E20(char *arg0, char **arg1) {
 
     dst = (s32 *)(self + 0x114);
     sp10 = 0;
-    func_002106E0(buf0, &sp10);
+    RefHandle__initRetained_002106E0(buf0, &sp10);
     if ((void *)dst != (void *)buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -59,6 +59,6 @@ extern "C" void func_00295E20(char *arg0, char **arg1) {
         }
         *dst = newVal;
     }
-    func_00210710(buf0, 2);
+    RefHandle__destroy_00210710(buf0, 2);
     func_00265F48(self, 0);
 }

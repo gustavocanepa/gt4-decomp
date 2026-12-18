@@ -22,8 +22,8 @@ static inline s32 vcall_58(char *o) {
     VEntry_58 *e = &((VObj_58 *)o)->vtbl[11];
     return e->fn(o + e->delta);
 }
-extern "C" void * func_0021D9D0(void *);
-extern "C" void func_0021D978(void *, s32);
+extern "C" void * mMovieFace__initHandleFromCast(void *);
+extern "C" void mMovieFaceHandle__destroy(void *, s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
@@ -42,14 +42,14 @@ extern "C" void MMovieFace__get_AC3(s32 *arg0, void *arg1, s32 arg2, char **arg3
     s32 newVal;
     s32 oldVal;
     if (arg2 > 0) {
-        func_0021D9D0(buf0);
+        mMovieFace__initHandleFromCast(buf0);
         v_s0 = buf0[0];
         v_s0 = v_s0 + 0xf0;
         ((struct func_0021E4D0_v_s0 *)v_s0)->unk18 = vcall_58((char *)(*(s32 *)(char *)arg3)) != 0;
-        func_0021D978(buf0, 0x2);
+        mMovieFaceHandle__destroy(buf0, 0x2);
     } else {
         p_s1 = buf1;
-        func_0021D9D0(p_s1);
+        mMovieFace__initHandleFromCast(p_s1);
         adhoc__boxInt(buf0, *(s32 *)((char *)(*p_s1) + 0x108) != 0);
         if (arg0 != buf0) {
             newVal = buf0[0];
@@ -63,6 +63,6 @@ extern "C" void MMovieFace__get_AC3(s32 *arg0, void *arg1, s32 arg2, char **arg3
             *arg0 = newVal;
         }
         HInt__dtor(buf0, 0x2);
-        func_0021D978(p_s1, 0x2);
+        mMovieFaceHandle__destroy(p_s1, 0x2);
     }
 }

@@ -4,8 +4,8 @@ typedef long s64;
 struct VEntry { short delta; short index; s32 (*fn)(void *); };
 struct Obj { void *f0; char *vtbl; };
 struct RefCounter;
-extern "C" void func_0015F388(void *, int) throw();
-extern "C" void *func_0015F3E0(void *, void *) throw();
+extern "C" void mGameHandle__destroy(void *, int) throw();
+extern "C" void *mGame__initHandleFromCast(void *, void *) throw();
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -18,9 +18,9 @@ extern "C" void MGame__isEnoughMoney(s32 *arg0, void *arg1, int arg2, Obj **arg3
     s32 buf0[4];
     s32 newVal, oldVal;
     if (arg2 > 0) {
-        func_0015F3E0(buf0, arg1);
+        mGame__initHandleFromCast(buf0, arg1);
         s64 s0 = func_0043AF68(*(s32 *)(buf0[0] + 0x10) + 0x348);
-        func_0015F388(buf0, 2);
+        mGameHandle__destroy(buf0, 2);
         Obj *o = *arg3;
         VEntry *e = (VEntry *)(o->vtbl + 0x58);
         s32 v = e->fn((char *)o + e->delta);

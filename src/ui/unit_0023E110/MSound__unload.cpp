@@ -5,14 +5,14 @@ struct Buf00109C40 {
     char pad4[0xC];
 };
 
-extern "C" void func_0023DE48(struct Buf00109C40 *arg0);
+extern "C" void mSound__initHandleFromCast(struct Buf00109C40 *arg0);
 extern "C" void func_0023F890(s32 arg0);
-extern "C" void func_0023DDF0(struct Buf00109C40 *arg0, s32 arg1);
+extern "C" void mSoundHandle__destroy(struct Buf00109C40 *arg0, s32 arg1);
 
 extern "C" void MSound__unload(void) {
     struct Buf00109C40 buf;
 
-    func_0023DE48(&buf);
+    mSound__initHandleFromCast(&buf);
     func_0023F890(buf.unk0);
-    func_0023DDF0(&buf, 2);
+    mSoundHandle__destroy(&buf, 2);
 }

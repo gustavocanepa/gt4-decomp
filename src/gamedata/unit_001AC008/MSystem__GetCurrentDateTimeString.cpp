@@ -11,16 +11,16 @@ struct T4 { unsigned char hour, min, sec, spare; };
 struct DT { D4 d; T4 t; };
 
 extern Rep D_00659FA8;
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s64 func_00548918(void);
 extern "C" void func_00579BD8(DT *, long);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, u32, u32, const char *, u32);
 extern char D_00692E28[];
@@ -52,19 +52,19 @@ extern "C" void MSystem__GetCurrentDateTimeString(s32 *arg0) {
     }
     func_005C2630(ps, 0, -1, pb, func_0057F260(pb));
     s32 *ph = h;
-    func_00314B20(ph, ps);
+    hString__allocateHandle(ph, ps);
     if (arg0 != ph) {
         s32 nv = *ph;
         if (nv != 0) RefCounter__retain(nv);
         if (*arg0 != 0) RefCounter__release(*arg0);
         *arg0 = nv;
     }
-    func_00312318(ph, 2);
+    hStringHandle__destroy(ph, 2);
     {
         Rep *q = (Rep *)(ps->p - 0x10);
         if (--q->ref == 0) {
             s32 size = q->cap + 0x10;
-            func_00326798(q, size, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
         }
     }
 }

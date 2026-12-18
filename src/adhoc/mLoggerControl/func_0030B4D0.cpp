@@ -4,25 +4,25 @@ struct Obj { s32 x; char *vt; };
 struct Handle { Obj *p; s32 pad[3]; };
 struct VGet { short delta, index; void *(*fn)(void *); };
 struct VCall { short delta, index; void (*fn)(void *, Handle *, void *); };
-extern "C" void func_00323D08(void *);
+extern "C" void RefHandle__initEmpty_00323D08(void *);
 extern "C" void func_002F3478(void *, void *, void *);
-extern "C" void func_00309348(void *, void *) throw();
-extern "C" void func_00309378(void *, s32) throw();
-extern "C" void func_00323B60(void *, s32);
+extern "C" void RefHandle__initRetained_00309348(void *, void *) throw();
+extern "C" void RefHandle__destroy_00309378(void *, s32) throw();
+extern "C" void RefHandle__destroy_00323B60(void *, s32);
 extern "C" void func_0030B4D0(Obj *self, void *arg1, void *arg2) {
     Handle h;
     Handle t;
     Obj *s;
-    func_00323D08(&h);
+    RefHandle__initEmpty_00323D08(&h);
     VGet *g = (VGet *)(self->vt + 0x50);
     func_002F3478(g->fn((char *)self + g->delta), &h, arg1);
     Handle *pt = &t;
     if (h.p) {
         s = self;
-        func_00309348(pt, &s);
+        RefHandle__initRetained_00309348(pt, &s);
         VCall *e = (VCall *)(h.p->vt + 0x50);
         e->fn((char *)h.p + e->delta, pt, arg2);
-        func_00309378(pt, 2);
+        RefHandle__destroy_00309378(pt, 2);
     }
-    func_00323B60(&h, 2);
+    RefHandle__destroy_00323B60(&h, 2);
 }

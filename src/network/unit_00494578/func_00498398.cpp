@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Vec { float x,y,z; };
 struct Quad { float a,b,c,d; };
-extern "C" void *func_00496C28() throw();
+extern "C" void *network__addressOfGlobal0x849D60() throw();
 extern "C" void func_00497F98(void *,void *,float,float,float,float) throw();
 extern "C" void func_004A1638(int);
 extern "C" void pglBlendFunc(int,float);
@@ -22,7 +22,7 @@ extern "C" void func_00498398(void *o,Vec *v,Quad *q,float n,float x,float y,flo
   m[8]=0; m[9]=0; m[10]=1; m[11]=0;
   m[12]=v->x*t; m[13]=v->y*t; m[14]=v->z*t; m[15]=1;
   func_004A74B4(m);
-  func_00497F98(o,func_00496C28(),x,y,z,s);
+  func_00497F98(o,network__addressOfGlobal0x849D60(),x,y,z,s);
   pglDepthMask(1);
  }
  func_004A5400();

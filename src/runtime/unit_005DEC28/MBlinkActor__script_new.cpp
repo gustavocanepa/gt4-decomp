@@ -3,7 +3,7 @@
 extern "C" void func_002797A0(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00278F38(void *handle, s32 flags);
+extern "C" void mBlinkActorHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MBlinkActor__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MBlinkActor__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00278F38(temporaryHandle, 2);
+    mBlinkActorHandle__destroy(temporaryHandle, 2);
 }

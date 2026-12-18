@@ -2,7 +2,7 @@
 struct Vec2 { float x,y; };
 struct Vec3 { float x,y,z; };
 struct Obj { char pad[0x3cc]; float z; char pad2[0xc8]; float limit; };
-extern "C" float func_0045C0E8() throw() __attribute__((const));
+extern "C" float engine__readFloatFromGlobal0x84663C() throw() __attribute__((const));
 extern "C" void func_0045E898(Obj *self, Vec2 *a, Vec2 *b, Vec3 *out) {
     float ax=a->x;
     float ay=a->y;
@@ -26,7 +26,7 @@ extern "C" void func_0045E898(Obj *self, Vec2 *a, Vec2 *b, Vec3 *out) {
     float inv;
     float one=1.0f;
     __asm__("rsqrt.s %0,%1,%2" : "=f"(inv) : "f"(one),"f"(n));
-    float s=func_0045C0E8()*alen*inv;
+    float s=engine__readFloatFromGlobal0x84663C()*alen*inv;
     if (self->limit<s) s=self->limit;
     out->x=s*tmp.x;
     out->y=s*tmp.y;

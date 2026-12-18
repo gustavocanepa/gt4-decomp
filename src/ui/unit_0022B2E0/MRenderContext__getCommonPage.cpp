@@ -28,15 +28,15 @@ struct Obj {
 };
 
 extern char D_006984E0[];
-extern "C" void func_0022ACC8(void *, s32) throw();
-extern "C" void func_0022AD20(void *) throw();
+extern "C" void mRenderContextHandle__destroy(void *, s32) throw();
+extern "C" void mRenderContext__initHandleFromCast(void *) throw();
 extern "C" s32 func_00231FC8(void *, const char *);
-extern "C" void func_00232BF0(void *, s32 *);
-extern "C" void func_00232C20(void *, s32);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void mRootWindowHandle__initRetained(void *, s32 *);
+extern "C" void mRootWindowHandle__destroy(void *, s32);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline const char *c_str(Str *s) {
     s32 len = ((Rep *)s->p)[-1].len;
@@ -52,7 +52,7 @@ extern "C" void MRenderContext__getCommonPage(s32 *arg0, s32 arg1, s32 count, Ob
     if (count > 0) {
         void *owner;
         s32 found;
-        func_0022AD20(buf);
+        mRenderContext__initHandleFromCast(buf);
         owner = (void *)buf[0];
         Str *ps = &s;
         {
@@ -65,13 +65,13 @@ extern "C" void MRenderContext__getCommonPage(s32 *arg0, s32 arg1, s32 count, Ob
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
-        func_0022ACC8(buf, 2);
+        mRenderContextHandle__destroy(buf, 2);
         if (found != 0) {
             sp30 = found;
-            func_00232BF0(buf, &sp30);
+            mRootWindowHandle__initRetained(buf, &sp30);
             if (arg0 != buf) {
                 s32 v = buf[0];
                 if (v != 0) {
@@ -82,7 +82,7 @@ extern "C" void MRenderContext__getCommonPage(s32 *arg0, s32 arg1, s32 count, Ob
                 }
                 *arg0 = v;
             }
-            func_00232C20(buf, 2);
+            mRootWindowHandle__destroy(buf, 2);
         }
     }
 }

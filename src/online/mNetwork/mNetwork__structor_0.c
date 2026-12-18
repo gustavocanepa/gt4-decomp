@@ -1,5 +1,5 @@
 void *hObject__structor_0(void *);
-void *func_002273C8(void *);
+void *mPipe__allocateHandle(void *);
 void func_005A48D8(void *, int, int);
 
 extern char mNetwork__vtable[];
@@ -13,8 +13,8 @@ void mNetwork__structor_0(char *self) {
     *(int *)(self + 0x14) = 0;
     *(int *)(self + 0x1C) = 0;
     *(int *)(self + 0x1B8) = 0;
-    func_002273C8(self + 0x1C0);
-    func_002273C8(self + 0x1C4);
+    mPipe__allocateHandle(self + 0x1C0);
+    mPipe__allocateHandle(self + 0x1C4);
     *(void **)(self + 0x1B4) = PDISTD__LOCALE;
     *(int *)(self + 0x30) = 0x275B;
     *(int *)(self + 0x1CC) = -1;

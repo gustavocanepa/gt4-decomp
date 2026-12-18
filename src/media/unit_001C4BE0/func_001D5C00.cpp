@@ -22,7 +22,7 @@ void func_00427A70(void *,int,float,int,float);
 void func_00427FE8(void *,int,int,float,float,float,float,float);
 void func_0044EB10(void *,void *,void (*)(),void *,int,int,int);
 void func_0044EEA8(void *); void func_0044EF18(void *,float,float,float); void CameraBase__dtor(void *,int);
-int ModelSet2__texLOD(int); void func_004568A0(float); void func_004568B0(float); void func_004568C0(void *); void func_00456918(float);
+int ModelSet2__texLOD(int); void engine__writeFloatAtGlobal0x62389C(float); void engine__writeFloatAtGlobal0x6238A0(float); void func_004568C0(void *); void func_00456918(float);
 void func_004A1638(int); void pglCullFace(int); void pglFrontFace(int); void func_004A26F0(int);
 void pglBlendFunc(int,float); void pglColorMask1ui(int); void pglDepthMask(int); void func_004A3078(int); void pglClearDepth(float); void func_004A3230(int);
 void pglFog(float,float); void func_004A4550(int,int); void RaceEntryCar__update(int); void func_004A53F8(); void func_004A5400(); void pglPushAttrib(int); void func_004A5688(); void func_004A7454(); void pglFlushCache(); void func_004AB040(int);
@@ -31,7 +31,7 @@ extern "C" void func_001D5C00(Obj *o,int arg) {
  char root[0x40]; Temp u;
  void *sub=o->sub;
  pglPushAttrib(0x887);
- ModelSet2__texLOD(0); func_00456918(1.0f); func_004568B0(1.5f); func_004568A0(0.8f);
+ ModelSet2__texLOD(0); func_00456918(1.0f); engine__writeFloatAtGlobal0x6238A0(1.5f); engine__writeFloatAtGlobal0x62389C(0.8f);
  func_004AB040(0x12); pglFog(100.0f,1.0f); func_004AB040(8);
  func_004A1638(15); pglFrontFace(0); pglCullFace(2); func_004A26F0(3); func_004A1638(100); func_004AB040(8);
  func_004A4550(1,0); pglColorMask1ui(-1); pglDepthMask(1);

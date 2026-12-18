@@ -157,7 +157,7 @@ extern "C" s32 func_00481698(const u8 **p) throw(); /* reads a 16-bit value and 
 extern "C" s32 func_004816C0(const u8 **p); /* reads a 32-bit value and advances */
 extern "C" void func_0057D9C0(const char *fmt, ...); /* debug printf */
 extern "C" f32 func_00475DA8(char *anim);
-extern "C" void *func_00475D98(char *anim);
+extern "C" void *engine__add0x30ToInput(char *anim);
 extern "C" Any func_00484308(void *self); /* the instance's target movie clip */
 extern "C" Any func_00477C40(const Any &obj, const String &name, void *self, s32 nargs, void *pool, char *anim); /* calls obj.name(nargs arguments from the stack) */
 extern "C" Any func_00477890(Any *fn, void *self, s32 nargs, void *pool, char *anim);
@@ -174,7 +174,7 @@ extern "C" s32 func_004809D8(void *vars, String *name, Any *value);
 extern "C" void func_00484748(void *self, const char *path, void *frame, WithStack *ws, char *anim, const char **var, Any *target);
 extern "C" void func_00485368(void *pool, const u8 *data);
 extern "C" const char *func_00485498(void *pool, s32 index);
-extern "C" void *func_00477298(s32 v);
+extern "C" void *engine__readWordAt0x4_00477298(s32 v);
 extern "C" void func_00477D98(Any *v, ValStack *stack);
 extern "C" void func_00477DE0(Any *a, Any *b);
 extern "C" s32 func_00477F28(Any *a, Any *b);
@@ -426,7 +426,7 @@ extern "C" Any strobe__ActionInstance__doAction(Action *self, const u8 *pc, s32 
                     }
                     fn = func_00476698(&name, anim);
                     if (fn.isUndefined()) {
-                        Any r = func_00481190(func_00475D98(anim), &name, nargs, stack);
+                        Any r = func_00481190(engine__add0x30ToInput(anim), &name, nargs, stack);
                         func_00480F20(stack, r);
                     } else {
                         Any r = func_00477890(&fn, self, nargs, pool, anim);
@@ -791,7 +791,7 @@ extern "C" Any strobe__ActionInstance__doAction(Action *self, const u8 *pc, s32 
                         *func_00481410(frame, &name) = fn;
                     pc += bodySize;
                 } else {
-                    pc += *(u16 *)((char *)func_00477298(existing) + 8);
+                    pc += *(u16 *)((char *)engine__readWordAt0x4_00477298(existing) + 8);
                 }
                 break;
             }

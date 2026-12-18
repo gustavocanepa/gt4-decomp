@@ -12,7 +12,7 @@ extern "C" unsigned func_001D3E20(Image *, char *, char *);
 extern "C" void free(void *) throw();
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void *func_005A47D4(void *, const void *, unsigned) throw();
-extern "C" void func_005D0F50(Vec *, char *, unsigned, const char *);
+extern "C" void stl__vector__insert_fill_005D0F50(Vec *, char *, unsigned, const char *);
 static inline char *begin(Vec *v) { return v->b; }
 static inline char *end(Vec *v) { return v->e; }
 static inline unsigned size(Vec *v) { return end(v)-begin(v); }
@@ -22,7 +22,7 @@ static inline void erase(Vec *v, char *first, char *last) {
 }
 static inline void resize(Vec *v, unsigned n, const char &x) {
     if(n < size(v)) erase(v,begin(v)+n,end(v));
-    else func_005D0F50(v,end(v),n-size(v),&x);
+    else stl__vector__insert_fill_005D0F50(v,end(v),n-size(v),&x);
 }
 extern "C" void func_001CF8D0(Self *self, int arg1, Vec *v) {
     Blob blob;

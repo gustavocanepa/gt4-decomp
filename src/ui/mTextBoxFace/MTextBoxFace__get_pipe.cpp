@@ -1,5 +1,5 @@
-extern "C" void *func_002E4BD8(void *h);
-extern "C" void func_002E4B80(void *h, int in_chrg);
+extern "C" void *mTextBoxFace__initHandleFromCast(void *h);
+extern "C" void mTextBoxFaceHandle__destroy(void *h, int in_chrg);
 extern "C" void RefCounter__retain(void *obj);
 extern "C" void RefCounter__release(void *obj);
 
@@ -32,7 +32,7 @@ struct Handle {
 extern "C" void MTextBoxFace__get_pipe(Ref *out)
 {
     Handle h;
-    func_002E4BD8(&h);
+    mTextBoxFace__initHandleFromCast(&h);
     out->assign(h.p->ref);
-    func_002E4B80(&h, 2);
+    mTextBoxFaceHandle__destroy(&h, 2);
 }

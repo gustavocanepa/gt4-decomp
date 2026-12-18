@@ -32,9 +32,9 @@ struct Handle {
     int pad[3];
 };
 
-extern "C" void func_00312370(Handle *h, void *arg);
-extern "C" void func_00312318(Handle *h, int in_chrg);
-extern "C" String *func_00314920(void *p);
+extern "C" void hString__initHandleFromCast(Handle *h, void *arg);
+extern "C" void hStringHandle__destroy(Handle *h, int in_chrg);
+extern "C" String *adhoc__add0x10ToInput_00314920(void *p);
 extern "C" void func_001FD528(const char *fmt, ...);
 extern const char D_00618E40[];
 
@@ -42,8 +42,8 @@ extern "C" void MMovieFace__loadIpic(void *self, int count, void *arg)
 {
     if (count > 0) {
         Handle h;
-        func_00312370(&h, arg);
-        func_001FD528(D_00618E40, func_00314920(h.p)->c_str());
-        func_00312318(&h, 2);
+        hString__initHandleFromCast(&h, arg);
+        func_001FD528(D_00618E40, adhoc__add0x10ToInput_00314920(h.p)->c_str());
+        hStringHandle__destroy(&h, 2);
     }
 }

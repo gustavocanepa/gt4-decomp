@@ -80,8 +80,8 @@ void func_00235658(s32);
 void func_0025BAA0(Face *, f32 *, f32 *, f32 *, f32 *);
 s32 mWidget__getRootWindow(Face *);
 s32 func_002A64D8(Face *) throw();
-s32 func_002A6530(Face *) throw();
-s32 func_002A6538(Face *) throw();
+s32 ui__returnZero_002A6530(Face *) throw();
+s32 ui__returnZero_002A6538(Face *) throw();
 s32 func_002A6540(Face *) throw();
 s32 func_002A6550(Face *) throw();
 s32 func_002A6560(Face *) throw();
@@ -89,10 +89,10 @@ s32 func_002A6580(Face *) throw();
 s32 func_002A6590(Face *) throw();
 void func_002A6B88(Face *, char *) throw();
 const char *func_002A6C58(Face *, s32);
-void *func_002FA120(void *);
-void func_002F9B38(void *, s32);
+void *RefHandle__initEmpty_002FA120(void *);
+void hFunctionObjectHandle__destroy(void *, s32);
 s32 HSymID__GetID(Str *);
-void func_00326798(void *, s32, s32, const char *);
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
 void RefCounter__retain(s32);
 void RefCounter__release(s32);
 s32 func_004B6C70(Editor *, s32);
@@ -121,7 +121,7 @@ void func_004B8198(Editor *, const char *);
 void func_004B8270(Editor *);
 void func_004B8440(Editor *, s32);
 s32 func_0057F260(const char *);
-struct S00659988 *func_005C11A8(void);
+struct S00659988 *typeInfo__Char(void);
 char *func_005C2560(Rep *);
 void func_005C2630(Str *, s32, s32, const char *, s32);
 }
@@ -129,8 +129,8 @@ void func_005C2630(Str *, s32, s32, const char *, s32);
 struct MethodHandle {
     s32 p;
     s32 pad;
-    MethodHandle() { func_002FA120(this); }
-    ~MethodHandle() { func_002F9B38(this, 2); }
+    MethodHandle() { RefHandle__initEmpty_002FA120(this); }
+    ~MethodHandle() { hFunctionObjectHandle__destroy(this, 2); }
     bool isNull() const { return p == 0; }
     void call(s32 *ret, s32 n, void *args) {
         VObj *o = (VObj *)p;
@@ -155,7 +155,7 @@ struct CStr {
         Rep *q = (Rep *)(p - 0x10);
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
 };
@@ -350,7 +350,7 @@ extern "C" s32 mInputTextFace__onKeyPress(Face *self, void *ctx, KeyEvent *ev) {
             func_00232120((s32)ctx, x, y, w, h);
         }
     } else if (key == 0x20 || key == 0xFF23) {
-        if (!func_002A6538(self) && !func_002A6540(self)) {
+        if (!ui__returnZero_002A6538(self) && !func_002A6540(self)) {
             handled = func_004B6E80(&self->editor);
         }
     } else if (key == 0xFF2A) {
@@ -380,11 +380,11 @@ extern "C" s32 mInputTextFace__onKeyPress(Face *self, void *ctx, KeyEvent *ev) {
     } else if (key == 0xFF13) {
         func_004B8440(&self->editor, 0);
     } else if ((u32)(key - 0x21) < 0x5E) {
-        if (func_002A6530(self)) {
+        if (ui__returnZero_002A6530(self)) {
             if ((u32)(key - 'A') < 26 || (u32)(key - 'a') < 26) {
                 handled = func_004B6C80(&self->editor, key, shift);
             }
-        } else if (func_002A6538(self)) {
+        } else if (ui__returnZero_002A6538(self)) {
             if ((u32)(key - 'A') < 26 || (u32)(key - 'a') < 26 || (u32)(key - '0') < 10) {
                 handled = func_004B6C80(&self->editor, key, shift);
             }

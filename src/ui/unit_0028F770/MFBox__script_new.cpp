@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0028F770(void *buf);
+extern "C" void mFBox__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0028F4E8(void *handle, s32 flags);
+extern "C" void mFBoxHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MFBox__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_0028F770(temporaryHandle);
+    mFBox__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MFBox__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0028F4E8(temporaryHandle, 2);
+    mFBoxHandle__destroy(temporaryHandle, 2);
 }

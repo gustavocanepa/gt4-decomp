@@ -49,7 +49,7 @@ void func_003433E8(char *);
 int func_003452F0(Self *);
 int func_00345400(Self *);
 void func_003455F0(Self *);
-void func_003487F0(Self *, int);
+void race__writeByteAt0x547(Self *, int);
 float DynamicsConductor__GetCourseLength(Con *);
 int DynamicsConductor__GetStartVOffsetBySectionSet(Con *);
 int func_0034C470(Con *);
@@ -67,8 +67,8 @@ void func_0035DCA8(Self *, char *) throw();
 void func_0035E3B8(Self *) throw();
 void AutomobileSetCrashPenalty(State *, int) throw();
 int func_00361908(Car *, Data *, int, int, char *, char *) throw();
-int func_00362DF8(Race *) throw() __attribute__((const));
-void func_00362E00(State *, int) throw();
+int race__return1_00362DF8(Race *) throw() __attribute__((const));
+void race__writeBytePairAt0x466And0x467(State *, int) throw();
 void func_00362E10(State *, int) throw();
 void func_00362FA8(Self *) throw();
 void func_003630C0(Self *, int, float, float, float, float) throw();
@@ -82,11 +82,11 @@ float func_00395228(char *, int);
 I128 func_003952C0(char *, int);
 void func_003F1700(Data *);
 int func_003F1728(Data *);
-void func_003F1748(Data *);
+void race__clearByteAt0x1C2(Data *);
 int func_003F1750(Data *);
 void func_003F1BD8(Con *, int, int, int);
 void func_003F27E8(Self *);
-void func_003F3360(Self *);
+void race__clearByteAt0x6C4(Self *);
 void func_003F9CF0(State *);
 void func_004639E0(Physics *, int);
 void func_00463AE0(Self *, int);
@@ -141,17 +141,17 @@ extern "C" int func_00363B10(Self *self, Data *data, int id, int control, int ar
     case 1: kind = 2; break;
     case 2: kind = 3; break;
     }
-    func_003487F0(self, kind);
+    race__writeByteAt0x547(self, kind);
     state->m440 = index;
     state->m441 = arg5;
-    func_00362E00(state, control);
+    race__writeBytePairAt0x466And0x467(state, control);
     Entry *e = race->m60->e[index];
     int assist0 = e->m3450;
     int assist1 = e->m3454;
     int assist2 = e->m3458;
     if (func_0034C998(con) != 0) { assist0 = 0; assist1 = 0; }
     if (assist0 == 0) func_003F1700(data);
-    if (assist1 == 0) func_003F1748(data);
+    if (assist1 == 0) race__clearByteAt0x1C2(data);
     if (func_003F1728(data) != 0) assist0 = 0;
     if (func_003F1750(data) != 0) assist1 = 0;
     u8 *flags = &state->m4E5;
@@ -252,7 +252,7 @@ extern "C" int func_00363B10(Self *self, Data *data, int id, int control, int ar
     else state->m4E0 = 0.0f;
     state->m4E4 = 0;
     state->m4DC = 0;
-    func_003F3360(self);
+    race__clearByteAt0x6C4(self);
     func_00355840(self);
     func_00355DC8(self);
     func_0035D108(self, 0);
@@ -300,7 +300,7 @@ extern "C" int func_00363B10(Self *self, Data *data, int id, int control, int ar
     } else if (mode != 8) {
         if (con->mCBDE == 1) chosen = lane;
         else if (state->m466 == 0) chosen = 7;
-        else if (func_00362DF8(race)) {
+        else if (race__return1_00362DF8(race)) {
             int rem = race->m60->e[index]->m3444 % 6;
             I128 v = func_003952C0(race->m80, 0);
             I128 w = func_003952C0(race->m80, 1);

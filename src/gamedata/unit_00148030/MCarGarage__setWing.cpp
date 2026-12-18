@@ -13,13 +13,13 @@ struct VObj { char pad[4]; VEntry *vtbl; };
 extern char D_0068F788[];
 extern char D_0068F798[];
 
-extern "C" void func_0013BD68(void *arg0, int arg1);
-extern "C" void func_0013BDC0(void *arg0, void *arg1);
-extern "C" int func_00147D80(void *arg0);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void mCarGarageHandle__destroy(void *arg0, int arg1);
+extern "C" void mCarGarage__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int gamedata__readWordAt0x14_00147D80(void *arg0);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_00440A68(int arg0, const char *arg1, char *arg2);
 extern "C" int func_0057F238(const char *, const char *) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
@@ -36,7 +36,7 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void MCarGarage__setWing(void *arg0, void *arg1, s32 arg2, VObj **arg3) {
@@ -44,7 +44,7 @@ extern "C" void MCarGarage__setWing(void *arg0, void *arg1, s32 arg2, VObj **arg
         U h;
         U u;
         const char *sel = 0;
-        func_0013BDC0(&h, arg1);
+        mCarGarage__initHandleFromCast(&h, arg1);
         VObj *o = *arg3;
         char *fld = (char *)h.s.p + 0x30;
         if (o != 0) {
@@ -54,7 +54,7 @@ extern "C" void MCarGarage__setWing(void *arg0, void *arg1, s32 arg2, VObj **arg
             if (func_0057F238(sel, D_0068F798) == 0)
                 sel = 0;
         }
-        func_00440A68(func_00147D80(h.s.p), sel, fld);
-        func_0013BD68(&h, 2);
+        func_00440A68(gamedata__readWordAt0x14_00147D80(h.s.p), sel, fld);
+        mCarGarageHandle__destroy(&h, 2);
     }
 }

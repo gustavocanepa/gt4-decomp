@@ -4,9 +4,9 @@
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 extern "C" long func_00447C50(const char *);
-extern "C" void func_00326798(void *, int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
 struct AllocationTag { const char *name; };
-extern "C" AllocationTag *func_005C11A8();
+extern "C" AllocationTag *typeInfo__Char();
 extern char D_006927F0[];
 struct StringRep {
     int length, capacity, references, selfish;
@@ -30,7 +30,7 @@ struct String {
         StringRep *rep = (StringRep *)data - 1;
         if (--rep->references == 0) {
             int bytes = rep->capacity + 16;
-            func_00326798(rep, bytes, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(rep, bytes, 4, typeInfo__Char()->name);
         }
     }
 };

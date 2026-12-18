@@ -1,8 +1,8 @@
 #include "types.h"
 struct RefCounter;
 
-extern "C" void func_001DC5F8(void *, s32) throw();
-extern "C" void func_001DC650(void *, s32) throw();
+extern "C" void mNetworkHandle__destroy(void *, s32) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, s32) throw();
 extern "C" u32 func_001F1578(s32);
 extern "C" s32 func_001F16A8(s32);
 extern "C" s32 func_001F2308(s32);
@@ -25,18 +25,18 @@ static inline void assign(s32 *dst, s32 *src) {
 
 extern "C" void MNetwork__logout(s32 *dst, s32 a1) {
     struct F { s32 h[4]; s32 r[4]; } fr;
-    func_001DC650(fr.h, a1);
+    mNetwork__initHandleFromCast(fr.h, a1);
     if (func_001F1578(fr.h[0]) == 0 || func_001F2308(fr.h[0]) == 0 || func_001F16A8(fr.h[0]) == 0) {
         s32 *pr = fr.r;
         adhoc__boxInt(pr, 0);
         assign(dst, pr);
         HInt__dtor(pr, 2);
-        func_001DC5F8(fr.h, 2);
+        mNetworkHandle__destroy(fr.h, 2);
     } else {
         s32 *pr = fr.r;
         adhoc__boxInt(pr, 1);
         assign(dst, pr);
         HInt__dtor(pr, 2);
-        func_001DC5F8(fr.h, 2);
+        mNetworkHandle__destroy(fr.h, 2);
     }
 }

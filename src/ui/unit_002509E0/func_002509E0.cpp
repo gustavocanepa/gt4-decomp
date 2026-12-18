@@ -25,9 +25,9 @@ struct Iter {
 };
 struct Heap { const char *name; };
 extern "C" Heap *func_005DD7F0();
-extern "C" void func_00326798(void*,int,int,const char*);
-extern "C" void func_00576788(void*);
-extern "C" void func_005767C0(void*);
+extern "C" void adhoc__deallocateAligned(void*,int,int,const char*);
+extern "C" void acquireLock(void*);
+extern "C" void releaseLock(void*);
 struct List {
  int word;Node *head;
  bool empty() const { return head->next==head; }
@@ -41,7 +41,7 @@ struct List {
   next->prev=prev;
   pos.n->value.~Handle();
   Node *q=pos.n;
-  func_00326798(q,0xC,4,func_005DD7F0()->name);
+  adhoc__deallocateAligned(q,0xC,4,func_005DD7F0()->name);
   return Iter(next);
  }
  void pop_back() { Iter it=end();erase(--it); }
@@ -50,12 +50,12 @@ struct Obj { char pad[0x10]; List list; char pad18[0xD0]; char lock[4]; };
 extern "C" int func_002509E0(Obj *p, Handle *out) {
  void *lock=p->lock;
  int result=0;
- func_00576788(lock);
+ acquireLock(lock);
  if(!p->list.empty()) {
   *out=p->list.back();
   p->list.pop_back();
   result=1;
  }
- func_005767C0(lock);
+ releaseLock(lock);
  return result;
 }

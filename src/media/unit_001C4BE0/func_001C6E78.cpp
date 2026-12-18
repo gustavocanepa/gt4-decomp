@@ -27,7 +27,7 @@ extern "C" int func_001C65B8(void *, int, int) throw();
 extern "C" void func_001C7960(void *, Pair *, Pair *);
 extern "C" int func_0046D960(void *);
 extern "C" int func_0046D100(void *);
-extern "C" void func_001C5D80(void *) throw();
+extern "C" void media__adjustArg0By0x8(void *) throw();
 extern "C" void func_001C5DA0(void *, int, int, void *) throw();
 static inline void copy(Block *dst, Block *src) { dst->w[0xa0] = 0; if (src) *dst = *src; }
 extern "C" int func_001C6E78(Self *self, int id) {
@@ -54,7 +54,7 @@ extern "C" int func_001C6E78(Self *self, int id) {
             }
             Rec *rec = &self->recs[idx];
             int a = op->a; int b = op->b;
-            func_001C5D80(rec->obj); func_001C5DA0(rec->obj, a, b, self->ctx);
+            media__adjustArg0By0x8(rec->obj); func_001C5DA0(rec->obj, a, b, self->ctx);
             rec->id = self->id;
             copy(&rec->blk, &self->op.blk);
             rec->flags = (rec->flags & ~0xffu) | 1;

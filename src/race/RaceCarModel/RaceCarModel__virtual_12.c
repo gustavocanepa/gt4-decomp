@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 #endif
 
 M2C_UNK func_003B18F8(void *, s32, s32, s32);       /* extern */
-M2C_UNK func_003B1C98(void *, void *);              /* extern */
+M2C_UNK race__forwardSecondArgWordAt0x0(void *, void *);              /* extern */
 s32 func_003EDA38();                          /* extern */
 s32 func_003EDAD8();                                /* extern */
 M2C_UNK func_0044F4A8();                            /* extern */
@@ -100,6 +100,6 @@ void RaceCarModel__virtual_12(void *arg0, s32 arg1, s32 arg2) {
             func_003B18F8(arg0 + 0xE20, temp_v0, func_003EDAD8(), arg2);
             return;
         }
-        func_003B1C98((arg0 + 0xE20), temp_s0);
+        race__forwardSecondArgWordAt0x0((arg0 + 0xE20), temp_s0);
     }
 }

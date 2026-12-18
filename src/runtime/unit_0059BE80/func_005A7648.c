@@ -67,12 +67,12 @@ struct Lconv { char *decimal_point; };
 extern _reent *_impure_ptr;
 extern int D_0065828C;
 int func_005A74D0(FILE *, __suio *);
-int func_005A7518(FILE *, const char *, va_list);
-int func_005AACA0(FILE *);
+int newlib___sbprintf_005A7518(FILE *, const char *, va_list);
+int newlib___swsetup(FILE *);
 Lconv *func_005AC420();
-int func_005AC4A0(_reent *, wchar_t *, const char *, unsigned, int *);
-int func_005AD550(double);
-int func_005AD598(double);
+int newlib__mbtowc_r(_reent *, wchar_t *, const char *, unsigned, int *);
+int newlib__isinf(double);
+int newlib__isnan(double);
 char *func_005A9A28(_reent *, double, int, int, char *, int *, int, int *);
 int func_005A9BE8(char *, int, int);
 char *func_005A4644(const void *, int, unsigned);
@@ -83,13 +83,13 @@ unsigned func_0057F260(const char *);
 #define __SWR 8
 #define __SRW 16
 #define __sferror(fp) ((fp)->_flags & 0x40)
-#define cantwrite(fp) ((((fp)->_flags & __SWR)==0 || (fp)->_bf._base==0) && func_005AACA0(fp))
+#define cantwrite(fp) ((((fp)->_flags & __SWR)==0 || (fp)->_bf._base==0) && newlib___swsetup(fp))
 #define localeconv func_005AC420
 #define __sprint func_005A74D0
-#define __sbprintf func_005A7518
-#define _mbtowc_r func_005AC4A0
-#define isinf func_005AD550
-#define isnan func_005AD598
+#define __sbprintf newlib___sbprintf_005A7518
+#define _mbtowc_r newlib__mbtowc_r
+#define isinf newlib__isinf
+#define isnan newlib__isnan
 #define cvt func_005A9A28
 #define exponent func_005A9BE8
 #define memchr func_005A4644

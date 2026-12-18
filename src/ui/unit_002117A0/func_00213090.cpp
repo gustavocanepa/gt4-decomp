@@ -1,18 +1,18 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Node { char pad[0x10]; const void *key; void *val; };
 struct H;
-extern "C" void func_002556B0(H *);
-extern "C" void func_002550A0(H *,const H *);
-extern "C" void func_002550B8(H *,int);
+extern "C" void RefHandle__initEmpty_002556B0(H *);
+extern "C" void mWidgetHandle__copyRetained(H *,const H *);
+extern "C" void mWidgetHandle__destroy(H *,int);
 extern "C" void *func_00263368(H *,void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 struct H {
  void *p;
- H() { func_002556B0(this); }
- H(const H &h) { func_002550A0(this,&h); }
+ H() { RefHandle__initEmpty_002556B0(this); }
+ H(const H &h) { mWidgetHandle__copyRetained(this,&h); }
  H(void *o) { func_00263368(this,o); }
- ~H() { func_002550B8(this,2); }
+ ~H() { mWidgetHandle__destroy(this,2); }
  H &operator=(const H &h) {
   if (this != &h) {
    void *v=h.p;

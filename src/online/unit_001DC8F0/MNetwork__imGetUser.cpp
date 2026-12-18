@@ -6,21 +6,21 @@ struct S00659988 { const char *name; };
 struct Obj { char pad[0x1CC]; s32 f1CC; char name[1]; };
 
 extern Rep D_00659FA8;
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, s32) throw();
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, s32) throw();
+extern "C" void hArrayHandle__destroy(void *, int);
 extern "C" void *func_002EEEB0(void *, s32, void *);
-extern "C" void func_002EFBF0(void *);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s32 func_0057F260(const char *) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 extern "C" void *func_005C2630(Str *, u32, u32, const char *, u32);
 
@@ -28,7 +28,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -49,9 +49,9 @@ extern "C" void MNetwork__imGetUser(s32 *arg0, s32 arg1) {
     s32 h2;
     s32 newVal;
     s32 oldVal;
-    func_002EFBF0(buf0);
+    hArray__allocateHandle_002EFBF0(buf0);
     p_s5 = buf10;
-    func_001DC650(p_s5, arg1);
+    mNetwork__initHandleFromCast(p_s5, arg1);
     nm = (*p_s5)->name;
     p_s4 = &s20;
     {
@@ -71,14 +71,14 @@ extern "C" void MNetwork__imGetUser(s32 *arg0, s32 arg1) {
     p_s2 = buf30;
     adhoc__boxInt(p_s0, (*p_s5)->f1CC);
     func_002EEEB0(p_s2, h, p_s0);
-    func_00309378(p_s2, 2);
+    RefHandle__destroy_00309378(p_s2, 2);
     HInt__dtor(p_s0, 2);
     p_s0b = buf50;
     h2 = buf0[0];
-    func_00314B20(p_s0b, p_s4);
+    hString__allocateHandle(p_s0b, p_s4);
     func_002EEEB0(p_s2, h2, p_s0b);
-    func_00309378(p_s2, 2);
-    func_00312318(p_s0b, 2);
+    RefHandle__destroy_00309378(p_s2, 2);
+    hStringHandle__destroy(p_s0b, 2);
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -91,6 +91,6 @@ extern "C" void MNetwork__imGetUser(s32 *arg0, s32 arg1) {
         *arg0 = newVal;
     }
     str_release(p_s4);
-    func_001DC5F8(p_s5, 2);
-    func_002ED5C0(buf0, 2);
+    mNetworkHandle__destroy(p_s5, 2);
+    hArrayHandle__destroy(buf0, 2);
 }

@@ -23,11 +23,11 @@ struct Self {
     char name[0x20];
 };
 
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 
 
-extern "C" void func_0030BB18(void *);
-struct Value { s32 p; Value() { func_0030BB18(this); } };
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+struct Value { s32 p; Value() { RefHandle__initEmpty_0030BB18(this); } };
 struct VObj {
     char pad0[4];
     char *vtbl;
@@ -52,28 +52,28 @@ extern char D_006959D8[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_004F8D50(void *, Info *);
 extern const char *D_00618DF0[];
 extern char D_00696E00[];
 extern "C" void adhoc__boxInt(s32 *, s32);
 extern "C" void HInt__dtor(s32 *, int);
-struct Pipe; extern "C" void func_00227110(void *, char *);
-extern "C" void func_002FA120(void *);
-extern "C" void func_002F9B38(void *, int);
+struct Pipe; extern "C" void mPipeHandle__copyRetained(void *, char *);
+extern "C" void RefHandle__initEmpty_002FA120(void *);
+extern "C" void hFunctionObjectHandle__destroy(void *, int);
 extern "C" s32 HSymID__GetID(String *);
 extern "C" void func_003069F8(void *, void *, s32 *);
-extern "C" void func_0030BB18(void *);
-extern "C" void func_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
 extern "C" void func_002117A0(void *);
-extern "C" s32 func_00213158(s32);
-extern "C" s32 func_00251BD8(s32, s32);
-extern "C" void func_00211408(void *, int);
-extern "C" void func_0022AC98(void *, const s32 *);
-extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_00314B20(s32 *, String *);
-extern "C" void func_00312318(void *, int);
+extern "C" s32 ui__readWordAt0x20_00213158(s32);
+extern "C" s32 ui__readWordIndexedAt0xBCStride4(s32, s32);
+extern "C" void mManagerHandle__destroy(void *, int);
+extern "C" void mRenderContextHandle__initRetained(void *, const s32 *);
+extern "C" void mRenderContextHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(s32 *, String *);
+extern "C" void hStringHandle__destroy(void *, int);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 
@@ -94,7 +94,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -130,14 +130,14 @@ extern "C" void func_001FA8D8(Self *self) {
         return;
     s32 *ph = h;
     const char *name = D_00618DF0[info.idx];
-    func_002FA120(ph);
+    RefHandle__initEmpty_002FA120(ph);
     s32 *pv = ret;
     construct(&s, D_00696E00);
     *pv = HSymID__GetID(&s);
     func_003069F8(self->obj, ph, pv);
     release(&s);
     if (__builtin_expect(*ph, 0)) {
-        func_0030BB18(pv);
+        RefHandle__initEmpty_0030BB18(pv);
         Value args[5];
         s32 tmp[4];
         String s2;
@@ -146,18 +146,18 @@ extern "C" void func_001FA8D8(Self *self) {
         s32 *pa = &args[0].p;
         s32 *pt = tmp;
         func_002117A0(pt);
-        s32 x = func_00251BD8(func_00213158(*pt), 0);
-        func_00211408(pt, 2);
+        s32 x = ui__readWordIndexedAt0xBCStride4(ui__readWordAt0x20_00213158(*pt), 0);
+        mManagerHandle__destroy(pt, 2);
         v = x;
-        func_0022AC98(pt, &v);
+        mRenderContextHandle__initRetained(pt, &v);
         set_arg(pa, pt);
-        func_0022ACC8(pt, 2);
+        mRenderContextHandle__destroy(pt, 2);
         {
             s32 *pa1 = &args[1].p;
             construct(&s2, name);
-            func_00314B20(pt, &s2);
+            hString__allocateHandle(pt, &s2);
             set_arg(pa1, pt);
-            func_00312318(pt, 2);
+            hStringHandle__destroy(pt, 2);
             release(&s2);
         }
         {
@@ -175,9 +175,9 @@ extern "C" void func_001FA8D8(Self *self) {
         {
             s32 *pa4 = &args[4].p;
             construct(&s3, info.name);
-            func_00314B20(pt, &s3);
+            hString__allocateHandle(pt, &s3);
             set_arg(pa4, pt);
-            func_00312318(pt, 2);
+            hStringHandle__destroy(pt, 2);
             release(&s3);
         }
         {
@@ -189,10 +189,10 @@ extern "C" void func_001FA8D8(Self *self) {
             s32 *q = &args[5].p;
             while (pa != q) {
                 --q;
-                func_00309378(q, 2);
+                RefHandle__destroy_00309378(q, 2);
             }
         }
-        func_00309378(pv, 2);
+        RefHandle__destroy_00309378(pv, 2);
     }
-    func_002F9B38(ph, 2);
+    hFunctionObjectHandle__destroy(ph, 2);
 }

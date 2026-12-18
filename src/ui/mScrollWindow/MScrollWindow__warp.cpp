@@ -1,7 +1,7 @@
-extern "C" void func_002D2598(void *);
-extern "C" void func_002D2540(void *, int);
-extern "C" void func_00255110(void *, void *);
-extern "C" void func_002550B8(void *, int);
+extern "C" void mScrollWindow__initHandleFromCast(void *);
+extern "C" void mScrollWindowHandle__destroy(void *, int);
+extern "C" void mWidget__initHandleFromCast(void *, void *);
+extern "C" void mWidgetHandle__destroy(void *, int);
 extern "C" void func_002D2CB8(void *obj, int value);
 
 struct A {
@@ -20,11 +20,11 @@ extern "C" void MScrollWindow__warp(void *arg0, void *arg1, int count, void *nam
     if (count > 0) {
         A a;
         B b;
-        func_002D2598(&a);
+        mScrollWindow__initHandleFromCast(&a);
         void *obj = a.p;
-        func_00255110(&b, name);
+        mWidget__initHandleFromCast(&b, name);
         func_002D2CB8(obj, get(&b));
-        func_002550B8(&b, 2);
-        func_002D2540(&a, 2);
+        mWidgetHandle__destroy(&b, 2);
+        mScrollWindowHandle__destroy(&a, 2);
     }
 }

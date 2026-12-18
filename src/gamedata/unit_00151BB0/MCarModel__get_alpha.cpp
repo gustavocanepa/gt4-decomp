@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_00151888(void *);
+extern "C" void * mCarModel__initHandleFromCast(void *);
 extern "C" void * adhoc__boxFloat(void *, f32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HFloat__dtor(void *, s32);
-extern "C" void func_00151830(void *, s32);
+extern "C" void mCarModelHandle__destroy(void *, s32);
 
 extern "C" void MCarModel__get_alpha(s32 *arg0) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void MCarModel__get_alpha(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_00151888(p_s2);
+    mCarModel__initHandleFromCast(p_s2);
     adhoc__boxFloat(buf0, *(f32 *)((char *)*p_s2 + 0x50));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -44,5 +44,5 @@ extern "C" void MCarModel__get_alpha(s32 *arg0) {
         *arg0 = newVal;
     }
     HFloat__dtor(buf0, 0x2);
-    func_00151830(p_s2, 0x2);
+    mCarModelHandle__destroy(p_s2, 0x2);
 }

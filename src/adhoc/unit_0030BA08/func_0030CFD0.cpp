@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" void func_0030C5D8(char *dst, const char *src) throw();
+extern "C" void stl__vector__copy_ctor_0030C5D8(char *dst, const char *src) throw();
 extern "C" void func_0030CE78(char *dst, const char *dir, const char *file) throw();
 extern "C" int func_0057F238(const char *a, const char *b) throw();
 extern "C" void func_0057D9C0(const char *fmt, ...);
@@ -16,7 +16,7 @@ extern "C" void func_0030CFD0(void) {
     int i;
     for (i = 0; tbl[i].dir != 0; i++) {
         func_0030CE78(buf1, tbl[i].dir, tbl[i].file);
-        func_0030C5D8(buf2, buf1);
+        stl__vector__copy_ctor_0030C5D8(buf2, buf1);
         if (func_0057F238(buf2, tbl[i].expect) != 0) {
             func_0057D9C0("[%s][%s]->[%s] NG [%s]\n", tbl[i].dir, tbl[i].file, buf2, tbl[i].expect);
         } else {

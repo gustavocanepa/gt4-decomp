@@ -9,13 +9,13 @@ struct Stream {
     VEntry *vtbl;
 };
 
-extern "C" void func_005779E8(Stream *s);
+extern "C" void libstream__passZeroAsArg0(Stream *s);
 extern "C" void func_00577A08(Stream *s);
 
 extern "C" void func_00577EA0(Stream *s) {
-    func_005779E8(s);
+    libstream__passZeroAsArg0(s);
     VEntry *e = &s->vtbl[4];
     e->fn((char *)s + e->delta);
-    func_005779E8(s);
+    libstream__passZeroAsArg0(s);
     func_00577A08(s);
 }

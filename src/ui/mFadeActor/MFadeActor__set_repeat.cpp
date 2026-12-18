@@ -1,8 +1,8 @@
-extern "C" void func_0020B398(void *);
-extern "C" void func_0020B340(void *, int);
-extern "C" void func_002FC8C8(void *, void *);
+extern "C" void mFadeActor__initHandleFromCast(void *);
+extern "C" void mFadeActorHandle__destroy(void *, int);
+extern "C" void hInt__initHandleFromCast(void *, void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" int func_002FE250(int);
+extern "C" int adhoc__readWordAt0x10_002FE250(int);
 
 struct Target {
     char pad0[0x38];
@@ -25,12 +25,12 @@ extern "C" void MFadeActor__set_repeat(void *arg0, void *arg1, int count, void *
     if (count > 0) {
         A a;
         B b;
-        func_0020B398(&a);
-        func_002FC8C8(&b, name);
-        int v = func_002FE250(get(&b)) != 0;
+        mFadeActor__initHandleFromCast(&a);
+        hInt__initHandleFromCast(&b, name);
+        int v = adhoc__readWordAt0x10_002FE250(get(&b)) != 0;
         Target *t = a.p;
         t->value = v;
         HInt__dtor(&b, 2);
-        func_0020B340(&a, 2);
+        mFadeActorHandle__destroy(&a, 2);
     }
 }

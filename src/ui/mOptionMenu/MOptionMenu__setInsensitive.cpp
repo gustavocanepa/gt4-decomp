@@ -4,17 +4,17 @@ struct E { short d; short pad; s32 (*fn)(void *, s32); };
 struct VObj { char pad[4]; char *vt; };
 struct H { VObj *p; char pad[0xC]; };
 struct W { s32 v; char pad[0xC]; };
-extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_002C72B8(void *, int) throw();
-extern "C" void func_002C7310(void *, s32) throw();
+extern "C" void mRenderContextHandle__destroy(void *, int);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
+extern "C" void mOptionMenuHandle__destroy(void *, int) throw();
+extern "C" void mOptionMenu__initHandleFromCast(void *, s32) throw();
 extern "C" void func_002C9B68(s32, s32, s32 *, s32);
-extern "C" void func_002ED5C0(void *, int);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, int);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(void *);
 extern "C" void HInt__dtor(void *, int);
-extern "C" void func_002FC8C8(void *, s32);
-extern "C" int func_002FE250(s32);
+extern "C" void hInt__initHandleFromCast(void *, s32);
+extern "C" int adhoc__readWordAt0x10_002FE250(s32);
 extern "C" void free(void *) throw();
 extern "C" s32 *malloc(s32) throw();
 extern "C" void MOptionMenu__setInsensitive(void *arg0, s32 arg1, s32 n, char *list) {
@@ -22,10 +22,10 @@ extern "C" void MOptionMenu__setInsensitive(void *arg0, s32 arg1, s32 n, char *l
     s32 sp0[4];
     H arr;
     W w;
-    func_0022AD20(sp0, list);
+    mRenderContext__initHandleFromCast(sp0, list);
     H *pa = &arr;
     s32 i = 0;
-    func_002ED618(pa, list + 4);
+    hArray__initHandleFromCast(pa, list + 4);
     s32 cnt = hArray__size(pa->p);
     s32 *buf = malloc(cnt * 4);
     W *pw;
@@ -38,18 +38,18 @@ extern "C" void MOptionMenu__setInsensitive(void *arg0, s32 arg1, s32 n, char *l
             E *e = (E *)(o->vt + 0x70);
             s32 idx = i;
             i++;
-            func_002FC8C8(lw, e->fn((char *)o + e->d, idx));
-            *q = func_002FE250(lw->v) != 0;
+            hInt__initHandleFromCast(lw, e->fn((char *)o + e->d, idx));
+            *q = adhoc__readWordAt0x10_002FE250(lw->v) != 0;
             q++;
             HInt__dtor(lw, 2);
         } while (i < cnt);
     } else {
         pw = &w;
     }
-    func_002C7310(pw, arg1);
+    mOptionMenu__initHandleFromCast(pw, arg1);
     func_002C9B68(pw->v, sp0[0], buf, cnt);
-    func_002C72B8(pw, 2);
+    mOptionMenuHandle__destroy(pw, 2);
     free(buf);
-    func_002ED5C0(pa, 2);
-    func_0022ACC8(sp0, 2);
+    hArrayHandle__destroy(pa, 2);
+    mRenderContextHandle__destroy(sp0, 2);
 }

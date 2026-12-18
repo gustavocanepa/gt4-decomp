@@ -20,8 +20,8 @@ struct S00659988 {
 extern char PDISTD__UNIT_MANAGER[];
 extern Rep D_00659FA8;
 extern "C" s32 func_00472898(void *);
-extern "C" void * func_0015F3E0(void *, void *);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void * mGame__initHandleFromCast(void *, void *);
+extern "C" void mGameHandle__destroy(void *, s32);
 extern "C" f32 __floatdisf(s64);
 extern "C" f32 func_00472C28(void *, f32);
 extern "C" s32 func_0057F360(f32);
@@ -30,18 +30,18 @@ extern "C" void * func_005A5DC8(void *, s32);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void * func_005C2630(void *, s32, s32, void *, s32);
-extern "C" void * func_00314B20(void *, void *);
+extern "C" void * hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,9 +70,9 @@ extern "C" void MGame__getAspecDistance(s32 *out, void *object) {
     unitName = func_00472898(unitManager);
     gameHandle = buf8;
     unitNameCopy = unitName;
-    func_0015F3E0(gameHandle, object);
+    mGame__initHandleFromCast(gameHandle, object);
     distance = *(s64 *)((char *)(*(s32 *)((char *)(*gameHandle) + 0x10)) + 0x3b8);
-    func_0015F388(gameHandle, 0x2);
+    mGameHandle__destroy(gameHandle, 0x2);
     func_0042E7E8(func_0057F360(func_00472C28(unitManager, __floatdisf(distance))), buf0, 0x80);
     func_005A5DC8(buf0, unitNameCopy);
     textStr = &textStrObj;
@@ -89,7 +89,7 @@ extern "C" void MGame__getAspecDistance(s32 *out, void *object) {
         textStr->p = d;
     }
     func_005C2630(textStr, 0, -0x1, text, func_0057F260(text));
-    func_00314B20(gameHandle, textStr);
+    hString__allocateHandle(gameHandle, textStr);
     if (out != gameHandle) {
         newVal = *gameHandle;
         if (newVal != 0) {
@@ -101,6 +101,6 @@ extern "C" void MGame__getAspecDistance(s32 *out, void *object) {
         }
         *out = newVal;
     }
-    func_00312318(gameHandle, 0x2);
+    hStringHandle__destroy(gameHandle, 0x2);
     str_release(textStr);
 }

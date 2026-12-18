@@ -2,12 +2,12 @@
 
 struct Big { void *first; char pad[0x3040]; };
 
-extern "C" void func_002106F8(void *, void *);
-extern "C" void func_00273570(void *, int);
+extern "C" void RefHandle__copyRetained_002106F8(void *, void *);
+extern "C" void RefHandle__destroy_00273570(void *, int);
 extern "C" void func_00273728(void *, void *, int);
 extern "C" void func_00273830(void *);
 extern "C" void func_00574B18(void *, void *, void *, int);
-extern "C" void func_00574BA0(void *, int);
+extern "C" void libstream__destroyAndDeleteIfOwned_00574BA0(void *, int);
 extern "C" void *malloc(s32) throw();
 extern "C" void func_005A4724(void *, void *, s32);
 
@@ -27,13 +27,13 @@ extern "C" void *func_00218AD0(void *arg0, signed char *src, s32 size) {
     buf = malloc(size);
     if (isMagic) {
         func_00574B18(&obj, buf, src, 1);
-        func_00574BA0(&obj, 2);
+        libstream__destroyAndDeleteIfOwned_00574BA0(&obj, 2);
     } else {
         func_005A4724(buf, src, size);
     }
     func_00273830(&obj);
     func_00273728(obj.first, buf, 1);
-    func_002106F8(arg0, &obj);
-    func_00273570(&obj, 2);
+    RefHandle__copyRetained_002106F8(arg0, &obj);
+    RefHandle__destroy_00273570(&obj, 2);
     return arg0;
 }

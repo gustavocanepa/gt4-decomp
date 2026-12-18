@@ -2,10 +2,10 @@
 
 extern "C" void *func_00197798(void *);
 extern "C" void func_0019AC98(void *, s32, void *, s32, s32);
-extern "C" void mColorChipFace__virtual_69(void *, s32, s32);
+extern "C" void mColorChipFace__noOp(void *, s32, s32);
 
 extern "C" void mPhotoRenderFace__virtual_69(void *arg0, void *arg1, s32 arg2) {
-    mColorChipFace__virtual_69(arg0, (s32)arg1, 0);
+    mColorChipFace__noOp(arg0, (s32)arg1, 0);
 
     if (arg2 == 0) {
         return;

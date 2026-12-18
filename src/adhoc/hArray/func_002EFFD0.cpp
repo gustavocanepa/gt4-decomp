@@ -7,8 +7,8 @@ struct VEntryA { short delta; short index; struct Obj **(*fn)(void *, s32); };
 struct VEntryB { short delta; short index; void (*fn)(Str *, void *); };
 struct Obj { char pad0[4]; char *vtbl; };
 extern char D_0069D598[];
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_0057F238(const char *, const char *) throw();
 
 extern "C" s32 func_002EFFD0(Obj *self, const char *key, s32 lo, s32 hi) {
@@ -33,7 +33,7 @@ extern "C" s32 func_002EFFD0(Obj *self, const char *key, s32 lo, s32 hi) {
         Rep *q = (Rep *)s.p - 1;
         if (--q->ref == 0) {
             s32 cap = q->cap + 0x10;
-            func_00326798(q, cap, 4, func_005C11A8()->name);
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
         }
     }
     if (c == 0) return mid;

@@ -6,8 +6,8 @@
 #include <stl_vector.h>
 
 typedef int s32;
-extern "C" void *func_00326750(unsigned int size, int align, const char *name);
-extern "C" void func_00326798(void *p, int size, int align, const char *name);
+extern "C" void *adhoc__allocateAligned(unsigned int size, int align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, int size, int align, const char *name);
 
 struct TypeInfo {
     const char *name;
@@ -30,10 +30,10 @@ public:
     template <class U> GameAlloc(const GameAlloc<U> &) throw() {}
     ~GameAlloc() throw() {}
     T *allocate(size_type n, const void * = 0) {
-        return (T *)func_00326750(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        return (T *)adhoc__allocateAligned(n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     void deallocate(T *p, size_type n) {
-        func_00326798(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
+        adhoc__deallocateAligned(p, n * sizeof(T), 4, ((TypeInfo *)TypeTag<T>::tf())->name);
     }
     size_type max_size() const throw() { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
@@ -46,14 +46,14 @@ template <> struct TypeTag<Elem> { static void *tf() { return HSymID__tf(); } };
 typedef vector<Elem, GameAlloc<Elem> > Vec;
 
 struct S_0025C298;
-extern "C" S_0025C298 *func_0025C298(S_0025C298 *);
-extern "C" Elem *func_00305548(S_0025C298 *);
+extern "C" S_0025C298 *ui__readWordAt0x54_0025C298(S_0025C298 *);
+extern "C" Elem *adhoc__add0x10ToInput_00305548(S_0025C298 *);
 
 extern "C" void func_002350C8(Vec *v, unsigned n, S_0025C298 *p, S_0025C298 *q) {
     if (p != 0 && p != q) {
-        S_0025C298 *r = func_0025C298(p);
+        S_0025C298 *r = ui__readWordAt0x54_0025C298(p);
         func_002350C8(v, n + 1, r, q);
-        v->push_back(*func_00305548(p));
+        v->push_back(*adhoc__add0x10ToInput_00305548(p));
         return;
     }
     v->reserve(n);

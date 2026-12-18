@@ -19,8 +19,8 @@ struct func_0032DA40_owner {
     struct func_0032DA40_sub *sub;
 };
 
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -31,7 +31,7 @@ extern "C" void hBuiltinMethod__call_const_2(void *arg0, void **arg1, s32 arg2, 
     struct func_0032DA40_sub *sub;
     s32 *slot;
 
-    func_0030BB18(buf0);
+    RefHandle__initEmpty_0030BB18(buf0);
     ((struct func_0032DA40_self *)arg0)->fn(buf0, arg2, arg3, arg4);
     sub = ((struct func_0032DA40_owner *)*arg1)->sub;
     slot = sub->arr + sub->cnt;
@@ -47,5 +47,5 @@ extern "C" void hBuiltinMethod__call_const_2(void *arg0, void **arg1, s32 arg2, 
         *slot = newVal;
     }
     sub->cnt = sub->cnt + 1;
-    func_00309378(buf0, 2);
+    RefHandle__destroy_00309378(buf0, 2);
 }

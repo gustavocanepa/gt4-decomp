@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_0016BF98(void *);
+extern "C" void * mGameStats__initHandleFromCast(void *);
 extern "C" void * adhoc__boxInt(void *, s16);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_0016BF40(void *, s32);
+extern "C" void mGameStatsHandle__destroy(void *, s32);
 
 extern "C" void MGameStats__get_time_to_start(s32 *arg0) {
     s32 buf0[4];
@@ -30,7 +30,7 @@ extern "C" void MGameStats__get_time_to_start(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
     p_s2 = buf1;
-    func_0016BF98(p_s2);
+    mGameStats__initHandleFromCast(p_s2);
     adhoc__boxInt(buf0, *(s16 *)((char *)*p_s2 + 0x34));
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -44,5 +44,5 @@ extern "C" void MGameStats__get_time_to_start(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 0x2);
-    func_0016BF40(p_s2, 0x2);
+    mGameStatsHandle__destroy(p_s2, 0x2);
 }

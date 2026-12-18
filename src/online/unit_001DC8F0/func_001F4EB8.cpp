@@ -17,24 +17,24 @@ extern char D_00645570[];
 extern "C" char *func_005C2560(StringRep *r);
 extern "C" String *func_005C2630(String *str, u32 pos, u32 n1, const char *s, u32 n2);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" s32 func_004F6900(void *, int);
 extern "C" char *func_004F6B70(void *, s32);
 extern "C" s32 func_001F1368(void *) throw();
 extern "C" void mUpdateContext__Sync(int);
 extern "C" s32 func_001F1368(void *) throw();
 extern "C" void mUpdateContext__Sync(int);
-extern "C" void func_002ED590(Handle *, int *);
-extern "C" Handle *func_002EFBF0(Handle *);
+extern "C" void hArrayHandle__initRetained(Handle *, int *);
+extern "C" Handle *hArray__allocateHandle_002EFBF0(Handle *);
 extern "C" void func_002EEEB0(Handle *, void *, Handle *);
-extern "C" void func_00309378(Handle *, int);
-extern "C" void func_002ED5C0(Handle *, int);
-extern "C" void func_002ED5A8(Handle *, Handle *);
+extern "C" void RefHandle__destroy_00309378(Handle *, int);
+extern "C" void hArrayHandle__destroy(Handle *, int);
+extern "C" void hArrayHandle__copyRetained(Handle *, Handle *);
 extern "C" void adhoc__boxInt(Handle *, int);
 extern "C" void HInt__dtor(Handle *, int);
-extern "C" Handle *func_00314B20(Handle *, String *);
-extern "C" void func_00312318(Handle *, int);
+extern "C" Handle *hString__allocateHandle(Handle *, String *);
+extern "C" void hStringHandle__destroy(Handle *, int);
 
 static inline char *grab(StringRep *r) {
     if (r->selfish)
@@ -61,7 +61,7 @@ static inline void release(String *s) {
     StringRep *q = (StringRep *)(s->dat - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,15 +70,15 @@ static inline void release(String *s) {
 
 static inline void *get(Handle *h) { return h->p; }
 static inline void add_str(void *a, String *s, Handle *v, Handle *tmp) {
-    func_00314B20(v, s);
+    hString__allocateHandle(v, s);
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
-    func_00312318(v, 2);
+    RefHandle__destroy_00309378(tmp, 2);
+    hStringHandle__destroy(v, 2);
     release(s);
 }
 static inline void add_int(void *a, Handle *v, Handle *tmp) {
     func_002EEEB0(tmp, a, v);
-    func_00309378(tmp, 2);
+    RefHandle__destroy_00309378(tmp, 2);
     HInt__dtor(v, 2);
 }
 
@@ -100,24 +100,24 @@ extern "C" Handle *func_001F4EB8(Handle *ret, void *ctx, int arg2) {
         mUpdateContext__Sync(1);
     if (!func_001F1368(ctx)) {
         zero = 0;
-        func_002ED590(ret, &zero);
+        hArrayHandle__initRetained(ret, &zero);
     } else {
-        func_002EFBF0(&list);
+        hArray__allocateHandle_002EFBF0(&list);
         count = *(int *)(*(char **)(D_00645570 + 0x5A8) + 0x5B30);
         for (i = 0; i < count; i++) {
             char *e = func_004F6B70(D_00645570, i);
-            func_002EFBF0(&row);
+            hArray__allocateHandle_002EFBF0(&row);
             Handle *ptmp = &tmp;
             { void *p = get(&row); adhoc__boxInt(&v, *(s32 *)(e + 0x1C)); add_int(p, &v, ptmp); }
             { void *p = get(&row); construct(&s1, e + 0x20); add_str(p, &s1, &v2, ptmp); }
             { void *p = get(&row); construct(&s2, e + 0x40); add_str(p, &s2, &v3, ptmp); }
             { void *p = get(&row); adhoc__boxInt(&v4, *(s32 *)(e + 0x140)); add_int(p, &v4, ptmp); }
             func_002EEEB0(ptmp, list.p, &row);
-            func_00309378(ptmp, 2);
-            func_002ED5C0(&row, 2);
+            RefHandle__destroy_00309378(ptmp, 2);
+            hArrayHandle__destroy(&row, 2);
         }
-        func_002ED5A8(ret, &list);
-        func_002ED5C0(&list, 2);
+        hArrayHandle__copyRetained(ret, &list);
+        hArrayHandle__destroy(&list, 2);
     }
     return ret;
 }

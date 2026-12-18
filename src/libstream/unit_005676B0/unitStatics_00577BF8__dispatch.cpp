@@ -7,7 +7,7 @@ struct Holder2 {
     Holder2(void (*f)(void)) : fn(f) {}
 };
 
-extern "C" int func_00577168(void);
+extern "C" int libstream__return1_00577168(void);
 extern "C" void func_00577180(void);
 extern "C" char D_00655878[];
 extern "C" char D_00655880[];
@@ -21,7 +21,7 @@ static inline void init2(void *self, void (*f)(void)) { func_00577188(self, Hold
 
 extern "C" void unitStatics_00577BF8__dispatch(int initialize, int priority) {
     if (priority == 0xFFFF && initialize == 1)
-        init1(D_00655878, func_00577168);
+        init1(D_00655878, libstream__return1_00577168);
     if (priority == 0xFFFF && initialize == 1)
         init2(D_00655880, func_00577180);
 }

@@ -9,12 +9,12 @@ struct S00659988 { const char *name; };
 extern Rep D_00659FA8;
 extern char D_00693328[];
 extern char D_00693320[];
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" s32 func_00448398(const char *);
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 struct String {
@@ -45,7 +45,7 @@ inline String::String(const char *s) {
 }
 inline String::~String() {
     Rep *q = rep();
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 struct HObject {

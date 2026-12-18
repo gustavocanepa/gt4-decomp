@@ -6,9 +6,9 @@ struct VObj { int x; char *vt; };
 struct Str { char *p; };
 struct Handle { VObj *p; };
 struct Self { char pad[0xf0]; Str str[8]; Handle h[8]; };
-extern "C" void func_00210710(void *,int);
-extern "C" void func_0025A7E0(void *,void *);
-extern "C" void func_0026A118(void *,int);
+extern "C" void RefHandle__destroy_00210710(void *,int);
+extern "C" void ui__adjustArg1By0x30ToRefHandle_copyRetained(void *,void *);
+extern "C" void mWindowContextHandle__destroy(void *,int);
 extern "C" void func_0026A990(void *,void *,void *,int,int,int);
 extern "C" void mImageFace__virtual_67(void *);
 extern "C" void RefCounter__retain(void *);
@@ -32,11 +32,11 @@ static inline bool empty(Str *s) { return ((Rep *)s->p)[-1].len == 0; }
         Handle *d=&self->h[i]; \
         if(d->p==0 || vc58(d->p)==0) { \
             Holder *ph=&h[k]; \
-            func_0025A7E0(ph,self); \
+            ui__adjustArg1By0x30ToRefHandle_copyRetained(ph,self); \
             func_0026A990(&tmp,ph->p,np,1,0,1); \
             assign(d,&tmp); \
-            func_00210710(&tmp,2); \
-            func_0026A118(ph,2); \
+            RefHandle__destroy_00210710(&tmp,2); \
+            mWindowContextHandle__destroy(ph,2); \
         } \
     } \
 }

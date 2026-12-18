@@ -4,7 +4,7 @@ struct Self { char pad[0x64]; int idx,seed; };
 extern char D_006614F8[], D_00661A70[], D_00660CD8[];
 extern "C" void func_001D16E0(void *,int);
 extern "C" void *func_001CBFE0(void *);
-extern "C" void func_001CC060(void *,int);
+extern "C" void media__resetVptrAndDeleteIfOwned_001CC060(void *,int);
 extern "C" int func_001D1228(void *,int);
 extern "C" int func_001D1038(void *,void *,int,int);
 extern "C" int func_001D1340(void *,int,void *);
@@ -33,8 +33,8 @@ extern "C" int func_004349A8(Self *self,void *out) {
  r->p=table;
  int err=func_001D1038(r,&ctx,0,0);
  int count=ctx.count;
- if(err) { reader.vt=basevt;func_001CC060(r,0);return 0; }
- if(!count) {reader.vt=basevt;func_001CC060(r,0);return 0;}
+ if(err) { reader.vt=basevt;media__resetVptrAndDeleteIfOwned_001CC060(r,0);return 0; }
+ if(!count) {reader.vt=basevt;media__resetVptrAndDeleteIfOwned_001CC060(r,0);return 0;}
  if(self->idx>=ctx.count) self->idx=0;
  int i=self->idx++;
  if(D_00622F4C->v1==1) {
@@ -64,6 +64,6 @@ extern "C" int func_004349A8(Self *self,void *out) {
  int result=ctx.count;
  reader.vt=D_006614F8;
  if(!ok) result=0;
- func_001CC060(r,0);
+ media__resetVptrAndDeleteIfOwned_001CC060(r,0);
  return result;
 }

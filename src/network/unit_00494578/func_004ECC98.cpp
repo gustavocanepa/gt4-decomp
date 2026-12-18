@@ -13,7 +13,7 @@ extern "C" Str *func_0060DC18(Str *,u32,u32,const Str *,u32,u32);
 extern "C" u32 func_0057F260(const char *) throw();
 extern "C" void free(void *) throw();
 extern "C" void *func_005A48D8(void *,int,u32);
-extern "C" int func_005A5A30(char *,u32,const char *,...);
+extern "C" int newlib__snprintf(char *,u32,const char *,...);
 static inline Rep *rep(Str *s) {return (Rep *)s->p-1;}
 static inline char *grab(Rep *r) {
  if(r->sel) return strobe__toUpper(r);
@@ -44,7 +44,7 @@ extern "C" Str *func_004ECC98(Str *out,URL *u) {
  append(s,&u->host);
  if(u->port!=D_006C0228[u->kind]) {
   func_005A48D8(buf,0,16);
-  func_005A5A30(buf,16,D_006C0220,u->port);
+  newlib__snprintf(buf,16,D_006C0220,u->port);
   append(s,buf);
  }
  append(s,&u->path);

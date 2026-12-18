@@ -36,8 +36,8 @@ extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" s32 func_0057F260(const char *s) throw();
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 MfloatReader__structor_0(void *self, void *node);
 extern "C" s32 func_0020FD38(void *node, Str *name, Reader *r);
 extern "C" void MReaderBase__dtor(Reader *r, s32 flags);
@@ -65,17 +65,17 @@ extern "C" void MReaderBase__dtor(Reader *r, s32 flags);
         Rep *q = (Rep *)(ps->p - 0x10); \
         if (--q->ref == 0) { \
             s32 cap = q->cap + 0x10; \
-            func_00326798(q, cap, 4, func_005C11A8()->name); \
+            adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name); \
         } \
     }
 
 
 extern char MboolReader__vtable[], MfloatReader__vtable[], MstringReader__vtable[];
-extern "C" void func_00233D48(void *, s32) throw();
-extern "C" void func_00233D78(void *, s32) throw();
+extern "C" void ui__setBit4At0xE8(void *, s32) throw();
+extern "C" void ui__setBit5At0xE8(void *, s32) throw();
 extern "C" void func_00233DB8(void *, s32) throw();
-extern "C" void func_00233DE8(void *, s32) throw();
-extern "C" void func_00233E18(void *, s32) throw();
+extern "C" void ui__setBit1At0xE8(void *, s32) throw();
+extern "C" void ui__setBit2At0xE8(void *, s32) throw();
 extern "C" bool MboolReader__structor_5(char *self, void *node) {
     union { s32 i; char pad[16]; } v;
     Str s;
@@ -98,7 +98,7 @@ extern "C" bool MboolReader__structor_5(char *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok) {
-            func_00233D48(self, v.i);
+            ui__setBit4At0xE8(self, v.i);
             return true;
         }
     }
@@ -114,7 +114,7 @@ extern "C" bool MboolReader__structor_5(char *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok) {
-            func_00233D78(self, v.i);
+            ui__setBit5At0xE8(self, v.i);
             return true;
         }
     }
@@ -162,7 +162,7 @@ extern "C" bool MboolReader__structor_5(char *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok) {
-            func_00233DE8(self, v.i);
+            ui__setBit1At0xE8(self, v.i);
             return true;
         }
     }
@@ -178,7 +178,7 @@ extern "C" bool MboolReader__structor_5(char *self, void *node) {
         MReaderBase__dtor(pr, 0);
         STR_RELEASE()
         if (ok) {
-            func_00233E18(self, v.i);
+            ui__setBit2At0xE8(self, v.i);
             return true;
         }
     }

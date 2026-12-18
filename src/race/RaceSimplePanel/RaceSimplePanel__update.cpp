@@ -16,7 +16,7 @@ struct Sub { char pad[0x18]; float f18; float f1C; };
 struct Ind { char pad[0x40]; s8 s40; };
 static inline void put(Ind *p, int v) { p->s40 = v; }
 extern "C" void RaceDisplayObjectBase__update(void *);
-extern "C" void RaceIndicator__virtual_09(void *, float) throw();
+extern "C" void RaceIndicator__adjustArg0By0x18ToOscillator_update(void *, float) throw();
 extern "C" void RaceShiftPositionDisplay__update(void *, float) throw();
 extern "C" void RaceSuggestedGearDisplay__virtual_10(void *, float) throw();
 extern "C" void RaceShiftTimingLampDisplay__update(void *, float) throw();
@@ -26,13 +26,13 @@ extern "C" void RaceSimplePanel__update(struct Panel *self, float dt) {
     if (self->u18 == 0) {
         Ind *a = (Ind *)((char *)self + 0x2BC);
         put(a, self->s1E);
-        RaceIndicator__virtual_09(a, dt);
+        RaceIndicator__adjustArg0By0x18ToOscillator_update(a, dt);
         Ind *b = (Ind *)((char *)self + 0x300);
         put(b, self->s22);
-        RaceIndicator__virtual_09(b, dt);
+        RaceIndicator__adjustArg0By0x18ToOscillator_update(b, dt);
         Ind *c = (Ind *)((char *)self + 0x344);
         put(c, self->s20);
-        RaceIndicator__virtual_09(c, dt);
+        RaceIndicator__adjustArg0By0x18ToOscillator_update(c, dt);
         RaceShiftPositionDisplay__update((char *)self + 0x124, dt);
         RaceSuggestedGearDisplay__virtual_10((char *)self + 0x17C, dt);
         RaceShiftTimingLampDisplay__update((char *)self + 0x1D4, dt);

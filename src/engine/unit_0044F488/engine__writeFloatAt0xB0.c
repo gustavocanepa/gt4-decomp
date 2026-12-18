@@ -1,0 +1,11 @@
+#include "types.h"
+void *memcpy(void *, const void *, unsigned int);
+
+struct func_0044FB18_arg0 {
+    char pad0[0xB0];
+    f32 unkB0;
+};
+
+void engine__writeFloatAt0xB0(struct func_0044FB18_arg0 *arg0, f32 fparg0) {
+    arg0->unkB0 = fparg0;
+}

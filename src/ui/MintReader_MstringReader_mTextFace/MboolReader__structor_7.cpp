@@ -14,8 +14,8 @@ struct Heap { const char *name; };
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *r);
 extern "C" u32 func_0057F260(const char *s) throw();
-extern "C" Heap *func_005C11A8(void);
-extern "C" void func_00326798(void *p, u32 n, u32 align, const char *name);
+extern "C" Heap *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *p, u32 n, u32 align, const char *name);
 extern "C" Str *func_005C2630(Str *self, u32 pos, u32 n1, const char *s, u32 n2);
 
 static inline char *grab(Rep *r) {
@@ -29,7 +29,7 @@ static inline Str &assign(Str *str, const char *s) { return assign(str, s, func_
 static inline void construct(Str *str, const char *s) { str->dat = grab(&D_00659FA8); assign(str, s); }
 static inline void construct(Str *str) { str->dat = grab(&D_00659FA8); }
 static inline Rep *rep(const Str *str) { return (Rep *)str->dat - 1; }
-static inline void deallocate(void *p, u32 n) { func_00326798(p, n, 4, func_005C11A8()->name); }
+static inline void deallocate(void *p, u32 n) { adhoc__deallocateAligned(p, n, 4, typeInfo__Char()->name); }
 static inline void rep_delete(void *ptr) { deallocate(ptr, sizeof(Rep) + ((Rep *)ptr)->res); }
 static inline void release(Rep *r) { if (--r->ref == 0) rep_delete(r); }
 static inline void destroy(Str *str) { release(rep(str)); }
@@ -40,8 +40,8 @@ union Slot { StrSlot str; Cb cb; };
 struct Vec { float v[4]; };
 extern "C" Vec *func_002030A0(Vec *);
 extern "C" Vec *func_002030E8(void *,Vec *);
-extern "C" void func_00203118(Vec *,int);
-extern "C" int MColorReader__structor_0(Cb *,Vec *);
+extern "C" void ui__destroyAndDeleteIfOwned(Vec *,int);
+extern "C" int MColorReader__initWordAt0x4AndPointerAt0x0(Cb *,Vec *);
 extern "C" void MColorReader__dtor(Cb *,int);
 extern "C" void MReaderBase__dtor(Cb *,int);
 extern "C" int func_0020FD38(void *,Str *,Cb *);
@@ -73,11 +73,11 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  func_002030A0(&color);
  Str *ps=&ss.s;
  construct(ps,D_006991B8);
- MColorReader__structor_0(&colorcb,&color);
+ MColorReader__initWordAt0x4AndPointerAt0x0(&colorcb,&color);
  int r=func_0020FD38(ctx,ps,&colorcb);
  MColorReader__dtor(&colorcb,2);
  destroy(ps);
- if(r) { func_002030E8(self,&color); func_00203118(&color,2); return 1; }
+ if(r) { func_002030E8(self,&color); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  construct(ps);
  {
  construct(&slot30.str.s,D_006991C8);
@@ -86,7 +86,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot30.str.s,cb);
  cb->vt=MstringReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot30.str.s);
- if(r) { copystr((Str *)(self+0x10),ps); destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { copystr((Str *)(self+0x10),ps); destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot30.str.s,D_006991D0);
@@ -95,7 +95,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot30.str.s,cb);
  cb->vt=MboolReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot30.str.s);
- if(r) { *( int *)(self+0x18)=bv[0]; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x18)=bv[0]; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_006991E0);
@@ -104,7 +104,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MboolReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( int *)(self+0x1c)=bv[0]; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x1c)=bv[0]; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_006991F0);
@@ -113,7 +113,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MboolReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( int *)(self+0x20)=bv[0]; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x20)=bv[0]; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_006991F8);
@@ -122,7 +122,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MboolReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( int *)(self+0x50)=bv[0]; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x50)=bv[0]; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_00699208);
@@ -131,7 +131,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MintReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( int *)(self+0x24)=iv; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x24)=iv; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_00699210);
@@ -140,7 +140,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MintReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( int *)(self+0x28)=iv; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( int *)(self+0x28)=iv; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_00699218);
@@ -149,7 +149,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MfloatReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( float *)(self+0x2c)=fv; *(float *)(self+0x34)=fv; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( float *)(self+0x2c)=fv; *(float *)(self+0x34)=fv; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_00699220);
@@ -158,7 +158,7 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MfloatReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( float *)(self+0x30)=fv; *(float *)(self+0x38)=fv; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( float *)(self+0x30)=fv; *(float *)(self+0x38)=fv; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  {
  construct(&slot60.str.s,D_00699228);
@@ -167,13 +167,13 @@ extern "C" int MboolReader__structor_7(char *self,void *ctx) {
  int r=func_0020FD38(ctx,&slot60.str.s,cb);
  cb->vt=MfloatReader__vtable; MReaderBase__dtor(cb,0);
  destroy(&slot60.str.s);
- if(r) { *( float *)(self+0x3c)=fv; destroy(ps); func_00203118(&color,2); return 1; }
+ if(r) { *( float *)(self+0x3c)=fv; destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
  }
  construct(&slot60.str.s,D_00699230);
- MColorReader__structor_0(&slot30.cb,&color);
+ MColorReader__initWordAt0x4AndPointerAt0x0(&slot30.cb,&color);
  int final_r=func_0020FD38(ctx,&slot60.str.s,&slot30.cb);
  MColorReader__dtor(&slot30.cb,2);
  destroy(&slot60.str.s);
- if(final_r) { func_002030E8(self+0x40,&color); destroy(ps); func_00203118(&color,2); return 1; }
- destroy(ps); func_00203118(&color,2); return 0;
+ if(final_r) { func_002030E8(self+0x40,&color); destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 1; }
+ destroy(ps); ui__destroyAndDeleteIfOwned(&color,2); return 0;
 }

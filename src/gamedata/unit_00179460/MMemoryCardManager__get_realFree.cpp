@@ -16,13 +16,13 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_001792D8(void *);
-extern "C" s32 func_001D2810(s32);
+extern "C" void * mMemoryCardManager__initHandleFromCast(void *);
+extern "C" s32 media__dispatchVtableEntry6Via0x30(s32);
 extern "C" void * adhoc__boxInt(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
 extern "C" void HInt__dtor(void *, s32);
-extern "C" void func_00179280(void *, s32);
+extern "C" void mMemoryCardManagerHandle__destroy(void *, s32);
 
 extern "C" void MMemoryCardManager__get_realFree(s32 *arg0) {
     s32 buf0[4];
@@ -31,8 +31,8 @@ extern "C" void MMemoryCardManager__get_realFree(s32 *arg0) {
     s32 t1;
     s32 newVal;
     s32 oldVal;
-    func_001792D8(buf0);
-    t1 = func_001D2810(*(s32 *)((char *)buf0[0] + 0x20));
+    mMemoryCardManager__initHandleFromCast(buf0);
+    t1 = media__dispatchVtableEntry6Via0x30(*(s32 *)((char *)buf0[0] + 0x20));
     p_s2 = buf1;
     adhoc__boxInt(p_s2, t1);
     if (arg0 != p_s2) {
@@ -47,5 +47,5 @@ extern "C" void MMemoryCardManager__get_realFree(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(p_s2, 0x2);
-    func_00179280(buf0, 0x2);
+    mMemoryCardManagerHandle__destroy(buf0, 0x2);
 }

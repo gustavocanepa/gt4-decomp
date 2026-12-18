@@ -48,9 +48,9 @@ void RaceMessageDisplay__setFont(void *, const char *, s32);
 char *DisplayRText__getRTextStr(s32);
 void RaceDisplayObjectBase__setLocation(void *, s32, s32);
 const char *func_003B03B8(s32);
-s32 func_004454C0(char *);
-s32 func_004462E0(char *);
-s32 func_00446320(char *);
+s32 race__readDoublewordAt0x0(char *);
+s32 database__readD_006235A8RowByteAt0x3A(char *);
+s32 database__readRowByteAt0x38(char *);
 void func_00448820(s32, char *);
 s32 func_004489A0(char *, s32);
 const char *func_004726B8(char *);
@@ -79,7 +79,7 @@ extern "C" void RaceDisplay__virtual_44(Self *self, f32 fparg0, f32 fparg1, f32 
     s1 += 0x20;
     Dev *s4 = self->info->dev;
     buf[0] = 0;
-    func_00448820(func_004454C0(s1), sp80);
+    func_00448820(race__readDoublewordAt0x0(s1), sp80);
     ShowRoomCar__structor_0(sa0);
     func_00364868(sa0, s1, 0);
     if (func_004489A0(sp80, 3) == 0) {
@@ -91,8 +91,8 @@ extern "C" void RaceDisplay__virtual_44(Self *self, f32 fparg0, f32 fparg1, f32 
     } else {
         func_0057DA20(spC0, D_006A0588, v0);
     }
-    const char *s0 = func_003B03B8(func_004462E0(s1));
-    func_0057DA20(spE0, D_006A0590, s0, func_003B03B8(func_00446320(s1)));
+    const char *s0 = func_003B03B8(database__readD_006235A8RowByteAt0x3A(s1));
+    func_0057DA20(spE0, D_006A0590, s0, func_003B03B8(database__readRowByteAt0x38(s1)));
     *(u16 *)sp100 = *(u16 *)D_006A0598;
     spB0 = -1;
     VEntry *e = (VEntry *)(s4->vtbl + 0x308);

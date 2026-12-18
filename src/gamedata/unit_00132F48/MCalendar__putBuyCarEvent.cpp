@@ -2,11 +2,11 @@ struct Str { char *p; int length() const { return ((int *)p)[-4]; } };
 struct Data { char pad[0x10]; int id; };
 struct VEntry { short delta, index; int (*fn)(void *); };
 struct VObj { char pad[4]; void *vtable; };
-extern "C" void func_00132DB8(void *, void *);
-extern "C" void func_00132D60(void *, int);
-extern "C" void func_00312370(void *, void *);
-extern "C" void func_00312318(void *, int);
-extern "C" Str *func_00314920(void *);
+extern "C" void mCalendar__initHandleFromCast(void *, void *);
+extern "C" void mCalendarHandle__destroy(void *, int);
+extern "C" void hString__initHandleFromCast(void *, void *);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" Str *adhoc__add0x10ToInput_00314920(void *);
 extern "C" void func_0042F1B8(int, const char *, int, int);
 extern "C" char D_0068EAD8[];
 static inline const char *get_name(Str *s) {
@@ -23,11 +23,11 @@ extern "C" void MCalendar__putBuyCarEvent(void *ret, void *self, int argc, void 
   if (argc > 0) {
     int buf[4];
     int id;
-    func_00132DB8(buf, self);
+    mCalendar__initHandleFromCast(buf, self);
     id = ((Data *)buf[0])->id;
-    func_00132D60(buf, 2);
-    func_00312370(buf, argv);
-    func_0042F1B8(id, get_name(func_00314920((void *)buf[0])), argc < 2 ? 0 : get_value(argv), 1);
-    func_00312318(buf, 2);
+    mCalendarHandle__destroy(buf, 2);
+    hString__initHandleFromCast(buf, argv);
+    func_0042F1B8(id, get_name(adhoc__add0x10ToInput_00314920((void *)buf[0])), argc < 2 ? 0 : get_value(argv), 1);
+    hStringHandle__destroy(buf, 2);
   }
 }

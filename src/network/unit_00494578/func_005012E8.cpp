@@ -19,7 +19,7 @@ extern "C" {
 int func_00500F70(void *) throw();
 int func_00501A28(void *);
 void func_00574D78(void *);
-void func_00576090();
+void libstream__forwardToClearWordPairAt0x4And0x0();
 void func_0057CB00(void *,void *);
 void func_0060F168(void *);
 void func_0060F198(void *);
@@ -30,7 +30,7 @@ extern "C" int func_005012E8(Obj *s) {
  char *p = (char *)s + 0x630;
  int i = 15;
  char *list = s->list;
- func_00576090();
+ libstream__forwardToClearWordPairAt0x4And0x0();
  func_00574D78((char *)s+8);
  func_00574D78((char *)s+0x38);
  func_00574D78((char *)s+0x68);

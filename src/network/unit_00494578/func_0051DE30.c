@@ -20,11 +20,11 @@ struct Arg {
     struct Owner *owner;
 };
 extern struct Vt *D_0064B710;
-int func_0051E018(int);
+int network__add0x49ToInput(int);
 int func_0051E158(struct Owner *, unsigned, int, const void *, unsigned, int);
 int func_00520230(int);
 void func_00520280(u8 *, u8 *, u8 *);
-int func_00530F88(void);
+int network__readWordAt0x0ViaGlobal0x64B47C(void);
 int func_00538BF8(void **, unsigned long long);
 int func_00538C68(void **);
 int func_00538F70(void *, unsigned);
@@ -46,7 +46,7 @@ int func_0051DE30(struct Arg *arg0) {
     if ((u32)arg0->kind >= 2) return 2;
     {
         int ret;
-        s5 = func_0051E018(len);
+        s5 = network__add0x49ToInput(len);
         ret = func_00538BF8(&spD0, (u32)s5);
         if (ret != 0) return ret;
         {
@@ -58,7 +58,7 @@ int func_0051DE30(struct Arg *arg0) {
             p += 3;
             func_00538F70(p, arg0->h1C);
             p += 2;
-            func_00539068(p, func_00530F88());
+            func_00539068(p, network__readWordAt0x0ViaGlobal0x64B47C());
             p += 4;
             if (func_00520230(arg0->id) != 0) {
                 if (D_0064B710 != 0) ((struct Vt78 *)D_0064B710)->f78(sp0, sp40);

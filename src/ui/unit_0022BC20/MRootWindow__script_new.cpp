@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002330F8(void *buf);
+extern "C" void mRootWindow__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00232C20(void *handle, s32 flags);
+extern "C" void mRootWindowHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MRootWindow__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002330F8(temporaryHandle);
+    mRootWindow__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MRootWindow__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00232C20(temporaryHandle, 2);
+    mRootWindowHandle__destroy(temporaryHandle, 2);
 }

@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern "C" unsigned func_0057F260(const char *) throw();
-extern "C" int func_005A5AD8(const char *, const char *, ...) throw();
+extern "C" int newlib__sscanf(const char *, const char *, ...) throw();
 extern char D_006A5730[];
 
 extern "C" char *func_004323D0(char *base, char *str) {
@@ -21,7 +21,7 @@ extern "C" char *func_004323D0(char *base, char *str) {
     else return 0;
 parse:
     n = 0;
-    func_005A5AD8(str + 3, D_006A5730, &n);
+    newlib__sscanf(str + 3, D_006A5730, &n);
     x = n;
     n = x - 1;
     idx = -1;

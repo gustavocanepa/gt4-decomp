@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_0017D2C0(void *, void *);
-extern "C" void func_0017D268(void *, s32);
+extern "C" void mMemoryCardPlayList__initHandleFromCast(void *, void *);
+extern "C" void mMemoryCardPlayListHandle__destroy(void *, s32);
 extern "C" void func_005CBA08(void *, void *, void *, s32, s32);
 
 typedef s32 (*CountCallback_0017DD78)(void *);
 
 extern "C" void MMemoryCardPlayList__rotate(s32 arg0, void *arg1, s32 arg2, void **arg3) {
     u32 descriptor[5];
-    func_0017D2C0(descriptor, arg1);
+    mMemoryCardPlayList__initHandleFromCast(descriptor, arg1);
 
     void *object = *arg3;
     u8 *node = *(u8 **)descriptor;
@@ -23,5 +23,5 @@ extern "C" void MMemoryCardPlayList__rotate(s32 arg0, void *arg1, s32 arg2, void
     u32 capacity = *(u32 *)((u8 *)begin + 0xC80);
     void *last_end = (u8 *)begin + capacity * 8;
     func_005CBA08(begin, first_end, last_end, 0, 0);
-    func_0017D268(descriptor, 2);
+    mMemoryCardPlayListHandle__destroy(descriptor, 2);
 }

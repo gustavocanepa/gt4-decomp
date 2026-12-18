@@ -42,16 +42,16 @@ extern char D_00693310[];
 extern char D_00693320[];
 
 extern "C" void HInt__dtor(void *arg0, int arg1);
-extern "C" void func_002FC8C8(void *arg0, void *arg1);
-extern "C" int func_002FE250(void *arg0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00314B20(void *arg0, void *arg1);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hInt__initHandleFromCast(void *arg0, void *arg1);
+extern "C" int adhoc__readWordAt0x10_002FE250(void *arg0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__allocateHandle(void *arg0, void *arg1);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" u32 func_00448618(s32 arg0, char *buf, s32 size);
 extern "C" s32 func_0057F260(const char *s);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *r);
 extern "C" void *func_005C2630(Str *s, s32 pos, s32 n, const char *src, s32 len);
 
@@ -70,8 +70,8 @@ extern "C" void MDatabase__getRaceLabelByIndex(s32 *arg0, s32 arg1, void *arg2) 
         s32 id;
         const char *src;
         u32 ret;
-        func_002FC8C8(pu1, arg2);
-        id = func_002FE250(pu1->tmp.p);
+        hInt__initHandleFromCast(pu1, arg2);
+        id = adhoc__readWordAt0x10_002FE250(pu1->tmp.p);
         HInt__dtor(pu1, 2);
         ret = func_00448618(id, u0.buf, 0x100);
         src = u0.buf;
@@ -91,7 +91,7 @@ extern "C" void MDatabase__getRaceLabelByIndex(s32 *arg0, s32 arg1, void *arg2) 
             ps->p = d;
         }
         func_005C2630(ps, 0, -1, src, func_0057F260(src));
-        func_00314B20(pu1, ps);
+        hString__allocateHandle(pu1, ps);
         if (arg0 != pu1->arr1) {
             newVal = pu1->arr1[0];
             if (newVal != 0) {
@@ -103,12 +103,12 @@ extern "C" void MDatabase__getRaceLabelByIndex(s32 *arg0, s32 arg1, void *arg2) 
             }
             *arg0 = newVal;
         }
-        func_00312318(pu1, 2);
+        hStringHandle__destroy(pu1, 2);
         {
             Rep *q = (Rep *)(ps->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     } else {
@@ -126,7 +126,7 @@ extern "C" void MDatabase__getRaceLabelByIndex(s32 *arg0, s32 arg1, void *arg2) 
             ps2->p = d;
         }
         func_005C2630(ps2, 0, -1, src, func_0057F260(src));
-        func_00314B20(u0.e.arr0, ps2);
+        hString__allocateHandle(u0.e.arr0, ps2);
         if (arg0 != u0.e.arr0) {
             newVal = u0.e.arr0[0];
             if (newVal != 0) {
@@ -138,12 +138,12 @@ extern "C" void MDatabase__getRaceLabelByIndex(s32 *arg0, s32 arg1, void *arg2) 
             }
             *arg0 = newVal;
         }
-        func_00312318(u0.e.arr0, 2);
+        hStringHandle__destroy(u0.e.arr0, 2);
         {
             Rep *q = (Rep *)(ps2->p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
     }

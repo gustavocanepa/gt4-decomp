@@ -57,19 +57,19 @@ extern Rep D_00659FA8;
 extern char D_00692090[];
 
 extern "C" VObjC *func_001908C0(s32 a, void *b);
-extern "C" void func_002ED5C0(void *, int);
+extern "C" void hArrayHandle__destroy(void *, int);
 extern "C" void *func_002EEEB0(void *, void *, void *);
-extern "C" void func_002EFBF0(void *);
-extern "C" void func_00309378(void *, s32);
-extern "C" void func_00312318(void *, int);
-extern "C" void func_00314B20(void *, void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" void hArray__allocateHandle_002EFBF0(void *);
+extern "C" void RefHandle__destroy_00309378(void *, s32);
+extern "C" void hStringHandle__destroy(void *, int);
+extern "C" void hString__allocateHandle(void *, void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
 extern "C" s32 func_004382F8(const char *);
 extern "C" const char *func_004385E0(void *, s32);
 extern "C" s32 func_0057F260(const char *);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(void *);
 extern "C" void *func_005C2630(void *, u32, u32, const char *, u32);
 
@@ -77,7 +77,7 @@ static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -122,7 +122,7 @@ extern "C" void MOption__searchButtonConfig(void **arg0, s32 arg1, s32 arg2, Arg
             str_release(&sp0);
             key = func_004382F8(nm);
             i = 0;
-            func_002EFBF0(&sp0);
+            hArray__allocateHandle_002EFBF0(&sp0);
             n = vcall20(obj);
             if (n > 0) do {
                 s32 v = vcall28(obj, i);
@@ -140,15 +140,15 @@ extern "C" void MOption__searchButtonConfig(void **arg0, s32 arg1, s32 arg2, Arg
                     }
                     ((Str *)pt)->p = d;
                     func_005C2630(pt, 0, -1, s, func_0057F260(s));
-                    func_00314B20(&a, pt);
+                    hString__allocateHandle(&a, pt);
                     func_002EEEB0(pr, hp, &a);
-                    func_00309378(pr, 2);
-                    func_00312318(&a, 2);
+                    RefHandle__destroy_00309378(pr, 2);
+                    hStringHandle__destroy(&a, 2);
                     pt = ((Str *)pt)->p - 0x10;
                     Rep *q = (Rep *)pt;
                     if (--q->ref == 0) {
                         s32 size = q->cap + 0x10;
-                        func_00326798(q, size, 4, func_005C11A8()->name);
+                        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
                     }
                 }
                 i++;
@@ -163,7 +163,7 @@ extern "C" void MOption__searchButtonConfig(void **arg0, s32 arg1, s32 arg2, Arg
                 }
                 *arg0 = p;
             }
-            func_002ED5C0(&sp0, 2);
+            hArrayHandle__destroy(&sp0, 2);
         }
     }
 }

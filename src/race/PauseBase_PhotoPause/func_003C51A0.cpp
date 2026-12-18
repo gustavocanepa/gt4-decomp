@@ -9,7 +9,7 @@ struct Menu { char bytes[0xb0]; };
 struct GlobalObj { char pad[0x1c]; void *p; };
 extern char *D_00622F4C;
 extern char D_006A2CA8[], D_006A2CB8[];
-extern "C" Root *func_003C3F98(Obj *) throw();
+extern "C" Root *race__readWordAt0x20_003C3F98(Obj *) throw();
 extern "C" void func_003C46C8(Obj *) throw();
 extern "C" void func_00335558(void *);
 extern "C" void func_00334158(void *);
@@ -22,7 +22,7 @@ extern "C" int GranTurismo4__MenuGameObject__startProject(Menu *,const char *,vo
 extern "C" void func_003337D8(void *);
 extern "C" void func_00335580(void *);
 extern "C" void func_003C51A0(Obj *self) {
- Copy old = *func_003C3F98(self)->p->p->p->p;
+ Copy old = *race__readWordAt0x20_003C3F98(self)->p->p->p->p;
  void *sub = self->sub;
  func_00335558(sub);
  func_00334158(sub);
@@ -34,7 +34,7 @@ extern "C" void func_003C51A0(Obj *self) {
  GranTurismo4__MenuGameObject__startProject(&menu,D_006A2CB8,sub);
  func_003337D8(sub);
  func_00335580(sub);
- *func_003C3F98(self)->p->p->p->p = old;
+ *race__readWordAt0x20_003C3F98(self)->p->p->p->p = old;
  func_003C46C8(self);
  func_00109AB8(&menu,2);
 }

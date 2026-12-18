@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_002BA188(void *buf);
+extern "C" void mMagnifyActor__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_002B97D8(void *handle, s32 flags);
+extern "C" void mMagnifyActorHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MMagnifyActor__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_002BA188(temporaryHandle);
+    mMagnifyActor__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MMagnifyActor__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_002B97D8(temporaryHandle, 2);
+    mMagnifyActorHandle__destroy(temporaryHandle, 2);
 }

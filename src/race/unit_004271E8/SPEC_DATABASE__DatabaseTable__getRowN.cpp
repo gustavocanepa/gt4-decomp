@@ -2,7 +2,7 @@
 struct E { int a; int b; };
 struct H { char p0[4]; unsigned short f4; char p6[2]; unsigned int cnt; int size; E e[1]; };
 struct T { H *h; char p[0x20]; int sub[1]; };
-extern "C" int func_00449188(T *t) throw();
+extern "C" int race__readWordAt0x20_00449188(T *t) throw();
 extern "C" void func_004493F8(T *t, int a, int b);
 extern "C" void func_0044A908(int *s, int k, int i, int d);
 extern "C" int func_0044AB20(int *s, int k, int i, int d);
@@ -25,7 +25,7 @@ extern "C" int SPEC_DATABASE__DatabaseTable__getRowN(T *t, unsigned int idx, int
         {
             H *row = (H *)((char *)t->h + idx * 8);
             int off = row->e[0].b;
-            int src = func_00449188(t) + off;
+            int src = race__readWordAt0x20_00449188(t) + off;
             if (flags(t)) func_004493F8(t, src, dst);
             else func_005A4724(dst, src, sz);
             func_0044A908(sub, key, idx, dst);

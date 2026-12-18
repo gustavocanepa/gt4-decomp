@@ -77,15 +77,15 @@
 #define _IO_ungetc _IO_ungetc
 #define _IO_unsave_markers _IO_unsave_markers
 #define _IO_vfscanf _IO_vfscanf
-#define func_005942D0 func_005942D0
+#define libio__streammarker__streammarker libio__streammarker__streammarker
 #define __7istreamiP9streambufP7ostream func_00591248
 #define __7ostreamiP9streambufP7ostream func_00592E40
-#define streambuf__structor_0 streambuf__structor_0
+#define libio__streambuf__streambuf libio__streambuf__streambuf
 #define __as__22_IO_istream_withassignR7istream func_005974F0
 #define func_00597558 func_00597558
 #define func_005C1628 func_005C1628
 #define func_005C15B0 func_005C15B0
-#define func_005A3130 func_005A3130
+#define runtime__readWordFromimpure_ptr runtime__readWordFromimpure_ptr
 #define func_00592D58 func_00592D58
 #define __ls__7ostreamPCc func_00592BE0
 #define func_00592860 func_00592860
@@ -115,7 +115,7 @@
 #define func_00591D28 func_00591D28
 #define func_00591F68 func_00591F68
 #define func_00596420 func_00596420
-#define func_005A5820 func_005A5820
+#define newlib___srget newlib___srget
 #define __udivdi3 __udivdi3
 #define func_005949A8 func_005949A8
 #define __umoddi3 __umoddi3
@@ -123,25 +123,25 @@
 #define __vt_8stdiobuf stdiobuf__vtable
 #define _ctype_ _ctype_
 #define _impure_ptr _impure_ptr
-#define func_00593DE0 func_00593DE0
+#define libio__streambuf__link_in libio__streambuf__link_in
 #define func_005938B0 func_005938B0
-#define func_00593150 func_00593150
-#define func_00593DC0 func_00593DC0
-#define func_00597358 func_00597358
+#define libio__istream__skip_ws libio__istream__skip_ws
+#define libio__streambuf__un_link libio__streambuf__un_link
+#define libio__filebuf__attach libio__filebuf__attach
 #define func_0059BE80 func_0059BE80
 #define cerr cerr
 #define cin cin
 #define clog clog
 #define close close
 #define func_00593570 func_00593570
-#define func_00597400 func_00597400
+#define libio__filebuf__close libio__filebuf__close
 #define cout cout
-#define func_00594358 func_00594358
-#define func_00594340 func_00594340
-#define func_00593370 func_00593370
-#define filebuf__virtual_11 filebuf__virtual_11
-#define streambuf__virtual_11 streambuf__virtual_11
-#define func_00594100 func_00594100
+#define libio__streammarker__delta_00594358 libio__streammarker__delta_00594358
+#define libio__streammarker__delta_00594340 libio__streammarker__delta_00594340
+#define libio__ostream__do_osfx libio__ostream__do_osfx
+#define libio__filebuf__doallocate libio__filebuf__doallocate
+#define libio__streambuf__doallocate libio__streambuf__doallocate
+#define libio__streambuf__doallocbuf libio__streambuf__doallocbuf
 #define dpadd dpadd
 #define dpcmp dpcmp
 #define dpdiv dpdiv
@@ -153,103 +153,103 @@
 #define func_005931B8 func_005931B8
 #define fclose fclose
 #define fflush fflush
-#define func_00593020 func_00593020
-#define func_00593080 func_00593080
-#define func_00594250 func_00594250
-#define func_00594268 func_00594268
-#define fread func_005A3998
+#define libio__ostream__flush libio__ostream__flush
+#define libstream__forwardToLibio_ostream_flush libstream__forwardToLibio_ostream_flush
+#define libio__streambuf__flush_all libio__streambuf__flush_all
+#define libio__streambuf__flush_all_linebuffered libio__streambuf__flush_all_linebuffered
+#define fread newlib__fread
 #define free free
-#define func_00593E18 func_00593E18
+#define libio__streambuf__free_backup_area libio__streambuf__free_backup_area
 #define fseek fseek
 #define fstat fstat
 #define fwrite fwrite
 #define func_005937A0 func_005937A0
 #define func_00591388 func_00591388
-#define func_00594200 func_00594200
+#define libio__streambuf__get_column libio__streambuf__get_column
 #define func_00593620 func_00593620
 #define gets__7istreamPPcc func_005939F0
 #define func_00591510 func_00591510
 #define func_00593EF0 func_00593EF0
-#define func_00596FA0 func_00596FA0
-#define func_005943D8 func_005943D8
+#define libio__filebuf__init libio__filebuf__init
+#define libio__ios__is_open libio__ios__is_open
 #define isatty isatty
 #define litodp litodp
-#define func_00593288 func_00593288
-#define func_00593298 func_00593298
+#define libstream__returnArgument0_00593288 libstream__returnArgument0_00593288
+#define libstream__returnArgument0_00593298 libstream__returnArgument0_00593298
 #define lseek lseek
 #define malloc malloc
 #define memcpy func_005A4724
 #define memmove func_005A47D4
 #define memset func_005A48D8
 #define open open
-#define func_00597340 func_00597340
-#define overflow__12strstreambufi func_00615850
-#define filebuf__virtual_01 filebuf__virtual_01
+#define libio__filebuf__open libio__filebuf__open
+#define overflow__12strstreambufi runtime__forwardTo_IO_getc
+#define libio__filebuf__overflow libio__filebuf__overflow
 #define stdiobuf__virtual_01 stdiobuf__virtual_01
-#define streambuf__virtual_01 streambuf__virtual_01
-#define filebuf__virtual_04 filebuf__virtual_04
+#define libio__streambuf__overflow libio__streambuf__overflow
+#define libio__streambuf__pbackfail libio__streambuf__pbackfail
 #define pcount__12strstreambuf func_006157A0
 #define func_00591458 func_00591458
 #define read read
 #define func_00591620 func_00591620
-#define func_005943A8 func_005943A8
+#define libio__ios__readable libio__ios__readable
 #define func_00593B08 func_00593B08
-#define func_00593CE0 func_00593CE0
-#define func_00591760 func_00591760
-#define func_005917B0 func_005917B0
-#define func_00594370 func_00594370
-#define filebuf__virtual_07 filebuf__virtual_07
-#define streambuf__virtual_07 streambuf__virtual_07
-#define func_00592F28 func_00592F28
-#define func_00592F78 func_00592F78
+#define libio__streambuf__scan libio__streambuf__scan
+#define libio__istream__seekg_00591760 libio__istream__seekg_00591760
+#define libio__istream__seekg_005917B0 libio__istream__seekg_005917B0
+#define libio__streambuf__seekmark libio__streambuf__seekmark
+#define libio__filebuf__seekoff libio__filebuf__seekoff
+#define libio__streambuf__seekoff libio__streambuf__seekoff
+#define libio__ostream__seekp_00592F28 libio__ostream__seekp_00592F28
+#define libio__ostream__seekp_00592F78 libio__ostream__seekp_00592F78
 #define filebuf__virtual_08 filebuf__virtual_08
-#define func_00594240 func_00594240
-#define func_005940C8 func_005940C8
-#define filebuf__virtual_09 filebuf__virtual_09
+#define libio__streambuf__set_column libio__streambuf__set_column
+#define libio__streambuf__setb libio__streambuf__setb
+#define libio__filebuf__setbuf libio__filebuf__setbuf
 #define streambuf__virtual_09 streambuf__virtual_09
-#define func_005935E0 func_005935E0
+#define libio__istream__skip libio__istream__skip
 #define func_00591330 func_00591330
-#define func_005941C8 func_005941C8
-#define func_005941B0 func_005941B0
-#define func_005940B0 func_005940B0
+#define libio__streambuf__sputbackc libio__streambuf__sputbackc
+#define libio__streambuf__sseekoff libio__streambuf__sseekoff
+#define libio__streambuf__sseekpos libio__streambuf__sseekpos
 #define strlen func_0057F260
-#define func_005A7170 D_005A7170
+#define newlib__strtoul_005A7170 D_005A7170
 #define strtoul D_005A73D0
-#define func_005941E8 func_005941E8
-#define func_00593E00 func_00593E00
-#define filebuf__virtual_10 filebuf__virtual_10
+#define libio__streambuf__sungetc libio__streambuf__sungetc
+#define libio__streambuf__switch_to_get_mode libio__streambuf__switch_to_get_mode
+#define libio__filebuf__sync libio__filebuf__sync
 #define func_005916F8 func_005916F8
 #define stdiobuf__virtual_10 stdiobuf__virtual_10
-#define streambuf__virtual_10 streambuf__virtual_10
+#define libio__streambuf__sync libio__streambuf__sync
 #define func_00593D40 func_00593D40
-#define filebuf__virtual_15 filebuf__virtual_15
-#define stdiobuf__virtual_15 stdiobuf__virtual_15
-#define streambuf__virtual_15 streambuf__virtual_15
-#define filebuf__virtual_12 filebuf__virtual_12
+#define libio__filebuf__sys_close libio__filebuf__sys_close
+#define libio__stdiobuf__sys_close libio__stdiobuf__sys_close
+#define libio__streambuf__sys_close libio__streambuf__sys_close
+#define libio__filebuf__sys_read libio__filebuf__sys_read
 #define sys_read__8stdiobufPcl stdiobuf__virtual_12
-#define streambuf__virtual_12 streambuf__virtual_12
-#define filebuf__virtual_14 filebuf__virtual_14
-#define stdiobuf__virtual_14 stdiobuf__virtual_14
-#define streambuf__virtual_14 streambuf__virtual_14
-#define filebuf__virtual_16 filebuf__virtual_16
-#define streambuf__virtual_16 streambuf__virtual_16
-#define filebuf__virtual_13 filebuf__virtual_13
+#define libio__streambuf__sys_read libio__streambuf__sys_read
+#define libio__filebuf__sys_seek libio__filebuf__sys_seek
+#define stdiobuf__forwardWordAt0x58ToFseek stdiobuf__forwardWordAt0x58ToFseek
+#define libio__streambuf__sys_seek libio__streambuf__sys_seek
+#define libio__filebuf__sys_stat libio__filebuf__sys_stat
+#define libio__streambuf__sys_stat libio__streambuf__sys_stat
+#define libio__filebuf__sys_write libio__filebuf__sys_write
 #define stdiobuf__virtual_13 stdiobuf__virtual_13
-#define streambuf__virtual_13 streambuf__virtual_13
-#define func_00591800 func_00591800
+#define libio__streambuf__sys_write libio__streambuf__sys_write
+#define libio__istream__tellg libio__istream__tellg
 #define func_00592FC8 func_00592FC8
-#define filebuf__virtual_03 filebuf__virtual_03
-#define filebuf__virtual_02 filebuf__virtual_02
-#define streambuf__virtual_02 streambuf__virtual_02
-#define func_00593290 func_00593290
-#define func_005932A0 func_005932A0
-#define func_00594388 func_00594388
+#define libio__streambuf__uflow libio__streambuf__uflow
+#define libio__filebuf__underflow libio__filebuf__underflow
+#define libio__streambuf__underflow libio__streambuf__underflow
+#define libstream__returnArgument0_00593290 libstream__returnArgument0_00593290
+#define libstream__returnArgument0_005932A0 libstream__returnArgument0_005932A0
+#define libio__streambuf__unsave_markers libio__streambuf__unsave_markers
 #define func_00593BF0 func_00593BF0
-#define func_00593CA0 func_00593CA0
-#define func_005943C0 func_005943C0
+#define libio__streambuf__vscan libio__streambuf__vscan
+#define libio__ios__writable libio__ios__writable
 #define write write
 #define func_005932A8 func_005932A8
-#define filebuf__virtual_06 filebuf__virtual_06
+#define libio__filebuf__xsgetn libio__filebuf__xsgetn
 #define streambuf__virtual_06 streambuf__virtual_06
 #define filebuf__virtual_05 filebuf__virtual_05
 #define stdiobuf__virtual_05 stdiobuf__virtual_05
@@ -346,7 +346,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 
 /* errno is not a global variable, because that would make using it
    non-reentrant.  Instead, its address is returned by the function
-   func_005A3130.  */
+   runtime__readWordFromimpure_ptr.  */
 
 #ifndef _SYS_ERRNO_H_
 #ifdef __cplusplus
@@ -2288,8 +2288,8 @@ void _reclaim_reent _PARAMS ((struct _reent *));
 #endif 
 
 #ifndef _REENT_ONLY
-#define errno (*func_005A3130())
-extern int *func_005A3130 _PARAMS ((void));
+#define errno (*runtime__readWordFromimpure_ptr())
+extern int *runtime__readWordFromimpure_ptr _PARAMS ((void));
 #endif
 
 
@@ -4235,7 +4235,7 @@ the executable file might be covered by the GNU General Public License. */
 extern "C" {
 #endif
 extern u_long strtoul __P((const char*, char**, int));
-extern long func_005A7170 __P((const char*, char**, int));
+extern long newlib__strtoul_005A7170 __P((const char*, char**, int));
 static const u_char *func_00596420 __P((char *tab, const u_char *fmt));
 #ifndef _IO_USE_DTOA
 extern double atof();
@@ -4347,13 +4347,13 @@ literal:
 			
 		case 'd':
 			c = CT_INT;
-			ccfn = (strtoulfn)func_005A7170;
+			ccfn = (strtoulfn)newlib__strtoul_005A7170;
 			base = 10;
 			break;
 
 		case 'i':
 			c = CT_INT;
-			ccfn = (strtoulfn)func_005A7170;
+			ccfn = (strtoulfn)newlib__strtoul_005A7170;
 			base = 0;
 			break;
 
@@ -4430,7 +4430,7 @@ literal:
 			if (isupper(c))
 				flags |= LONG;
 			c = CT_INT;
-			ccfn = (strtoulfn)func_005A7170;
+			ccfn = (strtoulfn)newlib__strtoul_005A7170;
 			base = 10;
 			break;
 		}

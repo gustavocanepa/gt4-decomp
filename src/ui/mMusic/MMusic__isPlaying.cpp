@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_002C28D0(s32 *arg0);
+extern "C" void mMusic__initHandleFromCast(s32 *arg0);
 extern "C" s32 func_002C3DF0(s32 arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
-extern "C" void func_002C2878(s32 *arg0, s32 arg1);
+extern "C" void mMusicHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MMusic__isPlaying(s32 *arg0) {
     s32 buf0[4];
@@ -15,7 +15,7 @@ extern "C" void MMusic__isPlaying(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_002C28D0(p1);
+    mMusic__initHandleFromCast(p1);
     adhoc__boxInt(buf0, func_002C3DF0(*p1) != 0);
     if (arg0 != buf0) {
         newVal = buf0[0];
@@ -29,5 +29,5 @@ extern "C" void MMusic__isPlaying(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_002C2878(p1, 2);
+    mMusicHandle__destroy(p1, 2);
 }

@@ -1,10 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern char D_00842490[];
-extern "C" void func_00576788(void*);
-extern "C" void func_005767C0(void*);
+extern "C" void acquireLock(void*);
+extern "C" void releaseLock(void*);
 extern "C" char *func_00329050(void*,unsigned);
 extern "C" void *func_003294C0();
-struct Guard{void *p;Guard(void*x):p(x){func_00576788(p);}~Guard(){func_005767C0(p);}};
+struct Guard{void *p;Guard(void*x):p(x){acquireLock(p);}~Guard(){releaseLock(p);}};
 struct Obj{char *vt;};
 extern Obj *D_0084248C;
 struct CountEntry{short delta,index;unsigned (*fn)(void*);};

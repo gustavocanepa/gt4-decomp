@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0013BD50(void *, void *);              /* extern */
+s32 mCarGarageHandle__copyRetained(void *, void *);              /* extern */
 
 struct func_005C6FC8_var_s0 {
     char pad0[0x4];
@@ -22,7 +22,7 @@ void *func_005C6FC8(void *arg0, s32 arg1, void *arg2) {
     if (var_s1 != arg1) {
         do {
             if (var_s0 != NULL) {
-                func_0013BD50(var_s0, var_s1);
+                mCarGarageHandle__copyRetained(var_s0, var_s1);
                 ((struct func_005C6FC8_var_s0 *)var_s0)->unk4 = (s32) ((struct func_005C6FC8_var_s1 *)var_s1)->unk4;
             }
             var_s1 += 8;

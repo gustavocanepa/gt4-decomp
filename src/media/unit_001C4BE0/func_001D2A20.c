@@ -2,7 +2,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 s32 func_001D2610(void *, s32);                 /* extern */
-s32 func_001D26D8();                            /* extern */
+s32 media__pass2AsArg1();                            /* extern */
 s32 func_001D26F8(void *);                      /* extern */
 s32 func_001D2968(void *);                      /* extern */
 
@@ -18,7 +18,7 @@ void func_001D2A20(struct func_001D2A20_arg0 *arg0) {
 
     temp_s1 = arg0->unk698;
     if (arg0->unk6E0 != 0) {
-        func_001D26D8();
+        media__pass2AsArg1();
         func_001D26F8(arg0);
     }
     func_001D2968(arg0);

@@ -10,7 +10,7 @@ struct O {
 };
 struct Ctx3 { char pad[0xF8A0]; int n; };
 extern "C" int func_003C9FB0(int) throw();
-extern "C" void func_00427820(void *);
+extern "C" void race__clearWordTripleAt0x8_0x0_0x4_00427820(void *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(void *, int, int);
 extern "C" int func_00429360(void *, int, int, float *, float, float);
 static inline int invalid_result(const int &value) { return value; }
@@ -19,7 +19,7 @@ extern "C" void func_003CC498(O *o, int a1, Ctx3 *c, int a3)
     char ctx[16];
     float sp10;
     int i = 0;
-    func_00427820(ctx);
+    race__clearWordTripleAt0x8_0x0_0x4_00427820(ctx);
     GT4_Motion__MotionSetPlayer__set(ctx, 0, a1);
     do {
         if (o->i28 != 0) {

@@ -3,7 +3,7 @@
  * tools/libmatch.py. Third-party code, see THIRD_PARTY.md for its license and origin.
  * licence: gcc-runtime (GPL with the GCC runtime exception, see THIRD_PARTY.md) */
 #define L_eh
-#define __default_terminate func_005BC5D8
+#define __default_terminate runtime__forwardToAbort
 #define __deregister_frame func_005BEE38
 #define __deregister_frame_info func_005BED78
 #define __eh_alloc func_005BCA88
@@ -14,8 +14,8 @@
 #define __get_dynamic_handler_chain func_005BCBF8
 #define __get_eh_context func_005BC6C0
 #define __get_eh_info func_005BC6E8
-#define __get_eh_table_language func_005BCEF8
-#define __get_eh_table_version func_005BCEF0
+#define __get_eh_table_language runtime__readS16At0x4_005BCEF8
+#define __get_eh_table_version runtime__readS16At0x6_005BCEF0
 #define __register_frame func_005BECB0
 #define __register_frame_info func_005BEC48
 #define __register_frame_info_table func_005BECE0

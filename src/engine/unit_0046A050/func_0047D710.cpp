@@ -31,7 +31,7 @@ struct Env {
 
 extern "C" void func_00472E60(void *);
 extern "C" void func_00473380(void *, u32);
-extern "C" s32 func_00475DA0(s32);
+extern "C" s32 engine__add0x38ToInput(s32);
 extern "C" void func_00479958(void *, void *);
 extern "C" void *func_0047DD18(void *);
 extern "C" unsigned func_0047E658(const unsigned char *, const unsigned char *);
@@ -57,7 +57,7 @@ extern "C" void func_0047D710(Obj *o, Env *e)
         func_00473380(e->v6E14, func_0047E658(e->d6E18, c));
         func_00472E60(e->v6E14);
         void *s = func_0047DD18(o->n58);
-        func_004811F0(func_00475DA0(e->v6E7C), e->v6E14, s, o->ctx->aB8 + o->node->idx * 0x18);
+        func_004811F0(engine__add0x38ToInput(e->v6E7C), e->v6E14, s, o->ctx->aB8 + o->node->idx * 0x18);
         break;
     }
     }

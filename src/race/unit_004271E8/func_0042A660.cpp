@@ -8,7 +8,7 @@ struct Obj {
     float x, y, z;
 };
 extern "C" {
-int func_0042A658(Obj *) throw();
+int race__readWordAt0xC(Obj *) throw();
 int func_0042A828(Obj *, unsigned short);
 Ent *ModelSet2__searchModelName(int, int, int *);
 Mtx *func_00454970(int, int);
@@ -24,13 +24,13 @@ void func_0042A660(Obj *o, int arg1) {
     void *r = e->fn((char *)o + e->adj);
     if (r) {
         func_004A7550(r);
-    } else if (func_0042A658(o)) {
+    } else if (race__readWordAt0xC(o)) {
         int i = 0;
-        Ent *p = ModelSet2__searchModelName(func_0042A658(o), arg1, &n);
+        Ent *p = ModelSet2__searchModelName(race__readWordAt0xC(o), arg1, &n);
         if (n > 0) {
             do {
                 if (func_0042A828(o, *(unsigned short *)&p->p4))
-                    ModelSet2___render(func_0042A658(o), p->p4, o->p10);
+                    ModelSet2___render(race__readWordAt0xC(o), p->p4, o->p10);
                 i++;
                 p++;
             } while (i < n);
@@ -38,8 +38,8 @@ void func_0042A660(Obj *o, int arg1) {
     }
     VE *e2 = &o->vt->e130;
     char *base = (char *)e2->fn((char *)o + e2->adj);
-    if (base && func_0042A658(o)) {
-        Mtx *m = func_00454970(func_0042A658(o), arg1);
+    if (base && race__readWordAt0xC(o)) {
+        Mtx *m = func_00454970(race__readWordAt0xC(o), arg1);
         if (m) {
             func_004A53F8();
             Mtx *s = (Mtx *)(base + (m->idx << 6));

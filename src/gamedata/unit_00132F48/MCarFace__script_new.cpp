@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern "C" void func_00138140(void *buf);
+extern "C" void mCarFace__allocateHandle(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_00137D60(void *handle, s32 flags);
+extern "C" void mCarFaceHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MCarFace__script_new(s32 *result) {
     s32 temporaryHandle[4];
 
-    func_00138140(temporaryHandle);
+    mCarFace__allocateHandle(temporaryHandle);
     if (result != temporaryHandle) {
         s32 newObject = temporaryHandle[0];
         if (newObject != 0) {
@@ -20,5 +20,5 @@ extern "C" void MCarFace__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_00137D60(temporaryHandle, 2);
+    mCarFaceHandle__destroy(temporaryHandle, 2);
 }

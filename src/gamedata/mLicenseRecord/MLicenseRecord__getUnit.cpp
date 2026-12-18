@@ -1,7 +1,7 @@
 /* Script native for MLicenseRecord.getUnit (inferred from the symbol name), same shape as the course-record variant but with license-record callees.
- * func_001724F0 builds the context handle, whose object keeps a lookup table at +0x10; the name string comes from vtable slot 0x18 of args[0]
+ * mLicenseRecord__initHandleFromCast builds the context handle, whose object keeps a lookup table at +0x10; the name string comes from vtable slot 0x18 of args[0]
  * and func_004323D0(table, name) finds the entry. If found, func_00171488 wraps it into a handle that is stored into ret (retain new,
- * release old) and func_001711F0 destroys it. Nothing happens when argc <= 0. */
+ * release old) and mLicenseRecordUnitHandle__destroy destroys it. Nothing happens when argc <= 0. */
 #include "types.h"
 
 struct Rep {
@@ -38,21 +38,21 @@ struct Obj {
 
 extern char D_00690BD8[];
 
-extern "C" void func_001711F0(void *ret, int ctx) throw();
+extern "C" void mLicenseRecordUnitHandle__destroy(void *ret, int ctx) throw();
 extern "C" void func_00171488(void *ret, void *ctx) throw();
-extern "C" void func_00172498(void *ret, int ctx) throw();
-extern "C" void func_001724F0(void *ret, void *ctx) throw();
+extern "C" void mLicenseRecordHandle__destroy(void *ret, int ctx) throw();
+extern "C" void mLicenseRecord__initHandleFromCast(void *ret, void *ctx) throw();
 extern "C" s32 func_004323D0(Obj *o, const char *name) throw();
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name) throw();
 extern "C" void RefCounter__retain(void *p) throw();
 extern "C" void RefCounter__release(void *p) throw();
-extern "C" struct S00659988 *func_005C11A8(void) throw();
+extern "C" struct S00659988 *typeInfo__Char(void) throw();
 
 static inline void str_release(Str *nameStr) {
     Rep *q = (Rep *)(nameStr->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -70,7 +70,7 @@ extern "C" void MLicenseRecord__getUnit(void **ret, void *ctx, s32 argc, void **
         Str *namePtr;
         int unit;
 
-        func_001724F0(&handle, ctx);
+        mLicenseRecord__initHandleFromCast(&handle, ctx);
         {
             Obj *o = *(Obj **)args;
             Obj *table = *(Obj **)((char *)handle.p + 0x10);
@@ -81,7 +81,7 @@ extern "C" void MLicenseRecord__getUnit(void **ret, void *ctx, s32 argc, void **
             unit = func_004323D0(table, c_str(namePtr));
         }
         str_release(namePtr);
-        func_00172498(&handle, 2);
+        mLicenseRecordHandle__destroy(&handle, 2);
         if (unit != 0) {
             func_00171488(&handle, (void *)unit);
             if ((void *)ret != (void *)&handle) {
@@ -94,7 +94,7 @@ extern "C" void MLicenseRecord__getUnit(void **ret, void *ctx, s32 argc, void **
                 }
                 *ret = p;
             }
-            func_001711F0(&handle, 2);
+            mLicenseRecordUnitHandle__destroy(&handle, 2);
         }
     }
 }

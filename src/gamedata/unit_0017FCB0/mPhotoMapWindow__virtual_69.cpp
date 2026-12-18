@@ -96,9 +96,9 @@ extern "C" void func_00194198(Win *, f32) throw();
 extern "C" s32 func_001941D8(f32 *px, f32 *py, f32 *angle, f32 width, f32 height) throw();
 extern "C" void func_00194308(Win *, PhotoMode *) throw();
 extern "C" void func_001943E0(Win *, Context *, s32) throw();
-extern "C" f32 func_00238FB8(s32);
+extern "C" f32 ui__readFloatAt0xE4_00238FB8(s32);
 extern "C" void func_00250FC0(Input *, s32);
-extern "C" void mColorChipFace__virtual_69(Win *, Context *, s32);
+extern "C" void mColorChipFace__noOp(Win *, Context *, s32);
 extern "C" void func_00266200(void *, s32);
 extern "C" void mWidget__setRotate(void *, f32);
 extern "C" f32 func_003700F8(Zoom *);
@@ -112,7 +112,7 @@ extern "C" u32 func_00370950(Zoom *);
 extern "C" s32 func_00370CC0(Zoom *);
 extern "C" void func_00370D08(Zoom *, f32);
 extern "C" void func_00370D98(Zoom *, f32);
-extern "C" void func_00377BD0(Ctx *);
+extern "C" void race__clearWordPairAt0x8And0x0(Ctx *);
 extern "C" void func_003C75F0(PhotoMode *, f32, f32, f32);
 extern "C" void func_003C7668(PhotoMode *, f32);
 extern "C" void func_004272A0(void *, s32);
@@ -135,7 +135,7 @@ extern "C" void mPhotoMapWindow__virtual_69(Win *self, Context *arg1, s32 active
     Ctx ctx;
     f32 x, y, angle;
 
-    mColorChipFace__virtual_69(self, arg1, 0);
+    mColorChipFace__noOp(self, arg1, 0);
     if (active != 0) {
         s32 *mode = &self->mode;
         Input *input = arg1->input;
@@ -145,7 +145,7 @@ extern "C" void mPhotoMapWindow__virtual_69(Win *self, Context *arg1, s32 active
         void *s7 = vcall4A8(pm);
         Holder *h = vcall4B0(pm);
         Zoom *z = &h->zoom;
-        func_00377BD0(&ctx);
+        race__clearWordPairAt0x8And0x0(&ctx);
         f32 before = z->value;
         s32 wasOff = func_00370950(z) ^ 1;
         if (*mode != 0) {
@@ -179,7 +179,7 @@ extern "C" void mPhotoMapWindow__virtual_69(Win *self, Context *arg1, s32 active
         } else {
             d = now - self->f124;
             if (d < -0x1.a36e2ep-14f || d > 0x1.a36e2ep-14f)
-                z->value = func_00238FB8(self->fD8);
+                z->value = ui__readFloatAt0xE4_00238FB8(self->fD8);
         }
         s32 isOff = func_00370950(z) ^ 1;
         if (wasOff != isOff)

@@ -15,14 +15,14 @@ extern char D_006959D8[];
 extern char D_006959E0[];
 extern char D_00695A60[];
 
-extern "C" struct S00659988 *func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
+extern "C" struct S00659988 *typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
 extern "C" void MNetwork__getGameList(s32 *, void *, s32, char **);
-extern "C" void func_0023B1D8(void *, s32);
+extern "C" void mShellHandle__destroy(void *, s32);
 extern "C" void func_0023B478(void *);
 extern "C" void func_0023CA78(s32, const char *, const char *);
-extern "C" void func_002ED5C0(void *, s32);
-extern "C" void func_002ED618(void *, void *);
+extern "C" void hArrayHandle__destroy(void *, s32);
+extern "C" void hArray__initHandleFromCast(void *, void *);
 extern "C" s32 hArray__size(s32);
 extern "C" Obj **HArray__operator_index(void *, s32);
 extern "C" void adhoc__boxInt(s32 *, s32);
@@ -35,7 +35,7 @@ static inline void str_release(Str *s) {
     StringRep *q = (StringRep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->res + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -98,12 +98,12 @@ extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **arg
     s32 i;
 
     MNetwork__getGameList(ret, ctx, argc, args);
-    func_002ED618(arr, ret);
+    hArray__initHandleFromCast(arr, ret);
     if (arr[0] == 0) {
         adhoc__boxInt(r.h, 0);
         assign(ret, r.h);
         HInt__dtor(r.h, 2);
-        func_002ED5C0(arr, 2);
+        hArrayHandle__destroy(arr, 2);
         return;
     }
     i = 0;
@@ -112,7 +112,7 @@ extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **arg
         s32 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12;
         const char *c0;
         const char *c1;
-        func_002ED618(r.row, HArray__operator_index(arr, i));
+        hArray__initHandleFromCast(r.row, HArray__operator_index(arr, i));
         v0 = vcall_58(*HArray__operator_index(r.row, 0));
         v1 = vcall_58(*HArray__operator_index(r.row, 1));
         v2 = vcall_58(*HArray__operator_index(r.row, 2));
@@ -136,12 +136,12 @@ extern "C" void MNetwork__showGameList(s32 *ret, void *ctx, s32 argc, char **arg
         {
             func_0023B478(u.h);
             put(u.h, buf);
-            func_0023B1D8(u.h, 2);
+            mShellHandle__destroy(u.h, 2);
         }
-        func_002ED5C0(r.row, 2);
+        hArrayHandle__destroy(r.row, 2);
     }
     adhoc__boxInt(r.h, 1);
     assign(ret, r.h);
     HInt__dtor(r.h, 2);
-    func_002ED5C0(arr, 2);
+    hArrayHandle__destroy(arr, 2);
 }

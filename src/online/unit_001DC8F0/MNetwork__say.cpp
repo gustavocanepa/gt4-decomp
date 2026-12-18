@@ -38,25 +38,25 @@ struct VObj {
 extern char D_006959D8[];
 extern char D_00695A30[];
 
-extern "C" void func_001DC5F8(void *, int) throw();
-extern "C" void func_001DC650(void *, void *) throw();
+extern "C" void mNetworkHandle__destroy(void *, int) throw();
+extern "C" void mNetwork__initHandleFromCast(void *, void *) throw();
 extern "C" s32 func_001F1578(void *);
 extern "C" s32 func_001F15A0(void *);
 extern "C" s32 func_001F2BB0(void *, const char *, s32);
 extern "C" void func_00227BE0(void *, const char *);
-extern "C" s32 func_005A5A30(char *, s32, const char *, ...);
+extern "C" s32 newlib__snprintf(char *, s32, const char *, ...);
 extern "C" void HInt__dtor(void *, int);
 extern "C" void adhoc__boxInt(void *, s32);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(void *p);
 extern "C" void RefCounter__release(void *p);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -83,7 +83,7 @@ static inline void vcall18(Str *ret, VObj *o) {
 extern "C" void MNetwork__say(void **arg0, void *arg1, s32 arg2, VObj **arg3) {
     Str sp0;
     if (arg2 > 0) {
-        func_001DC650(&sp0, arg1);
+        mNetwork__initHandleFromCast(&sp0, arg1);
         Str *result;
         if (func_001F1578(sp0.p) == 0) {
             Str tt;
@@ -116,7 +116,7 @@ extern "C" void MNetwork__say(void **arg0, void *arg1, s32 arg2, VObj **arg3) {
                     *arg0 = p;
                 }
             } else {
-                func_005A5A30(buf, 0x80, D_00695A30, func_001F15A0(sp0.p), name);
+                newlib__snprintf(buf, 0x80, D_00695A30, func_001F15A0(sp0.p), name);
                 func_00227BE0(*(void **)((char *)sp0.p + 0x1C0), buf);
                 adhoc__boxInt(h, 1);
                 if ((void *)arg0 != (void *)h) {
@@ -129,7 +129,7 @@ extern "C" void MNetwork__say(void **arg0, void *arg1, s32 arg2, VObj **arg3) {
             result = h;
         }
         HInt__dtor(result, 2);
-        func_001DC5F8(&sp0, 2);
+        mNetworkHandle__destroy(&sp0, 2);
         return;
     }
     adhoc__boxInt(&sp0, 0);

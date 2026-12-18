@@ -11,9 +11,9 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 extern "C" void RefCounter__dtor(void *arg0, s32 arg1);
-extern "C" void func_00326798(void *arg0, s32 arg1, s32 arg2, const char *arg3);
+extern "C" void adhoc__deallocateAligned(void *arg0, s32 arg1, s32 arg2, const char *arg3);
 
 extern void *hInst__vtable;
 extern void *mStringConst__vtable;
@@ -22,7 +22,7 @@ static inline void str_release(char *p) {
     Rep *q = (Rep *)(p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -38,6 +38,6 @@ extern "C" void mStringConst__dtor(struct mStringConstDtorLayout *self, s32 dele
     self->unk4 = &hInst__vtable;
     RefCounter__dtor(self, 0);
     if (deleteFlags & 1) {
-        return func_00326798(self, 0xC, 4, "RefCounter");
+        return adhoc__deallocateAligned(self, 0xC, 4, "RefCounter");
     }
 }

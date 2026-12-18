@@ -6,10 +6,10 @@ extern "C" void func_00462738(void *, char *, int) throw();
 extern "C" int func_00462798(int) throw();
 extern "C" void func_004627B0(void *, int) throw();
 extern "C" int func_00462900(void *) throw();
-extern "C" void func_00462EA8(void) throw();
+extern "C" void engine__passAddress0x848650AsArg0(void) throw();
 extern "C" int func_0057F260(const char *) throw();
 extern "C" int func_00594470(const char *, const char *, u32);
-extern "C" int func_005A5A30(char *, u32, const char *, ...);
+extern "C" int newlib__snprintf(char *, u32, const char *, ...);
 extern "C" char *func_005A609C(char *, const char *);
 
 extern char D_00847580[];
@@ -39,8 +39,8 @@ extern "C" void func_00462EC8(const char *arg0) {
             q++;
         } while ((char)r != 0);
     }
-    func_005A5A30(buf, 0x100, "%s%s%s.ins", "/sound/", "gt4shutter", name);
-    func_00462EA8();
+    newlib__snprintf(buf, 0x100, "%s%s%s.ins", "/sound/", "gt4shutter", name);
+    engine__passAddress0x848650AsArg0();
     func_004627B0(D_00847180, 0x400);
     func_00462798(0xA7040);
     func_00462738(D_00848650, buf, 0);

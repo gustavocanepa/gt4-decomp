@@ -1,5 +1,5 @@
 /* Releases the resource held at +0x14 of the object through func_00460A28 (when non-null) and then clears the field.
- * Sibling of func_002C3D90, which only releases. */
+ * Sibling of ui__callWithNonzeroWordAt0x14, which only releases. */
 #include "types.h"
 
 struct Obj {

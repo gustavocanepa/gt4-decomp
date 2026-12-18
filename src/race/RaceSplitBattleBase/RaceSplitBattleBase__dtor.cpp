@@ -15,7 +15,7 @@ extern "C" void ResultArcade__dtor(void *, s32);
 extern "C" void func_00393738(void *, s32);
 extern "C" void DynamicsConductor__dtor(void *, s32);
 extern "C" void func_0055FA30(void *, s32);
-extern "C" void func_005F2A38(void *, s32);
+extern "C" void runtime__destroyAndDeleteIfOwned_005F2A38(void *, s32);
 extern "C" void func_005C1628(void *) throw();
 
 struct Self {
@@ -61,7 +61,7 @@ extern "C" void RaceSplitBattleBase__dtor(Self *self, s32 flags) {
     *(char **)(b + 0x10140) = DynamicsConductorBattle2P__vtable;
     DynamicsConductor__dtor(b, 0);
     func_0055FA30((char *)self + 0xE440, 2);
-    func_005F2A38(self, 0);
+    runtime__destroyAndDeleteIfOwned_005F2A38(self, 0);
     if (flags & 1)
         return func_005C1628(self);
 }

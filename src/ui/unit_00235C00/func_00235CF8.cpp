@@ -14,16 +14,16 @@ extern Rep D_00659FA8;
 extern "C" char *func_00235C00(Obj *) throw();
 extern "C" void mToolTipFace__setKey(void *, void *);
 extern "C" void func_00249EE8(void *, Str *);
-extern "C" s32 func_00266268(void *);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" S00659988 *func_005C11A8(void);
+extern "C" s32 ui__testBit25At0x98(void *);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" S00659988 *typeInfo__Char(void);
 extern "C" char *func_005C2560(Rep *);
 
 extern "C" void func_00235CF8(Obj *self) {
     Str tmp;
     if (func_00235C00(self) != 0) {
         if (self->ec != 0) {
-            if (func_00266268(func_00235C00(self)) != 0) {
+            if (ui__testBit25At0x98(func_00235C00(self)) != 0) {
                 mToolTipFace__setKey(self->ec, func_00235C00(self) + 0x8C);
                 return;
             }
@@ -43,7 +43,7 @@ extern "C" void func_00235CF8(Obj *self) {
                 Rep *q = (Rep *)(tmp.p - 0x10);
                 if (--q->ref == 0) {
                     s32 cap = q->cap + 0x10;
-                    func_00326798(q, cap, 4, func_005C11A8()->name);
+                    adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
                 }
             }
 
@@ -65,7 +65,7 @@ extern "C" void func_00235CF8(Obj *self) {
             Rep *q = (Rep *)(tmp.p - 0x10);
             if (--q->ref == 0) {
                 s32 cap = q->cap + 0x10;
-                func_00326798(q, cap, 4, func_005C11A8()->name);
+                adhoc__deallocateAligned(q, cap, 4, typeInfo__Char()->name);
             }
         }
 

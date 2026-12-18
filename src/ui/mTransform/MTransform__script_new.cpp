@@ -3,7 +3,7 @@
 extern "C" void func_0024BDB8(void *buf);
 extern "C" void RefCounter__retain(s32 object);
 extern "C" void RefCounter__release(s32 object);
-extern "C" void func_0024B248(void *handle, s32 flags);
+extern "C" void mTransformHandle__destroy(void *handle, s32 flags);
 
 extern "C" void MTransform__script_new(s32 *result) {
     s32 temporaryHandle[4];
@@ -20,5 +20,5 @@ extern "C" void MTransform__script_new(s32 *result) {
         }
         *result = newObject;
     }
-    func_0024B248(temporaryHandle, 2);
+    mTransformHandle__destroy(temporaryHandle, 2);
 }

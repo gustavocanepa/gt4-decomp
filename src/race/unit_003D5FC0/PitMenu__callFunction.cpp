@@ -9,7 +9,7 @@ int func_003DD6D8(void *);
 int func_003DD720(void *);
 char *func_00407AC0(void *,int);
 char *func_00407B70(void *,int);
-char *func_00407D00(void *);
+char *race__passAddress0x6A4368AsArg0ToDisplayRText_getRTextStr(void *);
 int func_00476768(void *,void *);
 void func_004768C0(void *);
 void func_00476AE8(void *,const char *);
@@ -49,12 +49,12 @@ extern "C" Value PitMenu__callFunction(char *self,void *name,int count,void *sta
    char *p=self+0x10;
    if(F(self,int,0xe8)){
     if(n!=F(p,int,0x44)) v.assign(func_00407AC0(p,n));
-    else v.assign(func_00407D00(p));
+    else v.assign(race__passAddress0x6A4368AsArg0ToDisplayRText_getRTextStr(p));
    }else v.assign(D_00621C94);
   }else if(item==1){
    if(F(self,int,0xe8)){
     char *p=self+0x10;
-    if(n==F(self,int,0xa0))v.assign(func_00407D00(p));
+    if(n==F(self,int,0xa0))v.assign(race__passAddress0x6A4368AsArg0ToDisplayRText_getRTextStr(p));
     else v.assign(func_00407B70(p,n));
    }else v.assign(D_00621C94);
   }else if(item==2){

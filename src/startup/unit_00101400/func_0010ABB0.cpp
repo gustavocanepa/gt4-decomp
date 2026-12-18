@@ -1,5 +1,5 @@
-extern "C" void func_00576788(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void acquireLock(void *);
+extern "C" void releaseLock(void *);
 
 struct VEntry {
     short delta;
@@ -17,10 +17,10 @@ struct Obj {
 
 extern "C" void func_0010ABB0(Obj *self, int arg)
 {
-    func_00576788(self->lock);
+    acquireLock(self->lock);
     if (self->refs < 2) {
         VEntry *e = &self->vt[18];
         e->fn((char *)self + e->delta, arg);
     }
-    func_005767C0(self->lock);
+    releaseLock(self->lock);
 }

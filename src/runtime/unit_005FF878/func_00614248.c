@@ -5,10 +5,10 @@
 void *memcpy(void *, const void *, unsigned int);
 #include "m2c_macros.h"
 
-s32 func_00593370();                            /* extern */
+s32 libio__ostream__do_osfx();                            /* extern */
 
 s32 func_00614248(void **arg0) {
     if (M2C_FIELD(*arg0, s64 *, 0x10) & 0x6000) {
-        func_00593370();
+        libio__ostream__do_osfx();
     }
 }

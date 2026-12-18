@@ -6,17 +6,17 @@ struct Data { int alloc; Obj **begin; char pad[12]; Obj **list; char pad18[8]; i
 struct Owner { char pad[0x24]; char *p24; char pad28[4]; Data *data; };
 struct Arg { char pad[8]; Vec vec; int index; };
 extern "C" void func_002F3478(void *, void *, void *);
-extern "C" void func_00301228(void *, int);
-extern "C" void *func_00301828(void *, void *, void *);
-extern "C" void func_00307728(void *, int);
+extern "C" void hLocalVariableHandle__destroy(void *, int);
+extern "C" void *hLocalVariable__allocateHandle(void *, void *, void *);
+extern "C" void hModuleVariableHandle__destroy(void *, int);
 extern "C" int func_00307D90(void *, void *, void *, void *);
-extern "C" void func_00309378(void *, int);
-extern "C" void func_0030BB18(void *);
+extern "C" void RefHandle__destroy_00309378(void *, int);
+extern "C" void RefHandle__initEmpty_0030BB18(void *);
 extern "C" void *func_0030F628(void *, void *, int);
 extern "C" int func_0030F648(void *);
 extern "C" void func_00321E38(void *, void *, void *);
-extern "C" void func_00323B60(void *, int);
-extern "C" void func_00323D08(void *);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
+extern "C" void RefHandle__initEmpty_00323D08(void *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 static inline int call98(Obj *o) { VEntry *e=(VEntry *)((char *)o->vt+0x98); return e->fn((char *)o+e->delta); }
@@ -46,22 +46,22 @@ extern "C" void func_005F0A10(Owner *self, Arg *arg) {
         func_0030F628(dest,v,0);
         p40=h40;
         value=value*4;
-        func_0030BB18(p40);
-        func_00301828(buf,dest,p40);
+        RefHandle__initEmpty_0030BB18(p40);
+        hLocalVariable__allocateHandle(buf,dest,p40);
         work=(char *)((Data *)work)->begin+value;
         ASSIGN(work,buf);
         self=(Owner *)self->data;
         scratch=((Data *)self)->count; dest=((Data *)self)->list+scratch;
         ASSIGN(dest,work);
         scratch=((Data *)self)->count; ((Data *)self)->count=scratch+1;
-        func_00301228(buf,2);
-        func_00309378(p40,2);
+        hLocalVariableHandle__destroy(buf,2);
+        RefHandle__destroy_00309378(p40,2);
         return;
     }
-    func_00323D08(buf);
+    RefHandle__initEmpty_00323D08(buf);
     func_00321E38(self,buf,work);
     p50=h50;
-    func_0030BB18(p50);
+    RefHandle__initEmpty_0030BB18(p50);
     if(call58(buf[0])) {
         Vec *v=(Vec *)(self->p24+0x10);
         scratch=(int)((char *)self->data->begin+(((int)(v->end-v->begin)>>2)*4));
@@ -86,7 +86,7 @@ extern "C" void func_005F0A10(Owner *self, Arg *arg) {
     scratch=((Data *)self)->count; dest=((Data *)self)->list+scratch;
     ASSIGN(dest,work);
     scratch=((Data *)self)->count; ((Data *)self)->count=scratch+1;
-    func_00307728(p60,2);
-    func_00309378(p50,2);
-    func_00323B60(buf,2);
+    hModuleVariableHandle__destroy(p60,2);
+    RefHandle__destroy_00309378(p50,2);
+    RefHandle__destroy_00323B60(buf,2);
 }

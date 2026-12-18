@@ -16,12 +16,12 @@ struct S00659988 {
     const char *name;
 };
 
-extern "C" void * func_0015F3E0(void *);
+extern "C" void * mGame__initHandleFromCast(void *);
 extern "C" void * func_001A6EF8(void *, s32);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_001A5CC8(void *, s32);
-extern "C" void func_0015F388(void *, s32);
+extern "C" void mRaceRecordHandle__destroy(void *, s32);
+extern "C" void mGameHandle__destroy(void *, s32);
 
 extern "C" void MGame__get_race_record(s32 *arg0) {
     s32 buf0[4];
@@ -29,7 +29,7 @@ extern "C" void MGame__get_race_record(s32 *arg0) {
     s32 *p_s2;
     s32 newVal;
     s32 oldVal;
-    func_0015F3E0(buf0);
+    mGame__initHandleFromCast(buf0);
     p_s2 = buf1;
     func_001A6EF8(p_s2, (0x13e28 + *(s32 *)((char *)buf0[0] + 0x10)));
     if (arg0 != p_s2) {
@@ -43,6 +43,6 @@ extern "C" void MGame__get_race_record(s32 *arg0) {
         }
         *arg0 = newVal;
     }
-    func_001A5CC8(p_s2, 0x2);
-    func_0015F388(buf0, 0x2);
+    mRaceRecordHandle__destroy(p_s2, 0x2);
+    mGameHandle__destroy(buf0, 0x2);
 }

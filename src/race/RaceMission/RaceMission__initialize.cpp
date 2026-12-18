@@ -3,7 +3,7 @@ typedef int s32;
 typedef unsigned int u32;
 extern void func_0038B8D8(void *self, void *val);
 extern void RaceTrainingBase__initialize(void *b, s32 x);
-extern void func_003DF970(void *arg0, s32 arg1);
+extern void race__writeWordAt0x60(void *arg0, s32 arg1);
 extern void RaceDisplay__virtual_06(void *arg0, s32 arg1);
 inline static void reset_call(void *s)
 {
@@ -28,7 +28,7 @@ extern void RaceMission__initialize(void *arg0, s32 arg1)
   else
   {
     func_0038B8D8(arg0, t0);
-    func_003DF970(t0, (s32) (self + 0x22748));
+    race__writeWordAt0x60(t0, (s32) (self + 0x22748));
   }
   RaceDisplay__virtual_06(t2, 1);
   *((s32 *) (t2 + 8)) = (s32) (self + 0x22748);

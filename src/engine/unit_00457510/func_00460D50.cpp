@@ -13,8 +13,8 @@ struct State { int unk0; Node *node; };
 struct Slot { const char *name; Entry *found; int unk8; };
 extern State D_008468D0;
 extern Slot D_006239A8[10];
-extern "C" void *func_004624F0(void);
-extern "C" int func_005A5A30(char *, int, const char *, ...);
+extern "C" void *engine__addressOfGlobal0x68BAA0(void);
+extern "C" int newlib__snprintf(char *, int, const char *, ...);
 extern "C" int func_004AE230(int, int, int);
 extern "C" void func_00460488(Node *, void (*)(void *), int);
 extern "C" int func_0057F238(const char *, const char *);
@@ -24,7 +24,7 @@ extern "C" void func_00460D50(void) {
     if (s->node == 0) {
         char path[0x70];
         unsigned int i = 0;
-        func_005A5A30(path, 0x70, "%s/%s/%s", "/music", func_004624F0(), "mid.inf");
+        newlib__snprintf(path, 0x70, "%s/%s/%s", "/music", engine__addressOfGlobal0x68BAA0(), "mid.inf");
         int dummy[8];
         func_004AE230((int)dummy, (int)path, 1);
         Node *n = (Node *)dummy[4];

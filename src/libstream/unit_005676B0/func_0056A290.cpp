@@ -7,7 +7,7 @@ struct State {
     int f4c, f50, f54; short *coeff; int *mem; int f60, delay;
     short level, recent[3]; int recentIndex, f74; Params **params; int paramIndex, enabled;
 };
-extern "C" void func_00567F28(void *,void *,int);
+extern "C" void libstream__forwardToMemmove(void *,void *,int);
 extern "C" float func_00568020(float);
 extern "C" void func_0056DD70(short,short *,short *,int);
 extern "C" void func_0056DF58(int *,short *,short *,int *,int,int,int *);
@@ -29,8 +29,8 @@ extern "C" void func_0056A290(State *s, short *out, int scratch) {
     weight = (float)s->level * 0.015625f;
     if (weight > 0x1.e66666p-1f) weight = 0x1.e66666p-1f;
     weight *= decay;
-    func_00567F28(s->history0,s->history0+s->n,(s->total-s->n)*4);
-    func_00567F28(s->history1,s->history1+s->n,(s->total-s->n)*4);
+    libstream__forwardToMemmove(s->history0,s->history0+s->n,(s->total-s->n)*4);
+    libstream__forwardToMemmove(s->history1,s->history1+s->n,(s->total-s->n)*4);
     scratch += (16 - scratch) & 15;
     int allocSize = s->order * 2 + 2;
     scratch += allocSize;

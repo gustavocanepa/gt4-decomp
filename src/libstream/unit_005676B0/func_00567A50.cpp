@@ -4,13 +4,13 @@ extern "C" char D_006C8F70[];
 extern "C" char D_006C8FA0[];
 extern "C" void func_00567F48(const char*);
 extern "C" void func_00567F50(const char*,int);
-extern "C" void*func_00568018(unsigned char*,int);
+extern "C" void*libstream__returnZero_00568018(unsigned char*,int);
 extern "C" void func_00567A50(S*s,unsigned char*src,int n){
  int i;
  if (s->cap < n) {
   func_00567F50(D_006C8F40,n);
   if (s->flag != 0) {
-   void*t=func_00568018(s->p,n);
+   void*t=libstream__returnZero_00568018(s->p,n);
    if (t != 0) {
     s->p=(unsigned char*)t;
     s->cap=n;

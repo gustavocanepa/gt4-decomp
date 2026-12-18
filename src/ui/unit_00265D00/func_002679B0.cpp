@@ -2,8 +2,8 @@
 struct Handle { char *p; char pad[12]; };
 struct Obj { char pad[0x68]; Handle h; };
 extern "C" {
-void func_0024B218(void *, void *);
-void func_0024B248(void *, int);
+void mTransformHandle__initRetained(void *, void *);
+void mTransformHandle__destroy(void *, int);
 void func_0024BDB8(void *);
 void func_0024BE78(void *, float, float);
 void func_0024BEB0(void *, float, float);
@@ -14,8 +14,8 @@ void mWidget__getWindowSize(void *, float *, float *) throw();
 void RefCounter__retain(void *);
 void RefCounter__release(void *);
 bool func_004899E8(void *, void *) throw();
-void func_005769F0(void *);
-void func_00576A28(void *);
+void libstream__pass1AsArg1_005769F0(void *);
+void libstream__pass1AsArg1_00576A28(void *);
 int func_005A2ED0(void *);
 void func_00269248();
 extern int D_00619370;
@@ -65,16 +65,16 @@ extern "C" void func_002679B0(char *self) {
    identity(D_00830770,0.0f,1.0f);
    func_005A2ED0((void *)func_00269248);
  }
- func_005769F0(D_00830A18);
+ libstream__pass1AsArg1_005769F0(D_00830A18);
  if(ne(h.p+0x10,D_00830770)) {
    assign((Handle *)(self+0x68),&h);
  } else {
    Handle *ph2=&h2;
    zero=0;
-   func_0024B218(ph2,&zero);
+   mTransformHandle__initRetained(ph2,&zero);
    assign((Handle *)(self+0x68),ph2);
-   func_0024B248(ph2,2);
+   mTransformHandle__destroy(ph2,2);
  }
- func_00576A28(D_00830A18);
- func_0024B248(&h,2);
+ libstream__pass1AsArg1_00576A28(D_00830A18);
+ mTransformHandle__destroy(&h,2);
 }

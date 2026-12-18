@@ -9,12 +9,12 @@ struct Obj { char pad[4]; VT *vt; };
 struct H { Obj *o; char pad[0xC]; };
 struct W { s32 v; char pad[0xC]; };
 
-extern "C" void func_00204D30(void *, int) throw();
-extern "C" void func_00204D88(void *, void *) throw();
-extern "C" void func_0022ACC8(void *, int);
-extern "C" void func_0022AD20(void *, void *);
-extern "C" void func_002550B8(void *, int);
-extern "C" void func_00255110(void *, void *);
+extern "C" void mCompositeHandle__destroy(void *, int) throw();
+extern "C" void mComposite__initHandleFromCast(void *, void *) throw();
+extern "C" void mRenderContextHandle__destroy(void *, int);
+extern "C" void mRenderContext__initHandleFromCast(void *, void *);
+extern "C" void mWidgetHandle__destroy(void *, int);
+extern "C" void mWidget__initHandleFromCast(void *, void *);
 
 static inline void call(Obj *o, s32 a, s32 b) {
     VEnt *e = &o->vt->e;
@@ -23,23 +23,23 @@ static inline void call(Obj *o, s32 a, s32 b) {
 
 extern "C" void MComposite__removeChild(void *arg0, void *arg1, s32 arg2, char *arg3) {
     H h;
-    func_00204D88(&h, arg1);
+    mComposite__initHandleFromCast(&h, arg1);
     if (arg2 >= 2) {
         W a;
         W b;
         W *pa = &a;
-        func_0022AD20(pa, arg3);
+        mRenderContext__initHandleFromCast(pa, arg3);
         W *pb = &b;
-        func_00255110(pb, arg3 + 4);
+        mWidget__initHandleFromCast(pb, arg3 + 4);
         call(h.o, pa->v, pb->v);
-        func_002550B8(pb, 2);
-        func_0022ACC8(pa, 2);
+        mWidgetHandle__destroy(pb, 2);
+        mRenderContextHandle__destroy(pa, 2);
     } else if (arg2 > 0) {
         W a;
         W *pa = &a;
-        func_00255110(pa, arg3);
+        mWidget__initHandleFromCast(pa, arg3);
         call(h.o, 0, pa->v);
-        func_002550B8(pa, 2);
+        mWidgetHandle__destroy(pa, 2);
     }
-    func_00204D30(&h, 2);
+    mCompositeHandle__destroy(&h, 2);
 }

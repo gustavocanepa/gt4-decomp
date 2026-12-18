@@ -42,8 +42,8 @@ extern char D_0069DA18[];
 extern "C" char *func_005C2560(Rep *r);
 
 
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
+extern "C" struct S00659988 *typeInfo__Char(void);
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
 static inline s32 str_length(Str *s) { return str_rep(s)->len; }
@@ -55,22 +55,22 @@ static inline const char *c_str(Str *s) {
 }
 static inline void release(Str *s) {
     Rep *q = str_rep(s);
-    if (--q->ref == 0) { s32 size = q->cap + 0x10; func_00326798(q, size, 4, func_005C11A8()->name); }
+    if (--q->ref == 0) { s32 size = q->cap + 0x10; adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name); }
 }
 
 extern "C" void HInt__dtor(void *arg0, int arg1);
 extern "C" void adhoc__boxInt(void *arg0, s32 arg1);
-extern "C" void func_002FEAB0(void *arg0, int arg1) throw();
-extern "C" void func_002FEB08(void *arg0) throw();
-extern "C" void func_00309378(void *arg0, s32 arg1);
-extern "C" void func_0030BB18(void *a0);
-extern "C" void func_00312318(void *arg0, int arg1);
-extern "C" void func_00312370(void *arg0, void *arg1);
-extern "C" Str *func_00314920(s32 arg0);
-extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
+extern "C" void hIOHandle__destroy(void *arg0, int arg1) throw();
+extern "C" void hIO__initHandleFromCast(void *arg0) throw();
+extern "C" void RefHandle__destroy_00309378(void *arg0, s32 arg1);
+extern "C" void RefHandle__initEmpty_0030BB18(void *a0);
+extern "C" void hStringHandle__destroy(void *arg0, int arg1);
+extern "C" void hString__initHandleFromCast(void *arg0, void *arg1);
+extern "C" Str *adhoc__add0x10ToInput_00314920(s32 arg0);
+extern "C" void adhoc__deallocateAligned(void *p, s32 size, s32 align, const char *name);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
-extern "C" struct S00659988 *func_005C11A8(void);
+extern "C" struct S00659988 *typeInfo__Char(void);
 
 extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
     Handle o;
@@ -82,12 +82,12 @@ extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
         Handle h;
         Handle *ph;
         char *d;
-        func_002FEB08(&o);
+        hIO__initHandleFromCast(&o);
         px = &x;
-        func_00312370(px, arg3);
+        hString__initHandleFromCast(px, arg3);
         ps = &s;
         {
-            char *sp = func_00314920(px->p)->p;
+            char *sp = adhoc__add0x10ToInput_00314920(px->p)->p;
             Rep *r = (Rep *)sp - 1;
             char *d;
             if (r->sel != 0) {
@@ -121,10 +121,10 @@ extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
         }
         HInt__dtor(ph, 2);
         release(&s);
-        func_00312318(px, 2);
-        func_002FEAB0(&o, 2);
+        hStringHandle__destroy(px, 2);
+        hIOHandle__destroy(&o, 2);
     } else {
-        func_0030BB18(&o);
+        RefHandle__initEmpty_0030BB18(&o);
         if ((void *)arg0 != (void *)&o) {
             s32 newVal = o.p;
             s32 oldVal;
@@ -137,6 +137,6 @@ extern "C" void IO__write(s32 *arg0, void *arg1, s32 arg2, void *arg3) {
             }
             *arg0 = newVal;
         }
-        func_00309378(&o, 2);
+        RefHandle__destroy_00309378(&o, 2);
     }
 }

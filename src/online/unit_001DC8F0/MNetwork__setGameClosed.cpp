@@ -16,9 +16,9 @@ static inline s32 vcall_58(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void func_001DC5F8(void *arg0, int arg1);
-extern "C" void func_001DC650(void *arg0, void *arg1);
-extern "C" void func_001F7548(void *arg0, s32 arg1);
+extern "C" void mNetworkHandle__destroy(void *arg0, int arg1);
+extern "C" void mNetwork__initHandleFromCast(void *arg0, void *arg1);
+extern "C" void online__passAddress0x645570AsArg0_001F7548(void *arg0, s32 arg1);
 
 struct A {
     void *p;
@@ -31,7 +31,7 @@ extern "C" void MNetwork__setGameClosed(void *arg0, void *arg1, s32 arg2, void *
     if (arg2 > 0) {
         v = vcall_58((char *)*arg3) != 0;
     }
-    func_001DC650(&a, arg1);
-    func_001F7548(a.p, v);
-    func_001DC5F8(&a, 2);
+    mNetwork__initHandleFromCast(&a, arg1);
+    online__passAddress0x645570AsArg0_001F7548(a.p, v);
+    mNetworkHandle__destroy(&a, 2);
 }

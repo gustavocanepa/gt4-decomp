@@ -20,13 +20,13 @@ struct Panel {
     char pad14[0xC];
     Item items[2];
 };
-extern "C" void func_003A5740(void *);
+extern "C" void race__passAddress0x6A1470AsArg1ToRaceDisplayObjectBase_selectTexture(void *);
 extern "C" void func_004A1638(int);
 extern "C" void pglBlendFunc(int, float);
 extern "C" void func_004AA1D8(float, float, float, float);
 extern "C" void func_003AF108(int, unsigned char, unsigned char, float, float, float, float);
 extern "C" void RaceABMonitor__render_main(Panel *p) {
-    if (p->handle == 0) func_003A5740(p);
+    if (p->handle == 0) race__passAddress0x6A1470AsArg1ToRaceDisplayObjectBase_selectTexture(p);
     func_004A1638(6);
     pglBlendFunc(0x44, 1.0f);
     func_004AA1D8(1.0f, 1.0f, 1.0f, p->value);

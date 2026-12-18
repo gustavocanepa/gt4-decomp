@@ -1,9 +1,9 @@
 extern "C" void *RaceSinglePlayer__structor_0(void *);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
 extern "C" void *func_003721D8(void *);
-extern "C" void *CameraBase__structor_0(void *);
+extern "C" void *CameraBase__storeAddress0x688450At0x0(void *);
 extern "C" void func_003B08C8(void *);
-extern "C" void func_003B05A8(void *);
+extern "C" void race__clearWordTripleAt0x54_0x0_0x8_003B05A8(void *);
 extern "C" char RacePhotoDevelop__vtable[];
 extern "C" char DevelopCamera__vtable[];
 extern "C" char D_006792D8[];
@@ -50,7 +50,7 @@ struct LensSets {
 };
 
 struct Part {
-    Part() { func_003B08C8(this); func_003B05A8(pad + 0x6A0); }
+    Part() { func_003B08C8(this); race__clearWordTripleAt0x54_0x0_0x8_003B05A8(pad + 0x6A0); }
     char pad[0x700];
 };
 
@@ -83,7 +83,7 @@ extern "C" void DevelopCamera__structor_0(char *self)
     P(cam, 0) = DevelopCamera__vtable;
     W(cam, 0xC40) = 0;
     P(cam, 0xC44) = base;
-    CameraBase__structor_0(base);
+    CameraBase__storeAddress0x688450At0x0(base);
     P(base, 0) = D_006792D8;
     W(base, 0x8C) = 0;
     W(base, 0x90) = 0;

@@ -13,9 +13,9 @@ extern "C" const char *func_00450BF0(void *);
 extern "C" s32 func_00594470(const char *, const char *, s32);
 extern "C" s32 func_0057F238(const char *, const char *);
 extern "C" void GT4Model__CarModel__getWingFileName(const char *, void *, s32);
-extern "C" void func_00576788(void *);
+extern "C" void acquireLock(void *);
 extern "C" void func_005768D8(void *);
-extern "C" void func_005767C0(void *);
+extern "C" void releaseLock(void *);
 
 static inline const char *str_data(Str *str) {
     Rep *rep = (Rep *)(str->p - 0x10);
@@ -38,7 +38,7 @@ extern "C" s32 mCarModelPS2__virtual_51(void *arg0, Str *arg1) {
     }
 
     void *render = (char *)arg0 + 0x11C;
-    func_00576788(render);
+    acquireLock(render);
     if (*(s32 *)((char *)arg0 + 0x15C) == 0) {
         *(StateBlock_00156340 *)((char *)arg0 + 0x1DC) = state;
         *(s32 *)((char *)arg0 + 0x15C) = 1;
@@ -46,6 +46,6 @@ extern "C" s32 mCarModelPS2__virtual_51(void *arg0, Str *arg1) {
     } else {
         *(s32 *)((char *)arg0 + 0x1D8) = 0;
     }
-    func_005767C0(render);
+    releaseLock(render);
     return 1;
 }

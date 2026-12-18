@@ -6,9 +6,9 @@ struct It { N *n; char pad[12]; };
 struct Tree { char pad[4]; N *hdr; s32 size; };
 static inline bool empty(Tree *t) { return t->size == 0; }
 extern char D_0061A148[];
-extern "C" void func_00323B60(void *, int);
+extern "C" void RefHandle__destroy_00323B60(void *, int);
 extern "C" s32 hValue__isValid(s32);
-extern "C" void func_00323D08(void *);
+extern "C" void RefHandle__initEmpty_00323D08(void *);
 extern "C" s32 func_00325948(char *, s32 *, void *, u32 *);
 extern "C" void func_00325A20(char *, void *, u32 *, s32 *);
 extern "C" void RefCounter__retain(s32);
@@ -27,9 +27,9 @@ static inline void assign(s32 *d, s32 *s) {
 extern "C" void hModule__findModuleValue(char *self, s32 *out, u32 *key) {
     if (func_00325948(D_0061A148, out, self, key) != 0) return;
     s32 buf[4];
-    func_00323D08(buf);
+    RefHandle__initEmpty_00323D08(buf);
     assign(out, buf);
-    func_00323B60(buf, 2);
+    RefHandle__destroy_00323B60(buf, 2);
     Tree *t = (Tree *)(self + 0x18);
     if (!empty(t)) {
         It it;

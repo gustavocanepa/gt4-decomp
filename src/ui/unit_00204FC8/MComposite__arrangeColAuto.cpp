@@ -10,8 +10,8 @@ static inline float vf(VObj *o) {
     VEntryF *e = (VEntryF *)(o->vtbl + 0x60);
     return e->fn((char *)o + e->delta);
 }
-extern "C" void func_00204D30(void *, int) throw();
-extern "C" void func_00204D88(void *, void *) throw();
+extern "C" void mCompositeHandle__destroy(void *, int) throw();
+extern "C" void mComposite__initHandleFromCast(void *, void *) throw();
 extern "C" void func_00207B70(void *, int, int, float, float);
 extern "C" void MComposite__arrangeColAuto(void *arg0, void *arg1, int arg2, VObj **arg3) {
     void *buf[4];
@@ -19,8 +19,8 @@ extern "C" void MComposite__arrangeColAuto(void *arg0, void *arg1, int arg2, VOb
         int count = vi(arg3[0]);
         float border = vf(arg3[1]);
         float gap = vf(arg3[2]);
-        func_00204D88(buf, arg1);
+        mComposite__initHandleFromCast(buf, arg1);
         func_00207B70(buf[0], 1, count, border, gap);
-        func_00204D30(buf, 2);
+        mCompositeHandle__destroy(buf, 2);
     }
 }

@@ -39,14 +39,14 @@ struct Self {
 };
 
 extern VEntry RaceDisplayGeneralTimeEvent__vtable[];
-extern "C" void RaceDisplayCheckPointEvent__structor_0(Event *);
+extern "C" void RaceDisplayCheckPointEvent__construct(Event *);
 extern "C" Event *RaceDisplayDiffEvent__structor_0(Event *);
 extern "C" int func_003A3248(Event *, Info *, int);
 extern "C" s32 func_003A3680(Event *);
 
 extern "C" void RaceDisplayGeneralTimeEvent__structor_3(Self *self, Info *info, s32 key) {
     Event ev;
-    RaceDisplayCheckPointEvent__structor_0(&ev);
+    RaceDisplayCheckPointEvent__construct(&ev);
     for (int i = 0; i < info->sub.count(vcall1(ev.vtbl, &ev)); i++) {
         if (func_003A3248(&ev, info, i) == 0) continue;
         if (ev.id != key) continue;

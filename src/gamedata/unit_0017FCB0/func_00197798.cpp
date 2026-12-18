@@ -1,4 +1,4 @@
-/* Same as func_00192E20 (current RacePhotoMode instance or 0) but through the holder returned by func_00197788. Two copies exist in the original, one per translation unit. */
+/* Same as func_00192E20 (current RacePhotoMode instance or 0) but through the holder returned by gamedata__readWordAt0xD4Via0x10_00197788. Two copies exist in the original, one per translation unit. */
 struct Unk64 {
     short unk0;
     short pad2;
@@ -14,7 +14,7 @@ struct Node {
 extern char RacePhotoMode__tf[];
 extern char RacePS2Base__tf[];
 
-extern Node **func_00197788(void);
+extern Node **gamedata__readWordAt0xD4Via0x10_00197788(void);
 extern int __dynamic_cast_2(int, void *, int, void *, void *, void *);
 
 int func_00197798(void)
@@ -24,7 +24,7 @@ int func_00197798(void)
     int result;
     int casted;
 
-    holder = func_00197788();
+    holder = gamedata__readWordAt0xD4Via0x10_00197788();
     result = 0;
     if (holder != 0) {
         node = *holder;

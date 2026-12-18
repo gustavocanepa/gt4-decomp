@@ -1,7 +1,7 @@
 /* Script native for MQuickWork.getGridCarName (inferred from the symbol name): returns the name of the car at a starting-grid slot as a string.
- * A context handle is built first (func_00124130); gridIndex is args[0] read through vtable slot 0x58, or 0 when argc == 0. The name pointer
+ * A context handle is built first (mQuickWork__initHandleFromCast); gridIndex is args[0] read through vtable slot 0x58, or 0 when argc == 0. The name pointer
  * comes from func_00127B38(*ctxHandle, gridIndex), is copied into a new std::string (empty-rep clone + replace with string length) and wrapped
- * by func_00314B20 into resultHandle, which is stored into ret with retain-new / release-old. The context handle is destroyed last (func_001240D8, 2). */
+ * by hString__allocateHandle into resultHandle, which is stored into ret with retain-new / release-old. The context handle is destroyed last (mQuickWorkHandle__destroy, 2). */
 #include "types.h"
 
 struct Rep {
@@ -28,24 +28,24 @@ static inline s32 vcall_58(char *o) {
 }
 
 extern Rep D_00659FA8;
-extern "C" void func_00124130(void *, void *);
+extern "C" void mQuickWork__initHandleFromCast(void *, void *);
 extern "C" void *func_00127B38(void *, s32);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(s32);
 extern "C" void func_005C2630(void *, s32, s32, s32, s32);
-extern "C" void func_00314B20(void *, void *);
+extern "C" void hString__allocateHandle(void *, void *);
 extern "C" void RefCounter__retain(s32);
 extern "C" void RefCounter__release(s32);
-extern "C" void func_00312318(void *, s32);
-extern "C" struct S00659988 * func_005C11A8(void);
-extern "C" void func_00326798(void *, s32, s32, const char *);
-extern "C" void func_001240D8(void *, s32);
+extern "C" void hStringHandle__destroy(void *, s32);
+extern "C" struct S00659988 * typeInfo__Char(void);
+extern "C" void adhoc__deallocateAligned(void *, s32, s32, const char *);
+extern "C" void mQuickWorkHandle__destroy(void *, s32);
 
 static inline void str_release(Str *s) {
     Rep *q = (Rep *)(s->p - 0x10);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 
@@ -59,7 +59,7 @@ extern "C" void MQuickWork__getGridCarName(s32 *ret, void *ctx, s32 argc, void *
     s32 newVal;
     s32 oldVal;
     s32 gridIndex;
-    func_00124130(ctxHandle, ctx);
+    mQuickWork__initHandleFromCast(ctxHandle, ctx);
     gridIndex = 0;
     if (argc > 0) {
         gridIndex = vcall_58((char *)args[0]);
@@ -79,7 +79,7 @@ extern "C" void MQuickWork__getGridCarName(s32 *ret, void *ctx, s32 argc, void *
     }
     func_005C2630(str, 0, -0x1, carName, func_0057F260(carName));
     resultPtr = resultHandle;
-    func_00314B20(resultPtr, str);
+    hString__allocateHandle(resultPtr, str);
     if (ret != resultPtr) {
         newVal = *resultPtr;
         if (newVal != 0) {
@@ -91,7 +91,7 @@ extern "C" void MQuickWork__getGridCarName(s32 *ret, void *ctx, s32 argc, void *
         }
         *ret = newVal;
     }
-    func_00312318(resultPtr, 0x2);
+    hStringHandle__destroy(resultPtr, 0x2);
     str_release(str);
-    func_001240D8(ctxHandle, 0x2);
+    mQuickWorkHandle__destroy(ctxHandle, 0x2);
 }

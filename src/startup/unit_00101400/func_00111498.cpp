@@ -65,14 +65,14 @@ extern "C" void func_00111A40(Hud *, Run *);
 extern "C" void func_00111B50(Hud *, Run *);
 extern "C" void func_00111DC0(Hud *, Run *);
 extern "C" s32 func_00111E98(Run *);
-extern "C" void func_001242B8(Hud *);
+extern "C" void gamedata__writeWordAtGlobal0x6187A8(Hud *);
 extern "C" void func_00127E60(Hud *);
-extern "C" void func_00127F70(Hud *, int);
+extern "C" void gamedata__destroyAndDeleteIfOwned(Hud *, int);
 extern "C" Rec *func_001D3A60(void);
 extern "C" s16 Automobile__GetImplicitCurrentLap(void *);
-extern "C" void RaceArcadeInformation__structor_0(Info *);
+extern "C" void RaceArcadeInformation__construct(Info *);
 extern "C" void RaceArcadeInformation__dtor(Info *, s32);
-extern "C" void RaceArcadeSingle__structor_0(Run *);
+extern "C" void RaceArcadeSingle__construct(Run *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BFFE8(Course *);
 extern "C" void func_003C0008(Course *);
@@ -90,7 +90,7 @@ struct Guard {
 
 struct InfoObj {
     Info i;
-    InfoObj() { RaceArcadeInformation__structor_0(&i); }
+    InfoObj() { RaceArcadeInformation__construct(&i); }
     ~InfoObj() { RaceArcadeInformation__dtor(&i, 2); }
 };
 
@@ -107,12 +107,12 @@ extern "C" void func_00111498(void) {
     func_001118B8(&info.i);
     Hud *hud = (Hud *)exception__structor_0(0x4F8);
     func_00127E60(hud);
-    func_001242B8(hud);
+    gamedata__writeWordAtGlobal0x6187A8(hud);
     Hud *mode = hud;
     Course *course = func_003B7850(&info.i);
     CAR(course)->f345C = 2;
     Run *run = (Run *)exception__structor_0(0x24100);
-    RaceArcadeSingle__structor_0(run);
+    RaceArcadeSingle__construct(run);
     run->u6C = course;
     run->fCF44 = 0.5f;
     func_00110938(course);
@@ -187,9 +187,9 @@ extern "C" void func_00111498(void) {
     if (run) {
         VCALLI(run, 8, 3)
     }
-    func_001242B8(0);
+    gamedata__writeWordAtGlobal0x6187A8(0);
     if (hud) {
-        func_00127F70(hud, 3);
+        gamedata__destroyAndDeleteIfOwned(hud, 3);
     }
     func_0044CB10();
     GranTurismo4__LoadingMode("race-end");

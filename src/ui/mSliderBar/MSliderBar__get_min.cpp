@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern "C" void func_002DD698(s32 *arg0);
-extern "C" s32 func_002DF940(s32 arg0);
+extern "C" void mSliderBar__initHandleFromCast(s32 *arg0);
+extern "C" s32 ui__readWordAt0xD0(s32 arg0);
 extern "C" void adhoc__boxInt(s32 *arg0, s32 arg1);
 extern "C" void RefCounter__retain(s32 arg0);
 extern "C" void RefCounter__release(s32 arg0);
 extern "C" void HInt__dtor(s32 *arg0, s32 arg1);
-extern "C" void func_002DD640(s32 *arg0, s32 arg1);
+extern "C" void mSliderBarHandle__destroy(s32 *arg0, s32 arg1);
 
 extern "C" void MSliderBar__get_min(s32 *arg0) {
     s32 buf0[4];
@@ -15,8 +15,8 @@ extern "C" void MSliderBar__get_min(s32 *arg0) {
     s32 newVal;
     s32 oldVal;
 
-    func_002DD698(p1);
-    adhoc__boxInt(buf0, func_002DF940(*p1));
+    mSliderBar__initHandleFromCast(p1);
+    adhoc__boxInt(buf0, ui__readWordAt0xD0(*p1));
     if (arg0 != buf0) {
         newVal = buf0[0];
         if (newVal != 0) {
@@ -29,5 +29,5 @@ extern "C" void MSliderBar__get_min(s32 *arg0) {
         *arg0 = newVal;
     }
     HInt__dtor(buf0, 2);
-    func_002DD640(p1, 2);
+    mSliderBarHandle__destroy(p1, 2);
 }

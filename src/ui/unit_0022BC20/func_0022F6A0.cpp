@@ -10,11 +10,11 @@ extern "C" void func_0022F2F8(char *, int) throw();
 extern "C" void func_0022F3A8(char *, int) throw();
 extern "C" void IfRootEvent__structor_0(void *, void *) throw();
 extern "C" void func_00233D18(void *);
-extern "C" void *func_00326750(unsigned int, int, const char *);
-extern "C" void func_00326798(void *, int, int, const char *);
-extern "C" void func_00327970(void);
-extern "C" void func_00576788(int);
-extern "C" void func_005767C0(int);
+extern "C" void *adhoc__allocateAligned(unsigned int, int, const char *);
+extern "C" void adhoc__deallocateAligned(void *, int, int, const char *);
+extern "C" void adhoc__passAddress0x61A148AsArg0_00327970(void);
+extern "C" void acquireLock(int);
+extern "C" void releaseLock(int);
 extern "C" void *func_005A47D4(void *, const void *, unsigned) throw();
 extern "C" const char **func_005DB330(void);
 
@@ -33,12 +33,12 @@ extern "C" void func_0022F6A0(char *self) {
     saved = *(int *)(self + 0x6E0);
     *(int *)(self + 0x6E0) = 1;
     mUpdateContext__Sync(2);
-    func_00576788(h);
+    acquireLock(h);
     v.b = 0;
     v.e = 0;
     v.c = 0;
     int n = (src->e - src->b) >> 2;
-    char *p = (char *)func_00326750(n * 4, 4, *func_005DB330());
+    char *p = (char *)adhoc__allocateAligned(n * 4, 4, *func_005DB330());
     char *pad[4];
     char *tmp;
     (void)&tmp; (void)&pad;
@@ -48,7 +48,7 @@ extern "C" void func_0022F6A0(char *self) {
     char *cap = p + n * 4;
     v.c = cap;
     v.e = cp(src->b, src->e, p);
-    func_005767C0(h);
+    releaseLock(h);
     IfRootEvent__structor_0(self, &v);
     for (char **it = (char **)v.b; it != (char **)v.e; it++)
         func_00233D18(*it);
@@ -63,12 +63,12 @@ extern "C" void func_0022F6A0(char *self) {
     func_0022F248(self, 0);
     func_0022F2F8(self, 0);
     func_0022F3A8(self, 0);
-    func_00327970();
+    adhoc__passAddress0x61A148AsArg0_00327970();
     *(int *)(self + 0x6E0) = saved;
     *(int *)(self + 0x6DC) = 1;
     char *b = v.b;
     int cnt = (v.c - b) >> 2;
     tmp = b;
     if (b)
-        func_00326798(b, cnt * 4, 4, *func_005DB330());
+        adhoc__deallocateAligned(b, cnt * 4, 4, *func_005DB330());
 }

@@ -131,11 +131,11 @@ extern "C" {
 WheelLayout *func_00359510(CarSpec *);
 Packet *func_00353EB8(Car *);
 void AutomobileDeviceConfig__setDefault(AutomobileDeviceConfig *);
-s32 func_003F7158(AutomobileDeviceConfig *);    /* FFB level */
-s32 func_003F7168(AutomobileDeviceConfig *);    /* FFB assist */
+s32 race__readS16At0x0(AutomobileDeviceConfig *);    /* FFB level */
+s32 race__readS16At0x2(AutomobileDeviceConfig *);    /* FFB assist */
 s32 func_0034C998(void *);
 f32 func_0035A9D0(void *curve, f32 *derivative, f32 x);
-s32 func_003F7C80(void);
+s32 race__readWordFromGlobal0x845BF0(void);
 f32 func_003F7C90(s32);
 f32 func_00359568(void *table, f32 x);
 f32 func_0057D1F0(f32);         /* sin */
@@ -208,7 +208,7 @@ extern "C" void func_00353EE8(Car *car) {
     else force = func_0035A9D0(D_008436B0[mode].altCurve, 0, force);
 
     f32 scale = 1.0f;
-    if (st->deviceType == 3) scale = D_008436B0[mode].levelScale[func_003F7158(&config)];
+    if (st->deviceType == 3) scale = D_008436B0[mode].levelScale[race__readS16At0x0(&config)];
     switch (D_008436B0[mode].tone.limitMode) {
     case 1: {
         f32 limit = !alt ? D_008436B0[mode].gain : D_008436B0[mode].altGain;
@@ -232,7 +232,7 @@ extern "C" void func_00353EE8(Car *car) {
     s32 slow = 0;
     if (sqrtf_(st->velocityX * st->velocityX + st->velocityZ * st->velocityZ) < 0x1.1c71c6p-1f) slow = 1;
     s32 assist = 0;
-    if (func_003F7C80()) {
+    if (race__readWordFromGlobal0x845BF0()) {
         if (D_00622173 == 2 || (D_00622173 == 1 && slow)) assist = 1;
     }
     if (assist) {
@@ -241,8 +241,8 @@ extern "C" void func_00353EE8(Car *car) {
                 Wheel *w = WHEEL(car, i);
                 s32 id = layout->id[i];
                 f32 speed = 0.0f;
-                if (func_003F7C80() == 1) speed = -w->angularSpeed;
-                else if (func_003F7C80() == 2) speed = -(w->angularSpeed - w->steerAngle);
+                if (race__readWordFromGlobal0x845BF0() == 1) speed = -w->angularSpeed;
+                else if (race__readWordFromGlobal0x845BF0() == 2) speed = -(w->angularSpeed - w->steerAngle);
                 f32 response = func_0035A9D0(D_008436B0[mode].assistCurve, 0, speed / func_003F7C90(id));
                 force += D_008436B0[mode].assistGain * response;
                 speed = w->spin;
@@ -299,7 +299,7 @@ extern "C" void func_00353EE8(Car *car) {
     if (1.0f < force) force = 1.0f;
     else if (force < -1.0f) force = -1.0f;
 
-    if (st->deviceType == 3 && func_003F7168(&config)) {
+    if (st->deviceType == 3 && race__readS16At0x2(&config)) {
         s32 delta = st->input - st->prevInput;
         Driver *driver = car->player->driver;
         VtableEntry *e = driver->vt + 99;

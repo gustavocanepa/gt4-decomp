@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00496C28();
+s32 network__addressOfGlobal0x849D60();
 void func_00497F48(s32, s32, f32, f32, f32);
 void func_00497F98(s32, s32, f32, f32, f32, f32);
 void func_004A1638(s32);
@@ -47,7 +47,7 @@ void func_00498198(s32 arg0, s32 arg1, f32 *arg2, s32 arg3, f32 fparg0, f32 fpar
     if (shadow != 0) {
         func_004A7890(fparg7, fparg7, fparg7);
         func_004A1638(5);
-        func_00497F98(arg0, func_00496C28(), fparg1, fparg2, fparg3, fparg6);
+        func_00497F98(arg0, network__addressOfGlobal0x849D60(), fparg1, fparg2, fparg3, fparg6);
     }
     pglDepthMask(1);
 }

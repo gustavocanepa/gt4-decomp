@@ -3,10 +3,10 @@ struct Entry { short delta; short index; int (*fn)(void *); };
 extern Obj *D_006191C8;
 extern char D_00698E08[];
 extern "C" void mSound__structor_0(void *) throw();
-extern "C" void func_002EA590(void *, int);
+extern "C" void RefHandle__destroy_002EA590(void *, int);
 extern "C" int func_002EAB90(int, int, void *);
 extern "C" void func_002ECDE0(void *);
-extern "C" void *func_00326750(unsigned, int, const char *);
+extern "C" void *adhoc__allocateAligned(unsigned, int, const char *);
 extern "C" void RefCounter__retain(void *);
 extern "C" void RefCounter__release(void *);
 
@@ -17,7 +17,7 @@ extern "C" Obj *func_005DC4F8(int flag) {
         }
         D_006191C8 = 0;
     } else if (!D_006191C8) {
-        Obj *p = (Obj *)func_00326750(0x18, 4, D_00698E08);
+        Obj *p = (Obj *)adhoc__allocateAligned(0x18, 4, D_00698E08);
         mSound__structor_0(p);
         D_006191C8 = p;
         RefCounter__retain(p);
@@ -29,7 +29,7 @@ extern "C" Obj *func_005DC4F8(int flag) {
         int h[4];
         func_002ECDE0(h);
         func_002EAB90(h[0], value, (void *)func_005DC4F8);
-        func_002EA590(h, 2);
+        RefHandle__destroy_002EA590(h, 2);
     }
     return D_006191C8;
 }

@@ -18,8 +18,8 @@ static inline f32 vcall_60(char *o) {
 
 struct Obj_0023F9C0;
 
-extern "C" void func_0023DDF0(void *arg0, int arg1);
-extern "C" void func_0023DE48(void *arg0, void *arg1);
+extern "C" void mSoundHandle__destroy(void *arg0, int arg1);
+extern "C" void mSound__initHandleFromCast(void *arg0, void *arg1);
 extern "C" void func_0023F9C0(Obj_0023F9C0 *arg0, float arg1);
 
 struct A {
@@ -33,7 +33,7 @@ extern "C" void MSound__fadeOutMusic(void *arg0, void *arg1, s32 arg2, void **ar
     if (arg2 == 1) {
         v = vcall_60((char *)*arg3);
     }
-    func_0023DE48(&a, arg1);
+    mSound__initHandleFromCast(&a, arg1);
     func_0023F9C0((Obj_0023F9C0 *)a.p, v);
-    func_0023DDF0(&a, 2);
+    mSoundHandle__destroy(&a, 2);
 }

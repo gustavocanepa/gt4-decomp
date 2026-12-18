@@ -73,7 +73,7 @@ struct Vec4 {
 };
 
 extern "C" s32 func_003446B8(Car *);
-extern "C" s32 func_004515B0(Sub18 *);
+extern "C" s32 engine__isZeroAt0x80(Sub18 *);
 extern "C" s32 Automobile__getDrawMode(Car *);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
@@ -102,7 +102,7 @@ extern "C" void RaceCarModel__virtual_35(RaceCarModel *self, void *drawer, s32 a
         g = e->fn((char *)self + e->delta);
     }
     params = car->holder->info->params;
-    notY = func_004515B0(sub) ^ 1;
+    notY = engine__isZeroAt0x80(sub) ^ 1;
     if (Automobile__getDrawMode(car) < 2) {
         return;
     }

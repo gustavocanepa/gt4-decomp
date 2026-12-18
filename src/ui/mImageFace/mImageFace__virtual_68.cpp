@@ -9,9 +9,9 @@ struct Obj {
     s32 h2;
 };
 
-extern "C" void mTextFace__virtual_68(Obj *self);
-extern "C" void func_002106E0(void *arg0, s32 *arg1);
-extern "C" void func_00210710(void *arg0, int arg1);
+extern "C" void mTextFace__noOp(Obj *self);
+extern "C" void RefHandle__initRetained_002106E0(void *arg0, s32 *arg1);
+extern "C" void RefHandle__destroy_00210710(void *arg0, int arg1);
 extern "C" void RefCounter__retain(RefCounter *p);
 extern "C" void RefCounter__release(RefCounter *p);
 
@@ -22,10 +22,10 @@ extern "C" void mImageFace__virtual_68(Obj *self) {
     s32 *dst;
     s32 newVal;
     s32 oldVal;
-    mTextFace__virtual_68(self);
+    mTextFace__noOp(self);
     self->unkBC = 0;
     zero = 0;
-    func_002106E0(buf, &zero);
+    RefHandle__initRetained_002106E0(buf, &zero);
     dst = &self->h;
     if (dst != buf) {
         newVal = buf[0];
@@ -38,9 +38,9 @@ extern "C" void mImageFace__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_00210710(buf, 2);
+    RefHandle__destroy_00210710(buf, 2);
     zero2 = 0;
-    func_002106E0(buf, &zero2);
+    RefHandle__initRetained_002106E0(buf, &zero2);
     dst = &self->h2;
     if (dst != buf) {
         newVal = buf[0];
@@ -53,5 +53,5 @@ extern "C" void mImageFace__virtual_68(Obj *self) {
         }
         *dst = newVal;
     }
-    func_00210710(buf, 2);
+    RefHandle__destroy_00210710(buf, 2);
 }

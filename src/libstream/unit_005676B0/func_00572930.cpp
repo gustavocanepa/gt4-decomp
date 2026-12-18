@@ -5,8 +5,8 @@ extern "C" void func_00572278(Heap *, Block *) throw();
 extern "C" void func_005722D8(Heap *, Block *, Block *) throw();
 extern "C" void func_005722F8(Heap *, Block *) throw();
 extern "C" void func_005723D8(Heap *, Block *) throw();
-extern "C" void func_005769F0(void *, char *ptr);
-extern "C" void func_00576A28(void *);
+extern "C" void libstream__pass1AsArg1_005769F0(void *, char *ptr);
+extern "C" void libstream__pass1AsArg1_00576A28(void *);
 static inline int is_free(Block *p) { return ~p->f8 != 0; }
 static inline int equal(int a, int b) { return a == b; }
 extern "C" void func_00572930(Heap *heap, char *ptr) {
@@ -17,7 +17,7 @@ extern "C" void func_00572930(Heap *heap, char *ptr) {
             valid = equal(-1, b->fc);
         int *lock = &heap->lock;
         if (valid) {
-            func_005769F0(lock, ptr);
+            libstream__pass1AsArg1_005769F0(lock, ptr);
             Block *p = b->prev;
             if (p) {
               if (is_free(p)) {
@@ -34,7 +34,7 @@ extern "C" void func_00572930(Heap *heap, char *ptr) {
                 func_005722D8(heap, b, p);
             }
             func_005722F8(heap, b);
-            func_00576A28(lock);
+            libstream__pass1AsArg1_00576A28(lock);
         }
     }
 }

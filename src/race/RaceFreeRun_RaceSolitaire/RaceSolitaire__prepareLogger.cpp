@@ -25,7 +25,7 @@ extern "C" void *func_003BDA98(Stream *);
 extern "C" unsigned func_00578CB0(void *);
 extern "C" unsigned func_003ED9F0(void);   /* declared unsigned here: the readings are compared unsigned (sltu) */
 extern "C" void func_003BDAB0(Stream *, unsigned, void *);
-extern "C" void func_003EA068(Log *, int);
+extern "C" void race__adjustArg0By0xD4(Log *, int);
 
 extern "C" void RaceSolitaire__prepareLogger(Self *self)
 {
@@ -46,6 +46,6 @@ extern "C" void RaceSolitaire__prepareLogger(Self *self)
         self->addr = (void *)0x1C2000;
     }
     func_003BDAB0(&self->stream, self->size, self->addr);
-    func_003EA068(&self->logA, self->argA);
-    func_003EA068(&self->logB, self->argB);
+    race__adjustArg0By0xD4(&self->logA, self->argA);
+    race__adjustArg0By0xD4(&self->logB, self->argB);
 }

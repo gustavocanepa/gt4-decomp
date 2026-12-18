@@ -1,6 +1,6 @@
 /* Steering-like output (inferred from the clamp to +-pi/2 radians): mode 0 negates value 8 from func_0035A540, scales it by 0.4 and
  * clamps it; other modes multiply the negated value by the motorist dynamic parameter from DRIVERSUPPORT when set
- * (func_0044FAB0), else by 0.4. Companion of func_00385548, which uses value 9. */
+ * (engine__readFloatAt0x9C), else by 0.4. Companion of func_00385548, which uses value 9. */
 #include "types.h"
 
 struct Obj;
@@ -8,7 +8,7 @@ struct func_0035A540_Obj;
 
 extern "C" f32 func_0035A540(func_0035A540_Obj *self, int k);
 extern "C" void *DRIVERSUPPORT_NAME__GetMotoristDynamicParameter(void);
-extern "C" f32 func_0044FAB0(Obj *self);
+extern "C" f32 engine__readFloatAt0x9C(Obj *self);
 
 extern "C" f32 func_00385478(Obj *self, s32 mode)
 {
@@ -40,7 +40,7 @@ extern "C" f32 func_00385478(Obj *self, s32 mode)
   gain = 0x1.999998p-2f;
   if (DRIVERSUPPORT_NAME__GetMotoristDynamicParameter() != 0)
   {
-    gain = func_0044FAB0((Obj *) DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
+    gain = engine__readFloatAt0x9C((Obj *) DRIVERSUPPORT_NAME__GetMotoristDynamicParameter());
   }
   return -func_0035A540((func_0035A540_Obj *) self, 8) * gain;
 }

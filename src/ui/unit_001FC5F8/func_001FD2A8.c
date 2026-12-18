@@ -4,7 +4,7 @@ void *memcpy(void *, const void *, unsigned int);
 
 void func_00105250(void *);
 void func_00107AE8(void *);
-void Ipic__structor_0(void *);
+void Ipic__storeAddress0x668508At0x18(void *);
 struct func_001FD2A8_arg0 {
     char pad0[0x8C];
     s32 unk8C;
@@ -25,7 +25,7 @@ void func_001FD2A8(void *arg0) {
     ((struct func_001FD2A8_arg0 *)arg0)->unk8C = 0;
     ((struct func_001FD2A8_arg0 *)arg0)->unkA8 = 0;
     ((struct func_001FD2A8_arg0 *)arg0)->unkB4 = 0;
-    Ipic__structor_0((s8 *)arg0 + 0xB8);
+    Ipic__storeAddress0x668508At0x18((s8 *)arg0 + 0xB8);
     ((struct func_001FD2A8_arg0 *)arg0)->unkD4 = 0;
     ((struct func_001FD2A8_arg0 *)arg0)->unkD8 = 0;
     ((struct func_001FD2A8_arg0 *)arg0)->unkDC = 0;

@@ -13,13 +13,13 @@ struct VT { char pad[0x18]; VEntS e18; char pad1[0x58 - 0x18 - 8]; VEntI e58; };
 struct VO { char pad[4]; VT *vt; };
 extern char D_0068EAD8[];
 extern "C" {
-void func_00132D60(void *, int) throw();
-void func_00132DB8(void *, void *) throw();
-void func_00326798(void *, s32, s32, const char *);
+void mCalendarHandle__destroy(void *, int) throw();
+void mCalendar__initHandleFromCast(void *, void *) throw();
+void adhoc__deallocateAligned(void *, s32, s32, const char *);
 s32 func_0042EF68(const char *);
 s32 func_00431C60(const char *);
 void func_0042F448(s32, const char *, s32, s32, s32, s32);
-struct S00659988 *func_005C11A8(void);
+struct S00659988 *typeInfo__Char(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }
 static inline char *rep_data(Rep *r) { return (char *)(r + 1); }
@@ -35,7 +35,7 @@ static inline void release(Str *s) {
     Rep *q = str_rep(s);
     if (--q->ref == 0) {
         s32 size = q->cap + 0x10;
-        func_00326798(q, size, 4, func_005C11A8()->name);
+        adhoc__deallocateAligned(q, size, 4, typeInfo__Char()->name);
     }
 }
 static inline void text(Str *s, VO *o) {
@@ -62,9 +62,9 @@ void MCalendar__putRunFreeRunEvent(void *unused, void *object, s32 argCount, VO 
             release(&scratch.st);
         }
         s32 d = number(args[3]);
-        func_00132DB8(scratch.h, object);
+        mCalendar__initHandleFromCast(scratch.h, object);
         func_0042F448(scratch.h[0]->f10, name, 1, b, c, d);
-        func_00132D60(scratch.h, 2);
+        mCalendarHandle__destroy(scratch.h, 2);
     }
 }
 }

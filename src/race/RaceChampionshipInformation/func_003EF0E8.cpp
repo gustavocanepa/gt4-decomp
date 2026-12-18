@@ -7,7 +7,7 @@ typedef long long s64;
 
 extern "C" void func_005A609C(char *arg0, s32 arg1);
 extern "C" s32 func_0057F260(char *arg0) throw();
-extern "C" void func_003BB440(char *arg0, s32 arg1, s32 *arg2, s32 arg3);
+extern "C" void race__passResultAsSecondArgument_003BB440(char *arg0, s32 arg1, s32 *arg2, s32 arg3);
 extern "C" void SPEC_DATABASE__RaceSpec__loadEnemyInfo(char *arg0, s64 arg1);
 
 static inline void increment(char *base, int index) { base[index]++; }
@@ -31,7 +31,7 @@ extern "C" void func_003EF0E8(char *arg0, s32 arg1, s32 arg2) {
             *(s32 *)p = 0;
             p -= 0x188;
         } while (k >= 0);
-        func_003BB440(arg0, (s32)s2, (s32 *)p, k);
+        race__passResultAsSecondArgument_003BB440(arg0, (s32)s2, (s32 *)p, k);
         SPEC_DATABASE__RaceSpec__loadEnemyInfo(arg0, *(s64 *)(arg0 + 0x98));
     }
 }

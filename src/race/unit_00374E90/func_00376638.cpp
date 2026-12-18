@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Picks and starts the next action for the target objects of slot idx (stride 0x19C, slot data at +0x10, active
- * object stored at +0x13C). A level from func_00400BA0 selects one of four weight tables (D_006210B8/E0/108/130),
+ * object stored at +0x13C). A level from race__readFloatAt0x18_00400BA0 selects one of four weight tables (D_006210B8/E0/108/130),
  * func_003765F0 draws a state from it, and func_003FD620 may first hand over to the objects at slot+0x158 (result 1)
  * or slot+0x148 (result 3). The state then starts one of the slot objects (+0x170 with variant 0..2, +0x178, +0x164
  * with a kind derived from the state) or defers to func_00376238 / func_00375F58; when nothing could be started a
@@ -49,10 +49,10 @@ struct Obj {
 extern f32 D_006210B8[], D_006210E0[], D_00621108[], D_00621130[];
 extern const char D_0069F9F0[];
 
-extern "C" f32 func_00400BA0(void *);
+extern "C" f32 race__readFloatAt0x18_00400BA0(void *);
 
 extern "C" s32 func_0057DA20(char *, const char *, ...);
-extern "C" s32 func_0035C7C0(s32);
+extern "C" s32 race__returnZero_0035C7C0(s32);
 extern "C" f32 func_00578598(void *);
 extern "C" s32 func_003765F0(f32 *, f32);
 extern "C" s32 func_003FD620(void *, s32, Ctx *, s32, s32 *);
@@ -86,7 +86,7 @@ extern "C" s32 func_00376638(Obj *self, s32 idx, char *source, Ctx *ctx, s32 arg
     s32 ret = 1;
     Slot *slot = (Slot *)((char *)self + idx * 0x19C + 0x10);
     s32 field80 = *(s32 *)(source + 0x80);
-    f32 level = func_00400BA0((char *)self + 0xB80);
+    f32 level = race__readFloatAt0x18_00400BA0((char *)self + 0xB80);
     const char *fmt = D_0069F9F0;
     func_0057DA20(text, fmt, level);
     f32 *table = D_006210E0;
@@ -94,7 +94,7 @@ extern "C" s32 func_00376638(Obj *self, s32 idx, char *source, Ctx *ctx, s32 arg
         table = D_00621108;
     if (level < 2.0f)
         table = D_006210B8;
-    if (ctx->p10 != 0 && func_0035C7C0(*(s32 *)(ctx->p10 + 0x18)) != 0)
+    if (ctx->p10 != 0 && race__returnZero_0035C7C0(*(s32 *)(ctx->p10 + 0x18)) != 0)
         table = D_00621130;
     s32 state = func_003765F0(table, func_00578598(rng));
     s32 r = func_003FD620(saved, arg4, ctx, 0, &hit);

@@ -1,14 +1,14 @@
 struct FILE { unsigned char *p; int r; };
 struct Buf { char pad[0x58]; FILE *fp; };
-extern "C" int func_005A5820(FILE *fp) throw();
-extern "C" unsigned int func_005A3998(char *buf, unsigned int size, unsigned int n, FILE *fp) throw();
+extern "C" int newlib___srget(FILE *fp) throw();
+extern "C" unsigned int newlib__fread(char *buf, unsigned int size, unsigned int n, FILE *fp) throw();
 
 extern "C" unsigned long stdiobuf__virtual_12(Buf *self, char *buf, long n) {
     if (n == 1) {
         FILE *fp = self->fp;
         int c;
         if (--fp->r < 0)
-            c = func_005A5820(fp);
+            c = newlib___srget(fp);
         else
             c = *fp->p++;
         if (c == -1)
@@ -16,5 +16,5 @@ extern "C" unsigned long stdiobuf__virtual_12(Buf *self, char *buf, long n) {
         *buf = c;
         return 1;
     }
-    return func_005A3998(buf, 1, n, self->fp);
+    return newlib__fread(buf, 1, n, self->fp);
 }

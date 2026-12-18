@@ -39,7 +39,7 @@ public:
 extern char D_00695120[];
 struct Self { char pad0[0x78]; char name[0x20]; };
 struct Src { int a; char *start; char *finish; };
-extern "C" long long func_001CD840(void);
+extern "C" long long media__adjustArg0By0x24ToAdjustArg0By0xD(void);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" s32 func_001CF400(Self *, void *);
 extern "C" Src *func_00335638(void *);
@@ -48,7 +48,7 @@ extern "C" void func_001D4D10(u8 *, s32, s32, s32, float, float);
 extern "C" s32 func_001CCEC8(Self *, void *, u8 *, s32, s32);
 
 extern "C" s32 func_001D0B28(Self *self, void *arg1, void *arg2, s32 arg3) {
-    long long t = func_001CD840();
+    long long t = media__adjustArg0By0x24ToAdjustArg0By0xD();
     volatile long long keep;
     keep = t;
     int hi = (int)(t >> 32) & 0x1FFFF;

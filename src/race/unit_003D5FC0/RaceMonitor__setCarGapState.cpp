@@ -11,8 +11,8 @@ struct Context { char p0[0x60]; void *entries; char p64[0x1c]; void *course; };
 extern Rep D_00659E20;
 extern char D_006A3350[],D_006A3500[],D_006A3510[],D_006A3520[],D_006A3528[],D_006A3530[],D_006A3540[];
 extern int PDISTD__UNIT_MANAGER[];
-extern "C" void func_00608F30();
-extern "C" void func_00607408();
+extern "C" void typeInfo__strobe__SpriteInstance();
+extern "C" void typeInfo__strobe__PlaceObjectInstance();
 extern "C" float RaceCourse__getCourseLength(void *);
 extern "C" const char *DisplayRText__getRTextStr(const char *);
 extern "C" void RaceEntryBase__sortByRank(void *);
@@ -27,7 +27,7 @@ extern "C" int func_003FA508(void *,int,int);
 extern "C" char *func_004728D0(int *);
 extern "C" void func_004768C0(Val *);
 extern "C" void func_00476AE8(Val *,const char *);
-extern "C" void func_0047DA90(Found *,float);
+extern "C" void engine__writeFloatAt0x3C_0047DA90(Found *,float);
 extern "C" Found *func_00480878(Found *,Str *);
 extern "C" int func_004809D8(Found *,Str *,Val *);
 extern "C" void free(void *) throw();
@@ -41,7 +41,7 @@ static inline void construct(Str *s,const char *p) { s->p=grab(&D_00659E20); str
 static inline void destroy(Str *s) { Rep *r=(Rep *)s->p-1; if(--r->ref==0) free(r); }
 static inline Found *cast(Found *found) {
  Found *result=0;
- if(found) { Entry *e=found->entry; result=__dynamic_cast_2(e->fn,func_00608F30,0,(char *)found+e->delta,func_00607408,found); }
+ if(found) { Entry *e=found->entry; result=__dynamic_cast_2(e->fn,typeInfo__strobe__SpriteInstance,0,(char *)found+e->delta,typeInfo__strobe__PlaceObjectInstance,found); }
  return result;
 }
 extern "C" void RaceMonitor__setCarGapState(Self *self,Context *ctx) {
@@ -75,7 +75,7 @@ extern "C" void RaceMonitor__setCarGapState(Self *self,Context *ctx) {
    float gap=0.0f;
    if(prev) { gap=func_003DBDF0(ctx,prev,current); pos+=func_003DBE98(gap); }
    if(widget) {
-    func_0047DA90(widget,pos); widget->visible=1;
+    engine__writeFloatAt0x3C_0047DA90(widget,pos); widget->visible=1;
     int n=rank*2;
     int selected=n+1;
     if(current->id!=self->player) selected=n;
@@ -97,7 +97,7 @@ extern "C" void RaceMonitor__setCarGapState(Self *self,Context *ctx) {
      construct(ps,D_006A3528);
      func_004809D8(gapwidget,&s,pv);
      destroy(&s);
-     func_0047DA90(gapwidget,(pos+oldpos)*0.5f); gapwidget->visible=1;
+     engine__writeFloatAt0x3C_0047DA90(gapwidget,(pos+oldpos)*0.5f); gapwidget->visible=1;
      func_004768C0(pv);
     }
    }

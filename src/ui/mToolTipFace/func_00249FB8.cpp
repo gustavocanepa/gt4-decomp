@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern "C" void func_00235E68(s32 arg0, s32 arg1);
+extern "C" void ui__writeWordAt0xEC(s32 arg0, s32 arg1);
 extern "C" s32 mWidget__getRootWindow(void);
 
 extern "C" void func_00249FB8(s32 arg0) {
     s32 v0 = mWidget__getRootWindow();
     if (v0 != 0) {
-        func_00235E68(v0, arg0);
+        ui__writeWordAt0xEC(v0, arg0);
     }
 }

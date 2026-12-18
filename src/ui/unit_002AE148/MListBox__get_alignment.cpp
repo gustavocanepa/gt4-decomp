@@ -7,8 +7,8 @@ static inline f32 vcall_60(char *o) {
     return e->fn(o + e->delta);
 }
 
-extern "C" void *func_002AE9C0(void *, void *) throw();
-extern "C" void func_002AE968(void *, s32) throw();
+extern "C" void *mListBox__initHandleFromCast(void *, void *) throw();
+extern "C" void mListBoxHandle__destroy(void *, s32) throw();
 extern "C" void adhoc__boxFloat(void *, f32);
 extern "C" void HFloat__dtor(void *, s32);
 extern "C" void RefCounter__retain(s32);
@@ -20,7 +20,7 @@ extern "C" void MListBox__get_alignment(s32 *arg0, void *arg1, s32 mode, s32 *ar
     s32 buf0[4];
     s32 h[4];
     if (mode == 0) {
-        func_002AE9C0(buf0, arg1);
+        mListBox__initHandleFromCast(buf0, arg1);
         s32 *p = h;
         adhoc__boxFloat(p, ((Ctx *)buf0[0])->v);
         if (arg0 != p) {
@@ -32,9 +32,9 @@ extern "C" void MListBox__get_alignment(s32 *arg0, void *arg1, s32 mode, s32 *ar
             arg0[0] = nv;
         }
         HFloat__dtor(p, 2);
-        func_002AE968(buf0, 2);
+        mListBoxHandle__destroy(buf0, 2);
     } else if (mode == 1) {
-        func_002AE9C0(buf0, arg1);
+        mListBox__initHandleFromCast(buf0, arg1);
         Ctx *c = (Ctx *)buf0[0];
         f32 x = vcall_60((char *)arg3[0]);
         if (x < 0.0f)
@@ -42,6 +42,6 @@ extern "C" void MListBox__get_alignment(s32 *arg0, void *arg1, s32 mode, s32 *ar
         if (x > 1.0f)
             x = 1.0f;
         c->v = x;
-        func_002AE968(buf0, 2);
+        mListBoxHandle__destroy(buf0, 2);
     }
 }
