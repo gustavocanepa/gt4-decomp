@@ -117,3 +117,23 @@ func_579358 = 0x00579358; // type:func
 insert__t6vector2Z3SymZt9GameAlloc1Z3SymP3SymUiRC3Sym = 0x005EDE90; // type:func
 insert__t6vector2ZcZt9allocator1ZcPcUiRCc = 0x00607048; // type:func
 strtol = 0x005A7170; // type:func
+
+// GCC 2.96 calls to classes named after reviewed functions. Confirmed by
+// tools/resolve_symbols.py from the original R_MIPS_26 relocation targets.
+_$_27RefHandle__destroy_00273CA0 = 0x00273CA0; // type:func
+_$_27RefHandle__destroy_00309378 = 0x00309378; // type:func
+_$_28hMethodObjectHandle__destroy = 0x00302A80; // type:func
+__28mCarFace__initHandleFromCastPv = 0x00137DB8; // type:func
+__29race__clearWordAt0x0_003DD7C8 = 0x003DD7C8; // type:func
+__30mCarGarage__initHandleFromCastPv = 0x0013BDC0; // type:func
+__31race__storeAddress0x687E10At0x0 = 0x0043A3F8; // type:func
+__32RefHandle__copyRetained_0021D810P27RefHandle__destroy_00273CA0 = 0x0021D810; // type:func
+__34race__clearWordTripleAt0x8_0x4_0x0 = 0x00384A60; // type:func
+__36libstream__storeAddress0x689BD8At0x0 = 0x0055F4B0; // type:func
+__37CameraBase__storeAddress0x688450At0x0 = 0x0044F188; // type:func
+__43race__forwardToConcourseLighting_Unit_clear = 0x00409940; // type:func
+__44race__clearWordTripleAt0x54_0x0_0x8_003B05A8 = 0x003B05A8; // type:func
+__55runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_0060A738P10D_00688D48 = 0x0060A738; // type:func
+__55runtime__forwardToWriteWordTripleAt0x0_0x8_0x4_00610AC8Pv = 0x00610AC8; // type:func
+mCarFaceHandle__destroy__28mCarFace__initHandleFromCastP28mCarFace__initHandleFromCasti = 0x00137D60; // type:func
+mCarGarageHandle__destroy__30mCarGarage__initHandleFromCastP30mCarGarage__initHandleFromCasti = 0x0013BD68; // type:func

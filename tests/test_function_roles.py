@@ -50,6 +50,12 @@ class FunctionRoles(unittest.TestCase):
                 self.assertEqual(symbols.name_of(target - 0x48), owner + "__initHandleFromCast")
                 self.assertIn(owner + "__tryAssignHandle(", self.sources[target - 0x48].read_text())
 
+    def test_gcc_handle_relocations(self):
+        # A local class tag can be the constructor's name. GCC encodes its
+        # length and the full spelling in the symbol used at the call site.
+        self.assertEqual(symbols.address_of("__28mCarFace__initHandleFromCastPv"), 0x00137DB8)
+        self.assertEqual(symbols.address_of("_$_27RefHandle__destroy_00309378"), 0x00309378)
+
     def test_code_and_data_spellings(self):
         text = 'extern char D_005814F0[]; func_005814F0(); "func_005814F0"'
         named = symbols.rename_text(text)
