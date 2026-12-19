@@ -31,7 +31,7 @@ This is a snapshot from 2026-12-05.
 | [00611CF0](func_00611CF0.cpp) | 6 | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [0058EDA8](func_0058EDA8.c) | 6 | 66 | ee-gcc2.9-991111 |
-| [004A0F68](func_004A0F68.cpp) | 7 | 117 | ee-gcc2.96-no-strict-aliasing |
+| [004A0F68](func_004A0F68.cpp) | 1 | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
 | [00421828](func_00421828.cpp) | 9 | 45 | ee-gcc2.96-no-strict-aliasing |
@@ -73,7 +73,7 @@ This is a snapshot from 2026-12-05.
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |
-| [004BDF68](func_004BDF68.c) | 13 | 275 | ee-gcc2.96-no-strict-aliasing |
+| [004BDF68](func_004BDF68.c) | 3 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [005186A8](func_005186A8.cpp) | 13 | 186 | ee-gcc2.96-nsa-g |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
