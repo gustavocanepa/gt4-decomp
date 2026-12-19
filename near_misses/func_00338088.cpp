@@ -1,9 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 2 of 176 instructions differ. Not part of the build. */
-/* LAN battle: drains the ack queue under its interrupt lock, then packs the speed/state word and the
- * control x/y into a packet for func_00501B20. Remaining: in the loop body after the lock call the
- * constant-1 copy (li s1,1, shared by pop(1) and the e.id == 1 test) issues one slot before the sll;
- * the original issues the sll first. */
+/* LAN battle: while the session is open, drains the ack queue (each entry popped under the queue's
+ * interrupt lock) and calls the start handler for ack id 1; then builds a state packet (input, clock,
+ * control buttons/x/y/z and the speed/state word) and sends it with func_00501B20, calling
+ * func_00337260 if the send fails. */
 #include "types.h"
 
 struct IntrSection { s32 depth; s32 enabled; };
@@ -48,10 +48,10 @@ struct Packet {
     u32 flags; char input[0x20]; char clock[0xC];
     s32 buttons; u16 x, y; s32 z; u32 state;
 };
-struct VE { s16 delta, index; void (*fn)(void *); };
+struct VEntry { s16 delta, index; void (*fn)(void *); };
 struct Item { char b[0x214]; };
 struct Self {
-    char p0[0x64]; char *vt;
+    char p0[0x64]; VEntry *vt;
     char p1[0xE444 - 0x68]; s32 player;
     char p2[0xE454 - 0xE448]; s32 local; s32 active;
     char p3[0xE480 - 0xE45C]; Net *net;
@@ -84,15 +84,13 @@ extern "C" void func_00338088(Self *self, s32 arg) {
     if (!self->active) return;
     for (;;) {
         Net *net = self->net;
-        IntrSection *cs = &net->acks.cs;
-        AckQueue *acks = &net->acks;
         bool pending = false;
         if (!net->closed) pending = net->acks.count != 0;
         if (!pending) break;
-        Event e(popEvent(cs, acks, 1));
+        Event e(popEvent(&net->acks.cs, &net->acks, 1));
         if (e.id == 1) {
-            VE *v = (VE *)(self->vt + 0x280);
-            v->fn((char *)self + v->delta);
+            VEntry *e = &self->vt[80];
+            e->fn((char *)self + e->delta);
         }
     }
     Packet packet;

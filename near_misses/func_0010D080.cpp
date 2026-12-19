@@ -2,20 +2,10 @@
 /* NOT MATCHING: 2 of 152 instructions differ. Not part of the build. */
 /*
  * LAN battle start: checks the LAN state (D_00645570), builds a RaceLanBattleInformation on the
- * stack (real C++ ctor/dtor; the dtor gets the in-charge argument 2), copies the 24-byte LAN race
- * setup, fills the course trio at +0xB0 and its copy at +0xBC, sets the entry count, adds one car
- * per player, creates the race object (0x239C0 bytes), runs it, and deletes it and the object
+ * stack, copies the 24-byte LAN race setup, fills the course trio at +0xB0 and its copy at +0xBC,
+ * sets the entry count (and, for fewer than two players, a value from the game object), adds one
+ * car per player, creates the race object (0x239C0 bytes), runs it, and deletes it and the object
  * func_003B7850 returned.
- *
- * What decides the shape: RaceInformation::setEntryCars takes two arguments (its body is
- * `sw a1, 0x118(a0)`), so the $a2 loaded before that call is `on = setup.e != 0` itself, computed
- * before the call (sltu in the call's delay slot); declaring the information object with a real
- * constructor/destructor makes the D_00622F4C lui land in $v1 as retail; the course trio goes
- * through an inline accessor returning Trio &, which keeps &info.fB0 in $a2 for the 12-byte copy.
- *
- * Left (2 rows): retail stores fB0.a sp-relative (sw v0, 0xB0(sp)) while the copy still reads
- * through $a2; here the first store goes through $a2. With plain `info.fB0.x = ...; info.fBC =
- * info.fB0;` combine folds the single-use copy pointer and the addiu disappears (33 rows).
  */
 #include "types.h"
 
@@ -31,7 +21,6 @@ struct Info {
     char padD0[0x120 - 0xD0];
     s32 f120;
     char pad124[0xAD0 - 0x124];
-    Trio &course() { return fB0; }
     Info() __asm__("RaceLanBattleInformation__structor_0");
     ~Info() __asm__("RaceLanBattleInformation__virtual_00");
 };
@@ -79,12 +68,13 @@ extern "C" void func_0010D080(void)
         Info info;
         func_003BB440(&info, (char *)D_00622F4C + 0x44);
         RaceLanBattleInformation__virtual_03(&info, func_00447C78((char *)D_00622F4C + 4));
+        Trio &course = info.fB0;
         s32 count = lan->count;
         Setup setup = lan->setup;
-        info.course().a = setup.a;
-        info.course().c = setup.d;
-        info.course().b = setup.f;
-        info.fBC = info.course();
+        course.a = setup.a;
+        course.c = setup.d;
+        course.b = setup.f;
+        info.fBC = course;
         info.fC8 = setup.b;
         info.fCC = setup.c;
         s32 on = setup.e != 0;
