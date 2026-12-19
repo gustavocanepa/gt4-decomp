@@ -76,3 +76,7 @@ This is a snapshot from 2026-12-05.
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
+| [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
+| [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
+| [003F9340](func_003F9340.cpp) | 4 | 75 | ee-gcc2.96-no-strict-aliasing |
+| [00579E00](func_00579E00.cpp) | 15 | 77 | ee-gcc2.96-no-strict-aliasing |
