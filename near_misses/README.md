@@ -130,7 +130,6 @@ tracker, work/r275/cand_004A6290_90.cpp; this file stays the do-while form).
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
-| [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 212 (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 5 | 262 | ee-gcc2.96-nsa-nosib-as2004 |

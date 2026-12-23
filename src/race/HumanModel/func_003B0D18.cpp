@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 8 of 111 instructions differ. Not part of the build. */
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -77,7 +76,9 @@ extern "C" void func_003B0D18(HM *self) {
         }
     }
     self->f6B4 = 0;
-    for (i = 0; i < 1; i++) {
+    i = 0;
+    int none = -1;
+    for (; i < 1; i++) {
         Pair *p; Model **m = &sub->sel;
         e = ModelSet2__searchModelName(self->f0, D_006219C0[i], &count);
         p = &self->f6C0;
@@ -85,8 +86,8 @@ extern "C" void func_003B0D18(HM *self) {
             p->a = e->f4;
             p->b = count;
         } else {
-            p->a = -1;
-            p->b = -1;
+            p->a = none;
+            p->b = none;
         }
         idx = -1;
         if (i == 0)
@@ -95,7 +96,7 @@ extern "C" void func_003B0D18(HM *self) {
             self->f6B4 = 1;
             *m = (Model *)sub->words[idx]->f40;
         } else {
-            p->a = -1;
+            p->a = none;
             *m = 0;
         }
     }
