@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 6 of 164 instructions differ. Not part of the build. */
+/* D100 policy ruling: the start index `first` is reused as the constant 1 stored to 0x30/0x1F/0x25/0x20 (a reused unrelated local, rejected); with literal 1 stores the draft is 40 of 164 (the rules count that figure). */
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef short s16; typedef unsigned short u16; typedef unsigned char u8; typedef signed char s8;
 #define F(p,t,o) (*(t*)((char*)(p)+(o)))
 struct Request { char p0[0x40]; };

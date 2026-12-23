@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 2 of 82 instructions differ. Not part of the build. */
+/* PARKED 2026-12-08: store order and field types are not the lever (see knowledge/attempts.jsonl R48). */
 /* Printer media object setup: default fields, photo path, zeroed job state, work buffer and
    the EPSON printer driver module (host build or cdrom build chosen by the device prefix). */
 struct Media {

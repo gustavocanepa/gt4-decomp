@@ -1,5 +1,5 @@
-/* compiler: ee-gcc2.96-nosched1 */
-/* NOT MATCHING: 4 of 29 instructions differ. Not part of the build. */
+/* NOT MATCHING: 7 of 29 instructions differ. Not part of the build. */
+/* D99: re-judged under the allowed profiles (nosched1 is excluded): default gives 7 (4 under nosched1). */
 extern "C" const char *func_0048EDA0(int locale);
 extern "C" int func_0057DA20(char *buf, const char *fmt, ...);
 extern "C" void func_004AE230(void *str, const char *s, int n);

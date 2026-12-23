@@ -341,7 +341,10 @@ class Session:
 
     def assemble(self, tag):
         lst = tag + ".lst"
-        if self.as_path:
+        if self.as_path and " " in self.as_path:
+            # A command with its own flags (the 2.96 ee-as, no -march), as tools/cc_as.sh runs it.
+            argv = shlex.split(self.as_path) + [tag + ".s", "-o", tag + ".o", f"-al={lst}"]
+        elif self.as_path:
             argv = [self.as_path, "-EL", "-march=r5900", "-mabi=eabi", tag + ".s", "-o", tag + ".o", f"-al={lst}"]
         else:
             argv = self.gcc + ["-c", f"-Wa,-al={lst}", tag + ".s", "-o", tag + ".o"]

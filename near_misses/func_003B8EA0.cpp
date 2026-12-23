@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
 /* NOT MATCHING: 7 of 218 instructions differ. Not part of the build. */
+/* D92 policy audit: without the volatile float views of the matrices (non-MMIO pinning) (rejected constructs) the draft is 166 of 218 (the rules count that figure). */
 typedef unsigned long u64;
 typedef unsigned int u128 __attribute__((mode(TI)));
 

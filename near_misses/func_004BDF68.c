@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 275 instructions differ. Not part of the build. */
+/* NOT MATCHING: 10 of 275 instructions differ. Not part of the build.
+ * Left: the `total` mask (andi s7) is issued before the first func_004BDAE8 call's arguments in
+ * retail and in that call's delay slot here, and three branch-likely choices of the delay-slot
+ * filler (retail blez/beqz with the next insn in the slot, here blezl/beql). */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -143,7 +146,7 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
         if (key->order < rec.order) {
             func_004BD378(fs->tbl, id, 2, cur, 1);
             func_004BC868(p, &key->id, 1);
-            return 0;
+            break;
         }
     }
     return 0;

@@ -1,4 +1,8 @@
 /* NOT MATCHING: 2 of 267 instructions differ. Not part of the build. */
+/* D104: size1/size2 are written by an inline header_size(const unsigned short *flags, unsigned short *size)
+ * helper taking both by pointer, which keeps them addressable like the byte-copied header halves; this replaces
+ * the rejected *&size1 / *&size2 forms (166 of 267 written plainly). Left: the slot == 0 test temporary takes
+ * $v0 where retail has $a2 (oracle: certified by allocation, distance 1). */
 struct Addr { int a, b; };
 union U16 { unsigned short s; unsigned char b[2]; };
 struct W4 { char b[4]; };
@@ -19,6 +23,11 @@ extern int func_0052C9B0(struct Ctx *, unsigned char *, struct Addr, int);
 extern int func_0052C428(struct Ctx *, struct Msg *);
 extern int func_0052C640(struct Ctx *, unsigned char *, struct Slot *);
 extern int func_0052BAD0(struct Ctx *, struct Slot *, struct Msg *, unsigned char *);
+
+static inline void header_size(const unsigned short *flags, unsigned short *size)
+{
+    if (*flags & 0x6000) *size = 4; else *size = 2;
+}
 
 int func_0052B6A0(struct Ctx *c, struct Addr addr, int id, unsigned int len)
 {
@@ -110,7 +119,7 @@ int func_0052B6A0(struct Ctx *c, struct Addr addr, int id, unsigned int len)
         ((unsigned char *)&e)[0] = p[0];
         ((unsigned char *)&e)[1] = p[1];
         e &= 0xF800;
-        if (e & 0x6000) *&size1 = 4; else *&size1 = 2;
+        header_size(&e, &size1);
         data = body = p + size1;
         ((unsigned char *)&a)[0] = p[0];
         ((unsigned char *)&a)[1] = p[1];
@@ -121,7 +130,7 @@ int func_0052B6A0(struct Ctx *c, struct Addr addr, int id, unsigned int len)
         ((unsigned char *)&h)[0] = p[0];
         ((unsigned char *)&h)[1] = p[1];
         h &= 0xF800;
-        if (h & 0x6000) *&size2 = 4; else *&size2 = 2;
+        header_size(&h, &size2);
         pos += size2 + a;
         if (k & 0x8000) {
             pos += 4;

@@ -1,4 +1,6 @@
 /* NOT MATCHING: 14 of 29 instructions differ. Not part of the build. */
+/* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
+ * inline function the draft is 20 of 29 (the rules count that figure). */
 struct Mic {
     int mode;
     union { int i; float f; } m4;

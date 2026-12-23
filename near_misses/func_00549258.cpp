@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 3 of 28 instructions differ. See knowledge/00549258/README.md. */
+/* D100 policy ruling: READ_LE32 expands to four inline asm statements in this function (two per read), over the limit of two; the asm-free form (packed LittleEndian32 { unsigned value; } fields read directly) is 10 of 28 (the rules count that figure). */
 // Prefix of the variable-length directory record returned by 00549130.
 // Each numeric field is stored little-endian first, then big-endian.
 struct LittleEndian32 { unsigned char bytes[4]; };

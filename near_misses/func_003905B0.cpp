@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
-/* NOT MATCHING: 3 of 44 instructions differ. Not part of the build. */
+/* NOT MATCHING: 3 of 44 instructions differ. Not part of the build.
+ * D119: the virtual call's result is bound to a const Vec3 & (the temporary stays in its stack slot
+ * and the first argument loads from it) instead of the earlier single-use `Vec3 *pp = &p` alias;
+ * a plain `Vec3 p` copy is 43 of 44. */
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
@@ -33,7 +36,6 @@ extern "C" void func_003905B0(RaceCarModel *self, f32 t) {
 
     obj = self->obj;
     e = &obj->vtbl[8];
-    Vec3 p = e->fn((char *)obj + e->delta, t);
-    Vec3 *pp = &p;
-    func_0049AA80(pp->x, p.y, p.z, n.x, n.y, n.z);
+    const Vec3 &p = e->fn((char *)obj + e->delta, t);
+    func_0049AA80(p.x, p.y, p.z, n.x, n.y, n.z);
 }

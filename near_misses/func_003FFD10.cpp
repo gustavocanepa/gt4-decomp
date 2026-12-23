@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 167 of 447 instructions differ by position (56 aligned diff-lines; retail has 445).
- * Not part of the build. */
+/* NOT MATCHING: 93 of 445 instructions differ. Not part of the build.
+ * D132: in the third block, half = lo * 0.5f computed after the ang initialiser (independent):
+ * 167 of 447 -> 93 of 445, now retail's length (tools/regsearch.py without its do-while recipes). */
 /* Natural form. Reading the y components through Vec::operator[] (tmp[1], dir[1], anchor->pos[1])
  * gives retail's hoisted &tmp.y / &dir.y registers in the item loop (124 -> 56 aligned). With it,
  * the function matches once the last loop has two pointer locals, Vec *dp = &d and Vec *dirp = &dir
@@ -195,8 +196,8 @@ extern "C" void func_003FFD10(Self *self, Ctx *ctx, Src *src, int seed, Anchor *
                   dir[1] = func_0036EBE8(func_0036EA50(&d), hi, 0x1.cccccap-2f);
                   dir.x = func_0036EA98(&d);
                   dir.z = 0.0f;
-                  float half = lo * 0.5f;
                   float ang = func_0036EB98(0.0f, func_0036EAD8(dir[1])) + -90.0f;
+                  float half = lo * 0.5f;
                   if (lo <= ang) ang = -lo * 0.5f;
                   float top = h + 3.0f;
                   h += 0.4f;

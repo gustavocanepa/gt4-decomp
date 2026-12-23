@@ -1,17 +1,14 @@
-/* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 256 instructions differ. Not part of the build.
- * Left: rows 64-71 (x block: the q[1].x load and the w[1] / w[3] = 0.4f stores are out of order, and
- * one add.s register differs) and rows 139-146 (y block tail: the w[7]/w[8] stores come after the q[3]
- * load). The y residual is sched1's pending-list flush: it happens at y's w[9] here, and retail's at w[7]
- * needs two more memory references earlier in the block (copying each curve as two block moves does
- * it, but adds address registers). The statement orders were found by a hill-climb over ~2,000 variants. */
+/* NOT MATCHING: 26 of 256 instructions differ. Not part of the build. Default profile (D41
+ * profile re-sweep: 39 under no-strict-aliasing, aligned 38 -> 22 here).
+ * Natural form: every curve's w[] written in index order. A store order found by a hill-climb over
+ * ~2,000 variants reached 13 (x block: w[2] before w[1]; y block: w[12]/w[10] before w[7]); that
+ * order is searched steering, so it is kept only as an artifact outside the repository. Retail's
+ * y-block schedule needs two more memory references before the w[7] store in sched1 (haifa
+ * pending-list flush) than this RTL has. */
 /*
  * Per wheel whose flag is set, builds three 14-float Bezier key tracks (x, y, z) through the
  * wheel's four contact points (Car layout as in func_003CA698) and draws them with func_003CA168.
  * Four named curves: each track is filled into the next slot and copied down (retail frame 0x180).
- * Near miss (13 rows): the x block writes w[2] before w[1] and the y block writes w[12]/w[10]
- * before w[7] -- found by a statement-order search; retail instead needs two more memory
- * references than this RTL before the y block's w[7] store in sched1 (haifa pending-list flush).
  */
 typedef float f32;
 struct Vec3 { f32 x, y, z; };
@@ -36,8 +33,8 @@ extern "C" void func_003CAAC8(Car *self)
             Vec3 *q = self->wheel[i].v;
             b.start = 0;
             b.w[0] = q[0].x;
-            b.w[2] = lerp(q[0].x, q[1].x, 0.5f);
             b.w[1] = q[0].x;
+            b.w[2] = lerp(q[0].x, q[1].x, 0.5f);
             b.w[3] = 0.4f;
             b.w[4] = q[1].x;
             b.w[5] = lerp(q[1].x, q[2].x, 0.333f);
@@ -57,12 +54,12 @@ extern "C" void func_003CAAC8(Car *self)
             c.w[4] = q[1].y;
             c.w[5] = lerp(q[1].y, q[2].y, 0.333f);
             c.w[6] = lerp(q[1].y, q[2].y, 0.666f);
-            c.w[12] = q[3].y;
-            c.w[10] = q[2].y;
             c.w[7] = 0.6f;
             c.w[8] = q[2].y;
             c.w[9] = lerp(q[2].y, q[3].y, 0.1f);
+            c.w[10] = q[2].y;
             c.w[11] = 1.0f;
+            c.w[12] = q[3].y;
             b = c;
             d.start = 0;
             d.w[0] = q[0].z;

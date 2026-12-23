@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-nsa-nogcse */
 /* NOT MATCHING: 13 of 458 instructions differ. Not part of the build. */
+/* D92 policy audit: without the single-use pointer aliases pr, ph, pv, po, pt and py (the shared pb walker is kept) (rejected constructs) the draft is 383 of 458 (the rules count that figure). */
 /* Residue: register allocation and scheduling differences only; see knowledge/attempts.jsonl for 003814a0. */
 #include "types.h"
 

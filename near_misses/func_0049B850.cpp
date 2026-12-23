@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 8 of 215 instructions differ. Not part of the build. */
+/* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
+ * inline function the draft is 26 of 215 (the rules count that figure). */
 #include "spr.h"
 
 typedef unsigned long u64;

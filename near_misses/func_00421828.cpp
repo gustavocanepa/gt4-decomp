@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 9 of 45 instructions differ. Not part of the build. */
+/* NOT MATCHING: 10 of 46 instructions differ (the draft is 45 long, one short). Not part of the build.
+ * (match.py check prints 9 of 45: it cuts the original to the length of a draft that ends in jr $ra.) */
 typedef float f32;
 typedef unsigned int u128 __attribute__((mode(TI)));
 struct Cubic {

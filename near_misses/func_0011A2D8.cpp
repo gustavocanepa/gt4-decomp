@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 8 of 122 instructions differ. Not part of the build. */
+/* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
+ * inline function the draft is 94 of 122 (the rules count that figure). */
 /* The do { } while (0) around it = it->next is a sched1 barrier device, not known original source.
    Left: gcse PRE moves the loop-bottom load of fp->p60 to the end of the if body (retail keeps it in
    the bottom block), which also changes two reload registers. */

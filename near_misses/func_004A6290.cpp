@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 12 of 130 instructions differ. Not part of the build.
+ * D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
+ * inline function the draft is 97 of 130 (the rules count that figure).
  *
  * Scratchpad GIF packet for a strip copy, the strip version of the matched func_004A6140 (same Spr
  * struct and SET32/SET64 macros): x0/x1 swapped into order, one pair of quads per 64-pixel column

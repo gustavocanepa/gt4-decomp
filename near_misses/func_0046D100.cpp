@@ -1,5 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 169 of 402 instructions differ by position; aligned, 4 differ, all at the decoded 0xFFD9 test (mine is 400 long). Not part of the build. */
+/* NOT MATCHING: 30 of 402 instructions differ (same length as the original). Not part of the build. */
+/* D93: pending/havePending are recorded after the decoded marker passes the 0xFFD0 check (h1). That
+ * gives the original length; 13 instructions differ once aligned (the earlier draft, with the two
+ * stores before the check, was 171 of 402 by position, 4 aligned). Retail stores havePending in the
+ * bnez delay slot, so the remaining differences are around the decoded-marker block. */
 /*
  * JPEG scan decode (inferred): splits the image into MCUs of maxH x maxV blocks, sets up the
  * block decoder (func_0046F6F8: Huffman/quantisation tables per component), then for each MCU
@@ -18,7 +22,7 @@
  *   users block cse from reusing havePending's 1). The status store comes first, so reload
  *   loads 1 then 7 (v1, a0) in the rotation the original shows.
  *
- * What is left (4 instructions):
+ * What was left in the earlier draft (stores before the check; 4 instructions aligned):
  * - (Fixed) The column-end branch was bnel where retail has bne: func_0046CFA8 is declared
  *   throw(), as the unit's matched sources declare their callees. A call that can throw stops
  *   reorg's liveness scan (resource.c find_dead_or_set_registers), so v1 looked live at the
@@ -157,11 +161,11 @@ extern "C" s32 func_0046D100(JpegImage *self)
                             marker = func_0046EA08(stream);
                             if (!func_0046D770(self))
                                 return 0;
-                            pending = marker;
-                            havePending = 1;
                             s32 firstRestart = 0xFFD0;
                             if (marker < firstRestart)
                                 goto bad_decoded_marker;
+                            pending = marker;
+                            havePending = 1;
                             if (marker > 0xFFD7) {
                                 if (marker == 0xFFD9) {
                                     finished = 1;

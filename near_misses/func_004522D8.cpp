@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
 /* NOT MATCHING: 13 of 54 instructions differ. Not part of the build. */
+/* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
+ * inline function the draft is 17 of 54 (the rules count that figure). */
 typedef unsigned long u64;
 typedef unsigned int u32;
 typedef unsigned short u16;

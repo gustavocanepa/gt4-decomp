@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-nsa-g */
-/* NOT MATCHING: 13 of 186 instructions differ. Not part of the build. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -75,9 +74,9 @@ extern "C" void func_005186A8(void) {
             if (!(chunk < n)) chunk = n;
             u32 length = 0xFF;
             if (chunk < 0x100) length = chunk;
+            int elapsed = clock()->now - stamp;
             n = length;
             size = length;
-            int elapsed = clock()->now - stamp;
             if (size * 1000 < rec->rate * elapsed * 1.02) {
                 if (func_00532588(g, owner, 0xE, func_00518418(D_00853E38, index, length), D_00853E38) == 0) {
                     rec->stamp = clock()->now;
