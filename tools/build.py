@@ -177,9 +177,11 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
     wsl(f'cd "{WSL_DIR}/obj" && cp {names} {to_wsl(local)}/\n')
     sext = lambda v: (v & 0xFFFF) - 0x10000 if v & 0x8000 else v & 0xFFFF
     word = lambda a: struct.unpack_from("<I", orig_text, a - text_addr)[0]
-    # Relocations of each object's .rodata: only R_MIPS_32 against its own .text (a switch's jump
-    # table) can be resolved here; any other kind leaves the object out.
-    rodata_relocs = {}
+    # Relocations of each object's .rodata: R_MIPS_32 against its own .text (a switch's jump
+    # table) or against a symbol with a known address (pointer-to-member constants: gcc 2.96 keeps
+    # each `&Class::method` as {delta, index -1, function address} in .rodata); any other kind,
+    # or a symbol without an address, leaves the object out.
+    rodata_relocs, foreign = {}, set()
     dump = wsl(f'cd "{to_wsl(local)}" && for f in {names}; do echo "@ $f"; '
                f'mips-linux-gnu-objdump -r -j {section} "$f" 2>/dev/null | grep -E "^[0-9a-f]{{8}} " || true; done\n')
     cur = None
@@ -190,7 +192,10 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
         elif cur is not None and rodata_relocs[cur] is not None:
             off, rtype, sym = line.split()[:3]
             if rtype == "R_MIPS_32" and sym == ".text":
-                rodata_relocs[cur].append(int(off, 16))
+                rodata_relocs[cur].append((int(off, 16), None))
+            elif rtype == "R_MIPS_32" and symbols.address_of(sym) is not None:
+                rodata_relocs[cur].append((int(off, 16), symbols.address_of(sym)))
+                foreign.add(cur)
             else:
                 rodata_relocs[cur] = None
     addrs = [a for a in addrs if rodata_relocs.get(a) is not None]
@@ -200,10 +205,12 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
         blob, srelocs, _ = match.read_object(path, want_symbols=True)
         rodata = elf_section(path, section)
         if rodata_relocs.get(addr):
-            # A jump table: each word is the function's own address plus the addend stored in place.
+            # A jump table: each word is the function's own address plus the addend stored in place;
+            # a pointer to another function: that function's address plus the addend.
             words = bytearray(rodata)
-            for roff in rodata_relocs[addr]:
-                struct.pack_into("<I", words, roff, (addr + struct.unpack_from("<I", words, roff)[0]) & 0xFFFFFFFF)
+            for roff, target in rodata_relocs[addr]:
+                where = addr if target is None else target
+                struct.pack_into("<I", words, roff, (where + struct.unpack_from("<I", words, roff)[0]) & 0xFFFFFFFF)
             rodata = bytes(words)
         mine = lambda off: struct.unpack_from("<I", blob, off)[0]
         bases = set()
@@ -229,6 +236,8 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
             continue
         base = bases.pop()
         how = rodata_matches(rodata, orig_data, base - data_addr)
+        if addr in foreign and how != "full":
+            continue  # pointers to other code: every relocated word must be the original's, no padding
         o_ = base - data_addr
         if not how and section == ".gcc_except_table" and len(rodata) >= 12 and rodata[-4:] == b"\xff\xff\xff\xff" \
                 and 0 <= o_ and o_ + len(rodata) <= len(orig_data) and orig_data[o_ + 8:o_ + len(rodata) - 4] == rodata[8:-4]:
