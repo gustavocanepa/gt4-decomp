@@ -1,19 +1,27 @@
-/* Converts the two values read through the handle (scaled by pi/2, offset by 0x1.89300ep-1,
- * clamped at zero) and writes them, scaled by 0x1.666666p-3, through the two output accessors.
- * The meanings of the four handle accessors are not known yet. */
-typedef float f32;
-union I { int i; float f; };
-struct Obj { I h; };
-extern "C" {
-f32 *func_00385BB8(int handle);
-f32 *func_00385BC8(int handle);
-f32 *func_00385C38(int handle);
-f32 *func_00385C48(int handle);
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+/* Reads two angles from the object's handle (00385BB8, 00385BC8), scales them by pi/2, subtracts a
+   threshold of 44 degrees (in radians), clamps the result at zero and writes it scaled by 0.175 to the two
+   outputs at 00385C38 and 00385C48. */
+static inline float max_s(float a, float b) {
+    float r;
+    __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b));
+    return r;
 }
-static inline f32 maxf(f32 a, f32 b) { f32 r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-extern "C" void func_004053A8(Obj *o) {
-    f32 a = *func_00385BB8(o->h.i) * 0x1.921fb4p+0f - 0x1.89300ep-1f;
-    f32 b = *func_00385BC8(o->h.i) * 0x1.921fb4p+0f - 0x1.89300ep-1f;
-    *func_00385C38(o->h.i) = maxf(a, 0.0f) * 0x1.666666p-3f;
-    *func_00385C48(o->h.i) = maxf(b, 0.0f) * 0x1.666666p-3f;
+
+struct Obj { void *p0; };
+
+extern "C" float *func_00385BB8(void *);
+extern "C" float *func_00385BC8(void *);
+extern "C" float *func_00385C38(void *);
+extern "C" float *func_00385C48(void *);
+
+extern "C" void func_004053A8(Obj *o)
+{
+    const float k = 1.5707963f;
+    const float threshold = 0x1.89300ep-1f;
+    const float gain = 0.175f;
+    float a = *func_00385BB8(o->p0) * k - threshold;
+    float b = *func_00385BC8(o->p0) * k - threshold;
+    *func_00385C38(o->p0) = max_s(a, 0.0f) * gain;
+    *func_00385C48(o->p0) = max_s(b, 0.0f) * gain;
 }

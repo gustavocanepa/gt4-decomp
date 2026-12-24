@@ -1,103 +1,84 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef int s32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef float f32;
+#include "types.h"
 
-struct Obj;
+/* Looks up the parts of a human model in its ModelSet2: the shared float pair (key 0x800001),
+ * the "SKINNING" mesh range, and the bone matrix and mesh range of each of the 20 bones. The one
+ * attachment named in D_006219C0 hangs from bone 14; it is disabled (start = -1, bone 0) when the
+ * model has no such bone. */
+
+struct ModelSet2;
+struct Matrix { f32 m[4][4]; };
 struct Node { s32 f0; f32 f4; f32 f8; };
-struct Entry { s32 f0; u16 f4; };
-struct Model { char pad[0x40]; u32 f40; };
-struct Pair { u16 a, b; };
-struct Sub {
-    char pad[0x6C0];
-    Model *sel;
-    char pad2[0x760 - 0x6C4];
-    Model *words[20];
-};
-struct HM {
-    Obj *f0;
+struct Entry { const char *name; int index; };
+struct Bone { Matrix matrix; u32 index; };
+struct Range { s16 start; s16 count; };
+struct Attachment { s16 start; s16 count; s32 bone; Matrix matrix; };
+struct HumanModel {
+    ModelSet2 *model;
     char pad4[0x6B4 - 4];
-    s32 f6B4;
-    s32 f6B8;
-    char pad6BC[4];
-    Pair f6C0;
-    Model *f6C4;
-    char pad6C8[0x708 - 0x6C8];
+    s32 hasAttachment;
+    s32 hasSkin;
+    s32 f6BC;
+    Attachment attachments[1];
     f32 f708;
     f32 f70C;
-    Pair f710[20];
-    Pair f760;
-    Model *f764[20];
+    Range parts[20];
+    Range skin;
+    Bone *bones[20];
 };
-#define SUB(h) ((Sub *)((char *)(h) + 4))
 
-extern char *D_006219C0[];
-extern "C" s32 func_0041B3D0(u32);
-extern "C" Entry *ModelSet2__searchModelName(Obj *self, const char *name, int *count);
-extern "C" Model *func_00454970(Obj *self, void *dst);
-extern "C" Node *func_00454B08(Obj *self, unsigned key);
+extern const char *D_006219C0[];
+extern "C" const char *func_0041B3D0(u32);
+extern "C" Entry *ModelSet2__searchModelName(ModelSet2 *self, const char *name, int *count);
+extern "C" Bone *func_00454970(ModelSet2 *self, const char *name);
+extern "C" Node *func_00454B08(ModelSet2 *self, unsigned key);
 
-extern "C" void func_003B0D18(HM *self) {
-    Sub *sub;
-    Node *n;
-    Entry *e;
+extern "C" void func_003B0D18(HumanModel *self) {
     int count;
     int i;
-    int k;
-    int idx;
-
-    n = func_00454B08(self->f0, 0x800001);
+    Node *n = func_00454B08(self->model, 0x800001);
     if (n) {
         self->f708 = n->f4;
         self->f70C = n->f8;
     }
-    e = ModelSet2__searchModelName(self->f0, "SKINNING", &count);
-    self->f6B8 = 0;
+    Entry *e = ModelSet2__searchModelName(self->model, "SKINNING", &count);
+    self->hasSkin = 0;
     if (e) {
-        self->f760.a = e->f4;
-        self->f760.b = count;
-        if ((s16)count > 0)
-            self->f6B8 = 1;
+        self->skin.start = e->index;
+        self->skin.count = count;
+        if (self->skin.count > 0)
+            self->hasSkin = 1;
     }
-    i = 0;
-    sub = SUB(self);
-    for (; i < 20; i++) {
-        char *name = (char *)func_0041B3D0(i);
-        Model *m = func_00454970(self->f0, name);
-        sub->words[i] = m;
-        if (m && m->f40 >= 20)
-            sub->words[i] = 0;
-        e = ModelSet2__searchModelName(self->f0, name, &count);
+    for (i = 0; i < 20; i++) {
+        const char *name = func_0041B3D0(i);
+        self->bones[i] = func_00454970(self->model, name);
+        if (self->bones[i] && self->bones[i]->index >= 20)
+            self->bones[i] = 0;
+        e = ModelSet2__searchModelName(self->model, name, &count);
         if (e) {
-            self->f710[i].a = e->f4;
-            self->f710[i].b = count;
+            self->parts[i].start = e->index;
+            self->parts[i].count = count;
         }
     }
-    self->f6B4 = 0;
-    i = 0;
-    int none = -1;
-    for (; i < 1; i++) {
-        Pair *p; Model **m = &sub->sel;
-        e = ModelSet2__searchModelName(self->f0, D_006219C0[i], &count);
-        p = &self->f6C0;
+    self->hasAttachment = 0;
+    for (i = 0; i < 1; i++) {
+        e = ModelSet2__searchModelName(self->model, D_006219C0[i], &count);
         if (e) {
-            p->a = e->f4;
-            p->b = count;
+            self->attachments[i].start = e->index;
+            self->attachments[i].count = count;
         } else {
-            p->a = none;
-            p->b = none;
+            self->attachments[i].start = -1;
+            self->attachments[i].count = -1;
         }
-        idx = -1;
+        int bone = -1;
         if (i == 0)
-            idx = 14;
-        if (idx >= 0 && sub->words[idx]) {
-            self->f6B4 = 1;
-            *m = (Model *)sub->words[idx]->f40;
+            bone = 14;
+        if (bone >= 0 && self->bones[bone]) {
+            self->hasAttachment = 1;
+            self->attachments[i].bone = self->bones[bone]->index;
         } else {
-            p->a = none;
-            *m = 0;
+            self->attachments[i].start = -1;
+            self->attachments[i].bone = 0;
         }
     }
 }

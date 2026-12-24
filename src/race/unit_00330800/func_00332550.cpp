@@ -1,10 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 4 of 101 instructions differ. Not part of the build.
+/* Adjusts the current projection matrix for one tile of a tiled render.
  *
- * The remaining differences exchange f1 and f2 for the distance conversion
- * and half-height factors. Keeping the half factor with the dimensions
- * gives the depth threshold its original register. See the attempts diary
- * for the scheduler trace and the alternative with a literal multiplier.
+ * Sets the projection aspect, reads the matrix back, and shears its third
+ * column by the tile's offsets: the centred x/y offsets are scaled by the
+ * half-height of the view at the given distance (the caller scales the
+ * distance by 1000) relative to the image width, reduced along the longer
+ * image axis, divided by the depth (clamped to 10000 when below 0.1), and
+ * combined with the doubled tile offsets. The matrix is written back and the
+ * final x/y offsets are passed on.
  *
  * func_00334730 supplies the image aspect and tile offsets. The meanings
  * of the two camera parameters depth and halfWidth are inferred from their
@@ -36,17 +39,12 @@ extern "C" void func_00332550(float depth, float halfWidth, float distance,
     func_003326E8(aspect);
     func_004A7550(&projection);
 
-    float shiftY = tileV + tileV;
-    float width = halfWidth + halfWidth;
-    float half = 0.5f;
-
     if (depth < 0.1f)
         depth = 10000.0f;
 
-    float shiftX = tileU + tileU;
-    float halfHeight = divideByRoot(distance * 0.001f, aspect * aspect + 1.0f) * half;
+    float halfHeight = divideByRoot(distance * 0.001f, aspect * aspect + 1.0f) * 0.5f;
     float ratio = imageAspect / aspect;
-    float scale = halfHeight * projection.column[1][1] / width;
+    float scale = halfHeight * projection.column[1][1] / (halfWidth + halfWidth);
     x *= scale;
     y *= scale;
 
@@ -56,8 +54,8 @@ extern "C" void func_00332550(float depth, float halfWidth, float distance,
     else
         y *= ratio;
 
-    projection.column[2][0] += x / depth * projection.column[0][0] + shiftX;
-    projection.column[2][1] += y / depth * projection.column[1][1] + shiftY;
+    projection.column[2][0] += x / depth * projection.column[0][0] + (tileU + tileU);
+    projection.column[2][1] += y / depth * projection.column[1][1] + (tileV + tileV);
 
     func_004A74B4(&projection);
     func_004A7844(x, y, 0.0f);
