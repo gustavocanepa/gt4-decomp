@@ -1,17 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-<<<<<<< HEAD
-/* NOT MATCHING: 10 of 275 instructions differ. Not part of the build.
- * D359 (prototype sweep): func_004BC978/func_004BD378 take the id as unsigned short, as their matched definitions declare; equal count.
- * Left: the `total` mask (andi s7) is issued before the first func_004BDAE8 call's arguments in
- * retail and in that call's delay slot here, and three branch-likely choices of the delay-slot
- * filler (retail blez/beqz with the next insn in the slot, here blezl/beql). */
-=======
-/* NOT MATCHING: 3 of 275 instructions differ. Not part of the build. */
+/* NOT MATCHING: 5 of 275 instructions differ. Not part of the build. */
+/* D367 sync: upstream PR #182 form (3 of 275) with the kind != 0x200 count row read as
+ * &fs->tbl->rows[(id & 0xFF) + 1], the same access as the index reads, instead of an
+ * address-cast row macro next to rows[] access to the same row (mixed access); 5 of 275 at
+ * true length. */
 /* Inserts the record key into the three sorted index lists of table id (by name, by key name, by
  * order). Each list is a run of 6-byte entries walked until a free (zero) entry or the first entry
  * that sorts after key; there the list is shifted open (func_004BD378) and key's id is written in.
  * Returns -1 when a listed record cannot be read, else 0. */
->>>>>>> upstream/master
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -24,8 +20,6 @@ struct Row {
     u16 extra;
     char padE[2];
 };
-/* Row of track id at list base off (0x40 for kind 0x200, else 0x50), as in func_004BC978. */
-#define ENT(tbl, id, off) ((Row *)((u32)(tbl) + (((id) & 0xFF) * 16 + (off))))
 typedef struct Table Table;
 struct Table {
     char pad0[0x40];
@@ -49,13 +43,8 @@ struct Rec {
 
 int func_004BC818(u16 *, u8 *, int);
 void func_004BC868(u8 *, const u16 *, int);
-<<<<<<< HEAD
-int func_004BC978(void *, unsigned short, Rec *, int);
-int func_004BD378(char *, unsigned short, int, int, int);
-=======
 int func_004BC978(Table *, int, Rec *, int);
 int func_004BD378(Table *, int, int, int, int);
->>>>>>> upstream/master
 int func_004BD8F0(const u8 *, const u8 *, unsigned, unsigned);
 int func_004BDAE8(Table *, int, Rec *, int, const u8 **, int *);
 int func_004C92D8(const u8 *, const u8 *, u32);
@@ -80,7 +69,7 @@ int func_004BDF68(Fs *fs, u16 id, Rec *key)
     if (kind == 0x200) {
         total = (u16)(fs->tbl->rows[id & 0xFF].count + 1);
     } else {
-        row = ENT(fs->tbl, id, 0x50);
+        row = &fs->tbl->rows[(id & 0xFF) + 1];
         total = (u16)(row->count + row->extra + 1);
     }
 
