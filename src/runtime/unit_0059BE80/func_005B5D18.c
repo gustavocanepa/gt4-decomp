@@ -1,30 +1,16 @@
 /* compiler: ee-gcc2.9-991111 */
-/* SIF RPC bind with retry: SDK-side client setup for an IOP RPC server (sceSifBindRpc style).
- * The client record follows sceSifClientData: `serve` becomes non-null once the IOP side has
- * registered the server, so the bind is repeated (with a busy wait between tries) until then. */
-
-typedef struct {
-    char rpc_header[0x24];  /* sceSifRpcData + command/buffers, not touched here */
-    void *serve;            /* server handle, set by the IOP once it accepted the bind */
-    char unknown28[0x40 - 0x28];
-} SifClient;
-
-extern int D_00658354;      /* "bound" state of this RPC client, cleared once bound */
-extern SifClient D_00889AC0;
-
-/* sceSifBindRpc(client, server id, mode) */
-int func_005B17D0(SifClient *client, unsigned int server_id, int mode);
-
-/* One pipeline stall of the busy-wait loop. */
-static inline void delay_nop(void)
-{
-    __asm__ volatile ("nop");
-}
+/* SDK IOP heap RPC client init (sceSifInitIopHeap shape): binds the client D_00889AC0 to the
+ * IOP heap server 0x80000003, waiting with a busy delay until the server is up. Returns -1 if the
+ * bind fails; once bound, clears the state word D_00658354 (checked by func_005B5F28) and
+ * returns 0. */
+struct SifRpcClientData { char pad[0x24]; void *serve; };
+extern struct SifRpcClientData D_00889AC0;
+extern int D_00658354;
+int func_005B17D0(struct SifRpcClientData *cd, int rpc, int mode);
 
 int func_005B5D18(void)
 {
-    int spin;
-
+    int i;
     while (1) {
         if (func_005B17D0(&D_00889AC0, 0x80000003, 0) < 0)
             return -1;
@@ -32,15 +18,9 @@ int func_005B5D18(void)
             D_00658354 = 0;
             break;
         }
-        /* Server not registered yet: wait roughly 0x100000 * 4 cycles, then bind again. */
-        spin = 0x100000;
-        do {
-            spin--;
-            delay_nop();
-            delay_nop();
-            delay_nop();
-            delay_nop();
-        } while (spin != -1);
+        i = 0x100000;
+        while (i--)
+            ;
     }
     return 0;
 }

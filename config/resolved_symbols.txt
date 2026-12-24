@@ -4,6 +4,7 @@
 // across the recovered stream constructors/destructors (tools/resolve_symbols.py).
 // Derived stream identities confirmed by the original tables' RTTI getters.
 PDISTD__global_font_manager_ = 0x00654D8C; // type:data
+_11RaceDisplay$sGpbRefCount = 0x00621510; // type:data constructor 0039A908 and destructor 0039AB68 access the same refcount
 _M_insert_aux__t6vector2Z4ElemZt9GameAlloc1Z4ElemP4ElemRC4Elem = 0x005DB7E0; // type:func
 _S_oom_malloc__t23__malloc_alloc_template1i0Ui = 0x00605F40; // type:func
 __19hObject__structor_0 = 0x0030A678; // type:func

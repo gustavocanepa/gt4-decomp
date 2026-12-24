@@ -1,9 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 4 of 213 instructions differ. Not part of the build. */
-/* Natural form; all registers match. In both inlined apply() copies the original loads the
- * slot level (lw 0x10) before the voice's 0x2C flag store, and here the store comes first.
- * Storing the flag after the level read gives the original's order, but v0/v1 then swap
- * through apply (16 differ). See attempts.jsonl. */
 /* Two-voice player: clamps the player's level to at least 200 and finds the range table
    entry containing it (slot 0 only) or the gap between two entries (slots 0 and 1 straddle it).
    If the new ranges cross the previous ones, the two slots swap ranges so each keeps its voice.
@@ -15,11 +10,11 @@
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
+typedef unsigned short u16;
 typedef unsigned char u8;
 
 struct InterruptSection;
 struct Player;
-struct Slot;
 
 struct Voice {
     char pad00[0x10];
@@ -44,16 +39,16 @@ struct Voice {
     s32 f74;
     char pad78[0x8C - 0x78];
     s32 f8C;
-    s16 level;
-    s16 h92, h94;
+    u16 level;
+    u16 h92, h94;
 
-    void setLevel(s32 l) { level = l; }
+    void setLevel(s32 l) { level = l; b2C = 1; }
+    void setF74(s32 x) { f74 = x; b2C = 1; }
     void setVolume(s32 l, s32 r) { volL = l; volR = r; dirty = 1; }
     void setPitch(s32 x) { f8C = x; pitchDirty = 1; }
     void setH92(s32 x) { h92 = x; b2D = 1; }
     void setH94(s32 x) { h94 = x; b2E = 1; }
     void setB25(s32 on) { b25 = on; }
-
 };
 
 struct Range {
@@ -75,7 +70,6 @@ struct Slot {
     s32 x14;
 };
 
-struct Player;
 extern InterruptSection D_00655340;
 extern const unsigned long long D_006C8BD0;
 
@@ -99,6 +93,7 @@ struct Player {
     s16 scaleX;
     s16 scaleY;
     s32 muted;
+
     void setLevels(s32 i, s32 level, s32 clamp) {
         func_00558DB0(this, i, level, clamp);
         func_00558E28(this, i, level, clamp);
@@ -150,9 +145,8 @@ struct Player {
         Slot &s = slots[i];
         Voice *v = s.voice;
         if (v != 0) {
-            v->b2C = 1;
             v->setLevel(s.level);
-            v->f74 = x40;
+            v->setF74(x40);
             v->setVolume(s.x, s.y);
             v->f34 = key;
             v->setB25(muted ^ 1);
