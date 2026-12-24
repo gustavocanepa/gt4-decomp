@@ -1,0 +1,12 @@
+# Maintainer review notes: December 24, 2026
+
+These notes preserve the reasons for keeping uncertain reconstructions outside the source build. All original proposals and their authors remain in the linked pull-request histories. The local instruction counts are those reported by the project's matching tool for the specific natural variants, not a revised coverage metric.
+
+- #194: `0057CF10` matches with both integer and boolean return types; neither alone establishes the original signature. The range layout and wrapper declarations also need reconciliation (three-, four-, and five-field views). Preserve the original candidate in #194; no source integration.
+- #168: the existing `0052B6A0` near miss remains. The proposed header-reading macro duplicates reads, and the trailer read precedes the cumulative-length check. The third-argument connection-pointer contract was not established across the callers. Do not count this as a source match.
+- #196, #198, #203, #207, #213, #215, #228: the natural alternatives in near_misses are local tests only. Compiler-selected variable roles, redundant tests, searched normalization order, and speculative empty-stub semantics are not evidence of original source form. For #228 the owner initializer creates seven 12-byte entries at offset 0x4C, and stores the owner at voice offset 8, but the consumer's inferred dirty-field/packet semantics still require reconciliation; no audio was rendered.
+- #200: verified source contributions and independent tool fixes were integrated in earlier maintainer consolidations. The remaining source variants retain unresolved object/ABI/bounds/provenance issues. The proposed trailing-NOP coverage rule would remove a real return delay-slot NOP from `jr ra; nop`; do not adopt it as a progress metric. The original PR remains the record of the remaining experiments.
+
+## Compiler observation from #200 (00424F18)
+
+The contributor reported that one tested reconstruction of the affine inverse prologue, using twelve addressable scalar locals passed by const reference to an inline helper, reproduces the original frame, saves, load/store/copy prologue, and total length. It places the first scalar at sp+0, a row-proxy temporary at sp+0x10, and the other eleven at sp+0x20 through sp+0x48. The reported frame was 0x90 bytes. Plain scalars stayed in registers; an aligned vector struct packed the copies differently. The arithmetic schedule and branch remain unresolved. This is a compiler experiment, not proof of the original C++ declarations.
