@@ -64,7 +64,6 @@ This is a snapshot from 2026-12-05.
 | [0039A480](func_0039A480.cpp) | 14 | 29 | default |
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
-| [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 169 (4 aligned) | 402 | ee-gcc2.96-no-strict-aliasing |
