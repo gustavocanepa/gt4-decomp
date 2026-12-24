@@ -118,3 +118,21 @@ func_579358 = 0x00579358; // type:func
 insert__t6vector2Z3SymZt9GameAlloc1Z3SymP3SymUiRC3Sym = 0x005EDE90; // type:func
 insert__t6vector2ZcZt9allocator1ZcPcUiRCc = 0x00607048; // type:func
 strtol = 0x005A7170; // type:func
+
+// Generated linker spellings verified against actual original call targets; not recovered debug names.
+_M_erase__t8_Rb_tree5Z4Str2Zt4pair2ZC4Str2Z12Val_00476768Zt10_Select1st1Zt4pair2ZC4Str2Z12Val_00476768Zt4less1Z4Str2Zt9GameAlloc1Zt4pair2ZC4Str2Z12Val_00476768Pt13_Rb_tree_node1Zt4pair2ZC4Str2Z12Val_00476768 = 0x00606258; // type:func
+_M_erase__t8_Rb_tree5ZiZt4pair2ZCiZPvZt10_Select1st1Zt4pair2ZCiZPvZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZPvPt13_Rb_tree_node1Zt4pair2ZCiZPv = 0x0060C130; // type:func
+_M_insert_aux__t6vector2ZP7PageObjZt9GameAlloc1ZP7PageObjPP7PageObjRCP7PageObj = 0x005DAE00; // type:func
+_S_refill__t24__default_alloc_template2b0i0Ui = 0x00605EA8; // type:func
+__uninitialized_copy_aux__H2ZP12Val_00476768ZP12Val_00476768_X01X01X11G12__false_type_X11 = 0x00609088; // type:func
+__uninitialized_copy_aux__H2ZP3T12ZP3T12_X01X01X11G12__false_type_X11 = 0x00605FD8; // type:func
+__uninitialized_copy_aux__H2ZPC5ValueZP5Value_X01X01X11G12__false_type_X11 = 0x005EC5E0; // type:func
+_vt$12IStdioStream$3ios = 0x0068A178; // type:data
+_vt$12OStdioStream$3ios = 0x0068A160; // type:data
+insert__t6vector2Z4Vec4Zt9GameAlloc1Z4Vec4P4Vec4UiRC4Vec4 = 0x005E4BF8; // type:func
+insert__t6vector2Z4Vec4Zt9HeapAlloc1Z4Vec4P4Vec4UiRC4Vec4 = 0x005E4BF8; // type:func
+insert__t6vector2Z5Elem8Zt9HeapAlloc1Z5Elem8P5Elem8UiRC5Elem8 = 0x005E66B8; // type:func
+insert__t6vector2Z7HObjectZt9GameAlloc1Z7HObjectP7HObjectUiRC7HObject = 0x005D8510; // type:func
+insert__t6vector2Z7ItemRefZt9GameAlloc1Z7ItemRefP7ItemRefUiRC7ItemRef = 0x005E7F28; // type:func
+iota__H2ZPiZi_X01X01X11_v = 0x00601288; // type:func
+random_shuffle__H2ZPiZ7RandGen_X01X01RX11_v = 0x006012C0; // type:func

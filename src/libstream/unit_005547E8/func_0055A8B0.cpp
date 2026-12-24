@@ -7,7 +7,7 @@ struct Src {
     int f18, f1C, f20;
     char pad24[4];
     u64 flags;
-    int f30;
+    void *f30;
     char pad34[0x5C - 0x34];
     int f5C;
 };
@@ -22,7 +22,8 @@ struct Voice {
     char pad2B;
     u8 b2C, b2D, b2E;
     char pad2F[0x38 - 0x2F];
-    int f38, f3C;
+    void *f38;
+    int f3C;
     char pad40[4];
     int f44;
     char pad48[4];
@@ -54,13 +55,17 @@ struct Hdr {
     u8 bE, bF;
 };
 extern "C" {
-int func_005599D0(int, Hdr *);
-int func_005599F8(int, int);
-int func_00559A88(int, int);
-void func_0055D680(Voice *, int);
+int func_005599D0(void *, void *);
+int func_005599F8(void *, int);
+void *func_00559A88(void *, int);
+void func_0055D680(void *, void *);
 void func_0055D6D0(Voice *);
 }
-extern "C" void func_0055A8B0(Src *o, Voice *v, int a2, int a3, int t0, Hdr *t1, Hdr *t2) {
+extern "C" void func_0055A8B0(void *owner, void *voice, int a2, int a3, int t0, void *program, void *tone) {
+    Src *o = (Src *)owner;
+    Voice *v = (Voice *)voice;
+    Hdr *t1 = (Hdr *)program;
+    Hdr *t2 = (Hdr *)tone;
     v->owner = o;
     v->f3C = o->f5C;
     v->f38 = o->f30;
@@ -93,7 +98,7 @@ extern "C" void func_0055A8B0(Src *o, Voice *v, int a2, int a3, int t0, Hdr *t1,
     int a;
     if (!(fl & 0x40)) a = t2->bF; else a = t1->b5;
     if (a != 0x7F) {
-        int p = func_00559A88(o->f30, a);
+        void *p = func_00559A88(o->f30, a);
         if (p != 0) func_0055D680(v, p);
         fl = t2->flags;
     }

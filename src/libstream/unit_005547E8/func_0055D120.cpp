@@ -10,7 +10,9 @@ struct Obj1 {
     s32 unk4;
 };
 
-extern "C" void func_0055D120(struct Obj0 *arg0, struct Obj1 *arg1) {
+extern "C" void func_0055D120(void *voice, int payload) {
+    Obj0 *arg0 = (Obj0 *)voice;
+    Obj1 *arg1 = (Obj1 *)payload;
     s32 temp_v1 = arg0->unk48;
 
     if (temp_v1 < arg1->unk4) {

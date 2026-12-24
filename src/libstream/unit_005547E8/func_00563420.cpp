@@ -4,7 +4,7 @@ extern Hook D_0064C480;
 extern int D_00654D70;
 extern int D_00654D88;
 extern int D_00654D8C;
-extern "C" void func_00563520();
+extern "C" int func_00563520(void);
 extern "C" void func_00563668();
 extern "C" int func_005637A8();
 extern "C" void func_00563F30(int);

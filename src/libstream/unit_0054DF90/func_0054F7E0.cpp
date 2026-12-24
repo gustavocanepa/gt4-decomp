@@ -2,7 +2,7 @@
 struct Obj { char pad[0x40]; int flag; };
 struct State { int thread, id; Obj *obj; void *buf; int count, stride; int tail[3]; };
 struct Thread { int x0; void (*entry)(); int id, size; void *stack; int extra; int x18, x1c, x20; };
-extern "C" void func_0054FA08();
+extern "C" int func_0054FA08(void *, int *);
 extern "C" void func_00550188();
 extern "C" void func_00550488();
 extern "C" void func_005504C8();
@@ -28,7 +28,7 @@ extern "C" void func_0054F7E0(State *self, int n, int stride, int arg3, int extr
  self->buf=old.buf;
  self->stride=stride;
  func_0054D638(extra);
- func_0054D820(4,func_0054FA08,self);
+ func_0054D820(4,(void (*)())func_0054FA08,self);
  n *= stride;
  func_0054FDD0(self->obj,extra);
  self->obj->flag=3;
