@@ -5,6 +5,10 @@
  * 2026-12-20. Natural form (the same stores as static inline functions): 127 of 128 differ
  * (allocation and frame change entirely; match.py check prints 124 of 125 because it cuts the
  * original to the length of a draft that ends in jr $ra). */
+/* D198: without the single-use aliases this text carries (char *r for the func_004ABC90 result,
+ * Quad *t for the 0x53 register quad), the clean form (static inline SET functions, plain
+ * o++ arguments, work/r294/clean_004A7FA8_74.cpp) is 74 of 128. D199 ruling: the 72 found by
+ * storing d[0] after d[1]/d[2] (G/B/R order) is a search artifact and is not used. */
 #include "spr.h"
 /* Uploads a 256-entry CLUT built from three byte tables (red, green, blue; the GS CLUT index
  * swizzle swaps bits 3 and 4) and draws through func_004A81A8, like func_004A7D90. */

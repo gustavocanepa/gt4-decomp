@@ -1,6 +1,9 @@
 /* compiler: ee-gcc2.96-nsa-nogcse */
 /* NOT MATCHING: 13 of 458 instructions differ. Not part of the build. */
+/* D359 (prototype sweep): func_003FE7B0 declared in its matched definition's order (s32, V3 *, V3 *, V3 *, s32 *, f32 margin), the 0.15f margin passed last; equal count. */
 /* D92 policy audit: without the single-use pointer aliases pr, ph, pv, po, pt and py (the shared pb walker is kept) (rejected constructs) the draft is 383 of 458 (the rules count that figure). */
+/* D203 ruling: in the clean form the info test is written if (info < 0) { a.y = F(0x1B8); } else
+ * { if (a.y < gy) a.y = gy; } (an equivalent branch order): 377 of 458 (work/r299/clean_003814A0_377.cpp). */
 /* Residue: register allocation and scheduling differences only; see knowledge/attempts.jsonl for 003814a0. */
 #include "types.h"
 
@@ -39,7 +42,7 @@ extern "C" void func_003FCEA8(void *, V3 *, void *, f32);
 extern "C" f32 func_00344798(void *, f32);
 extern "C" f32 func_003447F8(void *, f32);
 extern "C" f32 func_00344828(void *, f32);
-extern "C" s32 func_003FE7B0(f32, s32, V3 *, V3 *, V3 *, s32 *);
+extern "C" s32 func_003FE7B0(s32, V3 *, V3 *, V3 *, s32 *, f32);
 extern "C" f32 func_003FE358(s32, V3 *, s32 *);
 extern "C" f32 func_0036EA98(V3 *);
 extern "C" f32 func_0036EA50(V3 *);
@@ -144,7 +147,7 @@ extern "C" s32 func_003814A0(char *self, void *a1, void *a2, Holder *h) {
         s32 *pi = &info;
         s32 grp = I(0x190);
         info = *(s32 *)(car + 0x5AC);
-        s32 hitw = func_003FE7B0(0.15f, grp, ph, pt, po, pi);
+        s32 hitw = func_003FE7B0(grp, ph, pt, po, pi, 0.15f);
         if (hitw != 0) F(0x22C) = 1.4f;
         info = -1;
         f32 gy = func_003FE358(I(0x190), po, pi) + 0.2f;

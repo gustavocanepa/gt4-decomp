@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 16 of 606 instructions differ. Not part of the build.
+ * D359 (prototype sweep): func_00385EE0/func_00385EE8 return unsigned char, as their matched definitions declare; equal count.
  * D129: the as-written draft matched only through single-use pointers pb/pa and a g alias; without
  * them (this file) it is 16 of 606. The const-reference stp() helper and the named bool ok stay
  * (accepted forms). Left: the previous-pose address (&hd.prev) and the kind == 3 flag swap $fp/$s7
@@ -97,8 +98,8 @@ void func_00405800(Context *);
 void func_00405C68(Context *, s32, u32 *);
 void func_004060A8(Context *, u32 *);
 f32 *func_00386468(s32 *, s32);
-s32 func_00385EE0(s32);
-s32 func_00385EE8(s32);
+unsigned char func_00385EE0(s32);
+unsigned char func_00385EE8(s32);
 void func_003860B0(s32 *, s32, s32);
 void func_00410B70(Context *, s32, f32, f32, f32);
 void func_00410880(Context *, s32, f32, f32, f32);

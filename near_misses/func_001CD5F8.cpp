@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 14 of 146 instructions differ (11 when aligned). Not part of the build. */
+/* D359 (prototype sweep): func_001CBEB0 returns its matched by-value KeyValue struct (the slot read from .value); equal count. */
 /*
  * Memory card: pick the first free save slot number (0..998). The device lists the directory
  * 16 entries at a time (virtual getdir at vtable +0x68, as in GT4MC__DeviceDemo__getdir); each
@@ -35,7 +36,8 @@ struct VE { short delta; short idx; s32 (*fn)(...); };
 
 extern "C" void func_001CD580(char *buf, int c);
 extern "C" void *func_005A48D8(void *dst, s32 c, u32 n);
-extern "C" long func_001CBEB0(void *name);
+struct KeyValue { long value; };
+extern "C" KeyValue func_001CBEB0(void *name);
 extern "C" void func_001CD8A0(SlotId id, s32 kind, char *out);
 
 static inline VE *ventry(void *obj, int vptr, int off)
@@ -61,7 +63,7 @@ extern "C" s32 func_001CD5F8(char *self, char *dev, SlotId *out)
         VE *b = ventry(dev, 0, 0x28);
         if (b->fn(dev + b->delta)) return 0;
         for (s32 j = 0; j < n; j++) {
-            s32 k = (s32)(func_001CBEB0(list[j].name) >> 32) & 0x1FFFF;
+            s32 k = (s32)(func_001CBEB0(list[j].name).value >> 32) & 0x1FFFF;
             if (k < 999) used[(u32)k >> 3] |= 1 << (k & 7);
         }
         start += n;

@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* D332 (ruling): Entry::image() stores the IMAGE tag in sequential order (data, then reg);
+ * the earlier reg-first order gave the same count. */
 /* NOT MATCHING: 25 of 93 instructions differ by position. Not part of the build.
  * The compiler starts the address mask during the IMAGE clamp. The original
  * loads it after advancing past IMAGE and swaps the mask and count registers.
@@ -14,8 +16,8 @@ struct Entry {
 
     void image(int count, bool last) {
         // IMAGE has no register list. Only the final chunk sets EOP.
-        reg = 0;
         data = (u64)count | (last ? 0x0800000000008000ULL : 0x0800000000000000ULL);
+        reg = 0;
     }
 };
 

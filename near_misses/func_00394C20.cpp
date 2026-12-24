@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 3 of 35 instructions differ. Not part of the build. */
+/* D320 ruling: the sub.f* stores here are non-sequential (rejected); the strict clean form is 9 of 35:
+ * work/r416/4c20/seq.cpp. */
 /* RaceCourse constructor, NOT MATCHING yet (3 of 35: after the second member
    constructor retail issues the listener's owner store before the vtable
    lui and the -1 load; ours issues lui and li first). Kept as the closest

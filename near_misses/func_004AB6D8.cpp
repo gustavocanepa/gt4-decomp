@@ -1,6 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 6 of 150 instructions differ. Not part of the build. */
 /* D92 policy audit: without volatile on RAM state (the vs8 flags and Request *volatile request); the DMA/VIF registers stay volatile (rejected constructs) the draft is 125 of 150 (the rules count that figure). */
+/* D201 ruling: in the clean form the path3 test is written if (!(chcr & 0x40000)) { restart arm } else
+ * { path3_wait arm } (an equivalent branch order): 124 of 150 (work/r297/clean_004AB6D8_124.cpp). */
 /* D86: the handler exit is written as plain sync/ei statements (it was a do { } while (0)
  * macro): the code is identical. */
 /* Left: in the wake-up tail combine merges lists = d + 0x10; h = lists + offset; n = *h into

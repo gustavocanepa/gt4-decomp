@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* D313 correction: two = 2 is an accepted named constant; only count > one - 1 is rejected. Clean count 8 of 98:
+ * work/r405/6068/ge_one.cpp (count >= one, one/two named constants). */
+/* D309 ruling: count > one - 1 is a contrived compare and two a single-use constant; the natural
+ * form (count >= one, no two) is 84 of 98: work/r406/clean_00336068_84.cpp. */
 /* NOT MATCHING: 2 of 98 instructions differ. Not part of the build. */
 /*
  * Connection state step: if the net object reports failure (f210) the status words are reset;

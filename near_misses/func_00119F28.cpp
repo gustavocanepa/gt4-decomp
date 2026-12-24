@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 7 of 144 instructions differ. Not part of the build. */
+/* D359 (prototype sweep): func_00430A58 returns int and takes a u8 value, func_0042F270's fourth parameter is u8, as their matched definitions declare; equal count. */
 /*
  * Race result entry for one car: looks up the driver's name and the car's name slots
  * (func_00430D20 on the table at game+0x13E28), then either clears the lap index
@@ -44,8 +45,8 @@ extern "C" s32 func_003C0FF0(Rec *, s32);
 extern "C" void func_00430A20(s32, s32);
 extern "C" s32 func_0035E3F0(Car *);
 extern "C" s32 func_003EF298(Obj *);
-extern "C" void func_00430A58(s32, s32, s32);
-extern "C" void func_0042F270(void *, s32, u8, s32, s32);
+extern "C" int func_00430A58(s32, s32, u8);
+extern "C" void func_0042F270(void *, s32, u8, u8, s32);
 extern "C" s32 func_003EF2D8(Obj *);
 extern "C" void func_0011A168(Self *, Obj *, Ctx *);
 

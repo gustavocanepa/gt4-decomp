@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 2 of 471 instructions differ. Before the func_004A6788 call in the pass loop the
+ * D359 (prototype sweep): func_004A29A8 takes unsigned char, as its matched definition declares; equal count.
  * original issues `mtc1 $zero, $f12` (the reload of the zero argument) before the loop counter's
  * `addiu $s4, $s4, 1`; this draft issues them the other way round. Moving i++, the zero variable or
  * the argument temporaries in the source does not change the order. Not part of the build.
@@ -65,7 +66,7 @@ void func_00216E78(Rect *, View *, Ctx *, void *, Ctx *, int, int, View *, int);
 void func_004A5400(void);
 void func_00105728(Ctx *);
 void func_001054A0(Ctx *, int);
-void func_004A29A8(int);
+void func_004A29A8(unsigned char);
 float func_002317C8(Self *);
 void func_004AA1D8(float, float, float, float);
 void func_004A2808(signed char, float);

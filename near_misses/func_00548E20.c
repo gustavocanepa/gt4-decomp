@@ -1,11 +1,16 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 12 of 97 instructions differ. Not part of the build.
+/* D212 ruling: OPEN, owner policy question. With this text's two lwl/lwr asm marked
+ * __asm__ volatile, the function MATCHES (97 of 97; work/r308/8e20_vol_EVIDENCE.c). The volatile only acts as a sched1/sched2 barrier that
+ * keeps source order, which the rules reject as barrier pinning, so it is not used; this file
+ * keeps the non-volatile form. */
+/* NOT MATCHING: 2 of 97 instructions differ. Not part of the build.
+ * D191 (ruling): the 0xFF (set terminator) case returns 0 (the earlier draft returned no value
+ * from this int function, undefined behaviour, 12). Left (oracle certificate): two scheduler picks,
+ * the *size store against the D_0086CD40 address in case 1.
  * The both-endian volume size is read with the same two-instruction unaligned load helper as
  * func_004B1C70 (lwl/lwr on the field address formed first) and stored with an aligned sw.
- * Left (oracle CERTIFICATE across passes, 5 decisions): three register choices (the type byte
- * and its compare temporaries; the 1 and 0xFF case constants swap s6/s7) and two scheduler
- * picks (the size store against the D_0086CD40 address). The 0xFF (set terminator) case returns
- * without a value as in the original draft; `return 0` there changes the block layout. */
+ * With the undefined-behaviour return the oracle listed 5 decisions (three of them registers);
+ * the defined return removes the three register choices. */
 /* Scans the ISO 9660 volume descriptors from sector base+16: returns the volume size and the
  * root directory record of the primary descriptor (type 1), 0 on a bad or missing descriptor. */
 typedef struct DirRecord { unsigned char b[0x22]; } DirRecord;
@@ -58,7 +63,7 @@ int func_00548E20(int *size, DirRecord *root, int base) {
                 func_005485D8(D_0086CD40, D_0086CD44);
             return 1;
         case 0xFF:
-            return;
+            return 0;
         default:
             return 0;
         }

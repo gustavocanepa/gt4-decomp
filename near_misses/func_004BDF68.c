@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 10 of 275 instructions differ. Not part of the build.
+ * D359 (prototype sweep): func_004BC978/func_004BD378 take the id as unsigned short, as their matched definitions declare; equal count.
  * Left: the `total` mask (andi s7) is issued before the first func_004BDAE8 call's arguments in
  * retail and in that call's delay slot here, and three branch-likely choices of the delay-slot
  * filler (retail blez/beqz with the next insn in the slot, here blezl/beql). */
@@ -43,8 +44,8 @@ struct Rec {
 
 int func_004BC818(u16 *, u8 *, int);
 void func_004BC868(u8 *, const u16 *, int);
-int func_004BC978(void *, int, Rec *, int);
-int func_004BD378(char *, int, int, int, int);
+int func_004BC978(void *, unsigned short, Rec *, int);
+int func_004BD378(char *, unsigned short, int, int, int);
 int func_004BD8F0(const u8 *, const u8 *, unsigned, unsigned);
 int func_004BDAE8(void *, int, Rec *, int, const u8 **, int *);
 int func_004C92D8(const u8 *, const u8 *, u32);

@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* D212 ruling: OPEN, owner policy question. With the two-asm load_u32 helper (lwl/lwr on memory
+ * operands, both asm marked __asm__ volatile) and load + bc + ec, the function MATCHES (177 of 177; work/r308/1c70_vol_EVIDENCE.cpp). The volatile only acts as a sched1/sched2 barrier that
+ * keeps source order, which the rules reject as barrier pinning, so it is not used; this file
+ * keeps the non-volatile form. */
 /* NOT MATCHING: 8 of 177 instructions differ. Not part of the build.
  * D131: func_00577F80 (the retry wait in the search loop) declared throw(), as the unit knew it
  * cannot throw (tools/tu_context.py search): 10 -> 8. */

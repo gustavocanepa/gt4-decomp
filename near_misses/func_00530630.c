@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-as2004 */
 /* NOT MATCHING: 2 of 308 instructions differ. Not part of the build. */
+/* D308 ruling: as written it stores src.b before src.a (non-sequential); the strict sequential
+ * form (src.a = 1; src.b = D_0064B47C->a) is 32 of 308: work/r405/clean_00530630_32.c. */
 /* D95: from the C match in upstream PR #133 (a306cea92), without its single-use temp `ga`
  * (`ga = D_0064B47C->a; src.a = 1; src.b = ga;`; written plainly in that order it is 32 of 308).
  * Storing src.b before src.a gives 2: retail stores src.a (sw $a1, 0x380) before src.b

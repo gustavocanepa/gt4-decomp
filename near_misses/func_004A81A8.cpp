@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 603 of 608 instructions differ by position (365 aligned diff-lines; retail has 585).
- * Not part of the build. */
+/* NOT MATCHING: 602 of 585 instructions differ at true length. Not part of the build.
+ * D317: VIF words and the param block are stored in address order and param[3] uses pages_w
+ * (the earlier form stored them non-sequentially and recomputed pages_w: 603). */
 /* Natural form: the GS register writes as an inline function (plain-brace macros compile the same).
  * It matches with the writes as statement macros wrapped in do { } while (0): each wrapper's loop
  * notes bound a scheduling region, and with them sched1 keeps retail's order in the long straight
@@ -150,8 +151,8 @@ extern "C" void func_004A81A8(u32 out_addr, u32 fbp2, u32 fbw, u32 fbp1, u32 clu
     s->cur = (char *)vif;
     vif[0] = 0x150007AA;
     vif[1] = 0x11000000;
-    vif[3] = 0x06000000;
     vif[2] = 0;
+    vif[3] = 0x06000000;
 
     /* Scissor rectangle in 12.4 fixed point and in 64 x 32 pages. */
     s64 y0 = ((scissor >> 32) & 0xFFF) << 4;
@@ -170,20 +171,20 @@ extern "C" void func_004A81A8(u32 out_addr, u32 fbp2, u32 fbw, u32 fbp1, u32 clu
     hdr[1] = 0;
     hdr[2] = 0;
     hdr[3] = ((pk.total + 6) << 16) | 0x6C00C000;
+    int pages_h = page_y1 - page_y;
     param[1] = pk.fC + 6;
     param[2] = (pk.total + 1) / 2;
-    param[18] = (int)(((y0_page + 0x3F80) << 16) | x0_page);
-    param[22] = (int)(((y0_page + 0x4180) << 16) | (x0_page + 0x80));
-    int pages_h = page_y1 - page_y;
-    param[19] = (int)(y0_page + 0x3780) << 16;
-    param[23] = (int)(y0_page + 0x3980) << 16;
-    param[14] = pages_w;
-    param[15] = pages_h;
-    param[3] = !(int)(((x1 >> 6) - page_x) & 1) && !(pages_h & 1);
+    param[3] = !(pages_w & 1) && !(pages_h & 1);
+    param[4] = tex0_tag;
+    param[5] = copy_start;
     param[8] = (int)(((out_addr + page_x + page_y * 10) << 5) + 0x9D308000);
     param[9] = 0x94000000;
     param[10] = (int)(floatBits((u32)((fbw - pages_w - 1) << 5)) | (s64)(int)0x80000000);
-    param[4] = tex0_tag;
-    param[5] = copy_start;
+    param[14] = pages_w;
+    param[15] = pages_h;
+    param[18] = (int)(((y0_page + 0x3F80) << 16) | x0_page);
+    param[19] = (int)(y0_page + 0x3780) << 16;
+    param[22] = (int)(((y0_page + 0x4180) << 16) | (x0_page + 0x80));
+    param[23] = (int)(y0_page + 0x3980) << 16;
     s->flags |= 0x3107FB07FBULL;
 }

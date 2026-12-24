@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.9-991111 */
+/* D309 ruling: mixed access + non-sequential (arg before func) as written; the consistent sequential
+ * form is 9 of 40: work/r406/clean_005B2808_9.c. */
 /* NOT MATCHING: 2 of 40 instructions differ. Not part of the build.
  *
  * Sony SDK hook setter (ee-gcc 2.9): under the 0x1B lock, initialises once (D_0065833C), swaps the

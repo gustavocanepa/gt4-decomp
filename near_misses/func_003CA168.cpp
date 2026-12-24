@@ -1,5 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 12 of 320 instructions differ. Not part of the build. */
+/* NOT MATCHING: 14 of 320 instructions differ. Not part of the build. */
+/* D359 (prototype sweep): func_004A2808 takes signed char mode, as its matched definition declares; equal count. */
+/* D351 (ruling): func_004860E8 is declared in its real parameter order (keys, count, t). The earlier
+ * 12 of 320 declared it float-first (t, keys, count): same registers, but the argument copies follow
+ * the prototype order, so that was an unfaithful signature. Retail emits $f12 before $a0 on each
+ * spline call; here the $a0/$a1 copies go first (2 rows). */
 /*
  * Draws a ribbon along a spline: 24 samples of three key tracks (x, y, z), each turned into
  * two parallel line strips pushed apart by 0.01 along two directions perpendicular to the
@@ -45,13 +50,12 @@ struct Mesh {
 
 extern "C" void func_004A1638(int mode);
 extern "C" void func_004AB040(int mode);
-extern "C" void func_004A2808(int mode, f32 value);
+extern "C" void func_004A2808(signed char mode, f32 value);
 extern "C" void func_004AA1D8(f32 r, f32 g, f32 b, f32 a);
 extern "C" void *pglAllocatePacket(int qwords);
-/* Declared float-first (same registers under the EE ABI: t in $f12, keys/count in $a0/$a1): the
-   argument copies are emitted in prototype order and the first one joins the previous call's
-   post-call group in sched1, which gives retail's $f12-before-$a0 on every call. */
-extern "C" f32 func_004860E8(f32 t, f32 *keys, int count);
+/* As in the matched definition (src/engine/unit_0046A050/func_004860E8.cpp) and matched caller
+   func_0042DAE0: keys, count, t. */
+extern "C" f32 func_004860E8(f32 *keys, int count, f32 t);
 extern "C" void pgluTriangleStrip3fv(int count, f32 *verts, void *uv, unsigned *colors, int a, int b);
 
 extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
@@ -78,9 +82,9 @@ extern "C" void func_003CA168(f32 *keysX, f32 *keysY, f32 *keysZ, int count)
     unsigned *c = mesh.colors;
     for (i = 0; i < 24; i++) {
         if (i == 23) t = 1.0f;
-        f32 x = func_004860E8(t, keysX, count);
-        f32 y = func_004860E8(t, keysY, count);
-        f32 z = func_004860E8(t, keysZ, count);
+        f32 x = func_004860E8(keysX, count, t);
+        f32 y = func_004860E8(keysY, count, t);
+        f32 z = func_004860E8(keysZ, count, t);
         t += 1.0f / 23.0f;
         a[0] = x; a[1] = y; a[2] = z;
         a[3] = x; a[4] = y; a[5] = z;

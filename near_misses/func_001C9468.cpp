@@ -1,6 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 2 of 82 instructions differ. Not part of the build. */
 /* PARKED 2026-12-08: store order and field types are not the lever (see knowledge/attempts.jsonl R48). */
+/* D287 (ruling): the six zeroed words at 0x3C..0x50 are two 3-int arrays a and b, cleared
+   pairwise by index (a[0], b[0], a[1], b[1], a[2], b[2]); this explains the earlier
+   f3C, f48, f40, f4C, f44, f50 store interleave. Same 2 of 82. */
 /* Printer media object setup: default fields, photo path, zeroed job state, work buffer and
    the EPSON printer driver module (host build or cdrom build chosen by the device prefix). */
 struct Media {
@@ -8,7 +11,9 @@ struct Media {
     float f14;
     int f18, f1C;
     int f20[7];
-    int f3C, f40, f44, f48, f4C, f50, f54, f58, f5C, f60;
+    int a[3];
+    int b[3];
+    int f54, f58, f5C, f60;
      int f64;
      int f68;
     int f6C, f70, f74, f78;
@@ -33,12 +38,12 @@ static inline void init(Media *m, const char *dev) {
     int r;
     m->f4 = 4; m->f8 = 8; m->fC = 1; m->f10 = 0; m->f14 = 3.0f; m->f18 = 1; m->f1C = 1;
     func_001CB1D0(m->f20, D_00693F00);
-    m->f3C = 0;
-    m->f48 = 0;
-    m->f40 = 0;
-    m->f4C = 0;
-    m->f44 = 0;
-    m->f50 = 0;
+    m->a[0] = 0;
+    m->b[0] = 0;
+    m->a[1] = 0;
+    m->b[1] = 0;
+    m->a[2] = 0;
+    m->b[2] = 0;
     m->f54 = 0;
     m->f58 = 0;
     m->f5C = 0;

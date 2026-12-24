@@ -1,4 +1,5 @@
 /* NOT MATCHING: 25 of 100 instructions differ. Not part of the build. Default profile.
+ * D359 (prototype sweep): own definition takes the int size the matched callers func_004B7C20/func_004B7D18 pass (0x100, unused here); equal count.
  * Levers found (D40): the prefix loop as a guarded do-while over a Cell pointer (gives retail's
  * hoisted 3/4/5/2 constants and beql chain), the whole-text copy as an inline copy16 helper
  * (fresh d/s pseudos, retail's a0/a1 and the v1 copy of the char), default profile (gcse reuses
@@ -20,7 +21,7 @@ static inline void copy16(u16 *d, const u16 *s)
     while ((*d++ = *s++) != 0)
         ;
 }
-extern "C" void func_004B4CC0(char *o, Field *f, u16 *dst) {
+extern "C" void func_004B4CC0(char *o, Field *f, u16 *dst, int size) {
     u16 buf[0x100];
     int skip = 0;
     Page *page = (Page *)(o + (1 - *(int *)(o + 0x858)) * 0x41C);

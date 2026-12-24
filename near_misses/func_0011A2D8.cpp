@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 8 of 122 instructions differ. Not part of the build. */
+/* D359 (prototype sweep): func_00447598 returns signed char, as its matched definition declares; equal count. */
+/* D197: the clean form (the do { } while (0) as a plain statement, work/r183/w0/0011A2D8_st.cpp)
+ * is 89 of 122 under the default profile (no marker), 94 under ee-gcc2.96-no-strict-aliasing. */
 /* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
  * inline function the draft is 94 of 122 (the rules count that figure). */
 /* The do { } while (0) around it = it->next is a sched1 barrier device, not known original source.
@@ -19,7 +22,7 @@ struct Self { char pad0[4]; char names[6][0x80]; char f304[6][0x10]; s32 f364[6]
 extern "C" void RaceEntryBase__sortByRank(void *);
 extern "C" char *func_00445450(char *);
 extern "C" s32 func_00445AE8(void *, void *);
-extern "C" s32 func_00447598(void *, s32);
+extern "C" signed char func_00447598(void *, s32);
 extern "C" char *func_005A609C(char *, const char *);
 
 extern "C" void func_0011A2D8(Self *self, Obj *arg1, A2 *arg2) {
