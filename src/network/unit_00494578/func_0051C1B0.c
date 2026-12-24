@@ -3,9 +3,10 @@ void *memcpy(void *, const void *, unsigned int);
 
 s32 func_0051BE28();                                /* extern */
 s32 func_0051BE60();                            /* extern */
-s32 func_0051CD28(s32, s32);                        /* extern */
+struct Config;
+s32 func_0051CD28(s32 *, struct Config *);                        /* extern */
 
-s32 func_0051C1B0(s32 arg0, s32 arg1) {
+s32 func_0051C1B0(s32 *arg0, struct Config *arg1) {
     s32 temp_s0;
     s32 var_v0;
 

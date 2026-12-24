@@ -31,8 +31,9 @@ static inline void *SetGP(void *gp)
 }
 
 /* _request_end */
-void func_00590B80(struct Request *req)
+void func_00590B80(void *packet, void *context)
 {
+    struct Request *req = (struct Request *)packet;
     struct Client *cl, *c;
     void *old;
 

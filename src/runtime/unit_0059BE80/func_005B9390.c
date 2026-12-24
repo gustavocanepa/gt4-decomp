@@ -1,11 +1,11 @@
 /* compiler: ee-gcc2.9-991111 */
-struct Entry { int handler, arg, gp, pad; };
+struct Entry { void (*handler)(int, void *); void *arg; int gp, pad; };
 extern struct Entry D_0088C348[];
 extern struct Entry *D_00659310;
 extern unsigned int D_00659314;
 int func_005B72A8(void);
 int func_005B72F8(void);
-int func_005B9390(int id, int handler, int arg) {
+int func_005B9390(int id, void (*handler)(int, void *), void *arg) {
     struct Entry *table;
     unsigned int count;
     int intr, gp;

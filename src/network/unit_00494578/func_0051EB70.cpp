@@ -1,7 +1,7 @@
 #include "types.h"
 struct O {
     s32 f0; char p4[4]; s32 f8; char p0c[0x4C]; s32 f58; s32 f5C; char p60[0x24];
-    s32 f84; s32 (*f88)(s32, s32, s32, s32, s32);
+    void *f84; void (*f88)(void *, s32, s32, s32, unsigned);
 };
 extern "C" s32 func_00538F98(u8 *, u16 *);
 extern "C" s32 func_0051DCF8(unsigned int) throw();
