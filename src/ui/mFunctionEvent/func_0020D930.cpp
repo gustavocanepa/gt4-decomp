@@ -43,10 +43,10 @@ public:
     void destroy(T *p) { p->~T(); }
 };
 
-struct Elem { int p; Elem() __asm__("func_0030BB18"); Elem(const Elem &); ~Elem() __asm__("func_00309378"); };
+struct HObject { int p; HObject() __asm__("func_0030BB18"); HObject(const HObject &); ~HObject() __asm__("func_00309378"); };
 extern "C" void *func_005C1100(void);
-template <> struct TypeTag<Elem> { static void *tf() { return func_005C1100(); } };
-typedef vector<Elem, GameAlloc<Elem> > Vec;
+template <> struct TypeTag<HObject> { static void *tf() { return func_005C1100(); } };
+typedef vector<HObject, GameAlloc<HObject> > Vec;
 
 
 

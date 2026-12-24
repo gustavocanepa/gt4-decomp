@@ -4,7 +4,9 @@
 // across the recovered stream constructors/destructors (tools/resolve_symbols.py).
 // Derived stream identities confirmed by the original tables' RTTI getters.
 PDISTD__global_font_manager_ = 0x00654D8C; // type:data
+_M_erase__t8_Rb_tree5Z4Str2Zt4pair2ZC4Str2Z12Val_00476768Zt10_Select1st1Zt4pair2ZC4Str2Z12Val_00476768Zt4less1Z4Str2Zt9GameAlloc1Zt4pair2ZC4Str2Z12Val_00476768Pt13_Rb_tree_node1Zt4pair2ZC4Str2Z12Val_00476768 = 0x00606258; // type:func
 _M_erase__t8_Rb_tree5ZiZt4pair2ZCiZP4ItemZt10_Select1st1Zt4pair2ZCiZP4ItemZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZP4ItemPt13_Rb_tree_node1Zt4pair2ZCiZP4Item = 0x0060C130; // type:func
+_M_erase__t8_Rb_tree5ZiZt4pair2ZCiZPvZt10_Select1st1Zt4pair2ZCiZPvZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZPvPt13_Rb_tree_node1Zt4pair2ZCiZPv = 0x0060C130; // type:func
 _M_insert_aux__t6vector2Z4ElemZt9GameAlloc1Z4ElemP4ElemRC4Elem = 0x005DB7E0; // type:func
 _M_insert_aux__t6vector2ZP7PageObjZt9GameAlloc1ZP7PageObjPP7PageObjRCP7PageObj = 0x005DAE00; // type:func
 _S_oom_malloc__t23__malloc_alloc_template1i0Ui = 0x00605F40; // type:func
@@ -123,8 +125,12 @@ func_4F68C8 = 0x004F68C8; // type:func
 func_4F9E60 = 0x004F9E60; // type:func
 func_579358 = 0x00579358; // type:func
 insert__t6vector2Z3SymZt9GameAlloc1Z3SymP3SymUiRC3Sym = 0x005EDE90; // type:func
+insert__t6vector2Z4Vec4Zt9GameAlloc1Z4Vec4P4Vec4UiRC4Vec4 = 0x005E4BF8; // type:func
 insert__t6vector2Z4Vec4Zt9HeapAlloc1Z4Vec4P4Vec4UiRC4Vec4 = 0x005E4BF8; // type:func
 insert__t6vector2Z5Elem8Zt9HeapAlloc1Z5Elem8P5Elem8UiRC5Elem8 = 0x005E66B8; // type:func
+insert__t6vector2Z7HObjectZt9GameAlloc1Z7HObjectP7HObjectUiRC7HObject = 0x005D8510; // type:func
 insert__t6vector2Z7ItemRefZt9GameAlloc1Z7ItemRefP7ItemRefUiRC7ItemRef = 0x005E7F28; // type:func
 insert__t6vector2ZcZt9allocator1ZcPcUiRCc = 0x00607048; // type:func
+iota__H2ZPiZi_X01X01X11_v = 0x00601288; // type:func
+random_shuffle__H2ZPiZ7RandGen_X01X01RX11_v = 0x006012C0; // type:func
 strtol = 0x005A7170; // type:func
