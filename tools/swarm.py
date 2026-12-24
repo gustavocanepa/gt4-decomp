@@ -47,6 +47,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -884,6 +885,18 @@ def cmd_prompt(a):
     print(f"\nDraft: build/swarm/WORKER/{a.addr:08x}.{ext}, then: python3 tools/swarm.py try {a.addr:08x} FILE")
 
 
+def atomic_source_save(source, destination):
+    """Keep the temporary file on the destination filesystem before replacing."""
+    fd, tmp = tempfile.mkstemp(prefix=".save_", suffix=".tmp", dir=os.path.dirname(destination))
+    os.close(fd)
+    try:
+        shutil.copy(source, tmp)
+        os.replace(tmp, destination)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 def cmd_try(a):
     addr, path = a.addr, a.file
     src = open(path, encoding="utf-8").read()
@@ -925,11 +938,9 @@ def cmd_try(a):
             if closure:
                 print(closure["note"])
             return
-        # Atomic: a full build may be reading src/ at this moment.
-        tmp = os.path.join(SWARM, f"save_{addr:08x}_{os.getpid()}.tmp")
-        shutil.copy(path, tmp)
+        # Atomic even when build/ and src/ are on different filesystems.
         ext = "c" if path.endswith(".c") else "cpp"  # the language it was judged as
-        os.replace(tmp, os.path.join(ROOT, "src", f"func_{addr:08X}.{ext}"))
+        atomic_source_save(path, os.path.join(ROOT, "src", f"func_{addr:08X}.{ext}"))
         record({"addr": f"{addr:08x}", "bytes": int(checked.group(1)) * 4, "matched": True,
                 "effort": "agent", "worker": a.worker, "tier": lease_tier(addr),
                 "fakematch": asm_policy.fakematch(src),
