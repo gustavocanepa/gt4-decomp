@@ -1,9 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 1 of 270 instructions differ. Not part of the build. */
+/* NOT MATCHING: 21 of 270 instructions differ. Not part of the build. */
 /* Validates a received block (header magic and id, table kind, length) and registers it in the
  * first free entry of D_006452D4's state: the header's offsets are turned into pointers into the
- * block and the table's record count is set (kind 0) or checked (kind 0xE0000000).
- * word holds the header word being checked (magic, then id). */
+ * block and the table's record count is set (kind 0) or checked (kind 0xE0000000). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -70,15 +69,15 @@ void func_004C14A0(State *, int, int);
 int func_004C4218(Header *h, long code, Table *t, int n)
 {
     int i;
-    int word, kind;
+    int magic, id, kind;
     u16 records;
     int a, b, size, c, d;
 
-    word = GET32(h->magic);
-    if (word != 1) return ERR_BAD_BLOCK;
-    word = GET32(h->id);
-    if (word == 0) return ERR_BAD_BLOCK;
-    if (word != (int)code) return ERR_BAD_BLOCK;
+    magic = GET32(h->magic);
+    if (magic != 1) return ERR_BAD_BLOCK;
+    id = GET32(h->id);
+    if (id == 0) return ERR_BAD_BLOCK;
+    if (id != (int)code) return ERR_BAD_BLOCK;
     kind = GET32(t->kind);
     if (kind != 0 && kind != (int)KIND_SHARED) return ERR_BAD_BLOCK;
     if (n < 12 || (records = (unsigned int)(n - 12) / 6) < 7) return ERR_BAD_BLOCK;
@@ -104,7 +103,7 @@ int func_004C4218(Header *h, long code, Table *t, int n)
     D_006452D4->s->entry[i].words = t->words;
     D_006452D4->s->entry[i].count = &t->count;
     if (kind == 0) *D_006452D4->s->entry[i].count = records;
-    D_006452D4->s->entry[i].shorts = (u16 *)&t->words[*D_006452D4->s->entry[i].count + 6];
+    D_006452D4->s->entry[i].shorts = (u16 *)(*D_006452D4->s->entry[i].count * sizeof(u32) + sizeof(Table) + (u32)t);
     if (kind == 0) {
         func_004C16C8(D_006452D4->s, i);
         func_004C4B98(KIND_SHARED, t);

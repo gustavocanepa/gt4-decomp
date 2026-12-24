@@ -81,7 +81,7 @@ This is a snapshot from 2026-12-05.
 | [0049BE10](func_0049BE10.cpp) | 130 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004A5688](func_004A5688.cpp) | 157 | 198 | ee-gcc2.96-nsa-as2004 |
 | [004A7FA8](func_004A7FA8.cpp) | 102 | 127 | ee-gcc2.96-no-strict-aliasing |
-| [004C4218](func_004C4218.c) | 1 | 270 | ee-gcc2.96-no-strict-aliasing |
+| [004C4218](func_004C4218.c) | 21 | 270 | ee-gcc2.96-no-strict-aliasing |
 | [004C7B38](func_004C7B38.c) | 230 | 360 | ee-gcc2.96-no-strict-aliasing |
 | [00516B40](func_00516B40.c) | 205 | 242 | default |
 | [00519080](func_00519080.cpp) | 88 | 211 | default |
