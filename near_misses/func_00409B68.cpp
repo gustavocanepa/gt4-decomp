@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (SET4 do-while macro; __builtin_expect). Rewritten naturally it is 373 of 406 instructions off. Not part of the build. */
+/* NOT ACCEPTED: matches only through constructs that steer the compiler (SET4 do-while macro; __builtin_expect). Rewritten naturally it is 192 of 380 instructions off. Not part of the build. */
 /*
  * func_00409B68: picks up to four lights for a point (the light-selection twin of func_0038E7F8).
  * Probes the ground under (x, y, z); if the course area has lights enabled, collects up to nine of

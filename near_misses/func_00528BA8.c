@@ -1,4 +1,4 @@
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (for (;;) that never loops; Hooks ** alias). Rewritten naturally it is 157 of 175 instructions off. Not part of the build. */
+/* NOT ACCEPTED: matches only through constructs that steer the compiler (for (;;) that never loops; Hooks ** alias). Rewritten naturally it is 95 of 156 instructions off. Not part of the build. */
 /* Creates a 0x9C-byte session object from cfg: copies the settings, fills defaults for zero
    fields, allocates count * 0x49C bytes of items, initialises two sub-objects (func_0052D448) and the
    transport (func_0052CF60), runs the D_0064B710 hooks and stores the object in *out. Returns 0, 2

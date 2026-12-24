@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (SET4 do-while macro; X/Y/Z/W reference accessors; one counter reused across three loops; bool use local; scaling and store order). Rewritten naturally it is 400 of 441 instructions off. Not part of the build. */
+/* NOT ACCEPTED: matches only through constructs that steer the compiler (SET4 do-while macro; X/Y/Z/W reference accessors; one counter reused across three loops; bool use local; scaling and store order). Rewritten naturally it is 291 of 504 instructions off. Not part of the build. */
 /*
  * func_0038E7F8 (inferred): picks the lights for an object. Reads its position (vfn 0x88) and a
  * direction (vfn 0x28), collects up to nine runway lights into a list weighted by distance, sorts

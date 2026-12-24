@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (single-use pointers pb/pa to steer registers; g alias; const-reference stp() parameter; bool ok for the delay slot). Rewritten naturally it is 536 of 604 instructions off. Not part of the build. */
+/* NOT ACCEPTED: matches only through constructs that steer the compiler (single-use pointers pb/pa to steer registers; g alias; const-reference stp() parameter; bool ok for the delay slot). Rewritten naturally it is 40 of 606 instructions off. Not part of the build. */
 /*
  * func_00403260 (race unit 0x3F7150, inferred): per-frame update of the driver animation. Binds the
  * posture handles (pose at +0x160, previous pose at +0x260, state, frame at +0x40) and builds the

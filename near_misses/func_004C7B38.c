@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT ACCEPTED: matches only through constructs that steer the compiler (fail: label after a return; split len/score/z additions; single-use flags and x/y copies; mixed short/int positions). Rewritten naturally it is 258 of 360 instructions off. Not part of the build. */
+/* NOT ACCEPTED: matches only through constructs that steer the compiler (fail: label after a return; split len/score/z additions; single-use flags and x/y copies; mixed short/int positions). Rewritten naturally it is 230 of 360 instructions off. Not part of the build. */
 /* Picks the best-ranked entry of a list (RANK plus the per-kind ADJ bonus, with +30 when the
  * entry's position passes func_004C9580) and hands it on to func_004C7478 / func_004C7140.
  * RANK and ADJ are expression macros used for the first entry and in the loop. The best entry `e`
