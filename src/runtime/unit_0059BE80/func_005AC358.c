@@ -3,6 +3,7 @@
 #define _Balloc func_005AC4D8
 #define _Bfree func_005AC580
 #define __assert func_005A2E98
+#define __mb_cur_max D_0065828C
 #define func_005A3130 func_0056FFC0
 #define __mcmp func_005ACDC8
 #define __mdiff func_005ACE30
@@ -12304,11 +12305,7 @@ extern int _gettimeofday_r _PARAMS ((struct _reent *, struct timeval *tp, struct
 #endif
 #endif 
 
-#ifdef __CYGWIN__
-int __declspec(dllexport) __mb_cur_max = 1;
-#else
-int __mb_cur_max = 1;
-#endif
+extern int __mb_cur_max;
 
 extern _CONST struct lconv lconv;
 
