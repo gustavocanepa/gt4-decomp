@@ -227,7 +227,6 @@ rotating $s3-$s7.
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 89 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
-| [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 (asm-only, out of scope) | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 10 (3 as written) | 28 | ee-gcc2.96-no-strict-aliasing |
 | [00564B18](func_00564B18.cpp) | 11 | 35 | default |
@@ -259,7 +258,6 @@ rotating $s3-$s7.
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
 | [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
-| [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |

@@ -182,6 +182,18 @@ def classify(report):
 Listing = collections.namedtuple("Listing", "words fname foff linked wild", defaults=((),))
 
 
+def assembler_argv(as_path, gcc, tag):
+    """Match cc_as.sh's path/command convention while preserving literal paths."""
+    lst = tag + ".lst"
+    if not as_path:
+        return gcc + ["-c", f"-Wa,-al={lst}", tag + ".s", "-o", tag + ".o"]
+    # A path may contain spaces; only split a command when it isn't a literal file.
+    parts = [as_path] if os.path.isfile(as_path) else shlex.split(as_path)
+    if len(parts) == 1:
+        parts += ["-EL", "-march=r5900", "-mabi=eabi"]
+    return parts + [tag + ".s", "-o", tag + ".o", f"-al={lst}"]
+
+
 class Session:
     def __init__(self, addr, src, keep=False):
         self.addr = addr
@@ -341,13 +353,7 @@ class Session:
 
     def assemble(self, tag):
         lst = tag + ".lst"
-        if self.as_path and " " in self.as_path:
-            # A command with its own flags (the 2.96 ee-as, no -march), as tools/cc_as.sh runs it.
-            argv = shlex.split(self.as_path) + [tag + ".s", "-o", tag + ".o", f"-al={lst}"]
-        elif self.as_path:
-            argv = [self.as_path, "-EL", "-march=r5900", "-mabi=eabi", tag + ".s", "-o", tag + ".o", f"-al={lst}"]
-        else:
-            argv = self.gcc + ["-c", f"-Wa,-al={lst}", tag + ".s", "-o", tag + ".o"]
+        argv = assembler_argv(self.as_path, self.gcc, tag)
         r = sh(argv, self.work, env=self.env)
         obj = os.path.join(self.work, tag + ".o")
         if r.returncode != 0 or not os.path.exists(obj):

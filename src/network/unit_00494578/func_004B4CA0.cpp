@@ -1,7 +1,6 @@
-#include "types.h"
-
-extern "C" void func_004B4A60(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-
-extern "C" void func_004B4CA0(s32 arg0, s32 arg1, s32 arg2) {
-    func_004B4A60(arg0, arg1, arg2, 1);
+/* Typed forwarding wrapper for the UTF-16 buffer used by func_004B4A60. */
+struct Obj;
+extern "C" void func_004B4A60(Obj *, unsigned short *, int, int) throw();
+extern "C" void func_004B4CA0(Obj *obj, unsigned short *dst, int size) throw() {
+    func_004B4A60(obj, dst, size, 1);
 }
