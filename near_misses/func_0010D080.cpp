@@ -4,8 +4,9 @@
  * LAN battle start: checks the LAN state (D_00645570), builds a RaceLanBattleInformation on the
  * stack, copies the 24-byte LAN race setup, fills the first part of the race rule at +0xB0 (the
  * 0x60-byte object func_003BFB10 initialises) and copies it to the second part, sets the entry
- * count (and, for fewer than two players, a value from the game object), adds one car per player, creates the race object (0x239C0 bytes), runs it, and deletes it and the object
- * func_003B7850 returned.
+ * count (and, for fewer than two players, a value from the game object), adds one car per player,
+ * creates the race object (0x239C0 bytes), runs it, and deletes it and the object func_003B7850
+ * returned.
  */
 #include "types.h"
 
