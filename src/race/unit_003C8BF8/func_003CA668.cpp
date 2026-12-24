@@ -7,7 +7,7 @@ struct Elem {
 };
 
 struct Obj {
-    Elem rows[1][4];
+    Elem rows[4][4];
 };
 
 extern "C" void func_003CA668(Obj *arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2) {
