@@ -16,14 +16,14 @@ struct Packet {
 };
 struct Id { unsigned int lo, hi; };
 struct Header { unsigned char type, sub; };
-struct Settings { char pad[0x6C]; unsigned short port; };
-struct Api { char pad[0x48]; int (*send)(int, Id, unsigned short, Packet *); };
+struct Settings { char pad[0x6C]; int port; };
+struct Api { char pad[0x48]; int (*send)(void *, Id, int, Packet *); };
 struct Api2 { char pad[0x44]; int (*send)(int, unsigned short, unsigned short, Packet *); };
 struct Obj { char pad[0x104]; unsigned int id; char pad108[0x164 - 0x108]; int handle; };
 extern Settings *D_0064B47C;
 extern Api *D_0064B4BC;
 extern Api2 *D_0064B4B8;
-extern int D_0064B4F4;
+extern void *D_0064B4F4;
 extern "C" int func_00536590(int, unsigned short *);
 extern "C" Id func_00535D78(Obj *);
 
@@ -52,7 +52,7 @@ extern "C" int func_00532080(signed char c, Obj *obj, unsigned int id, unsigned 
     packet.add(data, len);
     packet.add(&hdr, 2);
     if (id == 0xFFFF) {
-        if (D_0064B4BC->send(D_0064B4F4, func_00535D78(obj), D_0064B47C->port, &packet) != 0)
+        if (D_0064B4BC->send(D_0064B4F4, func_00535D78(obj), (unsigned short)D_0064B47C->port, &packet) != 0)
             return 0x25;
     } else if (id != obj->id) {
         if (D_0064B4B8->send(obj->handle, id, x, &packet) != 0)
