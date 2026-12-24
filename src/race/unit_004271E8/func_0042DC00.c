@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004860E8(f32, s32, s32);               /* extern */
+f32 func_004860E8(f32, f32 *, s32);               /* extern */
 s32 func_004861A8(s32, f32);                    /* extern */
 s32 func_00486388(s32, s32, s32);                   /* extern */
 
@@ -23,5 +23,5 @@ void func_0042DC00(void *arg0, f32 fparg0) {
         return;
     }
     ((struct func_0042DC00_arg0 *)arg0)->unk4 = temp_s1;
-    func_004860E8(fparg0, temp_s1, ((struct func_0042DC00_arg0 *)arg0)->unk0);
+    func_004860E8(fparg0, (f32 *)temp_s1, ((struct func_0042DC00_arg0 *)arg0)->unk0);
 }
