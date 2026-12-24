@@ -257,7 +257,6 @@ rotating $s3-$s7.
 | [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 5 (3 with the ENT address-cast mixed access, upstream #182) | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
-| [00530630](func_00530630.c) | 32 (2 non-sequential as written) | 308 | ee-gcc2.96-as2004 |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
 | [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
