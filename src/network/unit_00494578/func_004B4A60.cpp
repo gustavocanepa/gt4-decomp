@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Obj { char pad[0x858]; int active; };
 struct Entry { signed char type; char pad[3]; short start, end; };
-extern "C" void func_004B49B8(Obj *, Entry *, short *, int) throw();
-extern "C" void func_004B4A60(Obj *o, short *data, int remaining, int type) {
+extern "C" void func_004B49B8(Obj *, Entry *, unsigned short *, int) throw();
+extern "C" void func_004B4A60(Obj *o, unsigned short *data, int remaining, int type) throw() {
     int i = 0;
     char *group = (char *)o + (1 - o->active) * 0x41c;
     int count = *(int *)(group + 0x234);
