@@ -229,7 +229,6 @@ rotating $s3-$s7.
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00578598](func_00578598.cpp) | 10 (asm-only, out of scope) | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 10 (3 as written) | 28 | ee-gcc2.96-no-strict-aliasing |
-| [00533790](func_00533790.c) | 7 | 341 | default |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [001CD5F8](func_001CD5F8.cpp) | 14 | 146 | ee-gcc2.96-no-strict-aliasing |
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
