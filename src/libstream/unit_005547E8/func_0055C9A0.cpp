@@ -23,7 +23,9 @@ struct Filter {
     int need;           /* 0x30 */
 };
 struct Table { char pad[0xA8]; Slot slots[0x30]; };
-extern "C" void func_0055C9A0(Table *t, Filter *f, void (*cb)(Slot *, int), int arg, void (*post)(int)) {
+extern "C" void func_0055C9A0(void *table, void *filter, void (*cb)(void *, int), int arg, void (*post)(int)) {
+    Table *t = (Table *)table;
+    Filter *f = (Filter *)filter;
     u64 mask = f->mask;
     if (mask != 0) {
         int need = f->need;

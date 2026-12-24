@@ -13,7 +13,7 @@ extern InterruptSection D_00655340;
 
 extern "C" void func_00576100(InterruptSection *section);
 extern "C" void func_00576140(InterruptSection *section);
-extern "C" Voice *func_0055D148(VoiceFilter *filter, int filtered);
+extern "C" void *func_0055D148(void *filter, int filtered);
 extern "C" void func_0055D688(Voice *voice, int flag);
 extern "C" void func_0055CF28(Voice *voice, int payload);
 extern "C" void func_0055C9A0(VoiceSystem *system, VoiceFilter *filter,
@@ -39,7 +39,7 @@ extern "C" void func_0055AA28(NoteOffOwner *self, unsigned long long selectionMa
     func_00576100(&D_00655340);
 
     if (selectOne) {
-        Voice *voice = func_0055D148(&filter, 0);
+        Voice *voice = (Voice *)func_0055D148(&filter, 0);
         if (voice)
             func_0055D688(voice, 0);
     } else {

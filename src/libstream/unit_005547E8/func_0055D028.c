@@ -12,7 +12,8 @@ struct func_0055D028_temp_s0 {
     s32 unk48;
 };
 
-void func_0055D028(void **arg0) {
+void func_0055D028(int payload) {
+    void **arg0 = (void **)payload;
     struct func_0055D028_temp_s0 *temp_s0;
     void *temp_v0;
 

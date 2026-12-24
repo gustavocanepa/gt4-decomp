@@ -25,7 +25,8 @@ extern InterruptSection D_00655340;
 extern "C" void func_00576100(InterruptSection *section);
 extern "C" void func_00576140(InterruptSection *section);
 extern "C" s32 func_0055C520(VoiceSystemListView *system);
-extern "C" VoiceListEntry *func_0055C758(VoiceSystemListView *system, u64 mask) {
+extern "C" VoiceListEntry *func_0055C758(void *obj, u64 mask) {
+    VoiceSystemListView *system = (VoiceSystemListView *)obj;
     func_00576100(&D_00655340);
     VoiceListEntry *previous = 0;
     VoiceListEntry *entry = system->voiceListHead;

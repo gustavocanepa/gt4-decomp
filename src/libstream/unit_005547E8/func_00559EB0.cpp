@@ -76,11 +76,11 @@ struct Slot {
 extern "C" {
 extern unsigned long long D_006C8BD0;
 Voice *func_0055D0B0(VoiceFilter *filter, int key);
-int func_005599D0(Table *, Hdr *);
-int func_00559A88(Table *, int);
+int func_005599D0(void *, void *);
+void *func_00559A88(void *, int);
 void func_0055D630(Voice *, int);
 void func_0055D5F0(Voice *, int);
-void func_0055D680(Voice *, int);
+void func_0055D680(void *, void *);
 void func_0055D6D0(Voice *);
 }
 
@@ -129,7 +129,7 @@ extern "C" void func_00559EB0(Slot *s) {
     else
         a = s->t1->b5;
     if (a != 0x7F) {
-        int p = func_00559A88(s->table, a);
+        void *p = func_00559A88(s->table, a);
         if (p != 0)
             func_0055D680(s->voice, p);
     }
