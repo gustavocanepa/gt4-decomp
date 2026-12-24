@@ -1,21 +1,28 @@
-/* compiler: ee-gcc2.96-nosched1 */
-/* NOT MATCHING: 4 of 29 instructions differ. Not part of the build. */
-extern "C" const char *func_0048EDA0(int locale);
-extern "C" int func_0057DA20(char *buf, const char *fmt, ...);
-extern "C" void func_004AE230(void *str, const char *s, int n);
-extern "C" int PDISTD__LOCALE;
-extern "C" char D_006A3CD0[];
-extern "C" char D_006A3CE0[];
+/* Reads a file from the menu directory: builds the path "menu/<dir>/<file>", where <dir> is
+ * "common" when `common` is set and otherwise the directory of the current language, and returns
+ * the file data loaded from it. */
+struct FileData {
+    int err;
+    int pad4[3];
+    void *data;
+    int pad14[3];
+};
 
-extern "C" void *func_003EC2B8(void *ret, int value, int plain)
+extern "C" const char *func_0048EDA0(unsigned int locale);
+extern "C" int func_0057DA20(char *buf, const char *fmt, ...);
+extern "C" FileData func_004AE230(const char *path, int mode);
+extern unsigned int PDISTD__LOCALE;
+extern char D_006A3CD0[]; /* "menu/%s/%s" */
+extern char D_006A3CE0[]; /* "common" */
+
+extern "C" FileData func_003EC2B8(const char *file, bool common)
 {
-    char buf[0x40];
-    const char *name;
-    if (plain)
-        name = D_006A3CE0;
+    char path[0x40];
+    const char *dir;
+    if (common)
+        dir = D_006A3CE0;
     else
-        name = func_0048EDA0(PDISTD__LOCALE);
-    func_0057DA20(buf, D_006A3CD0, name, value);
-    func_004AE230(ret, buf, 1);
-    return ret;
+        dir = func_0048EDA0(PDISTD__LOCALE);
+    func_0057DA20(path, D_006A3CD0, dir, file);
+    return func_004AE230(path, 1);
 }
