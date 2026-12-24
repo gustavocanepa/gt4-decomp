@@ -2,9 +2,9 @@ struct B { char p[0x1C]; char *tab; };
 struct A { char p[4]; B *f4; };
 struct E { char p[4]; short a; short b; short c; };
 extern "C" int func_0042A220(A *self, int idx);
-extern "C" int func_00429060(A *self, int a1, int a2, int a3, float f0, int a4, int a5, int a6, float f1);
+extern "C" int func_00429060(A *self, int a1, int a2, int a3, float f0, const char *a4, void *a5, float *a6, float f1);
 
-extern "C" int func_00428F88(A *self, int arg1, int arg2, int arg3, int arg4, float f0, float f1) {
+extern "C" int func_00428F88(A *self, int arg1, float f0, const char *arg2, void *arg3, float *arg4, float f1) {
     int r = func_0042A220(self, arg1);
     if (r != 0) {
         r = 0;
