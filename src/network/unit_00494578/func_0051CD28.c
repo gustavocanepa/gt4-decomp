@@ -20,7 +20,7 @@ struct Config {
     unsigned int f28;
     void *data;
     unsigned int size;
-    int f34;
+    void *f34; // opaque callback context, copied to entry->f84
     int f38;
     int f3C;
     int f40;
@@ -61,7 +61,7 @@ struct Entry {
     char f64[0x14];
     struct Slot *slots[2];
     struct Slot *f80;
-    int f84;
+    void *f84;
     int f88;
     int f8C;
     int f90;
@@ -144,7 +144,7 @@ int func_0051CD28(int *out, struct Config *cfg)
         int v3C = cfg->f3C;
         int v44 = cfg->f44;
         int v48 = cfg->f48;
-        int v34 = cfg->f34;
+        void *v34 = cfg->f34;
         entry->f88 = v38;
         entry->f8C = v40;
         entry->f90 = v3C;
