@@ -1,7 +1,7 @@
 extern "C" int func_003F8818(void*,int);
 extern "C" void func_003F88E8(void*),func_00343D78(void*,int),func_0035DF80(void*,int,int,int);
 struct Pair{int low,high;void set(int a,int b){low=a;high=b;}};
-extern "C" void func_003F8980(unsigned char* self,unsigned char* object,int kind){
+extern "C" void func_003F8980(unsigned char* self,unsigned char* object,int kind) throw(){
  unsigned char* view=object+0x104;
  unsigned char* owner=*(unsigned char**)self;
  if(*(signed char*)(view+0x466)==2)return;
