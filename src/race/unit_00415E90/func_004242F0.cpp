@@ -1,30 +1,28 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Inverts a 3x3 matrix: returns 0 when the determinant is zero, otherwise writes the adjugate to 'out' and scales it by
- * 1/det with func_0048D908 and returns 1. Elements are reached through row proxies in the style of func_00424648
- * (Row for the output, ConstRow for the input); the extra inline layers (row(), at(), the Row constructor) move cse's
- * hash-table flush to the same point as in the original, which decides the registers holding the 4/8 offsets. */
-struct Row {
+/* Inverts the 3x3 matrix 'in'. Returns 0 when its determinant is zero; otherwise writes the adjugate to 'out', scales
+ * it by 1/determinant with func_0048D908 and returns 1. m[row][col] reads element v[row + col*N]. */
+template<int N> struct Row {
  float *p;
- Row(float *q, int n):p(q+n){}
+ Row(float *q):p(q){}
  Row(const Row &r):p(r.p){}
- ~Row(){}
- float &at(int n){return p[n*3];}
- float &operator[](int n){return at(n);}
+ float &operator[](int n) {return p[n*N];}
 };
-struct ConstRow {
+template<int N> struct ConstRow {
  const float *p;
- ConstRow(const float *q, int n):p(q+n){}
+ ConstRow(const float *q):p(q){}
  ConstRow(const ConstRow &r):p(r.p){}
- float at(int n) const {return p[n*3];}
- float operator[](int n) const {return at(n);}
+ float operator[](int n) const {return p[n*N];}
 };
-struct Mat {
- float v[9];
- Row row(int n){return Row(v,n);}
- Row operator[](int n){return row(n);}
- ConstRow row(int n) const {return ConstRow(v,n);}
- ConstRow operator[](int n) const {return row(n);}
+template<int N> struct Matrix {
+ float v[N*N];
+ float *data() {return v;}
+ float *row(int n) {return data()+n;}
+ Row<N> operator[](int n) {return Row<N>(row(n));}
+ const float *data() const {return v;}
+ const float *row(int n) const {return data()+n;}
+ ConstRow<N> operator[](int n) const {return ConstRow<N>(row(n));}
 };
+typedef Matrix<3> Mat;
 extern "C" void func_0048D908(Mat *a, float s);
 static inline int iszero(float f) { int r=1; if (f!=0.0f) r=0; return r; }
 extern "C" int func_004242F0(const Mat *in, Mat *out) {

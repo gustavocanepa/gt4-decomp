@@ -7,6 +7,7 @@ PDISTD__global_font_manager_ = 0x00654D8C; // type:data
 _M_erase__t8_Rb_tree5Z4Str2Zt4pair2ZC4Str2Z12Val_00476768Zt10_Select1st1Zt4pair2ZC4Str2Z12Val_00476768Zt4less1Z4Str2Zt9GameAlloc1Zt4pair2ZC4Str2Z12Val_00476768Pt13_Rb_tree_node1Zt4pair2ZC4Str2Z12Val_00476768 = 0x00606258; // type:func
 _M_erase__t8_Rb_tree5ZiZt4pair2ZCiZP4ItemZt10_Select1st1Zt4pair2ZCiZP4ItemZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZP4ItemPt13_Rb_tree_node1Zt4pair2ZCiZP4Item = 0x0060C130; // type:func
 _M_erase__t8_Rb_tree5ZiZt4pair2ZCiZPvZt10_Select1st1Zt4pair2ZCiZPvZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZPvPt13_Rb_tree_node1Zt4pair2ZCiZPv = 0x0060C130; // type:func
+_11RaceDisplay$sGpbRefCount = 0x00621510; // type:data constructor 0039A908 and destructor 0039AB68 access the same refcount
 _M_insert_aux__t6vector2Z4ElemZt9GameAlloc1Z4ElemP4ElemRC4Elem = 0x005DB7E0; // type:func
 _M_insert_aux__t6vector2ZP7PageObjZt9GameAlloc1ZP7PageObjPP7PageObjRCP7PageObj = 0x005DAE00; // type:func
 _S_oom_malloc__t23__malloc_alloc_template1i0Ui = 0x00605F40; // type:func
