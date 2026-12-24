@@ -1,12 +1,30 @@
-/* compiler: ee-gcc2.96-nsa-nogcse */
-/* NOT MATCHING: 13 of 458 instructions differ. Not part of the build. */
-/* Residue: register allocation and scheduling differences only; see knowledge/attempts.jsonl for 003814a0. */
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+/* NOT MATCHING: 14 of 458 instructions differ (reported by contributor). Not part of the build. */
+/* Per-frame update of a chase camera following a car (Holder +0x10 -> car, its body at +0x18).
+ * Advances the blend timer at +0x184 and the two shake filters (+0x20C/+0x21C), turns the
+ * elapsed fraction into an eased blend u (slow mode below speed 0.3 uses the curve at +0x1D8,
+ * mode 2 uses the fixed value at +0x19C), lerps the look point (+0x1BC -> +0x1C8) and the eye
+ * point (+0x1A0 -> +0x1AC) by u and the zoom (+0x208 -> +0x204). The orbit angle is wrapped
+ * through func_00381428 per quadrant. probe() rotates the look point about the car, tests the
+ * segment from the car for walls (bump +0x22C = 1.4 on a hit) and lifts the eye to the floor
+ * height + 0.2 (or keeps the stored height +0x1B8 when there is no floor), then rotates the look
+ * point and records the wall flag in byte 4 of the status word at +0x188. Finally the distance,
+ * yaw and pitch (clamped to +-40) between eye and look are pushed to the view (func_004A7xxx),
+ * shake is applied in modes 1-2, and the camera fields +0x28..+0x54 and +0xEC are written.
+ * Always returns 1. */
 #include "types.h"
 
 static inline float sqrt_s(float x) { float r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
 
-struct V3 { f32 x, y, z; };
-static inline void setv(V3 *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
+struct V3 {
+    f32 x, y, z;
+    f32 &X() { return x; }
+    f32 &Y() { return y; }
+    f32 &Z() { return z; }
+    f32 &operator[](s32 i) { return (&x)[i]; }
+};
+static inline void scale(V3 *p, f32 t) { p->X() *= t; p->Y() *= t; p->Z() *= t; }
+static inline void setv(V3 &v, f32 x, f32 y, f32 z) { v.X() = x; v.Y() = y; v.Z() = z; }
 
 struct Rot {
     s32 type;
@@ -15,37 +33,85 @@ struct Rot {
     char pad[0xC];
 };
 
-#define F(o) (*(f32 *)((char *)self + (o)))
-#define I(o) (*(s32 *)((char *)self + (o)))
-#define U64(o) (*(u64 *)((char *)self + (o)))
-#define P(o) ((void *)((char *)self + (o)))
+struct Filter { f32 v[4]; };
 
-struct Holder { char pad[0x10]; char *car; };
+struct Cam {
+    char pad0[0x8];
+    f32 dist;               /* 0x08 */
+    f32 fov;                /* 0x0C */
+    char pad10[0x18];
+    V3 target;              /* 0x28 */
+    char pad34[0x4];
+    f32 roll;               /* 0x38 */
+    f32 rollSpeed;          /* 0x3C */
+    V3 offset;              /* 0x40 */
+    f32 yaw;                /* 0x4C */
+    f32 pitch;              /* 0x50 */
+    f32 zoom;               /* 0x54 */
+    char pad58[0x94];
+    s32 flags;              /* 0xEC */
+    char padF0[0x10];
+    char view[0x80];        /* 0x100 */
+    s32 seed;               /* 0x180 */
+    s32 timer;              /* 0x184 */
+    union {
+        f32 duration;       /* 0x188 */
+        u64 status;         /* 0x188: byte 4 wall hit, byte 5 floor flag */
+    };
+    s32 group;              /* 0x190 */
+    s32 floorInfo;          /* 0x194 */
+    s32 mode;               /* 0x198 */
+    f32 fixedT;             /* 0x19C */
+    V3 eyeFrom;             /* 0x1A0 */
+    V3 eyeTo;               /* 0x1AC */
+    f32 eyeY;               /* 0x1B8 */
+    V3 lookFrom;            /* 0x1BC */
+    V3 lookTo;              /* 0x1C8 */
+    f32 easeLen;            /* 0x1D4 */
+    char curve[0x10];       /* 0x1D8 */
+    f32 speed;              /* 0x1E8 */
+    f32 angle;              /* 0x1EC */
+    f32 angleRange;         /* 0x1F0 */
+    f32 angleScale;         /* 0x1F4 */
+    char pad1F8[0x4];
+    f32 heading;            /* 0x1FC */
+    f32 baseFov;            /* 0x200 */
+    f32 zoomTo;             /* 0x204 */
+    f32 zoomFrom;           /* 0x208 */
+    Filter shakeX;          /* 0x20C */
+    Filter shakeY;          /* 0x21C */
+    f32 bump;               /* 0x22C */
+    f32 bump2;              /* 0x230 */
+};
+
+struct Body { char pad[0x5AC]; s32 surface; };
+struct Car { char pad[0x18]; Body *body; };
+struct Holder { char pad[0x10]; Car *car; };
 
 extern "C" void func_0036F710(void *, f32, f32, f32, f32);
 extern "C" s32 func_0036EC60(s32);
-extern "C" void func_00384928(void *, s32, f32, f32);
+extern "C" void func_00384928(Filter *, s32, f32, f32);
 extern "C" f32 func_0036F7D8(void *, f32);
 extern "C" f32 func_0036F778(void *, f32);
-extern "C" void func_005F5040(void *, void *);
-extern "C" V3 *func_005F5268(void *, void *);
-extern "C" V3 *func_005F5230(void *, void *);
-extern "C" f32 func_005F5010(void *);
+extern "C" void func_005F5040(const V3 *, V3 *);
+extern "C" V3 *func_005F5268(V3 *, const V3 *);
+extern "C" V3 *func_005F5230(V3 *, const V3 *);
+extern "C" f32 func_005F5010(const V3 *);
 extern "C" f32 func_0036EAD8(f32);
 extern "C" f32 func_00381428(f32);
-extern "C" void func_003FCE70(void *);
-extern "C" void func_003FCEA8(void *, V3 *, void *, f32);
-extern "C" f32 func_00344798(void *, f32);
-extern "C" f32 func_003447F8(void *, f32);
-extern "C" f32 func_00344828(void *, f32);
-extern "C" s32 func_003FE7B0(f32, s32, V3 *, V3 *, V3 *, s32 *);
+extern "C" void func_003FCE70(Rot *);
+extern "C" void func_003FCEA8(Rot *, V3 *, Body *, f32);
+extern "C" f32 func_00344798(Body *, f32);
+extern "C" f32 func_003447F8(Body *, f32);
+extern "C" f32 func_00344828(Body *, f32);
+extern "C" s32 func_003FE7B0(s32, V3 *, V3 *, V3 *, s32 *, f32);
 extern "C" f32 func_003FE358(s32, V3 *, s32 *);
-extern "C" f32 func_0036EA98(V3 *);
-extern "C" f32 func_0036EA50(V3 *);
+extern "C" f32 func_0036EA98(const V3 *);
+extern "C" f32 func_0036EA50(const V3 *);
 extern "C" void func_004A0690(void);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A7454(void);
-extern "C" f32 func_00384A20(void *);
+extern "C" f32 func_00384A20(Filter *);
 extern "C" void func_004A7988(f32);
 extern "C" void func_004A79B0(f32);
 extern "C" void func_004A79D8(f32);
@@ -54,162 +120,145 @@ extern "C" void func_004A7550(void *);
 extern "C" void func_004A5400(void);
 extern "C" s32 func_004A06F0(void);
 
-static inline void cpv(void *from, V3 *dst) { func_005F5040(from, dst); }
-static inline void subv(V3 *dst, void *v) { func_005F5268(dst, v); }
-static inline void addv(V3 *dst, void *v) { func_005F5230(dst, v); }
-static inline void sclv(V3 *v, f32 t) { v->y *= t; v->x *= t; v->z *= t; }
-static inline void scl(f32 &x, f32 &y, f32 &z, f32 t) { x *= t; y *= t; z *= t; }
+static inline void lerp(V3 &out, const V3 &from, const V3 &to, f32 t) { func_005F5040(&from, &out); func_005F5268(&out, &to); scale(&out, t); func_005F5230(&out, &to); }
 
-extern "C" s32 func_003814A0(char *self, void *a1, void *a2, Holder *h) {
-    char *hc = h->car;
-    if (hc == 0) return 1;
-    {
-        V3 a;
-        V3 b;
-        V3 *pb = &b;
-        char *car = *(char **)(hc + 0x18);
-        f32 one = 1.0f;
-        f32 zero = 0.0f;
-        s32 slow = 1;
-        if (!(F(0x1E8) < 0.3f)) slow = 0;
-        char ease[0x20];
-        V3 hit;
-        V3 tmp;
-        V3 out;
-        Rot rot;
-        s32 info;
-        f32 k = 0.1f;
-        F(0x22C) = zero;
-        F(0x230) = zero;
-        void *p20C = P(0x20C);
-        func_0036F710(ease, k, F(0x1D4), one, 0.01f);
-        I(0x184) = func_0036EC60(I(0x184));
-        f32 fov = F(0x200);
-        s32 seed = I(0x180);
-        func_00384928(p20C, seed, one, k);
-        void *p21C = P(0x21C);
-        func_00384928(p21C, seed, one, k);
-        f32 t = (f32)I(0x184) / F(0x188);
-        if (t <= zero) t = zero;
-        if (one <= t) t = one;
-        t = one - t;
-        if (slow) t = func_0036F7D8(P(0x1D8), t);
-        if (I(0x198) == 2) t = F(0x19C);
-        f32 u = one - func_0036F778(ease, one - t);
-        if (slow) t = u;
-        one = F(0x208) + (F(0x204) - F(0x208)) * u;
-        cpv(P(0x1BC), pb);
-        subv(pb, P(0x1C8));
-        sclv(pb, u);
-        addv(pb, P(0x1C8));
-        cpv(P(0x1A0), &a);
-        subv(&a, P(0x1AC));
-        scl(a.x, a.y, a.z, u);
-        addv(&a, P(0x1AC));
-        f32 ang = F(0x1EC) + t * F(0x1F0) * F(0x1F4);
-        ang = func_0036EAD8(ang + F(0x1FC));
-        switch ((s32)ang / 90) {
-        case 0:
-            ang = func_00381428(ang);
-            break;
-        case 4:
-            ang = func_00381428(ang - 360.0f);
-            break;
-        case 1:
-            ang = 180.0f - func_00381428(180.0f - ang);
-            break;
-        case 2:
-            ang = func_00381428(ang - 180.0f) + 180.0f;
-            break;
-        case 3:
-            ang = 360.0f - func_00381428(360.0f - ang);
-            break;
-        }
-        f32 z2 = 0.0f;
-        ang = func_0036EAD8(ang - F(0x1FC));
-        Rot *pr = &rot;
-        V3 *ph = &hit;
-        V3 *pv = &rot.v;
-        V3 *po = &out;
-        func_003FCE70(pr);
-        rot.ang = ang;
-        rot.type = 2;
-        V3 *pt = &tmp;
-        f32 *py = &a.y;
-        setv(pv, z2, *py, a.z);
-        func_005F5040(pb, pt);
-        func_003FCEA8(pr, pt, car, z2);
-        setv(ph, func_00344798(car, z2), func_003447F8(car, z2), func_00344828(car, z2));
-        s32 *pi = &info;
-        s32 grp = I(0x190);
-        info = *(s32 *)(car + 0x5AC);
-        s32 hitw = func_003FE7B0(0.15f, grp, ph, pt, po, pi);
-        if (hitw != 0) F(0x22C) = 1.4f;
-        info = -1;
-        f32 gy = func_003FE358(I(0x190), po, pi) + 0.2f;
-        func_005F5040(po, &a);
-        if (info >= 0) {
-            if (*py < gy) *py = gy;
-        } else {
-            *py = F(0x1B8);
-        }
-        func_003FCE70(pr);
-        rot.type = 2;
-        func_005F5040(pb, pt);
-        func_003FCEA8(pr, pt, car, 0.0f);
-        func_005F5040(pt, pb);
-        u64 hv = (u64)(hitw & 0xFF) << 32;
-        u64 m = U64(0x188) & 0xFFFFFF00FFFFFFFFULL;
-        F(0x1B8) = a.y;
-        I(0x194) = info;
-        U64(0x188) = m | hv;
-        func_005F5040(pb, ph);
-        func_005F5268(ph, &a);
-        f32 len = sqrt_s(func_005F5010(ph));
-        f32 yaw = func_0036EA98(ph);
-        f32 pitch = func_0036EA50(ph);
-        if (pitch <= -40.0f) pitch = -40.0f;
-        if (40.0f <= pitch) pitch = 40.0f;
-        U64(0x188) = U64(0x188) & 0xFFFF00FFFFFFFFFFULL;
-        F(0x8) = len;
-        F(0xC) = fov;
-        func_004A0690();
-        func_004A53F8();
-        func_004A7454();
-        s32 mode = I(0x198);
-        if (mode < 3) if (mode > 0) {
-            f32 d = 20.0f;
-            func_004A7988(func_00384A20(p20C) * fov / d);
-            func_004A79B0(func_00384A20(p21C) * fov / d);
-        }
-        f32 z3 = 0.0f;
-        func_004A79D8(one);
-        func_004A7988(pitch);
-        func_004A79B0(yaw);
-        float &ay3 = a.y;
-        float &az3 = a.z;
-        func_004A7844(-a.x, -ay3, -az3);
-        func_004A7550(P(0x100));
-        func_004A5400();
-        func_004A06F0();
-        F(0x50) = pitch;
-        f32 &ux = F(0x40);
-        f32 &uy = F(0x44);
-        f32 &uz = F(0x48);
-        F(0x54) = one;
-        ux = z3;
-        uy = -ay3;
-        uz = -az3;
-        F(0x4C) = yaw;
-        ux = -b.x;
-        uy = -b.y;
-        uz = -b.z;
-        F(0x38) = z3;
-        F(0x3C) = z3;
-        F(0x28) = -func_00344798(car, z3);
-        F(0x2C) = -func_003447F8(car, z3);
-        F(0x30) = -func_00344828(car, z3);
-        I(0xEC) = 0x4000;
+static inline void probe(Cam *self, Body *car, f32 ang, V3 &eye, V3 &look, V3 &hit, V3 &out, V3 &tmp)
+{
+    Rot rot;
+    V3 &axis = rot.v;
+    s32 info;
+    func_003FCE70(&rot);
+    rot.ang = ang;
+    rot.type = 2;
+    setv(axis, 0.0f, eye[1], eye[2]);
+    func_005F5040(&look, &tmp);
+    func_003FCEA8(&rot, &tmp, car, 0.0f);
+    setv(hit, func_00344798(car, 0.0f), func_003447F8(car, 0.0f), func_00344828(car, 0.0f));
+    info = car->surface;
+    s32 wall = func_003FE7B0(self->group, &hit, &tmp, &out, &info, 0.15f);
+    if (wall != 0) self->bump = 1.4f;
+    info = -1;
+    f32 floor = func_003FE358(self->group, &out, &info) + 0.2f;
+    func_005F5040(&out, &eye);
+    if (info >= 0) {
+        if (eye[1] < floor) eye[1] = floor;
+    } else {
+        eye[1] = self->eyeY;
     }
+
+    func_003FCE70(&rot);
+    rot.type = 2;
+    func_005F5040(&look, &tmp);
+    func_003FCEA8(&rot, &tmp, car, 0.0f);
+    func_005F5040(&tmp, &look);
+    u64 wallBits = (u64)(wall & 0xFF) << 32;
+    u64 rest = self->status & ~(0xFFULL << 32);
+    self->eyeY = eye[1];
+    self->floorInfo = info;
+    self->status = rest | wallBits;
+}
+
+extern "C" s32 func_003814A0(Cam *self, void *a1, void *a2, Holder *h) {
+    Car *hc = h->car;
+    if (hc == 0) return 1;
+    Body *car = hc->body;
+    f32 gain = 1.0f;
+    f32 zero = 0.0f;
+    bool slow = self->speed < 0.3f;
+    V3 eye;
+    V3 look;
+    char ease[0x20];
+    V3 hit;
+    V3 tmp;
+    V3 out;
+
+    self->bump = zero;
+    self->bump2 = zero;
+    func_0036F710(ease, 0.1f, self->easeLen, 1.0f, 0.01f);
+    self->timer = func_0036EC60(self->timer);
+    f32 fov = self->baseFov;
+    s32 seed = self->seed;
+    func_00384928(&self->shakeX, seed, gain, 0.1f);
+    func_00384928(&self->shakeY, seed, gain, 0.1f);
+
+    f32 t = (f32)self->timer / self->duration;
+    if (t <= zero) t = zero;
+    if (1.0f <= t) t = 1.0f;
+    t = 1.0f - t;
+    if (slow) t = func_0036F7D8(self->curve, t);
+    if (self->mode == 2) t = self->fixedT;
+    f32 u = 1.0f - func_0036F778(ease, 1.0f - t);
+    if (slow) t = u;
+    f32 zoom = self->zoomFrom + (self->zoomTo - self->zoomFrom) * u;
+
+    lerp(look, self->lookFrom, self->lookTo, u);
+    func_005F5040(&self->eyeFrom, &eye);
+    func_005F5268(&eye, &self->eyeTo);
+    eye[0] *= u; eye[1] *= u; eye[2] *= u;
+    func_005F5230(&eye, &self->eyeTo);
+
+    f32 ang = self->angle + t * self->angleRange * self->angleScale;
+    ang = func_0036EAD8(ang + self->heading);
+    switch ((s32)ang / 90) {
+    case 0:
+        ang = func_00381428(ang);
+        break;
+    case 4:
+        ang = func_00381428(ang - 360.0f);
+        break;
+    case 1:
+        ang = 180.0f - func_00381428(180.0f - ang);
+        break;
+    case 2:
+        ang = func_00381428(ang - 180.0f) + 180.0f;
+        break;
+    case 3:
+        ang = 360.0f - func_00381428(360.0f - ang);
+        break;
+    }
+    ang = func_0036EAD8(ang - self->heading);
+
+    probe(self, car, ang, eye, look, hit, out, tmp);
+
+    func_005F5040(&look, &hit);
+    func_005F5268(&hit, &eye);
+    f32 len = sqrt_s(func_005F5010(&hit));
+    f32 yaw = func_0036EA98(&hit);
+    f32 pitch = func_0036EA50(&hit);
+    if (pitch <= -40.0f) pitch = -40.0f;
+    if (40.0f <= pitch) pitch = 40.0f;
+    self->status &= ~(0xFFULL << 40);
+    self->dist = len;
+    self->fov = fov;
+
+    func_004A0690();
+    func_004A53F8();
+    func_004A7454();
+    switch (self->mode) {
+    case 1:
+    case 2:
+        func_004A7988(func_00384A20(&self->shakeX) * fov / 20.0f);
+        func_004A79B0(func_00384A20(&self->shakeY) * fov / 20.0f);
+        break;
+    }
+    func_004A79D8(zoom);
+    func_004A7988(pitch);
+    func_004A79B0(yaw);
+    func_004A7844(-eye[0], -eye[1], -eye[2]);
+    func_004A7550(self->view);
+    func_004A5400();
+    func_004A06F0();
+
+    self->pitch = pitch;
+    self->zoom = zoom;
+    setv(self->offset, 0.0f, -eye[1], -eye[2]);
+    self->yaw = yaw;
+    setv(self->offset, -look.X(), -look.Y(), -look.Z());
+    self->roll = 0.0f;
+    self->rollSpeed = 0.0f;
+    self->target.x = -func_00344798(car, 0.0f);
+    self->target.y = -func_003447F8(car, 0.0f);
+    self->target.z = -func_00344828(car, 0.0f);
+    self->flags = 0x4000;
     return 1;
 }

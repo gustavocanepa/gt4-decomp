@@ -1,12 +1,21 @@
 /* compiler: ee-gcc2.96-nsa-g */
-/* NOT MATCHING: 13 of 186 instructions differ. Not part of the build. */
+/* NOT MATCHING: 9 of 186 instructions differ (reported by contributor). Not part of the build. */
+/* Sends queued data for every record in the local player's range. For each active record it asks
+   func_00538530 how many bytes are waiting, clamps that to the record's chunk size and to 0xFF,
+   and, if the record's byte rate allows it for the time since the last send, builds the packet
+   with func_00518418 and sends it with func_00532588 (message 0xE). After a successful send it
+   stamps the time, consumes the bytes and refills the record's buffer. A record with nothing
+   waiting and its z4 flag set is closed and announced with func_00518540. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 struct G { char pad[0x104]; u32 id; };
 struct Range { char pad[0x10]; u32 base; u32 count; };
 struct T { char pad[0xa5f8]; int flags[256]; };
-struct Clock { char pad[0x5C]; int now; };
+struct Clock {
+    char pad[0x5C];
+    int now;
+};
 struct Sub { char b[8]; };
 struct Rec {
     u8 state, z1, z2, type, z4, z5;
@@ -41,13 +50,10 @@ extern "C" void func_00531738(char **);
 extern "C" void func_00538068(Sub *);
 extern "C" void func_00518540(u32, u32);
 
-static inline Clock *&clock() { return D_0064B47C; }
-
 extern "C" void func_005186A8(void) {
     u32 id = 0x100;
     u32 n;
     u32 i;
-    u32 size;
     Range *range;
     G *g = D_00854150;
     if (g == 0) return;
@@ -63,7 +69,7 @@ extern "C" void func_005186A8(void) {
         if (rec->state != 2) continue;
         u32 owner = rec->owner;
         if (D_0064B4B4->flags[rec->type] && g->id != id) {
-            owner = rec->z5 ? id : owner;
+            if (rec->z5) owner = id;
         }
         if (&rec->sub == 0) continue;
         Sub *sub = &rec->sub;
@@ -71,17 +77,18 @@ extern "C" void func_005186A8(void) {
         if (func_00538530(sub, &n) != 0) continue;
         if (n != 0) {
             u32 chunk = rec->chunk;
-            int stamp = rec->stamp;
-            if (!(chunk < n)) chunk = n;
+            int elapsed = D_0064B47C->now - rec->stamp;
+            if (chunk >= n) chunk = n;
             u32 length = 0xFF;
             if (chunk < 0x100) length = chunk;
             n = length;
-            size = length;
-            int elapsed = clock()->now - stamp;
+            /* Bytes about to be sent: the payload for the rate check, then the whole packet. */
+            u32 size = n;
             if (size * 1000 < rec->rate * elapsed * 1.02) {
-                if (func_00532588(g, owner, 0xE, func_00518418(D_00853E38, index, length), D_00853E38) == 0) {
-                    rec->stamp = clock()->now;
-                    size = func_005380D8(sub, n);
+                size = func_00518418(D_00853E38, index, size);
+                if (func_00532588(g, owner, 0xE, size, D_00853E38) == 0) {
+                    rec->stamp = D_0064B47C->now;
+                    func_005380D8(sub, n);
                     func_00538418(sub, 1);
                     func_005A4724(rec->start, rec->source, rec->size);
                 }
@@ -95,3 +102,4 @@ extern "C" void func_005186A8(void) {
         }
     }
 }
+
