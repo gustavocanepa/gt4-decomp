@@ -176,7 +176,7 @@ void func_003B1FA8(void *, CarGeometry *, f32 *, f32 *, f32 *);
 void func_003B21D8(void *, CarGeometry *, f32 *, f32 *, f32 *);
 void func_003B2370(CarGeometry *, f32 *, f32 *, f32 *, f32);
 void func_003B2440(f32 *, f32 *, f32 *, f32);
-f32 func_004860E8(void *, s32, f32);
+f32 func_004860E8(f32, void *, s32);
 void func_00488528(Vec *, f32, f32, f32);
 void func_0048D530(Vec *, Vec *, Vec *);
 void func_0057D8A0(f32 *, f32 *, f32);
@@ -569,7 +569,7 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
             lean.f.y = crew->f5C * 0x1.f3b644p-5f;
             pedal.f.z = crew->f58 * -0x1.de353ep-2f;
             lean.f.z = crew->f5C * -0x1.de353ep-2f;
-            f32 t = func_004860E8(D_006A2478, 10, func_003856D8(&params)) * 0x1.999998p-4f;
+            f32 t = func_004860E8(func_003856D8(&params), D_006A2478, 10) * 0x1.999998p-4f;
             Vec tilt(0.0f, t, 0.0f);
             posture.v340 = tilt;
         } else {

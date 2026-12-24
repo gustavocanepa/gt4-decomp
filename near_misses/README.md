@@ -16,7 +16,6 @@ This is a snapshot from 2026-12-05.
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
-| [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 4 | 29 | ee-gcc2.96-nosched1 |
@@ -50,8 +49,6 @@ This is a snapshot from 2026-12-05.
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 12 | 177 | ee-gcc2.96-no-strict-aliasing |
-| [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
-| [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |

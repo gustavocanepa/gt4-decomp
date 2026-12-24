@@ -8,7 +8,7 @@
 struct Node { int n; int pad; float data[1]; };
 struct Obj { char pad0[8]; float f8; Node *tab[1]; };
 extern "C" int func_0042D9F0(void *, float);
-extern "C" float func_004860E8(float *, int, float);
+extern "C" float func_004860E8(float, float *, int);
 extern "C" void func_00486218(void *, int, float, float *, float *);
 
 static inline float fmax_s(float a, float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
@@ -32,5 +32,5 @@ extern "C" void func_0042DAE0(Obj *self, Obj *other, float timeA, float timeB, f
     v.a[4] = 1.0f;
     v.blend = fmin_s(fmax_s(v.blend, 0.0f), v.a[4]);
     v.a[3] = v.a[5] - v.a[3];
-    self->f8 = func_004860E8(knotsPtr, 6, v.blend);
+    self->f8 = func_004860E8(v.blend, knotsPtr, 6);
 }

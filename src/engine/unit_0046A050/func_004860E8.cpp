@@ -7,7 +7,7 @@ inline int inline_fn()
     return ~3;
 }
 
-extern "C" f32 func_004860E8(f32 *keys, int arg1, f32 fparg0)
+extern "C" f32 func_004860E8(f32 fparg0, f32 *keys, int arg1)
 {
     f32 x = fparg0;
     int idx = func_00486090(0, arg1 & inline_fn(), keys, fparg0);
