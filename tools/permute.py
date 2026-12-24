@@ -70,7 +70,9 @@ if [ -n "$best" ]; then cp "$best/source.c" "{src_dir}/result.c"; echo "FOUND";
 elif grep -qi "syntax error" "$dir/permuter.log"; then
   # The permuter reads C: member functions, references and templates stop it before the first try.
   echo "NOT C: $(grep -i -m1 -A1 'syntax error' "$dir/permuter.log" | tr '\n' ' ' | cut -c1-160)"; else
-  (ls -d "$dir"/output-* 2>/dev/null || true) | sed 's/.*output-//' | sort -n | head -1 | sed 's/^/best score: /'
+  # Consume the whole sorted list to avoid SIGPIPE under pipefail.
+  near=$( (ls -d "$dir"/output-* 2>/dev/null || true) | sed 's/.*output-//' | sort -n | sed -n 1p)
+  if [ -n "$near" ]; then cp "$dir/output-$near/source.c" "{src_dir}/best.c"; echo "best score: $near"; fi
   echo "no better variant"; fi
 """
 
