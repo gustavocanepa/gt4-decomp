@@ -246,16 +246,21 @@ rotating $s3-$s7.
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [005B2808](func_005B2808.c) | 9 (2 mixed/non-sequential as written) | 40 | ee-gcc2.9-991111 |
-| [003CAAC8](func_003CAAC8.cpp) | 26 | 256 | default |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
-| [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
 | [003CA168](func_003CA168.cpp) | 14 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 28 clean (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 602 (strict sequential, D317) | 585 | ee-gcc2.96-no-strict-aliasing |
-| [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
+| [00590978](func_00590978.c) | 9 | 58 | ee-gcc2.9-991111 |
+| [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
+| [004B1C70](func_004B1C70.cpp) | 12 | 177 | ee-gcc2.96-no-strict-aliasing |
+| [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
+| [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
+| [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
+| [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
+| [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
@@ -273,3 +278,4 @@ rotating $s3-$s7.
 | [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
+| [001CB3A0](func_001CB3A0.cpp) | 135 | 163 | ee-gcc2.96-no-strict-aliasing |

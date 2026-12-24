@@ -1,49 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 30 of 402 instructions differ (same length as the original). Not part of the build. */
-/* D93: pending/havePending are recorded after the decoded marker passes the 0xFFD0 check (h1). That
- * gives the original length; 13 instructions differ once aligned (the earlier draft, with the two
- * stores before the check, was 171 of 402 by position, 4 aligned). Retail stores havePending in the
- * bnez delay slot, so the remaining differences are around the decoded-marker block. */
-/*
- * JPEG scan decode (inferred): splits the image into MCUs of maxH x maxV blocks, sets up the
- * block decoder (func_0046F6F8: Huffman/quantisation tables per component), then for each MCU
- * row and column decodes every component (func_0046FA10) and converts the MCU into the RGB image
- * (func_0046FFE8 for one component, func_00470068 for colour), padding the right and bottom edges
- * (func_0046D038). Restart markers (0xFFD0-0xFFD7) resynchronise the decoder; 0xFFD9 (end of image)
- * fills the remaining MCUs. Errors set status 2 (setup), 4 (bad data) or 7 (bad marker).
- *
- * What is already right:
- * - All decoder state lives in the struct at self+8 (the object func_0046FA10 and func_0046F6F8
- *   receive); only then does comps[i].dc split as (self+0x14) + (i*24 + 0xD80) as in the original.
- * - Spilled locals are declared in the original's stack-slot order; maxH/maxV are read inline in
- *   the divisions; one col variable serves the MCU loop and the last-row padding loop.
- * - 0xFFD0 is a local at each marker check (a literal folds to <= 0xFFCF).
- * - Each bad-marker exit is its own copy behind a label that the other check also reaches (two
- *   users block cse from reusing havePending's 1). The status store comes first, so reload
- *   loads 1 then 7 (v1, a0) in the rotation the original shows.
- *
- * What was left in the earlier draft (stores before the check; 4 instructions aligned):
- * - (Fixed) The column-end branch was bnel where retail has bne: func_0046CFA8 is declared
- *   throw(), as the unit's matched sources declare their callees. A call that can throw stops
- *   reorg's liveness scan (resource.c find_dead_or_set_registers), so v1 looked live at the
- *   fall-through and the delay slot was annulled.
- * - At the decoded 0xFFD9 test, the two copies merge completely in jump2. That leaves
- *   `bne -> bad block`, which reorg fills from the target (bnel + li). Retail kept
- *   `beq -> finish; b bad+4; li v1,1`. That means one insn of the decode copy was left after
- *   cross-jumping, so jump2 could not invert the jump-around. See the 0046d100 entries in
- *   knowledge/attempts.jsonl.
- * - What that leftover requires (found 2026-12-12): retail's decode block is the decoded-marker
- *   copy with `li v1,1` kept and the rest (`li a0,7` onwards) merged into the restart copy.
- *   find_cross_jump compares backwards from the jump and stops at the first unequal insn, so at
- *   jump2 time the insn in front of the restart copy's `li a0,7` was not `(set v1 1)` (or the
- *   decode copy had a label after its `li v1,1`). Retail's final restart copy still shows
- *   `li v1,1` there.
- * - Ruled out: writing the decode exit before the finish block (it then follows the beq, but
- *   cse1 skips into its one-use label and stores havePending's reloaded 1, so nothing merges);
- *   giving that label a second user (reload rotation then gives it a1/v1); a flag local set
- *   before a shared exit (loop.c folds it); inline copies at each check; the unit's
- *   `error(self, const int &code)` helper (byte-identical); -freorder-blocks (off at -O2).
- */
+/* JPEG scan decode (inferred). Splits the image into MCUs of maxH x maxV blocks and sets up the block
+ * decoder (func_0046F6F8: Huffman and quantisation tables of each component). For each MCU it decodes
+ * every component (func_0046FA10) and converts the result into the RGB image (func_0046FFE8 for one
+ * component, func_00470068 for colour), clearing the padding at the right and bottom edges
+ * (func_0046D038). Restart markers (0xFFD0-0xFFD7) resynchronise the decoder: MCUs are skipped until
+ * the expected one arrives. After an end-of-image marker (0xFFD9) the remaining MCUs are cleared.
+ * Returns 1, or 0 on an error with the status set to 2 (setup), 4 (bad data) or 7 (bad marker). */
 typedef int s32;
 
 struct Bitstream { char data[0x2C]; };
@@ -155,42 +117,39 @@ extern "C" s32 func_0046D100(JpegImage *self)
                     continue;
                 goto restart;
             decode_error:
-                if (result >= -2) {
-                    if (result >= 0) {
-                        if (result == 2 && !havePending) {
-                            marker = func_0046EA08(stream);
-                            if (!func_0046D770(self))
-                                return 0;
-                            s32 firstRestart = 0xFFD0;
-                            if (marker < firstRestart)
-                                goto bad_decoded_marker;
-                            pending = marker;
-                            havePending = 1;
-                            if (marker > 0xFFD7) {
-                                if (marker == 0xFFD9) {
-                                    finished = 1;
-                                    func_0046D038(func_0046CFA8(self->decoder.image, tile, x, y), tile->pitch,
-                                                  self->decoder.maxH * 8, self->decoder.maxV * 8);
-                                    continue;
-                                }
-                            bad_decoded_marker:
-                                self->status = 7;
-                                self->failed = 1;
-                                return 0;
-                            }
-                            inSync = 0;
-                        }
-                    } else {
+                switch (result) {
+                case 2:
+                    if (havePending)
+                        break;
+                    marker = func_0046EA08(stream);
+                    if (!func_0046D770(self))
+                        return 0;
+                    pending = marker;
+                    havePending = 1;
+                    switch (marker) {
+                    case 0xFFD0 ... 0xFFD7:
+                        inSync = 0;
+                        break;
+                    case 0xFFD9:
+                        finished = 1;
+                        func_0046D038(func_0046CFA8(self->decoder.image, tile, x, y), tile->pitch,
+                                      self->decoder.maxH * 8, self->decoder.maxV * 8);
+                        continue;
+                    default:
+                        self->status = 7;
                         self->failed = 1;
-                        self->status = 4;
                         return 0;
                     }
+                    break;
+                case -2 ... -1:
+                    self->status = 4;
+                    self->failed = 1;
+                    return 0;
                 }
             }
         restart:
             if (useRestart) {
-                s32 due;
-                due = 0;
+                s32 due = 0;
                 if (--restartLeft <= 0) {
                     expectedRestart = nextRestart;
                     nextRestart = (nextRestart + 1) & 7;
@@ -207,19 +166,18 @@ extern "C" s32 func_0046D100(JpegImage *self)
                     } else {
                         marker = pending;
                     }
-                    s32 firstRestart = 0xFFD0;
-                    if (marker < firstRestart)
-                        goto bad_marker;
-                    if (marker > 0xFFD7) {
+                    switch (marker) {
+                    case 0xFFD0 ... 0xFFD7:
+                        break;
+                    case 0xFFD9:
                         finished = 1;
-                        if (marker == 0xFFD9)
-                            continue;
-                    bad_marker:
+                        continue;
+                    default:
                         self->status = 7;
                         self->failed = 1;
                         return 0;
                     }
-                    if (expectedRestart == marker - firstRestart) {
+                    if (expectedRestart == marker - 0xFFD0) {
                         inSync = 1;
                         havePending = 0;
                         func_0046F6C8(&self->decoder);
