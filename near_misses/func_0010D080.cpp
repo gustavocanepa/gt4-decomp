@@ -2,23 +2,21 @@
 /* NOT MATCHING: 2 of 152 instructions differ. Not part of the build. */
 /*
  * LAN battle start: checks the LAN state (D_00645570), builds a RaceLanBattleInformation on the
- * stack, copies the 24-byte LAN race setup, fills the course trio at +0xB0 and its copy at +0xBC,
- * sets the entry count (and, for fewer than two players, a value from the game object), adds one
- * car per player, creates the race object (0x239C0 bytes), runs it, and deletes it and the object
+ * stack, copies the 24-byte LAN race setup, fills the first part of the race rule at +0xB0 (the
+ * 0x60-byte object func_003BFB10 initialises) and copies it to the second part, sets the entry
+ * count (and, for fewer than two players, a value from the game object), adds one car per player, creates the race object (0x239C0 bytes), runs it, and deletes it and the object
  * func_003B7850 returned.
  */
 #include "types.h"
 
 struct Trio { s32 a, b, c; };
+struct Rule { Trio part[2]; s32 f18; s32 f1C; char pad20[0x40]; };
 struct Setup { s32 a, b, c, d, e, f; };
 struct Lan { char pad0[0xF98]; Setup setup; char pad1[0x3F44 - 0xFB0]; s32 count; };
 struct Info {
     char pad0[0xB0];
-    Trio fB0;
-    Trio fBC;
-    s32 fC8;
-    s32 fCC;
-    char padD0[0x120 - 0xD0];
+    Rule rule;
+    char pad110[0x120 - 0x110];
     s32 f120;
     char pad124[0xAD0 - 0x124];
     Info() __asm__("RaceLanBattleInformation__structor_0");
@@ -68,15 +66,15 @@ extern "C" void func_0010D080(void)
         Info info;
         func_003BB440(&info, (char *)D_00622F4C + 0x44);
         RaceLanBattleInformation__virtual_03(&info, func_00447C78((char *)D_00622F4C + 4));
-        Trio &course = info.fB0;
         s32 count = lan->count;
         Setup setup = lan->setup;
-        course.a = setup.a;
-        course.c = setup.d;
-        course.b = setup.f;
-        info.fBC = course;
-        info.fC8 = setup.b;
-        info.fCC = setup.c;
+        Rule &rule = info.rule;
+        rule.part[0].a = setup.a;
+        rule.part[0].c = setup.d;
+        rule.part[0].b = setup.f;
+        rule.part[1] = rule.part[0];
+        rule.f18 = setup.b;
+        rule.f1C = setup.c;
         s32 on = setup.e != 0;
         RaceInformation__setEntryCars(&info, count);
         if (lan->count < 2) info.f120 = D_00622F4C->f3A344;

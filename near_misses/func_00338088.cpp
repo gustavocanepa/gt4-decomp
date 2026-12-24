@@ -26,20 +26,18 @@ struct AckQueue {
     u32 write; u32 read; s32 count; Event entries[16]; s32 pad; IntrSection cs;
     Event &front() { return entries[read]; }
     void pop(s32 n) { func_005F3290(this, n); }
+    s32 take() {
+        IntrLock lock(&cs);
+        Event event(front());
+        pop(1);
+        return event.id;
+    }
 };
-
 struct Net {
     char p0[0x1FC]; s32 closed;
     char p200[0x8800 - 0x200]; AckQueue acks;
+    bool pending() { return !closed && acks.count != 0; }
 };
-
-inline s32 popEvent(IntrSection *cs, AckQueue *q, s32 n) {
-    IntrLock lock(cs);
-    Event tmp(q->front());
-    q->pop(n);
-    return tmp.id;
-}
-
 struct Status { u16 pad; u16 flags; };
 struct Control { s32 *data; s32 buttons; char pad[16]; s32 x, z, y;
     s32 X() { return x; }
@@ -58,6 +56,10 @@ struct Self {
     char p4[0xE50C - 0xE484]; Item items[5];
     char p5[0xF184 - 0xE50C - 5 * 0x214]; char input[0x14]; char status[0xF2F4 - 0xF198]; Control control;
     char p6[0xF370 - 0xF2F4 - sizeof(Control)]; u32 flags;
+    void onStart() {
+        VEntry *entry = &vt[80];
+        entry->fn((char *)this + entry->delta);
+    }
 };
 
 extern "C" void func_005A48D8(void *, s32, s32);
@@ -82,16 +84,9 @@ static inline u32 packState() {
 
 extern "C" void func_00338088(Self *self, s32 arg) {
     if (!self->active) return;
-    for (;;) {
-        Net *net = self->net;
-        bool pending = false;
-        if (!net->closed) pending = net->acks.count != 0;
-        if (!pending) break;
-        Event e(popEvent(&net->acks.cs, &net->acks, 1));
-        if (e.id == 1) {
-            VEntry *e = &self->vt[80];
-            e->fn((char *)self + e->delta);
-        }
+    while (self->net->pending()) {
+        Event e(self->net->acks.take());
+        if (e.id == 1) self->onStart();
     }
     Packet packet;
     func_005A48D8(&packet, 0, sizeof(Packet));
