@@ -3,7 +3,8 @@ extern "C" void func_005AE598(void *start, void *end);
 extern "C" void func_005AE618(void *start, void *end);
 
 /* Writes back the data cache over [p, p + size), with the interrupt-safe variant when interrupts are off. */
-extern "C" void func_00576AD8(char *p, int size) {
+extern "C" void func_00576AD8(void *buf, int size) {
+    char *p = (char *)buf;
     unsigned int status;
     void (*sync)(void *, void *);
 
