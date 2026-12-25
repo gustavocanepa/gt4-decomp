@@ -2,9 +2,10 @@
 struct Obj { char pad[0x2E8]; float f2E8; char pad1[0x308 - 0x2EC]; float f308; s32 i30C; };
 struct E16 { char b[16]; };
 extern E16 D_00618770[];
-extern "C" void func_00123608(void);
+struct Sample;
+extern "C" float func_00123608(Sample *);
 extern "C" s32 func_00123680(void *, s32);
-extern "C" void func_00121DD0(void *, s32, void (*)(void), E16 *, float, float);
+extern "C" void func_00121DD0(void *, s32, float (*)(Sample *), E16 *, float, float);
 extern "C" void func_004A1638(s32);
 extern "C" s32 func_004A1D28(void);
 extern "C" void func_004A1E08(void);
