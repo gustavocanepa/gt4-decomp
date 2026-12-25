@@ -9,7 +9,8 @@ struct Obj {
     int *f14;
     int *f18;
 };
-extern "C" void func_00491E80(int);
+struct RelocAsset;
+extern "C" void func_00491E80(RelocAsset *);
 extern "C" void func_00491990(int, int, int);
 static inline void fix(int *p, int d) { if (*p) *p = *p + d; }
 extern "C" void func_00491798(Obj *o) {
@@ -25,7 +26,7 @@ extern "C" void func_00491798(Obj *o) {
             if (*(int *)(off + (int)o->f14) != 0) {
                 int *p = (int *)((int)o->f18 + off);
                 fix(p, d);
-                func_00491E80(*(int *)(off + (int)o->f18));
+                func_00491E80((RelocAsset *)*(int *)(off + (int)o->f18));
                 fix((int *)((int)o->f14 + off), d);
                 func_00491990(*(int *)(off + (int)o->f14), d, *(int *)(off + (int)o->f18));
             }

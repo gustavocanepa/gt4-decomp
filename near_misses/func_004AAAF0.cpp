@@ -1,7 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 161 instructions differ (reported by contributor). Not part of the build. */
-/* Releases a block of the scratchpad heap: takes it off its list, merges it with free address-order
-   neighbours and appends the result to the free list. Names are inferred. */
+/* NOT MATCHING: 8 of 161 instructions differ. Not part of the build. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -35,26 +33,18 @@ struct BlockHeap {
     u16 largest;
 };
 
-static inline void removeUsed(BlockHeap *h, int k) {
-    int prev = h->blocks[k].prev;
-    int next = h->blocks[k].next;
-    if (prev >= 0) h->blocks[prev].next = next;
-    else h->usedHead = next;
-    if (next >= 0) h->blocks[next].prev = prev;
-    else h->usedTail = prev;
-    h->blocks[k].state = 0;
-}
+/* Take block k out of the list with the given ends and mark it unused. */
+#define LIST_REMOVE(h, head, tail, k) do { \
+        int prev = (h)->blocks[k].prev; \
+        int next = (h)->blocks[k].next; \
+        if (prev >= 0) (h)->blocks[prev].next = next; \
+        else (h)->head = next; \
+        if (next >= 0) (h)->blocks[next].prev = prev; \
+        else (h)->tail = prev; \
+        (h)->blocks[k].state = 0; \
+    } while (0)
 
-static inline void removeFree(BlockHeap *h, int k) {
-    int prev = h->blocks[k].prev;
-    int next = h->blocks[k].next;
-    if (prev >= 0) h->blocks[prev].next = next;
-    else h->freeHead = next;
-    if (next >= 0) h->blocks[next].prev = prev;
-    else h->freeTail = prev;
-    h->blocks[k].state = 0;
-}
-
+/* Put block k at the end of the free list. */
 static inline void appendFree(BlockHeap *h, int k) {
     int last = h->freeTail;
     if (last < 0) h->freeHead = k;
@@ -70,7 +60,7 @@ static inline void appendFree(BlockHeap *h, int k) {
    if it is not there yet and raise the largest free size if needed. */
 extern "C" void func_004AAAF0(BlockHeap *h) {
     int i = h->usedHead;
-    removeUsed(h, i);
+    LIST_REMOVE(h, usedHead, usedTail, i);
     int below = h->blocks[i].below;
     int above = h->blocks[i].above;
     if (below >= 0 && h->blocks[below].state == 1) {
@@ -87,7 +77,7 @@ extern "C" void func_004AAAF0(BlockHeap *h) {
         h->blocks[above].addr = h->blocks[i].addr;
         h->blocks[above].below = below;
         if (below >= 0) h->blocks[below].above = above;
-        if (h->blocks[i].state == 1) removeFree(h, i);
+        if (h->blocks[i].state == 1) LIST_REMOVE(h, freeHead, freeTail, i);
         h->blocks[i].next = h->spare;
         h->spare = i;
         i = above;

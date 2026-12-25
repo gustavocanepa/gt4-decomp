@@ -1,11 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Obj {int a,b,size,c;char *p10,*p14,*p18,*p1c,*p20,*p24,*p28,*arr[2],*p34,*p38;};
+struct RelocAsset;
 extern "C" {
 void func_00454410(void *);
 int func_00454580(void *);
 void func_00458238(void *) throw();
 void func_00458F98(void *,int,unsigned);
-void func_00498B28(void *);
+RelocAsset *func_00498B28(RelocAsset *);
 void *func_005A47D4(void *,const void *,unsigned) throw();
 }
 static inline char *relocate(char **addr,int delta,unsigned limit) {
@@ -33,6 +34,6 @@ extern "C" char *func_00458400(Obj *p,unsigned limit,int delta) {
   }
  }
  if(p->p34) func_00454410(relocate(&p->p34,delta,limit));
- if(p->p38) func_00498B28(relocate(&p->p38,delta,limit));
+ if(p->p38) func_00498B28((RelocAsset *)relocate(&p->p38,delta,limit));
  return (char *)p+p->size;
 }
