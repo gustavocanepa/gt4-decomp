@@ -13,15 +13,16 @@ extern "C" void func_00277850(void *, void *, void *);
 extern "C" void func_00282968(void *, int);
 extern "C" void func_00282D80(void *, void *, void *);
 extern "C" void func_002C8DD0(void *, void *) throw();
-extern "C" s32 func_002C98F0(void *, int);
+struct OptionMenuRangeOwner;
+extern "C" bool func_002C98F0(OptionMenuRangeOwner *, int);
 extern "C" s32 mOptionMenu__virtual_71(M *self, char *arg1, Ev *ev) {
     s32 key = ev->key;
     if (self->fc != 0) {
         s32 r = 0;
         if (key == 0xFF52 || key == 0xFF97)
-            r = func_002C98F0(self, -1);
+            r = func_002C98F0((OptionMenuRangeOwner *)self, -1);
         else if (key == 0xFF54 || key == 0xFF99)
-            r = func_002C98F0(self, 1);
+            r = func_002C98F0((OptionMenuRangeOwner *)self, 1);
         if (r != 0)
             func_002C8DD0(self, arg1);
         s32 w = func_002319C0(arg1);

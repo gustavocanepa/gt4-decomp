@@ -1,11 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 603 of 608 instructions differ by position (365 aligned diff-lines; retail has 585).
- * Not part of the build. */
-/* Natural form: the GS register writes as an inline function (plain-brace macros compile the same).
- * It matches with the writes as statement macros wrapped in do { } while (0): each wrapper's loop
- * notes bound a scheduling region, and with them sched1 keeps retail's order in the long straight
- * block. There is no evidence the original spelled the packet macros that way (discussion #99,
- * PR #132 review), so the draft stays in this form. See attempts.jsonl and gcc296-codegen-map.md. */
 /* Inferred: appends a VU1 job to the scratchpad packet at s->cur: the GS drawing environment (FRAME_1
  * and FRAME_2 at fbp1/fbp2 with width fbw, the given SCISSOR_2), a DMA cnt tag with a VIF UNPACK header,
  * a parameter block, and a GIF packet built with the Packet helpers: three runs of 8 sprite quads
@@ -21,9 +14,9 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 struct Quad { u32 w0; u32 w4; u64 reg; };
 /* Stores a GS register write (data, register address) as one qword. */
-static inline void SET64(Quad *q, u64 data, u64 reg) { *(u64 *)q = data; q->reg = reg; }
-/* The same, returning the address after the qword (the new packet end). */
-static inline char *SET64_END(Quad *q, u64 data, u64 reg) { *(u64 *)q = data; q->reg = reg; return (char *)(q + 1); }
+#define SET64(dst, val, addr) do { Quad *q = (dst); u64 data = (val); u64 reg = (addr); *(u64 *)q = data; q->reg = reg; } while (0)
+/* The same, also returning the address after the qword (the new packet end). */
+#define SET64_END(dst, val, addr, next) do { Quad *q = (dst); u64 data = (val); u64 reg = (addr); *(u64 *)q = data; q->reg = reg; (next) = (char *)(q + 1); } while (0)
 
 struct Spr { char p0[0x1D8]; u64 flags; char p1e0[0x18]; char *cur; };
 struct Packet { int f0; u128 *ptr; int count; int fC; int total; };
@@ -74,7 +67,7 @@ static inline void put_draw_env(u32 fbw, u32 fbp1, u32 fbp2, u64 scissor2) {
     SET64((Quad *)(p + 64), 0x100000000ULL, 0x4E);
     SET64((Quad *)(p + 68), 0x100000000ULL, 0x4F);
     char *end;
-    end = SET64_END((Quad *)(p + 72), 0, 0x49);
+    SET64_END((Quad *)(p + 72), 0, 0x49, end);
     s->cur = end;
 }
 
@@ -153,17 +146,17 @@ extern "C" void func_004A81A8(u32 out_addr, u32 fbp2, u32 fbw, u32 fbp1, u32 clu
     vif[3] = 0x06000000;
     vif[2] = 0;
 
-    /* Scissor rectangle in 12.4 fixed point and in 64 x 32 pages. */
+    /* Scissor rectangle: corner in 12.4 fixed point, size in 64 x 32 pages. */
     s64 y0 = ((scissor >> 32) & 0xFFF) << 4;
-    s64 page_y = y0 >> 9;
-    s64 y0_page = y0 & 0xFE00;
     s64 x0 = (scissor & 0xFFF) << 4;
-    s64 page_x = x0 >> 10;
-    s64 x0_page = x0 & 0xFC00;
     u64 x1 = (scissor >> 16) & 0xFFF;
     u64 y1 = (scissor >> 48) & 0xFFF;
-    u64 page_y1 = y1 >> 5;
-    int pages_w = (x1 >> 6) - page_x;
+    s64 page_x = x0 >> 10;
+    s64 page_y = y0 >> 9;
+    s64 x0_page = x0 & 0xFC00;
+    s64 y0_page = y0 & 0xFE00;
+    s64 pages_w = (x1 >> 6) - page_x;
+    s64 pages_h = (y1 >> 5) - page_y;
     s->cur = (char *)(vif + 4);
 
     hdr[0] = (((char *)vif - (char *)hdr) / 16) | 0x10000000;
@@ -172,17 +165,19 @@ extern "C" void func_004A81A8(u32 out_addr, u32 fbp2, u32 fbw, u32 fbp1, u32 clu
     hdr[3] = ((pk.total + 6) << 16) | 0x6C00C000;
     param[1] = pk.fC + 6;
     param[2] = (pk.total + 1) / 2;
-    param[18] = (int)(((y0_page + 0x3F80) << 16) | x0_page);
-    param[22] = (int)(((y0_page + 0x4180) << 16) | (x0_page + 0x80));
-    int pages_h = page_y1 - page_y;
-    param[19] = (int)(y0_page + 0x3780) << 16;
-    param[23] = (int)(y0_page + 0x3980) << 16;
+    /* Sprite corners in the scissor rectangle's page-aligned coordinates, then its size in pages. */
+    param[18] = ((y0_page + 0x3F80) << 16) | x0_page;
+    param[22] = ((y0_page + 0x4180) << 16) | (x0_page + 0x80);
+    param[19] = (y0_page + 0x3780) << 16;
+    param[23] = (y0_page + 0x3980) << 16;
     param[14] = pages_w;
     param[15] = pages_h;
-    param[3] = !(int)(((x1 >> 6) - page_x) & 1) && !(pages_h & 1);
-    param[8] = (int)(((out_addr + page_x + page_y * 10) << 5) + 0x9D308000);
+    int odd_w = pages_w & 1;
+    param[3] = !odd_w && !(pages_h & 1);
+    /* Output address, and the bits of -(columns left of the frame width) * 32 * 2^-92. */
+    param[8] = ((out_addr + page_x + page_y * 10) << 5) + 0x9D308000;
     param[9] = 0x94000000;
-    param[10] = (int)(floatBits((u32)((fbw - pages_w - 1) << 5)) | (s64)(int)0x80000000);
+    param[10] = floatBits((u32)((fbw - (int)pages_w - 1) << 5)) | (int)0x80000000;
     param[4] = tex0_tag;
     param[5] = copy_start;
     s->flags |= 0x3107FB07FBULL;

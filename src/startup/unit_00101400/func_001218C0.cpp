@@ -1,29 +1,22 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef int s32;
-typedef float f32;
+#include "graph_view.h"
 
-struct Color { f32 r; f32 g; f32 b; f32 a; };
-struct Sample { s32 a; s32 b; };
-struct Wave { Sample data[2][0x4000]; s32 counts[2]; f32 step; };
-struct Self { char pad[0x2B4]; Wave *wave; char pad2b8[0x2D4 - 0x2B8]; f32 start; char pad2d8[4]; f32 end; };
-struct Chan { char pad[0x1D0]; s32 hidden; };
-
-extern "C" s32 func_001236A0(Self *, s32);
-extern "C" Chan *func_00123500(s32);
+extern "C" s32 func_001236A0(GraphView *, s32);
+extern "C" GraphRow *func_00123500(s32);
 extern "C" void pgluTriangleStrip3fv(s32, void *, void *, void *, s32, s32);
 extern "C" f32 *pglAllocatePacket(s32);
 extern "C" s32 func_004AA0D0(f32, f32, f32, f32, f32);
 
-extern "C" void func_001218C0(Self *self, s32 ch, f32 (*fn)(Sample *), Color *col, f32 y0, f32 scale) {
+extern "C" void func_001218C0(GraphView *self, s32 ch, GraphSampleFn fn, GraphColor *col, f32 y0, f32 scale) {
     if (func_001236A0(self, ch) == 0) return;
     if (func_00123500(ch)->hidden != 0) return;
     {
-        Wave *wave = self->wave;
+        GraphGrid *wave = self->grid;
         f32 step = wave->step;
-        f32 s = self->start;
-        f32 e = self->end;
+        f32 s = self->left;
+        f32 e = self->right;
         f32 inv = 1.0f / step;
-        s32 count = wave->counts[ch];
+        s32 count = wave->count[ch];
         s32 lo = (s32)(s * inv) - 1;
         s32 hi = (s32)(e * inv) + 1;
         if (lo < 0) lo = 0;
@@ -42,17 +35,17 @@ extern "C" void func_001218C0(Self *self, s32 ch, f32 (*fn)(Sample *), Color *co
                     step += st0;
                 } while (diff / stride >= 0x3E9);
             }
-            f32 r = col->r;
-            f32 g = col->g;
-            f32 b = col->b;
-            f32 a = col->a;
+            f32 r = col->rgba[0];
+            f32 g = col->rgba[1];
+            f32 b = col->rgba[2];
+            f32 a = col->rgba[3];
             f32 x = fl;
             s32 i;
             s32 n = 0;
             s32 col0 = func_004AA0D0(r, g, b, a, 128.0f);
             f32 *v = pglAllocatePacket(0x30);
             s32 *c = (s32 *)pglAllocatePacket(0x10);
-            Sample *src = wave->data[ch];
+            GraphSample *src = wave->samples[ch];
             for (i = lo; i <= hi; i += stride) {
                 f32 val = fn(&src[i]);
                 f32 y = y0 + val * scale;

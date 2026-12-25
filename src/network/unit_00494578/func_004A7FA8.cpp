@@ -22,7 +22,7 @@ extern "C" int func_004AA558(int);
 extern "C" void func_0049FE28(void);
 extern "C" Quad *func_004ABC90(unsigned int);
 extern "C" void func_004A8F78(int);
-extern "C" void func_004A81A8(int, int, int, int, int, int, long, int, int, int);
+extern "C" void func_004A81A8(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long long, unsigned int, unsigned int, unsigned int);
 extern "C" int func_004AA6B8(int);
 
 extern "C" int func_004A7FA8(int rgba1, int rgba2, int rgba3, const u8 *r, const u8 *g, const u8 *b)

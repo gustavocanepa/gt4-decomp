@@ -7,7 +7,7 @@ static inline float maxf(float a, float b) { float r; MAXS(r, a, b); return r; }
 extern "C" int func_004AA558(int);
 extern "C" void func_004A8CB8(int, float, float, float, float, float, float);
 extern "C" void func_004A8F78(int);
-extern "C" void func_004A81A8(int, int, int, int, int, int, long, int, int, int);
+extern "C" void func_004A81A8(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long long, unsigned int, unsigned int, unsigned int);
 extern "C" int func_004AA6B8(int);
 struct Buf { unsigned short fbp; unsigned char psm; unsigned char pad; int w; int h; };
 struct Spr { char p0[0x170]; unsigned short a; unsigned char b; char p173[0x1C0 - 0x173]; long c; char p1c8[0x260 - 0x1C8]; Buf buf; };

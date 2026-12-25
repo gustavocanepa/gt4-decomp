@@ -1,19 +1,10 @@
-typedef int s32;
-
-struct Obj {
-    s32 count;
-    s32 pos;
-    s32 unk8;
-    s32 error;
-};
-
-extern "C" bool func_0057CE78(Obj *, s32);
-
-extern "C" bool func_0057CE80(Obj *o) {
-    if (o->error != 0)
+#include "selection_range.h"
+extern "C" bool func_0057CE78(SelectionRange *r, int index);
+extern "C" bool func_0057CE80(SelectionRange *r) {
+    if (r->repeat)
         return false;
-    s32 n = o->count;
-    if (o->pos >= n)
+    int cur = r->cur;
+    if (r->min >= cur)
         return true;
-    return !func_0057CE78(o, n - 1);
+    return !func_0057CE78(r, cur - 1);
 }
