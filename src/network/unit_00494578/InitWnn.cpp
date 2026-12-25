@@ -1,6 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern int D_00634F48,D_00634F4C,D_00634F50,D_00634F54,D_00634F58,D_00634F5C,D_00634F60,D_00634F64,D_00634F68,D_00634F6C,D_00634F70;
 extern char D_006B9790[],D_006B9798[],D_006B97A0[];
+struct WnnBlockHeader;
+struct WnnBlockTable;
 extern "C" {
 int func_004BBE90(unsigned);
 int func_004B9BD8(int *,void *) throw();
@@ -10,7 +12,7 @@ int func_0057DA20(void *,const char *,...);
 void *func_005A48D8(void *,int,unsigned);
 long func_004C4B90();
 int func_004C4B88();
-int func_004C4218(int,int,int,int);
+int func_004C4218(WnnBlockHeader *,long,WnnBlockTable *,int);
 int func_004C4650(int,int);
 int func_004C48C8(int,int);
 int func_004C4A90(int,int);
@@ -53,7 +55,7 @@ extern "C" int InitWnn(int path) {
  mem_2=malloc(n);
  *e=mem_2;
  func_005A48D8((void *)mem_2,0,*elen);
- result=func_004C4218(*a,D_00634F50,*b,*blen);
+ result=func_004C4218((WnnBlockHeader *)*a,D_00634F50,(WnnBlockTable *)*b,*blen);
  if(result<0) return result;
  result=func_004C4650(*c,*clen);
  if(result<0) return result;

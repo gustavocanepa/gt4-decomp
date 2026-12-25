@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 131 of 284 instructions differ (local isolated check). Not part of the build.
- * Scoped preload/slip limits and direct use of the wheel pair. */
+/* NOT MATCHING: 3 of 294 instructions differ. Not part of the build.
+ * Scoped preload/slip limits. The open-differential loop picks the wheel index for its speed, as the original does. */
 /* Differential update. For each driven axle it takes the speed difference between wheel A and its pair B (pair 0x7F
  * means "use A") and first moves torque between the two wheels: types 3/4 are torque-sensing, with a transfer of at
  * least the preload, and stay locked until the torque difference exceeds twice that transfer; type 5 is viscous, with
@@ -64,7 +64,6 @@ struct Car {
     char pad14[0x104 - 0x14];
     Sub sub;                /* 0x104 */
 
-    Wheel *wheel(int i) { return &sub.wheel[i]; }
     float timeStep() const { return sub.dt; }
 };
 struct Selection {
@@ -100,6 +99,9 @@ static inline float splitOf(Gear *g, int axle) {
     return r;
 }
 
+/* Wheel by index (as in func_0036D818). */
+static inline Wheel *wheelAt(Car *self, int i) { return self->sub.wheel + i; }
+
 static inline void spread(Wheel *wa, Wheel *wb, float diff, float t) {
     if (0.0f < diff) {
         wa->torque -= t;
@@ -126,8 +128,8 @@ extern "C" void func_0036E4B8(Car *self) {
         int b = sel->pair[a];
         int axle = axleOf(sel, i);
         if (b == 0x7F) b = a;
-        Wheel *wa = self->wheel(a);
-        Wheel *wb = self->wheel(b);
+        Wheel *wa = wheelAt(self, a);
+        Wheel *wb = wheelAt(self, b);
         int type = gear->diffType[axle];
         float diff = wa->speed - wb->speed;
         Wheel *w[2] = { wa, wb };
@@ -170,12 +172,13 @@ extern "C" void func_0036E4B8(Car *self) {
         switch (type) {
         case DIFF_OPEN:
             for (int j = 0; j < sel->wheels[i]; j++) {
-                w[j]->integrate(w[j]->torque * gear->inertia[axle] * dt, w[j]->contact);
+                int n = j == 0 ? a : b;
+                wheelAt(self, n)->integrate(w[j]->torque * gear->inertia[axle] * dt, w[j]->contact);
             }
             break;
         case DIFF_LOCKED: {
             float v = splitOf(gear, axle) * dyn->axleSpeed[i];
-            self->wheel(a)->speed = self->wheel(b)->speed = v;
+            wheelAt(self, a)->speed = wheelAt(self, b)->speed = v;
             break;
         }
         default: {
@@ -186,8 +189,8 @@ extern "C" void func_0036E4B8(Car *self) {
                 h = 0.0f;
             }
             float v = splitOf(gear, axle) * dyn->axleSpeed[i];
-            self->wheel(a)->speed = v + h;
-            self->wheel(b)->speed = v - h;
+            wheelAt(self, a)->speed = v + h;
+            wheelAt(self, b)->speed = v - h;
             break;
         }
         }

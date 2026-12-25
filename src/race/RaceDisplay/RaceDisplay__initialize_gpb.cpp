@@ -13,7 +13,8 @@ extern "C" void *func_0048EDA0(unsigned int);
 extern "C" void func_0057DA20(char *, const char *, ...);
 extern "C" void func_0048F320(void *, const char *);
 extern "C" void func_0048F5B0(void *, s32);
-extern "C" void func_0039B298(void);
+struct RelocAsset;
+extern "C" void func_0039B298(RelocAsset *);
 
 extern "C" void RaceDisplay__initialize_gpb(void)
 {

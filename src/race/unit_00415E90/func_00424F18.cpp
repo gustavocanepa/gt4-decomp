@@ -1,15 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 77 of 151 instructions differ (local isolated check). Not part of the build.
- * Row proxy copy constructor follows the matched neighboring stride-four matrices. */
 /* Inverts the affine matrix 'in' (3x3 part plus a translation in column 3, last row 0 0 0 1). Returns 0 when the
  * determinant of the 3x3 part is zero; otherwise writes the inverse to 'out' (adjugate / determinant, translation
  * -(inverse * t), last row 0 0 0 1) and returns 1. m[row][col] reads element v[row + col*4]. */
-struct Row {
- float *p;
- Row(float *q):p(q){}
- Row(const Row &r):p(r.p){}
- float &operator[](int n){return p[n*4];}
-};
 struct ConstRow {
  const float *p;
  ConstRow(const float *q):p(q){}
@@ -18,7 +10,6 @@ struct ConstRow {
 };
 struct Mat {
  float v[16];
- Row operator[](int n){return Row(v+n);}
  ConstRow operator[](int n) const {return ConstRow(v+n);}
 };
 extern "C" int func_00424F18(const Mat *in, Mat *out) {
@@ -58,10 +49,21 @@ extern "C" int func_00424F18(const Mat *in, Mat *out) {
  float b03=-a03*b00-a13*b01-a23*b02;
  float b13=-a03*b10-a13*b11-a23*b12;
  float b23=-a03*b20-a13*b21-a23*b22;
- (*out)[0][0]=b00; (*out)[0][1]=b01; (*out)[0][2]=b02;
- (*out)[1][0]=b10; (*out)[1][1]=b11; (*out)[1][2]=b12;
- (*out)[2][0]=b20; (*out)[2][1]=b21; (*out)[2][2]=b22;
- (*out)[0][3]=b03; (*out)[1][3]=b13; (*out)[2][3]=b23;
- (*out)[3][0]=0; (*out)[3][1]=0; (*out)[3][2]=0; (*out)[3][3]=1;
+ out->v[0]=b00;
+ out->v[4]=b01;
+ out->v[8]=b02;
+ out->v[12]=b03;
+ out->v[1]=b10;
+ out->v[5]=b11;
+ out->v[9]=b12;
+ out->v[13]=b13;
+ out->v[2]=b20;
+ out->v[6]=b21;
+ out->v[10]=b22;
+ out->v[14]=b23;
+ out->v[3]=0;
+ out->v[7]=0;
+ out->v[11]=0;
+ out->v[15]=1;
  return 1;
 }
