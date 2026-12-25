@@ -1,31 +1,25 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 6 of 247 instructions differ, all stack-slot offsets (every opcode matches).
- * Not part of the build. The original keeps dy*8, e+4 and dx*8 at sp+0x20/0x24/0x28 in that
- * order; here they come out dx*8, dy*8, e+4. See attempts.jsonl. */
 /* Samples one MCU of an RGB image (3 bytes per pixel, width x height) into the encoder's three
  * component planes as signed Y, Cb and Cr values (15-bit fixed-point BT.601 weights; Y is
  * shifted down by 128). For component c, the MCU at (x0, y0) is split into comp[c].h x
  * comp[c].v blocks of 8x8 samples; samples step hmax/h pixels across and vmax/v pixels down.
- * Rows at or below the image height use the last row, columns beyond the width use column
- * width-1. Samples are written consecutively, block by block, to plane[c]. */
+ * Rows at or below the image height use the last row, columns greater than the width use
+ * column width-1 (column == width is not clamped). Samples are written consecutively,
+ * block by block, to plane[c]. */
 struct Image { int width, height; unsigned char *rgb; };
 struct Component { int h, v; };
 struct Encoder {
-    int err;
-    int detail;
-    int unk8;
+    int state;
+    int error;
+    int ready;
     Component comp[3];
-    int hmax;
-    int unk28;
-    int vmax;
-    char pad30[0x734 - 0x30];
+    int hmax, hmin;
+    int vmax, vmin;
+    char pad34[0x734 - 0x34];
     int *plane[3];
 };
 extern "C" void func_00471170(Encoder *e, Image *img, int x0, int y0) {
     int c, by, bx;
-    int xx, yy;
-    int r, g, b;
-    int row, pix;
     for (c = 0; c < 3; c++) {
         Component *cp = &e->comp[c];
         int nh = cp->h;
@@ -42,6 +36,9 @@ extern "C" void func_00471170(Encoder *e, Image *img, int x0, int y0) {
                 int w = img->width;
                 int h = img->height;
                 unsigned char *rgb = img->rgb;
+                int xx, yy;
+                int row, pix;
+                int r, g, b;
                 switch (c) {
                 case 0:
                     for (yy = y; yy < yend; yy += dy) {
