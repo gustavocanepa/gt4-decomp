@@ -35,7 +35,7 @@ typedef struct List {
 #define RANK(e) (((e)->flags & 0x100000) ? (e)->u.s.h6 : (((e)->flags & 0xC00000) ? 0 : ((e)->u.info->b5 & 0x1F)))
 #define SPECIAL(p) (((p) >= 82 && (p) <= 88) || ((p) >= 434 && (p) <= 441))
 
-int func_004C0D30(int, u16 *, int, List **);
+int func_004C0D30(int, u16 *, unsigned *, List **);
 int func_004C2758(int, int, int, Entry *);
 void *func_004C4070(void *, const void *, unsigned);
 int func_004C5958(const u16 *, int, u8 *);
@@ -43,9 +43,9 @@ int func_004C7140(int, void *, void *, void *, u8 *, u8, short, short, u8 *, int
 void func_004C8BB0(int, List *);
 int func_004C8ED0(u16 *);
 int func_004C9580(unsigned *, int);
-int func_004C9658(int, unsigned *);
+int func_004C9658(short, unsigned *);
 
-int func_004C7478(int owner, void *head, u16 *text, int arg3, List *prev, u8 *priority, int cmp, int *last)
+int func_004C7478(int owner, void *head, u16 *text, unsigned *allowed, List *prev, u8 *priority, int cmp, Entry *last)
 {
     u8 xy[2];
     u16 buf[48];
@@ -76,7 +76,7 @@ int func_004C7478(int owner, void *head, u16 *text, int arg3, List *prev, u8 *pr
     n2 = -1;
     best = -1;
     res = 0;
-    r = func_004C0D30(owner, buf, arg3, &res);
+    r = func_004C0D30(owner, buf, allowed, &res);
     if (r < 0) {
         func_004C8BB0(owner, res);
         return r;
@@ -153,7 +153,7 @@ int func_004C7478(int owner, void *head, u16 *text, int arg3, List *prev, u8 *pr
         xy[1] = len2;
         tag = xy[0] + xy[1] + cmp;
         best += tag * 40;
-        if (*last == e1->flags) best += 5;
+        if (last->flags == e1->flags) best += 5;
         func_004C7140(owner, head, e1, e2, xy, tag, best, best, priority, cmp);
     }
     if (res != 0) func_004C8BB0(owner, res);

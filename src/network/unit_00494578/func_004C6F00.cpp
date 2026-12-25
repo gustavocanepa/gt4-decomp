@@ -1,8 +1,9 @@
 /* compiler: ee-gcc2.96-nogcse */
+struct Entry;
 struct Data {int word; int a[1];};
 struct Node {unsigned char index; char pad1[3]; Data *data; int pad8; Node *next; short pad10,score; int pad14; Node *object; Node *link;};
 extern "C" {
-int func_004C7B38(int,unsigned short *,int *,Data *,Node **,int);
+int func_004C7B38(int,unsigned short *,int *,Data *,Node **,Entry *);
 int func_004C0D00(int,unsigned short *,int *,Node **) throw();
 void func_004C8B50(int,Node *);
 void func_004C8BB0(int,Node *);
@@ -10,10 +11,10 @@ void func_004C8C38(int,void *);
 int func_004C8ED0(unsigned short *);
 void func_004C9428(int *,int *,int *);
 }
-extern "C" int func_004C6F00(int ctx,unsigned short *text,int *values,int *initial,Node **out,int flags) {
+extern "C" int func_004C6F00(int ctx,unsigned short *text,int *values,int *initial,Node **out,Entry *last) {
  struct Frame { int tmp[12]; Node *head; Node *list; } f;
  f.head=0;
- int err=func_004C7B38(ctx,text,initial,0,&f.head,flags);
+ int err=func_004C7B38(ctx,text,initial,0,&f.head,last);
  if(err<0) {func_004C8B50(ctx,f.head);return err;}
  err=func_004C0D00(ctx,text,initial,&f.list);
  if(err<0) {func_004C8BB0(ctx,f.list);func_004C8B50(ctx,f.head);return err;}
@@ -22,7 +23,7 @@ extern "C" int func_004C6F00(int ctx,unsigned short *text,int *values,int *initi
  while(node) {
  Data *data=node->data;
  func_004C9428(f.tmp,values,data->a);
- err=func_004C7B38(ctx,text+node->index,f.tmp,data,&f.head,flags);
+ err=func_004C7B38(ctx,text+node->index,f.tmp,data,&f.head,last);
  if(err<0) {func_004C8B50(ctx,f.head);func_004C8BB0(ctx,f.list);return err;}
  f.list=node->next;
  func_004C8C38(ctx,data);
