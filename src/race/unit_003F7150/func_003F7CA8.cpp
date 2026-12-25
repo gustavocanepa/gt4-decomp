@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 8 of 94 instructions differ (reported by contributor). Not part of the build. */
 /*
  * func_003F7CA8: steering angle of wheel i, called for each wheel by func_003F7EA8. Front-steered wheels
  * (steer > 0) take the input angle; rear-steered wheels (steer < 0) take -angle * rearRatio when the car's
@@ -31,9 +30,6 @@ struct Param {
     char pad1018[0x10CC - 0x1018];
     f32 rearRatio;
     u8 rearSteer;
-
-    bool hasRearSteer() const { if (rearSteer != 1) return false; return true; }
-    f32 rearAngle(f32 angle) const { f32 rear = 0.0f; if (hasRearSteer()) rear = -angle * rearRatio; return rear; }
 };
 
 extern "C" Axles *func_00359510(Param *);
@@ -49,8 +45,13 @@ extern "C" f32 func_003F7CA8(f32 angle, f32, Param *param, s32 i) {
             else result *= param->ratio[1 - side];
         }
     } else if (axles->steersRear(i)) {
-        f32 rear = param->rearAngle(angle);
-        if (param->hasRearSteer()) {
+        f32 rear = 0.0f;
+        bool steered = false;
+        if (param->rearSteer == 1) {
+            rear = -angle * param->rearRatio;
+            steered = true;
+        }
+        if (steered) {
             u32 side = axles->side[i];
             if (side < 2) {
                 if (angle >= 0.0f) rear *= param->ratio[side];

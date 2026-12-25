@@ -53,7 +53,6 @@ This is a snapshot from 2026-12-05.
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [00471170](func_00471170.cpp) | 6 | 247 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
-| [003F7CA8](func_003F7CA8.cpp) | 8 | 94 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [00508488](func_00508488.cpp) | 6 | 100 | default |

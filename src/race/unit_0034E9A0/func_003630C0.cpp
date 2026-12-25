@@ -29,7 +29,7 @@ extern "C" void func_00395760(s32, void *);  /* extern */
 extern "C" s32 func_003F4E40(void *);                           /* extern */
 extern "C" s32 func_003F4EA0(void *);                          /* extern */
 extern "C" s32 func_003F7C80();                                /* extern */
-extern "C" f32 func_003F7CA8(void *, s32, f32, f32); /* extern */
+extern "C" f32 func_003F7CA8(f32, f32, void *, s32); /* extern */
 extern "C" f32 func_0057D118(f32, f32);                        /* extern */
 
 struct V {float x,y,z;};
@@ -155,7 +155,7 @@ extern "C" s32 func_003630C0(char *car, s32 groundId, f32 posX, f32 posY, f32 po
             M2C_FIELD(wheelSlot2, f32 *, 0x48) = valueAt48;
             M2C_FIELD(wheelSlot2, f32 *, 0x4C) = valueAt48;
             M2C_FIELD(wheelSlot2, f32 *, 0x94) = (f32) M2C_FIELD((wheelBase58 + (s32)specPlus8), f32 *, 0x310);
-            valueFrom3F7CA8 = func_003F7CA8(spec, wheelIndex, 0.0f, 0.0f);
+            valueFrom3F7CA8 = func_003F7CA8(0.0f, 0.0f, spec, wheelIndex);
             M2C_FIELD(wheelSlot2, f32 *, 0x1C) = 0x0.0p+0f;
             M2C_FIELD(wheelSlot2, f32 *, 0) = valueFrom3F7CA8;
             M2C_FIELD(wheelSlot2, f32 *, 0x18) = 0x0.0p+0f;
