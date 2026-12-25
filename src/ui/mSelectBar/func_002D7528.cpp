@@ -1,25 +1,25 @@
 /* compiler: ee-gcc2.96-nogcse */
-struct Range { int index; int low; int high; };
-struct Obj { char pad[0xBC]; Range r; char padC8[0x28]; signed char *disabled; };
+struct Range { int cur, min, max; bool repeat, outside; };
+struct Obj { char pad[0xBC]; Range r; char padD0[0x20]; signed char *disabled; };
 extern "C" void func_002D73C8(Obj *, int, int) throw();
 extern "C" void func_0057CE40(Range *, int);
-extern "C" int func_0057CF10(Range *, int);
-extern "C" int func_002D7528(Obj *self, int step) {
+extern "C" bool func_0057CF10(Range *, int);
+extern "C" bool func_002D7528(Obj *self, int step) {
     Range *r = &self->r;
-    int old = r->index;
-    int result = func_0057CF10(r, -step);
+    int old = r->cur;
+    bool result = func_0057CF10(r, -step);
     signed char *disabled = self->disabled;
     if (disabled) {
-        int index = r->index;
+        int index = r->cur;
         while (disabled[index]) {
             --index;
-            if (index < r->low) {
+            if (index < r->min) {
                 func_0057CE40(r, old);
-                return 0;
+                return false;
             }
         }
         func_0057CE40(r, index);
     }
-    func_002D73C8(self, old, r->index);
+    func_002D73C8(self, old, r->cur);
     return result;
 }

@@ -1,12 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef int s32;
-
-struct Range {
-    s32 cur;
-    s32 min;
-    s32 max;
-};
-
+struct Range { int cur, min, max; bool repeat, outside; };
 extern "C" void func_0057CD48(Range *r) {
     if (r->min == r->max) {
         r->cur = r->max;

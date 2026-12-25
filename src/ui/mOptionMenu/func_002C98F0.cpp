@@ -1,31 +1,32 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct V { float x, y, z; };
+struct Range { int cur, min, max; bool repeat, outside; };
 struct M {
-    char pad0[0xC4]; void *c4; char padc8[0x10]; void *unkD8; char padDC[0x20]; int fc; char pad100[8];
+    char pad0[0xC4]; void *c4; char padc8[0x10]; Range range; char padEC[0x10]; int fc; char pad100[8];
     float f108; float f10c; V v110; float f11c;
 };
 extern "C" void func_0025BAA0(void *, float *, float *, float *, float *);
 extern "C" int func_002C8180(void *) throw();
 extern "C" int func_002C9740(void *, int) throw();
 extern "C" int func_002C97E8(void *, int) throw();
-extern "C" void func_0057CE40(void *, int);
-extern "C" int func_0057CF10(void *, int);
-extern "C" int func_002C98F0(M *self, int arg1) {
+extern "C" void func_0057CE40(Range *, int);
+extern "C" bool func_0057CF10(Range *, int);
+extern "C" bool func_002C98F0(M *self, int arg1) {
     if (self->c4 != 0 && self->fc != 0) {
-        void *s1 = &self->unkD8;
-        int s3 = *(int *)s1;
-        int s4 = func_0057CF10(s1, arg1);
-        if (s4 != 0) {
+        Range *r = &self->range;
+        int old = r->cur;
+        bool moved = func_0057CF10(r, arg1);
+        if (moved) {
             int v;
             if (arg1 > 0)
-                v = func_002C9740(self, *(int *)s1);
+                v = func_002C9740(self, r->cur);
             else
-                v = func_002C97E8(self, *(int *)s1);
+                v = func_002C97E8(self, r->cur);
             if (v >= 0) {
-                func_0057CE40(s1, v);
+                func_0057CE40(r, v);
             } else {
-                func_0057CE40(s1, s3);
-                s4 = 0;
+                func_0057CE40(r, old);
+                moved = false;
             }
         }
         void *o = (void *)func_002C8180(self);
@@ -46,7 +47,7 @@ extern "C" int func_002C98F0(M *self, int arg1) {
                 self->f11c = b[1] - ((a[1] + a[3]) - self->f10c);
             }
         }
-        return s4;
+        return moved;
     }
-    return func_0057CF10(&self->unkD8, arg1);
+    return func_0057CF10(&self->range, arg1);
 }

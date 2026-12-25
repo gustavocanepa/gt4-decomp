@@ -1,5 +1,4 @@
-#include "types.h"
-
-extern "C" s32 func_0057CE78(void) {
-    return 1;
+struct Range { int cur, min, max; bool repeat, outside; };
+extern "C" bool func_0057CE78(Range *r, int index) {
+    return true;
 }
