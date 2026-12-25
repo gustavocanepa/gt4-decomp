@@ -16,7 +16,7 @@ extern "C" void func_004A3078(s32);
 extern "C" void func_004A3230(s32);
 extern "C" void func_004A6498(s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void func_004AB040(s32);
-extern "C" s32 func_004AB2E8(f32, f32, f32);
+extern "C" void func_004AB2E8(f32, f32, f32);
 
 extern "C" void func_001091B8(Self *self, void *arg1) {
     func_001056A0(arg1);

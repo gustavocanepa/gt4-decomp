@@ -1,21 +1,25 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 135 of 163 instructions differ. Not part of the build.
- * The original copies each ready LUN's SCSI vendor (8 bytes) and product (16 bytes) into two
- * NUL-terminated stack buffers (char[9], char[17]) that nothing reads afterwards. This draft
- * leaves the copies out, so the frame is 0x90 instead of 0xB0 and every stack offset moves;
- * nothing else in the function is known to differ. Adding the two buffers with the four stores
- * (memcpy 8 / NUL / memcpy 16 / NUL) gives a full match (177 instructions, same profile, no asm).
- * Hypothesis, unproven: the buffers fed a debug print that the release build compiles out.
+/* Instructions identical to the original (177), but NOT accepted as a match and not part of the build:
+ * vendor and product are filled and never read, and the reason is not established.
  *
- * USB mass storage: find the first usable drive and mount its FAT file system. The USB client
- * (func_00554350) is stored in self and refreshed; func_005543C0 returns its device table
- * (a count, then an (id, lun count) pair per device). The first ready LUN (status 0) whose probe
- * (D_00660E80) opens is kept in self->probe; otherwise the probe is dropped. With no drive,
- * returns D_00694BF8. The partition (func_004C9D30) and its boot sector (func_004C9F10) are then
- * read; FAT16 (0x10) and FAT32 (0x20) volumes get a new file system object (func_004CDD30 /
- * func_004CE260) that replaces self->fs and 0 is returned; any other type returns D_00694C08.
- */
+ * What the original shows: for every ready LUN it copies the SCSI vendor (8 bytes) and product (16 bytes)
+ * into two NUL-terminated stack strings, before it tests whether a drive was already found, and it goes on
+ * doing so for the remaining LUNs after one was. No instruction reads the strings.
+ * Evidence for a debug print that the release build leaves out: the IOP module PDI_USBSTORAGE, which
+ * answers func_00554408, fills these two fields from a SCSI INQUIRY and prints both itself.
+ * Against it: no EE format string or print macro survives, so none is written here.
+ * Without the copies, 135 of 163 instructions differ, because the stack frame shrinks.
+ *
+ * USB mass storage: finds the first usable drive and mounts its FAT file system. The USB client
+ * (func_00554350) is stored in self and refreshed; func_005543C0 returns its device table (a count, then
+ * an (id, lun count) pair per device). The first ready LUN (status 0) whose probe (D_00660E80) opens is
+ * kept in self->probe; otherwise the probe is dropped. With no drive, returns D_00694BF8. The partition
+ * (func_004C9D30) and its boot sector (func_004C9F10) are then read; FAT16 (0x10) and FAT32 (0x20)
+ * volumes get a new file system object (func_004CDD30 / func_004CE260) that replaces self->fs and 0 is
+ * returned; any other type returns D_00694C08. */
 typedef int s32;
+
+extern "C" void *memcpy(void *, const void *, unsigned);
 
 struct UsbLun {
     s32 status;
@@ -102,6 +106,12 @@ extern "C" char *func_001CB3A0(UsbStorage *self)
         for (s32 i = 0; i < n; i++) {
             UsbLun *lun = func_00554408(self->dev, id, i);
             if (lun->status != 0) continue;
+            char vendor[9];
+            char product[17];
+            memcpy(vendor, lun->vendor, 8);
+            vendor[8] = 0;
+            memcpy(product, lun->product, 16);
+            product[16] = 0;
             if (self->probe.get() != 0) continue;
             self->probe.reset(new D_00660E80(self->dev, id, i));
             if (self->probe.get()->open() != 0) continue;

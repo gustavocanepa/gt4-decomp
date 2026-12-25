@@ -87,6 +87,7 @@ def main():
     build = json.load(open(os.path.join(ROOT, "build", "full", "report.json")))
     status = build["functions"]
     sizes = build.get("sizes", {})
+    covered_sizes = build.get("covered_sizes", {})
     data_sizes = build.get("data_sizes", {})
     asm = inventory.asm_functions()
     done = {f"{a:08x}" for a in project.sources(refresh=True)}
@@ -101,7 +102,7 @@ def main():
             continue
         key = f"{addr:08x}"
         words = match.trim_padding(match.words_at(text_addr, text, addr, int(r["max_size"])))
-        size = int(sizes.get(key, 4 * len(words)))
+        size = int(sizes.get(key, covered_sizes.get(key, 4 * len(words))))
         matched = key in done or status.get(key, "").startswith("linked as part of func_")
         funcs.append({"addr": addr, "size": size, "matched": matched,
                       "complete": status.get(key) == "linked" or status.get(key, "").startswith("linked as part"),
