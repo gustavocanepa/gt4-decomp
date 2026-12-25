@@ -1,6 +1,7 @@
-extern void func_00498B28(void);
+struct RelocAsset;
+extern "C" RelocAsset *func_00498B28(RelocAsset *);
 
-void func_0039B298(void)
+extern "C" void func_0039B298(RelocAsset *asset)
 {
-    func_00498B28();
+    func_00498B28(asset);
 }

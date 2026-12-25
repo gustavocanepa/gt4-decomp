@@ -4,8 +4,8 @@
    The relocation is a do-while(0) macro; its loop notes keep the add's schedule as in retail. */
 #define RELOCATE(field, delta) do { (field) += (delta); } while (0)
 struct Ent { int off; int x; };
-struct H { H *base; char pad4[6]; unsigned short n; char padc[4]; Ent e[1]; };
-extern "C" H *func_00498AE0(H *h) {
+struct RelocAssetTable { RelocAssetTable *base; char pad4[6]; unsigned short n; char padc[4]; Ent e[1]; };
+extern "C" RelocAssetTable *func_00498AE0(RelocAssetTable *h) {
     int d = (char *)h - (char *)h->base;
     int i;
     h->base = h;
