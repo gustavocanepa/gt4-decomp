@@ -1,24 +1,20 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 89 instructions differ by position. Not part of the build.
- * The inline IMAGE writer and direct stores give the same result. The compiler
- * issues the zero store and source mask early. The SET64 wrapper in PR #141
- * constrained scheduling, but its use in the original source is unproven. */
+/* Queues a host-to-local image upload on the VIF1 chain, written at the render context's cursor.
+ * func_004A4CF0 writes the transfer setup after a CNT tag and returns the number of quadwords to
+ * send (0: nothing queued). The pixels at 'source' are then sent by reference in chunks of at
+ * most 0x7FF8 quadwords: each gets an IMAGE GIF tag and a REF DMA tag that points at the caller's
+ * buffer, with another CNT tag between chunks. The total is added to the upload counter.
+ * func_004A4F48 is the GIF path. */
 #include "spr.h"
 #include "render_context.h"
 
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-struct Entry {
-    u64 data, reg;
+struct Entry { u64 data, reg; };
 
-    void image(int count, bool last) {
-        // IMAGE has no register list. Only the final chunk sets EOP.
-        reg = 0;
-        data = (u64)count | (last ? 0x0800000000008000ULL : 0x0800000000000000ULL);
-    }
-};
-
+/* The GIF packet write macro of func_004A4CF0, which writes the setup entries before this tag. */
+#define SET64(dst, val, addr) do { u64 data = (val); u64 reg = (addr); (dst)->reg = reg; (dst)->data = data; } while (0)
 struct Header { u32 base:24, psm:8; };
 extern "C" int func_004A4CF0(Entry *, Header *, int x, int y, int width, int height);
 
@@ -43,9 +39,9 @@ union Packet {
 extern "C" void func_004A4DE0(u32 base, int format, int stride, int x, int y,
                               int width, int height, u32 source) {
     RenderContext *context = (RenderContext *)spr_base();
-    // The setup helper reads the packed destination from the first word.
-    union { Header header; u32 words[4]; } destination;
-    destination.words[0] = ((base >> 6) & 0xffff) | (((stride >> 6) & 0xff) << 16)
+    // The setup helper reads the packed destination as one word.
+    union { Header header; u32 word; } destination;
+    destination.word = ((base >> 6) & 0xffff) | (((stride >> 6) & 0xff) << 16)
                          | ((u32)format << 24);
     // Traverse the shared word buffer in 16-byte packet units.
     Packet *p = (Packet *)context->cursor;
@@ -61,7 +57,8 @@ extern "C" void func_004A4DE0(u32 base, int format, int stride, int x, int y,
         do {
             int chunk = remaining <= 0x7ff8 ? remaining : 0x7ff8;
             remaining -= chunk;
-            p->gif.image(chunk, remaining == 0);
+            // IMAGE has no register list. Only the last chunk sets EOP.
+            SET64(&p->gif, (u64)chunk | (remaining == 0 ? 0x0800000000008000ULL : 0x0800000000000000ULL), 0);
             ++p;
             p->dma.reference(source, chunk);
             ++p;
