@@ -1,4 +1,26 @@
-# Coverage map (2026-10-23)
+# Coverage map
+
+## Current, verified progress
+
+Use the [live report](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.json)
+and its [build provenance](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.meta.json)
+for today's matched and missing functions. With that report and the corresponding local build,
+`python tools/coverage.py --top 30` shows the largest remaining units, and
+[near_misses/README.md](../near_misses/README.md) lists research drafts. Near misses are not matches.
+The matched-function count and the count fully linked from source are distinct.
+
+Inventory classification is also distinct from code recovery: the split at `00616F24` is
+a 700-word constructor-pointer table in .text, not an executable function. Splat explicitly
+labels it as data, and `func_005BC4C8` consumes it as a pointer list. The original executable
+and all split boundaries are preserved; a data-only entry is not a decompilation target.
+Only independently reviewed entries in `config/noncode_text_splits.txt` can be excluded;
+a direct call target or ambiguous split is retained for further review. Other word-only
+Splat labels may contain real code (e.g. `004A03C0`, called by `004A0398`).
+
+## Historical snapshot (2026-10-23)
+
+The tables and rankings below are the original October snapshot, not the current backlog.
+Use the report above when selecting functions to work on.
 
 What is matched and what is missing, by logic rather than by address. Numbers from
 `python tools/coverage.py` (progress/report.json built from commit `0d69f6ab`: **30,106 of 30,876

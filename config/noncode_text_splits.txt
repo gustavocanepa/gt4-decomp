@@ -1,0 +1,7 @@
+# Reviewed non-function splits in .text (not original handwritten ASM).
+# Keep every split boundary and every byte in the full build.
+# Splat labels and word directives alone are not proof.
+# SCUS-97328 v1.01: 700-word constructor list, D_00616F24[] consumed by
+# func_005BC4C8; 690 words point to inventoried functions, sentinel/terminators,
+# no direct jump/call/conditional branch into the range. Keep as data, not code.
+00616F24
