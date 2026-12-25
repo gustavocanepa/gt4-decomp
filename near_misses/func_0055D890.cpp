@@ -1,18 +1,23 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 252 of 319 instructions differ (local isolated check). Not part of the build.
- * Seven mode entries follow 0055DE50 and 0055CE78; field semantics remain provisional. */
+/* NOT MATCHING: 221 of 318 instructions differ. Not part of the build. */
 /* Per-tick voice update (func_0055DF70 calls it for each voice under the sound lock).
  * For an enabled voice: tracks the key-on state of its SPU2 channel (counting ticks while the
  * key is on, releasing the voice once it drops); steps the volume and pan ramps; when anything
  * changed, recomputes the left/right output levels from volume, mix, expression and the pan
- * table (silent when muted, mono-averaged when the bank is mono) and flags them dirty. Then
+ * table (silent when muted, averaged when the output mode is mono) and flags them dirty. Then
  * advances the pitch-bend ramp and the vibrato LFO and, if pitch inputs changed, converts the
- * pitch (semitone*192 + cents) into an SPU2 pitch word, flagged dirty. Layout is provisional. */
+ * pitch (192 steps per octave) into an SPU2 pitch word, flagged dirty.
+ *
+ * Flags, as the merged setters and func_0055DF70 use them: +0x1F "an input of the output levels
+ * changed" and +0x20 "a pitch input changed" are set by the setters (func_0055CF68, func_0055CF88,
+ * func_0055CFB8, func_0055CFD8, func_00559EB0) and consumed here; +0x2B "levels +0x96/+0x98 to send"
+ * and +0x2C "pitch +0x90 to send" are set here and consumed by func_0055DF70. */
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
+typedef unsigned long u64;
 
 /* Linear ramp stepped by func_0055D470 (or inline for the pitch-bend ramp). */
 struct Ramp {
@@ -32,12 +37,20 @@ struct Vibrato {
     u32 phase;
 };
 
-struct ModeLevel { s32 volume; s32 b; s32 c; };
+struct Voice;
 
-struct Bank {
-    s32 stereo;
-    char pad4[0x48];
-    ModeLevel mode[7];
+/* One entry per voice kind (Voice::kind, 0..6): func_0055C928 writes the level, func_0055C648 calls
+ * 'released' and func_0055C860 calls 'outputModeChanged'. */
+struct KindEntry {
+    s32 level;
+    void (*released)(Voice *);
+    void (*outputModeChanged)(s32);
+};
+
+struct VoiceSystem {
+    s32 outputMode;       /* 0: mono (SystemSoundGetOutputMode) */
+    char ctl[2][0x24];    /* per-core effect and master volume settings */
+    KindEntry kinds[7];   /* 0x4C */
 };
 
 struct Counter {
@@ -49,16 +62,17 @@ extern "C" const u8 D_006C8AC0[][2]; /* pan law: {left, right} per pan 0..127 */
 
 static inline s32 clamp(s32 x, s32 lo, s32 hi)
 {
-    if (x < lo) return lo;
-    if (hi < x) return hi;
-    return x;
+    s32 r = x;
+    if (x < lo) r = lo;
+    if (hi < x) r = hi;
+    return r;
 }
 
 extern "C" int abs(int);
 
 struct Voice {
-    char pad00[0x8];
-    Bank *bank;
+    u64 selectionMask;
+    VoiceSystem *system;  /* 0x08 */
     char padC[8];
     Counter keyTicks;     /* 0x14 */
     u16 channel;          /* 0x18 */
@@ -66,20 +80,20 @@ struct Voice {
     char pad1C;
     u8 mute;              /* 0x1D */
     u8 hold;              /* 0x1E: freezes bend/vibrato */
-    u8 levelChanged;      /* 0x1F */
+    u8 levelsChanged;     /* 0x1F */
     u8 pitchChanged;      /* 0x20 */
     u8 panRamping;        /* 0x21 */
     u8 bendRamping;       /* 0x22 */
     u8 volumeRamping;     /* 0x23 */
     u8 vibrato;           /* 0x24 */
     char pad25[6];
-    u8 levelDirty;        /* 0x2B */
+    u8 levelsDirty;       /* 0x2B */
     u8 pitchDirty;        /* 0x2C */
     char pad2D[3];
-    s32 mode;             /* 0x30 */
+    s32 kind;             /* 0x30: 0 when free */
     s32 f34, f38, f3C, f40, f44, f48;
     s32 master;           /* 0x4C */
-    s32 f50;              /* extra mix level for mode 2 */
+    s32 f50;              /* extra mix level for kind 2 */
     s32 volume;           /* 0x54 */
     s32 expression;       /* 0x58 */
     s32 mix;              /* 0x5C */
@@ -108,11 +122,11 @@ struct Voice {
     {
         s32 v = volume;
         v = v * master >> 14;
-        v = v * bank->mode[mode].volume >> 14;
+        v = v * system->kinds[kind].level >> 14;
         v = v * expression / 127;
         v = v * mix / 127;
         v = v * rampVolume / 127;
-        if (mode == 2)
+        if (kind == 2)
             v = v * f50 / 127;
         return v;
     }
@@ -134,7 +148,7 @@ extern "C" void func_0055D890(Voice *p)
     if (p->enabled() == 0)
         return;
 
-    if (p->mode != 0) {
+    if (p->kind != 0) {
         if (p->keyTicks.n == 0) {
             if (func_0055E6A8(p->channel))
                 p->keyTicks.inc();
@@ -145,8 +159,8 @@ extern "C" void func_0055D890(Voice *p)
         }
     }
 
-    int changed = p->levelChanged != 0;
-    p->levelChanged = 0;
+    int changed = p->levelsChanged != 0;
+    p->levelsChanged = 0;
     if (p->volumeRamping) {
         Ramp *a = &p->volumeRamp;
         if (func_0055D470(a, &p->rampVolume))
@@ -163,7 +177,7 @@ extern "C" void func_0055D890(Voice *p)
     if (changed) {
         if (p->mute) {
             p->levelL = 0;
-            p->levelDirty = 1;
+            p->levelsDirty = 1;
             p->levelR = 0;
         } else {
             s32 pan = p->currentPan();
@@ -174,12 +188,12 @@ extern "C" void func_0055D890(Voice *p)
             s32 r = v * gainR / 127 * p->scaleR >> 14;
             p->levelL = clamp(l, -0x4000, 0x3FFF);
             p->levelR = clamp(r, -0x4000, 0x3FFF);
-            if (p->bank->stereo == 0) {
+            if (p->system->outputMode == 0) {
                 s32 avg = (abs(p->levelL) + abs(p->levelR)) / 2;
                 p->levelL = avg;
                 p->levelR = avg;
             }
-            p->levelDirty = 1;
+            p->levelsDirty = 1;
         }
     }
 
@@ -224,8 +238,8 @@ extern "C" void func_0055D890(Voice *p)
 
     if (update) {
         s32 range = p->bendRange;
-        if (p->mode == 1) {
-            /* mode 1 folds the raw fine tune into the pitch and ignores vibrato */
+        if (p->kind == 1) {
+            /* kind 1 folds the raw fine tune into the pitch and ignores vibrato */
             fine = p->fine;
             pitch += (fine - 0x40) * range / 4;
             fine = 0x40;
