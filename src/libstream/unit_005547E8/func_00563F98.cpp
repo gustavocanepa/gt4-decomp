@@ -19,7 +19,7 @@ struct BlockRequest {
     unsigned char *blocks;               /* 0x00 */
     int macroblock_type;                 /* 0x04 */
     int picture_coding_type;             /* 0x08 */
-    int coded_block_pattern;             /* 0x0C */
+    int dct_type;                        /* 0x0C */
     int quantizer_scale;                 /* 0x10 */
     int unknown14[4];
     int reset_dc_predictors;             /* 0x24 */
@@ -49,7 +49,7 @@ extern BlockRequest D_00654DC8;
 extern "C" int func_00564558(int *MBA, int *MBAinc);
 extern "C" unsigned func_00563198(int bits);
 extern "C" int func_00568568(void);
-extern "C" void func_00564368(int *macroblock_type, int *coded_block_pattern, MacroblockState *mb);
+extern "C" int func_00564368(int *macroblock_type, int *dct_type, MacroblockState *mb);
 extern "C" int func_00563158(int bits);
 extern "C" int func_005686B0(MacroblockState *mb, int s, int h_r_size, int v_r_size);
 extern "C" int func_00568248(BlockRequest *request);
@@ -66,7 +66,7 @@ extern "C" int func_00563F98(int MBAmax)
     int MBA;
     int MBAinc;
     int macroblock_type;
-    int coded_block_pattern;
+    int dct_type;
     unsigned char *blocks;
     int ret;
 
@@ -90,7 +90,7 @@ extern "C" int func_00563F98(int MBAmax)
         }
 
         if (MBAinc == 1) {
-            func_00564368(&macroblock_type, &coded_block_pattern, &mb);
+            func_00564368(&macroblock_type, &dct_type, &mb);
             mb.stwtype = 0;
             if (macroblock_type & MACROBLOCK_QUANT)
                 D_00654DC8.quantizer_scale = func_00563158(5);
@@ -107,7 +107,7 @@ extern "C" int func_00563F98(int MBAmax)
             func_005A48D8(SCRATCHPAD + 0x780, 0, 0x300);
             D_00654DC8.picture_coding_type = D_00654DA0;
             D_00654DC8.macroblock_type = macroblock_type;
-            D_00654DC8.coded_block_pattern = coded_block_pattern;
+            D_00654DC8.dct_type = dct_type;
             D_00654DC8.blocks = blocks;
             if (func_00568248(&D_00654DC8) == 3)
                 return 0;
