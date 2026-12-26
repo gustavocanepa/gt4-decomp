@@ -1,39 +1,43 @@
-/* Reads the macroblock modes of one macroblock, modelled on the MPEG Software
-   Simulation Group's mpeg2decode macroblock_modes() (getpic.c) without the
-   spatial scalability weights: macroblock_type from func_005684E0, the
-   frame/field motion type (2 bits, or MC_FRAME for frame pictures with
-   frame_pred_frame_dct), the motion vector count, format, dual-prime and
-   field-vector scale flags derived from it, and the frame/field DCT type
-   (1 bit). Always returns 0. */
+/* Adapted from macroblock_modes() of the MPEG Software Simulation Group's mpeg2decode (getpic.c).
+ * licence: mpeg-ssg (see THIRD_PARTY.md; the notice of the original file follows) */
 
-/* Dual-prime state read by the motion vector decoder (func_005687A0). */
-typedef struct Dmv {
-    int on;                              /* 0x00 */
-    int dmvector[2];                     /* 0x04 */
-} Dmv;
+/* getpic.c, picture decoding                                               */
 
-/* How the motion vectors of a macroblock are coded (tables 6-17 and 6-18). */
-typedef struct VectorFormat {
-    int mvscale;                         /* 0x00 */
-    int mv_format;                       /* 0x04 */
-    int motion_vector_count;             /* 0x08 */
-} VectorFormat;
+/* Copyright (C) 1996, MPEG Software Simulation Group. All Rights Reserved. */
 
-/* Per-macroblock prediction state (func_00563F98's mb). */
-typedef struct MacroblockState {
-    VectorFormat format;                 /* 0x00 */
-    int motion_type;                     /* 0x0C */
-    int stwtype;                         /* 0x10 */
-    Dmv dmv;                             /* 0x14 */
-    int unknown20[4];                    /* 0x20 */
-    int PMV[2][2][2];                    /* 0x30 */
-    int motion_vertical_field_select[2][2]; /* 0x50 */
-} MacroblockState;
+/*
+ * Disclaimer of Warranty
+ *
+ * These software programs are available to the user without any license fee or
+ * royalty on an "as is" basis.  The MPEG Software Simulation Group disclaims
+ * any and all warranties, whether express, implied, or statuary, including any
+ * implied warranties or merchantability or of fitness for a particular
+ * purpose.  In no event shall the copyright-holder be liable for any
+ * incidental, punitive, or consequential damages of any kind whatsoever
+ * arising from the use of these programs.
+ *
+ * This disclaimer of warranty extends to the user of these programs and user's
+ * customers, employees, agents, transferees, successors, and assigns.
+ *
+ * The MPEG Software Simulation Group does not represent or warrant that the
+ * programs furnished hereunder are free of infringement of any third-party
+ * patents.
+ *
+ * Commercial implementations of MPEG-1 and MPEG-2 video, including shareware,
+ * are subject to royalty fees to patent holders.  Many of these patents are
+ * general enough such that they are unavoidable regardless of implementation
+ * design.
+ *
+ */
 
-#define MACROBLOCK_INTRA 1
-#define MACROBLOCK_PATTERN 2
-#define MACROBLOCK_MOTION_BACKWARD 4
-#define MACROBLOCK_MOTION_FORWARD 8
+/* Reads the modes of one macroblock: its type (func_005684E0), the frame/field motion type (2 bits, or
+ * MC_FRAME for frame pictures with frame_pred_frame_dct), the vector count and format, the dual-prime and
+ * field-vector scale flags that follow from it, and the frame/field DCT type (1 bit). Always returns 0.
+ * Changes from the public source: no fault check, spatial scalability weights or concealment vectors; the motion
+ * type starts at -39; the vector format and dual-prime results are written through struct pointers. */
+
+#include "libstream/mpeg_macroblock.h"
+
 #define FRAME_PICTURE 3
 #define MC_FIELD 1
 #define MC_FRAME 2
@@ -50,8 +54,8 @@ extern int D_00654DC0;                   /* frame_pred_frame_dct */
 int func_005684E0(int picture_coding_type);
 int func_00563158(int bits);
 
-static __inline__ void macroblock_modes(int *pmb_type, int *pmotion_type, VectorFormat *format,
-                                        Dmv *dmv, int *pdct_type)
+static __inline__ void macroblock_modes(int *pmb_type, int *pmotion_type, MpegVectorFormat *format,
+                                        MpegDualPrime *dmv, int *pdct_type)
 {
     int mb_type;
     int motion_type = MC_NONE;
@@ -100,7 +104,7 @@ static __inline__ void macroblock_modes(int *pmb_type, int *pmotion_type, Vector
     dmv->on = dual_prime;
 }
 
-int func_00564368(int *macroblock_type, int *dct_type, MacroblockState *mb)
+int func_00564368(int *macroblock_type, int *dct_type, MpegMacroblockState *mb)
 {
     macroblock_modes(macroblock_type, &mb->motion_type, &mb->format, &mb->dmv, dct_type);
     return 0;

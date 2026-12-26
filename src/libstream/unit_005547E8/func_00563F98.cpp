@@ -3,16 +3,7 @@
    Simulation Group's mpeg2decode slice() (getpic.c), with the block decoding
    done by the IPU into scratchpad memory. */
 
-/* Per-macroblock prediction state shared with the motion vector and
-   prediction helpers. */
-struct MacroblockState {
-    int unknown00[3];
-    int motion_type;                     /* 0x0C */
-    int stwtype;                         /* 0x10 */
-    int unknown14[7];
-    int PMV[2][2][2];                    /* 0x30 */
-    int motion_vertical_field_select[2][2]; /* 0x50 */
-};
+#include "libstream/mpeg_macroblock.h"
 
 /* Parameters handed to the IPU block decoder. */
 struct BlockRequest {
@@ -26,9 +17,6 @@ struct BlockRequest {
 };
 
 #define SCRATCHPAD ((unsigned char *)0x70000000)
-#define MACROBLOCK_INTRA 1
-#define MACROBLOCK_MOTION_BACKWARD 4
-#define MACROBLOCK_MOTION_FORWARD 8
 #define MACROBLOCK_QUANT 0x10
 #define I_TYPE 1
 #define P_TYPE 2
@@ -49,12 +37,12 @@ extern BlockRequest D_00654DC8;
 extern "C" int func_00564558(int *MBA, int *MBAinc);
 extern "C" unsigned func_00563198(int bits);
 extern "C" int func_00568568(void);
-extern "C" int func_00564368(int *macroblock_type, int *dct_type, MacroblockState *mb);
+extern "C" int func_00564368(int *macroblock_type, int *dct_type, MpegMacroblockState *mb);
 extern "C" int func_00563158(int bits);
-extern "C" int func_005686B0(MacroblockState *mb, int s, int h_r_size, int v_r_size);
+extern "C" int func_005686B0(MpegMacroblockState *mb, int s, int h_r_size, int v_r_size);
 extern "C" int func_00568248(BlockRequest *request);
 extern "C" void func_00563258(unsigned bits);
-extern "C" int func_00568940(MacroblockState *mb, int macroblock_type, int bx, int by);
+extern "C" int func_00568940(MpegMacroblockState *mb, int macroblock_type, int bx, int by);
 extern "C" void func_00563E10(int dest, unsigned char *blocks, int add);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 
@@ -62,7 +50,7 @@ extern "C" void *func_005A48D8(void *, int, unsigned int);
    are done, 0 at the next start code and other values on errors. */
 extern "C" int func_00563F98(int MBAmax)
 {
-    MacroblockState mb;
+    MpegMacroblockState mb;
     int MBA;
     int MBAinc;
     int macroblock_type;

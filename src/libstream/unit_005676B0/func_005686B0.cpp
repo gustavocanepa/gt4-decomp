@@ -1,16 +1,18 @@
-struct S { char pad0[8]; int mode; char pad1[0x24]; int first[2][2], second[2][2]; int timing[2][2]; };
+/* Reads the motion vectors of a macroblock for prediction direction s (0 forward, 1 backward). A single
+ * vector is copied to the second slot; otherwise each of the two is preceded by its field select bit. */
+#include "libstream/mpeg_macroblock.h"
 extern "C" int func_00563158(int);
-extern "C" void func_005687A0(S *, int *, int, int);
-extern "C" int func_005686B0(S *self, int i, int a, int b) {
-    if (self->mode == 1) {
-        func_005687A0(self, self->first[i], a, b);
-        self->second[i][0] = self->first[i][0];
-        self->second[i][1] = self->first[i][1];
+extern "C" void func_005687A0(MpegMacroblockState *, int *, int, int);
+extern "C" int func_005686B0(MpegMacroblockState *mb, int s, int h_r_size, int v_r_size) {
+    if (mb->format.motion_vector_count == 1) {
+        func_005687A0(mb, mb->PMV[0][s], h_r_size, v_r_size);
+        mb->PMV[1][s][0] = mb->PMV[0][s][0];
+        mb->PMV[1][s][1] = mb->PMV[0][s][1];
     } else {
-        self->timing[0][i] = func_00563158(1);
-        func_005687A0(self, self->first[i], a, b);
-        self->timing[1][i] = func_00563158(1);
-        func_005687A0(self, self->second[i], a, b);
+        mb->motion_vertical_field_select[0][s] = func_00563158(1);
+        func_005687A0(mb, mb->PMV[0][s], h_r_size, v_r_size);
+        mb->motion_vertical_field_select[1][s] = func_00563158(1);
+        func_005687A0(mb, mb->PMV[1][s], h_r_size, v_r_size);
     }
     return 0;
 }
