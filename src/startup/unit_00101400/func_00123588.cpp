@@ -1,10 +1,5 @@
-#include "types.h"
+#include "graph_view.h"
 
-struct Obj {
-    char pad[2];
-    u8 unk2;
-};
-
-extern "C" f32 func_00123588(struct Obj *arg0) {
-    return (f32)arg0->unk2 / 255.0f;
+extern "C" f32 func_00123588(GraphSample *arg0) {
+    return (f32)arg0->field2 / 255.0f;
 }

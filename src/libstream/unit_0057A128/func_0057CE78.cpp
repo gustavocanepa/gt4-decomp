@@ -1,5 +1,4 @@
-#include "types.h"
-
-extern "C" s32 func_0057CE78(void) {
-    return 1;
+#include "selection_range.h"
+extern "C" bool func_0057CE78(SelectionRange *r, int index) {
+    return true;
 }

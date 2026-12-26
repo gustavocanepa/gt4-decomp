@@ -38,8 +38,9 @@ struct Obj {
 extern Rep D_00659FA8;
 extern char D_0069CE20[];
 struct Event { char pad[0x20]; int key; };
-extern "C" int func_002DB188(Obj *, int);
-extern "C" int func_002DB240(Obj *, int);
+struct SelectBoxRangeOwner;
+extern "C" bool func_002DB188(SelectBoxRangeOwner *, int);
+extern "C" bool func_002DB240(SelectBoxRangeOwner *, int);
 extern "C" int mWidget__onKeyPress(Obj *, int, Event *);
 extern "C" int func_00265D00(Obj *);
 extern "C" void func_002DAB50(Obj *, int) throw();
@@ -92,12 +93,12 @@ extern "C" int mSelectBox__onKeyPress(Obj *self, int arg1, Event *event) {
     int changed = 0;
     int key = event->key;
     if (self->orientation == 0) {
-        if (key == 0xFF51 || key == 0xFF96) changed = func_002DB240(self, 1);
-        else if (key == 0xFF53 || key == 0xFF98) changed = func_002DB188(self, 1);
+        if (key == 0xFF51 || key == 0xFF96) changed = func_002DB240((SelectBoxRangeOwner *)self, 1);
+        else if (key == 0xFF53 || key == 0xFF98) changed = func_002DB188((SelectBoxRangeOwner *)self, 1);
         else unknown = 1;
     } else {
-        if (key == 0xFF52 || key == 0xFF97) changed = func_002DB240(self, 1);
-        else if (key == 0xFF54 || key == 0xFF99) changed = func_002DB188(self, 1);
+        if (key == 0xFF52 || key == 0xFF97) changed = func_002DB240((SelectBoxRangeOwner *)self, 1);
+        else if (key == 0xFF54 || key == 0xFF99) changed = func_002DB188((SelectBoxRangeOwner *)self, 1);
         else unknown = 1;
     }
     if (func_00265D00(self)) {

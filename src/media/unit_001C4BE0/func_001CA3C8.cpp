@@ -5,7 +5,7 @@ struct Obj {
     char pad0[0x1C];
     s32 f1c;
     char pad1[0x3C - 0x20];
-    s32 f3c;
+    volatile s32 f3c;
     char pad2[0x48 - 0x40];
     s32 f48;
     void *f4c;

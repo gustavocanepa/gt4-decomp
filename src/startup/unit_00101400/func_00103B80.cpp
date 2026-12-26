@@ -11,7 +11,8 @@ void func_00102840(void *);
 void func_001031D0();
 void func_001031F0(void *, void *);
 s32 func_00103B40(const char *) throw();
-void func_00498B28(void *);
+struct RelocAsset;
+RelocAsset *func_00498B28(RelocAsset *);
 char *func_00575070(s32);
 void func_005788B8(void *);
 void *exception__structor_0(s32);
@@ -29,7 +30,7 @@ extern Obj D_006DE820;
 extern "C" void func_00103B80(void) {
     if (D_00618300 == 0) {
         D_00618300 = (s32)D_0068C080;
-        func_00498B28(D_0068C080);
+        func_00498B28((RelocAsset *)D_0068C080);
     }
     s32 *secondSlot = &D_00618304;
     if (*secondSlot == 0) {

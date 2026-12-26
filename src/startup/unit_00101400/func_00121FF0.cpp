@@ -8,8 +8,7 @@ extern const char imperialDistanceFormat[] __asm__("D_0068DD90");
 extern const char speedKmhFormat[] __asm__("D_0068DD98");
 extern const char speedMphFormat[] __asm__("D_0068DDA8");
 
-typedef int s32;
-typedef float f32;
+#include "graph_view.h"
 
 struct Obj {
     char pad0[0x2A8];
@@ -47,10 +46,9 @@ struct Font {
 };
 
 struct Vtx { f32 x, y, z; };
-struct E16 { char b[16]; };
 
 extern Font *PDISTD__global_font_manager;
-extern E16 D_00618770[];
+extern GraphColor D_00618770[];
 
 extern "C" f32 func_0011DBE8(void *, int, f32);
 extern "C" void func_00120540(f32, f32, f32, f32);
@@ -69,7 +67,7 @@ extern "C" void func_004A2808(s32, f32);
 extern "C" Vtx *pglAllocatePacket(s32);
 extern "C" void func_004A7288(f32, f32, f32, f32, f32, f32);
 extern "C" void func_004AB040(s32);
-extern "C" void func_004AB2B0(E16 *);
+extern "C" void func_004AB2B0(float *);
 extern "C" void func_004AB2E8(f32, f32, f32);
 
 static inline void setScale(Font *f, f32 a, f32 b) {
@@ -137,7 +135,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
         if (py - 30.0f < lo) {
             sideA = 1.0f;
         }
-        func_004AB2B0(&D_00618770[0]);
+        func_004AB2B0(D_00618770[0].rgba);
         func_001205D8(&px, &py, dirA, sideA);
         f32 xx = self->f2EC * 0.5f;
         f32 yy = self->f2F4 - py;
@@ -163,7 +161,7 @@ extern "C" void func_00121FF0(Obj *self, s32 arg1, s32 arg2, f32 y) {
         if (py - 30.0f < lo) {
             sideB = 1.0f;
         }
-        func_004AB2B0(&D_00618770[1]);
+        func_004AB2B0(D_00618770[1].rgba);
         func_001205D8(&px, &py, inv2, sideB);
         func_00490890(PDISTD__global_font_manager, self->f2EC * 0.5f + 45.0f, self->f2F4 - py);
         if (self->f2B8 != 0) {

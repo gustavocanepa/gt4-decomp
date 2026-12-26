@@ -1,19 +1,10 @@
-struct Obj {
-    int pos;
-    int f4;
-    int size;
-    int busy;
-};
-
-extern "C" bool func_0057CE78(Obj *o, int pos);
-
-extern "C" bool func_0057CEC8(Obj *o) {
-    if (o->busy != 0) {
+#include "selection_range.h"
+extern "C" bool func_0057CE78(SelectionRange *r, int index);
+extern "C" bool func_0057CEC8(SelectionRange *r) {
+    if (r->repeat)
         return false;
-    }
-    int next = o->pos + 1;
-    if (next >= o->size) {
+    int next = r->cur + 1;
+    if (next >= r->max)
         return true;
-    }
-    return !func_0057CE78(o, next);
+    return !func_0057CE78(r, next);
 }

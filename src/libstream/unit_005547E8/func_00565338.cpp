@@ -71,7 +71,9 @@ struct Queue {
 struct Obj {
     Queue queue;
     Node nodes[2];
-    char pad48[0x14];
+    s32 mode;
+    s32 slot[2];
+    s32 flag[2];
     s32 sema;
 };
 

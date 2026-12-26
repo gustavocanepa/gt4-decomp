@@ -70,7 +70,8 @@ extern "C" float func_00359568(float, void *);
 extern "C" float func_0036CC40(float, float);
 extern "C" float func_0036CCD8(float, float, float, float);
 extern "C" int func_003F7C80(void);
-extern "C" float func_003F7CA8(float, float, Param *, int);
+struct SteeringParam;
+extern "C" float func_003F7CA8(float, float, SteeringParam *, int);
 extern "C" float func_003F7E20(void *, int);
 extern "C" void func_0040CC58(void *);
 
@@ -87,7 +88,7 @@ extern "C" void func_003F7EA8(char *self)
 
     for (i = 0; i < spec->count; i++) {
         w = &WH(self, i);
-        if (spec->type != 1) w->angle = func_003F7CA8(sub->f468, 0.0f, param, i);
+        if (spec->type != 1) w->angle = func_003F7CA8(sub->f468, 0.0f, (SteeringParam *)param, i);
         else w->angle = func_003F7E20(self, i);
     }
     func_0040CC58(self);

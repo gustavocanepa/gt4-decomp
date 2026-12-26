@@ -1,21 +1,17 @@
 #include "types.h"
 
-struct Range {
-    char pad0[4];
-    s32 lo;
-    s32 hi;
-};
+#include "selection_range.h"
 
-extern "C" void func_0057CD48(Range *r);
+extern "C" void func_0057CD48(SelectionRange *r);
 
-extern "C" void func_0057CE08(Range *arg0, s32 arg1) {
+extern "C" void func_0057CE08(SelectionRange *arg0, s32 arg1) {
     s32 next = arg1 - 1;
     s32 lt;
 
-    arg0->hi = arg1;
-    lt = arg0->lo < arg1;
+    arg0->max = arg1;
+    lt = arg0->min < arg1;
     if (lt == 0) {
-        arg0->lo = next;
+        arg0->min = next;
     }
     func_0057CD48(arg0);
 }

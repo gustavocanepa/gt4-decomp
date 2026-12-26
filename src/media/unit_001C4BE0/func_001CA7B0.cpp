@@ -2,9 +2,9 @@
 
 struct Self1CA7B0 {
     char pad0[0x3C];
-    s32 f3c;
-    s32 f40;
-    s32 f44;
+    volatile s32 f3c;
+    volatile float f40;
+    volatile s32 f44;
     s32 f48;
     s32 f4c;
     s32 f50;
@@ -38,8 +38,8 @@ extern "C" s32 func_001CA7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *t = (s32 *)func_00578968(buf, p10, 0);
     t[0x10] = 1;
     self->f3c = 1;
+    self->f40 = 0.0f;
     self->f44 = 0;
-    self->f40 = 0;
     func_005788B8(t);
     return 0;
 }

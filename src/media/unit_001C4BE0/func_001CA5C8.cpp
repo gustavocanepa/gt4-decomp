@@ -1,7 +1,7 @@
 typedef void (*Done)(void *arg, int ok, const char *msg);
 struct Req {
     char pad[0x3C];
-    int m3C;
+    volatile int m3C;
     char pad2[0x48 - 0x40];
     int state;
     Done done;
