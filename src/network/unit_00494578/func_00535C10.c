@@ -1,6 +1,6 @@
 #include "types.h"
 extern char D_008686B8[];
-void func_00531738(char *a);
+void func_00531738(void *);
 void func_00535D48(void *a, s32 i);
 void func_00535C10(char *arg0) {
     s32 i;

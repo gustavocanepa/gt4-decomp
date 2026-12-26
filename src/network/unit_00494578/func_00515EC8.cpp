@@ -1,6 +1,8 @@
-extern void func_00515EE8(void);
+/* compiler: ee-gcc2.96-nosib */
+#include "stream_record.h"
+extern "C" StreamRecord *func_00515EE8(unsigned int);
 
-void func_00515EC8(void)
+extern "C" StreamRecord *func_00515EC8(unsigned int index)
 {
-    func_00515EE8();
+    return func_00515EE8(index);
 }

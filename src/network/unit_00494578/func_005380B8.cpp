@@ -1,21 +1,17 @@
 #include "types.h"
 
-struct Obj {
-    s32 unk0;
-    s32 unk4;
-    char pad8[4];
-    s32 unkC;
-};
+#include "stream_record.h"
 
-extern "C" s32 func_005380B8(struct Obj *arg0) {
+extern "C" s32 func_005380B8(void *ring) {
+    ByteStream *arg0 = (ByteStream *)ring;
     s32 var_v0;
 
     var_v0 = 2;
     if (arg0 != 0) {
-        arg0->unk0 = 0;
+        arg0->head = 0;
         var_v0 = 0;
-        arg0->unk4 = 0;
-        arg0->unkC = 0;
+        arg0->tail = 0;
+        arg0->used = 0;
     }
     return var_v0;
 }

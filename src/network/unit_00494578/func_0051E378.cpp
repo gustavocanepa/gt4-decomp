@@ -6,7 +6,7 @@ struct State { int id; int pad; int generation; };
 struct Packet { char pad[8]; int id; char more[0x48]; char stream[1]; };
 extern int D_0064AE18;
 extern "C" int func_00538710(void *,int *);
-extern "C" int func_00538460(void *,int,int);
+extern "C" int func_00538460(void *,int,char *);
 extern "C" int func_00538558(void *,u32 *);
 extern "C" int func_00538630(void *,u8 **);
 extern "C" int func_00538F98(u8 *,u16 *);
@@ -22,7 +22,7 @@ extern "C" int func_0051E378(State *s,Packet *p) {
  void *stream=p->stream;
  func_00538710(stream,&pending);
  if(pending) {
-  int r=func_00538460(stream,1,D_0064AE18);
+  int r=func_00538460(stream,1,(char *)D_0064AE18);
   if(r) return r;
  }
  func_00538558(stream,&available);

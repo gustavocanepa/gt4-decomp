@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_00531738(s32);                         /* extern */
+void func_00531738(void *);                         /* extern */
 
-s32 func_00535D48(s32 arg0, s32 arg1) {
+extern "C" void func_00535D48(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        return func_00531738(arg0 + (arg1 << 2));
+        return func_00531738((char *)arg0 + (arg1 << 2));
     }
 }

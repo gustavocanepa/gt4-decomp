@@ -1,3 +1,4 @@
+#include "stream_record.h"
 struct Node {unsigned char flag,p1,type,p3;int owner,cur;char pad[0x2c];int *arr;};
 struct Entry {int a,b,start,len;unsigned pos,count;};
 struct Event {int type,obj,idx,data;};
@@ -11,10 +12,10 @@ extern "C" Entry* func_0051B8A8(int,unsigned);
 extern "C" int func_00515F98(int*,int) throw();
 extern "C" int func_00519748(int,int,int*);
 extern "C" Node* func_00515DD8(unsigned) throw();
-extern "C" Node* func_00515EC8(unsigned) throw();
+extern "C" StreamRecord* func_00515EC8(unsigned) throw();
 extern "C" void func_00516030(int,int,unsigned) throw();
 extern "C" void func_00516130(int) throw();
-extern "C" void func_00531738(int*);
+extern "C" void func_00531738(void *);
 extern "C" void func_0051B9B8(int,unsigned);
 extern "C" void func_00519468(int obj,int idx){
  Event event;int value;int i=0x100;int result=i;
@@ -44,7 +45,7 @@ extern "C" void func_00519468(int obj,int idx){
  if(i<entry->start+entry->len){int active=1;signed char *f=D_00862670+i;do{if(*f==active)*f=0;i++;f++;}while(i<entry->start+entry->len);}
  if(entry->pos<0x200){
   unsigned k=0;
-  for(;k<entry->count;){Node *n=func_00515EC8(k+entry->pos);k++;if(n){if(n->flag==2 && n->type)func_00531738((int*)((char*)n+0x10));n->flag=0;}}
+  for(;k<entry->count;){StreamRecord *n=func_00515EC8(k+entry->pos);k++;if(n){if(n->state==2 && n->buffered)func_00531738(&n->base);n->state=0;}}
  }
  func_0051B9B8(obj,idx);
 }

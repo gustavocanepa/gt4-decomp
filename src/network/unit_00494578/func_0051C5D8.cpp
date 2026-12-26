@@ -16,13 +16,13 @@ extern "C" {
 s32 func_0051BE28() throw();
 void func_0051BE60() throw();
 Tab *func_0051DD88(s32);
-s32 func_00538530(void *, s32 *);
+s32 func_00538530(void *, unsigned *);
 }
 
 extern "C" s32 func_0051C5D8(s32 a0, u32 *o1, u32 *o2, u32 *o3, u32 *o4)
 {
-    s32 sp0;
-    s32 sp4;
+    unsigned sp0;
+    unsigned sp4;
     s32 sp10;
     u32 t3, t2, t6, t5;
     u32 i;
