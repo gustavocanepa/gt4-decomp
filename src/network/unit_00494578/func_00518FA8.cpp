@@ -1,9 +1,10 @@
 #include "types.h"
+#include "stream_record.h"
 
 extern "C" {
 
 extern s8 D_00854038[];
-s8 *func_00515EC8(u32 arg0);                        /* extern */
+StreamRecord *func_00515EC8(u32 arg0);                        /* extern */
 
 struct func_00518FA8_arg0 {
     s32 unk0;
@@ -21,7 +22,7 @@ void func_00518FA8(struct func_00518FA8_arg0 *arg0) {
     s32 k;
     u32 j;
     s8 *p;
-    s8 *r;
+    StreamRecord *r;
 
     if (arg0 != 0) {
         if (arg0->unk8 < 0x1000) {
@@ -48,7 +49,7 @@ void func_00518FA8(struct func_00518FA8_arg0 *arg0) {
                     r = func_00515EC8(j + arg0->unk10);
                     j += 1;
                     if (r != 0) {
-                        *r = 1;
+                        r->state = 1;
                     }
                 } while (j < (u32)arg0->unk14);
             }

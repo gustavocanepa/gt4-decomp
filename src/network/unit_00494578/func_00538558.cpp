@@ -1,22 +1,18 @@
 #include "types.h"
 
-struct Obj {
-    u32 lo;      /* 0x0 */
-    u32 hi;      /* 0x4 */
-    s32 unk8;    /* 0x8 */
-    s32 c;       /* 0xC */
-};
+#include "stream_record.h"
 
-extern "C" s32 func_00538558(Obj *p, s32 *out) {
+extern "C" s32 func_00538558(void *ring, unsigned *out) {
+    ByteStream *p = (ByteStream *)ring;
     s32 ret = 2;
     if (p != 0 && out != 0) {
-        if (p->c != 0) {
-            u32 a = p->lo;
-            u32 b = p->hi;
+        if (p->used != 0) {
+            u32 a = p->head;
+            u32 b = p->tail;
             if (a < b) {
                 *out = b - a;
             } else {
-                *out = p->unk8 - a;
+                *out = p->capacity - a;
             }
         } else {
             *out = 0;

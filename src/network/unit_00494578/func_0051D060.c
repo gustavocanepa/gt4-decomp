@@ -12,12 +12,12 @@ extern void *D_0064AE18;
 extern ObjX *func_0051DD50();
 extern int func_0051F930(Item *, void *, int, int);
 extern int func_0051FD80(int);
-extern int func_00538338(void *, char *, int);
-extern int func_00538530(char *, int *);
+extern int func_00538338(char *, void *, unsigned);
+extern int func_00538530(void *, unsigned *);
 
 extern void func_0051D060() {
     int sp[4];
-    int out;
+    unsigned out;
     unsigned i;
     Item *c;
     Item **pp;
@@ -32,11 +32,11 @@ extern void func_0051D060() {
             func_00538530(t, &out);
             if (out != 0) {
                 func_0051FD80(out);
-                if (func_00538338(D_0064AE18, t, out) == 0) {
+                if (func_00538338((char *)D_0064AE18, t, out) == 0) {
                     func_0051F930(c, D_0064AE18, out, 0x2710);
                     if (func_00538530(t, &out) == 0 && out != 0) {
                         func_0051FD80(out);
-                        if (func_00538338(D_0064AE18, t, out) == 0)
+                        if (func_00538338((char *)D_0064AE18, t, out) == 0)
                             func_0051F930(c, D_0064AE18, out, 0x2710);
                     }
                 }

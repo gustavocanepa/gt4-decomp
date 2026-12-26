@@ -1,8 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Obj { int pos, tail, end, used; };
-extern "C" int func_00538530(Obj *, unsigned *);
-extern "C" int func_00538418(Obj *, int) throw();
-extern "C" int func_005380D8(Obj *o, unsigned n) {
+#include "stream_record.h"
+extern "C" int func_00538530(void *, unsigned *);
+extern "C" int func_00538418(void *, int) throw();
+extern "C" int func_005380D8(void *ring, unsigned n) {
+    ByteStream *o = (ByteStream *)ring;
     unsigned avail = 0;
     int result = 2;
     if (o == 0) return result;
@@ -11,9 +12,9 @@ extern "C" int func_005380D8(Obj *o, unsigned n) {
         if (result != 0) return result;
         result = 200;
         if (avail >= n) {
-        unsigned remain = o->end - o->pos;
-        if (n < remain) o->pos += n;
-        else o->pos = n - remain;
+        unsigned remain = o->capacity - o->head;
+        if (n < remain) o->head += n;
+        else o->head = n - remain;
         o->used -= n;
         } else return result;
         result = func_00538418(o, 0);
