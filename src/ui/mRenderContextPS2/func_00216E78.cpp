@@ -13,7 +13,9 @@ extern "C" void func_004A3230(int);
 extern "C" void func_004A3998(int, float);
 extern "C" void func_004A4550(int, int);
 extern "C" void func_004AB040(int);
-extern "C" void func_00216E78(int unused, Obj *a, void *b, void *c, void *d, int n, int flag, Obj *e, int mode) {
+extern "C" void func_00216E78(const void *unused, void *view, void *b, void *c, void *d, int n, int flag, void *other, int mode) {
+    Obj *a = static_cast<Obj *>(view);
+    Obj *e = static_cast<Obj *>(other);
     long long tmp;
     int i;
     if (n <= 0) n = 1;
