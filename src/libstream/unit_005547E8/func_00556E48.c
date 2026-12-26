@@ -1,11 +1,14 @@
-#include "types.h"
-s32 func_00557090(s32 a, s32 b);
-void func_005570E0(s32 a, s32 b, char *c);
-void func_00557728(s32 a, char *b);
-void func_00556E48(s32 arg0, s32 arg1) {
-    char sp[0x20];
-    if (func_00557090(arg0, arg1) != 0) {
-        func_005570E0(arg0, arg1, sp);
-        func_00557728(arg0, sp);
+/* Moves the platform to a pose: solves the six leg values and sends them. */
+#include "libstream/motion_platform.h"
+
+int func_00557090(struct MotionPlatform *self);
+void func_005570E0(struct MotionPlatform *self, struct PlatformPose *pose, int *out);
+unsigned func_00557728(struct MotionPlatform *self, int *ids);
+
+void func_00556E48(struct MotionPlatform *self, struct PlatformPose *pose) {
+    int values[6];
+    if (func_00557090(self) != 0) {
+        func_005570E0(self, pose, values);
+        func_00557728(self, values);
     }
 }

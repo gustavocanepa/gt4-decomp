@@ -1,9 +1,10 @@
 #include "types.h"
+#include "libstream/motion_platform.h"
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00556CA0();                                /* extern */
-s32 func_00557A70(s32, s32, s32);       /* extern */
+struct MotionPlatform *func_00556CA0(void);
+void func_00557A70(struct MotionPlatform *, s32, s32);
 
 extern char D_0035F700[];
 extern char D_006208B0[];
