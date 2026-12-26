@@ -7,10 +7,11 @@ s32 func_00329F50(void *, s32, const char *);
 s32 func_00435FB0(void);
 void func_00435FD0(void *, s32, s32);
 void func_004AE6B0(Result *, void *);
-s32 func_00578CF0(s32, u32);
+void *func_00578CF0(int align, unsigned size);
 }
 extern char D_006DE8D8[];
-extern s32 D_00618498, D_0061849C, D_00618310, D_00618314, PDISTD__LOCALE;
+extern s32 D_00618498, D_0061849C, D_00618310, PDISTD__LOCALE;
+extern void *D_00618314;
 extern "C" void func_00103D20(void) {
     char path[0x10];
     char obj[0x80];

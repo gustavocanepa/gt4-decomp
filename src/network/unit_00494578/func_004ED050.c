@@ -87,7 +87,7 @@ typedef s64 M2C_UNK64;
 
 #endif
 
-s32 func_00575E60(M2C_UNK, M2C_UNK);                /* extern */
+void *func_00575E60(int align, unsigned size);                /* extern */
 M2C_UNK func_00578048();                            /* extern */
 
 extern char D_006895B8[];
@@ -104,7 +104,7 @@ M2C_UNK func_004ED050(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    temp_v0 = func_00575E60(0x40, 0x20C);
+    temp_v0 = (s32)func_00575E60(0x40, 0x20C);
     M2C_FIELD(arg0, s32 *, 0x40) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x2C) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x30) = 0x20C;

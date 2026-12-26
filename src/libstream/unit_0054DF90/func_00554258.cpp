@@ -1,6 +1,6 @@
 #include "types.h"
 extern "C" {
-s32 func_00578CF0(s32 a, s32 b);
+void *func_00578CF0(int align, unsigned size);
 void func_00578148(void *p, s32 a);
 void func_00578500(s32 a);
 void func_00578168(void *p, s32 a, s32 b, s32 c, s32 d);
@@ -20,7 +20,7 @@ struct D_00689938 : func_00578048 {
     virtual ~D_00689938();
 };
 D_00689938::D_00689938() {
-    s32 v = func_00578CF0(0x40, 0x40);
+    s32 v = (s32)func_00578CF0(0x40, 0x40);
     m3C = v;
     m2C = v;
     m30 = 0x40;

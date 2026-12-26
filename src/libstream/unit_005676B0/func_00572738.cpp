@@ -20,7 +20,7 @@ extern "C" void *func_005722A8(void *, void *, s32) throw();
 extern "C" void func_005722D8(void *, void *, void *) throw();
 extern "C" void func_005722F8(void *, void *) throw();
 extern "C" void func_005723D8(void *, void *) throw();
-extern "C" void *func_005725A8(void *, s32, s32) throw();
+extern "C" void *func_005725A8(Heap *heap, unsigned size, unsigned align);
 extern "C" void func_00572930(void *, void *);
 extern "C" void func_005769F0(void *);
 extern "C" void func_00576A28(void *);

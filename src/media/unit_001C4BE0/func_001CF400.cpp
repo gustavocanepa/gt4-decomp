@@ -6,13 +6,13 @@ struct Self { char p[0x68]; Blob b; };
 struct Obj { char *tbl; };
 extern "C" char *func_001CF3C0(void *, char *);
 extern "C" int func_001CF7D0(Self *);
-extern "C" int func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(int);
 extern "C" void func_001D4D10(H *arg0, int arg1, u32 arg2, int arg3, float f0, float f1);
 extern "C" int func_001CF400(Self *self, Obj *obj) {
     char buf[0x50];
     func_001CF3C0(self, buf);
-    H *h = (H *)func_00575E60(0x40, func_001CF7D0(self));
+    H *h = (H *)(int)func_00575E60(0x40, func_001CF7D0(self));
     *(Blob *)h->d = self->b;
     func_001D4D10(h, 0xE8, 0, 1, 0x1.41b2f2p-2f, 0x1.dfe4p-2f);
     int k = func_001CF7D0(self);

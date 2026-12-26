@@ -4,7 +4,7 @@ extern "C" void func_00576788(s32 arg0);
 extern "C" void func_005767C0(s32 arg0);
 extern "C" char *func_00328C60(char *arg0, s32 arg1);
 extern "C" s32 func_00329530(void);
-extern "C" char *func_00578CF0(s32 arg0, s32 arg1);
+extern "C" void *func_00578CF0(int align, unsigned size);
 
 struct Lock {
     s32 mutex;
@@ -20,7 +20,7 @@ extern "C" char *func_00329050(char *arg0, s32 arg1)
             return func_00328C60(arg0, arg1 + 0x10);
         }
     }
-    char *s0 = func_00578CF0(0x10, arg1 + 0x10);
+    char *s0 = (char *)func_00578CF0(0x10, arg1 + 0x10);
     *(s32 *)(s0 + 0xC) = func_00329530();
     s32 v1 = *(s32 *)(arg0 + 0x48) + 1;
     *(s32 *)(arg0 + 0x48) = v1;

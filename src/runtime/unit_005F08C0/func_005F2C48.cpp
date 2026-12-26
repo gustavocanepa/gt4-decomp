@@ -2,7 +2,7 @@
 struct Item { char b[16]; };
 struct Vec { int alloc; Item *start, *finish, *end; };
 extern "C" void free(void *) throw();
-extern "C" void *func_00575E60(int, unsigned);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_005F2FB8(Item *, Item *, const Item &);
 extern "C" Item *func_005F3000(Item *, Item *, Item *, Item *);
 extern "C" Item *func_005F3050(Item *, unsigned, const Item &, Item *);

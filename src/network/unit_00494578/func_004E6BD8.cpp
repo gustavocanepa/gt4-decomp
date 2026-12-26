@@ -10,7 +10,7 @@ extern "C" void free(void *) throw();
 typedef unsigned int u32;
 extern "C" char *strobe__toUpper(struct Rep *);
 extern "C" u32 func_0057F260(const char *) throw();
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_005A48D8(void *, int, u32);
 struct Rep {
     u32 len, res, ref, selfish;

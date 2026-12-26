@@ -4,6 +4,7 @@
  * allocates 0x6C bytes, func_001031F0 constructs it around the record from func_00575070(0)), hooked into that record at +0x38 and +0x3C,
  * and the object D_006DE820 is constructed and its virtual slot 1 is called. The purpose of the whole group is unknown. */
 #include "types.h"
+#include "libstream/thread.h"
 struct Base { char pad[0x64]; virtual void v0(); virtual void v1(); };
 struct Obj : public Base { char pad2[0x1000]; };
 extern "C" {
@@ -13,8 +14,6 @@ void func_001031F0(void *, void *);
 s32 func_00103B40(const char *) throw();
 struct RelocAsset;
 RelocAsset *func_00498B28(RelocAsset *);
-char *func_00575070(s32);
-void func_005788B8(void *);
 void *exception__structor_0(s32);
 }
 extern s32 D_00618300;
@@ -40,13 +39,13 @@ extern "C" void func_00103B80(void) {
         D_00618308 = func_00103B40((const char *)D_006184A0);
     }
     if (D_00618318 == 0) {
-        char *record = func_00575070(0);
+        Thread *record = func_00575070(0);
         s32 *handlerSlot = (s32 *)&D_0061831C;
-        *(void **)(record + 0x38) = (void *)func_001031D0;
+        record->callback.entry = func_001031D0;
         void *handler = exception__structor_0(0x6C);
         func_001031F0(handler, record);
         *handlerSlot = (s32)handler;
-        *(void **)(record + 0x3C) = handler;
+        record->callback.arg = handler;
         func_005788B8(record);
         Obj *object = &D_006DE820;
         if (object) func_00102840(object);

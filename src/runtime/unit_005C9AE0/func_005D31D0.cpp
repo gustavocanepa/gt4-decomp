@@ -45,7 +45,7 @@ struct Iter {
 static inline void advance(LNode *&p) { p = p->next; }
 static inline bool neq(LNode *const &a, LNode *const &b) { return a != b; }
 
-extern "C" void *func_00575E60(s32, s32);
+extern "C" void *func_00575E60(int align, unsigned size);
 inline void *operator new(unsigned int, void *p) { return p; }
 
 static inline Iter insert(Iter pos, const Pair &x) {

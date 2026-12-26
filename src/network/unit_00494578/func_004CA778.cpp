@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-stl */
 #include "stl/stl_tree.h"
 #include "stl/stl_map.h"
-extern "C" void *func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 template <class T>
 class GameAlloc {

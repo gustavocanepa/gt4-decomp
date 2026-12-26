@@ -1,14 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Thread {
-    char pad[0x30];
-    int id;
-};
+#include "libstream/thread.h"
 
 extern char D_006CC660[]; /* "EE xChangeThreadPriority failed." */
 
 extern "C" void func_00574C30(const char *fmt, ...);
-extern "C" int func_00578618(int arg) throw();
-extern "C" int func_005785F0(int arg0) throw() __attribute__((const));
+extern "C" int func_00578618(int arg);
 extern "C" int func_005ADB30(int thread, int prio);
 extern "C" int func_005ADB40(int thread, int prio);
 

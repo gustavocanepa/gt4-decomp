@@ -10,7 +10,7 @@ struct Pool {
     Block *cached;
     int used, size, count;
 };
-extern "C" void *func_00578CF0(int, int);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" Block *func_00328A80(Pool *self) {
     Block *r = self->cached;
     if (r != 0) {

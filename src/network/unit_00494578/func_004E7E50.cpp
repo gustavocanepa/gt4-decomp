@@ -8,7 +8,7 @@ extern "C" void free(void *) throw();
 extern "C" u32 func_0057F260(const char *) throw();
 extern "C" char *strobe__toUpper(Rep *);
 extern "C" Str *strobe__Any__setMember(Str *,u32,u32,const char *,u32);
-extern "C" void *func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 inline char *Rep::grab(){if(selfish)return strobe__toUpper(this);++ref;return data();}
 inline void Rep::release(){if(--ref==0)free(this);}
 struct Str {

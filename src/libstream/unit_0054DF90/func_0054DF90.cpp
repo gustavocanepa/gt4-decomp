@@ -4,7 +4,7 @@ struct Self {
 };
 struct Block { char bytes[0xA000]; };
 extern "C" int func_005ADB90();
-extern "C" int func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" int func_0054E290(void*,void*,void*,void*,void*);
 extern "C" int func_005A6AB0(void*,void*,int) throw();
 extern "C" int func_005ADB30(int,int);
@@ -16,7 +16,7 @@ extern "C" void func_0054F648();
 extern "C" void func_0054DF90(Self *self,void *name,int size) {
  int x,y; long z,w; int old;
  int state=func_005ADB90();
- self->base=(char*)func_00575E60(0x40,size);
+ self->base=(char*)(int)func_00575E60(0x40,size);
  func_0054E290(self,name,&self->entry,&self->size,&self->str);
  func_005A6AB0(self->name,name,0x80);
  char *end=self->base+size;

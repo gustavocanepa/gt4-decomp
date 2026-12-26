@@ -1,15 +1,6 @@
-#include "types.h"
+/* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "libstream/thread.h"
 
-extern "C" void func_00578968(s32 arg0, void *arg1, s32 arg2);
-
-struct Pair {
-    s32 a;
-    s32 b;
-};
-
-extern "C" void func_00575098(s32 arg0, s32 arg1) {
-    Pair local;
-    local.a = 0;
-    local.b = 0;
-    func_00578968(arg0, &local, arg1);
+extern "C" Thread *func_00575098(const ThreadDescriptor &callback, int priority) {
+    return func_00578968(callback, StackDescriptor(0, 0).encoded(), priority);
 }

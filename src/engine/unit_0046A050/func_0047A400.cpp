@@ -8,7 +8,7 @@
 #include <stl_map.h>
 #include <stl_vector.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 struct Rep {

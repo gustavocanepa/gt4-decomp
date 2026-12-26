@@ -1,5 +1,3 @@
-#include "types.h"
+#include "libstream/thread.h"
 
-extern "C" u8 *func_00578610(u8 *arg0) {
-    return arg0 - 0x40;
-}
+extern "C" int func_00578610(int eePriority) { return eePriority - 0x40; }

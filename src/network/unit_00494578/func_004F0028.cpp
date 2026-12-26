@@ -5,7 +5,7 @@ struct Heap {
 extern Heap D_006454F0;
 extern "C" void func_00503100(void);
 extern "C" unsigned int func_005724B0(Heap *, unsigned int, unsigned int);
-extern "C" void *func_00578CF0(int, int);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 
 extern "C" void func_004F0028(void) {

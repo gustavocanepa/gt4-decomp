@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-void *func_00578CF0(s32, s32);
+void *func_00578CF0(int align, unsigned size);
 struct mEyetoyPS2__virtual_84_arg0 {
     char pad0[0x14];
     void *unk14;
