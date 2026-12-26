@@ -1,0 +1,8 @@
+# Reviewed splat splits that are internal jump-table labels, not separate functions.
+# split parent parent_end table table_words (hex addresses, decimal word count)
+# These are original case targets inside already recovered source functions.
+# The table is the only aligned address reference to each label; the cases use
+# the parent's saved registers and stack frame and have no direct call/branch.
+001D2B20 001D2AA8 001D2B50 00695370 7
+001D2B38 001D2AA8 001D2B50 00695370 7
+0039F1E0 0039F160 0039F200 006A06C0 16
