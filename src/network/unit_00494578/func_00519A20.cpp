@@ -1,7 +1,8 @@
 #include "types.h"
 struct Obj { char pad[0x104]; s32 f104; char pad108[0x50]; s32 f158; };
 struct Bits { s8 bits[8]; s32 first; s32 last; };
-extern "C" s32 func_0051B8A8(Obj *, u32);
+#include "player_range.h"
+extern "C" PlayerRange *func_0051B8A8(void *, u32);
 extern "C" s32 func_00532310(s8, Obj *, s32, u32, u32, s32, s32);
 extern "C" s32 func_00519A20(s8 arg0, Obj *arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5, Bits *arg6) {
     s32 result = 0;
