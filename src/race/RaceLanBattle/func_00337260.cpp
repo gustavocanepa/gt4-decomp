@@ -17,7 +17,8 @@ extern char D_0069F158[];
 extern "C" s32 DisplayRText__getRTextStr(char *arg0);
 extern "C" void func_0038BC98(Obj *self, s32 a, f32 c, s32 b);
 
-extern "C" void func_00337260(Obj *o) {
+extern "C" void func_00337260(void *object) throw() {
+    Obj *o = (Obj *)object;
     o->flag = 1;
     f32 v = 0x1.4p2f;
     func_0038BC98(o, DisplayRText__getRTextStr(D_0069F158), v, 0);

@@ -44,7 +44,7 @@ struct Ops {
 extern "C" Ops *D_0064B4B0;
 extern "C" char D_006C40D8[], D_006C41B8[], D_006C41D0[], D_006C41E0[], D_006C41F0[], D_006C41F8[], D_006C4208[], D_006C4238[];
 extern "C" int func_0053BD78(Self *, int *) throw();
-extern "C" void func_0053A878(int *);
+extern "C" int func_0053A878(void *);
 extern "C" int func_0053C2F0(Self *, const char *, const char *);
 extern "C" void func_00540EB0(int);
 extern "C" int func_00540F10(int, const char *, int, int);

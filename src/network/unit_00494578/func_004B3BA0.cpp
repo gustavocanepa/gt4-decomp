@@ -1,20 +1,13 @@
 typedef int s32;
 
-struct Obj {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
+#include "disc_file_state.h"
 
-extern "C" void func_004B3BE8(Obj *arg0, s32 blockSize, char *start, unsigned size);
 
-extern "C" void func_004B3BA0(Obj *arg0, s32 arg1, char *start, unsigned size) {
-    arg0->unk0 = arg1;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
-    arg0->unk10 = 0;
+extern "C" void func_004B3BA0(DiscBlockPool *arg0, s32 arg1, char *start, unsigned size) {
+    arg0->blockSize = arg1;
+    arg0->start = 0;
+    arg0->size = 0;
+    arg0->count = 0;
+    arg0->word10 = 0;
     return func_004B3BE8(arg0, arg1, start, size);
 }

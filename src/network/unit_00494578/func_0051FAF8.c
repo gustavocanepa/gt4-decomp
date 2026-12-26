@@ -31,7 +31,7 @@ s32 func_00538180(void *, unsigned);
 s32 func_00538460(void *, int, char *);
 s32 func_005385E0(void *, u32 *);
 s32 func_005386A0(void *, unsigned char **);
-void func_0053A860(void *);
+int func_0053A860(void *);
 
 s32 func_0051FAF8(struct Obj *o)
 {

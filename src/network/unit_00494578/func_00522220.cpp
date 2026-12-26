@@ -1,7 +1,7 @@
 extern char D_00863BC8[];
 extern "C" int func_0053A8F8(void *, void *);
 extern "C" void func_00522298(void *, unsigned int);
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 extern "C" void func_00522220(void) {
     unsigned int sp[4];
     char *p = D_00863BC8;

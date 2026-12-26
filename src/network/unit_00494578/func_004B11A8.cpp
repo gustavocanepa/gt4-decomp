@@ -15,7 +15,7 @@ struct Stream { char pad[0xC]; Sink *sink; };
 struct Req { char *src; u32 len; };
 
 extern "C" void *func_005A4724(void *dst, const void *src, u32 n);
-extern "C" s32 func_00550E60(s32 fd, const void *src, u32 n);
+extern "C" void func_00550E60(s32 fd, void *src, u32 n);
 
 extern "C" s32 func_004B11A8(void *self, Stream *st, Req *req)
 {
@@ -41,7 +41,7 @@ fill:
 aligned:
     if ((u32)src == (((u32)src + m1) & -64)) {
         if (len == ((len + 63) & -64)) {
-            func_00550E60(sink->fd, src, len);
+            func_00550E60(sink->fd, (void *)src, len);
             total += len;
             goto done;
         }
@@ -49,7 +49,7 @@ aligned:
     if ((u32)src == (((u32)src + m2) & -64)) {
         u32 chunk = len & -64;
         if (chunk != 0) {
-            func_00550E60(sink->fd, src, chunk);
+            func_00550E60(sink->fd, (void *)src, chunk);
             total += chunk;
             len -= chunk;
             src += chunk;

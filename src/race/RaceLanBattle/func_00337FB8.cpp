@@ -12,8 +12,10 @@ struct Self {
 };
 extern "C" int RaceInput__getButtonDown(void *);
 extern "C" int RaceInput__getButtons(void *);
-extern "C" void func_00501BF0(void *, int);
-extern "C" void func_00337FB8(Self *self) {
+extern "C" void func_00501BF0(char *, int);
+struct RaceLanBattle;
+extern "C" void func_00337FB8(RaceLanBattle *battle) {
+    Self *self = (Self *)battle;
     if (RaceInput__getButtonDown((char *)self + 0xF184) & 0x40) {
         if (self->mode < 2) {
             if (self->fF380 == 0) self->flags |= 8;
@@ -22,6 +24,6 @@ extern "C" void func_00337FB8(Self *self) {
             slot->fn((char *)self + slot->delta, 2, 0.0f, 0.0f);
         }
         if (RaceInput__getButtons((char *)self + 0xF184) == 0xC0)
-            func_00501BF0(self->obj, 1);
+            func_00501BF0((char *)self->obj, 1);
     }
 }

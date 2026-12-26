@@ -1,14 +1,9 @@
+#include "list_request.h"
+
 typedef struct Name { int d[25]; } Name;
 
 typedef struct Packet {
-    short family;
-    char addr[4];
-    char pad6[2];
-    int error;
-    short seq;
-    short index;
-    int type;
-    int flags;
+    ListReply header;
     Name name;
     char pad7C[0x80];
     short len;
@@ -37,12 +32,7 @@ typedef struct Query {
     char pad[10];
 } Query;
 
-typedef struct Result {
-    int list;
-    unsigned count;
-    unsigned seq;
-    int pad;
-} Result;
+typedef ListResult Result;
 
 extern unsigned D_0064A25C;
 extern int D_0064A260;
@@ -50,7 +40,6 @@ extern Item **D_0064A264;
 extern unsigned D_0064A268;
 extern unsigned D_0064A26C;
 extern int D_0064A270;
-extern void (*D_0064A2E4)(int, Result *, int);
 extern char D_006C1590[];
 extern char D_006C15A0[];
 extern char D_006C15C8[];
@@ -67,41 +56,42 @@ int func_0050FB78(void);
 int func_0050FC90(Item *);
 int func_0050FCE8(Query *, Item **);
 
-void func_00508F90(Packet *p)
+void func_00508F90(ListReply *reply)
 {
+    Packet *p = (Packet *)reply;
     Result res;
     Query q;
-    int addr = 0;
+    void *user = 0;
     Item *blk;
-    int err = p->error;
+    int err = p->header.error;
 
     res.list = 0;
     res.count = 0;
-    memcpy(&addr, p->addr, 4);
+    memcpy(&user, p->header.user, sizeof(user));
     if (err != 0) {
         D_0064A260 = 4;
-        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, addr);
+        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, user);
         return;
     }
-    D_0064A25C = p->seq;
-    if (p->type == 8) {
-        if (D_0064A2E4 != 0) D_0064A2E4(3, &res, addr);
+    D_0064A25C = p->header.seq;
+    if (p->header.type == 8) {
+        if (D_0064A2E4 != 0) D_0064A2E4(3, &res, user);
         return;
     }
     if (D_0064A270 == 1) {
         if (D_0064A264 != 0) {
-            if (D_0064A268 < p->index + 1) {
+            if (D_0064A268 < p->header.index + 1) {
                 func_0050A5D8(&D_0064A264);
                 D_0064A268 = 0;
             } else {
                 func_0050A5A0(&D_0064A264, D_0064A268);
             }
-        } else if (func_0050A560(&D_0064A264, p->index + 1) == -4) {
+        } else if (func_0050A560(&D_0064A264, p->header.index + 1) == -4) {
             err = 4;
             D_0064A268 = 0;
             D_0064A270 = 4;
         } else {
-            D_0064A268 = p->index + 1;
+            D_0064A268 = p->header.index + 1;
             D_0064A270 = 2;
         }
         D_0064A26C = 0;
@@ -133,14 +123,14 @@ void func_00508F90(Packet *p)
             D_0064A264[D_0064A26C++] = blk;
         }
     }
-    if (p->index == 0) {
+    if (p->header.index == 0) {
         func_0050FB78();
-        res.list = (int)D_0064A264;
+        res.list = D_0064A264;
         res.count = D_0064A26C;
         res.seq = D_0064A25C;
         D_0064A270 = 3;
     }
     if (D_0064A270 == 3 || D_0064A270 == 4) {
-        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, addr);
+        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, user);
     }
 }

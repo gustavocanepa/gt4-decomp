@@ -12,11 +12,11 @@ struct func_00550C68_arg0 {
     s32 unk0;
     char pad4[0x3C];
     s32 unk40;
-    s32 unk44;
+    void *unk44;
     s32 unk48;
 };
 
-void func_00550C68(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_00550C68(char *arg0, s32 arg1, s32 arg2, void *arg3, unsigned arg4) {
     func_00578500(((struct func_00550C68_arg0 *)arg0)->unk0);
     ((struct func_00550C68_arg0 *)arg0)->unk40 = arg2;
     ((struct func_00550C68_arg0 *)arg0)->unk44 = arg3;

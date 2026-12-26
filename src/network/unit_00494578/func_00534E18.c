@@ -42,7 +42,7 @@ extern int func_00536078();
 extern int func_00536308(void);
 extern int func_00535780(int);
 extern void *func_005A48D8(void *, int, u32);
-extern void func_0053A878(void *);
+extern int func_0053A878(void *);
 
 int func_00534E18(int addr, int arg)
 {

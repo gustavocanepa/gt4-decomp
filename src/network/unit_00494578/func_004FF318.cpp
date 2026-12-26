@@ -17,7 +17,7 @@ extern "C" void func_004FF5D8();
 extern "C" void func_004FF670();
 extern "C" void func_004FF6B0();
 extern "C" void func_004FF6F0();
-extern "C" void func_0053A860(Timer *);
+extern "C" int func_0053A860(void *);
 extern "C" int func_0052EE68(Req *,Rsp *);
 extern "C" int func_0052FA88();
 extern "C" void func_0053A890(Timer *,u32 *);

@@ -1,6 +1,6 @@
 extern "C" int func_00525648(int, int) throw() __attribute__((const));
 extern "C" int func_00529FD0(int, int, void *);
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 extern "C" void func_0053A890(void *, unsigned *);
 struct Entry { const void *p; int len; };
 struct Buffer {

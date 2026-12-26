@@ -4,7 +4,7 @@ struct Obj { int h; char pad[0x18]; U id; int arg; int gap; char timer[12]; int 
 struct API { char pad[0x20]; void (*send)(int,U,int,void*,int,int*); };
 extern API *D_0064B4B0;
 extern "C" int func_0053A890(void *,unsigned *) throw();
-extern "C" void func_0053A878(void *) throw();
+extern "C" int func_0053A878(void *) throw();
 extern "C" int func_0053DA30(Obj *o) {
     char packet[16]; unsigned time; int flag = 0;
     void *timer = o->timer;

@@ -84,8 +84,8 @@ int func_0052ADB8(Node *n, int *aux);
 int func_0052AE68(Node *n, int aux);
 void func_0052B488(char *buf, Table *t);
 Node *func_0052DD60(char *buf);
-void func_0053A860(char *timer);
-void func_0053A878(char *timer);
+int func_0053A860(void *);
+int func_0053A878(void *);
 int func_0053A890(char *timer, u32 *elapsed);
 
 static inline Item *itemOf(Node *n) {

@@ -10,7 +10,7 @@ struct Api { char pad0[0x20]; int (*send)(int, struct Pair, int, struct Req *, i
 extern struct Api *D_0064B4B0;
 int func_0053EF68(struct Self *);
 void func_0053EFA0(struct Self *);
-void func_0053A878(void *);
+int func_0053A878(void *);
 void *memset(void *, int, unsigned int);
 
 int func_0053ECE8(struct Self *self, struct Pair key, int a2, int a3) {

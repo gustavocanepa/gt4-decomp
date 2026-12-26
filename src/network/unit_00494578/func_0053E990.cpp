@@ -2,7 +2,7 @@
 struct Inner { char pad0[8]; int number; char padC[0x2064-0xC]; int value; };
 struct Obj { char pad0[0x3C]; int state; int spare; Inner *inner; };
 extern char D_006C4330[];
-extern "C" int func_0053A878(char *) throw();
+extern "C" int func_0053A878(void *) throw();
 extern "C" int func_0053C0E8(Obj *, int, char *) throw();
 extern "C" int func_0053EF68(Obj *);
 extern "C" int func_0053E990(Obj *gateway, int number, int completion) {

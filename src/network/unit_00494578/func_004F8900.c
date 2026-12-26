@@ -4,10 +4,11 @@ void *memcpy(void *, const void *, unsigned int);
 
 struct func_004F8900_arg0 {
     char pad0[0x184];
-    void *unk184;
+    s32 error;
 };
 
-void func_004F8900(struct func_004F8900_arg0 *arg0, void *arg1) {
+void func_004F8900(void *context, s32 error) {
+    struct func_004F8900_arg0 *arg0 = (struct func_004F8900_arg0 *)context;
     func_004F8790(arg0);
-    arg0->unk184 = arg1;
+    arg0->error = error;
 }

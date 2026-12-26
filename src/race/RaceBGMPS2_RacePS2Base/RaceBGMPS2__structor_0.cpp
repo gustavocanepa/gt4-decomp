@@ -18,8 +18,8 @@ struct Obj {
 
 extern char RaceBGMPS2__vtable[];
 extern "C" void func_0033D920(void);
-extern "C" void func_0033D928(void);
-extern "C" void func_004601A8(void);
+extern "C" float func_0033D928(s32 *, s32 *);
+extern "C" char *func_004601A8(void);
 extern "C" void func_0033D110(void *, float);
 extern "C" void RaceBGMPS2__setVolumeRate(void *, float);
 extern "C" s32 RaceBGMBase__structor_0(void *);

@@ -6,7 +6,7 @@ extern "C" int func_005312F8(int *, int) throw();
 extern "C" void func_005316E8(unsigned) throw();
 extern "C" int func_00531CC8(void) throw();
 extern "C" R *func_00535970(int);
-extern "C" void func_0053A878(void *);
+extern "C" int func_0053A878(void *);
 extern "C" void func_00534A50(int arg0, int arg1, unsigned input, int base, N *node, int index) {
  int next;
  int value;

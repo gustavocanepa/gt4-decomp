@@ -66,7 +66,7 @@ struct PacketEdits {
     const Segment *segments;
 };
 
-extern "C" void *func_0055F1F0(const Packet *packet);
+extern "C" void *func_0055F1F0(void *packet);
 extern "C" void *func_0055F228(const Packet *packet);
 extern "C" void func_0055F250(PacketBuffer *destination, u32 type,
                               const WordListBlock *words,
@@ -151,7 +151,7 @@ extern "C" PacketBuffer func_0055FCB0(const Packet *packet, const PacketEdits *e
     }
 
     const u32 *bitOps = edits->bitOps;
-    bitSource = (const BitsetBlock *)func_0055F1F0(packet);
+    bitSource = (const BitsetBlock *)func_0055F1F0((void *)packet);
     const BitsetBlock *original = bitSource;
     if (bitOps != 0) {
         int i;

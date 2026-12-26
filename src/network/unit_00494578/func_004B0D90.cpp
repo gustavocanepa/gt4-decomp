@@ -20,7 +20,7 @@ struct S00659988 {
 extern char D_0084D5C0[];
 extern char D_0084D5E0[];
 extern "C" void func_004ADDC0(void);
-extern "C" void func_00550E60(s32, s32, s32);
+extern "C" void func_00550E60(s32, void *, unsigned);
 extern "C" void func_00550E90(s32);
 extern "C" void func_00575C30(void *, s32);
 
@@ -44,7 +44,7 @@ extern "C" s32 func_004B0D90(s32 *owner, struct func_004B0D90_arg1 *connection) 
     if (block != 0) {
         if (*(s32 *)((char *)(connection->unk4) + 0x74) == 0x1) {
             if (((struct func_004B0D90_v_s0 *)block)->unk8 != 0) {
-                func_00550E60(*(s32 *)(char *)block, ((struct func_004B0D90_v_s0 *)block)->unkC, (0x40 - ((struct func_004B0D90_v_s0 *)block)->unk8));
+                func_00550E60(*(s32 *)(char *)block, (void *)((struct func_004B0D90_v_s0 *)block)->unkC, (0x40 - ((struct func_004B0D90_v_s0 *)block)->unk8));
             }
         }
         func_00550E90(*(s32 *)(char *)block);

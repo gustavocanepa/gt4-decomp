@@ -2,7 +2,7 @@ extern "C" {
 typedef int s32;
 
 s32 func_0052FA88(void);
-s32 func_0053A860(void *);
+int func_0053A860(void *);
 s32 func_0053A890(void *, s32 *);
 void func_00578B10(s32);
 }

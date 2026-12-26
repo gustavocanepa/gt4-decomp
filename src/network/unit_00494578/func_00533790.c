@@ -156,7 +156,7 @@ Conn *func_00535B08(void);
 int func_00535B20(int, Conn *);
 void func_00535BF0(Conn *);
 int func_00535DF0(Conn *, void *);
-void func_0053A860(Timer *);
+int func_0053A860(void *);
 int func_0053A890(Timer *, unsigned *);
 void func_00533318(Conn *, int, int, int, unsigned);
 void func_005335E8(Conn *);

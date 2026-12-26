@@ -1,10 +1,7 @@
-#include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
-
-s32 func_00550B88(s32, s32, s32, s32, s32, s32);  /* extern */
-
+/* Open the alternate stream kind and forward the returned handle. */
+struct StreamCommand;
 extern char D_0086F800[];
-void func_00550D58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_00550B88((s32)D_0086F800, 6, arg0, arg1, arg2, arg3);
+extern int func_00550B88(struct StreamCommand *, int, int, int, int, const char *);
+int func_00550D58(int offset, int limit, int mode, const char *path) {
+    return func_00550B88((struct StreamCommand *)D_0086F800, 6, offset, limit, mode, path);
 }

@@ -6,7 +6,7 @@ extern int func_00538460(void *,int,char *);
 extern int func_00538558(void *,unsigned *);
 extern int func_00538630(void *,unsigned char **);
 extern int func_00538710(void *,int *);
-extern void func_0053A860(void *,int);
+extern int func_0053A860(void *);
 int func_0051F9D8(struct Obj *self) {
  unsigned available;
  int wrapped;
@@ -34,7 +34,7 @@ int func_0051F9D8(struct Obj *self) {
   amount=0;
   result=func_00520108(self,(int)ptr,available,&amount);
   if(result) return result;
-  if(amount) func_0053A860((char *)self+0x20,amount);
+  if(amount) func_0053A860((char *)self+0x20);
   result=func_005380D8(ring,amount);
   if(result) return result;
   func_00538558(ring,&available);

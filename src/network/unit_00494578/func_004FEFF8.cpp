@@ -6,7 +6,7 @@ extern "C" void *func_005A48D8(void *, int, unsigned);
 extern "C" int func_00530388(void *);
 extern "C" int func_00530338(void *);
 extern "C" void func_004F8820(int, int) throw();
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 extern "C" int func_0052FA88(void);
 extern "C" void func_0053A890(void *, int *);
 extern "C" void func_00578B10(int);
