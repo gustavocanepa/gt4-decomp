@@ -1,180 +1,142 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Picks the best-ranked entry of every run in a list and hands it on to func_004C7478 and
- * func_004C7140. When func_004C0D30 finds no run, one default run is built from the leading
- * characters of the text. An entry ranks by run length plus its own rank, with +30 when its
- * position is allowed after `last` and +30 for a 0xC00000 entry; its adjusted score adds the
- * per-kind bonus. Returns 0, or a negative error after freeing the list. */
+#include "conversion_candidate.h"
+
+/* Picks the best-ranked entry of every run at the start of a text and hands it on to
+ * func_004C7478 and func_004C7140. When func_004C0D30 finds no run, one default run is built
+ * from the leading characters of the text. An entry ranks by total length plus its own rank,
+ * with +30 when its position is allowed after `last` and +30 for an indexed entry; its score
+ * adds the adjustment for its kind. Returns 0, or a negative error after freeing the runs. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Info Info;
-struct Info {
-    char pad[4];
-    u8 b4;
-    u8 b5;
-};
-
-typedef struct Entry Entry;
-struct Entry {
-    unsigned flags;
-    union {
-        Info *info;
-        struct {
-            signed char b4;
-            u8 kind;
-            short h6;
-        } s;
-    } u;
-    short h8;
-    short hA;
-    short hC;
-    short hE;
-};
-
-typedef struct List List;
-struct List {
-    u8 len;
-    Entry *entries;
-    u16 count;
-    List *next;
-};
-
-int func_004C0D30(int, u16 *, unsigned *, List **);
-int func_004C2758(int, int, int, Entry *);
 int func_004C4CB8(int);
-int func_004C7140(int, void *, Entry *, Entry *, u8 *, u8, short, short, u8 *, int);
-int func_004C7478(int, void *, u16 *, unsigned *, List *, u8 *, int, Entry *);
-void func_004C8BB0(int, List *);
-void *func_004C8C20(int, int);
-void func_004C8C38(int, void *);
+void *func_004C8C20(struct ConversionContext *, int);
+void func_004C8C38(struct ConversionContext *, void *);
 void func_004C94A0(unsigned *, const unsigned *, const unsigned *);
 int func_004C9580(unsigned *, int);
 int func_004C9658(short, unsigned *);
 
-#define ERR_NO_MEMORY 0x80000306
+/* func_004C7478 uses 1, not 8, as the position of a generated entry. */
+#define POSITION(e) \
+    (((e)->flags & ENTRY_GENERATED) ? 8 \
+     : (((e)->flags & ENTRY_INDEXED) ? ((e)->indexedPosition & 0x1FF) : wordPosition((e)->u.word)))
 
-/* As in func_004C7478: rank and score adjustment of an entry by its kind. */
-#define RANK(e) (((e)->flags & 0x100000) ? (e)->u.s.h6 : (((e)->flags & 0xC00000) ? 0 : ((e)->u.info->b5 & 0x1F)))
-#define ADJ(e) (((e)->flags & 0x100000) ? 0 : (((e)->flags & 0xC00000) ? (e)->hC : (e)->h8))
-
-/* Position code: 9 bits, the low 6 of b4 above the top 3 of b5. */
-static inline short infoPos(Info *i)
+/* Length of the first syllable: any leading long-vowel mark (code 1) or small vowel, ya, yu, yo or
+ * wa (the even codes and 79) is taken together with the character after it. */
+static inline int leadingLength(const u16 *text)
 {
-    return ((i->b4 & 0x3F) << 3) | (i->b5 >> 5);
+    int i = 0;
+    for (;;) {
+        switch (func_004C4CB8(text[i])) {
+        case 0:
+            return i;
+        case 1: case 2: case 4: case 6: case 8: case 10:
+        case 68: case 70: case 72: case 79:
+            i++;
+            break;
+        default:
+            return i + 1;
+        }
+    }
 }
 
-#define POS(e) (((e)->flags & 0x100000) ? 8 : (((e)->flags & 0xC00000) ? ((e)->hA & 0x1FF) : infoPos((e)->u.info)))
-
-int func_004C7B38(int ctx, u16 *text, unsigned *initial, u8 *data, void *head, Entry *last)
+int func_004C7B38(struct ConversionContext *context, u16 *text, unsigned *initial, struct Prefix *prefix,
+                  struct Candidate **head, struct Entry *last)
 {
-    unsigned bits0[12];
-    unsigned bits1[12];
-    unsigned bits2[12];
-    List *list;
+    unsigned afterLast[10];
+    unsigned afterEntry[10];
+    unsigned afterRun[10];
+    struct Run *runs;
     int r;
-    List *l;
-    u8 len;
-    int cmp;
-    Entry *p;
-    short pos;
+    struct Run *run;
+    u8 length;
+    int prefixLength;
+    struct Entry *best;
+    struct Entry *entry;
+    short position;
 
-    pos = -1;
+    position = -1;
     if (last) {
-        if (last->flags & 0x100000) {
-            u8 k = last->u.s.kind;
-            if (k == 16 || k == 13) pos = 1;
-        } else if (last->flags & 0xC00000) {
-            pos = last->hA & 0x1FF;
+        if (last->flags & ENTRY_GENERATED) {
+            u8 kind = last->u.generated.kind;
+            if (kind == 16 || kind == 13) position = 1;
+        } else if (last->flags & ENTRY_INDEXED) {
+            position = last->indexedPosition & 0x1FF;
         } else {
-            pos = infoPos(last->u.info);
+            position = wordPosition(last->u.word);
         }
     }
-    func_004C9658(pos, bits0);
-    r = func_004C0D30(ctx, text, initial, &list);
+    func_004C9658(position, afterLast);
+    r = func_004C0D30(context, text, initial, &runs);
     if (r < 0) {
-        func_004C8BB0(ctx, list);
+        func_004C8BB0(context, runs);
         return r;
     }
-    cmp = 0;
-    if (data) cmp = *data;
-    if (list == 0) {
-        int i;
+    prefixLength = 0;
+    if (prefix) prefixLength = prefix->length;
+    if (runs == 0) {
+        int defaultLength;
         if (func_004C9580(initial, 8) != 1) return 0;
-        i = 0;
-        for (;;) {
-            switch (func_004C4CB8(text[i])) {
-            case 0:
-                goto out;
-            case 1: case 2: case 4: case 6: case 8: case 10:
-            case 68: case 70: case 72: case 79:
-                i++;
-                continue;
-            default:
-                i++;
-                goto out;
-            }
+        defaultLength = leadingLength(text);
+        runs = (struct Run *)func_004C8C20(context, sizeof(struct Run));
+        if (runs == 0) return CONVERSION_NO_MEMORY;
+        entry = (struct Entry *)func_004C8C20(context, sizeof(struct Entry));
+        if (entry == 0) {
+            func_004C8C38(context, runs);
+            return CONVERSION_NO_MEMORY;
         }
-    out:
-        list = (List *)func_004C8C20(ctx, 16);
-        if (list == 0) return ERR_NO_MEMORY;
-        p = (Entry *)func_004C8C20(ctx, 16);
-        if (p == 0) {
-            func_004C8C38(ctx, list);
-            return ERR_NO_MEMORY;
-        }
-        func_004C2758(1, i, 0, p);
-        list->entries = p;
-        list->count = 1;
-        list->len = i;
-        list->next = 0;
+        func_004C2758(1, defaultLength, 0, entry);
+        runs->u.entries = entry;
+        runs->count = 1;
+        runs->length = defaultLength;
+        runs->next = 0;
     }
-    for (l = list; l != 0; l = l->next) {
-        Entry *e;
+    for (run = runs; run != 0; run = run->next) {
         int n;
         short where;
-        short best, score;
+        short bestRank, bestScore;
 
-        len = l->len;
-        len += cmp;
-        e = l->entries;
-        p = e + 1;
-        n = l->count - 1;
-        best = len * 40 + RANK(e) * 2;
-        where = POS(e);
-        if (func_004C9580(bits0, where)) best += 30;
-        func_004C9658(where, bits2);
-        if (e->flags & 0xC00000) best += 30;
-        score = best;
-        score += ADJ(e);
+        length = run->length;
+        length += prefixLength;
+        best = run->u.entries;
+        entry = best + 1;
+        n = run->count - 1;
+        bestRank = length * 40 + ENTRY_RANK(best) * 2;
+        where = POSITION(best);
+        if (func_004C9580(afterLast, where)) bestRank += 30;
+        func_004C9658(where, afterRun);
+        if (best->flags & ENTRY_INDEXED) bestRank += 30;
+        bestScore = bestRank;
+        bestScore += ENTRY_ADJUSTMENT(best);
         while (n-- != 0) {
-            short b, z;
-            b = len * 40 + RANK(p) * 2;
-            where = POS(p);
-            if (func_004C9580(bits0, where)) b += 30;
-            func_004C9658(where, bits1);
-            func_004C94A0(bits2, bits1, bits2);
-            if (e->flags & 0xC00000) b += 30;
-            z = b;
-            z += ADJ(p);
-            if (best < b) best = b;
-            /* e tracks the entry with the best adjusted score so far. */
-            if (score < z) {
-                score = z;
-                e = p;
+            short rank, score;
+            rank = length * 40 + ENTRY_RANK(entry) * 2;
+            where = POSITION(entry);
+            if (func_004C9580(afterLast, where)) rank += 30;
+            func_004C9658(where, afterEntry);
+            func_004C94A0(afterRun, afterEntry, afterRun);
+            /* This tests the best entry so far, not the one being ranked. */
+            if (best->flags & ENTRY_INDEXED) rank += 30;
+            score = rank;
+            score += ENTRY_ADJUSTMENT(entry);
+            if (bestRank < rank) bestRank = rank;
+            if (bestScore < score) {
+                bestScore = score;
+                best = entry;
             }
-            p++;
+            entry++;
         }
-        r = func_004C7478(ctx, head, text, bits2, l, data, cmp, e);
+        r = func_004C7478(context, head, text, afterRun, run, prefix, prefixLength, best);
         if (r < 0) {
-            func_004C8BB0(ctx, list);
+            func_004C8BB0(context, runs);
             return r;
         }
-        r = func_004C7140(ctx, head, e, 0, 0, len, best, score, data, cmp);
+        r = func_004C7140(context, head, best, 0, 0, length, bestRank, bestScore, prefix, prefixLength);
         if (r < 0) {
-            func_004C8BB0(ctx, list);
+            func_004C8BB0(context, runs);
             return r;
         }
     }
-    func_004C8BB0(ctx, list);
+    func_004C8BB0(context, runs);
     return 0;
 }

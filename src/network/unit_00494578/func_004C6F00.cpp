@@ -1,60 +1,57 @@
 /* compiler: ee-gcc2.96-nogcse */
-struct Entry;
-struct Data {int word; int a[1];};
-struct Node {unsigned char index; char pad1[3]; Data *data; int pad8; Node *next; short pad10,score; int pad14; Node *object; Node *link;};
+#include "conversion_candidate.h"
+
 extern "C" {
-int func_004C7B38(int,unsigned short *,int *,Data *,Node **,Entry *);
-int func_004C0D00(int,unsigned short *,int *,Node **) throw();
-void func_004C8B50(int,Node *);
-void func_004C8BB0(int,Node *);
-void func_004C8C38(int,void *);
+void func_004C8C38(ConversionContext *,void *);
 int func_004C8ED0(unsigned short *);
-void func_004C9428(int *,int *,int *);
+void func_004C9428(unsigned *,unsigned *,unsigned *);
 }
-extern "C" int func_004C6F00(int ctx,unsigned short *text,int *values,int *initial,Node **out,Entry *last) {
- struct Frame { int tmp[12]; Node *head; Node *list; } f;
- f.head=0;
- int err=func_004C7B38(ctx,text,initial,0,&f.head,last);
- if(err<0) {func_004C8B50(ctx,f.head);return err;}
- err=func_004C0D00(ctx,text,initial,&f.list);
- if(err<0) {func_004C8BB0(ctx,f.list);func_004C8B50(ctx,f.head);return err;}
+extern "C" int func_004C6F00(ConversionContext *ctx,unsigned short *text,unsigned *values,unsigned *initial,Candidate **out,Entry *last) {
+ unsigned allowed[10];
+ Candidate *head;
+ Run *list;
+ head=0;
+ int err=func_004C7B38(ctx,text,initial,0,&head,last);
+ if(err<0) {func_004C8B50(ctx,head);return err;}
+ err=func_004C0D00(ctx,text,initial,&list);
+ if(err<0) {func_004C8BB0(ctx,list);func_004C8B50(ctx,head);return err;}
  func_004C8ED0(text);
- Node *node=f.list;
- while(node) {
- Data *data=node->data;
- func_004C9428(f.tmp,values,data->a);
- err=func_004C7B38(ctx,text+node->index,f.tmp,data,&f.head,last);
- if(err<0) {func_004C8B50(ctx,f.head);func_004C8BB0(ctx,f.list);return err;}
- f.list=node->next;
- func_004C8C38(ctx,data);
- func_004C8C38(ctx,node);
- node=f.list;
+ Run *run=list;
+ while(run) {
+ Prefix *prefix=run->u.prefix;
+ func_004C9428(allowed,values,prefix->allowed);
+ err=func_004C7B38(ctx,text+run->length,allowed,prefix,&head,last);
+ if(err<0) {func_004C8B50(ctx,head);func_004C8BB0(ctx,list);return err;}
+ list=run->next;
+ func_004C8C38(ctx,prefix);
+ func_004C8C38(ctx,run);
+ run=list;
  }
- Node *first=f.head;
- Node *saved=first;
- Node *cur=first->link;
- int score=first->score;
+ Candidate *first=head;
+ Candidate *saved=first;
+ Candidate *cur=first->next;
+ int rank=first->rank;
  if(cur) {
  do {
- int v=cur->score;
- cur=cur->link;
- score=score<v?v:score;
+ int v=cur->rank;
+ cur=cur->next;
+ rank=rank<v?v:rank;
  } while(cur);
  }
- if(score<0) score=(short)(score*2); else score=(short)(score/2);
- Node *prev=0;
+ if(rank<0) rank=(short)(rank*2); else rank=(short)(rank/2);
+ Candidate *prev=0;
  cur=saved;
  if(cur) {
  do {
- Node *next=cur->link;
- if(cur->score<score) {
- if(!prev) f.head=next; else prev->link=next;
- if(cur->object)func_004C8C38(ctx,cur->object);
+ Candidate *next=cur->next;
+ if(cur->rank<rank) {
+ if(!prev) head=next; else prev->next=next;
+ if(cur->second)func_004C8C38(ctx,cur->second);
  func_004C8C38(ctx,cur);
  }else prev=cur;
  cur=next;
  } while(cur);
- first=f.head;
+ first=head;
  }
  *out=first;
  return 0;

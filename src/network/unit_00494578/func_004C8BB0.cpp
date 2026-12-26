@@ -1,24 +1,17 @@
-#include "types.h"
+#include "conversion_candidate.h"
 
-struct D_Node {
-    char pad0[4];
-    D_Node *child;   /* +0x4 */
-    char pad1[4];
-    D_Node *next;    /* +0xC */
-};
+extern "C" void func_004C8C38(ConversionContext *, void *);
 
-extern "C" void func_004C8C38(s32, void *);
-
-extern "C" void func_004C8BB0(s32 arg0, D_Node *node) {
-    if (node) {
+extern "C" void func_004C8BB0(ConversionContext *context, Run *run) {
+    if (run) {
         do {
-            D_Node *child = node->child;
-            D_Node *next = node->next;
-            if (child) {
-                func_004C8C38(arg0, child);
+            Entry *entries = run->u.entries;
+            Run *next = run->next;
+            if (entries) {
+                func_004C8C38(context, entries);
             }
-            func_004C8C38(arg0, node);
-            node = next;
-        } while (node);
+            func_004C8C38(context, run);
+            run = next;
+        } while (run);
     }
 }
