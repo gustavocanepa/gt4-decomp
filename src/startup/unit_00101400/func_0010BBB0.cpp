@@ -57,14 +57,14 @@ extern "C" void func_0044CA98(s32, s32, s32, s32);
 extern "C" void func_0044CB10(void);
 extern "C" void free(void *) throw();
 extern "C" void *func_00578CB0(s32);
-extern "C" Cfg *func_00578CF0(s32, s32);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" void *__dynamic_cast_2(void *from, void *to, s32 require_public, void *address, void *sub, void *subptr);
 
 extern "C" s32 func_0010BBB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Info info;
     s32 ok = 0;
     func_0010AF40(0);
-    Cfg *cfg = func_00578CF0(0x80, 0x61AC0);
+    Cfg *cfg = (Cfg *)func_00578CF0(0x80, 0x61AC0);
     func_0044CA98(0x30000, 2, 6, 0xBC8000);
     s32 size = (D_00621310 + 0x3F) & ~0x3F;
     void *buf = func_00578CB0(size);

@@ -2,7 +2,7 @@
 /* map<Str2, Val>::operator[] (SGI STL stl_map.h) inlined; lower_bound and insert_unique stay out of line. */
 #include <stl_tree.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 

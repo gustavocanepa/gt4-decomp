@@ -27,7 +27,7 @@ struct Pool {
 };
 
 extern "C" u32 func_00328A38(Pool *);
-extern "C" Chunk *func_00578CF0(int, int);
+extern "C" void *func_00578CF0(int align, unsigned size);
 
 extern "C" void func_003288F8(Pool *p) {
     u32 n = p->f44;
@@ -41,7 +41,7 @@ extern "C" void func_003288F8(Pool *p) {
             s32 sz = p->f40;
             sz += 4;
             s32 total = sz * n;
-            Chunk *c = func_00578CF0(0x10, total + 0x1C);
+            Chunk *c = (Chunk *)func_00578CF0(0x10, total + 0x1C);
             char *a;
             c->owner = p;
             c->f4 = 0;

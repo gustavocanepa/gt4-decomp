@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-stl */
 #include <stl_tree.h>
 #include <stl_map.h>
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00575DA0(void *) throw();
 extern "C" void func_005C1628(void *) throw();
 template <class T>

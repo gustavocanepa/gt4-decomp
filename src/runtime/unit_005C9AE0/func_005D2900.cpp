@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 extern "C" void func_00575DA0(int p) throw();
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 template <class T>
 class PlainAlloc {

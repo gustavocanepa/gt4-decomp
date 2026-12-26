@@ -10,8 +10,8 @@
 #include <stl_tree.h>
 #undef protected
 #undef private
-extern "C" void *func_00575E60(int,int);
-extern "C" void *func_00578CF0(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" void *func_005A48D8(void *,int,unsigned);
 extern "C" void *exception__structor_0(unsigned);
 template<class T> struct A {

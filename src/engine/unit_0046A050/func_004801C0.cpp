@@ -13,7 +13,7 @@ struct Owner { int tab; char pad[0x60]; int v64; char pad2[0x3C]; Lst lst; };
 struct It { Node *n; int pad[3]; };
 extern "C" void func_00608C30(It *, It *, It *, unsigned short *, unsigned char, int);
 extern "C" Obj *func_0047D510(int, Key *, int, int, Owner *);
-extern "C" void *func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" Node **func_004801C0(Node **out, Owner *self, Key *key, int arg3) {
     It res;
     It first;

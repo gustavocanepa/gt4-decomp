@@ -35,12 +35,10 @@ struct Obj { int z; Table *vt; char pad[0x98]; int a0, a4, a8, ac, b0; float b4,
 struct InputTable { char pad[0x230]; Ent get; };
 struct Root { char pad[0x64]; InputTable *vt; };
 extern Root *D_00618840;
-struct Thread { char pad[0x38]; void (*fn)(void *); Obj *arg; int flag; };
-struct ThreadConfig { int z, size; };
+#include "libstream/thread.h"
+
 struct Slot { int value; char pad[12]; };
 extern "C" void mColorChipFace__virtual_69(Obj *,void *,int);
-extern "C" Thread *func_005750C0(ThreadConfig *,int);
-extern "C" int func_005788B8(Thread *);
 extern "C" void func_0012B908(void *);
 extern "C" void func_00548228(int *,int *,int *);
 extern "C" int RaceInput__getButtonDown(void *);
@@ -56,18 +54,18 @@ extern char D_0068E7A8[];
 extern "C" void mSceneViewFace__virtual_69(Obj *self,void *arg,int enabled) {
     mColorChipFace__virtual_69(self,arg,enabled);
     if (enabled) {
-        union { ThreadConfig cfg; Str str; } u;
+        union { StackWords cfg; Str str; } u;
         Slot sig, h, cb, tmp;
         if (D_00618840 && self->a0) {
             if (self->a8 == 0) {
                 if (!self->a4) {
                     self->a4 = 1;
-                    u.cfg.size = 0x4000;
-                    u.cfg.z = 0;
-                    Thread *p = func_005750C0(&u.cfg,0);
-                    p->flag = 1;
-                    p->arg = self;
-                    p->fn = func_0012B908;
+                    u.cfg.byteSize = 0x4000;
+                    u.cfg.baseAddress = 0;
+                    Thread *p = func_005750C0(u.cfg,0);
+                    p->detached = 1;
+                    p->callback.arg = self;
+                    p->callback.entry = func_0012B908;
                     func_005788B8(p);
                 }
             } else {

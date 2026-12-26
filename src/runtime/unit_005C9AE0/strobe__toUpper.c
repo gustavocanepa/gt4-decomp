@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 struct StringRep { u32 len; u32 cap; u32 refs; u32 spare; };
 
-extern void *func_00575E60(u32 align, u32 size);
+extern void *func_00575E60(int align, unsigned size);
 extern void *memcpy(void *dst, const void *src, u32 n);
 
 static inline u32 frob_size(u32 s) {

@@ -28,7 +28,7 @@ extern "C" void func_00408F38(LC *, float) throw();
 extern "C" Player *func_00427820(Player *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(Player *, int, int);
 extern "C" int GT4_Motion__MotionSetPlayer__getSkinningBufferSize(Player *);
-extern "C" int func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 extern "C" void LicenseConcourse__init(LC *self, int arg1, char *arg2) {
     Player pl;
@@ -62,7 +62,7 @@ extern "C" void LicenseConcourse__init(LC *self, int arg1, char *arg2) {
             int a = GT4_Motion__MotionSetPlayer__getSkinningBufferSize(&pl);
             GT4_Motion__MotionSetPlayer__set(&pl, self->f4->f10, self->f4->f4);
             int b = GT4_Motion__MotionSetPlayer__getSkinningBufferSize(&pl);
-            self->f80 = func_00575E60(0x40, b < a ? a : b);
+            self->f80 = (int)func_00575E60(0x40, b < a ? a : b);
         }
     }
 }

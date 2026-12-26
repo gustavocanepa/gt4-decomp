@@ -9,7 +9,7 @@ extern "C" void *memmove(void *, const void *, unsigned int) throw();
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00575DA0(int) throw();
 
 template <class T>

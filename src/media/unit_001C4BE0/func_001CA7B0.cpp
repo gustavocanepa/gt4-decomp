@@ -1,4 +1,6 @@
+/* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "types.h"
+#include "libstream/thread.h"
 
 struct Self1CA7B0 {
     char pad0[0x3C];
@@ -12,10 +14,8 @@ struct Self1CA7B0 {
 };
 
 extern "C" s32 func_001CA878(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" void func_005788B8(void *arg0);
-extern "C" void *func_00578968(s32 *arg0, s32 *arg1, s32 arg2);
 extern char D_00693F50[];
-extern char D_001CA4B8[];
+extern "C" void func_001CA4B8(void *);
 
 extern "C" s32 func_001CA7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Self1CA7B0 *self = (Self1CA7B0 *)arg0;
@@ -29,14 +29,10 @@ extern "C" s32 func_001CA7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     self->f48 = arg3;
     self->f4c = arg1;
     self->f50 = arg2;
-    s32 buf[8];
-    s32 *p10 = &buf[4];
-    buf[0] = (s32)D_001CA4B8;
-    buf[1] = (s32)arg0;
-    *p10 = 0;
-    buf[5] = 0x4000;
-    s32 *t = (s32 *)func_00578968(buf, p10, 0);
-    t[0x10] = 1;
+    ThreadDescriptor callback(func_001CA4B8, arg0);
+    StackDescriptor stack(0, 0x4000);
+    Thread *t = func_00578968(callback, stack.encoded(), 0);
+    t->detached = 1;
     self->f3c = 1;
     self->f40 = 0.0f;
     self->f44 = 0;

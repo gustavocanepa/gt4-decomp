@@ -99,7 +99,7 @@ extern "C" float func_00130540(void *);
 extern "C" s32 func_00448908(s32 *);
 extern "C" void func_002ED618(void *, void *);
 extern "C" s32 hArray__size(s32);
-extern "C" Entry *func_00578CF0(s32, s32);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" VObj **HArray__operator_index(void *, s32);
 extern "C" char *func_005A609C(char *, const char *);
 extern "C" float func_001305A0(const char *);
@@ -159,7 +159,7 @@ extern "C" void MCarData__PickUpEnemyCars(s32 *arg0, s32 argc, VObj **args) {
         if (category == 3) category = 0;
         func_002ED618(&input, args + 1);
         s32 total = hArray__size(input.h[0]);
-        Entry *entries = func_00578CF0(0x40, total * 68);
+        Entry *entries = (Entry *)func_00578CF0(0x40, total * 68);
         if (total > 0) { Entry *next = entries;
         do {
             VObj **node = HArray__operator_index(&input, seen);

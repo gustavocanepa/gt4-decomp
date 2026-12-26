@@ -18,7 +18,7 @@ struct S00659988 {
 
 extern "C" void func_004768C0(void);
 extern "C" s32 exception__structor_0(s32);
-extern "C" s32 func_00575E60(s32, s32);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 struct func_00476FB8_buf1 {
     s8 unk0;
@@ -55,7 +55,7 @@ extern "C" void func_00476FB8(s32 *arg0) {
     ((struct func_00476FB8_buf1 *)buf1)->unk0 = (s8)0;
     p_s2 = buf1;
     ((struct func_00476FB8_v_s0 *)v_s0)->unk4 = 0;
-    t1 = func_00575E60(0x10, 0x1c);
+    t1 = (s32)func_00575E60(0x10, 0x1c);
     ((struct func_00476FB8_v_s0 *)v_s0)->unk8 = 0;
     ((struct func_00476FB8_v_s0 *)v_s0)->unk4 = t1;
     ((struct func_00476FB8_v_s0 *)v_s0)->unkC = (s8)*(u8 *)(char *)p_s2;

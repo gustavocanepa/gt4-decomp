@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "libstream/thread.h"
+
 typedef int s32;
 
 struct Obj {
@@ -12,7 +14,7 @@ struct Obj {
     s32 fE8;
     char fEC[0x11C - 0xEC];
     char f11C[0x14C - 0x11C];
-    s32 f14C;
+    Thread *f14C;
     s32 f150;
     s32 f154;
     s32 f158;
@@ -41,11 +43,6 @@ struct Obj {
 };
 
 struct Sub { s32 a; s32 b; };
-struct ThreadDesc {
-    void (*entry)(void *);
-    Obj *arg;
-    s32 pad[2];
-};
 
 extern "C" int mCarModel__structor_0(Obj *);
 extern "C" void func_00154B60(void *, void *) throw();
@@ -57,14 +54,11 @@ extern "C" void func_00450980(void *);
 extern "C" void func_00451998(void *, s32);
 extern "C" void func_004AFBF8(void *);
 extern "C" void func_00574D78(void *);
-extern "C" s32 func_00575098(ThreadDesc *, s32);
-extern "C" int func_00575E60(int, int);
-extern "C" void func_005788B8(s32);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00155080(void *);
 extern char mCarModelPS2__vtable[];
 
 extern "C" int mCarModelPS2__structor_0(Obj *self) {
-    ThreadDesc desc;
     char *p1 = self->fEC;
     Sub *p9C = (Sub *)&self->f9C;
     char *p3 = self->f8AC;
@@ -99,11 +93,9 @@ extern "C" int mCarModelPS2__structor_0(Obj *self) {
     self->f8A4 = 0;
     self->f8A8 = 0;
     func_001D4FC8(p3);
-    p9C->a = func_00575E60(0x40, self->fA0);
+    p9C->a = (int)func_00575E60(0x40, self->fA0);
     func_00451998(p4, 0);
-    desc.entry = func_00155080;
-    desc.arg = self;
-    self->f14C = func_00575098(&desc, 0);
+    self->f14C = func_00575098(ThreadDescriptor(func_00155080, self), 0);
     self->f158 = 1;
     func_005788B8(self->f14C);
     func_001D5078(p3);

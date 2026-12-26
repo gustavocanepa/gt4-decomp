@@ -4,7 +4,7 @@
    constructor is inlined; _M_copy is func_006062F0 (same types as its source). */
 #include <stl_tree.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00575DA0(void *p, int size);
 
 

@@ -3,7 +3,7 @@ extern "C" int func_00443DC0(void *self, int i);
 extern "C" void func_00449808(void *o);
 extern "C" int func_00449898(void *o, char *buf);
 extern "C" int func_004498E8(void *o, char *buf, int a, int b);
-extern "C" int func_00575E60(int a, int b);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_005A5DC8(char *d, char *s);
 extern "C" char *func_005A609C(char *d, char *s);
 extern "C" void *exception__structor_0(int n);
@@ -24,7 +24,7 @@ extern "C" void func_00443A20(char *self, int idx) {
     *slot = o;
     if (func_00443DC0(self, idx) != 0) {
         int a = func_00443CD0(self, buf, D_006A6D28);
-        int b = func_00575E60(0x40, a);
+        int b = (int)func_00575E60(0x40, a);
         func_005A5DC8(buf, D_00623580[*(int *)(self + 4)]);
         func_005A5DC8(buf, D_006A6D28);
         func_004498E8(*slot, buf, b, a);

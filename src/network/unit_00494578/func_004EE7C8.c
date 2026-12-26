@@ -1,5 +1,5 @@
 char *strcpy(char *, const char *);
-void *func_00575E60(int, int);
+void *func_00575E60(int align, unsigned size);
 void func_00571D60(void *);
 
 typedef struct {

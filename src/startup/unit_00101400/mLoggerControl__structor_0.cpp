@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "libstream/thread.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -25,7 +27,7 @@ struct Self {
     char f10[8];
     char f18[0x30];
     char f48[0x30];
-    void *f78;
+    Thread *f78;
     s32 f7C;
     s32 f80;
     s32 f84;
@@ -79,20 +81,12 @@ extern "C" void *hObject__structor_0(Self *);
 extern "C" f32 RaceCourse__getCourseLength(void *);
 extern "C" void func_00574D78(void *);
 extern "C" void func_00576090(void *);
-extern "C" s32 func_00578610(s32);
-extern "C" void func_005788B8(void *);
-extern "C" void *func_00578968(s32 *, s32 *, s32);
-extern "C" s32 func_00578B50(u32, s32);
 extern "C" void *func_005A48D8(void *, s32, u32);
 extern "C" void *exception__structor_0(u32);
 
 static inline f32 maxf(f32 a, f32 b) { f32 r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 
 extern "C" void mLoggerControl__structor_0(Self *self) {
-    s32 entry[4];
-    s32 spare[4];
-    s32 attr[4];
-
     hObject__structor_0(self);
     self->vtbl = mLoggerControl__vtable;
     func_00576090(self->f10);
@@ -144,12 +138,8 @@ extern "C" void mLoggerControl__structor_0(Self *self) {
         self->f300 = len;
         self->buf->scale = maxf(0.5f, len / 16383.0f);
     }
-    s32 *pa = attr;
-    entry[0] = (s32)func_00123568;
-    entry[1] = (s32)self;
-    *pa = 0;
-    attr[1] = 0x8000;
-    void *t = func_00578968(entry, pa, func_00578610(func_00578B50(1, 1)));
+    Thread *t = func_00578968(ThreadDescriptor(func_00123568, self), StackDescriptor(0, 0x8000).encoded(),
+                              func_00578610(func_00578B50(1, 1)));
     self->f78 = t;
     func_005788B8(t);
 }

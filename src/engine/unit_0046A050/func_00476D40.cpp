@@ -52,7 +52,7 @@ extern "C" void func_00480F78(void *);
 extern "C" void func_00480FA0(void *, s32);
 extern "C" void *func_004812C8(void *, Str *);
 extern "C" void free(void *) throw();
-extern "C" s32 func_00575E60(s32, s32);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" s32 func_0057DA20(char *, const char *, ...);
 extern "C" s32 func_0057F260(const char *) throw();
 extern "C" s32 exception__structor_0(s32);
@@ -81,7 +81,7 @@ extern "C" void func_00476D40(Val *result, Val *source, s32 extra2, u32 count, s
     b1.value = 0;
     u8 *tagPtr = (u8 *)&b1;
     mapNode->unk4 = 0;
-    s32 nodeHeader = func_00575E60(0x10, 0x1c);
+    s32 nodeHeader = (s32)func_00575E60(0x10, 0x1c);
     mapNode->unk8 = 0;
     mapNode->unk4 = nodeHeader;
     mapNode->unkC = *tagPtr;

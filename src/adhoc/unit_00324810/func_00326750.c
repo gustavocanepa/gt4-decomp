@@ -3,7 +3,7 @@
  * func_00326588, which takes only the size (align and name stay in $a1/$a2 untouched); any
  * other alignment goes to memalign (func_00575E60). */
 void *func_00326588(unsigned int size);
-void *func_00575E60(int align, unsigned int size);
+void *func_00575E60(int align, unsigned size);
 
 void *func_00326750(unsigned int size, int align, const char *name)
 {

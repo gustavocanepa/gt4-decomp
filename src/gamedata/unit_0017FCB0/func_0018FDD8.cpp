@@ -10,7 +10,7 @@ struct V2 { short d, i; s32 (*fn)(void *, void *); };
 struct V3 { short d, i; s32 (*fn)(void *, s32, void *, s32); };
 
 extern "C" void free(void *) throw();
-extern "C" void *func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 extern "C" s32 func_0018FDD8(Self *self, Src *src, s32 arg2) {
     Buf b;

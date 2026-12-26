@@ -3,7 +3,7 @@
    _Rb_tree<unsigned int, pair<const unsigned int, Pod4_0060D000>, _Select1st, less<unsigned int>, GameAlloc>::erase(first, last) */
 #include <stl_tree.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00575DA0(void *p);
 
 

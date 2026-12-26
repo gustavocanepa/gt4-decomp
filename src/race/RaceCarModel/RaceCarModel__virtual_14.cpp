@@ -12,7 +12,7 @@ struct Obj {
     char car_model[0x5C8];
 };
 extern "C" s32 func_003EDAD8(void);
-extern "C" Data *func_00575E60(s32, s32);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_004AE268(void *, s32, Data *, s32, s32);
 extern "C" void func_004583D0(void *);
 extern "C" void func_00454698(void *, B *, s32, s32);
@@ -23,7 +23,7 @@ extern "C" void RaceCarModel__virtual_14(Obj *o, s32 arg) {
     s32 flags = func_003EDAD8();
     Data *data = o->data;
     if (!data) {
-        data = func_00575E60(0x40, 0xb4000);
+        data = (Data *)func_00575E60(0x40, 0xb4000);
         o->data = data;
         flags = 0xb4000;
     }

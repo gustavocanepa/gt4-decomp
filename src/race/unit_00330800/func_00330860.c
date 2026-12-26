@@ -2,8 +2,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00575E60(s32, s32);                /* extern */
+void *func_00575E60(int align, unsigned size);                /* extern */
 
 s32 func_00330860(s32 *arg0) {
-    *arg0 = func_00575E60(0x40, 0x80);
+    *arg0 = (s32)func_00575E60(0x40, 0x80);
 }

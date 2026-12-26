@@ -11,7 +11,7 @@ struct Obj { char pad0[4]; s32 f4; u16 f8; char padA[6]; s32 f10; char pad14[8];
 struct Ctx { char pad[0x164]; s32 f164; };
 struct Vec { s32 a; void *p; s32 b; s32 c; s32 d; char padv[0xc]; };
 extern "C" void free(void *) throw();
-extern "C" void *func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00606258(void *, void *);
 extern "C" void func_0047A2A8(Obj *, Tree *, s32, s32) throw();
 extern "C" void strobe__ActionInstance__doAction(s32, s32, s32, u16, void *, Tree *, Ctx *);

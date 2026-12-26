@@ -1,13 +1,9 @@
-#include "types.h"
+#include "libstream/thread.h"
 
-extern "C" s32 func_005785F0(s32 arg0) {
-    arg0 = arg0 + 0x40;
-    if (arg0 < 2) {
-        arg0 = 2;
-    }
-    s32 result = 0x7E;
-    if (arg0 < 0x80) {
-        result = arg0;
-    }
+extern "C" int func_005785F0(int priority) {
+    priority = priority + 0x40;
+    if (priority < 2) priority = 2;
+    int result = 0x7E;
+    if (priority < 0x80) result = priority;
     return result;
 }

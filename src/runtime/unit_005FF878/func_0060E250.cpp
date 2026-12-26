@@ -5,7 +5,7 @@
 #define protected public
 #include <stl_tree.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 
