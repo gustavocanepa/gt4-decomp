@@ -1,9 +1,9 @@
-struct Range { unsigned lo, hi, len, used; };
-extern "C" int func_0052DE00(Range *, int) throw();
-extern "C" int func_0052E158(Range *, unsigned *) throw();
-extern "C" int func_0052E188(Range *, unsigned *) throw();
-extern "C" int func_0052E1D8(Range *, unsigned *) throw();
-extern "C" int func_0052E230(Range *r, int arg1, unsigned n) {
+#include "datagram_socket.h"
+extern "C" int func_0052DE00(MessageQueue *, QueuedMessage **) throw();
+extern "C" int func_0052E158(MessageQueue *, unsigned *) throw();
+extern "C" int func_0052E188(MessageQueue *, unsigned *) throw();
+extern "C" int func_0052E1D8(MessageQueue *, unsigned *) throw();
+extern "C" int func_0052E230(MessageQueue *r, QueuedMessage **arg1, unsigned n) {
     unsigned total;
     unsigned tail;
     tail = 0;
@@ -17,7 +17,7 @@ extern "C" int func_0052E230(Range *r, int arg1, unsigned n) {
     result = func_0052E1D8(r, &total);
     if (result) return result;
     if (total - tail >= n) {
-        r->hi = 0;
+        r->position = 0;
     } else {
         result = func_0052DE00(r, arg1);
         if (result) return result;

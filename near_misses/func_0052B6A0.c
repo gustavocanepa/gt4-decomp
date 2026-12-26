@@ -1,103 +1,101 @@
-/* NOT MATCHING: 2 of 267 instructions differ. Not part of the build. */
-struct Addr { int a, b; };
-union U16 { unsigned short s; unsigned char b[2]; };
-struct W4 { char b[4]; };
-struct Slot { char pad0[0x44]; char f44[0x40]; int f84; };
-struct Msg { unsigned short flags; unsigned short body[1]; };
-struct Ctx { char pad0[0x4C]; struct Msg *msg; };
-struct Net { char pad0[0x70]; int (*f70)(struct Addr); };
-struct Hooks { char pad0[0x40]; int (*f40)(int, int, int, unsigned char *, unsigned short); };
-extern struct Net *D_0064B4B0;
-extern struct Hooks *D_0064B710;
-extern struct Slot *func_0052CAE0(struct Ctx *, struct Msg *, struct Addr, int);
-extern int func_0053A878(void *);
-extern int func_0052C4A8(struct Slot *, unsigned short *, int, unsigned short *);
-extern int func_0052C3D8(struct Slot *);
-extern int func_0052C300(struct Ctx *, unsigned char *, struct Slot *);
-extern int func_0052BFC0(struct Ctx *, struct Slot **, struct Msg *, struct Addr, int);
-extern int func_0052C9B0(struct Ctx *, unsigned char *, struct Addr, int);
-extern int func_0052C428(struct Ctx *, struct Msg *);
-extern int func_0052C640(struct Ctx *, unsigned char *, struct Slot *);
-extern int func_0052BAD0(struct Ctx *, struct Slot *, struct Msg *, unsigned char *);
+/* Individual instruction match (267/267), but not part of the build.
+ * The return contract of func_0052C9B0 on the successful queue path is unresolved
+ * in the existing C++ source; this caller relies on that return value.
+ * Therefore keep this candidate outside src and the progress count. */
+#include "datagram_socket.h"
+extern int func_0052C9B0(DatagramSocket *, unsigned char *, PeerAddress, int);
 
-int func_0052B6A0(struct Ctx *c, struct Addr addr, int id, unsigned int len)
+/* Session-key library, D_0064B710; func_005426D8 fills the table. */
+struct Hooks {
+    char pad0[0x40];
+    int (*verify)(int which, int peer, unsigned int checksum, void *data, unsigned int size); /* func_00544228 */
+};
+extern struct Hooks *D_0064B710;
+
+/* A record header, read as func_0052AF10 reads it: 5 type bits, 11 length bits. */
+#define GET_KIND(p, k) { ((unsigned char *)(k))[0] = (p)[0]; ((unsigned char *)(k))[1] = (p)[1]; *(k) &= 0xF800; }
+#define GET_LEN(p, l) { ((unsigned char *)(l))[0] = (p)[0]; ((unsigned char *)(l))[1] = (p)[1]; *(l) &= 0x7FF; }
+#define GET_SIZE(k, s) { if ((k) & 0x6000) *(s) = 4; else *(s) = 2; }
+
+/* Handles one datagram received for a connection (names are inferred).
+   The buffer starts with a flags/id word, then optional acknowledgements (0x4000), then records.
+   Each record has a 2-byte header (5 type bits, 11 length bits), 2 more header bytes when the type
+   has a bit of 0x6000, the body, and a 4-byte checksum when the type has 0x8000.
+   `from`, `port` and `size` are the sender's address and port and the datagram's size.
+   A datagram for an unknown peer may open one (0x800) or is answered directly (id 0x1C3). For a known or
+   new peer, every record is checked and passed to the handshake or data handler.
+   Returns 0, 2 for a refused sender, 0xD2F5 for a malformed datagram, or a handler's error. */
+int func_0052B6A0(DatagramSocket *socket, PeerAddress from, int port, unsigned int size)
 {
-    unsigned short ext;
-    unsigned short a;
-    unsigned short k;
-    unsigned short e;
-    unsigned short size1;
-    unsigned short h;
-    unsigned short size2;
-    struct Slot *slot;
-    int raw;
-    int extra;
+    unsigned short ackSize;
+    unsigned short length;
+    unsigned short type;
+    unsigned short bodyType;
+    unsigned short bodyOffset;
+    unsigned short sizeType;
+    unsigned short headerSize;
+    /* The original stores this zero; every path overwrites it before reading. */
+    DatagramPeer *peer = 0;
+    int checksum;
+    int handshake = 0;
     int status = 0;
     int more = 0;
-    struct Msg *msg;
+    DatagramHeader *msg;
     unsigned int pos;
-    unsigned char *p;
-    unsigned char *first;
+    unsigned char *record;
     unsigned char *body;
     unsigned char *data;
-    int has;
+    int hasChecksum;
     int r;
-    struct Slot *s;
 
-    slot = 0;
-    extra = 0;
-    if (D_0064B4B0->f70(addr)) return 2;
-    if (!id) return 2;
-    msg = c->msg;
+    if (isNullPeerAddress(&from)) return 2;
+    if (!port) return 2;
+    msg = socket->receiveBuffer;
     pos = 2;
-    slot = func_0052CAE0(c, msg, addr, id);
-    if (slot) {
-        func_0053A878(slot->f44);
+    peer = func_0052CAE0(socket, msg, from, port);
+    if (peer) {
+        func_0053A878(&peer->received);
         if (msg->flags & 0x4000) {
-            ext = 0;
-            r = func_0052C4A8(slot, msg->body, len - 2, &ext);
+            ackSize = 0;
+            r = func_0052C4A8(peer, msg->body, size - 2, &ackSize);
             if (r) return r;
-            pos = ext + 2;
+            pos = ackSize + 2;
         }
     }
-    if (len == pos) return 0;
-    if (len - pos < 2) return 0xD2F5;
-    first = (unsigned char *)msg + pos;
-    ((unsigned char *)&a)[0] = first[0];
-    ((unsigned char *)&a)[1] = first[1];
-    a &= 0x7FF;
-    if (slot) {
+    if (size == pos) return 0;
+    if (size - pos < 2) return 0xD2F5;
+    record = (unsigned char *)msg + pos;
+    GET_LEN(record, &length);
+    if (peer) {
         if (msg->flags & 0x1000) {
-            r = func_0052C3D8(slot);
+            r = func_0052C3D8(peer);
             if (r) return r;
         }
         if (msg->flags & 0x2000) {
-            r = func_0052C300(c, first, slot);
+            r = func_0052C300(socket, record, peer);
             if (r) return r;
         }
     }
     if (msg->flags & 0x8000) {
-        if (slot == 0) {
+        if (peer == 0) {
             if (msg->flags & 0x800) {
-                r = func_0052BFC0(c, &slot, msg, addr, id);
+                r = func_0052BFC0(socket, &peer, msg, from, port);
                 if (r) return r;
-                if (slot) {
+                if (peer) {
                     more = 1;
-                    extra = 1;
+                    handshake = 1;
                 }
             } else if ((msg->flags & 0x3FF) == 0x1C3) {
-                r = func_0052C9B0(c, first, addr, id);
+                r = func_0052C9B0(socket, record, from, port);
                 if (r) return r;
             }
         } else {
-            ((unsigned char *)&k)[0] = first[0];
-            ((unsigned char *)&k)[1] = first[1];
-            k &= 0xF800;
+            GET_KIND(record, &type);
             if (msg->flags & 0x800) {
                 more = 1;
-                extra = 1;
-            } else if (a == 0) {
-                r = func_0052C428(c, msg);
+                handshake = 1;
+            } else if (length == 0) {
+                r = func_0052C428(socket, msg, peer);
                 if (r) return r;
             } else {
                 more = 1;
@@ -105,48 +103,43 @@ int func_0052B6A0(struct Ctx *c, struct Addr addr, int id, unsigned int len)
         }
     }
     if (!more) return 0;
-    while (pos < len) {
-        p = (unsigned char *)msg + pos;
-        ((unsigned char *)&e)[0] = p[0];
-        ((unsigned char *)&e)[1] = p[1];
-        e &= 0xF800;
-        if (e & 0x6000) *&size1 = 4; else *&size1 = 2;
-        data = body = p + size1;
-        ((unsigned char *)&a)[0] = p[0];
-        ((unsigned char *)&a)[1] = p[1];
-        a &= 0x7FF;
-        ((unsigned char *)&k)[0] = p[0];
-        ((unsigned char *)&k)[1] = p[1];
-        k &= 0xF800;
-        ((unsigned char *)&h)[0] = p[0];
-        ((unsigned char *)&h)[1] = p[1];
-        h &= 0xF800;
-        if (h & 0x6000) *&size2 = 4; else *&size2 = 2;
-        pos += size2 + a;
-        if (k & 0x8000) {
+    while (status == 0 && pos < size) {
+        record = (unsigned char *)msg + pos;
+        GET_KIND(record, &bodyType);
+        GET_SIZE(bodyType, &bodyOffset);
+        data = body = record + bodyOffset;
+        GET_LEN(record, &length);
+        GET_KIND(record, &type);
+        GET_KIND(record, &sizeType);
+        GET_SIZE(sizeType, &headerSize);
+        pos += headerSize + length;
+        if (type & 0x8000) {
             pos += 4;
-            __builtin_memcpy(&raw, body + a, 4);
-            has = 1;
+            __builtin_memcpy(&checksum, body + length, 4);
+            hasChecksum = 1;
         } else {
-            raw = 0;
-            has = 0;
+            checksum = 0;
+            hasChecksum = 0;
         }
-        if (len < pos) {
+        if (size < pos) {
             status = 0xD2F5;
             break;
         }
-        if (has) {
-            if (extra) {
+        if (hasChecksum) {
+            if (handshake) {
                 data = body + 0xC;
-                a += 0xFFF4;
+                length -= 0xC;
             }
-            status = 0xD2F5;
-            if (D_0064B710->f40(-1, slot->f84, raw, data, a)) break;
+            if (D_0064B710->verify(-1, peer->index, checksum, data, length)) {
+                status = 0xD2F5;
+                break;
+            }
         }
-        if (extra == 0) status = func_0052C640(c, p, slot);
-        else status = func_0052BAD0(c, slot, msg, p);
-        if (status) goto done;
+        if (handshake == 0) {
+            status = func_0052C640(socket, record, peer);
+        } else {
+            status = func_0052BAD0(socket, peer, msg, record);
+        }
     }
-done:
     return status;
 }

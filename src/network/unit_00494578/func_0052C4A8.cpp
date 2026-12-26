@@ -1,29 +1,31 @@
+#include "datagram_socket.h"
+
+/* What a queued message holds: when it was sent, its flags and the record. */
 struct Entry { char pad0[0xC]; unsigned short flags; short pad2; char sub[1]; };
 struct Node { int f0; Node *next; Entry e; };
-struct Ctx { int err; char pad4[0x10]; char list[1]; };
-extern "C" void func_00538F98(char *, unsigned short *);
-extern "C" int func_0052CEA0(Ctx *, unsigned short);
-extern "C" Node *func_0052DD60(char *);
+extern "C" void func_00538F98(unsigned short *, unsigned short *);
+extern "C" int func_0052CEA0(DatagramPeer *, unsigned short);
+extern "C" Node *func_0052DD60(MessageQueue *);
 extern "C" unsigned short func_00528770(char *);
-extern "C" int func_0052D8B0(char *, Node *);
+extern "C" int func_0052D8B0(MessageQueue *, Node *);
 
-extern "C" int func_0052C4A8(Ctx *arg0, char *arg1, unsigned int arg2, unsigned short *arg3) {
+extern "C" int func_0052C4A8(DatagramPeer *peer, unsigned short *acks, unsigned int size, unsigned short *used) {
     unsigned short sp[2];
     int r = 0;
-    if (arg0 == 0) return 0xD2F3;
-    func_00538F98(arg1, &sp[0]);
-    arg1 += 2;
+    if (peer == 0) return 0xD2F3;
+    func_00538F98(acks, &sp[0]);
+    acks++;
     int sz = sp[0] * 2 + 2;
-    *arg3 = sz;
-    if (arg2 < (unsigned short)sz) return 0xD2F5;
+    *used = sz;
+    if (size < (unsigned short)sz) return 0xD2F5;
     unsigned int k = 0;
     if (sp[0] != 0) {
-        char *lst = arg0->list;
+        MessageQueue *lst = &peer->sendQueue;
         do {
-            char *cur = arg1;
-            arg1 += 2;
+            unsigned short *cur = acks;
+            acks++;
             func_00538F98(cur, &sp[1]);
-            r = func_0052CEA0(arg0, sp[1]);
+            r = func_0052CEA0(peer, sp[1]);
             Node *n = func_0052DD60(lst);
             while (n != 0) {
                 if (n->f0 != 0) {
@@ -35,8 +37,8 @@ extern "C" int func_0052C4A8(Ctx *arg0, char *arg1, unsigned int arg2, unsigned 
                             if (v != 0) r = v;
                             unsigned short fl = e->flags;
                             if (fl & 0x800) {
-                                if (fl & 0x8000) arg0->err = 0xC;
-                                if (fl & 0x2000) arg0->err = 5;
+                                if (fl & 0x8000) peer->state = 0xC;
+                                if (fl & 0x2000) peer->state = 5;
                             }
                             return r;
                         }

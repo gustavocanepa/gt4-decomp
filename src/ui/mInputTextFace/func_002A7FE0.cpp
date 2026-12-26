@@ -1,11 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef int s32;
 
-struct TextEditor;
+#include "text_editor.h"
 struct Scroll { float x; float y; float z; };
 struct Self {
     char pad0[0x578];
-    char sub[0x864];
+    TextEditor sub;
     Scroll sc;
     s32 started;
 };
@@ -24,7 +24,7 @@ extern "C" s32 func_00490660(void *, float);
 
 extern "C" void func_002A7FE0(Self *self, void *arg1) {
     char *sp0;
-    TextEditor *p = (TextEditor *)self->sub;
+    TextEditor *p = &self->sub;
     Scroll *sc = &self->sc;
     s32 mode = func_002A6570(self) ? 0x2A : 0;
     func_004B87F0(p, &sp0, 1, mode);

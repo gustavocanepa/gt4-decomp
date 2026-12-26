@@ -1,28 +1,27 @@
-struct Node { int size; Node *next; };
-struct Queue { int a; Node *cursor; Node *end; int count; int ready; Node *head; };
-extern "C" int func_0052E120(Queue *);
-extern "C" int func_0052E300(Queue *,Node *,Node **);
-extern "C" int func_0052E3B8(Queue *);
-extern "C" int func_0052E428(Queue *);
-extern "C" int func_0052D8B0(Queue *q,Node *n) {
- Node *prev=0;
- if (!q || !q->ready || !q->head || !q->end) return 2;
+#include "datagram_socket.h"
+extern "C" int func_0052E120(MessageQueue *);
+extern "C" int func_0052E300(MessageQueue *,QueuedMessage *,QueuedMessage **);
+extern "C" int func_0052E3B8(MessageQueue *);
+extern "C" int func_0052E428(MessageQueue *);
+extern "C" int func_0052D8B0(MessageQueue *q,QueuedMessage *n) {
+ QueuedMessage *prev=0;
+ if (!q || !q->buffer || !q->head || !q->size) return 2;
  if (!n) return 2;
  if (n != q->head) {
   int r=func_0052E300(q,n,&prev);
   if(r) return r;
-  Node *p=prev;
+  QueuedMessage *p=prev;
   p->next=n->next;
-  q->count=(q->count-((n->size+3)&~3)-8);
+  q->used=(q->used-((n->size+3)&~3)-8);
  } else {
-  Node *next=n->next;
+  QueuedMessage *next=n->next;
   if (!next) {
-   q->a=0; q->cursor=0; q->count=0;
+   q->word0=0; q->position=0; q->used=0;
    int r=func_0052E120(q);
    if(r) return r;
   } else {
    q->head=next;
-   q->count=q->count-((n->size+3)&~3)-8;
+   q->used=q->used-((n->size+3)&~3)-8;
   }
  }
  int r=func_0052E3B8(q);

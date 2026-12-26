@@ -1,9 +1,9 @@
-#include "types.h"
-void *memcpy(void *, const void *, unsigned int);
+#include "datagram_socket.h"
 
-s32 func_00528770(s32);                             /* extern */
-s32 func_00528820(s32, s32, s32);               /* extern */
+unsigned short func_00528770(const unsigned char *record);
+int func_00528820(DatagramSocket *socket, DatagramPeer *peer, unsigned short sequence);
 
-void func_0052CC90(s32 arg0, s32 arg1, s32 arg2) {
-    func_00528820(arg0, arg1, func_00528770(arg2));
+/* Queues an acknowledgement of a record's sequence number. */
+int func_0052CC90(DatagramSocket *socket, DatagramPeer *peer, unsigned char *record) {
+    return func_00528820(socket, peer, func_00528770(record));
 }

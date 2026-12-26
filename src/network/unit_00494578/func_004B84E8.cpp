@@ -1,12 +1,2 @@
-#include "types.h"
-
-struct Obj {
-    char pad[0x85C];
-    s32 unk85C;
-    s32 unk860;
-};
-
-extern "C" void func_004B84E8(Obj *arg0) {
-    arg0->unk85C = 0;
-    arg0->unk860 = 1;
-}
+#include "text_editor.h"
+extern "C" void func_004B84E8(TextEditor *s) { s->cursor = 0; s->busy = 1; }

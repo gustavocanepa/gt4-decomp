@@ -1,26 +1,22 @@
 /* compiler: ee-gcc2.96-as2004g */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long long T __attribute__((aligned(4)));
-struct Entry { int type; char pad4[4]; T key; int kind; char pad14[0x5a]; u16 id; int code; char rest[0x428]; };
-struct Obj { int pad0; Entry *base; char pad8[0x48]; u32 count; };
-struct Key { unsigned int a,b; };
-struct Ops { char pad[0x74]; int (*compare)(unsigned long long,T); };
-extern Ops *D_0064B4B0;
-extern "C" Entry *func_0052CAE0(Obj *o, u16 *id, Key key, int kind) {
-    Entry *fallback=0;
-    if (!o) return 0;
-    if (!(*id&0x3ff)) return 0;
-    Entry *p=o->base;
-    for (u32 i=0; i<o->count; i++,p++) {
-        if (p->type) {
-            T value=p->key;
-            if (D_0064B4B0->compare(*(volatile unsigned long long *)&key,value) && kind == p->kind) {
-                int n=*id&0x3ff;
-                u16 old=p->id;
+#include "datagram_socket.h"
+
+/* Finds the peer a datagram belongs to: same address and port, and the connection's id in its low
+ * ten bits. A peer that is still connecting (state 9 or 10) also serves while its id is not settled.
+ * Returns 0 when there is none, or when the id is 0. */
+extern "C" DatagramPeer *func_0052CAE0(DatagramSocket *socket, DatagramHeader *message, PeerAddress from, int port) {
+    DatagramPeer *fallback=0;
+    if (!socket) return 0;
+    if (!(message->flags&0x3ff)) return 0;
+    DatagramPeer *p=socket->peers;
+    for (unsigned int i=0; i<socket->peerCount; i++,p++) {
+        if (p->state) {
+            if (isSamePeerAddress(&from,&p->address) && port == p->port) {
+                int n=message->flags&0x3ff;
+                unsigned short old=p->id;
                 if (n == old) return p;
-                if (n == p->code) return p;
-                if ((u32)(p->type-9)<2 && (!n || !old)) fallback=p;
+                if (n == p->remoteId) return p;
+                if ((unsigned int)(p->state-9)<2 && (!n || !old)) fallback=p;
             }
         }
     }
