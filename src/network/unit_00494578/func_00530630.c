@@ -33,10 +33,10 @@ extern int D_0064B4A4;
 
 void *memcpy(void *, const void *, unsigned);
 void *memset(void *, int, unsigned);
-int func_00535F28(int, int *);
+int func_00535F28(Conn *, int *);
 int func_00538F98(u8 *, u16 *);
-int func_00538F70(u8 *, int);
-Conn *func_00535A18(int);
+int func_00538F70(u8 *, unsigned int);
+Conn *func_00535A18(unsigned int);
 int func_00531D40(int *, Conn *);
 
 int func_00530630(int a, int b, int c, Packet *packet)

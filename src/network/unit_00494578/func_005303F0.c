@@ -31,8 +31,8 @@ extern u8 D_00868190[];
 void *memcpy(void *, const void *, unsigned);
 void *memset(void *, int, unsigned);
 int func_00532D98(void);
-int func_00535780(int);
-int func_00538F70(u8 *, int);
+int func_00535780(unsigned int);
+int func_00538F70(u8 *, unsigned int);
 
 int func_005303F0(Request *req)
 {

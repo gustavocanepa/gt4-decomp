@@ -1,6 +1,6 @@
 #include "peer_message.h"
 
-extern "C" int func_00535780(int);
+extern "C" int func_00535780(unsigned int);
 extern "C" int func_00536CF8(void);
 extern "C" int func_00536D38(void);
 extern "C" int func_0052F688(Ipv4Octets *out) {

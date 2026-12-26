@@ -3,7 +3,7 @@
 
 int func_00536CF8(void);
 int func_00536D38(void);
-int func_00535780(int);
+int func_00535780(unsigned int);
 
 int func_0052EA40(signed char type, Ipv4Octets *addr, int a2, int a3, int a4, void *a5) {
     PeerAddress to;

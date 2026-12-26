@@ -3,7 +3,7 @@
 
 struct Slot { unsigned char state; char pad1[3]; PeerAddress addr; int port; char timer[8]; unsigned int elapsed; void *callback; };
 extern Slot D_00868848[];
-extern "C" void func_0053A890(void *timer, unsigned int *elapsed);
+extern "C" int func_0053A890(void *timer, unsigned int *elapsed);
 extern "C" void func_00536078(PeerAddress key, int port) {
     Slot *s;
     unsigned int i;
