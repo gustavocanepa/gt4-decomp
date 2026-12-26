@@ -1,13 +1,12 @@
-/* compiler: ee-gcc2.96-exceptions */
-struct Raw8 { unsigned char b[8]; };
-struct Data { Raw8 id; int value; };
+#include "datagram_socket.h"
+
+struct Data { PeerAddress from; int port; };
 union Word { unsigned char b[2]; unsigned short h; };
 struct Header { Word low, high; unsigned short extra; };
 struct Entry { void *ptr; int len; };
 struct Table { Entry e[8]; int total, count; };
-struct Node; struct S;
-extern "C" Node *func_0052DD98(S *);
-extern "C" int func_0052D5A8(S *, Node *, Table *) throw();
+extern "C" QueuedMessage *func_0052DD98(MessageQueue *);
+extern "C" int func_0052D5A8(MessageQueue *, QueuedMessage *, Table *) throw();
 static inline void add(Table *t, void *p, int len) {
     if (t->count < 8) {
         t->e[t->count].ptr = p;
@@ -16,12 +15,15 @@ static inline void add(Table *t, void *p, int len) {
         t->count = t->count + 1;
     }
 }
-extern "C" int func_0052C9B0(char *self, unsigned char *p, long id, int value) {
+/* Queues a record that came from an address without a peer, followed by that address and port. Returns
+ * 3 when the queue is not set up. The queue's own result is not returned explicitly, although
+ * func_0052B6A0 tests this function's result. */
+extern "C" int func_0052C9B0(DatagramSocket *socket, unsigned char *p, PeerAddress from, int port) {
     Data d;
     Table t;
     Header h;
-        d.id = *(Raw8 *)&id;
-    d.value = value;
+    d.from = from;
+    d.port = port;
     h.high.b[0] = p[0]; h.high.b[1] = p[1];
     h.low.b[0] = p[0]; h.low.b[1] = p[1];
     h.low.h &= 0x7ff;
@@ -35,7 +37,7 @@ extern "C" int func_0052C9B0(char *self, unsigned char *p, long id, int value) {
         t.total += 12;
         t.count++;
     }
-    Node *n = func_0052DD98((S *)(self + 12));
+    QueuedMessage *n = func_0052DD98(&socket->received);
     if (!n) return 3;
-    func_0052D5A8((S *)(self + 12),n,&t);
+    func_0052D5A8(&socket->received,n,&t);
 }
