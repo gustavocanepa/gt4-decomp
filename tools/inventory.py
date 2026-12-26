@@ -18,11 +18,13 @@ import sys
 import build
 import match
 import project
+import symbols
 
 ROOT = match.ROOT
 ASM_LIST = os.path.join(ROOT, "config", "asm_functions.txt")
 NONCODE_LIST = os.path.join(ROOT, "config", "noncode_text_splits.txt")
 INTERNAL_LIST = os.path.join(ROOT, "config", "internal_text_splits.txt")
+EH_LIST = os.path.join(ROOT, "config", "eh_function_splits.txt")
 
 
 def asm_functions():
@@ -141,10 +143,76 @@ def verified_internal_splits(funcs, entries, sections, text_addr, text, calls, s
     return targets
 
 
-def inventory_rows(funcs, end, calls, noncode=(), internal=()):
+def eh_function_splits():
+    """Reviewed independent function starts identified by original EH frame records."""
+    if not os.path.exists(EH_LIST):
+        return []
+    entries = []
+    with open(EH_LIST) as f:
+        for line in f:
+            parts = line.partition("#")[0].split()
+            if parts:
+                if len(parts) != 6:
+                    raise ValueError("invalid EH split declaration")
+                entries.append(tuple(int(v, 16) for v in parts[:5]) + (parts[5],))
+    return entries
+
+
+def verified_eh_splits(funcs, entries, sections, text_addr, text, sources, asm=(),
+                       resolve=symbols.address_of):
+    """Require adjacent original absolute-address GCC EH FDEs with one shared CIE.
+
+    The explicit reviewed symbol identifies a real function inside a splat span;
+    both FDEs must independently describe their full code ranges. Only alignment
+    NOPs may separate the FDE ranges from the next function start.
+    """
+    def read(addr, size):
+        for base, blob in sections:
+            if base <= addr and addr + size <= base + len(blob):
+                return blob[addr - base:addr - base + size]
+        raise ValueError("EH record outside original sections")
+
+    def fde(addr):
+        length, back, start, size = struct.unpack("<4I", read(addr, 16))
+        if length < 12 or length % 4 or back == 0 or back > addr + 4:
+            raise ValueError("invalid original EH FDE")
+        read(addr, length + 4)
+        cie = addr + 4 - back
+        clen, cid = struct.unpack("<2I", read(cie, 8))
+        if clen < 8 or clen % 4 or cid != 0 or cie + clen + 4 > addr:
+            raise ValueError("invalid original EH CIE")
+        # This review is specifically the old GCC absolute-address "eh" format.
+        if read(cie + 8, 4) != b"\x01eh\x00":
+            raise ValueError("unexpected original EH augmentation")
+        read(cie, clen + 4)
+        return start, size, cie, addr + length + 4
+
+    sources, asm = set(sources), set(asm)
+    starts = set()
+    for parent, child, end, parent_fde, child_fde, name in entries:
+        first, size1, cie1, next_fde = fde(parent_fde)
+        second, size2, cie2, _ = fde(child_fde)
+        def aligned_end(start, size, boundary):
+            off = start + size - text_addr
+            return (size >= 8 and size % 4 == 0 and start % 8 == 0
+                    and boundary % 8 == 0 and boundary - start - size in (0, 4)
+                    and 0 <= off <= boundary - text_addr <= len(text)
+                    and not any(text[off:boundary - text_addr]))
+        if not (child not in starts and child not in funcs and child not in asm
+                and parent in funcs and parent in sources and end in funcs
+                and parent < child < end and not any(parent < a < end for a in funcs)
+                and first == parent and second == child and cie1 == cie2
+                and next_fde == child_fde and resolve(name) == child
+                and aligned_end(parent, size1, child) and aligned_end(child, size2, end)):
+            raise ValueError(f"EH split {child:08X} no longer satisfies review evidence")
+        starts.add(child)
+    return starts
+
+
+def inventory_rows(funcs, end, calls, noncode=(), internal=(), additional=()):
     # A reviewed internal case belongs to the surrounding function rather than
     # defining a boundary. Noncode splits still preserve their boundaries.
-    starts = sorted(set(funcs) - set(internal))
+    starts = sorted((set(funcs) | set(additional)) - set(internal))
     for i, addr in enumerate(starts):
         nxt = starts[i + 1] if i + 1 < len(starts) else end
         # Preserve every split boundary even when its entry is not code.
@@ -171,7 +239,9 @@ def main():
     _, sections = project.load_image()
     internal = verified_internal_splits(funcs, internal_text_splits(), sections, text_addr, text,
                                         calls, project.sources(refresh=True), asm_functions())
-    rows = list(inventory_rows(funcs, end, calls, noncode_text_splits(), internal))
+    additional = verified_eh_splits(funcs, eh_function_splits(), sections, text_addr, text,
+                                    project.sources(), asm_functions())
+    rows = list(inventory_rows(funcs, end, calls, noncode_text_splits(), internal, additional))
     if os.path.exists(match.FUNCTIONS):
         shutil.copy(match.FUNCTIONS, os.path.join(ROOT, "build", "functions_jal.csv"))
     with open(match.FUNCTIONS, "w", newline="") as f:
