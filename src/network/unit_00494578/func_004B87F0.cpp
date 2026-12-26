@@ -4,12 +4,7 @@
  * zero-terminated 16-bit string and converts it into the group's output buffer, which is returned
  * through out. When fill is not zero, every character of the output is replaced by it.
  */
-struct TextEditorEntry { signed char type; char pad1[3]; short start; short end; };
-struct TextEditorGroup {
-    int x; char pad4[4]; unsigned short *src; char *out;
-    char pad10[0x214 - 0x10]; volatile int count; /* Existing retail-match qualifier; concurrency is not established. */ TextEditorEntry ents[64]; char pad418[4];
-};
-struct TextEditor { char pad0[4]; int n; char pad8[0x18]; TextEditorGroup groups[2]; int active; int cursor; int busy; };
+#include "text_editor.h"
 extern "C" char *func_004B9820(char *, const unsigned short *);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *func_005C15B0(int);
@@ -20,7 +15,9 @@ extern "C" void func_004B87F0(TextEditor *s, char **out, int limit, unsigned cha
     TextEditorGroup *g = &s->groups[s->active];
     /* Same explicit legacy allocation/release pair as 004B6880, 004B8198 and 004B8550. */
     unsigned short *buf = (unsigned short *)func_005C15B0(s->n * 2);
-    while (i < g->count) {
+    /* Preserve the previously matched reload at this access site; no
+     * asynchronous sharing or field-wide volatile type is asserted. */
+    while (i < static_cast<const volatile int &>(g->count)) {
         TextEditorEntry &e = g->ents[i++];
         if (e.type == 6) {
             done++;

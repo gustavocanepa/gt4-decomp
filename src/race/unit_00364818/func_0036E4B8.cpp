@@ -1,12 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 3 of 294 instructions differ. Not part of the build.
- * Scoped preload/slip limits. The open-differential loop picks the wheel index for its speed, as the original does. */
 /* Differential update. For each driven axle it takes the speed difference between wheel A and its pair B (pair 0x7F
  * means "use A") and first moves torque between the two wheels: types 3/4 are torque-sensing, with a transfer of at
  * least the preload, and stay locked until the torque difference exceeds twice that transfer; type 5 is viscous, with
  * a transfer that grows with the squared slip up to the preload. It then sets the wheel speeds: open wheels integrate
  * their own torque (a wheel in contact does not reverse), a locked axle turns both at the axle speed, and the other
  * types keep half the slip either side of it, closing the axle once the slip changes sign. */
+extern "C" void *func_00359510(void *e);
+namespace {
 typedef unsigned char u8;
 
 struct Gear {
@@ -79,6 +79,8 @@ struct Selection {
     u8 pair[8];             /* 0x24 */
 };
 
+typedef char WheelStrideCheck[sizeof(Wheel) == 0xEC ? 1 : -1];
+
 enum DiffType {
     DIFF_OPEN = 0,
     DIFF_LOCKED = 1,
@@ -89,8 +91,6 @@ enum DiffType {
     DIFF_TYPE6 = 6,
     DIFF_TYPE7 = 7
 };
-
-extern "C" Selection *func_00359510(Eng *e);
 
 static inline int axleOf(Selection *s, int i) { int r = 0; if (i < s->count) r = s->kind[i]; return r; }
 static inline float splitOf(Gear *g, int axle) {
@@ -115,11 +115,14 @@ static inline void spread(Wheel *wa, Wheel *wb, float diff, float t) {
 /* Torque difference between the two wheels of an axle. */
 static inline float torqueDiff(Wheel **w) { return w[0]->torque - w[1]->torque; }
 
-extern "C" void func_0036E4B8(Car *self) {
+} // namespace
+
+extern "C" void func_0036E4B8(void *object) {
+    Car *self = static_cast<Car *>(object);
     Sub *dyn = &self->sub;
     Eng *eng = self->eng;
     Gear *gear = &eng->gear;
-    Selection *sel = func_00359510(eng);
+    Selection *sel = static_cast<Selection *>(func_00359510(eng));
     float dt = self->timeStep();
     int i;
 
@@ -146,8 +149,8 @@ extern "C" void func_0036E4B8(Car *self) {
             float tq = dyn->axleTorque[i];
             if (0.0f <= tq) t = tq * gear->accelRate[axle];
             else t = gear->decelRate[axle] * -tq;
-            float limit = gear->preload[axle];
-            if (t < limit) t = limit;
+            tq = gear->preload[axle];
+            if (t < tq) t = tq;
             if (dyn->slipping[i]) {
                 float lim = t + t;
                 float d = wa->torque - wb->torque;

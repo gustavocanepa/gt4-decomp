@@ -1,56 +1,53 @@
 /* compiler: ee-gcc2.96-as2004 */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct U64 { u32 lo, hi; } U64;
-struct Rec { int state; int pad4; U64 addr; int x10; char pad14[0x38]; char timer[8]; char pad54[0x1A]; u16 id; char pad70[0x42C]; };
-struct Obj { int handle; struct Rec *records; char pad8[0x2C]; int active; int pad38; char timer[8]; int flag; char pad48[4]; unsigned char *buffer; u32 count; char pad54[0xC]; u32 timeout; };
-struct Api { char pad0[0x20]; int (*send)(int,U64,int,void*,int,int*); char pad24[0x10]; int (*recv)(int,U64*,int*,unsigned char*,int,u32*); char pad38[0x2C]; int (*poll)(void); };
-struct Packet { u16 flags; char data[4]; };
-extern struct Api *D_0064B4B0;
-extern int func_0052AF10(struct Obj *, struct Rec *);
-extern int func_0052B508(struct Obj *);
-extern int func_0052B610(struct Obj *);
+#include "datagram_socket.h"
+
+struct Packet { unsigned short flags; char data[4]; };
+extern int func_0052AF10(DatagramSocket *, DatagramPeer *);
+extern int func_0052B508(DatagramSocket *);
 extern int func_0053A860(void *);
-extern int func_0053A878(void *);
-extern void func_0053A890(void *,u32 *);
-extern void *func_005A48D8(void *,int,u32);
-int func_0052A3F8(struct Obj *o) {
+extern int func_0053A890(void *,unsigned int *);
+extern void *func_005A48D8(void *,int,unsigned int);
+
+/* The library's service: sends what each peer has waiting and a keep-alive after 5000 quiet ticks,
+ * then the broadcast queue when it is due, and handles what has arrived. Returns 0, 0xD2F2 for a null
+ * socket, or the first error. */
+int func_0052A3F8(DatagramSocket *socket) {
     struct Packet packet;
-    u32 elapsed;
+    unsigned int elapsed;
     int result = 0xD2F2;
-    u32 i = 0;
+    unsigned int i = 0;
     int out = 0;
-    struct Rec *p;
-    if (o != 0) {
-        p = o->records;
-        for (; i < o->count; i++, p++) {
+    DatagramPeer *p;
+    if (socket != 0) {
+        p = socket->peers;
+        for (; i < socket->peerCount; i++, p++) {
             if (p->state != 0) {
-                result = func_0052AF10(o,p);
+                result = func_0052AF10(socket,p);
                 if (result != 0) return result;
             }
             if (p->state == 13) {
-                char *timer = p->timer;
+                TimeStamp *timer = &p->sent;
                 func_0053A890(timer,&elapsed);
                 if (elapsed >= 5001) {
                     func_005A48D8(&packet,0,6);
                     packet.flags |= p->id & 0x3FF;
-                    D_0064B4B0->send(o->handle,p->addr,p->x10,&packet,6,&out);
+                    D_0064B4B0->sendTo(socket->socket,p->address,p->port,&packet,6,&out);
                     func_0053A878(timer);
                 }
             }
         }
-        if (o->active != 0) {
-            char *timer = o->timer;
+        if (socket->broadcast.buffer != 0) {
+            TimeStamp *timer = &socket->broadcastSent;
             func_0053A890(timer,&elapsed);
-            if (elapsed >= o->timeout || o->flag != 0) {
-                result = func_0052B508(o);
+            if (elapsed >= socket->timeout || socket->broadcastNow != 0) {
+                result = func_0052B508(socket);
                 if (result != 0) return result;
                 func_0053A860(timer);
-                o->flag = 0;
+                socket->broadcastNow = 0;
             }
         }
-        D_0064B4B0->poll();
-        result = func_0052B610(o);
+        D_0064B4B0->finish();
+        result = func_0052B610(socket);
     }
     return result;
 }
