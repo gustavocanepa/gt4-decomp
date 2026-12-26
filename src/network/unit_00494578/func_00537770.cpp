@@ -13,7 +13,7 @@ extern Api *D_0064B4B4;
 extern Util *D_0064B4B0;
 extern "C" Peer *func_00535C88(Context *,u32) throw();
 extern "C" int func_00536568(int) throw() __attribute__((const));
-extern "C" int func_00532588(Context *,int,int,int,void *) throw();
+extern "C" int func_00532588(void *, int, int, int, const void *);
 extern "C" void *func_005A48D8(void *,int,u32);
 extern "C" int func_00537770(Context *ctx,int unused,u32 len,Packet *p) {
  char name[16]; Info info; unsigned char msg[4];

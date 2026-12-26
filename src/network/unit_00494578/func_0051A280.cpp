@@ -5,58 +5,53 @@
  * time-stamped and reported through func_00516030. In any other state the packet is only walked to measure its length. Purpose of
  * the third argument unknown beyond being range checked against 64. */
 #include "types.h"
+#include "peer_message.h"
+#include "sync_entry.h"
 struct Header { u8 type, count; u16 id; };
-struct Size { int x, w, h; };
-struct Table { int x, n; char pad8[0x20]; Size *sizes[64]; int offsets[64]; };
-struct Entry { u8 type; char pad1[3]; int handle; char pad8[0x14]; char *dst1, *dst2; char pad24[0x18]; int *times; };
-struct Context { char pad[0x82f8]; Table tables[(0xe638 - 0x82f8) / 0x228]; char padE5F0[0xe638 - 0x82f8 - (0xe638 - 0x82f8) / 0x228 * 0x228]; signed char state[4096]; };
-struct Timer { char pad[0x5c]; int time; };
-extern Context *D_0064B4B4;
-extern Timer *D_0064B47C;
-extern "C" Entry *func_00515DD8(u32) throw();
+extern "C" SyncEntry *func_00515DD8(u32) throw();
 extern "C" void func_00516030(int, int, u32) throw();
 extern "C" void *func_005A4724(void *, const void *, u32);
 extern "C" int func_0051A280(int unused0, int unused1, u32 rangeCheckedArg, Header *header) {
     if (rangeCheckedArg >= 64) return -1;
     if (header->id >= 4096) return -1;
-    Context **contextSlot = &D_0064B4B4;
-    Table *table;
-    Size *recordSize;
+    SyncState **contextSlot = &D_0064B4B4;
+    SyncRecord *table;
+    SyncField *recordSize;
     u32 recordIndex, i;
     int bytesConsumed = 4;
     u8 *cursor = (u8 *)(header + 1);
-    if ((*contextSlot)->state[header->id] != 2) {
-        table = &(*contextSlot)->tables[header->type];
+    if ((*contextSlot)->states[header->id] != SYNC_ENTRY_ACTIVE) {
+        table = &(*contextSlot)->records[header->type];
         for (i = 0; i < header->count; i++) {
             recordIndex = *cursor++;
-            if ((int)recordIndex >= table->n) return -1;
-            recordSize = table->sizes[recordIndex];
+            if ((int)recordIndex >= table->count) return -1;
+            recordSize = table->fields[recordIndex];
             bytesConsumed++;
             if (!recordSize) return -1;
-            int dataBytes = recordSize->w * recordSize->h;
+            int dataBytes = recordSize->stride * recordSize->count;
             cursor += dataBytes;
             bytesConsumed += dataBytes;
         }
     } else {
-        Entry *entry = func_00515DD8(header->id);
+        SyncEntry *entry = func_00515DD8(header->id);
         if (!entry) return -1;
-        table = &(*contextSlot)->tables[entry->type];
+        table = &(*contextSlot)->records[entry->layout];
         if (!table) return -1;
         for (i = 0; i < header->count; i++) {
             recordIndex = *cursor++;
-            if ((int)recordIndex >= table->n) return -1;
-            recordSize = table->sizes[recordIndex];
+            if ((int)recordIndex >= table->count) return -1;
+            recordSize = table->fields[recordIndex];
             bytesConsumed++;
             if (!recordSize) return -1;
             int offset = table->offsets[recordIndex];
-            char *secondCopy = entry->dst2 + offset;
-            func_005A4724(entry->dst1 + offset, cursor, recordSize->w * recordSize->h);
-            func_005A4724(secondCopy, cursor, recordSize->w * recordSize->h);
-            int dataBytes = recordSize->w * recordSize->h;
-            entry->times[recordIndex] = D_0064B47C->time;
+            char *secondCopy = entry->previous + offset;
+            func_005A4724(entry->data + offset, cursor, recordSize->stride * recordSize->count);
+            func_005A4724(secondCopy, cursor, recordSize->stride * recordSize->count);
+            int dataBytes = recordSize->stride * recordSize->count;
+            entry->fieldStamps[recordIndex] = D_0064B47C->time;
             cursor += dataBytes;
             bytesConsumed += dataBytes;
-            func_00516030(entry->handle, header->id, recordIndex);
+            func_00516030(entry->holder, header->id, recordIndex);
         }
     }
     return bytesConsumed;

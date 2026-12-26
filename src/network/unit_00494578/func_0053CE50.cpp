@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-as2004g */
+struct Session;
 struct Token { double value; } __attribute__((packed));
 struct Args { char name[12][256]; char value[12][256]; unsigned int count; };
 struct Self;
@@ -18,7 +19,7 @@ struct Conn {
     unsigned int total;
     unsigned int index;
     char pad2050[0x2064 - 0x2050];
-    void (*cb)(Self *, int, int, unsigned int);
+    void (*cb)(Session *, int, int, unsigned int);
     char pad2068[0x2A7C - 0x2068];
     char buf[0x100];
 };
@@ -58,8 +59,9 @@ static inline int compare(double a, double b) { return D_0064B4B0->compare(a, b)
 
 #define RESTART2() {     Conn *c = self->conn;     if (c->phase == 0) {         c->total = 0x20;         c->index = 0;         self->cur = 0;         c->phase = 1;         c->found = 0;     } else {         c->index = c->total;     } }
 
-extern "C" int func_0053CE50(Self *self)
+extern "C" int func_0053CE50(Session *session)
 {
+    Self *self=(Self *)session;
     Token tmp;
     int status = 0;
     int err = func_0053BD78(self, &status);
@@ -138,7 +140,7 @@ extern "C" int func_0053CE50(Self *self)
                         if (self->cur < self->port) self->cur = self->port;
                         else self->cur++;
                     }
-                    self->conn->cb(self, err, self->conn->user, self->cur);
+                    self->conn->cb(session, err, self->conn->user, self->cur);
                     self->conn->cb = 0;
                     self->busy = 0;
                 }
@@ -148,7 +150,7 @@ extern "C" int func_0053CE50(Self *self)
                     else self->cur++;
                 }
                 if (err == 0xD6DC) err = 0;
-                self->conn->cb(self, err, self->conn->user, self->cur);
+                self->conn->cb(session, err, self->conn->user, self->cur);
                 self->conn->cb = 0;
                 self->busy = 0;
             }

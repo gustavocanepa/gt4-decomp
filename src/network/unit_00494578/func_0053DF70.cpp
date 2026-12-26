@@ -1,13 +1,12 @@
-struct Token { double value; } __attribute__((packed));
-struct Obj;
-struct Inner { char pad[8]; int x; int state; char pad2[0x2078 - 0x10]; void (*cb)(Obj *, int, int, double, int, void *); };
-struct Obj { char pad[0x44]; Inner *inner; int m48; void *m4c; };
-extern "C" void func_0053DF70(Obj *self, int b, Token token, int d) {
-    if (self) {
-        Inner *p = self->inner;
-        p->state = 0;
-        p->cb(self, b, p->x, token.value, d, self->m4c);
-        self->inner->cb = 0;
-        self->m4c = 0;
+#include "address_session.h"
+
+/* func_0053DAC0's callback for func_0053ECE8: passes the result on to the session's own callback. */
+extern "C" void func_0053DF70(Session *session, enum SessionResult result, PeerAddress address, int port) {
+    if (session) {
+        SessionOwner *owner = session->owner;
+        owner->step = 0;
+        owner->done(session, result, owner->mode, address.value, port, session->context);
+        session->owner->done = 0;
+        session->context = 0;
     }
 }

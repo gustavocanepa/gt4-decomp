@@ -1,3 +1,4 @@
+struct Session;
 struct Self;
 struct Conn {
     void *session;
@@ -6,7 +7,7 @@ struct Conn {
     char pad0c[0x1024-0xc];
     int code;
     char pad1028[0x2068-0x1028];
-    void (*callback)(Self *, int, int);
+    void (*callback)(Session *, int, int);
 };
 struct Self {
     char pad0[0x3c];
@@ -19,7 +20,8 @@ extern Iface *D_0064B4B0;
 extern "C" int func_0053BD78(Self *, int *) throw();
 extern "C" void func_00540EB0(int);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
-extern "C" int func_0053D370(Self *self) {
+extern "C" int func_0053D370(Session *session) {
+    Self *self=(Self *)session;
     int status = 0;
     int err = func_0053BD78(self, &status);
     if (err != 0 || status != 0) {
@@ -33,7 +35,7 @@ extern "C" int func_0053D370(Self *self) {
         D_0064B4B0->release(self->conn->session);
         self->conn->session = 0;
         func_005A48D8(&self->conn->code, 0, 0x100c);
-        self->conn->callback(self, err, self->conn->user);
+        self->conn->callback(session, err, self->conn->user);
         Conn *conn = self->conn;
         self->busy = 0;
         conn->callback = 0;

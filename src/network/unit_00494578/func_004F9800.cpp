@@ -11,7 +11,7 @@ struct Obj {
 extern char D_006C09B8[];
 extern "C" void func_004F8820(void *, s32) throw();
 extern "C" void func_004F9BD8(void *, s32, s32, s32, s32);
-extern "C" s32 func_005157D0(s32 *, s32, s32, s32, s32, s32, s32, s32, char *, s32);
+extern "C" s32 func_005157D0(s32 *, s32, s32, s32, s32, s32, s32, const void *, const char *, unsigned);
 extern "C" s32 func_00515998(Item **, s32);
 extern "C" void func_00515A68(s32);
 extern "C" s32 func_004F9800(struct Obj *self) {

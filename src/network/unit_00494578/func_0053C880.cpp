@@ -1,3 +1,4 @@
+struct Session;
 struct func_0053C880_Conn {
     void *session;
     int handle;
@@ -8,7 +9,7 @@ struct func_0053C880_Conn {
     char body[0x2030 - 0x1028];
     int async;
     char pad2034[0x205C - 0x2034];
-    void (*callback)(void *self, int err, int user, int status);
+    void (*callback)(Session *self, int err, int user, int status);
 };
 
 struct func_0053C880_Self {
@@ -43,7 +44,8 @@ extern "C" void *func_005A48D8(void *dst, int c, unsigned int n);
 extern "C" int func_0053C2F0(func_0053C880_Self *self, const char *action, const char *args);
 extern "C" int func_0053A878(void *);
 
-extern "C" int func_0053C880(func_0053C880_Self *self) {
+extern "C" int func_0053C880(Session *session) {
+    func_0053C880_Self *self=(func_0053C880_Self *)session;
     int status = 0;
     int state = 0;
     int err = func_0053BD78(self, &status);
@@ -101,17 +103,17 @@ extern "C" int func_0053C880(func_0053C880_Self *self) {
                 if (err == 0) {
                     func_0053A878(self->conn->request);
                 } else {
-                    self->conn->callback(self, err, self->conn->user, state);
+                    self->conn->callback(session, err, self->conn->user, state);
                     self->conn->callback = 0;
                     self->busy = 0;
                 }
             } else {
-                self->conn->callback(self, 0, self->conn->user, state);
+                self->conn->callback(session, 0, self->conn->user, state);
                 self->conn->callback = 0;
                 self->busy = 0;
             }
         } else {
-            self->conn->callback(self, err, self->conn->user, state);
+            self->conn->callback(session, err, self->conn->user, state);
             self->conn->callback = 0;
             self->busy = 0;
         }

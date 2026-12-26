@@ -1,7 +1,8 @@
 /* compiler: ee-gcc2.96-as2004 */
+struct Session;
 typedef unsigned long long Addr __attribute__((aligned(4)));
 struct Self;
-struct Conn { void *handle; int resource; int flags; char pC[0x1024-12]; int status; char p1028[0x1008]; int multi; char p2034[0x2c]; void (*cb)(Self *,int,int,Addr); };
+struct Conn { void *handle; int resource; int flags; char pC[0x1024-12]; int status; char p1028[0x1008]; int multi; char p2034[0x2c]; void (*cb)(Session *,int,int,Addr); };
 struct Self { char p0[12]; Addr addr; char p14[0x28]; int state; int f40; Conn *conn; };
 struct Table {char p0[0x18]; void (*close)(void *); char p1c[0x64]; int (*parse)(Addr *,void *); };
 struct Data { char keys[12][256]; char values[12][256]; unsigned int count; };
@@ -15,7 +16,8 @@ extern "C" int func_00540F10(int,const char *,int,int);
 extern "C" int func_00540F98(int,void *);
 extern "C" int func_00594470(const char *,const char *,unsigned int);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
-extern "C" int func_0053CBA8(Self *self) {
+extern "C" int func_0053CBA8(Session *session) {
+    Self *self=(Self *)session;
  int done=0;
  int result=func_0053BD78(self,&done);
  if(result || done) {
@@ -53,15 +55,15 @@ extern "C" int func_0053CBA8(Self *self) {
        result=func_0053C2F0(self,D_006C41A0,D_006C40D8);
        if(!result) func_0053A878((char *)self->conn+16);
        else {
-         self->conn->cb(self,result,self->conn->flags,self->addr);
+         self->conn->cb(session,result,self->conn->flags,self->addr);
          self->conn->cb=0;self->state=0;
        }
      } else {
-       self->conn->cb(self,0,self->conn->flags,self->addr);
+       self->conn->cb(session,0,self->conn->flags,self->addr);
        self->conn->cb=0;self->state=0;
      }
    } else {
-     self->conn->cb(self,result,self->conn->flags,self->addr);
+     self->conn->cb(session,result,self->conn->flags,self->addr);
      self->conn->cb=0;self->state=0;
    }
  }

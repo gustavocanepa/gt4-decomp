@@ -1,3 +1,5 @@
+struct Session;
+typedef void (*RequestCallback)(Session *, int, int);
 struct Conn {
  void *session; int handle; char p8[0x2028];
  int async,zero; char p2038[0xc]; int flag;
@@ -23,10 +25,11 @@ extern "C" void func_00540EB0(int);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005A48D8(void *,int,unsigned int);
 extern "C" void func_0057DA20(char *,const char *,...);
-extern "C" int func_0053EF68(Self *);
+extern "C" int func_0053EF68(Session *);
 extern "C" int func_0053A878(void *) throw();
 extern "C" char *func_005A6AB0(char *,const char *,int) throw();
-extern "C" int func_0053E380(Self *self,int arg) {
+extern "C" int func_0053E380(Session *session,RequestCallback arg) {
+ Self *self=(Self *)session;
  Params params;
  Address address;
  char text[16];
@@ -34,7 +37,7 @@ extern "C" int func_0053E380(Self *self,int arg) {
  if(!self) return 2;
  if(self->state) return 0xd6da;
  if(!arg) return 2;
- if(func_0053EF68(self)) return 100;
+ if(func_0053EF68(session)) return 100;
  if(D_0064C118) goto success;
  func_005A48D8(D_0086B540,0,0x1304);
  { Conn *c=self->conn;
@@ -68,6 +71,6 @@ success:
  Conn *c=self->conn;
  self->state=2;
  func_0053A878((char *)c+0x10);
- *(int *)((char *)self->conn+0x2054)=arg;
+ *(RequestCallback *)((char *)self->conn+0x2054)=arg;
  return 0;
 }

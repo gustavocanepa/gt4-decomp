@@ -66,7 +66,7 @@ extern struct Api *D_0064B4B0;
 extern struct Hooks *D_0064B4B4;
 
 void func_005310D0(struct Obj *self, unsigned idx);
-int func_00532588(struct Obj *self, unsigned idx, int type, int size, void *data);
+int func_00532588(void *, int, int, int, const void *);
 char *func_00535970(unsigned idx);
 struct Entry *func_00535C88(struct Obj *self, unsigned idx);
 int func_00535CB0(struct Obj *self, unsigned idx, struct Entry **out);

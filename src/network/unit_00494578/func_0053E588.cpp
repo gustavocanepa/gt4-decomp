@@ -9,7 +9,8 @@
  * request and checks the whole line was written; on failure it closes the session and the socket and
  * returns the error. On success the state becomes 3, the timer restarts and the connection records the
  * callback and mode. */
-typedef void (*Callback)(void);
+struct Session;
+typedef void (*Callback)(Session *, int, int);
 struct Conn {
  void *session; int handle; int mode; int pC; char timer[8]; char p18[0x2018];
  int async,zero; char p2038[0xc]; int flag;
@@ -47,9 +48,10 @@ extern "C" void func_00540EB0(int);
 extern "C" int func_0057F260(const char *) throw();
 extern "C" void *func_005A48D8(void *,int,unsigned int);
 extern "C" void func_0057DA20(char *,const char *,...);
-extern "C" int func_0053EF68(Self *);
+extern "C" int func_0053EF68(Session *);
 extern "C" int func_0053A878(void *) throw();
-extern "C" int func_0053E588(Self *self,int mode,Callback cb) {
+extern "C" int func_0053E588(Session *session,int mode,Callback cb) {
+ Self *self=(Self *)session;
  Params params;
  Address address;
  char text[16];
@@ -58,7 +60,7 @@ extern "C" int func_0053E588(Self *self,int mode,Callback cb) {
  if(!self) return 2;
  if(self->state) return 0xd6da;
  if(!cb) return 2;
- if(func_0053EF68(self)) return 100;
+ if(func_0053EF68(session)) return 100;
  if((mode&0x1000 && !D_0064C11C) || (mode&0x800 && !D_0064C120)) {
   r=func_0053BB70(D_0086B540,mode,self->conn->request);
   if(r) return r;

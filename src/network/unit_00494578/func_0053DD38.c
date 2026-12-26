@@ -1,8 +1,7 @@
-struct P { char pad[0xC]; int c; };
-struct S { char pad[0x44]; struct P *p; };
-void func_0053DD38(struct S *a, int b) {
-    if (a) {
-        if (b == 0) a->p->c = 2;
-        else a->p->c = 8;
+#include "address_session.h"
+void func_0053DD38(Session *session, int error, int mode) {
+    if (session) {
+        if (error == 0) session->owner->step = 2;
+        else session->owner->step = 8;
     }
 }

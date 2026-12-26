@@ -27,6 +27,10 @@ typedef struct MpegMacroblockState {
     int motion_vertical_field_select[2][2]; /* 0x50 */
 } MpegMacroblockState;
 
+typedef char MpegDualPrimeSizeCheck[sizeof(MpegDualPrime) == 0x0C ? 1 : -1];
+typedef char MpegVectorFormatSizeCheck[sizeof(MpegVectorFormat) == 0x0C ? 1 : -1];
+typedef char MpegMacroblockStateSizeCheck[sizeof(MpegMacroblockState) == 0x60 ? 1 : -1];
+
 #define MACROBLOCK_INTRA 1
 #define MACROBLOCK_PATTERN 2
 #define MACROBLOCK_MOTION_BACKWARD 4

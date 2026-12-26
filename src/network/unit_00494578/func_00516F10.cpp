@@ -1,11 +1,8 @@
 #include "types.h"
-#include "stream_record.h"
-struct Pool { char pad[0x10]; int first; u32 count; };
-struct Obj { char pad[0x104]; int id; };
-struct Global { char pad[0x100]; u32 count; char rest[0x14]; Obj *obj; };
-extern Global D_00854038;
+#include "sync_entry.h"
+#include "player_range.h"
 extern "C" StreamRecord *func_00515EE8(unsigned int) throw();
-extern "C" Pool *func_0051B8A8(Obj *,u32);
+extern "C" PlayerRange *func_0051B8A8(void *,u32);
 extern "C" char *func_005316F8(unsigned);
 extern "C" void func_00531738(void *);
 extern "C" int func_00537FC8(void *,unsigned,char *);
@@ -14,16 +11,16 @@ extern "C" int func_00516F10(int *out,int n,int length,u32 channel,int flag,int 
  *out=-1;
  if(n<0) return 23;
  if(length<0) return 23;
- Global *g=&D_00854038;
- Obj *obj=g->obj;
+ SyncState *g=&D_00854038;
+ SyncSession *obj=g->session;
  if(!obj) return 15;
- if(channel>=g->count) return 23;
+ if(channel>=g->streamTypeCount) return 23;
  if(obj->id==256) return 21;
- Pool *pool=func_0051B8A8(obj,obj->id);
+ PlayerRange *pool=func_0051B8A8(obj,obj->id);
  if(!pool) return 21;
  if(pool->count==0) return 20;
  for(u32 i=0;i<pool->count;) {
-  int index=i+pool->first;
+  int index=i+pool->start;
   i++;
   StreamRecord *r=func_00515EE8(index);
   if(!r) return 20;

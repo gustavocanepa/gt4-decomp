@@ -1,21 +1,20 @@
 #include "types.h"
+#include "player_range.h"
+#include "sync_entry.h"
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-struct func_0051B8A8_temp_v0_2 {
-    char pad0[0x118];
-    s32 unk118;
-};
+extern PlayerRange **D_00863770;
 
-s32 func_0051B8A8(s32 arg0, u32 arg1) {
-    s32 temp_v0;
-    struct func_0051B8A8_temp_v0_2 *temp_v0_2;
+PlayerRange *func_0051B8A8(void *arg0, u32 arg1) {
+    PlayerRange **temp_v0;
+    SyncState *temp_v0_2;
 
-    temp_v0_2 = *(void **)0x64B4B4;
-    if ((temp_v0_2 != NULL) && (arg0 != 0) && (arg0 == temp_v0_2->unk118) && (arg1 < 0x40U)) {
-        temp_v0 = *(s32 *)0x863770;
+    temp_v0_2 = D_0064B4B4;
+    if ((temp_v0_2 != NULL) && (arg0 != 0) && (arg0 == temp_v0_2->session) && (arg1 < 0x40U)) {
+        temp_v0 = D_00863770;
         if (temp_v0 != 0) {
-            return *(s32 *)((arg1 * 4) + temp_v0);
+            return temp_v0[arg1];
         }
     }
     return 0;

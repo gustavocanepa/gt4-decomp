@@ -2,7 +2,8 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0051B8A8(void *, s32);                     /* extern */
+#include "player_range.h"
+PlayerRange *func_0051B8A8(void *, u32);            /* extern */
 s32 func_00531E60(void *, s32);                 /* extern */
 
 struct func_00519880_arg1 {
