@@ -5,7 +5,7 @@ struct Port { int id; char state[0x3c]; int pending; char out[0x28]; };
 extern char D_0086FC80[];
 extern char D_0086F980[];
 extern void *D_0086FD58;
-extern "C" void func_00551758();
+extern "C" void func_00551758(void *);
 extern "C" void func_00551568(void *) throw();
 extern "C" void *func_00575098(void *,void *);
 extern "C" void func_00577F80();
@@ -15,7 +15,7 @@ extern "C" void *func_00578B50(unsigned int,int);
 extern "C" int func_0058ED00(int);
 extern "C" int func_0058EDA8(void *,void *);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
-union Buffer { int words[8]; struct { void (*fn)(); int zero; } cb; };
+union Buffer { int words[8]; struct { void (*fn)(void *); int zero; } cb; };
 extern "C" void func_00551810() {
  Buffer b;
  if (D_0064C710.v==0) {

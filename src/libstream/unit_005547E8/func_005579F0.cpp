@@ -10,7 +10,7 @@ struct Callback {
 };
 
 extern "C" char D_008722C0[];
-extern "C" void func_00557AD0(void);
+extern "C" void func_00557AD0(void *);
 extern "C" int func_00578B50(unsigned int, int);
 extern "C" unsigned char *func_00578610(unsigned char *);
 extern "C" unsigned char *func_005750C0(Request *, unsigned char *);

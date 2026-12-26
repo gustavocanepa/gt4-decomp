@@ -6,7 +6,7 @@ struct Obj { char pad0[0x38]; s32 unk38; char pad3C[0x2180 - 0x3C]; s32 unk2180;
 struct A { void *fn; Obj *obj; s32 x[6]; };
 struct B { void *p; s32 size; };
 extern char D_00851480[];
-extern "C" void func_00503780(void);
+extern "C" void func_00503780(void *);
 extern "C" void func_00503688(void);
 extern "C" s32 func_005782E8(s32, s32);
 extern "C" u8 *func_00578610(u8 *);

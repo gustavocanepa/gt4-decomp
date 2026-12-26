@@ -11,7 +11,7 @@ extern "C" u8 *func_00578610(u8 *);
 extern "C" s32 func_005788B8(void *);
 extern "C" int func_00578B50(unsigned int, int);
 extern "C" int func_0058BF60();
-extern "C" void func_001C59A8(void*);
+extern "C" void func_001C59A8(void *);
 
 extern "C" void func_001C56B0(Obj *o) {
     Cb cb;

@@ -35,13 +35,13 @@ struct Obj { int z; Table *vt; char pad[0x98]; int a0, a4, a8, ac, b0; float b4,
 struct InputTable { char pad[0x230]; Ent get; };
 struct Root { char pad[0x64]; InputTable *vt; };
 extern Root *D_00618840;
-struct Thread { char pad[0x38]; void (*fn)(Obj *); Obj *arg; int flag; };
+struct Thread { char pad[0x38]; void (*fn)(void *); Obj *arg; int flag; };
 struct ThreadConfig { int z, size; };
 struct Slot { int value; char pad[12]; };
 extern "C" void mColorChipFace__virtual_69(Obj *,void *,int);
 extern "C" Thread *func_005750C0(ThreadConfig *,int);
 extern "C" int func_005788B8(Thread *);
-extern "C" void func_0012B908(Obj *);
+extern "C" void func_0012B908(void *);
 extern "C" void func_00548228(int *,int *,int *);
 extern "C" int RaceInput__getButtonDown(void *);
 extern "C" void func_00323D08(Slot *);
