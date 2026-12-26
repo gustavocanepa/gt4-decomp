@@ -15,8 +15,8 @@ extern "C" {
 extern char D_00655290[];
 extern Signature D_006C8720;
 int func_00567018(void *, int, void *, int, int);
-void func_00565B88(void *, void (*)(void), Device *);
-void func_005568A0(void);
+void func_00565B88(void *, void (*)(void *), void *);
+void func_005568A0(void *);
 
 void func_005566D0(Device *d)
 {
