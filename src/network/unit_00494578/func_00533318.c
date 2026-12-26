@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-g */
-struct Pair { double value; } __attribute__((packed));
-struct Blob { double value; } __attribute__((packed));
+#include "peer_message.h"
+
 enum EntryState { ES0 };
-struct Entry { struct Pair time; int stamp; enum EntryState state; int f10; int f14; char p18[8]; int f20; };
+struct Entry { PeerAddress address; int stamp; enum EntryState state; int f10; int f14; char p18[8]; int f20; };
 struct Self;
 enum NodeState { NS0 };
 struct Msg { struct Self *self; int state; int result; int code; void *arg; };
@@ -12,24 +12,19 @@ struct Self {
  char p15c[4]; int id;
 };
 struct Mgr { char p0[8]; void (*stop)(struct Self *); int (*start)(struct Self *, int); char p10[8]; int (*active)(); };
-struct Ops { char pad[0x74]; int (*later)(double, double); };
 struct Log { char pad[0x4c]; void (*print)(int, const char *); };
-struct Clock { char pad[0x6c]; int now; };
 extern struct Mgr *D_0064B4AC;
-extern struct Ops *D_0064B4B0;
 extern struct Log *D_0064B4A8;
-extern struct Clock *D_0064B47C;
 extern char D_0086869C[];
-extern int func_00531040(struct Pair *);
-extern int func_00530F98(struct Blob *);
+extern int func_00531040(PeerAddress *);
 extern int func_00535CB0(struct Self *, unsigned, struct Entry **);
 enum Result { R0 };
 extern int func_005330A8(enum Result *, unsigned);
 extern void func_00534990(struct Self *, int, int);
 extern void *func_005A48D8(void *, int, unsigned);
 void func_00533318(struct Self *self, int start, int index, int retries, unsigned code) {
- struct Blob last;
- struct Pair now;
+ PeerAddress cachedAddress;
+ PeerAddress address;
  struct Msg m;
  struct Entry *e;
  enum Result result = 0;
@@ -52,13 +47,13 @@ void func_00533318(struct Self *self, int start, int index, int retries, unsigne
   self->state = 1;
   e->f14 = 0;
   {
-   func_00531040(&now);
-   func_00530F98(&last);
-   if (D_0064B4B0->later(now.value, last.value))
+   func_00531040(&address);
+   func_00530F98(&cachedAddress);
+   if (isSamePeerAddress(&address, &cachedAddress))
     D_0064B4A8->print(self->id, D_0086869C);
   }
-  func_00531040(&e->time);
-  stamp = D_0064B47C->now;
+  func_00531040(&e->address);
+  stamp = D_0064B47C->messagePort;
   kind = self->kind;
   e->stamp = stamp;
   e->f20 = 1;
