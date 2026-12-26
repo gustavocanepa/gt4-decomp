@@ -38,3 +38,12 @@ TEST(complete)
 #undef QUAL
 #define QUAL volatile
 TEST(observable)
+
+// The macro of include/disc_record.h: volatile, and both loads name the whole field.
+#undef READ_LE32
+#define READ_LE32(record, field, cursor, word) { \
+    (cursor) = &(record).field; \
+    asm volatile("lwl %0, 3+%1" : "=r"(word) : "m"((record).field)); \
+    asm volatile("lwr %0, %1" : "=r"(word) : "m"(*(cursor)), "0"(word)); \
+}
+TEST(shipped)

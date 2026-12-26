@@ -1,9 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 12 of 177 instructions differ. Not part of the build. */
-/* Opens an entry by name or by path and fills in its size. Remaining: the unaligned read at entry+2.
- * Written as two single-instruction lwl/lwr statements on one pointer it gives the original's
- * addiu + lwl 3(v0) / lwr 0(v0), but sched1 moves the s->bc / s->ec loads above the pair. A "memory"
- * clobber on the asm gives a full match, but only by acting as a scheduling barrier, so it is not used. */
+/* Loads the file's header and body into a newly allocated buffer and sets up the object and its
+ * block pool. With b0 set it waits until the named entry is found in the archive and reads from
+ * the entry's offset plus bc and ec; otherwise it joins the directory a8 and name b4 into a path
+ * (adding '/' when needed) and reads the file through a stream handle from sector bc. */
+#include "disc_record.h"
+
 struct VEntry {
     short delta;
     short index;
@@ -30,20 +31,12 @@ struct Info {
     unsigned int size;
 };
 
-static inline unsigned int load_u32(const unsigned char *p)
-{
-    unsigned int v;
-    asm("lwl %0, %1" : "=r"(v) : "m"(p[3]));
-    asm("lwr %0, %1" : "+r"(v) : "m"(p[0]));
-    return v;
-}
-
 struct Self {
     char pad0[0xA8];
     const char *a8;
     int ac;
     int b0;
-    const char *b4;
+    signed char *b4;
     unsigned int b8;
     int bc;
     char padC0[4];
@@ -54,7 +47,7 @@ struct Self {
 };
 
 extern "C" void func_004B16D8(Self *);
-extern "C" char *func_00549130(const char *, int, void *);
+extern "C" DirectoryRecord *func_00549130(signed char *path, unsigned base, unsigned *volumeSize);
 extern "C" void func_00577F80(void);
 extern "C" void func_00548640(void *, unsigned int, unsigned int, int);
 extern "C" char *func_004AC430(unsigned int, int);
@@ -80,34 +73,32 @@ static inline void finish(Obj *obj, Pool *pool, char *mem, unsigned int size)
 extern "C" void func_004B1C70(Self *s)
 {
     char buf[0x80];
-    char info[0x10];
+    unsigned volumeSize;
 
     func_004B16D8(s);
     if (s->b0 != 0) {
         Info *hdr = (Info *)((unsigned int)(buf + 0x3F) & ~0x3F);
-        const char *name = s->b4;
-        char *e;
-        while ((e = func_00549130(name, s->ec, info)) == 0)
+        signed char *name = s->b4;
+        DirectoryRecord *entry;
+        while ((entry = func_00549130(name, s->ec, &volumeSize)) == 0)
             func_00577F80();
-        s->b8 = load_u32((const unsigned char *)e + 2) + s->bc + s->ec;
-        Obj *obj = &s->obj;
-        Pool *pool = &s->pool;
+        unsigned int extent;
+        READ_LE32(extent, *entry, extent);
+        s->b8 = extent + s->bc + s->ec;
         func_00548640(hdr, s->b8, 0x40, 1);
         unsigned int size = (hdr->size + 0x3F) & ~0x3F;
         char *mem = func_004AC430(size, 1);
         func_00548640(mem, s->b8, size, 1);
-        finish(obj, pool, mem, size);
+        finish(&s->obj, &s->pool, mem, size);
     } else {
         Info *hdr = (Info *)((unsigned int)(buf + 0x3F) & ~0x3F);
         unsigned int a = func_0057F260(s->a8);
-        unsigned int b = func_0057F260(s->b4);
+        unsigned int b = func_0057F260((const char *)s->b4);
         char *path = (char *)__builtin_alloca(a + b + 2);
         func_005A4724(path, s->a8, a);
         if (path[a - 1] != '/')
             path[a++] = '/';
         func_005A4724(path + a, s->b4, b + 1);
-        Obj *obj = &s->obj;
-        Pool *pool = &s->pool;
         s->b8 = s->bc;
         int h = func_00550D28(s->b8 << 11, 0x7FFFFFFF, 0x8000, path);
         func_00550D88(h, hdr, 0x40);
@@ -117,6 +108,6 @@ extern "C" void func_004B1C70(Self *s)
         int h2 = func_00550D28(s->b8 << 11, 0x7FFFFFFF, 0x8000, path);
         func_00550D88(h2, mem, size);
         func_00550E90(h2);
-        finish(obj, pool, mem, size);
+        finish(&s->obj, &s->pool, mem, size);
     }
 }
