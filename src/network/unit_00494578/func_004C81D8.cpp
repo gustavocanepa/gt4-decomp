@@ -1,96 +1,71 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned int u32;
-struct Item {
-    u32 flags;
-    union {
-        u8 *ptr;
-        struct { u8 b4, b5, b6, b7; };
-        struct { s16 h4, h6; };
-    };
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
-};
-struct Node {
-    Item item;
-    u8 extra;
-    u8 count;
-    s16 pos;
-    s16 key;
-    char pad16[2];
-    int w18;
-    Node *next;
-};
-extern "C" Node *func_004C8C20(int, int);
+#include "conversion_candidate.h"
+
 extern "C" void func_004C4070(void *, const void *, int);
-static inline int small_count(Item *it) {
-    if (it->flags & 0xC00000) return it->b6;
-    return it->ptr[3] & 0xF;
+static inline int small_count(Entry *it) {
+    if (it->flags & ENTRY_INDEXED) return it->payload.indexed.length;
+    return it->payload.word.word->bytes[3] & 0xF;
 }
-static inline s16 base_of(Item *it, int count) {
+static inline short base_of(Entry *it, int count) {
     int base = count * 40;
-    if (!(it->flags & 0xC00000)) return base + (it->ptr[5] & 0x1F) * 2;
+    if (!(it->flags & ENTRY_INDEXED)) return base + (it->payload.word.word->bytes[5] & 0x1F) * 2;
     return count * 40;
 }
-static inline s16 end_of(Item *it, int base) {
-    if (it->flags & 0xC00000) {
-        int v = base + it->hC;
+static inline short end_of(Entry *it, int base) {
+    if (it->flags & ENTRY_INDEXED) {
+        int v = base + it->indexedAdjustment;
         return v;
     } else {
-        int w = base + it->h8;
+        int w = base + it->payload.word.adjustment;
         return w;
     }
 }
-extern "C" int func_004C81D8(int ctx, Node **list, int n, Item *it, u8 *extra) {
-    Node *head = *list;
+extern "C" int func_004C81D8(ConversionContext *ctx, Candidate **list, int n, Entry *it, Prefix *prefix) {
+    Candidate *head = *list;
     while (n-- != 0) {
         int count;
-        int key;
-        int pos;
-        Node *node;
-        if (it->flags & 0x100000) {
-            count = it->b4;
+        int score;
+        int rank;
+        Candidate *node;
+        if (it->flags & ENTRY_GENERATED) {
+            count = it->payload.generated.length;
         } else {
             count = small_count(it);
         }
-        node = func_004C8C20(ctx, 0x20);
+        node = (Candidate *)func_004C8C20(ctx, 0x20);
         if (node == 0) return 0x80000300;
-        node->count = count;
-        node->w18 = 0;
+        node->length = count;
+        node->second = 0;
         func_004C4070(node, it, 0x10);
-        if (extra) {
-            node->extra = *extra;
-            node->count += *extra;
+        if (prefix) {
+            node->prefixLength = prefix->length;
+            node->length += prefix->length;
         } else {
-            node->extra = 0;
+            node->prefixLength = 0;
         }
-        if (it->flags & 0x100000) {
-            key = it->h6;
-            pos = key;
+        if (it->flags & ENTRY_GENERATED) {
+            score = it->payload.generated.rank;
+            rank = score;
         } else {
-            key = base_of(it, node->count);
-            pos = key;
-            key = end_of(it, key);
+            score = base_of(it, node->length);
+            rank = score;
+            score = end_of(it, score);
         }
-        node->pos = pos;
+        node->rank = rank;
         it++;
-        node->key = key;
+        node->score = score;
         if (head == 0) {
             node->next = 0;
             head = node;
-        } else if (head->key < key || (head->key == key && head->extra > node->extra)) {
+        } else if (head->score < score || (head->score == score && head->prefixLength > node->prefixLength)) {
             node->next = head;
             head = node;
         } else {
-            Node *prev;
-            Node *cur;
+            Candidate *prev;
+            Candidate *cur;
             for (prev = head, cur = prev->next; ; cur = prev->next) {
                 if (cur) {
-                    if (cur->key < key || (cur->key == key && node->extra < cur->extra)) {
+                    if (cur->score < score || (cur->score == score && node->prefixLength < cur->prefixLength)) {
                         node->next = cur;
                         prev->next = node;
                         break;

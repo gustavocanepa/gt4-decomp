@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 struct Record { char pad0[0x11]; unsigned char num; char pad12[2]; short value; char pad16[6]; };
 struct Data {
     Record rec[42];
@@ -14,7 +15,6 @@ struct Data {
 };
 struct Owner { char pad[0x30]; Data *data; };
 extern "C" void *func_004C4070(void *dst, const void *src, unsigned int length);
-extern "C" void func_004C8C38(Owner *owner, void *handle);
 static inline unsigned char append(Data *d) { return d->count++; }
 
 extern "C" int func_004BAF78(Owner *owner, Data *dst, Record *rec, int keep)

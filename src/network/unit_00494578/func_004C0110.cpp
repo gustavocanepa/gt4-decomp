@@ -1,10 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-extern "C" int func_004C0208(int, int, int, int, int);
-extern "C" int func_004C0A28(int, int *);
-extern "C" void func_004C8C38(int, int);
+#include "conversion_allocator.h"
+extern "C" int func_004C0208(void *, int, int, unsigned short *, int);
+extern "C" int func_004C0A28(void *, unsigned short **);
 
-extern "C" int func_004C0110(int a0, int a1, int a2, int a3) {
-    int tmp;
+extern "C" int func_004C0110(void *a0, int a1, int a2, int a3) {
+    unsigned short *tmp;
     int n = a1 & 0xFFFF;
     int total = 0;
     int r = func_004C0A28(a0, &tmp);
