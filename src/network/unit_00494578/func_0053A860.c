@@ -1,5 +1,8 @@
-extern void func_0053A878(void);
-void func_0053A860(void)
+#include "list_request.h"
+
+extern int func_0053A878(TimeStamp *now);
+
+int func_0053A860(TimeStamp *now)
 {
-    func_0053A878();
+    return func_0053A878(now);
 }

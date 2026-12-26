@@ -1,3 +1,4 @@
+#include "list_request.h"
 struct H2 { char b[2]; };
 struct W4 { char b[4]; };
 struct B100 { char b[100]; };
@@ -6,7 +7,6 @@ struct Packet { H2 h0; W4 w2; char pad6[2]; W4 w8; H2 hc; H2 he; W4 w10; W4 flag
 extern "C" void *func_005A48D8(void *,int,unsigned);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
 extern "C" void func_0057D9C0(const char *,...);
-extern int (*D_0064A2FC)(int,int,int,void *);
 extern char D_006C2458[],D_006C2470[];
 extern "C" int func_00514AA8(int a0,int a1,int a2,char *p) {
  Packet q;
@@ -35,6 +35,6 @@ extern "C" int func_00514AA8(int a0,int a1,int a2,char *p) {
  q.tailLen=*(H2 *)p; p+=2;
  func_005A4724(q.tail,p,*(short *)&q.tailLen);
  }
- if (D_0064A2FC) D_0064A2FC(a0,a1,a2,&q);
+ if (D_0064A2FC) D_0064A2FC(a0,a1,a2,(ListReply *)&q);
  return result;
 }

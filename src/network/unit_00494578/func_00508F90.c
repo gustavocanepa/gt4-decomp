@@ -1,8 +1,10 @@
+#include "list_request.h"
+
 typedef struct Name { int d[25]; } Name;
 
 typedef struct Packet {
     short family;
-    char addr[4];
+    char user[4];
     char pad6[2];
     int error;
     short seq;
@@ -37,7 +39,7 @@ typedef struct Query {
     char pad[10];
 } Query;
 
-typedef struct Result {
+typedef struct ListResult {
     int list;
     unsigned count;
     unsigned seq;
@@ -50,7 +52,6 @@ extern Item **D_0064A264;
 extern unsigned D_0064A268;
 extern unsigned D_0064A26C;
 extern int D_0064A270;
-extern void (*D_0064A2E4)(int, Result *, int);
 extern char D_006C1590[];
 extern char D_006C15A0[];
 extern char D_006C15C8[];
@@ -71,21 +72,21 @@ void func_00508F90(Packet *p)
 {
     Result res;
     Query q;
-    int addr = 0;
+    void *user = 0;
     Item *blk;
     int err = p->error;
 
     res.list = 0;
     res.count = 0;
-    memcpy(&addr, p->addr, 4);
+    memcpy(&user, p->user, sizeof(user));
     if (err != 0) {
         D_0064A260 = 4;
-        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, addr);
+        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, user);
         return;
     }
     D_0064A25C = p->seq;
     if (p->type == 8) {
-        if (D_0064A2E4 != 0) D_0064A2E4(3, &res, addr);
+        if (D_0064A2E4 != 0) D_0064A2E4(3, &res, user);
         return;
     }
     if (D_0064A270 == 1) {
@@ -141,6 +142,6 @@ void func_00508F90(Packet *p)
         D_0064A270 = 3;
     }
     if (D_0064A270 == 3 || D_0064A270 == 4) {
-        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, addr);
+        if (D_0064A2E4 != 0) D_0064A2E4(err, &res, user);
     }
 }
