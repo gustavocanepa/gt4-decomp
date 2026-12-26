@@ -1,7 +1,7 @@
 #include "types.h"
 
-f32 func_00364CE0(s32, s32, f32, f32);                /* extern */
-f32 func_00364D00(s32, s32, f32, f32);                /* extern */
+extern "C" f32 func_00364CE0(char **, s32, f32, f32);                /* extern */
+extern "C" f32 func_00364D00(char **, s32, f32, f32);                /* extern */
 
 struct func_00459B48_arg0 {
     f32 unk0;
@@ -11,7 +11,7 @@ struct func_00459B48_arg0 {
 
 struct func_00459B48_arg1 {
     char pad0[4];
-    s32 unk4;
+    char **unk4;
 };
 
 struct func_00459B48_elem {

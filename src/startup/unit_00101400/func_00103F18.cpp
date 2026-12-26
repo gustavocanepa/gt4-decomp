@@ -18,7 +18,8 @@ struct Result {
 extern "C" const char *func_0048EDA0(s32);
 extern "C" void *func_00103CB8(void *str, const char *name);
 extern "C" Result func_004AE370(void *, Key *, s32);
-extern "C" void func_00498B28(s32);
+struct RelocAsset;
+extern "C" RelocAsset *func_00498B28(RelocAsset *);
 
 extern s32 D_0061830C;
 extern s32 D_00618310;
@@ -37,6 +38,6 @@ extern "C" void func_00103F18(s32 arg0)
     const Result &res = func_004AE370(path, &key, 1);
     if (res.err == 0) {
         D_0061830C = res.value;
-        func_00498B28(res.value);
+        func_00498B28((RelocAsset *)res.value);
     }
 }

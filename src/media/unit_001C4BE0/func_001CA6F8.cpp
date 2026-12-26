@@ -3,7 +3,7 @@
 struct Self6F8 {
     s32 f0;
     char pad4[0x3C - 4];
-    s32 f3c;
+    volatile s32 f3c;
 };
 
 extern char D_00693F60[];

@@ -2,7 +2,7 @@
 
 struct Inner {
     char pad[0x40];
-    f32 unk40;
+    volatile f32 unk40;
 };
 
 struct Obj {

@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Inner { char pad[0x24]; float scale; };
-struct Obj { Inner *p; char pad[0x18]; int count; char pad20[0x20]; volatile float progress; int cancel; char pad48[0x18]; int current; };
+struct Obj { Inner *p; char pad[0x18]; int count; char pad20[0x20]; volatile float progress; volatile int cancel; char pad48[0x18]; int current; };
 struct Request { int x0,y0,x1,y1,sx,sy,w,h; char *data; int zero,stride,last; char pad[16]; };
 extern "C" int func_001CAAC0(Obj *);
 extern "C" int func_001CAB08(Obj *);

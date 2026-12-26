@@ -4,6 +4,8 @@
  * and a failed lookup (flag bit 0 clear) returns the default result through func_004B2CD0. The id is written in four big-endian bytes,
  * pages are chased while their tag is 1, and func_004B2CF8 fills `result` from the page, the entry count and the id.
  * Returns `result`. The roles of the selector and the text are not known beyond how they are tested. */
+#include "lookup_result.h"
+
 struct VT { short adj; short pad2; int (*fn)(void *); };
 struct Obj { VT *vt; };
 struct Sentry { int pad0; int val; unsigned char *cur; char pad1[0x30 - 0xC - 0x10 + 0x10 - 0x10 - 0xC]; };
@@ -14,8 +16,8 @@ extern "C" void func_004B2388(SI *, Obj *, int) throw();
 extern "C" void func_004B23F0(SI *, int) throw();
 extern "C" int func_004B2518(SI *, char *, int) throw();
 extern "C" void func_004B27D0(SI *, char *, int, int *) throw();
-extern "C" void func_004B2CD0(void *) throw();
-extern "C" void func_004B2CF8(void *, Obj *, int, int, int) throw();
+extern "C" void func_004B2CD0(LookupResult *) throw();
+extern "C" void func_004B2CF8(LookupResult *, Obj &, int, int, int) throw();
 extern "C" void func_004B3270(SI *, Obj *, int, char *);
 
 extern "C" void *func_004B33D8(void *result, Obj *store, int selector, char *text) {
@@ -29,7 +31,7 @@ extern "C" void *func_004B33D8(void *result, Obj *store, int selector, char *tex
         func_004B3270(&lookup, store, selector, text);
         recordId = lookup.val;
         if ((unsigned char)(lookup.flag & 1) == 0) {
-            func_004B2CD0(result);
+            func_004B2CD0((LookupResult *)result);
             goto done;
         }
     }
@@ -48,7 +50,7 @@ extern "C" void *func_004B33D8(void *result, Obj *store, int selector, char *tex
     }
     entryCount = 0;
     func_004B27D0(&lookup, idBytes, 4, &entryCount);
-    func_004B2CF8(result, store, pageRef, entryCount, recordId);
+    func_004B2CF8((LookupResult *)result, *store, pageRef, entryCount, recordId);
     func_004B22D8(&lookup, 2);
     }
 done:

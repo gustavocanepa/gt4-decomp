@@ -1,5 +1,5 @@
 extern "C" void* exception__structor_0(unsigned int);
-extern "C" int func_001C9468(void*);
+extern "C" void* func_001C9468(void*);
 extern "C" void func_001C95B0(void*,int);
 extern "C" void* func_00197788(void*);
 extern "C" void func_00335558(void*);

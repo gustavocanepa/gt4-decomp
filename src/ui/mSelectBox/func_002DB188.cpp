@@ -1,19 +1,19 @@
 /* compiler: ee-gcc2.96-nogcse */
-struct Reader { int pos, v4, limit; };
-struct S { char pad[0xBC]; Reader reader; char pad2[0x28]; char *flags; };
-extern "C" int func_0057CF10(Reader *);
-extern "C" void func_0057CE40(Reader *,int);
-extern "C" int func_002DB148(S *) throw();
-extern "C" int func_002DB188(S *self) {
- Reader *r = &self->reader;
- int old = r->pos;
- int result = func_0057CF10(r);
+#include "selection_range.h"
+struct SelectBoxRangeOwner { char pad[0xBC]; SelectionRange reader; char pad2[0x20]; char *flags; };
+extern "C" bool func_0057CF10(SelectionRange *, int);
+extern "C" void func_0057CE40(SelectionRange *,int);
+extern "C" int func_002DB148(SelectBoxRangeOwner *) throw();
+extern "C" bool func_002DB188(SelectBoxRangeOwner *self, int step) {
+ SelectionRange *r = &self->reader;
+ int old = r->cur;
+ bool result = func_0057CF10(r, step);
  char *flags = self->flags;
  if (flags) {
-  int i = r->pos;
+  int i = r->cur;
   while (flags[i]) {
    ++i;
-   if (i >= r->limit) { func_0057CE40(r, old); return 0; }
+   if (i >= r->max) { func_0057CE40(r, old); return false; }
   }
   func_0057CE40(r, i);
  }

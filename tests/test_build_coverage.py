@@ -1,5 +1,6 @@
 """A source group confers coverage only after its parent object was verified."""
 import sys
+import struct
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,28 @@ class SourceCoverageTests(unittest.TestCase):
         result = build.record_source_coverage({0x1000: "linked"}, {0x1000: 0x18},
                                                {0x1000: 0x10, 0x1010: 0x10})
         self.assertNotIn(0x1010, result)
+
+    def test_aligned_tail_requires_real_symbol_and_verified_source_group(self):
+        # 0x1010: 12-byte function, return with a non-NOP delay slot, followed by
+        # a NOP aligning the next function to 0x1020.
+        original = struct.pack("<8I", 0, 0, 0, 0, 1, 0x03E00008, 0x27BD0010, 0)
+        sizes = {0x1000: 0x10, 0x1010: 0x10}
+        objects = {0x1000: 0x1C}
+        symbols = [("func_00001010", 0x1010, 0xC)]
+        resolve = lambda name: 0x1010
+        result = build.verified_aligned_tail_sizes(
+            {0x1000: "linked"}, objects, sizes, symbols, 0x1000, original, resolve)
+        self.assertEqual(result, {0x1010: 0xC})
+        for bad_symbols, bad_status, bad_original in (
+            ([], {0x1000: "linked"}, original),
+            (symbols, {0x1000: "differs after linking"}, original),
+            (symbols, {0x1000: "linked"}, original[:-4] + struct.pack("<I", 1)),
+            (symbols, {0x1000: "linked"}, original[:20] + struct.pack("<III", 1, 0x03E00008, 0)),
+            (symbols + [("alias", 0x1010, 0x10)], {0x1000: "linked"}, original),
+        ):
+            with self.subTest(symbols=bad_symbols, status=bad_status, original=bad_original):
+                self.assertEqual(build.verified_aligned_tail_sizes(
+                    bad_status, objects, sizes, bad_symbols, 0x1000, bad_original, resolve), {})
 
     def test_rejected_parent_clears_earlier_coverage(self):
         for failure in ("differs after linking", "brings its own data: .rodata"):
