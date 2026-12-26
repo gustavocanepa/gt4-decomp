@@ -28,7 +28,7 @@ extern VObj *D_00617D44;
 extern s32 D_00617D48;
 extern volatile s32 D_00617D84;
 
-extern "C" void func_001016E8(void) {
+extern "C" void func_001016E8(void *) {
     s32 v = 0;
     func_00107730();
     func_00107788();

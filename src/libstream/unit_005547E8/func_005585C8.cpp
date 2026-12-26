@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Callback { void (*fn)(); int arg; };
+struct Callback { void (*fn)(void *); int arg; };
 extern int D_0064D260,D_0064D25C,D_0064D254,D_0064D258;
 extern void *D_00873560;
 extern "C" void *exception__structor_0(unsigned);
@@ -9,8 +9,8 @@ extern "C" int func_00578B50(unsigned,int);
 extern "C" void *func_00578610(int);
 extern "C" int func_00575098(Callback *,void *);
 extern "C" void func_005788B8(int);
-extern "C" void func_00558578();
-extern "C" void func_005585A0();
+extern "C" void func_00558578(void *);
+extern "C" void func_005585A0(void *);
 extern "C" void func_00558960(float);
 extern "C" void func_005585C8(float f) {
     Callback cb;

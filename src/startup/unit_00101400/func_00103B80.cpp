@@ -8,7 +8,7 @@ struct Base { char pad[0x64]; virtual void v0(); virtual void v1(); };
 struct Obj : public Base { char pad2[0x1000]; };
 extern "C" {
 void func_00102840(void *);
-void func_001031D0();
+void func_001031D0(void *);
 void func_001031F0(void *, void *);
 s32 func_00103B40(const char *) throw();
 struct RelocAsset;

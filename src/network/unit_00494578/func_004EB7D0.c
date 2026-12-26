@@ -14,7 +14,8 @@ struct func_004EB7D0_arg0 {
     s32 unkE8;
 };
 
-void func_004EB7D0(struct func_004EB7D0_arg0 *arg0) {
+void func_004EB7D0(void *argument) {
+    struct func_004EB7D0_arg0 *arg0 = (struct func_004EB7D0_arg0 *)argument;
 loop_1:
     if (func_004EB890(arg0) != 0) {
         if (func_004EB770(arg0) == 0) {

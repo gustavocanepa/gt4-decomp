@@ -8,7 +8,7 @@ extern s32 D_00617D80;
 extern volatile s32 D_00617D84;
 extern char D_006D67E0[];
 
-extern "C" void func_001016E8(void);
+extern "C" void func_001016E8(void *);
 extern "C" void func_00100B60(void);
 extern "C" void func_00100C38(s32);
 extern "C" void func_00100C60(float, float, float);

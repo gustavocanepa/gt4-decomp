@@ -11,7 +11,7 @@ struct Flag { int v; };
 extern volatile Flag D_0064C714;
 static inline int active(volatile Flag *const p) { return p->v; }
 extern char D_00551728[];
-extern "C" void func_00551758(void) {
+extern "C" void func_00551758(void *) {
     {
         s32 *q = (s32 *)D_0064C718;
         *q = func_005782E8(0, 255);

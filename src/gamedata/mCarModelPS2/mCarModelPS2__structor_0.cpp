@@ -42,7 +42,7 @@ struct Obj {
 
 struct Sub { s32 a; s32 b; };
 struct ThreadDesc {
-    void (*entry)(void);
+    void (*entry)(void *);
     Obj *arg;
     s32 pad[2];
 };
@@ -60,7 +60,7 @@ extern "C" void func_00574D78(void *);
 extern "C" s32 func_00575098(ThreadDesc *, s32);
 extern "C" int func_00575E60(int, int);
 extern "C" void func_005788B8(s32);
-extern "C" void func_00155080(void);
+extern "C" void func_00155080(void *);
 extern char mCarModelPS2__vtable[];
 
 extern "C" int mCarModelPS2__structor_0(Obj *self) {

@@ -1,9 +1,6 @@
-extern void func_004EF080(void);
+struct Obj;
+extern "C" unsigned func_004EF080(Obj *);
 
-extern "C" void func_004EF238(void) {
-    func_004EF080();
-}
-
-extern "C" void func_004EF258(void) {
-    func_004EF238();
+extern "C" void func_004EF238(Obj *argument) {
+    func_004EF080(argument);
 }

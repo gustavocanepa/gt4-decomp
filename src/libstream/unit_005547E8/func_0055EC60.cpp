@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Callback { void (*fn)(void); int arg; };
+struct Callback { void (*fn)(void *); int arg; };
 extern volatile int D_00654A38;
 extern int D_00873EC0;
-extern "C" void func_0055EB50(void);
+extern "C" void func_0055EB50(void *);
 extern "C" int func_00578B50(unsigned mode, int c);
 extern "C" unsigned char *func_00578610(int);
 extern "C" int func_00575098(Callback *, unsigned char *);

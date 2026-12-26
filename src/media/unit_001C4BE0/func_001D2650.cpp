@@ -8,12 +8,12 @@ struct Obj {
 };
 
 struct ThreadDesc {
-    void (*entry)(void);
+    void (*entry)(void *);
     Obj *arg;
     s32 pad[2];
 };
 
-extern "C" void func_001D25F0(void);
+extern "C" void func_001D25F0(void *);
 extern "C" s32 func_00575098(ThreadDesc *desc, s32 arg1);
 extern "C" void func_001D2610(Obj *self, s32 value);
 extern "C" void func_005788B8(s32 thread);

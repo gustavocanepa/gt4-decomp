@@ -24,7 +24,8 @@ int func_0054B9F0(int,void *,int,int);
 int func_0054BB30(int);
 int func_0054BC50(int,void *,int,int,int);
 }
-extern "C" void func_00549D98(Obj *p) {
+extern "C" void func_00549D98(void *argument) {
+    Obj *p = (Obj *)argument;
 void (*handler)(int,int); int handlerArg,status;
 for (;;) {
 void *event=(char *)p+4;

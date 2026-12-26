@@ -1,11 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Obj { char pad[0x3c]; void *data; };
-struct Entry { void (*fn)(); int zero; char pad[0x18]; };
+struct Entry { void (*fn)(void *); int zero; char pad[0x18]; };
 struct Opt { int a,b; char pad[8]; };
 extern Obj *D_006318C0, *D_006318C4;
 extern char D_006318D0[];
-extern "C" void func_004B0210();
-extern "C" void func_004B0230();
+extern "C" void func_004B0210(void *);
+extern "C" void func_004B0230(void *);
 extern "C" Obj *func_00575098(Entry *, void *);
 extern "C" void *func_00578610(int);
 extern "C" int func_005788B8(Obj *);

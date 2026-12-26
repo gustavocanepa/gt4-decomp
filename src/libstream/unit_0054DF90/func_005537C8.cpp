@@ -1,12 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Obj { char pad[0x5C]; void *f5C; void *f60; char pad64[0xDC-0x64]; int fDC; int *fE0; };
-struct Callback { void (*fn)(Obj *); Obj *self; };
+struct Callback { void (*fn)(void *); Obj *self; };
 struct Buffer { void *data; int size; };
 extern char D_008700C0[];
 extern char D_008710C0[];
 extern char D_0064CCC0[];
-extern "C" void func_00553B80(Obj *);
-extern "C" void func_00553C08(Obj *);
+extern "C" void func_00553B80(void *);
+extern "C" void func_00553C08(void *);
 extern "C" int func_00578B50(unsigned int, int);
 extern "C" void *func_00578610(int);
 extern "C" void *func_00578968(Callback *, Buffer *, void *);
