@@ -1,25 +1,27 @@
-struct Id { int lo, hi; };
-struct Ctx { char pad[8]; int handle; int state; };
-int func_005224D0(struct Id);
-int func_005220F8(struct Ctx *);
-int func_00522B60(int, struct Id, int, int, int, int *);
-void func_005221B0(int, int, int);
+#include "peer_message.h"
 
-int func_00520F90(struct Ctx *ctx, struct Id id, int a2, int a3, int a4, int *out) {
-    if (func_005224D0(id) != 0)
+int func_005224D0(PeerAddress address);
+int func_005220F8(NetSocket *socket);
+int func_00522B60(int handle, PeerAddress to, int port, const void *data, int size, int *sent);
+void func_005221B0(int sent, int received, int overhead);
+
+/* Sends `size` bytes to an address through a datagram socket. Returns 0, 2 for a bad argument, 0xC355
+ * when it is not a datagram socket, or the error of the send. */
+int func_00520F90(NetSocket *socket, PeerAddress to, int port, const void *data, int size, int *sent) {
+    if (func_005224D0(to) != 0)
         return 2;
-    *out = 0;
-    if (a3 == 0)
+    *sent = 0;
+    if (data == 0)
         return 2;
-    if (func_005220F8(ctx) == 0)
+    if (func_005220F8(socket) == 0)
         return 2;
-    if (ctx->state != 1)
+    if (socket->type != 1)
         return 0xC355;
     {
-        int r = func_00522B60(ctx->handle, id, a2, a3, a4, out);
+        int r = func_00522B60(socket->handle, to, port, data, size, sent);
         if (r != 0)
             return r;
     }
-    func_005221B0(*out, 0, 0x1C);
+    func_005221B0(*sent, 0, 0x1C);
     return 0;
 }

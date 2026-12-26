@@ -1,15 +1,10 @@
-#include "types.h"
-void *memcpy(void *, const void *, unsigned int);
+#include "address_session.h"
 
-s32 func_00538C68(s32);                         /* extern */
+int func_00538C68(void **block);
 
-struct func_0053EFA0_arg0 {
-    char pad0[0x44];
-    s32 unk44;
-};
-
-s32 func_0053EFA0(void *arg0) {
-    func_00538C68(arg0 + 0x44);
-    ((struct func_0053EFA0_arg0 *)arg0)->unk44 = 0;
+/* Frees the session's owner record. */
+int func_0053EFA0(Session *session) {
+    func_00538C68((void **)&session->owner);
+    session->owner = 0;
     return 0;
 }
