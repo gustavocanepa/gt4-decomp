@@ -6,7 +6,7 @@ struct F64 {
 
 extern "C" {
 void func_004071D8(void *, f32);                 /* extern */
-s32 func_00407208(s32, void *);                  /* extern */
+float *func_00407208(float *, const float *);                  /* extern */
 }
 
 extern "C" s32 func_00407238(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
@@ -19,6 +19,6 @@ extern "C" s32 func_00407238(s32 arg0, s32 arg1, s32 arg2, f32 fparg0) {
     for (i = 0; i < 0x40; i++) {
         sp[i] = p1->v[i] * (1.0f - fparg0) + p2->v[i] * fparg0;
     }
-    func_00407208(arg0, (void *)sp);
+    func_00407208((float *)arg0, sp);
     return arg0;
 }

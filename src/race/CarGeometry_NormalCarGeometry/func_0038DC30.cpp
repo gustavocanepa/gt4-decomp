@@ -2,7 +2,7 @@
  * null, from sourceB with 0038D088. The kind byte reported by 0038DC18 then decides which block the `implementation` pointer at +0x1C refers to:
  * kind 10 uses the block at +0x0C, kind 15 initialises the block at +0x04 (0038C108) and uses it, anything else uses +0x10. The three block
  * layouts are separate geometry implementations (inferred from the field names); what kinds 10 and 15 mean is purpose unknown. */
-struct Info { char pad[2]; unsigned char geometryKind; };
+#include "race/geometry_info.h"
 struct Obj {
     char pad0[4];
     char special[8];
@@ -15,7 +15,6 @@ struct Obj {
 
 extern "C" void func_0038CFD8(void *, void *, int);
 extern "C" void func_0038D088(void *, void *, int);
-extern "C" Info *func_0038DC18(Obj *);
 extern "C" void func_0038C108(void *, int);
 
 extern "C" void func_0038DC30(Obj *geometry, void *sourceA, void *sourceB, int param) {
@@ -24,7 +23,7 @@ extern "C" void func_0038DC30(Obj *geometry, void *sourceA, void *sourceB, int p
     } else if (sourceB != 0) {
         func_0038D088(&geometry->implementation10, sourceB, param);
     }
-    unsigned char geometryKind = func_0038DC18(geometry)->geometryKind;
+    unsigned char geometryKind = func_0038DC18(geometry)->kind;
     switch(geometryKind) {
     case 10:
         geometry->implementation = &geometry->implementation0C;

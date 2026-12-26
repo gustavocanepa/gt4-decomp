@@ -1,3 +1,4 @@
+struct Driver;
 #include "types.h"
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
@@ -12,9 +13,9 @@ s32 func_00385CB8(s32);                             /* extern */
 s32 func_00385CC8(s32);                             /* extern */
 s32 func_00385CD8(s32);                             /* extern */
 s32 func_00385CE8(s32);                             /* extern */
-s32 func_00385EE0(s32);                             /* extern */
-s32 func_00385EE8(s32);                             /* extern */
-s32 func_00386030(s32 *, s32, s32);         /* extern */
+unsigned char func_00385EE0(struct Driver *);                             /* extern */
+unsigned char func_00385EE8(struct Driver *);                             /* extern */
+void func_00386030(void *, int, int);         /* extern */
 s32 func_003863D8(s32);                             /* extern */
 s32 func_003863E8(s32);                             /* extern */
 s32 func_00386418(s32);                             /* extern */
@@ -64,8 +65,8 @@ void func_00410880(struct func_00410880_arg0 *arg0, s32 arg1, f32 fparg0, f32 fp
     s32 temp_s7_2;
 
     sp58 = arg1;
-    sp50 = func_00385EE0(*arg0->unkC);
-    sp54 = func_00385EE8(*arg0->unkC);
+    sp50 = func_00385EE0((struct Driver *)*arg0->unkC);
+    sp54 = func_00385EE8((struct Driver *)*arg0->unkC);
     temp_f20 = arg0->unk110;
     sp5C = func_00385BD8(arg0->unk0);
     sp60 = func_00385BF8(arg0->unk0);

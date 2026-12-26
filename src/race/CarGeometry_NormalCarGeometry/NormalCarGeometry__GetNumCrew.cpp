@@ -1,10 +1,4 @@
-struct GeometryInfo {
-    unsigned char pad[2];
-    unsigned char kind;
-    unsigned char variant;
-};
-
-extern "C" GeometryInfo *func_0038D0B8(void *);
+#include "race/geometry_info.h"
 
 extern "C" int NormalCarGeometry__GetNumCrew(void *arg0) {
     if (func_0038D0B8(arg0)->kind == 0) return 0;

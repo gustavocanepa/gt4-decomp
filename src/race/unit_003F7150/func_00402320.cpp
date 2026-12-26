@@ -5,6 +5,9 @@
  * and Scalar are the race code's small value types, written as in func_0041D140 and
  * func_0040D0A0; their inline members (put, the X()/Y()/Z() references, normal(), up()) are what
  * fix retail's register and stack-slot choices. */
+#include "race/geometry_info.h"
+#include "race/driver_animation.h"
+
 typedef int s32;
 typedef float f32;
 typedef unsigned int u32;
@@ -46,19 +49,17 @@ struct Angle {
 
 /* the posture handles (each holds a pointer to its block) and their field accessors */
 /* the shift lever description of the car (func_00386660 is its constructor) */
-struct Shifter { s32 a; const s32 b; Shifter(s32 v) __asm__("func_00386660"); s32 get() const { return a; } };
 struct Info { char pad[0x50]; Data *data; };
 struct Local { char pad[0x20]; Local(void *car, s32 index) __asm__("func_0038DB30"); };
 extern "C" {
-void func_00385470(s32 *, s32);
-void func_00385EC8(s32 *, s32);
-void func_00386148(s32 *, s32);
-Info *func_0038DC18(Local *);
-s32 func_00402270(Local *, s32);
-s32 func_00386610(Shifter *);
-s32 func_00386620(Shifter *);
-s32 func_00386630(Shifter *);
-s32 func_00386640(Shifter *);
+void func_00385470(void *, char *);
+void func_00385EC8(void *, Driver *);
+void func_00386148(void *, char *);
+s32 func_00402270(void *, int *);
+s32 func_00386610(void *);
+s32 func_00386620(void *);
+s32 func_00386630(void *);
+s32 func_00386640(void *);
 void func_00411EB0(s32, s32, s32, s32, s32, f32 *, f32 *) throw();
 void func_0040DC08(Local *, f32 *, f32 *, f32 *, f32, f32);
 Angle func_00423450(const Vec *, const Vec *);
@@ -87,17 +88,17 @@ f32 CarGeometry__GetShiftLength(Local *, f32);
 void *DRIVERSUPPORT_NAME__GetMotoristDynamicParameter(void);
 f32 func_0044FA20(void *);
 s32 func_00386480(s32 *);
-f32 *func_00386468(s32 *, s32);
+float *func_00386468(void *, int);
 void func_00385FD0(s32 *, s32);
 void func_00385FE0(s32 *, s32);
 void func_00385FF0(s32 *, s32);
 void func_00386000(s32 *, s32);
 void func_00386010(s32 *, s32);
 void func_00386020(s32 *, s32);
-void func_00386030(s32 *, s32, s32);
-void func_003860B0(s32 *, s32, s32);
-s32 *func_00385F70(s32 *); s32 *func_00385F80(s32 *); s32 *func_00385F90(s32 *); s32 *func_00385FA0(s32 *);
-s32 *func_00385FB0(s32 *); s32 *func_00385FC0(s32 *); s32 *func_00386138(s32 *);
+void func_00386030(void *, int, int);
+void func_003860B0(void *, int, int);
+s32 *func_00385F70(s32 *); s32 *func_00385F80(s32 *); s32 *func_00385F90(s32 *); unsigned int *func_00385FA0(void *);
+int *func_00385FB0(void *); s32 *func_00385FC0(s32 *); s32 *func_00386138(s32 *);
 s32 *func_00385C38(s32 *); s32 *func_00385C48(s32 *);
 s32 *func_00385D18(s32 *); s32 *func_00385D28(s32 *); s32 *func_00385C98(s32 *); s32 *func_00385DB8(s32 *);
 s32 *func_00385DD8(s32 *); s32 *func_00385DE8(s32 *); s32 *func_00385DF8(s32 *); s32 *func_00385E18(s32 *);
@@ -107,17 +108,17 @@ f32 *func_00385AE8(s32 *);
 f32 *func_00385AF8(s32 *);
 f32 *func_00385B08(s32 *);
 f32 *func_00385B18(s32 *);
-f32 *func_00385B28(s32 *);
-f32 *func_00385B38(s32 *);
+float *func_00385B28(void *);
+float *func_00385B38(void *);
 f32 *func_00385B48(s32 *);
 f32 *func_00385B58(s32 *);
 f32 *func_00385B68(s32 *);
 f32 *func_00385B78(s32 *);
 f32 *func_00385B88(s32 *);
 f32 *func_00385B98(s32 *);
-f32 *func_00385BA8(s32 *);
-f32 *func_00385BB8(s32 *);
-f32 *func_00385BC8(s32 *);
+float *func_00385BA8(void *);
+float *func_00385BB8(void *);
+float *func_00385BC8(void *);
 f32 *func_00385BD8(s32 *);
 f32 *func_00385BE8(s32 *);
 f32 *func_00385BF8(s32 *);
@@ -149,7 +150,7 @@ f32 *func_003861C0(s32 *);
 f32 *func_003861C8(s32 *);
 f32 *func_003861D8(s32 *);
 f32 *func_003861E8(s32 *);
-f32 *func_003861F8(s32 *);
+float *func_003861F8(void *);
 f32 *func_00386208(s32 *);
 f32 *func_00386218(s32 *);
 f32 *func_00386228(s32 *);
@@ -160,22 +161,22 @@ f32 *func_00386268(s32 *);
 f32 *func_00386278(s32 *);
 f32 *func_00386288(s32 *);
 f32 *func_00386298(s32 *);
-f32 *func_003862A8(s32 *);
-f32 *func_003862B8(s32 *);
-f32 *func_003862C8(s32 *);
-f32 *func_003862D8(s32 *);
-f32 *func_003862E8(s32 *);
-f32 *func_003862F8(s32 *);
-f32 *func_00386308(s32 *);
-f32 *func_00386318(s32 *);
-f32 *func_00386328(s32 *);
-f32 *func_00386338(s32 *);
+float *func_003862A8(void *);
+float *func_003862B8(void *);
+float *func_003862C8(void *);
+float *func_003862D8(void *);
+float *func_003862E8(void *);
+float *func_003862F8(void *);
+float *func_00386308(void *);
+float *func_00386318(void *);
+float *func_00386328(void *);
+float *func_00386338(void *);
 f32 *func_00386348(s32 *);
 f32 *func_00386358(s32 *);
 f32 *func_00386368(s32 *);
 f32 *func_00386378(s32 *);
 f32 *func_00386388(s32 *);
-f32 *func_00386398(s32 *);
+float *func_00386398(void *);
 f32 *func_003863A8(s32 *);
 f32 *func_003863B8(s32 *);
 f32 *func_003863C8(s32 *);
@@ -229,10 +230,10 @@ extern "C" void func_00402320(char *self, char *car, s32 index) {
     s32 state;
     s32 frame;
     *(s32 *)(self + 0x364) = index;
-    func_00385470(&pose, (s32)(self + 0x160));
-    func_00385EC8(&state, (s32)self);
-    func_00386148(&frame, (s32)(self + 0x40));
-    Shifter shift((s32)(car + 0x1080));
+    func_00385470(&pose, self + 0x160);
+    func_00385EC8(&state, (Driver *)self);
+    func_00386148(&frame, self + 0x40);
+    Shifter shift((int *)(car + 0x1080));
     Local local(car, *(s32 *)(self + 0x360));
     Vec pos, dir;
     if (!func_0038DC18(&local)) {
@@ -240,7 +241,7 @@ extern "C" void func_00402320(char *self, char *car, s32 index) {
         return;
     }
     *(s32 *)(self + 0x368) = 1;
-    Data *info = func_0038DC18(&local)->data;
+    Data *info = (Data *)func_0038DC18(&local)->payload;
     s32 seat = *(unsigned char *)(car + 0x544);
     s32 gear = *(unsigned char *)(car + 0x624);
     s32 kind = func_00402270(&local, shift.get());

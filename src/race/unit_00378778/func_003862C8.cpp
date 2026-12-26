@@ -1,3 +1,3 @@
-int func_003862C8(int *arg0) {
-    return *arg0 + 0x44;
+extern "C" float *func_003862C8(void *handle) {
+    return (float *)(*(char **)handle + 0x44);
 }

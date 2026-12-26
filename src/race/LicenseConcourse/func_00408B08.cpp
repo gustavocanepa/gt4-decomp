@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "race/geometry_info.h"
 struct V3 {float x,y,z;};
 struct Geo {char pad[0x20];};
 struct Self {char pad[0x18];int valid;char gap[0x10];V3 v;float f;};
@@ -6,7 +7,6 @@ extern "C" {
 float func_00344AA8(void*,int,float);
 float func_00344C08(void*,int,float);
 void CarGeometry__structor_0(Geo*,void*,int);
-int func_0038DC18(Geo*);
 float CarGeometry__GetSeatPosition_X(Geo*,float);
 float CarGeometry__GetSeatPosition_Z(Geo*,float);
 float CarGeometry__GetShiftPosition_X(Geo*,float);

@@ -1,5 +1,3 @@
-#include "types.h"
-
-extern "C" void func_00386608(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+extern "C" void func_00386608(int **handle, int *words) {
+    *handle = words;
 }
