@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "libstream/thread.h"
+
 extern "C" {
 void *mGTShirt__structor_0(void *);
 void func_001C2018(void *) throw();
@@ -14,10 +16,6 @@ void *func_005A48D8(void *, int, unsigned);
 void *func_005A4724(void *, const void *, unsigned);
 void free(void *) throw();
 int func_004AE230(void *, const char *, int);
-int func_00578B50(unsigned, int);
-int func_00578610(int);
-int func_00575098(void *, int);
-int func_005788B8(int);
 void func_001C4248(void *);
 }
 extern char mGTShirtPS2__vtable[], D_00693C68[];
@@ -38,12 +36,11 @@ struct O {
  Blob previous,current;
  int p2c4,p2c8,p2cc,p2d0,p2d4,p2d8;
  int widget; char mutex[0x30];
- int p310,p314,p318,p31c,p320,p324,p328;
+ Thread *p310; int p314,p318,p31c,p320,p324,p328;
 };
 struct File { char pad[16]; char *data; char pad2[12]; };
-struct Thread { void (*fn)(void *); O *arg; };
 extern "C" void mGTShirtPS2__structor_0(O *o) {
- File file; Thread thread;
+ File file;
  mGTShirt__structor_0(o); o->vt=mGTShirtPS2__vtable;
  new (o->a) EA; new (o->b) EA; new (&o->c) E; new (o->d) FA;
  o->p23c=160; o->p240=160; o->p244=.75f; o->p248=.25f; o->p24c=.18f; o->p250=-.01f;
@@ -72,7 +69,6 @@ extern "C" void mGTShirtPS2__structor_0(O *o) {
  for(int i=1;i<4;i++) { o->a[i].w=(o->a[i-1].w+1)>>1; o->a[i].h=(o->a[i-1].h+1)>>1; }
  for(int i=0;i<4;i++) func_001C2030(&o->a[i]);
  o->c.w=o->p270; o->c.h=o->p274; func_001C2030(&o->c);
- Thread *pt=&thread; pt->fn=func_001C4248; pt->arg=o;
- int t=func_00575098(pt,func_00578610(func_00578B50(2,0)));
+ Thread *t=func_00575098(ThreadCallback(func_001C4248,o),func_00578610(func_00578B50(2,0)));
  func_005788B8(t); o->p310=t;
 }

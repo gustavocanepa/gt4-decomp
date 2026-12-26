@@ -1,23 +1,18 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Self { char p0[0x88]; int arg1,arg2; char p90[0x100]; int f190; char p194[0x238]; int f3cc,f3d0,f3d4,f3d8,f3dc,f3e0,f3e4,f3e8,f3ec,f3f0,f3f4,f3f8,f3fc,f400,f404; void *vt; };
-struct Callback { void (*fn)(void *); Self *self; char pad[24]; };
-struct Buffer { int ptr,size; char pad[8]; };
+#include "libstream/thread.h"
+
+struct Self { char p0[0x88]; int arg1,arg2; char p90[0x100]; int f190; char p194[0x238]; Thread *f3cc; int f3d0; void *f3d4,*f3d8,*f3dc; int f3e0,f3e4,f3e8,f3ec,f3f0,f3f4,f3f8,f3fc,f400,f404; void *vt; };
 extern "C" char mpegif__vtable[],D_006C8498[],D_006C84B0[];
 extern "C" int D_0064C4A8,D_00654D8C,D_0064C4AC,D_0064C4B4,D_00654D88,D_0064C4B8,D_0064C4B0;
 extern "C" void func_00574D78(void *);
 extern "C" void *func_00578E28(void *);
 extern "C" int func_005632B8(int,int);
 extern "C" int func_005ADCA0(void *);
-extern "C" int func_00578B50(unsigned int,int);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
 extern "C" int func_0054F748();
-extern "C" int func_00578CF0(int,int);
 extern "C" void func_00576788(void *);
 extern "C" void func_005767C0(void *);
-extern "C" void func_0057B348(void *,int,int,int);
-extern "C" int func_00578610(int);
-extern "C" int func_00578968(Callback *,Buffer *,int);
-extern "C" int func_005788B8(int);
+extern "C" void func_0057B348(void *,void *,int,int);
 extern "C" void func_0054DB78(void *);
 struct Guard { void *lock; Guard(void *p) : lock(p) { func_00576788(lock); } ~Guard() { func_005767C0(lock); } };
 extern "C" void mpegif__structor_0(Self *s,int arg1,int arg2) {
@@ -60,20 +55,13 @@ extern "C" void mpegif__structor_0(Self *s,int arg1,int arg2) {
  s->f3e8=func_0054F748();
  s->f3d4=func_00578CF0(0x10,0x2000);
  s->f3d8=func_00578CF0(0x10,0x2000);
- int mem=func_00578CF0(0x80,0x28080);
+ void *mem=func_00578CF0(0x80,0x28080);
  s->f3dc=mem;
  { Guard guard((char *)s+0x39c);
  func_0057B348(base,mem,0xa000,4); }
  s->f3e4=1;
- Callback cb;
- Buffer buf;
- Callback *pc=&cb;
- Buffer *pb=&buf;
- pc->fn=func_0054DB78;
- pc->self=s;
- pb->ptr=s->f3d4;
- pb->size=0x2000;
- int t=func_00578968(pc,pb,func_00578610(func_00578B50(2,1)));
+ Thread *t=func_00578968(ThreadCallback(func_0054DB78,s),MemoryRange(s->f3d4,0x2000),
+  func_00578610(func_00578B50(2,1)));
  s->f3cc=t;
  func_005788B8(t);
 }
