@@ -1,0 +1,3 @@
+# Original GCC EH FDEs prove an independent entry within a splat function span.
+# parent inner next parent_FDE inner_FDE symbol (hex addresses)
+005C1C00 005C1C68 005C1CA0 006D5BA0 006D5BC0 uncaught_exception__Fv

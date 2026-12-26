@@ -97,5 +97,41 @@ class InternalCaseTests(unittest.TestCase):
             self.check(funcs=funcs)
 
 
+class ExceptionFunctionTests(unittest.TestCase):
+    def setUp(self):
+        self.funcs = {0x1000: entry(0x1000), 0x1020: entry(0x1020)}
+        self.entries = [(0x1000, 0x1010, 0x1020, 0x2010, 0x2020, "known_child")]
+        cie = struct.pack("<II", 12, 0) + b"\x01eh\x00" + bytes(4)
+        self.frames = cie + struct.pack("<4I", 12, 0x14, 0x1000, 12)
+        self.frames += struct.pack("<4I", 12, 0x24, 0x1010, 12)
+        self.text = bytes(0x30)
+
+    def check(self, frames=None, text=None, funcs=None, resolve=None):
+        return inventory.verified_eh_splits(
+            self.funcs if funcs is None else funcs, self.entries,
+            [(0x2000, self.frames if frames is None else frames)], 0x1000,
+            self.text if text is None else text, {0x1000},
+            resolve=(lambda name: 0x1010) if resolve is None else resolve)
+
+    def test_independent_fde_adds_one_boundary(self):
+        additional = self.check()
+        self.assertEqual(additional, {0x1010})
+        self.assertEqual(list(inventory.inventory_rows(
+            self.funcs, 0x1030, {}, additional=additional)),
+            [("0x00001000", 16, 0), ("0x00001010", 16, 0), ("0x00001020", 16, 0)])
+
+    def test_reject_stale_fde_and_nonpadding_gap(self):
+        for bad in (self.frames[:-4], self.frames[:44] + struct.pack("<I", 8),
+                    self.frames[:36] + struct.pack("<I", 0) + self.frames[40:]):
+            with self.subTest(frames=bad), self.assertRaises(ValueError):
+                self.check(frames=bad)
+        with self.assertRaises(ValueError):
+            self.check(text=self.text[:12] + b"\x01" + self.text[13:])
+        with self.assertRaises(ValueError):
+            self.check(resolve=lambda name: 0x1000)
+        with self.assertRaises(ValueError):
+            self.check(funcs={**self.funcs, 0x1010: entry(0x1010)})
+
+
 if __name__ == "__main__":
     unittest.main()
