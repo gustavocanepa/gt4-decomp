@@ -3,6 +3,7 @@
  * member from the car's geometry (CarGeometry virtuals: seat, step, steering wheel, shift, side
  * brake, fixed handles) and the posture parameters of the seat record, then hands both to
  * func_00416FD8. Returns 1 when a posture was computed. Field meanings are inferred from use. */
+#include "race/geometry_info.h"
 typedef int s32;
 typedef float f32;
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -159,8 +160,6 @@ void func_00416F88(Posture *);
 void func_00416FD8(Posture *, void *, Frame *, Input *, void *);
 void func_00415240(Frame *, Vec *);
 void func_004152B0(Frame *, s32, Vec *);
-Info *func_0038DC18(CarGeometry *);
-s32 func_00459178(Info *);
 void *func_005A48D8(void *, s32, s32);
 s32 GetPitStopStatus(void *);
 f32 func_00344798(void *, f32);
@@ -170,7 +169,7 @@ f32 func_00344858(void *, f32);
 f32 func_00344888(void *, f32);
 f32 func_003448B8(void *, f32);
 void func_003B2508(Self *, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32);
-s32 func_00402270(CarGeometry *, void *);
+s32 func_00402270(void *, int *);
 void func_003B1DB0(s32, void *, Params *, void *, CarGeometry *);
 void func_003B1FA8(void *, CarGeometry *, f32 *, f32 *, f32 *);
 void func_003B21D8(void *, CarGeometry *, f32 *, f32 *, f32 *);
@@ -255,8 +254,8 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
         return 0;
     }
     s32 rally = 0;
-    if (func_0038DC18(geo)->type == 0x11) rally = copilot != 0;
-    Offset *offset = func_0038DC18(geo)->offset;
+    if (func_0038DC18(geo)->kind == 0x11) rally = copilot != 0;
+    Offset *offset = (Offset *)func_0038DC18(geo)->payload;
     f32 shift[3];
     func_005A48D8(shift, 0, sizeof(shift));
     if (offset) {
@@ -266,7 +265,7 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     }
     s32 view = 3;
     s32 look = 0;
-    unsigned char type = func_0038DC18(geo)->type;
+    unsigned char type = func_0038DC18(geo)->kind;
     if (type == 5 && copilot) {
         view = 2;
     } else if (type == 0x11) {
@@ -330,7 +329,7 @@ extern "C" s32 func_003B2708(Self *self, CarGeometry *geo, void *car, s32 driver
     f32 reach = 0.0f;
     Defaults defaults;
     f32 seatZ = 0.0f;
-    s32 kind = func_00402270(geo, seats + 0x6E0);
+    s32 kind = func_00402270(geo, (int *)(seats + 0x6E0));
     if (!driver) posture.i2D4 = other;
     if (kind == other) {
         func_00416F88(&posture);

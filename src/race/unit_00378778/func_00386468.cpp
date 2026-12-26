@@ -1,6 +1,5 @@
-#include "types.h"
-
-extern "C" s32 func_00386468(s32 *arg0, s32 arg1) {
-    s32 v0 = *arg0;
-    return v0 + ((arg1 + 0x2B) << 2);
+extern "C" float *func_00386468(void *handle, int index) {
+    float *data = *(float **)handle;
+    index += 0x2B;
+    return data + index;
 }

@@ -7,7 +7,7 @@ static inline float scalar(const Scalar &s) {return s.v;}
 struct Car {char p[0x54c];float dt;char p2[0x648-0x550];float pos[3];};
 struct Entry {short delta,index;float (*fn)(void*,float);};
 struct Virt {Entry *vt;};
-struct Self {int a,b;void *c,*d,*e;Virt *f;Car *car;int pad;Q q,inv;V v40,v50,v60,v70,v80,v90,a0,b0,c0,d0,e0,f0,v100;float dt,idt,avg;int flag,ready;};
+struct Self {char **a,**b;void *c,*d,*e;Virt *f;Car *car;int pad;Q q,inv;V v40,v50,v60,v70,v80,v90,a0,b0,c0,d0,e0,f0,v100;float dt,idt,avg;int flag,ready;};
 extern "C" float func_00344858(Car*,float);
 extern "C" float func_003448B8(Car*,float);
 extern "C" float func_00344888(Car*,float);
@@ -29,7 +29,7 @@ extern V D_00622B50,D_00622B20,D_00622B00,D_00622B30,D_00622B10,D_00622B40;
 static inline float virt(Virt*p,int n){Entry*e=p->vt+n;return e->fn((char*)p+e->delta,0.0f);}
 static inline void angles(Q*q,const float &x,const float &y,const float &z){func_00488528(q,x,y,z);}
 static inline Q conjugate(Q*q){return Q(-q->x,-q->y,-q->z,q->w);}
-extern "C" void func_0040D0A0(Self*s,Car*car,int a,int b,void*c,void*d,void*e,Virt*f,int flag){
+extern "C" void func_0040D0A0(Self*s,Car*car,char **a,char **b,void*c,void*d,void*e,Virt*f,int flag){
 s->flag=flag;s->a=a;s->b=b;s->c=c;s->d=d;s->e=e;s->f=f;s->car=car;
 V *a0,*c0,*e0; Q *q,*inv; V *v40,*v50,*v60,*v70,*v80,*v90;
 q=&s->q; inv=&s->inv;

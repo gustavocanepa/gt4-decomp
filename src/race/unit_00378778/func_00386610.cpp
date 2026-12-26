@@ -1,5 +1,3 @@
-#include "types.h"
-
-extern "C" s32 func_00386610(s32 **arg0) {
-    return **arg0;
+extern "C" int func_00386610(void *handle) {
+    return (*(int **)handle)[0];
 }

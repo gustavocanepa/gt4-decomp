@@ -27,7 +27,7 @@ struct Obj {
 struct St { f32 acc; f32 *vel; f32 *pos; };
 
 extern "C" s32 func_0040CCD8(Car *);
-extern "C" s32 *func_00385FB0(s32 *);
+extern "C" int *func_00385FB0(void *);
 extern "C" void func_00385FD0(s32 *, s32);
 extern "C" void func_00385FE0(s32 *, s32);
 extern "C" void func_00385FF0(s32 *, s32);

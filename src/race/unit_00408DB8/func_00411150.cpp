@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+struct Driver;
 typedef int s32;
 typedef float f32;
 typedef unsigned char u8;
@@ -14,18 +15,18 @@ struct Obj {
 
 extern "C" f32 func_003857A8(s32);
 extern "C" f32 func_003857C0(s32);
-extern "C" u8 func_00385EE0(s32);
-extern "C" u8 func_00385EE8(s32);
-extern "C" u8 func_00385EF0(s32);
-extern "C" u8 func_00385EF8(s32);
-extern "C" void func_00386030(s32 *, s32, s32);
+extern "C" unsigned char func_00385EE0(struct Driver *);
+extern "C" unsigned char func_00385EE8(struct Driver *);
+extern "C" unsigned char func_00385EF0(struct Driver *);
+extern "C" unsigned char func_00385EF8(struct Driver *);
+extern "C" void func_00386030(void *, int, int);
 extern "C" f32 *func_00386388(s32);
 
 extern "C" void func_00411150(Obj *o, s32 flag) {
     if (flag == 0) {
         return;
     }
-    if (func_00385EE0(*o->pC) == 0 && func_00385EE8(*o->pC) == 0) {
+    if (func_00385EE0((struct Driver *)*o->pC) == 0 && func_00385EE8((struct Driver *)*o->pC) == 0) {
         f32 a = func_003857A8(o->p0);
         if (__builtin_fabsf(a - func_003857C0(o->p0)) < 0x1.921fb4p+0f) {
             *func_00386388(o->p8) += o->dt;
@@ -67,8 +68,8 @@ extern "C" void func_00411150(Obj *o, s32 flag) {
             }
         }
     }
-    u8 s0 = func_00385EE0(*o->pC);
-    if (s0 != func_00385EF0(*o->pC) || func_00385EE8(*o->pC) != func_00385EF8(*o->pC)) {
+    u8 s0 = func_00385EE0((struct Driver *)*o->pC);
+    if (s0 != func_00385EF0((struct Driver *)*o->pC) || func_00385EE8((struct Driver *)*o->pC) != func_00385EF8((struct Driver *)*o->pC)) {
         *func_00386388(o->p8) = 0;
     }
 }

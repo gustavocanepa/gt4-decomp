@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* Built without strict aliasing: the load of arg0's first field waits for the three float stores. */
+struct Driver;
 #include "types.h"
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
@@ -14,9 +15,9 @@ s32 func_00385CB8(s32);                             /* extern */
 s32 func_00385CC8(s32);                             /* extern */
 s32 func_00385CD8(s32);                             /* extern */
 s32 func_00385CE8(s32);                             /* extern */
-s32 func_00385EE0(s32);                             /* extern */
-s32 func_00385EE8(s32);                             /* extern */
-s32 func_00386030(s32 *, s32, s32);         /* extern */
+unsigned char func_00385EE0(struct Driver *);                             /* extern */
+unsigned char func_00385EE8(struct Driver *);                             /* extern */
+void func_00386030(void *, int, int);         /* extern */
 s32 func_003863D8(s32);                             /* extern */
 s32 func_003863E8(s32);
 s32 func_00386408(s32);
@@ -59,8 +60,8 @@ void func_00410630(struct func_00410630_arg0 *arg0, f32 fparg0, f32 fparg1, f32 
     f32 *p5;
     f32 k;
     k = 0x1.0C152p-3f;
-    sp50 = func_00385EE0(*arg0->unkC);
-    sp54 = func_00385EE8(*arg0->unkC);
+    sp50 = func_00385EE0((struct Driver *)*arg0->unkC);
+    sp54 = func_00385EE8((struct Driver *)*arg0->unkC);
     temp_f20 = arg0->unk110;
     sp58 = func_00385BD8(arg0->unk0);
     sp5C = func_00385BF8(arg0->unk0);

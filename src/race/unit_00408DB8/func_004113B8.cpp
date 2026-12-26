@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+struct Driver;
 struct Entry { short d; short i; void *fn; };
 struct Iface { Entry *tab; };
 struct Holder { char p[0x18]; int f18; };
@@ -15,8 +16,8 @@ extern "C" float *func_00385B48(void *);
 extern "C" float *func_00385CF8(void *);
 extern "C" float *func_00385D08(void *);
 extern "C" float *func_00385DD8(void *);
-extern "C" int func_00385EE0(Holder *);
-extern "C" int func_00385EE8(Holder *);
+extern "C" unsigned char func_00385EE0(struct Driver *);
+extern "C" unsigned char func_00385EE8(struct Driver *);
 extern "C" int func_00385F00(Holder **);
 extern "C" float func_004104B8(int, int, float, float, float, float) throw();
 
@@ -39,12 +40,12 @@ extern "C" void func_004113B8(Self *self) {
         }
     }
     float *s3 = func_00385CF8(self->f0);
-    int s2 = func_00385EE0(*self->fC);
+    int s2 = func_00385EE0((struct Driver *)*self->fC);
     float *s1 = func_00385B48(self->f0);
     float *s0 = func_00385DD8(self->f0);
     *s3 = func_004104B8(s2, sp[0], *s1, *s0, *func_00385CF8(self->f0), self->f110);
     float *t3 = func_00385D08(self->f0);
-    int t2 = func_00385EE8(*self->fC);
+    int t2 = func_00385EE8((struct Driver *)*self->fC);
     float *t1 = func_00385B48(self->f0);
     float *t0 = func_00385DD8(self->f0);
     *t3 = func_004104B8(t2, sp[1], *t1, *t0, *func_00385D08(self->f0), self->f110);

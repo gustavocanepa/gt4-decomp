@@ -49,10 +49,10 @@ extern "C" f32 *func_00386258(s32);
 extern "C" f32 *func_00386268(s32);
 extern "C" f32 *func_00386368(s32);
 extern "C" f32 *func_00386378(s32);
-extern "C" s32 func_00386610(s32);
-extern "C" s32 func_00386620(s32);
-extern "C" s32 func_00386630(s32);
-extern "C" s32 func_00386640(s32);
+extern "C" s32 func_00386610(void *);
+extern "C" s32 func_00386620(void *);
+extern "C" s32 func_00386630(void *);
+extern "C" s32 func_00386640(void *);
 extern "C" void func_0040CA58(Car *, s32 *, s32 *, s32 *, s32 *) throw();
 extern "C" s32 func_0040D588(Obj *) throw();
 extern "C" s32 func_0040D5C8(Obj *) throw();
@@ -107,7 +107,7 @@ extern "C" void func_00412018(Obj *animation) {
     targetY = 0.0f;
     if ((a != 0) | (b != 0) | c) {
         if (func_0040D5C8(animation)) {
-            if (!locked(animation)) shiftRequested = func_00386610(animation->f10) == 1;
+            if (!locked(animation)) shiftRequested = func_00386610((void *)animation->f10) == 1;
         }
     }
 
@@ -117,20 +117,20 @@ extern "C" void func_00412018(Obj *animation) {
         if (currentGear != targetGear) {
             f32 x0, y0, x1, y1;
             {
-                s32 k0 = func_00386610(animation->f10);
-                s32 k1 = func_00386620(animation->f10);
-                s32 k2 = func_00386630(animation->f10);
-                s32 k3 = func_00386640(animation->f10);
+                s32 k0 = func_00386610((void *)animation->f10);
+                s32 k1 = func_00386620((void *)animation->f10);
+                s32 k2 = func_00386630((void *)animation->f10);
+                s32 k3 = func_00386640((void *)animation->f10);
                 func_00411EB0(k0, k1, k2, k3, currentGear, &x0, &y0);
             }
             {
-                s32 k0 = func_00386610(animation->f10);
-                s32 k1 = func_00386620(animation->f10);
-                s32 k2 = func_00386630(animation->f10);
-                s32 k3 = func_00386640(animation->f10);
+                s32 k0 = func_00386610((void *)animation->f10);
+                s32 k1 = func_00386620((void *)animation->f10);
+                s32 k2 = func_00386630((void *)animation->f10);
+                s32 k3 = func_00386640((void *)animation->f10);
                 func_00411EB0(k0, k1, k2, k3, targetGear, &x1, &y1);
             }
-            s32 m = func_00386610(animation->f10);
+            s32 m = func_00386610((void *)animation->f10);
             if (m == 1 || m == 4) {
                 if (x0 != x1 || y0 != y1) *func_00385F70(animation->fC) = 2;
             }
@@ -186,10 +186,10 @@ extern "C" void func_00412018(Obj *animation) {
             vx = 0.0f;
             vy = 0.0f;
             timer = 0.0f;
-            s32 k0 = func_00386610(animation->f10);
-            s32 k1 = func_00386620(animation->f10);
-            s32 k2 = func_00386630(animation->f10);
-            s32 k3 = func_00386640(animation->f10);
+            s32 k0 = func_00386610((void *)animation->f10);
+            s32 k1 = func_00386620((void *)animation->f10);
+            s32 k2 = func_00386630((void *)animation->f10);
+            s32 k3 = func_00386640((void *)animation->f10);
             func_00411628(k0, k1, k2, k3, currentGear, animation->dt, &x, &y, &vx, &vy, &timer, &targetX, &targetY);
         }
         if (currentGear == targetGear) break;
@@ -198,10 +198,10 @@ extern "C" void func_00412018(Obj *animation) {
         {
             func_00385B58(animation->f0);
             func_00385B68(animation->f0);
-            s32 k0 = func_00386610(animation->f10);
-            s32 k1 = func_00386620(animation->f10);
-            s32 k2 = func_00386630(animation->f10);
-            s32 k3 = func_00386640(animation->f10);
+            s32 k0 = func_00386610((void *)animation->f10);
+            s32 k1 = func_00386620((void *)animation->f10);
+            s32 k2 = func_00386630((void *)animation->f10);
+            s32 k3 = func_00386640((void *)animation->f10);
             s32 n = animation->f18->f624;
             f32 dt = animation->dt;
             f32 *x = func_00385B58(animation->f0);
