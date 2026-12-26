@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-as2004g */
+struct Session;
 struct Token { double value; } __attribute__((packed));
 struct Args { char name[12][256]; char value[12][256]; unsigned int count; };
 struct Self;
@@ -9,7 +10,7 @@ struct Conn {
     char padC[0x1024 - 0xC];
     int code;
     char pad1028[0x206C - 0x1028];
-    void (*cb)(Self *, int, int);
+    void (*cb)(Session *, int, int);
 };
 struct Self {
     int first;
@@ -40,8 +41,9 @@ extern "C" void *func_005A48D8(void *, int, unsigned int);
 extern "C" long func_005A7170(const char *, char **, int) throw();
 static inline int compare(double a, double b) { return D_0064B4B0->compare(a, b); }
 
-extern "C" int func_0053D450(Self *self)
+extern "C" int func_0053D450(Session *session)
 {
+    Self *self=(Self *)session;
     Token tmp;
     int status = 0;
     Args *args;
@@ -82,7 +84,7 @@ extern "C" int func_0053D450(Self *self)
         D_0064B4B0->release(self->conn->session);
         self->conn->session = 0;
         func_005A48D8(&self->conn->code, 0, 0x100C);
-        self->conn->cb(self, err, self->conn->user);
+        self->conn->cb(session, err, self->conn->user);
         self->conn->cb = 0;
         self->busy = 0;
     }

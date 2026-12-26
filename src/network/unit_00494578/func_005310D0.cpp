@@ -37,7 +37,7 @@ struct Slot {
 extern Vt *D_0064B4B4;
 
 extern "C" {
-void func_00532588(Obj *, u32, s32, s32, Msg *);
+int func_00532588(void *, int, int, int, const void *);
 Slot *func_00535C88(Obj *, u32);
 s32 func_00536568(s32);
 }

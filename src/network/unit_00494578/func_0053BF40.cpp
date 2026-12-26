@@ -1,3 +1,4 @@
+struct Session;
 struct Conn {
     void *session;
     char pad4[0x4];
@@ -20,7 +21,8 @@ extern "C" int func_0053A890(void *, unsigned int *);
 extern "C" int func_0053B858(char *, void *);
 extern "C" int func_00594470(const char *, const char *, unsigned int);
 
-extern "C" int func_0053BF40(Self *self, int *out) {
+extern "C" int func_0053BF40(Session *session, int *out) {
+    Self *self=(Self *)session;
     int sp0[4];
     int sp10 = 0;
     int sp14 = 0;

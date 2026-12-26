@@ -4,7 +4,7 @@ typedef unsigned char u8;
 struct Item { u8 u0; char pad1[7]; s32 w8; char pad0C[0x10]; s32 u1C; };
 extern "C" void func_004F8820(void *, s32) throw();
 extern "C" void func_004F9BD8(void *, s32, s32, s32, s32);
-extern "C" s32 func_005157D0(s32 *, s32, s32, s32, s32, s32, s32, s32, char *, s32);
+extern "C" s32 func_005157D0(s32 *, s32, s32, s32, s32, s32, s32, const void *, const char *, unsigned);
 extern "C" s32 func_00515998(Item **, s32);
 extern "C" s32 func_00515A08(s32);
 extern "C" void func_00515A68(s32);

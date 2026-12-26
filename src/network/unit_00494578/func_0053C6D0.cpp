@@ -1,3 +1,4 @@
+struct Session;
 struct Ctx;
 struct Ctx {
     int w0;
@@ -6,7 +7,7 @@ struct Ctx {
     char pad0C[0x1018];
     int w1024;
     char pad1028[0x1030];
-    void (*fn2058)(void *, int, int);
+    void (*fn2058)(Session *, int, int);
 };
 struct Obj {
     char pad0[0x3C];
@@ -33,7 +34,8 @@ extern "C" int func_00540F98(int, int *);
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void *func_005A48D8(void *, int, unsigned);
 
-extern "C" int func_0053C6D0(Obj *o) {
+extern "C" int func_0053C6D0(Session *session) {
+    Obj *o=(Obj *)session;
     int sp0 = 0;
     int sp4;
     int sp8;
@@ -63,7 +65,7 @@ extern "C" int func_0053C6D0(Obj *o) {
     {
         Ctx *c = o->ctx;
         c->w0 = 0;
-        c->fn2058(o, v, (c->w8));
+        c->fn2058(session, v, (c->w8));
     }
     o->ctx->fn2058 = 0;
     func_005A48D8(&o->ctx->w1024, 0, 0x100C);

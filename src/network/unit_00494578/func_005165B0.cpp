@@ -14,7 +14,7 @@ extern "C" {
 extern Global D_00854038; extern Global *D_0064B4B4;
 int func_00518B58(Obj*,int); void func_00518D28(Obj*); void func_00518E68(Obj*,int);
 Work *func_0051B968(Obj*,u32); void func_005310D0(Obj*,u32);
-u32 func_00531CA8(); int func_00532588(Obj*,int,int,int,void*);
+u32 func_00531CA8(); int func_00532588(void *, int, int, int, const void *);
 int func_00534990(Obj*,int); void func_00535298(); N *func_00535C88(Obj*,u32);
 int func_00536568(int); void func_005A6AB0(void*,void*,int) throw();
 int func_005165B0(Input *in) {

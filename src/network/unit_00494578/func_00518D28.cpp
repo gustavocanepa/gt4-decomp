@@ -6,10 +6,10 @@ extern Global *D_0064B4B4;
 extern "C" {
 int func_00534990(Obj *, int);
 int func_00536568(int);
-int func_00532588(Obj *, int, int, int, unsigned char *);
+int func_00532588(void *, int, int, int, const void *);
 void func_00518C80() throw();
 int func_005164D0() throw();
-void func_0051B9F0(Obj *);
+extern "C" void func_0051B9F0(void *);
 void func_005310D0(Obj *, unsigned int);
 Obj *func_00535A18(unsigned int);
 int func_00518B58(Obj *, int) throw();
