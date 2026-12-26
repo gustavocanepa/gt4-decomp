@@ -1,11 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Thread {
-    char pad[0x288];
-    int handle;
-    int stop;
-    void (*hook)(int);
-    int hookArg;
-};
+#include "libstream/motion_platform.h"
 extern "C" int func_005782E8(int, int);
 extern "C" int func_005AD990(int, void (*)(), int, int);
 extern "C" void func_005AD9A0(int, int);
@@ -15,15 +9,15 @@ extern "C" void func_005783A0(int);
 extern "C" void func_00576788(int);
 extern "C" void func_005767C0(int);
 extern char D_00872280[];
-extern "C" void func_00557B18(Thread *t) {
+extern "C" void func_00557B18(MotionPlatform *t) {
     t->handle = func_005782E8(0, 0xFF);
     int saved = func_005AD990(2, func_00557AF0, 0, t->handle);
     if (t->stop == 0) {
         do {
             func_00578500(t->handle);
             func_00576788((int)D_00872280);
-            void (*hook)(int) = t->hook;
-            int arg = t->hookArg;
+            void (*hook)(void *) = t->callback;
+            void *arg = t->callbackArg;
             if (hook != 0) hook(arg);
             func_005767C0((int)D_00872280);
         } while (t->stop == 0);

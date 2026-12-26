@@ -25,11 +25,11 @@ struct Obj {
 
 extern int D_006208B0;
 extern float D_008439B8[12];
-extern int D_00843A18;
+extern unsigned D_00843A18;
 
 extern "C" int func_0034C190(Obj *, int);
 extern "C" void func_0035F420(int);
-extern "C" int func_0035EDD8(float *);
+extern "C" unsigned func_0035EDD8(float *);
 
 extern "C" void func_0035F658(Obj *o) {
     if (D_006208B0 == 0) {
