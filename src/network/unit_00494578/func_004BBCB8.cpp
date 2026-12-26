@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 struct Block {
  char pad0[0x498]; unsigned char count; char pad1[7];
  void *items[43]; void *extra;
@@ -8,9 +9,7 @@ struct Context {
  char pad1[0x10]; int flag;
 };
 extern Context *D_006452D4;
-extern "C" void func_004C8C38(Context *,void *);
 extern "C" void func_004C3F90(void *,int);
-extern "C" void func_004C3A48(Context *);
 extern "C" int func_004BBCB8() {
  if (*D_006452D4->state!=101) return 0;
  {

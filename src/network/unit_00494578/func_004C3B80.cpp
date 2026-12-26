@@ -1,34 +1,32 @@
 /* compiler: ee-gcc2.96-nogcse */
-struct Node { unsigned short pos, len, x4, next; };
-struct Pool { char pad[0x10]; Node *nodes; unsigned short *capacity; char pad18[8]; unsigned short *current; };
-
-static inline int gap(int next, int pos, Node *p) {
-    return next == 0xFFFF ? 0x1FFF - (pos + p->len) : next - (pos + p->len) - 1;
+#include "conversion_allocator.h"
+static inline int gap(int next, int pos, PoolEntry *p) {
+    return next == 0xFFFF ? 0x1FFF - (pos + p->size) : next - (pos + p->size) - 1;
 }
-extern "C" int func_004C3B80(Pool *pool, unsigned short *outPos, unsigned short *outEnd, unsigned short *need) {
+extern "C" int func_004C3B80(ConversionContext *pool, unsigned short *outPos, unsigned short *outEnd, unsigned short *need) throw() {
     int a = *need;
-    int b = *pool->capacity;
-    Node *first;
-    Node *p;
+    int b = *pool->freeCount;
+    PoolEntry *first;
+    PoolEntry *p;
     int retries;
     int found;
     int want;
-    Node *nodes;
+    PoolEntry *nodes;
     if (b < a + 1) return -1;
     {
-        if (*pool->current + a + 1 < b) {
-            first = pool->nodes;
+        if (*pool->lastIndex + a + 1 < b) {
+            first = pool->entries;
             retries = 1;
-            p = first + *pool->current;
+            p = first + *pool->lastIndex;
         } else {
-            p = pool->nodes;
+            p = pool->entries;
             retries = 0;
             first = p;
         }
         want = a + 1;
         found = 0;
         for (;;) {
-            while ((unsigned short)gap(a = p->next, b = p->pos, p) < want) {
+            while ((unsigned short)gap(a = p->next, b = p->index, p) < want) {
                 if (a == 0xFFFF) goto end;
                 do { nodes = first; } while (0);
                 p = &nodes[p->next];
@@ -42,7 +40,7 @@ extern "C" int func_004C3B80(Pool *pool, unsigned short *outPos, unsigned short 
         }
         if (found == 1) {
             *outPos = b;
-            *outEnd = p->pos + p->len + 1;
+            *outEnd = p->index + p->size + 1;
             return 0;
         }
     }

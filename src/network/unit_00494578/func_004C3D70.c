@@ -1,9 +1,8 @@
-#include "types.h"
-void *memcpy(void *, const void *, unsigned int);
+#include "conversion_allocator.h"
+extern void *func_004C3C90(ConversionContext *, unsigned short);
+extern unsigned short func_004C3D50(int);
 
-s32 func_004C3C90(s32, s32);                    /* extern */
-s32 func_004C3D50(s32);                             /* extern */
-
-void func_004C3D70(s32 arg0, s32 arg1) {
-    func_004C3C90(arg0, func_004C3D50(arg1 & 0xFFFF));
+void *func_004C3D70(ConversionContext *allocator, int bytes)
+{
+    return func_004C3C90(allocator, func_004C3D50(bytes & 0xFFFF));
 }

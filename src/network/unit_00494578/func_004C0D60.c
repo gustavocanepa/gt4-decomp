@@ -1,5 +1,6 @@
-extern void func_004C1E68(void);
-void func_004C0D60(void)
+#include "conversion_candidate.h"
+extern int func_004C1E68(ConversionContext *, unsigned short *, unsigned *, struct Run **);
+int func_004C0D60(ConversionContext *context, unsigned short *text, unsigned *filter, struct Run **run)
 {
-    func_004C1E68();
+    return func_004C1E68(context, text, filter, run);
 }

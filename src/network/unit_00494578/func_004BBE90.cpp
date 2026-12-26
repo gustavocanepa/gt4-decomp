@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef int s32;
 typedef unsigned int u32;
 struct G {
@@ -14,7 +15,6 @@ struct G {
 extern G *D_006452D4;
 extern "C" void func_004BC098(void);
 extern "C" void func_004BC6E8(G *);
-extern "C" void func_004C3A48(G *);
 extern "C" void *func_004C3E98(unsigned char *, int, u32);
 extern "C" void func_004C3F90(void *, s32);
 extern "C" void func_004C4BB8(s32);

@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 struct Data {
     char pad[0x498];
     unsigned char count;
@@ -11,7 +12,6 @@ struct Data {
 };
 struct Context { char pad[0x2c]; int *state; Data *data; };
 extern Context *D_006452D4;
-extern "C" void *func_004C8C20(Context *, int, int);
 extern "C" void *func_004C4070(void *, const void *, unsigned);
 extern "C" int func_004BAE38(int index, int item) {
     if (index < 0) return 0x80001944;
@@ -21,15 +21,16 @@ extern "C" int func_004BAE38(int index, int item) {
     Data *data=ctx->data;
     if (index >= data->count) return 0x80001344;
     unsigned short expected=data->count-index-1;
-    int selected=data->active;
-    if (selected==0x7fff || (selected &= 0x7fff)!=expected) return 0x80001c44;
+    unsigned short selected=data->active;
+    if (selected==0x7fff || (selected & 0x7fff)!=expected) return 0x80001c44;
     if (data->length-1 < item) return 0x80001444;
-    void *p=data->slots[selected];
+    /* The selected slot is validated against the reverse entry index above. */
+    void *p=data->slots[expected];
     if (p==0) {
-        p=func_004C8C20(ctx,0x1c,index);
+        p=func_004C8C20(ctx,0x1c);
         if (p==0) return 0x80000344;
     }
-    D_006452D4->data->slots[selected]=p;
+    D_006452D4->data->slots[expected]=p;
     func_004C4070(p,D_006452D4->data->source+item*0x1c,0x1c);
     return 0;
 }

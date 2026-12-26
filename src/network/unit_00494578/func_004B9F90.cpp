@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 struct Work { char pad[0x14]; short n; char pad16[0x482]; char status; char len; short pad49a; int count; };
 struct Ctx { char pad[0x28]; void *p28; int *p2c; Work *p30; };
 extern Ctx *D_006452D4;
@@ -8,10 +9,8 @@ int func_004BBF58(Ctx *);
 void func_004BC6E8(Ctx *);
 void func_004BC728(void *, void *);
 void func_004BC740(void *, void *);
-int func_004C5D48(Ctx *, void *, int, Work *);
+int func_004C5D48(void *, unsigned short *, unsigned *, void *);
 int func_004C8718(Ctx *, void *, int, void *, Work *);
-void *func_004C8C20(Ctx *, int);
-void func_004C8C38(Ctx *, void *);
 int func_004C8ED0(void *);
 void func_004C8F08(void *, void *);
 void func_004C8FD8(void *, void *);
@@ -36,7 +35,7 @@ extern "C" int func_004B9F90(void *arg0, char *arg1, unsigned arg2) {
     if (r < 0) return r;
     func_004C8F08((*gp)->p28, sp.a);
     *(*gp)->p2c = 0x65;
-    int status = func_004C5D48(*gp, (*gp)->p28, 0, (*gp)->p30);
+    int status = func_004C5D48(*gp, (unsigned short *)(*gp)->p28, 0, (*gp)->p30);
     if (status < 0) { func_004BBCB8(); return status; }
     (*gp)->p30->status = status;
     (*gp)->p30->len = func_004C8ED0((*gp)->p28);

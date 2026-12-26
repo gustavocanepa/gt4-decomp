@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Sub { u8 x,len; char p[10]; };
@@ -12,10 +13,8 @@ int func_004BBF58(Ctx*);
 void func_004BC6E8(Ctx*);
 void func_004BC728(void*,void*);
 void func_004C3F90(void*,unsigned);
-int func_004C6778(Ctx*,void*,int,Work*);
+int func_004C6778(void *, unsigned short *, unsigned *, void *);
 int func_004C8718(Ctx*,void*,int,void*,Rec*);
-void *func_004C8C20(Ctx*,int);
-void func_004C8C38(Ctx*,void*);
 void func_004C8F08(void*,void*);
 void func_004C8FD8(void*,void*);
 void func_004C9138(void*,void*,int);
