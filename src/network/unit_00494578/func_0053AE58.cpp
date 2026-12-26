@@ -1,9 +1,9 @@
 #include "types.h"
-struct Time { int ms, sec, min, hour, day, month, year, pad, tick; };
+struct Time { int ms, sec, min, hour, day, month, year, pad; unsigned tick; };
 extern Time D_0086B418;
 extern "C" int func_005492C8(void *);
 extern "C" void func_0058D480(void *);
-extern "C" int func_0053A7D0(void *) throw();
+extern "C" int func_0053A7D0(unsigned *) throw();
 extern "C" int func_0053AE58() {
     u8 clock[8];
     func_005492C8(clock);

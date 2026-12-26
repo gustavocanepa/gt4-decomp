@@ -189,10 +189,12 @@ def select_source_objects(parsed, sources, text_end, section_places, resolve=sym
     return status, objects, undefined
 
 
-def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".rodata"):
+def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".rodata",
+                 resolve=symbols.address_of):
     """Place a data section only when all original code references agree on its base
     and every relocated byte equals the original loaded data. Supports constants,
-    switch tables and GCC exception tables; unknown relocations reject placement."""
+    switch tables, pointers to named functions (a pointer-to-member constant) and GCC
+    exception tables; unknown relocations reject placement."""
     if not addrs:
         return {}
     local = os.path.join(OUT, "robj")
@@ -201,8 +203,9 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
     wsl(f'cd "{WSL_DIR}/obj" && cp {names} {to_wsl(local)}/\n')
     sext = lambda v: (v & 0xFFFF) - 0x10000 if v & 0x8000 else v & 0xFFFF
     word = lambda a: struct.unpack_from("<I", orig_text, a - text_addr)[0]
-    # Relocations of each object's .rodata: only R_MIPS_32 against its own .text (a switch's jump
-    # table) can be resolved here; any other kind leaves the object out.
+    # Relocations of each object's .rodata, as {offset: address added to the word stored in place}:
+    # only R_MIPS_32 against its own .text (a switch's jump table) or against a function whose
+    # address is known can be resolved here; any other kind leaves the object out.
     rodata_relocs = {}
     dump = wsl(f'cd "{to_wsl(local)}" && for f in {names}; do echo "@ $f"; '
                f'mips-linux-gnu-objdump -r -j {section} "$f" 2>/dev/null | grep -E "^[0-9a-f]{{8}} " || true; done\n')
@@ -210,11 +213,19 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
     for line in dump.splitlines():
         if line.startswith("@ "):
             cur = int(line[2:].split("_")[1][:8], 16)
-            rodata_relocs[cur] = []
+            rodata_relocs[cur] = {}
         elif cur is not None and rodata_relocs[cur] is not None:
             off, rtype, sym = line.split()[:3]
-            if rtype == "R_MIPS_32" and sym == ".text":
-                rodata_relocs[cur].append(int(off, 16))
+            roff = int(off, 16)
+            own_text = sym == ".text"
+            # A named pointer is a direct function address, not an arbitrary
+            # symbol that happens to lie inside the executable segment.
+            target = cur if own_text else (
+                resolve(sym) if section == ".rodata" and symbols.kind_of(sym) == "func" else None)
+            if (rtype == "R_MIPS_32" and target is not None
+                    and text_addr <= target < text_addr + len(orig_text)
+                    and roff % 4 == 0 and roff not in rodata_relocs[cur]):
+                rodata_relocs[cur][roff] = (target, own_text)
             else:
                 rodata_relocs[cur] = None
     addrs = [a for a in addrs if rodata_relocs.get(a) is not None]
@@ -225,9 +236,18 @@ def place_rodata(addrs, data_addr, orig_data, orig_text, text_addr, section=".ro
         rodata = elf_section(path, section)
         if rodata_relocs.get(addr):
             # A jump table: each word is the function's own address plus the addend stored in place.
+            # Named pointers are direct zero-addend function references. Other
+            # relocation shapes need separate evidence before being accepted.
+            relocs = rodata_relocs[addr]
+            if any(roff + 4 > len(rodata) for roff in relocs):
+                continue
+            if any(not own_text and struct.unpack_from("<I", rodata, roff)[0] != 0
+                   for roff, (_, own_text) in relocs.items()):
+                continue
             words = bytearray(rodata)
-            for roff in rodata_relocs[addr]:
-                struct.pack_into("<I", words, roff, (addr + struct.unpack_from("<I", words, roff)[0]) & 0xFFFFFFFF)
+            for roff, (target, own_text) in relocs.items():
+                addend = struct.unpack_from("<I", rodata, roff)[0]
+                struct.pack_into("<I", words, roff, (target + addend) & 0xFFFFFFFF)
             rodata = bytes(words)
         mine = lambda off: struct.unpack_from("<I", blob, off)[0]
         bases = set()

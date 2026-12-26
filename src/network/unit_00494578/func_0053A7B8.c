@@ -1,5 +1,5 @@
-extern void func_0053A7D0(void);
-void func_0053A7B8(void)
+extern int func_0053A7D0(unsigned *);
+int func_0053A7B8(unsigned *elapsed)
 {
-    func_0053A7D0();
+    return func_0053A7D0(elapsed);
 }

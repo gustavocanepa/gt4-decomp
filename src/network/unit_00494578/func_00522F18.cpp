@@ -2,7 +2,7 @@ extern int D_0064B444;
 extern char D_00863EC0[], D_00863F00[];
 extern "C" int func_005705F8(void *,void *,int,void *,unsigned,int *,void *,int *,int);
 extern "C" int func_00522480(void *) throw();
-extern "C" int func_00522F18(int fd,int *a,int *b,void *buf,unsigned size,int *received) {
+extern "C" int func_00522F18(int fd,unsigned *a,int *b,void *buf,unsigned size,unsigned *received) {
  char addr[16];
  int flags=0;
  int port;

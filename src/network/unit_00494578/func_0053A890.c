@@ -1,5 +1,6 @@
-extern void func_0053A8F8(void);
-void func_0053A890(void)
+extern int func_0053A8F8(void *timer, unsigned int *elapsed);
+
+int func_0053A890(void *timer, unsigned int *elapsed)
 {
-    func_0053A8F8();
+    return func_0053A8F8(timer, elapsed);
 }

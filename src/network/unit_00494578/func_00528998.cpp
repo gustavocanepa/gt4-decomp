@@ -1,4 +1,7 @@
 typedef void (*Fn)(void);
+struct DatagramSocket;
+struct MessageBuffers;
+typedef unsigned long long PeerAddressBits __attribute__((aligned(4)));
 struct Table { Fn f[31]; };
 extern Table D_00867F78;
 extern Table *D_0064B4BC;
@@ -20,7 +23,7 @@ extern "C" void func_00529650(void);
 extern "C" void func_00529760(void);
 extern "C" void func_00529770(void);
 extern "C" void func_00529A78(void);
-extern "C" void func_00529E30(void);
+extern "C" int func_00529E30(DatagramSocket *, PeerAddressBits, int, MessageBuffers *);
 extern "C" void func_00529FD0(void);
 extern "C" void func_0052A258(void);
 extern "C" void func_0052A368(void);
@@ -52,7 +55,7 @@ extern "C" void func_00528998(void) {
     p->f[15] = func_00529760;
     p->f[16] = func_00529770;
     p->f[17] = func_00529A78;
-    p->f[18] = func_00529E30;
+    p->f[18] = (Fn)func_00529E30;
     p->f[19] = func_00529FD0;
     p->f[20] = func_0052A258;
     p->f[22] = func_0052A368;

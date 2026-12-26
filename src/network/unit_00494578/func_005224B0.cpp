@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern "C" s32 func_005A48D8(s32 arg0, s32 arg1, s32 arg2);
+extern "C" void *func_005A48D8(void *, s32, u32);
 
-extern "C" s32 func_005224B0(s32 arg0) {
-    return func_005A48D8(arg0, 0, 8);
+extern "C" s32 func_005224B0(void *arg0) {
+    return (s32)func_005A48D8(arg0, 0, 8);
 }
