@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -12,11 +13,9 @@ extern "C" {
 int func_004BAF78(Ctx *, Block *, u8 *, int) throw();
 void func_004BC740(u8 *, u8 *);
 void func_004C3F90(void *, u32);
-int func_004C5D48(Ctx *, u16 *, int, u8 *);
-int func_004C6778(Ctx *, u16 *, int, Block *);
+int func_004C5D48(void *, unsigned short *, unsigned *, void *);
+int func_004C6778(void *, unsigned short *, unsigned *, void *);
 int func_004C8718(Ctx *, void *, u32, u16 *, Rec *);
-void *func_004C8C20(Ctx *, u32);
-void func_004C8C38(Ctx *, void *);
 u16 *func_004C8E08(u16 *, u16 *);
 u16 *func_004C8E38(u16 *, u16 *, int);
 int func_004C8ED0(u16 *);

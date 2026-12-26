@@ -22,7 +22,7 @@ extern "C" float func_0057D2B8(float);
 extern "C" float *func_003865B8(int);
 extern "C" float *func_003865A8(int);
 extern "C" float *func_00385D48(int);
-extern "C" int func_00402270(int, int);
+extern "C" int func_00402270(void *, int *);
 extern "C" float *func_003865D8(int);
 extern "C" float *func_003865C8(int);
 extern "C" float *func_00386518(int);
@@ -91,7 +91,7 @@ extern "C" void func_00406650(W *w)
     St s(zero, func_003865B8(w->a8), func_003865A8(w->a8));
     spring1(&s, r, 100.0f, 20.0f, w->dt);
     *func_00385D48(w->a0) = *func_003865A8(w->a8);
-    if (func_00402270(w->a14, *w->a10) != 3) return;
+    if (func_00402270((void *)w->a14, (int *)*w->a10) != 3) return;
     St a(zero, func_003865D8(w->a8), func_003865C8(w->a8));
     St b(zero, func_00386518(w->a8), func_00385DB8(w->a0));
     if (*func_00385B48(w->a0) >= 0.1f && *func_00385B48(w->a0) <= 0.9f) {

@@ -10,7 +10,7 @@ extern "C" void *exception__structor_0(s32);
 extern "C" void func_00449B78(void *);
 extern "C" s32 func_00449C08(void *, void *);
 extern "C" s32 func_00449C58(void *, void *, s32, s32);
-extern "C" int func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_005A5DC8(void *, const char *);
 extern "C" char *func_005A609C(char *, const char *);
 extern "C" s32 func_00443CD0(Obj *, char *, const char *);
@@ -34,5 +34,5 @@ extern "C" s32 func_00443B50(Obj *self) {
     self->f1E4 = q;
     func_005A5DC8(buf, D_006A6D30);
     s32 n = func_00443CD0(self, name, D_006A6D30);
-    return r + func_00449C58(self->f1E4, buf, func_00575E60(0x40, n), n);
+    return r + func_00449C58(self->f1E4, buf, (int)func_00575E60(0x40, n), n);
 }

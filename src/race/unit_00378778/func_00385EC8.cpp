@@ -1,5 +1,5 @@
-#include "types.h"
+struct Driver;
 
-extern "C" void func_00385EC8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+extern "C" void func_00385EC8(void *handle, Driver *block) {
+    *(Driver **)handle = block;
 }

@@ -6,7 +6,7 @@
 
 typedef unsigned char u8;
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 extern "C" void *exception__structor_0(int);
 

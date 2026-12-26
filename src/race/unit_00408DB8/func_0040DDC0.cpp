@@ -104,13 +104,13 @@ struct Axis {
 } __attribute__((aligned(16)));
 
 extern "C" {
-f32 *func_00385BA8(void *);
+float *func_00385BA8(void *);
 f32 *func_00385C58(void *);
 f32 *func_00385C68(void *);
 f32 *func_00385C78(void *);
 s32 *func_00385F80(void *);
 s32 *func_00385F90(void *);
-s32 *func_00385FB0(void *);
+int *func_00385FB0(void *);
 s32 *func_00385FC0(void *);
 f32 *func_00386278(void *);
 f32 *func_00386288(void *);

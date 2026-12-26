@@ -1,6 +1,7 @@
-extern void func_001552A0(void);
+struct Obj;
+extern "C" void func_001552A0(Obj *);
 
-void func_00155080(void)
+extern "C" void func_00155080(void *argument)
 {
-    func_001552A0();
+    func_001552A0((Obj *)argument);
 }

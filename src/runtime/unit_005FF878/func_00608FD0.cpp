@@ -7,7 +7,7 @@
 #include <stl_pair.h>
 #include <stl_list.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 /* gcc 2.96's type_info: the name first, the vtable pointer after it */

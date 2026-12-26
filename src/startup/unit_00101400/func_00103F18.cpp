@@ -1,9 +1,9 @@
 #include "types.h"
 
 struct Key {
-    s32 a;
+    void *a;
     s32 b;
-    Key(s32 x, s32 y) : a(x), b(y) {}
+    Key(void *x, s32 y) : a(x), b(y) {}
 };
 
 struct Result {
@@ -23,7 +23,7 @@ extern "C" RelocAsset *func_00498B28(RelocAsset *);
 
 extern s32 D_0061830C;
 extern s32 D_00618310;
-extern s32 D_00618314;
+extern void *D_00618314;
 
 extern "C" void func_00103F18(s32 arg0)
 {

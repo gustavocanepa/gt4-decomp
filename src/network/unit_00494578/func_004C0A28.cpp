@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -26,7 +27,6 @@ struct Context {
     Block *block;
     Item *current;
 };
-extern "C" u16 *func_004C8C20(Context *, int);
 #define ADD(x) { id = (x); if (n == 0 || p[-1] != id) { *p++ = id; n++; } }
 extern "C" int func_004C0A28(Context *ctx, u16 **out) {
     int n = 0;
@@ -62,7 +62,7 @@ extern "C" int func_004C0A28(Context *ctx, u16 **out) {
         *out = 0;
         return 0;
     }
-    buf = func_004C8C20(ctx, n * 2);
+    buf = (u16 *)func_004C8C20(ctx, n * 2);
     *out = buf;
     if (buf == 0) {
         *out = 0;

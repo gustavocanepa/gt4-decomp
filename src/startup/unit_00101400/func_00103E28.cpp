@@ -10,12 +10,12 @@ struct Obj : public Base { char pad2[0x100]; };
 extern "C" {
 void func_001032B0(char *);
 void func_00574DA8(void *, s32);
-void free(s32);
+void free(void *);
 void func_005C1628(s32);
 }
 extern Obj *D_00618318;
 extern char *D_0061831C;
-extern s32 D_00618314;
+extern void *D_00618314;
 extern "C" void func_00103E28(void) {
     if (D_00618318) {
         D_00618318->v2();

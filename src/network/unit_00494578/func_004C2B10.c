@@ -1,27 +1,22 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_candidate.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct Tbl { u8 *data; char p4[6]; u16 a,b; } Tbl;
 typedef struct Head { char pad[0x50]; Tbl table; } Head;
-typedef struct Obj { char pad[0x24]; Head *h; } Obj;
-typedef struct Sub { u16 idx; u8 count,res,zero4,zero5; u16 flags; } Sub;
-typedef struct Out { int tag; Sub v; short value; u8 zero, pad; } Out;
-typedef struct Node { u8 k; char p1[3]; Out *entries; u16 n; char pA[2]; struct Node *next; } Node;
-int func_004BF2D0(Obj *,int,u16 *,int,u16 *,int *);
+int func_004BF2D0(ConversionContext *,int,u16 *,int,u16 *,int *);
 short func_004C07F8(Head *,int,u16,int);
 u8 *func_004C0740(short,Head *,int);
-short func_004C37B0(Obj *,unsigned int);
-int func_004C3918(Obj *,int,short);
-void *func_004C8C20(Obj *,int);
-void func_004C8C38(Obj *,void *);
+short func_004C37B0(ConversionContext *,unsigned int);
+int func_004C3918(ConversionContext *,int,short);
 int func_004C8ED0(u16 *);
 int func_004C9368(u8 *,int);
 int func_004C9580(unsigned int *,int);
-int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
+int func_004C2B10(ConversionContext *self,u16 *name,unsigned int *filter,struct Run **ret) {
  u16 index;
  int count;
  int k,i,len,total,last,match;
- Head *head=self->h;
+ Head *head=(Head *)self->dictionary;
  len=func_004C8ED0(name);
  total=0;
  last=-1;
@@ -29,8 +24,8 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
  match=0;
  for(k=1;k<=len;k++) {
   int result=func_004BF2D0(self,0x300,name,k,&index,&count);
-  Out *out;
-  Node *node;
+  struct Entry *out;
+  struct Run *node;
   if(result<=0) return result;
   if(count<=0) continue;
   out=0;
@@ -51,7 +46,7 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
    u8 cnt;
    u8 cur;
    int res;
-   Sub *v;
+   struct IndexedPayload *v;
    if(tag!=last) { match=func_004C9580(filter,tag); last=tag; }
    if(match==1) {
     base=func_004C0740(id,head,0x300);
@@ -63,24 +58,24 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
      res=func_004C9368(base+r[0x12],r[0xd]+r[0xb]);
      if(res==0 || cnt!=cur) {
       if(!out) {
-       out=(Out*)func_004C8C20(self,count*16);
+       out=(struct Entry*)func_004C8C20(self,count*16);
        if(!out) return 0x80000334;
-       node=(Node*)func_004C8C20(self,16);
+       node=(struct Run*)func_004C8C20(self,16);
        if(!node) { func_004C8C38(self,out); return 0x80000334; }
-       node->entries=out;
-       node->k=k;
-       node->n=0;
+       node->data=out;
+       node->length=k;
+       node->count=0;
        node->next=*ret;
        *ret=node;
       }
-      out=&node->entries[node->n];
-      v=&out->v;
+      out=&((struct Entry *)node->data)[node->count];
+      v=&out->payload.indexed;
       total++;
-      v->idx=id;
-      out->zero=0;
-      v->count=cnt;
-      v->res=res;
-      if(v->res==0) {
+      v->index=id;
+      out->indexedState.state=0;
+      v->length=cnt;
+      v->outputLength=res;
+      if(v->outputLength==0) {
        int off;
        u8 *data;
        int n;
@@ -89,10 +84,10 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
        int mask;
        int hi;
        int lo;
-       out->tag=id|0x800000;
+       out->flags=id|0x800000;
        off=id*20;
-       v->zero4=0;
-       v->zero5=0;
+       v->firstLength=0;
+       v->secondLength=0;
        data=t->data;
        n=(t->a+t->b)*6;
        p=(u8*)(n+(int)(data+off));
@@ -100,7 +95,7 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
        mask=p[0xf]&0x1f;
        hi=q[0x10]<<8;
        lo=p[0x11];
-       v->flags=lo|hi|(mask<<11);
+       v->position=lo|hi|(mask<<11);
       } else {
        int off;
        u8 *r;
@@ -108,19 +103,19 @@ int func_004C2B10(Obj *self,u16 *name,unsigned int *filter,Node **ret) {
        int n;
        u8 *p;
        u8 *q;
-       out->tag=id|0x400000;
-       v->zero4=cur;
+       out->flags=id|0x400000;
+       v->firstLength=cur;
        off=id*20;
        r=(u8*)(off+(int)(t->data+(t->a+t->b)*6));
-       v->zero5=func_004C9368(base+r[0x12],r[0xd]);
+       v->secondLength=func_004C9368(base+r[0x12],r[0xd]);
        data=t->data;
        n=(t->a+t->b)*6;
        p=(u8*)(n+(int)(data+off));
        q=(u8*)(off+(int)(data+n));
-       v->flags=p[0xf]|(q[0xe]<<8);
+       v->position=p[0xf]|(q[0xe]<<8);
       }
-      out->value=func_004C37B0(self,func_004C3918(self,0x300,id));
-      node->n++;
+      out->indexedAdjustment=func_004C37B0(self,func_004C3918(self,0x300,id));
+      node->count++;
      }
     }
    }

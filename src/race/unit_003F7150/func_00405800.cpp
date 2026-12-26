@@ -7,7 +7,7 @@ extern "C" {
 float func_003856A8(int);
 float *func_00385D78(int); float *func_00385E68(int); float *func_00385E78(int);
 float *func_003864D8(int); float *func_00386508(int); float *func_00386588(int); float *func_00386598(int);
-int func_00402270(int,int) throw();
+int func_00402270(void *, int *) throw();
 }
 static inline float maxf(float a,float b) { float r; __asm__("max.s %0, %1, %2":"=f"(r):"f"(a),"f"(b)); return r; }
 static inline float minf(float a,float b) { float r; __asm__("min.s %0, %1, %2":"=f"(r):"f"(a),"f"(b)); return r; }
@@ -37,7 +37,7 @@ extern "C" void func_00405800(W *w) {
    step(&s,dt,20.0f);
  }
  float gain=0.1f;
- switch(func_00402270(w->a14,*w->a10)) {
+ switch(func_00402270((void *)w->a14, (int *)*w->a10)) {
  case 1: gain=0.0f; break;
  case 3: case 4: case 5: gain=0.25f; break;
  }

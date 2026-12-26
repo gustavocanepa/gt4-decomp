@@ -7,7 +7,7 @@ struct Entry { short delta,index; int (*fn)(void*,char*,void*,unsigned); };
 struct File { Entry *vt; };
 extern char *D_00622F4C;
 extern "C" unsigned func_001CE578() throw();
-extern "C" void *func_00575E60(int,unsigned);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void*) throw();
 extern "C" unsigned char *func_005CDD50(unsigned char*,int,unsigned char*);
 extern "C" void func_005792E8(Rng*,int);

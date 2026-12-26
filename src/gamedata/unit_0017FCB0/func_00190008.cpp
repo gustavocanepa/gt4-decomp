@@ -1,4 +1,4 @@
-extern "C" void*func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void*);
 struct VEntry{short delta,index;void*fn;};
 struct File{VEntry*vt;};struct Owner{char pad[16];File*file;};

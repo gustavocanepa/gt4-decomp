@@ -4,7 +4,7 @@ int func_00578500(int);
 int func_005A48D8(void *, int, int);
 int func_005A6AB0(void *, const char *, int);
 int func_00578168(void *, int, int, void *, int);
-char *func_00575E60(int, int);
+void *func_00575E60(int align, unsigned size);
 void func_00576B28(char *, int);
 void free(void *);
 
@@ -32,7 +32,7 @@ int func_004ED888(Conn *conn, int value, const char *name, char **buffer, int en
         free(*buffer);
         *buffer = 0;
     }
-    *buffer = func_00575E60(0x40, entry_size);
+    *buffer = (char *)func_00575E60(0x40, entry_size);
     func_00576B28(*buffer, entry_size);
     func_00578500(conn->handle);
     func_005A48D8(conn->request, 0, 0x20C);

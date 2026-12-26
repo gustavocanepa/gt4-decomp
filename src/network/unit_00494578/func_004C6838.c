@@ -1,21 +1,21 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_candidate.h"
 typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16; typedef signed char s8; typedef unsigned char u8;
 #define NULL 0
 #define M2C_FIELD(p,t,o) (*(t)((char *)(p)+(o)))
-void func_004C3F90(s32,s32);
+void func_004C3F90(void *,s32);
 void *func_004C4070(void *,const void *,u32);
-s32 func_004C6C90(s32,s32,s32,s32 *,s32,s32,s16 *,s32 *,char **,s32);
-void func_004C8AA8(s32,s32,s32);
-s32 func_004C8C20(s32,s32); s32 func_004C8ED0(s32);
-void func_004C9428(s32 *,s32,s32);
-s32 func_004C6838(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5) {
-    s32 sp10[12];
-    s16 x; char *p; s32 y;
+s32 func_004C6C90(ConversionContext *,u16 *,unsigned *,unsigned *,s32,struct Candidate **,s16 *,s32 *,struct Candidate **,struct Entry *);
+void func_004C8AA8(ConversionContext *,struct Candidate **,s32);
+void func_004C9428(unsigned *,unsigned *,unsigned *);
+s32 func_004C6838(ConversionContext *arg0, u16 *arg1, unsigned *arg2, char *arg3, unsigned *arg4, unsigned *arg5) {
+    unsigned sp10[12]; /* 10 words of position bits, retaining the observed stack slot. */
+    s16 x; struct Candidate *p; s32 y;
     s32 var_s2;
     s32 temp_a0;
     s32 temp_s0;
     s32 temp_v0;
-    s32 temp_v0_2;
+    struct Candidate **temp_v0_2;
     s32 temp_s6;
     u32 temp_fp;
     u32 var_s3;
@@ -34,7 +34,7 @@ s32 func_004C6838(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(arg3, s32 *, 0x49C) = 0;
     temp_s0 = temp_s6 * 4;
     M2C_FIELD(arg3, u8 *, 0x499) = temp_s6;
-    temp_v0_2 = func_004C8C20(arg0, temp_s0);
+    temp_v0_2 = (struct Candidate **)func_004C8C20(arg0, temp_s0);
     if (!temp_v0_2) return 0x8000030C;
     temp_fp = (u16)temp_s6;
     func_004C3F90(temp_v0_2, temp_s0);
@@ -46,7 +46,7 @@ s32 func_004C6838(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5) 
             }
             x = 0;
             y = 0;
-            temp_v0 = func_004C6C90(arg0, arg1 + (var_s3 * 2), arg2, sp10, 1, temp_v0_2 + (var_s3 * 4), &x, &y, &p, 0);
+            temp_v0 = func_004C6C90(arg0, arg1 + var_s3, arg2, sp10, 1, temp_v0_2 + var_s3, &x, &y, &p, 0);
             if (temp_v0 < 0) {
                 func_004C8AA8(arg0, temp_v0_2, temp_s6);
                 return temp_v0;
@@ -57,7 +57,7 @@ s32 func_004C6838(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5) 
             }
                     temp_a0 = M2C_FIELD(p, s32 *, 0);
                     if (temp_a0 & 0x400000) {
-                        temp_s0_2 = p + 4;
+                        temp_s0_2 = (char *)p + 4;
                         var_s3 = (var_s3 + M2C_FIELD(p, u8 *, 0x11)) & 0xFFFF;
                         if (temp_a0 & 0xC00000) {
                             var_s2 = M2C_FIELD(p, u16 *, 0xA) & 0x1FF;
@@ -86,11 +86,11 @@ s32 func_004C6838(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5) 
                         temp_s0_3 = arg3 + 8;
                         func_004C4070(arg3 + (M2C_FIELD(arg3, u8 *, 0x498) * 0x1C), p, 0x1C);
                         temp_v1_2 = M2C_FIELD(arg3, u8 *, 0x498)++;
-                        copy = p;
+                        copy = (char *)p;
                         M2C_FIELD(((temp_v1_2 * 0x1C) + temp_s0_3), s32 *, 0x10) = 0;
                         if (M2C_FIELD(copy, char **, 0x18) != NULL) {
                             func_004C4070(arg3 + (M2C_FIELD(arg3, u8 *, 0x498) * 0x1C), p, 0x1C);
-                            copy = p;
+                            copy = (char *)p;
                             M2C_FIELD(((M2C_FIELD(arg3, u8 *, 0x498) * 0x1C) + temp_s0_3), s32 *, 0x10) = 0;
                             func_004C4070(arg3 + (M2C_FIELD(arg3, u8 *, 0x498) * 0x1C), M2C_FIELD(copy, char **, 0x18), 0x10);
                             M2C_FIELD(((M2C_FIELD(arg3, u8 *, 0x498) * 0x1C) + arg3), s8 *, -0xB) = (s8) (M2C_FIELD(p, u8 *, 0x16) + M2C_FIELD(p, u8 *, 0x10));

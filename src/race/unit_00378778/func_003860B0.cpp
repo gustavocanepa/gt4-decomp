@@ -9,7 +9,8 @@ struct Obj {
     Regs *regs;
 };
 
-extern "C" void func_003860B0(Obj *o, int which, int v) {
+extern "C" void func_003860B0(void *handle, int which, int v) {
+    Obj *o = (Obj *)handle;
     int i = 12;
     if (which == 0) {
         o->regs->w[i] &= ~0xFF0000;

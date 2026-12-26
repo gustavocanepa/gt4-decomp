@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern "C" {
-void func_00385470(int *,int);
+void func_00385470(void *,char *);
 float func_003856F8(void *);
 float func_00385798(void *);
 float func_003857D8(void *);
@@ -26,7 +26,7 @@ static inline float clampref(float v) { float r; asm("max.s %0,%1,%2":"=f"(r):"f
 extern "C" void func_00403BD8(char *self,int arg,float t) {
  struct { int h; float x; } sp;
  char *a=self+0x160;
- func_00385470(&sp.h,arg);
+ func_00385470(&sp.h,(char *)arg);
  char *b=self+0x260;
  float x=clamp(func_003856F8(a));
  float y=clamp(func_003856F8(b));

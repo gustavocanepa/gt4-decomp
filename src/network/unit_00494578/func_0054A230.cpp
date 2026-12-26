@@ -12,7 +12,7 @@ struct Flag { int v; };
 extern volatile Flag D_0064C3EC;
 extern char D_0054A1D8[];
 static inline int active(volatile Flag *const p) { return p->v; }
-extern "C" void func_0054A230() {
+extern "C" void func_0054A230(void *) {
     int *count = &D_0064C3F4;
     *count = 0;
     { int *q = (int *)D_0064C3F8; *q = func_005782E8(0,255); }

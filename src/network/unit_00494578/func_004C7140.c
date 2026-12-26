@@ -1,104 +1,95 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef struct Node {
-    unsigned char addr[16];
-    unsigned char priority;
-    unsigned char tag;
-    short rank;
-    short score;
-    unsigned char x, y;
-    void *data;
-    struct Node *next;
-} Node;
-void *func_004C4070(void *, const void *, unsigned);
-void *func_004C8C20(int, int);
-void func_004C8C38(int, void *);
+#include "conversion_candidate.h"
 
-int func_004C7140(int owner, Node **head, void *src, void *extra, unsigned char *xy,
-                  unsigned char tag, short rank, short score, unsigned char *priority, int cmp)
+void *func_004C4070(void *, const void *, unsigned);
+
+int func_004C7140(struct ConversionContext *context, struct Candidate **head, struct Entry *entry,
+                  struct Entry *second, unsigned char *partLengths, unsigned char length, short rank,
+                  short score, struct Prefix *prefix, int prefixLength)
 {
     int clear = 0;
-    Node *n;
+    struct Candidate *n;
 
     for (n = *head; n != 0; n = n->next) {
-        if (n->tag != tag) continue;
-        if (n->data == 0) {
-            if (extra != 0) {
-                src = 0;
+        if (n->length != length) continue;
+        if (n->second == 0) {
+            if (second != 0) {
+                entry = 0;
                 break;
             }
         } else {
-            clear = extra == 0;
+            clear = second == 0;
         }
         if (!clear) {
             if (n->rank < rank) n->rank = rank;
-            if (n->score < score || (n->score == score && cmp < n->priority)) {
-                func_004C4070(n, src, 16);
-                if (priority == 0) n->priority = 0;
-                else n->priority = *priority;
+            if (n->score < score || (n->score == score && prefixLength < n->prefixLength)) {
+                func_004C4070(n, entry, 16);
+                if (prefix == 0) n->prefixLength = 0;
+                else n->prefixLength = prefix->length;
                 n->score = score;
-                if (extra != 0) {
-                    if (n->data == 0) {
-                        n->data = func_004C8C20(owner, 16);
-                        if (n->data == 0) return 0x80000306;
+                if (second != 0) {
+                    if (n->second == 0) {
+                        n->second = (struct Entry *)func_004C8C20(context, 16);
+                        if (n->second == 0) return CONVERSION_NO_MEMORY;
                     }
-                    func_004C4070(n->data, extra, 16);
-                } else if (n->data != 0) {
-                    func_004C8C38(owner, n->data);
-                    n->data = 0;
+                    func_004C4070(n->second, second, 16);
+                } else if (n->second != 0) {
+                    func_004C8C38(context, n->second);
+                    n->second = 0;
                 }
-                func_004C4070(n, src, 16);
-                if (priority == 0) n->priority = 0;
-                else n->priority = *priority;
+                func_004C4070(n, entry, 16);
+                if (prefix == 0) n->prefixLength = 0;
+                else n->prefixLength = prefix->length;
                 n->score = score;
-                if (xy != 0) {
-                    n->x = *xy++;
-                    n->y = *xy;
+                if (partLengths != 0) {
+                    n->firstLength = *partLengths++;
+                    n->secondLength = *partLengths;
                 } else {
-                    n->x = 0;
-                    n->y = 0;
+                    n->firstLength = 0;
+                    n->secondLength = 0;
                 }
             }
         } else {
-            if (n->data != 0) {
-                func_004C8C38(owner, n->data);
-                n->data = 0;
-                n->x = 0;
-                n->y = 0;
+            if (n->second != 0) {
+                func_004C8C38(context, n->second);
+                n->second = 0;
+                n->firstLength = 0;
+                n->secondLength = 0;
             }
-            func_004C4070(n, src, 16);
-            if (priority == 0) n->priority = 0;
-            else n->priority = *priority;
+            func_004C4070(n, entry, 16);
+            if (prefix == 0) n->prefixLength = 0;
+            else n->prefixLength = prefix->length;
             n->score = score;
         }
-        src = 0;
+        entry = 0;
         break;
     }
-    if (src != 0) {
-        n = (Node *)func_004C8C20(owner, 32);
-        if (n == 0) return 0x80000306;
-        func_004C4070(n, src, 16);
-        if (extra != 0) {
-            void *p = func_004C8C20(owner, 16);
-            n->data = p;
+    if (entry != 0) {
+        n = (struct Candidate *)func_004C8C20(context, 32);
+        if (n == 0) return CONVERSION_NO_MEMORY;
+        func_004C4070(n, entry, 16);
+        if (second != 0) {
+            struct Entry *p = (struct Entry *)func_004C8C20(context, 16);
+            n->second = p;
             if (p == 0) {
-                func_004C8C38(owner, n);
-                return 0x80000306;
+                func_004C8C38(context, n);
+                return CONVERSION_NO_MEMORY;
             }
-            func_004C4070(p, extra, 16);
+            func_004C4070(p, second, 16);
         } else {
-            n->data = 0;
+            n->second = 0;
         }
-        if (priority == 0) n->priority = 0;
-        else n->priority = *priority;
+        if (prefix == 0) n->prefixLength = 0;
+        else n->prefixLength = prefix->length;
         n->score = score;
         n->rank = rank;
-        n->tag = tag;
-        if (xy != 0) {
-            n->x = xy[0];
-            n->y = xy[1];
+        n->length = length;
+        if (partLengths != 0) {
+            n->firstLength = partLengths[0];
+            n->secondLength = partLengths[1];
         } else {
-            n->x = 0;
-            n->y = 0;
+            n->firstLength = 0;
+            n->secondLength = 0;
         }
         if (*head != 0) n->next = *head;
         else n->next = 0;

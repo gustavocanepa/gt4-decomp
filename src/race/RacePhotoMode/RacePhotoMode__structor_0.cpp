@@ -13,7 +13,7 @@ inline char *offset(void *p, int n) { return (char *)(n + (unsigned)p); }
 extern "C" void *RacePS2Base__structor_0(void *);
 extern "C" void DynamicsConductorSinglePlayer__structor_1(void *);
 extern "C" void PhotoModeInput__structor_0(void *);
-extern "C" int func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" int func_00377C98(void *);
 extern "C" int func_0033D958(int);
 extern "C" int func_0055F420(int);
@@ -31,7 +31,7 @@ extern "C" void RacePhotoMode__structor_0(Cam *o)
     o->i1E634 = 0;
     o->i1E650 = 0;
     o->i1E654 = 0;
-    int v = func_00575E60(0x40, 0x80);
+    int v = (int)func_00575E60(0x40, 0x80);
     o->i1E65C = 0;
     o->f1E660 = 0.5f;
     o->i1E658 = v;

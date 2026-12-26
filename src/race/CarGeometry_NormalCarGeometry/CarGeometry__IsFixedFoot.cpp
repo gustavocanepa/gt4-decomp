@@ -24,6 +24,7 @@ static inline s32 vcall(struct Inner *o) {
     return e->fn((char *)o + e->delta);
 }
 
-extern "C" void CarGeometry__IsFixedFoot(struct Obj *arg0) {
-    vcall(arg0->unk1C);
+extern "C" int CarGeometry__IsFixedFoot(void *geometry) {
+    Obj *arg0 = (Obj *)geometry;
+    return vcall(arg0->unk1C);
 }

@@ -1,23 +1,18 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_candidate.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-struct Entry {
-    char pad00[0x11];
-    u8 length;
-    char pad12[0x1C - 0x12];
-};
-
 struct State {
-    Entry entries[42];
+    CandidateRecord entries[42];
     u8 count;
     u8 total;
     char pad49a[6];
     int slots[42];
     u16 index;
     char pad54a[2];
-    Entry *cache;
+    CandidateRecord *cache;
     u16 used;
     u16 data[58];
 };
@@ -31,9 +26,8 @@ struct Context {
 
 extern "C" Context *D_006452D4;
 extern "C" void func_004BC740(char *, char *);
-extern "C" int func_004C5DC8(Context *, u16 *, int, Entry **, Entry *);
-extern "C" int func_004C8718(Context *, u16 *, int, u16 *, Entry *);
-extern "C" void func_004C8C38(Context *, int);
+extern "C" int func_004C5DC8(void *, u16 *, unsigned *, CandidateRecord **, CandidateRecord *);
+extern "C" int func_004C8718(Context *, u16 *, int, u16 *, CandidateRecord *);
 extern "C" u16 *func_004C8E38(u16 *, u16 *, int);
 extern "C" void func_004C90F0(char *, u16 *);
 extern "C" int func_004C9410(char *);
@@ -43,7 +37,7 @@ extern "C" int func_004BAA70(int index, int item, char *buffer, int size) {
         u16 wide[0x40];
         char text[0x80];
     } stack;
-    Entry *entry;
+    CandidateRecord *entry;
 
     if ((u32)size > 0x7fff) return 0x8000154D;
     if (index < 0) return 0x8000194D;
@@ -55,7 +49,7 @@ extern "C" int func_004BAA70(int index, int item, char *buffer, int size) {
     int selected = state->index;
     if (selected == 0x7fff || (selected & 0x7fff) != expected || (selected & 0x8000)) {
         if (D_006452D4->state->index != 0x7fff) {
-            int p = (int)D_006452D4->state->cache;
+            void *p = D_006452D4->state->cache;
             if (p) {
                 func_004C8C38(D_006452D4, p);
                 D_006452D4->state->cache = 0;
@@ -64,10 +58,10 @@ extern "C" int func_004BAA70(int index, int item, char *buffer, int size) {
             }
         }
         int offset = expected * 4 + 0x4a0;
-        int p = *(int *)((char *)D_006452D4->state + offset);
+        void *p = *(void **)((char *)D_006452D4->state + offset);
         if (p) {
             func_004C8C38(D_006452D4, p);
-            *(int *)((char *)D_006452D4->state + offset) = 0;
+            *(void **)((char *)D_006452D4->state + offset) = 0;
         }
         int i = 0;
         /* one counter: characters left before the entry, then the cached item count */
@@ -92,7 +86,7 @@ extern "C" int func_004BAA70(int index, int item, char *buffer, int size) {
     if (item < 0) return D_006452D4->state->used;
     if (item >= D_006452D4->state->used) return 0;
     if (func_004C8718(D_006452D4, stack.wide, 0x74, D_006452D4->state->data, D_006452D4->state->cache + item) < 0) {
-        int p = (int)D_006452D4->state->cache;
+        void *p = D_006452D4->state->cache;
         if (p) {
             func_004C8C38(D_006452D4, p);
             D_006452D4->state->cache = 0;
@@ -100,10 +94,10 @@ extern "C" int func_004BAA70(int index, int item, char *buffer, int size) {
         D_006452D4->state->index = 0x7fff;
         int offset = expected * 4 + 0x4a0;
         D_006452D4->state->used = 0;
-        p = *(int *)((char *)D_006452D4->state + offset);
+        p = *(void **)((char *)D_006452D4->state + offset);
         if (p) {
             func_004C8C38(D_006452D4, p);
-            *(int *)((char *)D_006452D4->state + offset) = 0;
+            *(void **)((char *)D_006452D4->state + offset) = 0;
         }
         return 0x8000474D;
     }

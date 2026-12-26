@@ -7,7 +7,7 @@ extern "C" void free(void*) throw();
 
 typedef unsigned char u8;
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 
 
 template <class T>

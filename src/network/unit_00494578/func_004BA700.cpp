@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -11,7 +12,6 @@ extern "C" Context *D_006452D4;
 extern "C" int func_004BAA70(int, int, char *, int);
 extern "C" void func_004BC740(char *, char *);
 extern "C" int func_004C8718(Context *, u16 *, int, u16 *, char *);
-extern "C" void func_004C8C38(Context *, int);
 extern "C" void func_004C90F0(char *, u16 *);
 extern "C" int func_004C9410(char *);
 extern "C" int func_004BA700(int index, char *buffer, int size, u8 separator) {
@@ -30,7 +30,7 @@ extern "C" int func_004BA700(int index, char *buffer, int size, u8 separator) {
     if (status <= 0) {
         index = (u16)(D_006452D4->state->count-index-1);
         if (D_006452D4->state->index != 0x7fff) {
-            int p = (int)D_006452D4->state->cache;
+            void *p = D_006452D4->state->cache;
             if (p) {
                 func_004C8C38(D_006452D4, p);
                 D_006452D4->state->cache = 0;
@@ -39,10 +39,10 @@ extern "C" int func_004BA700(int index, char *buffer, int size, u8 separator) {
         }
         int offset = index * 4 + 0x4a0;
         D_006452D4->state->used = 0;
-        int p = *(int *)((char *)D_006452D4->state+offset);
+        void *p = *(void **)((char *)D_006452D4->state+offset);
         if (p) {
             func_004C8C38(D_006452D4, p);
-            *(int *)((char *)D_006452D4->state+offset) = 0;
+            *(void **)((char *)D_006452D4->state+offset) = 0;
         }
         return status;
     }
@@ -60,17 +60,17 @@ extern "C" int func_004BA700(int index, char *buffer, int size, u8 separator) {
             cacheOffset += 0x1c;
             if (func_004C8718(ctx, wide, 0x74, st->data, cache) < 0) {
                 *original = 0;
-                int p = (int)D_006452D4->state->cache;
+                void *p = D_006452D4->state->cache;
                 if (p) {
                     func_004C8C38(D_006452D4, p);
                     D_006452D4->state->cache = 0;
                 }
                 D_006452D4->state->index = 0x7fff;
                 D_006452D4->state->used = 0;
-                p = *(int *)((char *)D_006452D4->state+offset);
+                p = *(void **)((char *)D_006452D4->state+offset);
                 if (p) {
                     func_004C8C38(D_006452D4, p);
-                    *(int *)((char *)D_006452D4->state+offset) = 0;
+                    *(void **)((char *)D_006452D4->state+offset) = 0;
                 }
                 return 0x80004747;
             }
@@ -97,10 +97,10 @@ extern "C" int func_004BA700(int index, char *buffer, int size, u8 separator) {
         char *base = (char *)D_006452D4->state;
         index = st->index & 0x7fff;
         int offset = index*4+0x4a0;
-        int p = *(int *)(base+offset);
+        void *p = *(void **)(base+offset);
         if (p) {
             func_004C8C38(D_006452D4, p);
-            *(int *)((char *)D_006452D4->state+offset) = 0;
+            *(void **)((char *)D_006452D4->state+offset) = 0;
         }
         D_006452D4->state->index = index | 0x8000;
         return 0x80001047;

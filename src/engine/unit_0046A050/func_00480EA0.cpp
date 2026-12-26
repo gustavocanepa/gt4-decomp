@@ -20,7 +20,7 @@ struct Val {
     ~Val() { func_004768C0(this); }
 };
 
-extern "C" void *func_00575E60(int align, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 template <class T>

@@ -1,6 +1,9 @@
-extern void func_00557838(void);
+#include "libstream/motion_platform.h"
 
-void func_00557818(void)
+extern "C" void func_00557838(MotionPlatform *self);
+
+/* Data callback of the platform's port. */
+extern "C" void func_00557818(void *argument)
 {
-    func_00557838();
+    func_00557838((MotionPlatform *)argument);
 }

@@ -19,7 +19,7 @@ extern "C" int func_001D1228(void *,int);
 extern "C" int func_001D1038(void *,void *,int,int);
 extern "C" int func_001D1340(void *,int,void *);
 extern "C" void free(void *) throw();
-extern "C" void *func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00579420(void *,int);
 extern "C" float func_00579548(void *);
 

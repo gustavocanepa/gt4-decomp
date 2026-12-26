@@ -7,7 +7,7 @@ struct Entry { int x; int id; };
 extern "C" {
 void func_00428790(void*,void*,const unsigned short*) throw();
 int GT4_Motion__MotionSetPlayer__getSkinningBufferSize(Self*);
-void *func_00575E60(int,int);
+void *func_00575E60(int align, unsigned size);
 void free(void*) throw();
 void func_0042A868(Context*,Model*,void*,unsigned short*);
 void func_0042A8A0(Context*,int);

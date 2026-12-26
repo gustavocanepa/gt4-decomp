@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_candidate.h"
 /* Collects, over every font, the records of `key` that pass `filter` (func_004C9580 == 1) and
    whose name type equals the key's length class (func_004C8ED0), hands each font's range to
    func_004C25E0 (which appends runs to `list`), then copies all runs into one array of 16-byte
@@ -17,23 +18,18 @@
      declaration order (items, count, last, total). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Run { char kind; char pad1[3]; void *entries; u16 count; short pad2; Run *next; };
 struct Font { int pad; u8 *data; u8 *items; char gap[8]; u8 *base; char rest[0x14]; };
-struct Obj { char pad[0x24]; Font *fonts; };
-struct Out { char b[16]; };
 extern "C" int func_004C3480(Font *, u16 *, u8 **, u8 **, u8 **);
 extern "C" void func_004C3160(u8 *, u8 *, u16 *);
 extern "C" int func_004C8D08(const u16 *, const u16 *);
 extern "C" int func_004C8ED0(u16 *);
 extern "C" int func_004C9580(unsigned int *, int);
-extern "C" int func_004C25E0(Obj *, Run **, int, int, u8 *, u8 *, u8 *, unsigned int *, u8, int);
-extern "C" Out *func_004C8C20(Obj *, int);
-extern "C" void func_004C8BB0(Obj *, Run *);
+extern "C" int func_004C25E0(ConversionContext *, Run **, int, int, WordRecord *, WordRecord *, WordRecord *, unsigned int *, u8, int);
 extern "C" void *func_004C4070(void *, const void *, unsigned);
 
 enum { FONT_COUNT = 1, RECORD_SIZE = 6 };
 
-extern "C" int func_004C2048(Obj *self, u16 *key, unsigned int *filter, Out **ret) {
+extern "C" int func_004C2048(ConversionContext *self, u16 *key, unsigned int *filter, Entry **ret) {
     u16 name[16];
     u8 *p;
     u8 *end;
@@ -52,9 +48,9 @@ extern "C" int func_004C2048(Obj *self, u16 *key, unsigned int *filter, Out **re
     count = 0;
     total = 0;
     for (i = 0; i < FONT_COUNT; i++) {
-        u8 **data = &self->fonts->data;
+        u8 **data = &((Font *)self->dictionary)->data;
         if (data[i * (sizeof(Font) / sizeof(u8 *))] == 0) continue;
-        Font *font = &self->fonts[i];
+        Font *font = &((Font *)self->dictionary)[i];
         result = func_004C3480(font, key, &p, &end, &suffix);
         if (result < 0) {
                 func_004C8BB0(self, list);
@@ -89,7 +85,7 @@ extern "C" int func_004C2048(Obj *self, u16 *key, unsigned int *filter, Out **re
             p += RECORD_SIZE;
         }
         if (count > 0) {
-            result = func_004C25E0(self, &list, count, len, start, last, items, filter, i, 0);
+            result = func_004C25E0(self, &list, count, len, (WordRecord *)start, (WordRecord *)last, (WordRecord *)items, filter, i, 0);
             if (result < 0) {
                 func_004C8BB0(self, list);
                 return result;
@@ -98,15 +94,15 @@ extern "C" int func_004C2048(Obj *self, u16 *key, unsigned int *filter, Out **re
         }
     }
     if (total > 0) {
-        Out *out = func_004C8C20(self, total * 16);
+        Entry *out = (Entry *)func_004C8C20(self, total * 16);
         if (out == 0) {
             func_004C8BB0(self, list);
             return 0x80000325;
         }
         *ret = out;
         for (Run *run = list; run != 0; run = run->next) {
-            if (run->entries != 0 && run->count != 0) {
-                func_004C4070(out, run->entries, run->count * 16);
+            if (run->data != 0 && run->count != 0) {
+                func_004C4070(out, run->data, run->count * 16);
                 out += run->count;
             }
         }

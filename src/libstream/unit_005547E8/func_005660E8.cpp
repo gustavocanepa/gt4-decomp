@@ -6,8 +6,8 @@ struct func_005660E8_Obj {
     int count[2];
     int handle[2];
     char pad10[0x1C - 0x10];
-    void (*onSend)(int user);
-    int sendUser;
+    void (*onSend)(void *user);
+    void *sendUser;
     void (*onWrite)(int user);
     int writeUser;
     char pad2C[0x6C - 0x2C];

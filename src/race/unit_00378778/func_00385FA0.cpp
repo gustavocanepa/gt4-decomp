@@ -1,3 +1,5 @@
-int func_00385FA0(int *arg0) {
-    return *arg0 + 0x24;
+#include "race/driver_animation.h"
+
+extern "C" unsigned int *func_00385FA0(void *handle) {
+    return &(*(Driver **)handle)->randomSeed;
 }

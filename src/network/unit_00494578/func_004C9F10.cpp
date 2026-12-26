@@ -6,7 +6,7 @@ struct Obj { char *vtbl; };
 struct VE1 { short delta,index; u32 (*fn)(void *); };
 struct VE5 { short delta,index; int (*fn)(void *,int,void *,u32,int); };
 struct Word { u32 v; } __attribute__((packed));
-extern "C" u8 *func_00578CF0(int,u32);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" void func_00575DA0(void *) throw();
 static inline int half(u8 *p) { return (p[1]<<8)|p[0]; }
 static inline u32 word(u8 *p) { return ((Word *)p)->v; }
@@ -26,7 +26,7 @@ extern "C" void func_004C9F10(Holder *self, Obj *io, int sector) {
  self->p=0; self->type=0;
  VE1 *e1=(VE1 *)(io->vtbl+0x10);
  u32 size=e1->fn((char *)io+e1->delta);
- u8 *buf=func_00578CF0(0x40,size);
+ u8 *buf=(u8 *)func_00578CF0(0x40,size);
  self->p=buf;
  VE5 *e=(VE5 *)(io->vtbl+0x18);
  if(e->fn((char *)io+e->delta,sector,buf,size,1)!=0) return;
@@ -49,7 +49,7 @@ extern "C" void func_004C9F10(Holder *self, Obj *io, int sector) {
  else if(count<=0xfff6) self->type=16;
  else self->type=32;
  if(self->type==32) {
-  u8 *info=func_00578CF0(0x40,0x200);
+  u8 *info=(u8 *)func_00578CF0(0x40,0x200);
   VE5 *e2=(VE5 *)(io->vtbl+0x18);
   sector+=half(self->p+0x30);
   if(e2->fn((char *)io+e2->delta,sector,info,size,1)==0 && word(info)==0x41615252 && word(info+0x1e4)==0x61417272 && word(info+0x1fc)==0xaa550000) {

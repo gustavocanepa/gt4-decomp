@@ -42,7 +42,7 @@ extern "C" f32 *func_00385B48(s32) ;
 extern "C" s32 *func_00385B58(s32);
 extern "C" f32 *func_00385B68(s32);
 extern "C" s32 *func_00385B98(s32);
-extern "C" s32 *func_00385FB0(s32);
+extern "C" int *func_00385FB0(void *);
 extern "C" f32 *func_00386248(s32);
 extern "C" s32 func_0040CCD8(s32) throw();
 extern "C" f32 func_00413F68(s32) throw() __attribute__((const));
@@ -52,7 +52,7 @@ extern "C" void func_00413FC8(Obj *o) {
     *func_00385B98(o->p0) = 0;
     *func_00385B58(o->p0) = 0;
     f32 target = func_00413F68(func_0040CCD8(o->p18));
-    if (*func_00385FB0(o->pC) == 1) {
+    if (*func_00385FB0((void *)o->pC) == 1) {
         *func_00385B68(o->p0) = target;
     }
     f32 *vel = func_00386248(o->p8);
