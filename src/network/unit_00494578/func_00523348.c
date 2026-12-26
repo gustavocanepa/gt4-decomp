@@ -12,7 +12,7 @@ extern s32 D_0064B450;
 
 s32 func_0056F4D8(void *, void *, void *, s32);
 s32 func_0056F568(void *, void *, s32, s32, void *, s32);
-void func_0053A860(void *);
+int func_0053A860(void *);
 s32 func_0053A890(void *, u32 *);
 void func_0053A998(s32);
 

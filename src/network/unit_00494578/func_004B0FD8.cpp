@@ -19,7 +19,7 @@ struct Data {
     u32 len;
 };
 
-extern "C" void func_00550D88(s32, s32, s32);
+extern "C" void func_00550D88(s32, void *, unsigned);
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void *func_005A47D4(void *, const void *, u32);
 
@@ -52,14 +52,14 @@ extern "C" s32 func_004B0FD8(void *unused, Writer *w, Data *d) {
         }
         if ((u32)src == (((u32)src + 0x3F) & ~0x3F) && len == ((len + 0x3F) & ~0x3F)) {
             total += len;
-            func_00550D88(st->chan, (s32)src, len);
+            func_00550D88(st->chan, src, len);
             break;
         } else {
             u32 a = alignUp((u32)src, pad);
             if ((u32)src == a) {
                 u32 n = len & ~0x3F;
                 if (n != 0) {
-                    func_00550D88(st->chan, (s32)src, n);
+                    func_00550D88(st->chan, src, n);
                     src += n;
                     len -= n;
                     total += n;
@@ -68,7 +68,7 @@ extern "C" s32 func_004B0FD8(void *unused, Writer *w, Data *d) {
                 u32 e = ((u32)src + len) & ~0x3F;
                 if (a < e) {
                     u32 n = e - a;
-                    func_00550D88(st->chan, a, n);
+                    func_00550D88(st->chan, (void *)a, n);
                     func_005A47D4(src, (void *)a, n);
                     src += n;
                     total += n;
@@ -76,7 +76,7 @@ extern "C" s32 func_004B0FD8(void *unused, Writer *w, Data *d) {
                 }
             }
             fill = 0x40;
-            func_00550D88(st->chan, (s32)buf, 0x40);
+            func_00550D88(st->chan, buf, 0x40);
         }
     }
     if (w->lim->max < total)

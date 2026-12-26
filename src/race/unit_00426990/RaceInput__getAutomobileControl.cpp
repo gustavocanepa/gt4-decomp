@@ -4,7 +4,7 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned int u32;
 
-struct Pkt { char b[0x20]; };
+struct AutomobileControlPacket { char b[0x20]; };
 
 struct VEntry {
     s16 delta;
@@ -16,30 +16,30 @@ struct Target {
     char *vtbl;
 };
 
-struct In {
+struct RaceInputRequest {
     char pad0[3];
     s8 n3;
     char pad4[0xC];
     char data10[0x10];
 };
 
-struct Self {
+struct RaceInputObject {
     char padD0[0xD0];
     Target *tD0;
     char padD4[0x150 - 0xD4];
-    Pkt s150;
+    AutomobileControlPacket s150;
     char pad170[0x1C8 - 0x170];
     s32 w1C8;
     s32 w1CC;
 };
 
-extern "C" void AutomobileControl__clearPacket(Pkt *);
+extern "C" void AutomobileControl__clearPacket(AutomobileControlPacket *);
 extern "C" void *func_005A4724(void *, const void *, u32);
 
-typedef void (*Fn)(void *, Pkt *);
+typedef void (*Fn)(void *, AutomobileControlPacket *);
 
-extern "C" void RaceInput__getAutomobileControl(Self *self, Pkt *out, In *in) {
-    Pkt *p;
+extern "C" void RaceInput__getAutomobileControl(RaceInputObject *self, AutomobileControlPacket *out, RaceInputRequest *in) {
+    AutomobileControlPacket *p;
     AutomobileControl__clearPacket(out);
     if (self->w1CC != 0) {
         if (self->w1C8 != 0) {

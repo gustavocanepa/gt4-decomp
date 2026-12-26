@@ -1,18 +1,18 @@
-struct S { char pad[4]; unsigned int unk4; int unk8; };
+#include "ack_queue.h"
 
-void func_005F3290(S *arg0, int arg1) {
+extern "C" void func_005F3290(AckQueue *arg0, int arg1) {
     unsigned int v0;
     int a2;
     int lt16;
     unsigned int sub;
 
-    v0 = arg0->unk4;
-    a2 = arg0->unk8;
+    v0 = arg0->read;
+    a2 = arg0->count;
     v0 = v0 + arg1;
     lt16 = (v0 < 0x10U);
     sub = v0 - 0x10U;
     v0 = lt16 ? v0 : sub;
     a2 = a2 - arg1;
-    arg0->unk8 = a2;
-    arg0->unk4 = v0;
+    arg0->count = a2;
+    arg0->read = v0;
 }

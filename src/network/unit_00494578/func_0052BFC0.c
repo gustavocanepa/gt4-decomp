@@ -57,7 +57,7 @@ extern struct Slot *func_0052AA18(struct Ctx *ctx);
 extern int func_00528940(int v);
 extern int func_00528770(unsigned char *p);
 extern int func_005A4724(void *d, const void *s, unsigned int n);
-extern int func_0053A860(void *p);
+extern int func_0053A860(void *);
 extern int func_0052D448(void *p, int v);
 extern int func_0052CC10(struct Ctx *ctx, struct Slot *s);
 extern int func_0052D390(int x, struct Info **out);

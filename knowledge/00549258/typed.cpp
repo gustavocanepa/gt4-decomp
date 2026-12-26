@@ -1,15 +1,17 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct LittleEndian32 { unsigned char bytes[4]; };
-struct DirectoryRecord {
-    unsigned char length, extendedAttributeLength;
-    LittleEndian32 extent;
-    unsigned char extentBE[4];
-    LittleEndian32 dataLength;
-    unsigned char dataLengthBE[4];
-    unsigned char tail[16];
-};
+#include "disc_record.h"
 
-typedef char CheckRecordSize[sizeof(DirectoryRecord)==34 ? 1 : -1];
+// Exercise the actual shipped macro, not a copy of its constraints.
+extern "C" unsigned shipped(DirectoryRecord *rec, unsigned char byte) {
+    unsigned a, b;
+    unsigned char *dst = rec->dataLength.bytes;
+    READ_LE32(a, *rec, dataLength);
+    dst[2] = byte;
+    READ_LE32(b, *rec, dataLength);
+    return a ^ b;
+}
+#undef READ_LE32
+
 #define READ_LE32(record, field, cursor, word) { \
     (cursor) = &(record).field; \
     asm QUAL("lwl %0, %1" : "=r"(word) : "m"((cursor)->bytes[3]) EXTRA); \

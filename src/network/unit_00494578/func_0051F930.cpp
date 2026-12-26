@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-nogcse */
 extern "C" int func_00520108(int,int,int,int*);
-extern "C" void func_0053A860(void*);
+extern "C" int func_0053A860(void *);
 extern "C" void func_0053A890(void*,unsigned*);
 extern "C" int func_0051F930(int self,int p,int n,unsigned timeout) {
  struct Frame { char timer[16]; int done; unsigned elapsed; } f;

@@ -2,7 +2,7 @@
 #include "types.h"
 struct Inner { char pad0[8]; s32 unk8; char padC[0x206C - 0xC]; s32 unk206C; };
 struct Obj { char pad0[0x18]; s32 externalPort; char pad1C[0x20]; s32 state; char pad40[4]; Inner *unk44; };
-extern "C" s32 func_0053A878(void *) throw();
+extern "C" int func_0053A878(void *) throw();
 extern "C" s32 func_0053C2F0(Obj *, const char *, void *) throw();
 extern "C" s32 func_0053EF68(Obj *);
 extern "C" void func_0057DA20(void *, const char *, ...);

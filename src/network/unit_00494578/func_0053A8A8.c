@@ -1,20 +1,20 @@
+/* Gives the whole seconds since a time stamp. Returns 0, or 2 for a null argument. */
 #include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
+#include "list_request.h"
 
-s32 func_0053ACD0(s32, s32);
-s32 func_0053AB70(void *, s32);                     /* extern */
+s32 func_0053ACD0(TimeStamp *since, TimeStamp *difference);
+s32 func_0053AB70(TimeStamp *time, u32 *seconds);
 
-s32 func_0053A8A8(s32 arg0, s32 arg1) {
-    s8 sp[0x10];
-    s32 var_v0;
+s32 func_0053A8A8(TimeStamp *since, u32 *seconds) {
+    TimeStamp difference;
+    s32 result;
 
-    var_v0 = 2;
-    if ((arg0 != 0) && (arg1 != 0)) {
-        var_v0 = func_0053ACD0(arg0, (s32) sp);
-        if (var_v0 == 0) {
-            var_v0 = func_0053AB70(sp, arg1);
+    result = 2;
+    if ((since != 0) && (seconds != 0)) {
+        result = func_0053ACD0(since, &difference);
+        if (result == 0) {
+            result = func_0053AB70(&difference, seconds);
         }
     }
-    return var_v0;
+    return result;
 }

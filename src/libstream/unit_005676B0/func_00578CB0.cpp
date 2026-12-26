@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern s32 malloc(s32);
-extern void func_00577F80(void);
-
-void func_00578CB0(s32 arg0)
-{
-    while (malloc(arg0) == 0) {
+extern "C" void *malloc(s32);
+extern "C" void func_00577F80(void);
+extern "C" void *func_00578CB0(s32 size) {
+    void *p;
+    while ((p = malloc(size)) == 0) {
         func_00577F80();
     }
+    return p;
 }

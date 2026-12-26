@@ -3,13 +3,13 @@ struct Obj { int handle; char pad[0x80]; Entry *entries; char pad88[0x14]; unsig
 extern "C" unsigned int func_00525FE0();
 extern "C" int func_00525868(Obj *,Entry *,unsigned int);
 extern "C" int func_00529650(int,int);
-extern "C" void func_0053A860(void *,int);
+extern "C" int func_0053A860(void *);
 extern "C" int func_00525C58(Obj *p,int id) {
  unsigned int idx=func_00525FE0();
  int off=idx*0x44;
  if(idx<p->count) {
   Entry *e=(Entry *)((char *)p->entries+off);
-  func_0053A860(p->tail,id);
+  func_0053A860(p->tail);
   int b=e->b;
   p->state=0;
   if(id==b) e->d=1;

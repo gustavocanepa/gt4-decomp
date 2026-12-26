@@ -24,7 +24,7 @@ struct Blk {
 
 extern "C" char D_00863BC8[];
 extern "C" char D_00863C00[];
-extern "C" s32 func_0053A860(void *self);
+extern "C" int func_0053A860(void *);
 
 extern "C" void func_00522138(void)
 {

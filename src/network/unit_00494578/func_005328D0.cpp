@@ -30,7 +30,7 @@ extern "C" int func_00537998();
 extern "C" int func_00537F28();
 extern "C" void func_00539670(int);
 extern "C" int func_00539FD8(int,int,int,int);
-extern "C" void func_0053A860(int *);
+extern "C" int func_0053A860(void *);
 extern "C" int func_0057D9C0(const char *,...);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
 extern "C" void *func_005A48D8(void *,int,unsigned);

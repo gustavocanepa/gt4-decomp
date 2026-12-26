@@ -19,7 +19,7 @@ extern "C" V *D_0064B4B0;
 extern "C" int func_0051DDE8(Sub *);
 extern "C" int func_0051DE30(O *);
 extern "C" int func_00520230(int);
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 
 extern "C" int func_0051D448(O *self) {
     int count = 0;

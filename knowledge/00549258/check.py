@@ -1,4 +1,4 @@
-"""Check the low 32 bits of the three leaf functions compiled from typed.cpp."""
+"""Check the low 32 bits of the four leaf functions compiled from typed.cpp."""
 
 import struct
 import sys
@@ -59,7 +59,8 @@ def run(words, alignment, replacement):
 
 def main():
     blob, relocs, funcs = match.read_object(ROOT / "build/research/00549258/out.o")
-    expected = {"narrow": [255, 255, 0, 0], "complete": [0] * 4, "observable": [0] * 4}
+    expected = {"narrow": [255, 255, 0, 0], "complete": [0] * 4, "observable": [0] * 4,
+                "shipped": [0] * 4}
     assert not relocs and {name for name, _, _ in funcs} == set(expected)
     for name, offset, size in funcs:
         words = struct.unpack_from(f"<{size // 4}I", blob, offset)

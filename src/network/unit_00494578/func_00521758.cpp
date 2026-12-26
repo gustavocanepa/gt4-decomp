@@ -20,7 +20,7 @@ extern "C" int func_00520D88(Session *, long, int, Param *);
 extern "C" void func_005218E0(Session *, Request *);
 extern "C" int func_00520F90(int, long, int, void *, int, int *);
 extern "C" void func_00520E60(int);
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 extern "C" void *func_005A48D8(void *, int, unsigned);
 extern "C" int func_00521758(Request *req) {
     Param param;

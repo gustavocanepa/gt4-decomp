@@ -6,7 +6,8 @@ struct Obj_003378E0 {
     s32 unkF384;
 };
 
-extern "C" s32 func_003378E0(struct Obj_003378E0 *arg0, s32 arg1) {
+extern "C" s32 func_003378E0(void *object, s32 arg1) {
+    Obj_003378E0 *arg0 = (Obj_003378E0 *)object;
     s32 var_v1;
 
     var_v1 = 0;

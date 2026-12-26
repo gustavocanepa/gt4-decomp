@@ -7,7 +7,8 @@ struct Obj {
     s32 unk1E0;
 };
 
-extern "C" void *func_00335E68(struct Obj *self) {
+extern "C" void *func_00335E68(void *object) throw() {
+    Obj *self = (Obj *)object;
     if (self->unk1E0 != 0) {
         self->unk1E0 = 0;
         return (char *)self + 0x1E4;

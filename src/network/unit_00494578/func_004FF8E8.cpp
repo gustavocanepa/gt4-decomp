@@ -3,7 +3,7 @@ extern "C" int func_0052E8A0(int, int, int);
 extern "C" int func_0052EF10(void *, void *);
 extern "C" int func_0052FA88(void);
 extern "C" int func_00534170(void *);
-extern "C" void func_0053A860(void *);
+extern "C" int func_0053A860(void *);
 extern "C" void func_0053A890(void *, unsigned int *);
 extern "C" void func_00578B10(int);
 extern "C" void *func_005A48D8(void *, int, unsigned int);

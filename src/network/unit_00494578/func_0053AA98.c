@@ -1,25 +1,25 @@
-typedef struct T { unsigned s; unsigned us; } T;
-int func_0053AA98(T *a, T *b, T *out) {
+#include "list_request.h"
+int func_0053AA98(TimeStamp *a, TimeStamp *b, TimeStamp *out) {
     int r = 2;
     if (a != 0 && b != 0 && out != 0) {
-        unsigned as = a->s;
-        unsigned bs = b->s;
+        unsigned as = a->seconds;
+        unsigned bs = b->seconds;
         if (as == bs) {
-            if (a->us > b->us) goto zero;
-            out->s = 0;
-            out->us = b->us - a->us;
+            if (a->microseconds > b->microseconds) goto zero;
+            out->seconds = 0;
+            out->microseconds = b->microseconds - a->microseconds;
         } else if (as < bs) {
-            if (b->us < a->us) {
-                out->s = (bs - as) - 1;
-                out->us = 1000000 - (a->us - b->us);
+            if (b->microseconds < a->microseconds) {
+                out->seconds = (bs - as) - 1;
+                out->microseconds = 1000000 - (a->microseconds - b->microseconds);
             } else {
-                out->s = bs - as;
-                out->us = b->us - a->us;
+                out->seconds = bs - as;
+                out->microseconds = b->microseconds - a->microseconds;
             }
         } else {
 zero:
-            out->s = 0;
-            out->us = 0;
+            out->seconds = 0;
+            out->microseconds = 0;
             return 0;
         }
         r = 0;

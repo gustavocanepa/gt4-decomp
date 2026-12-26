@@ -32,7 +32,7 @@ extern s32 func_00538F70(void *, u32);
 extern s32 func_00539068(void *, u32);
 extern s32 func_00530F88(void);
 extern s32 func_0051E158(struct MessageOwner *, u32, s32, const void *, u32, s32);
-extern void func_0053A860(void *);
+extern int func_0053A860(void *);
 
 s32 func_0051E028(struct MessageRequest *arg, struct MessageOwner *owner) {
     u16 *sequence;

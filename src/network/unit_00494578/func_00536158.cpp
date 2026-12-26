@@ -29,7 +29,7 @@ extern func_00536158_Util *D_0064B4B0;
 extern func_00536158_Slot D_00868848[];
 
 extern "C" int func_00535780(int handle);
-extern "C" int func_0053A878(void *timer);
+extern "C" int func_0053A878(void *);
 extern "C" int func_0053A890(void *timer, unsigned int *elapsed);
 
 extern "C" int func_00536158(int notify) {

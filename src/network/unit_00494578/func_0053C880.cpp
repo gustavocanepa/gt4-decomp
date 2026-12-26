@@ -41,7 +41,7 @@ extern "C" char *func_005A6AB0(char *dst, const char *src, unsigned int n);
 extern "C" int func_00594470(const char *a, const char *b, unsigned int n);
 extern "C" void *func_005A48D8(void *dst, int c, unsigned int n);
 extern "C" int func_0053C2F0(func_0053C880_Self *self, const char *action, const char *args);
-extern "C" void func_0053A878(void *request);
+extern "C" int func_0053A878(void *);
 
 extern "C" int func_0053C880(func_0053C880_Self *self) {
     int status = 0;

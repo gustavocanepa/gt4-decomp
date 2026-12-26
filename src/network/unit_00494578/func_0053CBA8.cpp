@@ -9,7 +9,7 @@ extern Table *D_0064B4B0;
 extern char D_006C40D8[],D_006C4188[],D_006C41A0[];
 extern "C" int func_0053BD78(Self *,int *) throw();
 extern "C" int func_0053C2F0(Self *,const char *,const char *) throw();
-extern "C" void func_0053A878(void *) throw();
+extern "C" int func_0053A878(void *) throw();
 extern "C" void func_00540EB0(int);
 extern "C" int func_00540F10(int,const char *,int,int);
 extern "C" int func_00540F98(int,void *);

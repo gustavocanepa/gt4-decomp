@@ -2,8 +2,8 @@
 extern "C" void func_00578500(int);
 extern "C" char *func_005A609C(char *, const char *);
 extern "C" int func_00578168(void *, int, int, void *, int);
-struct S { int handle; char pad[0x3c]; int a, b, c; char pad2[8]; char name[1]; };
-extern "C" int func_00550B88(S *self, int type, int a, int b, int c, const char *name) {
+struct StreamCommand { int handle; char pad[0x3c]; int a, b, c; char pad2[8]; char name[1]; };
+extern "C" int func_00550B88(StreamCommand *self, int type, int a, int b, int c, const char *name) {
     int size = 128;
     char buffer[size];
     int *result = (int *)(((int)buffer + 63) & -64);

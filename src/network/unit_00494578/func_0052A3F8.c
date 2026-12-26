@@ -10,8 +10,8 @@ extern struct Api *D_0064B4B0;
 extern int func_0052AF10(struct Obj *, struct Rec *);
 extern int func_0052B508(struct Obj *);
 extern int func_0052B610(struct Obj *);
-extern void func_0053A860(void *);
-extern void func_0053A878(void *);
+extern int func_0053A860(void *);
+extern int func_0053A878(void *);
 extern void func_0053A890(void *,u32 *);
 extern void *func_005A48D8(void *,int,u32);
 int func_0052A3F8(struct Obj *o) {

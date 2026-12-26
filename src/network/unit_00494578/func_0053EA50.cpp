@@ -8,7 +8,7 @@ extern char D_006C4480[];
 extern "C" int func_0053EF68();
 extern "C" void func_0057DA20(char*,const char*,int,int,char*);
 extern "C" int func_0053C2F0(A*,const char*,const char*) throw();
-extern "C" int func_0053A878(void*) throw();
+extern "C" int func_0053A878(void *) throw();
 extern "C" int func_0053EA50(A* a,int n,int unused,int handle) {
     char buf[16];
     int r=2;

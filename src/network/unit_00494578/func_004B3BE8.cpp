@@ -1,11 +1,6 @@
-struct Pool {
-    unsigned int blockSize;
-    char *start;
-    unsigned int size;
-    int count;
-};
+#include "disc_file_state.h"
 
-extern "C" void func_004B3BE8(Pool *p, unsigned int blockSize, char *start, unsigned int size) {
+extern "C" void func_004B3BE8(DiscBlockPool *p, unsigned int blockSize, char *start, unsigned int size) {
     if (p->blockSize == 0)
         p->blockSize = blockSize;
     size &= ~3;

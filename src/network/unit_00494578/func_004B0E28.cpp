@@ -73,7 +73,7 @@ extern char D_0084D5C0[], D_0084D5E0[];
 extern "C" int func_004AC798(int lock);
 extern "C" void func_004AC7B8(int lock);
 extern "C" void func_004ADD70(Owner *, Param *);
-extern "C" int func_00550D58(int, int, int, int);
+extern "C" int func_00550D58(int, int, int, const char *);
 extern "C" void *func_00575C00(void *, int);
 
 static inline void attach(Owner *self, Param *prm, int r) {
@@ -108,7 +108,7 @@ extern "C" int func_004B0E28(Owner *self, Param *prm) {
             attach(self, prm, r);
         }
     } else {
-        r = func_00550D58(0, -1, 0x8000, ctx);
+        r = func_00550D58(0, -1, 0x8000, (const char *)ctx);
         attach(self, prm, r);
     }
     func_004AC7B8(lock);

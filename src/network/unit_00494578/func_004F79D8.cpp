@@ -10,7 +10,7 @@ extern char D_006C0908[];
 
 extern "C" void func_004F0B08(void *arg0, s32 arg1);
 extern "C" s32 func_004F0C38(void *arg0, const char *arg1);
-extern "C" void func_004F8900(void *arg0, void *arg1);
+extern "C" void func_004F8900(void *arg0, int error);
 
 extern "C" void func_004F79D8(void *arg0, void *arg1, void *arg2) {
     Pair g;
@@ -23,6 +23,6 @@ extern "C" void func_004F79D8(void *arg0, void *arg1, void *arg2) {
         func_004F0B08(g.p, g.n);
         return;
     }
-    func_004F8900(arg2, arg0);
+    func_004F8900(arg2, (int)arg0);
     func_004F0B08(g.p, g.n);
 }
