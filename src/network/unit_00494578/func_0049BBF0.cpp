@@ -8,14 +8,14 @@ struct State {
  char p1f0[8]; unsigned *cursor; char p1fc[0xe2c]; int frame;
 };
 extern unsigned char D_00624C70;
-extern unsigned D_0084AF30;
+extern int D_0084AF30;
 extern int D_0084AF34;
-extern unsigned char D_0084AF40[];
+extern unsigned char D_0084AF40[24];
 extern "C" void func_0049E480(State *);
 extern "C" void func_0049E548(State *, int, float);
 extern "C" void func_0049E5F8(State *, int);
 static inline State *get(State *const &p) { return p; }
-extern "C" void func_0049BBF0() {
+extern "C" void func_0049BBF0() throw() {
  State *s=get((State *)spr_base());
  if(D_00624C70) {
   D_00624C70=0;

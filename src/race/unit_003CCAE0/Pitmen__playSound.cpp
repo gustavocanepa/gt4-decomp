@@ -1,4 +1,4 @@
-extern "C" void RaceSoundPlay(void *a, void *b, void *c, float x, float y);
+extern "C" void RaceSoundPlay(void *a, int b, int c, float x, float y);
 
 extern "C" void Pitmen__playSound(char *arg0)
 {
@@ -13,7 +13,7 @@ extern "C" void Pitmen__playSound(char *arg0)
         if (v == 0) {
             continue;
         }
-        RaceSoundPlay(arg0 + 0x98E8, (void *)0x46, (void *)0x40, 1.0f, 1.0f);
+        RaceSoundPlay(arg0 + 0x98E8, 0x46, 0x40, 1.0f, 1.0f);
         break;
     }
 }
