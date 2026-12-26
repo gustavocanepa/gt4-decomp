@@ -13,8 +13,8 @@ struct Image {
 extern "C" {
 int func_00554350(void);
 void func_00554620(int);
-void *func_00575E60(int align, int size);
-int func_00578B50(int, int);
+void *func_00575E60(int align, unsigned size);
+int func_00578B50(unsigned int, int);
 void func_00101C50(int, void *, int, int);
 int func_00594470(const char *, const char *, int);
 int func_00576F70(const char *, const char *, const char *, int, void *);

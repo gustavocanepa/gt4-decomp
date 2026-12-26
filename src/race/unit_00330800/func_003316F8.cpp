@@ -7,7 +7,7 @@
 
 typedef int s32;
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00575DA0(void *) throw();
 
 template <class T>

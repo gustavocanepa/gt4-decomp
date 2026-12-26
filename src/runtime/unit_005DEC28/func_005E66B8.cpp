@@ -9,7 +9,7 @@ struct Pair {
     void operator=(const Pair &p) { assign_pair(&x,&p.x,4); }
 };
 extern "C" void free(void *) throw();
-extern "C" void *func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_005E6938(Pair *,Pair *,const Pair *);
 extern "C" Pair *func_005E6970(Pair *,Pair *,Pair *,int);
 extern "C" Pair *func_005E69B0(Pair *,unsigned int,const Pair *,int);

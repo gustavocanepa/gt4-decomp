@@ -1,10 +1,11 @@
-struct Obj {
-    char pad0[0x1C];
-    int unk1C;
-    int unk20;
+/* Registers the transmit-completion callback and its opaque argument. */
+struct PortCallback {
+    char pad[0x1C];
+    void (*entry)(void *);
+    void *argument;
 };
-
-extern "C" void func_00565B88(Obj *arg0, int arg1, int arg2) {
-    arg0->unk1C = arg1;
-    arg0->unk20 = arg2;
+extern "C" void func_00565B88(void *port, void (*entry)(void *), void *argument) {
+    PortCallback *self = (PortCallback *)port;
+    self->entry = entry;
+    self->argument = argument;
 }

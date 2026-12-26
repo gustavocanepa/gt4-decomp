@@ -3,7 +3,7 @@
    _Rb_tree<Str2, pair<const Str2, Str2>, _Select1st, less<Str2>, GameAlloc>::_M_erase */
 #include <stl_tree.h>
 
-extern "C" void *func_00575E60(int heap, int size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *p);
 
 

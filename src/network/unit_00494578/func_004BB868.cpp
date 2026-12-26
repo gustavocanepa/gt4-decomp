@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "conversion_allocator.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -15,7 +16,6 @@ int func_004BFDA0(Ctx*,Rec*,u16*,int*,int);
 int func_004C0D78(Ctx*,u8,int);
 void func_004C3F90(void*,unsigned);
 void *func_004C4070(void*,const void*,unsigned);
-void func_004C8C38(Ctx*,void*);
 }
 static inline Ctx **context() { return &D_006452D4; }
 extern "C" int func_004BB868(int arg0,int arg1) {

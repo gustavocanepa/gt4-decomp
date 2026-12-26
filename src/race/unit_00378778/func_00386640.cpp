@@ -1,10 +1,3 @@
-#include "types.h"
-
-struct UnkStruct {
-    char pad[0xC];
-    s32 unkC;
-};
-
-extern "C" s32 func_00386640(UnkStruct **arg0) {
-    return (*arg0)->unkC;
+extern "C" int func_00386640(void *handle) {
+    return (*(int **)handle)[3];
 }

@@ -1,16 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Range { unsigned start, size; };
+#include "libstream/thread.h"
 
-extern "C" Range *func_00579CB8(Range *out, const Range *in, unsigned align) {
-    if (align < 2) {
-        out->start = in->start;
-        out->size = in->size;
-    } else {
-        unsigned aligned = (in->start + align - 1) / align * align;
-        unsigned pad = aligned - in->start;
-        unsigned n = in->size >= pad ? in->size - pad : 0;
-        out->size = n / align * align;
-        out->start = aligned;
-    }
-    return out;
+extern "C" MemoryRange func_00579CB8(const MemoryRange &range, unsigned align) {
+    if (align < 2)
+        return range;
+    unsigned start = (unsigned)range.start;
+    unsigned aligned = (start + align - 1) / align * align;
+    unsigned skipped = aligned - start;
+    unsigned size = range.size >= skipped ? range.size - skipped : 0;
+    return MemoryRange((void *)aligned, size / align * align);
 }

@@ -1,6 +1,7 @@
-extern void func_00556630(void);
+struct Widget;
+extern "C" void func_00556630(Widget *);
 
-void func_00556610(void)
+extern "C" void func_00556610(void *argument)
 {
-    func_00556630();
+    func_00556630((Widget *)argument);
 }

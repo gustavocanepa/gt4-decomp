@@ -3,7 +3,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00578B50(s32, s32);                /* extern */
+s32 func_00578B50(unsigned int, int);                /* extern */
 s32 func_005ADB30(s32, s32);                    /* extern */
 s32 func_005ADB90();                                /* extern */
 

@@ -1,9 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Cfg { char p[0x10]; int *a10; int a14; };
 struct W { int a0; char p[0xc]; int *a10; int a14; char p1[0xf8]; float k; };
-extern "C" int func_00402270(int, int) throw();
+extern "C" int func_00402270(void *, int *) throw();
 extern "C" float *func_00385B48(int);
-extern "C" float *func_00385BA8(int);
+extern "C" float *func_00385BA8(void *);
 extern "C" float *func_00385DC8(int);
 static inline float fmaxs(float a, const float &b) { float r; __asm__("max.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline float fmins(float a, const float &b) { float r; __asm__("min.s %0,%1,%2" : "=f"(r) : "f"(a), "f"(b)); return r; }
@@ -13,7 +13,7 @@ struct Rng2 { float hi, lo; };
 
 extern "C" void func_00406C30(W *w)
 {
-    int t = func_00402270(w->a14, *w->a10);
+    int t = func_00402270((void *)w->a14, (int *)*w->a10);
     switch (t) {
     case 3: {
         float lim = 0x1.999998p-4f;
@@ -28,7 +28,7 @@ extern "C" void func_00406C30(W *w)
         break;
     }
     case 4: {
-        float x = *func_00385BA8(w->a0);
+        float x = *func_00385BA8((void *)w->a0);
         Lin l;
         Rng r;
         float *p;

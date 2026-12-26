@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 struct Buf { short m0; unsigned short refs; };
 struct Node { Node *next; Node *prev; Buf *data; };
-extern "C" void *func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 inline void *operator new(unsigned int, void *p) throw() { return p; }
 struct It {
     Node *n;

@@ -10,7 +10,7 @@ typedef unsigned int u32;
 struct StringRep { u32 len; u32 res; u32 ref; u32 selfish; };
 struct String { char *dat; };
 
-extern "C" void *func_00575E60(u32 align, u32 size);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void free(void *ptr);
 extern "C" void *memcpy(void *dst, const void *src, u32 n);
 extern "C" void *memmove(void *dst, const void *src, u32 n);

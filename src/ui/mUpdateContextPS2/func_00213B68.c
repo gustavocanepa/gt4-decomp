@@ -9,7 +9,8 @@ struct func_00213B68_arg0 {
     s32 unkE4;
 };
 
-void func_00213B68(struct func_00213B68_arg0 *arg0) {
+void func_00213B68(void *argument) {
+    struct func_00213B68_arg0 *arg0 = (struct func_00213B68_arg0 *)argument;
     func_00251CE8();
     arg0->unkE4 = 1;
 }

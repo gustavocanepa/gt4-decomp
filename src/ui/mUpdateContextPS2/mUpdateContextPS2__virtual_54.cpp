@@ -11,7 +11,7 @@ extern "C" int func_0054B1A8(int, const char *, Stat *, int, int);
 extern "C" void func_0054B698(int, const char *, void *, int, int);
 extern "C" int func_0054C2D0(int);
 extern "C" void free(int) throw();
-extern "C" int func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" void func_00213C88(void *, Str *, Obj0 *) throw();
 
 static inline const char *c_str(Str *s) {
@@ -32,7 +32,7 @@ extern "C" void mUpdateContextPS2__virtual_54(void *self, Str *name) {
     }
     int sz = st.size;
     sz = (sz + 0x3F) & ~0x3F;
-    void *buf = (void *)func_00575E60(0x40, sz);
+    void *buf = (void *)(int)func_00575E60(0x40, sz);
     func_0054B698(0, path, buf, 0, sz);
     if (func_0054A530(0) != 0) {
         free((int)buf);

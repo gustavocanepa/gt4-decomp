@@ -24,7 +24,7 @@ struct VE5 {
     s32 (*fn)(void *, s32, void *, s32, s32);
 };
 
-extern "C" void *func_00578CF0(s32 a, s32 b);
+extern "C" void *func_00578CF0(int align, unsigned size);
 
 extern "C" void func_004C9D30(Holder *arg0, Obj *arg1)
 {

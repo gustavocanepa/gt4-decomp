@@ -1,6 +1,7 @@
-extern void func_005568C0(void);
+struct Reader;
+extern "C" void func_005568C0(Reader *);
 
-void func_005568A0(void)
+extern "C" void func_005568A0(void *argument)
 {
-    func_005568C0();
+    func_005568C0((Reader *)argument);
 }

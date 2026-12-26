@@ -8,13 +8,13 @@
  * received. The unused int spare[4] is probably there to reserve stack space (inferred; removing it was not tried), and the comparator is made by a
  * helper and bound to a reference because that is how the temporary lands in the matching stack slot. */
 struct Link { Link *a, *b, *c, *d; };
-extern "C" Link *func_00575E60(int, int);
+extern "C" void *func_00575E60(int align, unsigned size);
 inline void *operator new(unsigned int, void *p) { return p; }
 struct Cmp { unsigned char v; Cmp() : v(0) {} };
 static inline Cmp comparator() { return Cmp(); }
 struct Base {
  int alloc; Link *head; int size;
- Base() { head=0; Link *n=func_00575E60(0x10,0x1c); size=0; head=n; }
+ Base() { head=0; Link *n=(Link *)func_00575E60(0x10,0x1c); size=0; head=n; }
 };
 struct Cont : Base {
  Cmp flag; int cnt;
@@ -22,7 +22,7 @@ struct Cont : Base {
   head->a=0; head->b=0; head->c=head; head->d=head; cnt=0;
  }
 };
-struct Cont2 { int alloc; Link *head; Cont2() { Link *n=func_00575E60(0x10,0x14); head=n; n->a=n; head->b=head; } };
+struct Cont2 { int alloc; Link *head; Cont2() { Link *n=(Link *)func_00575E60(0x10,0x14); head=n; n->a=n; head->b=head; } };
 struct Src { char pad[0x30]; char *tab; };
 struct Rec { char pad[6]; short idx; };
 struct Obj { char pad[0x5c]; void *vt; char *p60; int i64, i68; char pad2[0x20]; Cont c1; int pad3; Cont2 c2; };

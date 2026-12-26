@@ -61,7 +61,7 @@ struct Race {
     int count;
 };
 
-struct Ctrl { char pad0[0x160]; char params[0x100]; char prev[0x100]; };
+#include "race/driver_animation.h"
 
 struct Pair { float a, b; };
 
@@ -76,7 +76,7 @@ float func_00344828(Car *, float);
 float func_00344888(Car *, float);
 Car *func_0034C190(void *, int);
 void func_00406E98(void **, Car *, float);
-void func_00407208(void *, void *);
+float *func_00407208(float *, const float *);
 void func_0040CD18(void **, void *);
 float func_0040CD20(void **);
 float func_0040CD30(void **);
@@ -141,14 +141,14 @@ static inline void spring(float *pv, volatile float *px, float x, float v, float
     (void)(*px += *pv * dt);
 }
 
-extern "C" void func_004013E8(Ctrl *self, Car *car) {
+extern "C" void func_004013E8(Driver *self, Car *car) {
     void *handle;
     Pair coeff;
     Spring st;
     void *src = self->params;
     void *dst = self->prev;
     func_0040CD18(&handle, src);
-    func_00407208(dst, src);
+    func_00407208((float *)dst, (const float *)src);
     init(&coeff, 1.0f, 0.75f, 20.0f, 1.0f);
     float speed = car->speed * 60.0f * 60.0f * 0x1.0624dcp-10f;
     int myId = car->id;

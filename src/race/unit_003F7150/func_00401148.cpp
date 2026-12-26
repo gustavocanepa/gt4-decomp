@@ -7,7 +7,7 @@ extern "C" float func_003446A0(B *);
 extern "C" float func_0035A540(B *,int);
 extern "C" float func_00401048(B *) throw();
 extern "C" void func_00406E28(void **,B *);
-extern "C" float *func_00407208(void *,void *);
+extern "C" float *func_00407208(float *, const float *);
 extern "C" void func_0040CD18(void **,void *);
 extern "C" float func_0040D068(void **,B *);
 extern "C" void func_0040CEC0(void **,float);
@@ -76,5 +76,5 @@ extern "C" void func_00401148(A *self,B *obj,int arg) {
  func_0040D038(h,-4.0f);
  func_0040D048(h,0.0f);
  func_0040D058(h,0.0f);
- func_00407208(dst,src);
+ func_00407208((float *)dst, (const float *)src);
 }

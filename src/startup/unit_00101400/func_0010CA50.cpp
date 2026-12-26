@@ -78,7 +78,7 @@ extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
 extern "C" void free(void *) throw();
 extern "C" void *func_00578CB0(s32);
-extern "C" void *func_00578CF0(s32, s32);
+extern "C" void *func_00578CF0(int align, unsigned size);
 extern "C" s32 func_0057F238(const char *, const char *);
 extern "C" void *__dynamic_cast_2(void *(*)(void), char *, s32, void *, char *, void *);
 

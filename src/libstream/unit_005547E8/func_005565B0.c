@@ -3,10 +3,10 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00565B88(s32, s32, s32);       /* extern */
+void func_00565B88(void *, void (*)(void *), void *);       /* extern */
 
-extern char D_00556610[];
+void func_00556610(void *);
 extern char D_006550F8[];
-void func_005565B0(s32 arg0) {
-    func_00565B88((s32)D_006550F8, (s32)D_00556610, arg0);
+void func_005565B0(void *arg0) {
+    func_00565B88(D_006550F8, func_00556610, arg0);
 }

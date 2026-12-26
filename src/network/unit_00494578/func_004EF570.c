@@ -1,4 +1,4 @@
-void *func_00575E60(int, int);
+void *func_00575E60(int align, unsigned size);
 int func_0056F9B8(void *, int, int, int);
 void func_0056FB10(void *, void *);
 

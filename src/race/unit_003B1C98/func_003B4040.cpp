@@ -7,6 +7,7 @@
  * the self->f7C4.. origin), grips of 0.2 for both hands, and solves the posture with
  * func_00416FD8 for the seat position 5 below the seat. Returns 1 when a posture was computed.
  * Field meanings are inferred from use. */
+#include "race/geometry_info.h"
 typedef int s32;
 typedef float f32;
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -159,8 +160,6 @@ extern "C" {
 void func_00416FD8(Posture *, void *, Frame *, Input *, void *);
 void func_00415240(Frame *, Vec *);
 void func_004152B0(Frame *, s32, Vec *);
-Info *func_0038DC18(CarGeometry *);
-s32 func_00459178(Info *);
 void func_003B2508(Self *, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32);
 void func_00488528(Vec *, f32, f32, f32);
 void func_0048D530(Vec *, Vec *, Vec *);

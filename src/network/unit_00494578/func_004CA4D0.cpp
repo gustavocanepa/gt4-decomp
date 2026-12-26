@@ -10,7 +10,7 @@
 #include <stl_tree.h>
 #undef protected
 #undef private
-extern "C" void *func_00575E60(int,int);
+extern "C" void *func_00575E60(int align, unsigned size);
 template<class T> struct A {
  typedef unsigned size_type; typedef int difference_type;
  typedef T* pointer; typedef const T* const_pointer;

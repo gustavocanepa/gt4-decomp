@@ -1,16 +1,9 @@
-#include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
-
-s32 func_00407208(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_a2;
-
-    var_a2 = 0;
+extern "C" float *func_00407208(float *dst, const float *src) {
+    int i = 0;
     do {
-        temp_v0 = var_a2 * 4;
-        var_a2 += 1;
-        *(f32 *)(arg0 + temp_v0) = *(f32 *)(arg1 + temp_v0);
-    } while (var_a2 < 0x40);
-    return arg0;
+        int offset = i * 4;
+        ++i;
+        *(float *)((char *)dst + offset) = *(const float *)((const char *)src + offset);
+    } while (i < 64);
+    return dst;
 }

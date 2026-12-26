@@ -1,13 +1,16 @@
-extern "C" long long fptodp(float f);
-extern "C" int func_00556CA0(void);
-extern "C" void func_00556E48(int a, long long *buf);
-extern "C" void func_0035EDD8(char *arg0) {
-    long long buf[6];
-    buf[0] = fptodp(*(float *)(arg0 + 0x4));
-    buf[1] = fptodp(*(float *)(arg0 + 0x0));
-    buf[2] = fptodp(*(float *)(arg0 + 0x8));
-    buf[3] = fptodp(*(float *)(arg0 + 0xC));
-    buf[4] = fptodp(*(float *)(arg0 + 0x10));
-    buf[5] = fptodp(*(float *)(arg0 + 0x14));
-    func_00556E48(func_00556CA0(), buf);
+/* Sends a pose given as floats (source x and y swapped); returns the invalid-leg mask. */
+#include "libstream/motion_platform.h"
+
+extern "C" MotionPlatform *func_00556CA0(void);
+extern "C" unsigned func_00556E48(MotionPlatform *self, PlatformPose *pose);
+
+extern "C" unsigned func_0035EDD8(float *v) {
+    PlatformPose pose;
+    pose.x = v[1];
+    pose.y = v[0];
+    pose.z = v[2];
+    pose.a = v[3];
+    pose.b = v[4];
+    pose.c = v[5];
+    return func_00556E48(func_00556CA0(), &pose);
 }
