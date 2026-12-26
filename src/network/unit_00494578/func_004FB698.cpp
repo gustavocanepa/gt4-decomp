@@ -16,6 +16,7 @@
  * read once in the guard and once in the switch.
  */
 #include "types.h"
+#include "list_request.h"
 
 struct Ctx {
     s32 f0;
@@ -78,7 +79,6 @@ struct Net {
 struct Info { s32 d[0x27]; };
 struct Table { s32 d[0x40]; };
 struct Name { char d[100]; };
-struct Cfg { signed char b0; char b1; short h2; unsigned short h4; unsigned short h6; };
 struct JoinRequest {
     char name[0x14];
     s32 id;
@@ -141,8 +141,6 @@ extern "C" s32 func_005078A0(Name name, s32 a, void *cb, Net *self);
 extern "C" s32 func_005082B8(Name name, s32 a, void *cb, Net *self);
 extern "C" s32 func_005073D0(Name name, s32 a, void *cb, Net *self);
 extern "C" s32 func_005070E8(Name name, s32 a, void *cb, Net *self);
-extern "C" s32 func_00508488(s32 a, Cfg cfg, void *cb, Net *self);
-extern "C" s32 func_00508618(s32 a, Cfg cfg, void *cb, Net *self);
 extern "C" void func_004F10D0();
 extern "C" void func_004F1298();
 extern "C" void func_004F17A0();
@@ -184,9 +182,9 @@ extern "C" void func_004F62E8();
 extern "C" void func_004F6988();
 extern "C" void func_004F6C40();
 extern "C" void func_004F7730();
-extern "C" void func_004F77B8();
+extern "C" void func_004F77B8(int, ListResult *, void *);
 extern "C" void func_004F7840();
-extern "C" void func_004F78C8();
+extern "C" void func_004F78C8(int, ListResult *, void *);
 extern "C" void func_004F7950();
 extern "C" void func_004F79D8();
 extern "C" void func_004F7A60();
@@ -891,7 +889,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F88C8(self, func_00508488(ctx->f84, *(Cfg *)((char *)ctx + 0x7A), (void *)func_004F77B8, self));
+        func_004F88C8(self, func_00508488(ctx->f84, *(ListOptions *)((char *)ctx + 0x7A), func_004F77B8, self));
         poll(self);
         break;
     }
@@ -907,7 +905,7 @@ extern "C" void func_004FB698(Net *self) {
     {
         Ctx *ctx = self->ctx;
         begin(self, ctx);
-        func_004F88C8(self, func_00508618(ctx->f84, *(Cfg *)((char *)ctx + 0x7A), (void *)func_004F78C8, self));
+        func_004F88C8(self, func_00508618(ctx->f84, *(ListOptions *)((char *)ctx + 0x7A), func_004F78C8, self));
         poll(self);
         break;
     }
