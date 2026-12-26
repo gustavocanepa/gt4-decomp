@@ -20,6 +20,7 @@ Outputs (all in build/full/): BASENAME.elf (project.toml), report.json (per-func
 summary plus every function that does not survive the link.
 """
 import argparse
+import bisect
 import csv
 import datetime
 import glob
@@ -107,6 +108,41 @@ def record_source_coverage(status, objects, function_sizes):
         if start < address and address + size <= end:
             status[address] = f"linked as part of func_{start:08X}"
     return status
+
+
+def verified_aligned_tail_sizes(status, objects, function_sizes, linked_symbols,
+                                text_addr, original, resolve=symbols.address_of):
+    """Recognize a function ending at the tail of a verified source group.
+
+    The linked ELF must supply a real STT_FUNC at the known address, with a
+    unique size ending exactly at the group's end. The only uncovered word
+    may be an alignment NOP *after* a return and its delay slot, not the delay
+    slot itself. Never shorten unverified objects or arbitrary function spans.
+    """
+    starts = sorted(a for a in objects if status.get(a) == "linked")
+    named_sizes = {}
+    for name, addr, size in linked_symbols:
+        if addr in function_sizes and size >= 8 and size % 4 == 0 and resolve(name) == addr:
+            named_sizes.setdefault(addr, set()).add(size)
+    overrides = {}
+    for addr, sizes in named_sizes.items():
+        state = status.get(addr, "")
+        if len(sizes) != 1 or (state not in ("", "covering source did not link")
+                               and not state.startswith("linked as part of func_")):
+            continue
+        size = next(iter(sizes))
+        i = bisect.bisect_left(starts, addr) - 1
+        if i < 0:
+            continue
+        parent = starts[i]
+        end = addr + size
+        if (parent + objects[parent] != end or function_sizes[addr] != size + 4
+                or (end + 4) % 8 or addr < text_addr or end + 4 > text_addr + len(original)):
+            continue
+        ret, delay, padding = struct.unpack_from("<III", original, end - 8 - text_addr)
+        if ret == 0x03E00008 and delay != 0 and padding == 0:
+            overrides[addr] = size
+    return overrides
 
 
 def select_source_objects(parsed, sources, text_end, section_places, resolve=symbols.address_of):
@@ -1177,6 +1213,12 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
             if text_addr <= address and address + span <= text_addr + len(orig_text):
                 function_sizes[address] = 4 * len(match.trim_padding(
                     match.words_at(text_addr, orig_text, address, span)))
+    aligned_tail_sizes = {}
+    if text_ok:
+        _, _, linked_symbols = match.read_object(os.path.join(OUT, IMAGE))
+        aligned_tail_sizes = verified_aligned_tail_sizes(
+            status, objects, function_sizes, linked_symbols, text_addr, orig_text)
+        function_sizes.update(aligned_tail_sizes)
     status = record_source_coverage(status, objects, function_sizes)
     linked_bytes = sum(objects[a] for a in objects if status[a] == "linked")
     data_sizes = {}
@@ -1200,6 +1242,8 @@ cp {IMAGE} built_text.bin built_data.bin {to_wsl(OUT)}/
               "linked_functions": sum(s == "linked" for s in status.values()),
               "linked_code_bytes": linked_bytes, "code_bytes": text_size,
               "sizes": {f"{a:08x}": s for a, s in sorted(objects.items())},
+              "covered_sizes": {f"{a:08x}": n for a, n in sorted(aligned_tail_sizes.items())
+                                if status[a].startswith("linked as part of func_")},
               "data_bytes": data_size, "data_from_source": sum(data_sizes.values()) + sum(data_units.values()),
               "data_units": {k: v for k, v in sorted(data_units.items())},
               "bss_declared": {f"{a_:08x}": n_ for a_, n_ in sorted(bss_units)},

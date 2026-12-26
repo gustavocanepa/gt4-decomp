@@ -15,7 +15,7 @@ struct JpegSetup {
     s32 error;
     s32 ready;
     Sampling sampling[3];
-    s32 maxH, maxV, minH, minV;
+    s32 maxH, minH, maxV, minV;
     char pad34[0x134 - 0x34];
     s32 quant[3][64];
     s32 scaled[3][64];
@@ -51,8 +51,8 @@ extern "C" s32 func_00470DF0(JpegSetup *self, const void *sampling, s32 quality)
     __builtin_memcpy(self->sampling, sampling, sizeof(self->sampling));
     Sampling *comp = self->sampling;
     self->maxH = func_00471F10(sampling);
-    self->maxV = func_00471F30(sampling);
-    self->minH = func_00471F50(sampling);
+    self->minH = func_00471F30(sampling);
+    self->maxV = func_00471F50(sampling);
     self->minV = func_00471F70(sampling);
 
     for (i = 0; i < 3; i++, comp++) {

@@ -14,7 +14,7 @@ struct func_0019A8C8_arg0 {
 };
 struct func_0019A8C8_temp_a1 {
     char pad0[0x3C];
-    s32 unk3C;
+    volatile s32 unk3C;
 };
 
 s32 func_0019A8C8(struct func_0019A8C8_arg0 *arg0) {

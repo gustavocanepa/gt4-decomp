@@ -3,13 +3,16 @@
 extern "C" void func_00454410(int);
 extern "C" void func_00458008(int);
 extern "C" void func_00397A40(int);
-extern "C" void func_00450310(int);
+struct RelocAssetContainer;
+struct RelocAsset;
+struct RelocAssetTable;
+extern "C" void func_00450310(RelocAssetContainer *);
 extern "C" void func_00397C30(int);
 extern "C" void func_003BEB58(int);
 extern "C" void func_00457E78(int);
 extern "C" void func_003BAD50(int);
-extern "C" void func_00498B28(int);
-extern "C" void func_00498AE0(int);
+extern "C" RelocAsset *func_00498B28(RelocAsset *);
+extern "C" RelocAssetTable *func_00498AE0(RelocAssetTable *);
 extern "C" void func_003DDD70(int);
 extern "C" void func_003C65E8(int);
 extern "C" void func_00427698(int);
@@ -45,26 +48,26 @@ extern "C" void func_00396298(char *self) {
  R(0xC8, func_00454410)
  do { F(self, 0x70) = 0; } while (0);
  R(0x74, func_00397A40)
- R(0x78, func_00450310)
+ if (F(self, 0x78)) { int *p = &F(self, 0x78); *p += delta; func_00450310((RelocAssetContainer *)*p); }
  { int *p = &F(self, 0x7C); int v = *p; v += delta; *p = v; }
  R(0x80, func_00397C30)
  R(0x84, func_003BEB58)
  R(0x8C, func_00457E78)
  R(0xBC, func_003BAD50)
- R(0x68, func_00498B28)
+ if (F(self, 0x68)) { int *p = &F(self, 0x68); *p += delta; func_00498B28((RelocAsset *)*p); }
  { int *p = &F(self, 0x64); if (*p) *p += delta; }
- R(0x94, func_00498AE0)
- R(0x98, func_00498B28)
- R(0x9C, func_00498B28)
- R(0xA0, func_00498B28)
+ if (F(self, 0x94)) { int *p = &F(self, 0x94); *p += delta; func_00498AE0((RelocAssetTable *)*p); }
+ if (F(self, 0x98)) { int *p = &F(self, 0x98); *p += delta; func_00498B28((RelocAsset *)*p); }
+ if (F(self, 0x9C)) { int *p = &F(self, 0x9C); *p += delta; func_00498B28((RelocAsset *)*p); }
+ if (F(self, 0xA0)) { int *p = &F(self, 0xA0); *p += delta; func_00498B28((RelocAsset *)*p); }
  R(0xA4, func_003DDD70)
- if (F(self, 0xA8)) { rebase(&F(self, 0xA8), delta); func_00498B28(F(self, 0xA8)); }
+ if (F(self, 0xA8)) { rebase(&F(self, 0xA8), delta); func_00498B28((RelocAsset *)F(self, 0xA8)); }
  R(0xAC, func_00454410)
  R(0xB0, func_003DDD70)
  R(0xB4, func_003DDD70)
  R(0xB8, func_003DDD70)
  R(0xC0, func_003DDD70)
- if (F(self, 0xC4)) { rebase(&F(self, 0xC4), delta); func_00498B28(F(self, 0xC4)); }
+ if (F(self, 0xC4)) { rebase(&F(self, 0xC4), delta); func_00498B28((RelocAsset *)F(self, 0xC4)); }
  R(0xCC, func_003C65E8)
  R(0xD0, func_00427698)
  R(0xD4, func_00427698)

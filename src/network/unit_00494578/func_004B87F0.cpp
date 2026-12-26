@@ -1,36 +1,35 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Ent { signed char type; char pad1[3]; short start; short end; };
-struct Group {
+/*
+ * Joins the text of the active group's type-6 entries, at most limit of them, in a temporary
+ * zero-terminated 16-bit string and converts it into the group's output buffer, which is returned
+ * through out. When fill is not zero, every character of the output is replaced by it.
+ */
+struct TextEditorEntry { signed char type; char pad1[3]; short start; short end; };
+struct TextEditorGroup {
     int x; char pad4[4]; unsigned short *src; char *out;
-    char pad10[0x214 - 0x10]; volatile int count; Ent ents[1];
+    char pad10[0x214 - 0x10]; volatile int count; /* Existing retail-match qualifier; concurrency is not established. */ TextEditorEntry ents[64]; char pad418[4];
 };
-struct S { char pad0[4]; int n; char pad8[0x18]; char groups[1]; };
-struct S2 { char pad0[0x858]; int active; };
+struct TextEditor { char pad0[4]; int n; char pad8[0x18]; TextEditorGroup groups[2]; int active; int cursor; int busy; };
 extern "C" char *func_004B9820(char *, const unsigned short *);
-extern "C" void *func_005A4724(void *, const void *, unsigned);
-extern "C" unsigned short *func_005C15B0(int);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void *func_005C15B0(int);
 extern "C" void func_005C1628(void *) throw();
-static inline int count(Group *g) { return g->count; }
-extern "C" void func_004B87F0(S *s, char **out, int limit, unsigned char fill) {
+
+extern "C" void func_004B87F0(TextEditor *s, char **out, int limit, unsigned char fill) {
     int pos = 0, done = 0, i = 0;
-    char *base = (char *)s + ((S2 *)s)->active * 0x41C;
-    Group *g = (Group *)(base + 0x20);
-    unsigned short *buf = func_005C15B0(s->n * 2);
-    int n = count(g);
-    if (i < n) {
-        Ent *e = g->ents;
-        do {
-            e++;
-            i++;
-            if (e[-1].type == 6) {
-                done++;
-                func_005A4724((void *)(pos * 2 + (int)buf), (void *)(e[-1].start * 2 + (int)g->src), (e[-1].end - e[-1].start) * 2);
-                buf[pos + (e[-1].end - e[-1].start)] = 0;
-                pos += e[-1].end - e[-1].start;
-                if (done >= limit) break;
-            }
-            n = count(g);
-        } while (i < n);
+    TextEditorGroup *g = &s->groups[s->active];
+    /* Same explicit legacy allocation/release pair as 004B6880, 004B8198 and 004B8550. */
+    unsigned short *buf = (unsigned short *)func_005C15B0(s->n * 2);
+    while (i < g->count) {
+        TextEditorEntry &e = g->ents[i++];
+        if (e.type == 6) {
+            done++;
+            memcpy(buf + pos, g->src + e.start, (e.end - e.start) * 2);
+            buf[pos + (e.end - e.start)] = 0;
+            pos += e.end - e.start;
+            if (done >= limit)
+                break;
+        }
     }
     func_004B9820(g->out, buf);
     *out = g->out;

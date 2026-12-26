@@ -18,7 +18,8 @@ struct S00659988 {
 
 extern "C" void func_002D5480(void *, s32);
 extern "C" void func_002D54D8(void *, void *);
-extern "C" s32 func_002D7528(s32, s32);
+struct SelectBarRangeOwner;
+extern "C" bool func_002D7528(SelectBarRangeOwner *, int);
 extern "C" void func_002FC870(void *, s32);
 extern "C" void func_002FC8C8(void *, void *);
 extern "C" s32 func_002FE250(s32);
@@ -43,7 +44,7 @@ extern "C" void MSelectBar__decIndex(s32 *arg0, void *arg1, s32 arg2, void *arg3
     } else {
         p_s3 = buf1;
     }
-    func_002FE278(p_s3, func_002D7528(buf0[0], var_s0) != 0);
+    func_002FE278(p_s3, func_002D7528((SelectBarRangeOwner *)buf0[0], var_s0) != 0);
     if (arg0 != p_s3) {
         newVal = *p_s3;
         if (newVal != 0) {
