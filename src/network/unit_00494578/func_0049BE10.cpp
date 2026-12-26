@@ -5,14 +5,14 @@
  * and unpack offset in turn. */
 struct State {
     char p0[0x14]; int count; char p18[0x1f8 - 0x18];
-    unsigned *cursor; char p1fc[0x1020 - 0x1fc]; int total; int weight;
+    unsigned *cursor; char p1fc[0x1020 - 0x1fc]; int submittedVertices; int submittedTriangles;
 };
 extern unsigned char D_00624C70;
 extern int D_0084AF30;
 extern int D_0084AF34;
 extern int D_0084AF38;
 extern int D_0084AF3C;
-extern unsigned char D_0084AF40[];
+extern unsigned char D_0084AF40[24];
 extern "C" void func_0049BBF0() throw();
 static inline unsigned *emit(unsigned *p, int qwc, unsigned addr, int num, unsigned cmd, int offset)
 {
@@ -22,8 +22,9 @@ static inline unsigned *emit(unsigned *p, int qwc, unsigned addr, int num, unsig
     p[3] = (num << 16) | cmd | offset;
     return p + 4;
 }
-extern "C" void func_0049BE10(State *s, int n, unsigned a0, unsigned a1, unsigned a2, unsigned a3, unsigned char *bytes)
+extern "C" void func_0049BE10(void *context, int n, unsigned a0, unsigned a1, unsigned a2, unsigned a3, const unsigned char *bytes) throw()
 {
+    State *s = static_cast<State *>(context);
     if (s->count == 0) return;
     if (n < 3) return;
     if (n > 0x40) return;
@@ -62,19 +63,19 @@ extern "C" void func_0049BE10(State *s, int n, unsigned a0, unsigned a1, unsigne
         }
     }
     s->cursor = p;
-    s->total += n;
+    s->submittedVertices += n;
     D_0084AF30 += n;
     if (bytes) {
         int k = *bytes++;
         for (int i = 0; i < k; i++) {
             D_0084AF40[D_0084AF34] = bytes[i];
             int w = bytes[i] - 2;
-            s->weight += w;
+            s->submittedTriangles += w;
             D_0084AF34++;
         }
     } else {
         int w = n - 2;
-        s->weight += w;
+        s->submittedTriangles += w;
         D_0084AF40[D_0084AF34] = n;
         D_0084AF34++;
     }

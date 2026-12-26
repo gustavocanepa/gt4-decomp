@@ -2,7 +2,7 @@
 #define NULL 0
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_0049BBF0();                            /* extern */
+void func_0049BBF0() throw();                            /* extern */
 s32 func_004A1638(s32);                     /* extern */
 s32 func_004A29A8(s32);                     /* extern */
 s32 func_004A53F8();                            /* extern */

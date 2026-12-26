@@ -1,2 +1,2 @@
 /* data-at: 0x0084AF40 */
-int D_0084AF40[6] __attribute__((section(".bss")));
+unsigned char D_0084AF40[24] __attribute__((section(".bss")));

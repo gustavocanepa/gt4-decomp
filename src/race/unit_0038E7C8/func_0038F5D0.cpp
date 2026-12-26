@@ -14,7 +14,7 @@ extern "C" void func_00105670(void *);
 extern "C" void func_001056A0(void *);
 extern "C" void func_0038F408(void *,void *,float) throw();
 extern "C" void func_0049BBB0(int,int,int,int,int);
-extern "C" int func_0049BBF0();
+extern "C" void func_0049BBF0() throw();
 extern "C" void func_0049FE28();
 extern "C" void func_004A1638(int);
 extern "C" void func_004A2808(int,float);

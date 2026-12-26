@@ -28,8 +28,8 @@ extern float D_00846590[];
 
 extern "C" {
 void func_0049BBB0(int, int, int, int, int);
-void func_0049BBF0();
-void func_0049C0D8(int, float *, int, int, int, int);
+void func_0049BBF0() throw();
+void func_0049C0D8(int, const float *, unsigned, unsigned, unsigned, const unsigned char *);
 void func_0049CEA0(int);
 void func_0049D308(int);
 float *pglAllocatePacket(int);
