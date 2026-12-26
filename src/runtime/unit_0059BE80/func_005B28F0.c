@@ -15,15 +15,11 @@ struct FileSlot {
 
 /* The interrupt trampoline at 005B28A8 invokes callback(argument).
  * Its saved global-pointer handling is outside this partial layout. */
-struct CallbackState {
-    void (*callback)(void *);
-    void *argument;
-};
+#include "file_io_callback.h"
 
 extern struct Client D_008899C0;
 extern struct FileSlot D_008897C0[32];
 extern char D_00889A00[], D_00888F00[], D_00888F40[][0x440];
-extern struct CallbackState D_00889A40;
 extern int D_0065833C, D_00658340, D_00658348;
 extern void *D_00888280[2];
 extern char D_008899E8[4];
@@ -46,7 +42,7 @@ int func_005B28F0(void)
     int interruptsEnabled, delay, version;
     struct FileSlot *slot;
     char *reply;
-    struct CallbackState *handlerArg = &D_00889A40;
+    FileIOCallbackState *handlerArg = &D_00889A40;
 
     func_005B1028(0);
     handlerArg->callback = 0;

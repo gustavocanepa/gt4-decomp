@@ -1,2 +1,4 @@
-struct H { int v; int w; };
-int func_005224E8(struct H a, struct H b) { return a.v == b.v; }
+#include "peer_message.h"
+int func_005224E8(PeerAddress a, PeerAddress b) {
+    return a.words[0] == b.words[0];
+}

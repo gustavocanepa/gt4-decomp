@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-as2004g */
+#include "peer_message.h"
 struct Id { long v; } __attribute__((packed));
 struct Param { int x0, x1, x2; };
 struct Request { char kind; char pad[0xFF]; Id id; int pad108; };
@@ -13,13 +14,13 @@ struct Session {
     int owner;
 };
 extern Session D_00863C08;
-extern "C" int func_005224D0(long);
+extern "C" int func_005224D0(PeerAddressBits);
 extern "C" int func_00522070(int);
 extern "C" void func_005224B0(long *);
 extern "C" int func_00520D88(Session *, long, int, Param *);
 extern "C" void func_005218E0(Session *, Request *);
-extern "C" int func_00520F90(int, long, int, void *, int, int *);
-extern "C" void func_00520E60(int);
+
+extern "C" void func_00520E60(NetSocket *);
 extern "C" int func_0053A860(void *);
 extern "C" void *func_005A48D8(void *, int, unsigned);
 extern "C" int func_00521758(Request *req) {
@@ -45,9 +46,9 @@ extern "C" int func_00521758(Request *req) {
         int r = func_00520D88(s, handle[0], 0, &param);
         if (r == 0) {
             func_005218E0(s, req);
-            r = func_00520F90(s->handle, s->id.v, 0x35, (char *)s + 0x14, s->c214, &out);
+            r = sendPeerAddressBits((NetSocket *)s->handle, s->id.v, 0x35, (char *)s + 0x14, s->c214, &out);
             if (r == 0) goto done;
-            func_00520E60(s->handle);
+            func_00520E60((NetSocket *)s->handle);
         }
         func_005A48D8(s, 0, 0x224);
         return r;

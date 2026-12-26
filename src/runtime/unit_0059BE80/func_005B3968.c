@@ -48,7 +48,7 @@ extern u32 func_005B2258(void *, int, int, void *, int, void *, int,
                        void (*)(void *), void *, int);
 extern struct FileSlot *func_005B2348(u32);
 /* The original callers supply the RPC command; the recovered callee ignores it. */
-extern int func_005B27C8();
+extern int func_005B27C8(int);
 extern void func_005B27F8(void), func_005B28F0(void);
 
 /* Handle local pending-request queries, or send a file-control request to the
