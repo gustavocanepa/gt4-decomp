@@ -1,7 +1,7 @@
-#include "types.h"
+#include "view_access.h"
 
-struct S { char pad[0x10]; s32 unk10; };
+struct View_0021A798 { char pad[0x10]; void *value; };
 
-extern "C" s32 func_0021A798(S *arg0) {
-    return arg0->unk10;
+extern "C" void *func_0021A798(void *view) throw() {
+    return static_cast<View_0021A798 *>(view)->value;
 }

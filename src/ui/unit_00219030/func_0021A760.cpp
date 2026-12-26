@@ -1,5 +1,5 @@
-#include "types.h"
+#include "view_access.h"
 
-extern "C" s64 func_0021A760(s64 arg0) {
-    return arg0;
+extern "C" void *func_0021A760(void *view) {
+    return view;
 }
