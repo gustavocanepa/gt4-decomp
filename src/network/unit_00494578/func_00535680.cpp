@@ -3,7 +3,7 @@ struct Other { char pad[0x10]; int (*f10)(); };
 extern Obj *D_0064B4B4, *D_0064B4BC;
 extern Other *D_0064B4A8;
 extern int D_0064B4F0;
-extern "C" void func_00531738(int *) throw();
+extern "C" void func_00531738(void *) throw();
 extern "C" int func_005354B8(void *) throw();
 extern "C" int func_005359C8();
 extern "C" void *func_00535A18(unsigned int);

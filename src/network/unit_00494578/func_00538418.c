@@ -1,19 +1,16 @@
 #include "types.h"
+#include "stream_record.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00538460(void *, s32, s32);            /* extern */
+s32 func_00538460(void *, s32, char *);            /* extern */
 
-struct func_00538418_arg0 {
-    char pad0[0x14];
-    s32 unk14;
-};
-
-s32 func_00538418(struct func_00538418_arg0 *arg0, s32 arg1) {
+s32 func_00538418(void *ring, s32 arg1) {
+    ByteStream *arg0 = (ByteStream *)ring;
     if (arg0 == 0) {
         return 2;
     }
-    if ((arg1 != 0) && (arg0->unk14 == 0)) {
+    if ((arg1 != 0) && (arg0->target == 0)) {
         return 0xC9;
     }
-    return func_00538460(arg0, arg1, arg0->unk14);
+    return func_00538460(arg0, arg1, arg0->target);
 }

@@ -27,17 +27,17 @@ struct Vt {
 
 extern struct Vt *D_0064B4B0;
 
-s32 func_00538180(void *, s32);
-s32 func_00538460(void *, s32, s32);
+s32 func_00538180(void *, unsigned);
+s32 func_00538460(void *, int, char *);
 s32 func_005385E0(void *, u32 *);
-s32 func_005386A0(void *, s32 *);
+s32 func_005386A0(void *, unsigned char **);
 void func_0053A860(void *);
 
 s32 func_0051FAF8(struct Obj *o)
 {
     struct W8 addr;
     u32 sp10;
-    s32 sp14;
+    unsigned char *sp14;
     s32 sp18;
     s32 sp1C;
     s32 r;
@@ -64,7 +64,7 @@ s32 func_0051FAF8(struct Obj *o)
         if (mode == 0) {
             u32 n = 0x1000;
             if (sp10 < 0x1001) n = sp10;
-            r = D_0064B4B0->f30(o->unk1C, sp14, n, &sp18);
+            r = D_0064B4B0->f30(o->unk1C, (s32)sp14, n, &sp18);
             if (r != 0) {
                 return r;
             }
@@ -73,7 +73,7 @@ s32 func_0051FAF8(struct Obj *o)
             }
         } else if (mode == 1) {
             if (sp10 >= 0x248) {
-                r = D_0064B4B0->f34(o->unk1C, &addr, &sp1C, sp14, 0x248, &sp18);
+                r = D_0064B4B0->f34(o->unk1C, &addr, &sp1C, (s32)sp14, 0x248, &sp18);
                 if (r != 0) {
                     return r;
                 }

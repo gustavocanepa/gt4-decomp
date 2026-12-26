@@ -1,8 +1,9 @@
-struct Buffer { unsigned pos,write,end,total; char *data; };
-extern "C" int func_00538530(Buffer *, unsigned *);
-extern "C" int func_00538558(Buffer *, unsigned *);
+#include "stream_record.h"
+extern "C" int func_00538530(void *, unsigned *);
+extern "C" int func_00538558(void *, unsigned *);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
-extern "C" int func_00538338(char *dst,Buffer *s,unsigned size) {
+extern "C" int func_00538338(char *dst,void *ring,unsigned size) {
+    ByteStream *s = (ByteStream *)ring;
     unsigned avail=0;
     unsigned tail=0;
     int result=2;
@@ -13,9 +14,9 @@ extern "C" int func_00538338(char *dst,Buffer *s,unsigned size) {
             r = func_00538558(s, &tail);
             if (r) return r;
             if (tail >= size) {
-                func_005A4724(dst, s->data + s->pos, size);
+                func_005A4724(dst, s->data + s->head, size);
             } else {
-                func_005A4724(dst, s->data + s->pos, tail);
+                func_005A4724(dst, s->data + s->head, tail);
                 func_005A4724(dst + tail, s->data, size - tail);
             }
             result = 0;

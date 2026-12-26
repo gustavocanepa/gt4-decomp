@@ -3,7 +3,7 @@ struct Key { int owner, id; int kind; unsigned char c0,c1; char padE[2]; };
 struct Entry { unsigned state; int size; unsigned len; int fC; Key key; int f20; char *buf24, *buf28; };
 extern Entry D_0086A8D8[64];
 extern "C" char *func_005316F8(unsigned) throw();
-extern "C" void func_00531738(char **);
+extern "C" void func_00531738(void *);
 extern "C" Entry *func_00537C20(int owner,int id,Input *in) {
  unsigned freeIndex=-1;
  Entry *result=0;

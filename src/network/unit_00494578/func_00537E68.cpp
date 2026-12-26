@@ -2,7 +2,7 @@ struct E { int state; char pad[0x1C]; int f20; int f24; int f28; };
 struct Table { E entries[64]; };
 extern Table D_0086A8D8;
 extern "C" int func_0053A7B8(int *);
-extern "C" void func_00531738(int *) throw();
+extern "C" void func_00531738(void *) throw();
 extern "C" int func_00537E68(void) {
     int now;
     int off = 0;
