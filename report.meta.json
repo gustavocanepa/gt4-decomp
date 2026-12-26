@@ -1,0 +1,36 @@
+{
+ "generated": "2026-12-26T13:37:57Z",
+ "commit": "b59dc3207bb294dff54085c6b4e712ced363c66d",
+ "dirty": false,
+ "build": {
+  "generated": "2026-12-26T13:32:51Z",
+  "partial": false,
+  "text_matches": true,
+  "data_matches": true,
+  "text_sha1": "28422e7e20a6298224294255355487b9a22cef31",
+  "data_sha1": "c28c833f9716467545bf362f321e9acc876c3603",
+  "orphan_sources": 0,
+  "duplicate_sources": 0
+ },
+ "linked_functions": 30690,
+ "data_functions": 1589,
+ "asm_functions": 291,
+ "data_bytes": 779132,
+ "bss_bytes": 1885020,
+ "data_sources": 15174,
+ "data_source_bytes": 702569,
+ "bss_declared": 18875,
+ "bss_declared_bytes": 1885020,
+ "clean": {
+  "sources": 30690,
+  "clean": 26849,
+  "clean_percent": 87.48,
+  "marks": {
+   "m2c macros": 526,
+   "raw offsets": 1151,
+   "temp names": 2432,
+   "pasted header": 55
+  }
+ },
+ "published": "2026-12-26T13:38:09Z"
+}
