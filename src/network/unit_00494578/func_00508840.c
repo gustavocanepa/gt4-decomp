@@ -1,10 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "list_request.h"
+
 typedef struct Name { int d[25]; } Name;
 typedef struct Text { char d[100]; } Text;
 
 typedef struct Packet {
     short family;
-    char addr[4];
+    char user[4];
     char pad6[2];
     int error;
     short seq;
@@ -39,7 +41,7 @@ typedef struct Query {
     char pad[10];
 } Query;
 
-typedef struct Result {
+typedef struct ListResult {
     Product **list;
     unsigned count;
     unsigned seq;
@@ -53,8 +55,6 @@ extern Product **D_0064A238;
 extern unsigned D_0064A23C;
 extern unsigned D_0064A240;
 extern int D_0064A244;
-extern void (*D_0064A2E0)(int, Result *, int);
-extern char D_00853540[];
 
 void *memcpy(void *, const void *, unsigned);
 char *strcpy(char *, const char *);
@@ -67,32 +67,31 @@ int func_0050A5D8(Product ***);
 int func_0050F488(void);
 int func_0050F5A0(Product *);
 int func_0050F5E8(Query *, Product **);
-void func_0053A860(void *);
 
 void func_00508840(Packet *p)
 {
     Result res;
     Query q;
-    int addr = 0;
+    void *user = 0;
     Product *blk;
     int err = p->error;
 
     res.list = 0;
     res.count = 0;
-    memcpy(&addr, p->addr, 4);
+    memcpy(&user, p->user, sizeof(user));
     if (err != 0) {
         D_0064A234 = 4;
-        if (D_0064A2E0 != 0) D_0064A2E0(err, &res, addr);
+        if (D_0064A2E0 != 0) D_0064A2E0(err, &res, user);
         return;
     }
     D_0064A230 = p->seq;
     if (p->type == 4) {
         if (D_0064A2E0 != 0) {
             if (D_0064A228 >= D_0064A230) {
-                func_0053A860(D_00853540);
+                func_0053A860(&D_00853540);
                 D_0064A234 = 5;
             }
-            D_0064A2E0(3, &res, addr);
+            D_0064A2E0(3, &res, user);
         }
         return;
     }
@@ -161,10 +160,10 @@ void func_00508840(Packet *p)
     if (D_0064A244 == 3 || D_0064A244 == 4) {
         if (D_0064A2E0 != 0) {
             if (D_0064A228 >= D_0064A230) {
-                func_0053A860(D_00853540);
+                func_0053A860(&D_00853540);
                 D_0064A234 = 5;
             }
-            D_0064A2E0(err, &res, addr);
+            D_0064A2E0(err, &res, user);
         }
     }
 }
