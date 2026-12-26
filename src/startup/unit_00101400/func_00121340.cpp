@@ -14,7 +14,7 @@ f32 func_00490860(Disp *);
 void func_00490890(Disp *, f32, f32);
 int func_00490950(Disp *, char *, ...);
 void func_004A7288(f32, f32, f32, f32, f32, f32);
-int func_004AB2E8(f32, f32, f32);
+extern "C" void func_004AB2E8(f32, f32, f32);
 }
 extern "C" void func_00121340(Obj *a, f32 fparg0) {
     f32 s = a->f2BC * 4.0f;

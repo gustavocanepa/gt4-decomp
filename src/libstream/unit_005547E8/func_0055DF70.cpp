@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* Field and packet names are inferred from EE-side data flow; the IOP-side contract is unverified. */
 /* SPU2 packet builder: updates every voice under the sound lock, then for each of the two
  * cores gathers the per-voice dirty state into a CorePacket, commits the core masks and the
  * master volume / effect settings, and hands a copy of the whole packet to func_0055E6D0.
@@ -15,7 +16,7 @@ extern "C" void func_0055E6D0(const void *);
 
 struct Voice {
     u8 pad00[0x1E];
-    u8 mute;          /* 0x1E */
+    u8 hold;          /* 0x1E */
     u8 pad1F[6];
     u8 dry;           /* 0x25 */
     u8 reverb;        /* 0x26 */
@@ -23,19 +24,19 @@ struct Voice {
     u8 noise;         /* 0x28 */
     u8 restart;       /* 0x29 */
     u8 addrDirty;     /* 0x2A */
-    u8 adsrDirty;     /* 0x2B */
-    u8 volDirty;      /* 0x2C */
-    u8 pitchDirty;    /* 0x2D */
+    u8 levelsDirty;   /* 0x2B */
+    u8 pitchDirty;    /* 0x2C */
+    u8 f2DDirty;      /* 0x2D */
     u8 f2EDirty;      /* 0x2E */
     u8 pad2F[0x74 - 0x2F];
-    int volScale;     /* 0x74 */
+    int pitchScale;   /* 0x74 */
     u8 pad78[0x8C - 0x78];
     int addr;         /* 0x8C */
-    u16 volume;       /* 0x90 */
-    u16 pitch;        /* 0x92 */
+    u16 pitch;        /* 0x90 */
+    u16 f92;          /* 0x92 */
     u16 f94;          /* 0x94 */
-    u16 adsr1;        /* 0x96 */
-    u16 adsr2;        /* 0x98 */
+    u16 levelL;       /* 0x96 */
+    u16 levelR;       /* 0x98 */
     u8 pad9A[0xE0 - 0x9A];
 };
 
@@ -83,11 +84,11 @@ template <class T> static inline T take(T &value)
 
 struct VoiceParam {
     u16 mask;
-    s16 volume;
-    u16 adsr1;
-    u16 adsr2;
+    s16 pitch;
+    u16 levelL;
+    u16 levelR;
     int addr;
-    u16 pitch;
+    u16 f0C;
     u16 f0E;
 };
 
@@ -233,28 +234,28 @@ extern "C" void func_0055DF70(SoundManager *self)
                 voice->restart = 0;
                 voice->keyOff = 1;
             }
-            if (voice->volDirty) {
-                voice->volDirty = 0;
-                int volume = 0;
-                if (!voice->mute) volume = (voice->volume * voice->volScale) >> 12;
-                out.volume = volume;
+            if (voice->pitchDirty) {
+                voice->pitchDirty = 0;
+                int pitch = 0;
+                if (!voice->hold) pitch = (voice->pitch * voice->pitchScale) >> 12;
+                out.pitch = pitch;
                 mask |= 1;
             }
-            if (voice->adsrDirty) {
+            if (voice->levelsDirty) {
                 mask |= 6;
-                voice->adsrDirty = 0;
-                out.adsr1 = voice->adsr1 & 0x7FFF;
-                out.adsr2 = voice->adsr2 & 0x7FFF;
+                voice->levelsDirty = 0;
+                out.levelL = voice->levelL & 0x7FFF;
+                out.levelR = voice->levelR & 0x7FFF;
             }
             if (voice->addrDirty) {
                 mask |= 8;
                 voice->addrDirty = 0;
                 out.addr = voice->addr;
             }
-            if (voice->pitchDirty) {
+            if (voice->f2DDirty) {
                 mask |= 0x10;
-                voice->pitchDirty = 0;
-                out.pitch = voice->pitch;
+                voice->f2DDirty = 0;
+                out.f0C = voice->f92;
             }
             if (voice->f2EDirty) {
                 mask |= 0x20;

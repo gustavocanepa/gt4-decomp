@@ -5,12 +5,14 @@ struct Encoder { int err, detail, x8; Data d; };
 struct Obj { char pad[0xc]; Encoder enc; char pad2[0x85c - 0xc - sizeof(Encoder)]; State state; char pad3[0x87c - 0x85c - sizeof(State)]; char coord[16]; };
 extern "C" void func_0046C1C0(void *) throw();
 extern "C" void func_0046C218(void *) throw();
-extern "C" void func_00471170(void *, void *, int, int);
+struct JpegBlockEncoder;
+struct JpegRgbImage;
+extern "C" void func_00471170(JpegBlockEncoder *, JpegRgbImage *, int, int);
 extern "C" void func_00471550(void *, int, int);
 extern "C" int func_00471738(void *, void *, int);
 extern "C" int func_0046C520(Obj *self, int x, int y) {
     Encoder *in = &self->enc;
-    func_00471170(in, self->coord, x, y);
+    func_00471170((JpegBlockEncoder *)in, (JpegRgbImage *)self->coord, x, y);
     State *st = &self->state;
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < in->d.size[i][0] * in->d.size[i][1]; j++) {

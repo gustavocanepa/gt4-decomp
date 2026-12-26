@@ -1,7 +1,4 @@
-#include "types.h"
-
-struct Obj { char pad[4]; s32 unk4; s32 unk8; };
-
-extern "C" s32 func_0057CE60(Obj *arg0) {
-    return arg0->unk8 - arg0->unk4;
+#include "selection_range.h"
+extern "C" int func_0057CE60(SelectionRange *r) {
+    return r->max - r->min;
 }
