@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 24 of 80 instructions differ. Not part of the build. */
+/* NOT MATCHING: 14 of 80 instructions differ: `li 2` is set too early at the head of the switch (4), and two
+   loads of the second triple come before the first stores (10). Not part of the build. */
 #include "types.h"
 
 /*
@@ -41,10 +42,23 @@ extern "C" void func_001024A8(Out *out) {
     if (e->fn((char *)D_006182D0 + e->delta) == 0) return;
     Entry1 *r = &D_006182D0->vt->read;
     const PadState s = r->fn((char *)D_006182D0 + r->delta);
+    s32 value, axis, x, y;
     switch (s.kind) {
     case 1:
-        out->a.set(s.a.y, -s.a.z, -s.a.x);
-        out->b.set(-s.b.y, -s.b.x, -s.b.z);
+        value = s.a.y;
+        out->a.x = value;
+        axis = s.a.z;
+        value = -axis;
+        out->a.y = value;
+        axis = s.a.x;
+        value = -axis;
+        out->a.z = value;
+        x = -s.b.y;
+        y = -s.b.x;
+        axis = s.b.z;
+        out->b.x = x;
+        out->b.y = y;
+        out->b.z = -axis;
         break;
     case 2:
         out->a.x = s.a.x;
