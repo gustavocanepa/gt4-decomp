@@ -6,6 +6,7 @@
 #include "disc_record.h"
 
 #include "disc_file_state.h"
+#include "sector_cache.h"
 
 struct Info {
     int f0;
@@ -15,7 +16,6 @@ struct Info {
 
 extern "C" DirectoryRecord *func_00549130(signed char *path, unsigned base, unsigned *volumeSize) throw();
 extern "C" void func_00577F80(void);
-extern "C" int func_00548640(void *, unsigned int, unsigned int, int);
 extern "C" void *func_004AC430(int, int);
 extern "C" int func_004B3BD8(int, int);
 extern "C" void *func_00578CB0(int);

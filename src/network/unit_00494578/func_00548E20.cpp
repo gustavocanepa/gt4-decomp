@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "disc_record.h"
+#include "sector_cache.h"
 
 /* Scans the ISO9660 volume descriptors starting at sector base + 16. Each sector is read with
    func_00548A80 and must carry the "CD001" identifier (D_006C83D8, compared by func_00594470).
@@ -8,7 +9,6 @@
    out, the sector and the descriptor's checksum (func_00548D20) are stored in D_0086CD40/D_0086CD44
    and, for base 0, passed on to func_005485D8; returns 1. The set terminator, an unknown type, a
    failed read or a bad identifier return 0. */
-extern "C" unsigned char *func_00548A80(unsigned sector, int mode) throw();
 extern "C" int func_00594470(const char *a, const char *b, int n);
 extern "C" int func_00548D20(const unsigned char *sector);
 extern "C" void func_005485D8(unsigned sector, int sum);
