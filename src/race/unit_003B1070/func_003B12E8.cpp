@@ -21,7 +21,6 @@ extern "C" void func_004A7844(float,float,float);
 extern "C" void func_004A7988(float);
 extern "C" void func_004A79B0(float);
 extern "C" void func_004A79D8(float);
-extern "C" void func_004A7B60(const BoneMatrix *,int);
 extern "C" void func_003B12E8(char *self,char *matrices) {
  float a[16],b[16];
  if (*(int *)(self+0x6bc)==0) return;

@@ -12,8 +12,6 @@ extern "C" void func_004A5400();
 extern "C" void func_004A7698(int);
 extern "C" void func_004A7844(float, float, float);
 
-extern "C" void func_004A7B60(const BoneMatrix *, int);
-
 extern "C" void func_003D0BD0(void *self, int arg1, const BoneMatrix *bones, float *pos)
 {
     int count;

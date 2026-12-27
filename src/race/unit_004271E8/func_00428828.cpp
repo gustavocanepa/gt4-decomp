@@ -25,7 +25,6 @@ void func_004A53F8();
 void func_004A7454();
 void func_004A7844(float,float,float);
 void func_004A5400();
-void func_004A7B60(const BoneMatrix*,int);
 extern char D_006A4BA8[];
 void func_00428828(Self *self,int index,int a,int b,void *buffer,void *render,float *out,float time,float blend) {
  Context ctx;
