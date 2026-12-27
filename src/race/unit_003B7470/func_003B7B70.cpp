@@ -1,9 +1,19 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+struct Vec3 { float x, y, z; };
+
+/* One entry of the list walked by func_00397BA0 (0x20 bytes): a probe index, a position and an axis. */
+struct Source {
+    int probe;
+    Vec3 pos;
+    Vec3 axis;
+    int unk1C;
+};
+
 struct Hit {
-    float pos[3];
+    Vec3 pos;
     float dist;
     int flag;
-    int *src;
+    Source *src;
 };
 
 struct Probe {
@@ -27,29 +37,29 @@ struct World {
     Probe probes[1];
 };
 
-extern "C" int func_003B7C98(World *w, float *a, float *b, int *src, float x, float y);
-extern "C" float func_003B7DD8(World *w, float *a, int *src, float x);
-extern "C" int func_003B7EE8(World *w, float *b, float x, float y);
+extern "C" int func_003B7C98(World *w, Vec3 *view, Vec3 *screen, Vec3 *in, float radius, float near);
+extern "C" float func_003B7DD8(World *w, Vec3 *view, Vec3 *axis, float power);
+extern "C" int func_003B7EE8(World *w, Vec3 *screen, float x, float y);
 
-extern "C" void func_003B7B70(World *w, int *src)
+extern "C" void func_003B7B70(World *w, Source *src)
 {
-    float a[4];
-    float b[4];
+    Vec3 a;
+    Vec3 b;
 
     if (w->count < 100) {
         Hit *h = &w->hits[w->count];
-        Probe *p = &w->probes[*src];
-        if (func_003B7C98(w, a, b, src + 1, p->f10, p->f28)) {
-            float d = func_003B7DD8(w, a, src + 4, p->f18);
+        Probe *p = &w->probes[src->probe];
+        if (func_003B7C98(w, &a, &b, &src->pos, p->f10, p->f28)) {
+            float d = func_003B7DD8(w, &a, &src->axis, p->f18);
             if (d < 0.0f)
                 h->flag = 0;
             else if (w->skip)
                 h->flag = 1;
             else
-                h->flag = func_003B7EE8(w, b, 1.0f, p->f2C);
-            h->pos[0] = a[0];
-            h->pos[1] = a[1];
-            h->pos[2] = a[2];
+                h->flag = func_003B7EE8(w, &b, 1.0f, p->f2C);
+            h->pos.x = a.x;
+            h->pos.y = a.y;
+            h->pos.z = a.z;
             h->dist = d;
             h->src = src;
             w->count++;
