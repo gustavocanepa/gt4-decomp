@@ -1,12 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 59 of 601 instructions differ (41 aligned diff-lines). Not part of the build. */
-/* Leg IK pass (inferred): places both hips in world space, derives a knee pole per leg from the
- * grip targets, solves each two-bone chain with func_00420510, bends the knees by Params::bend,
- * copies the shin end into the feet and twists/rolls each foot.
- * What is left (see attempts.jsonl): global-alloc ties 1.0 (11 refs over 722 insns, 457) with
- * 0.0 (5 over 222, 450) and so gives 1.0 $f22 and 0.0 $f24 (retail: the other way round); sched2
- * hoists the PI load to the entry (retail: after the second func_00418880); the hip field loads
- * and the target-pointer reloads before both func_00420510 calls are one slot apart. */
+/* func_0041E678 (inferred): poses the driver's legs. Places both hips in world space, derives a knee
+ * pole for each leg from the direction to its grip target and Params::lift, solves each two-bone leg
+ * with func_00420510, bends the knees by Params::bend, puts the feet at the ends of the shins and
+ * applies the twist and roll of each foot. Writes the reached flags to `res` and the poles to `dbg`
+ * if given. Returns 1. Rotations come in pairs: [0] is the left leg, [1] the right.
+ * Type, field and helper names are inferred. */
 typedef int s32;
 typedef float f32;
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -14,16 +12,23 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 struct Vec {
     union { u128 q; struct { f32 x, y, z, w; }; };
     Vec() {}
-    Vec(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
-    Vec(const f32 &a, const f32 &b, const f32 &c, const f32 &d) { x = a; y = b; z = c; w = d; }
+    f32 &X() { return x; }
+    f32 &Y() { return y; }
+    f32 &Z() { return z; }
+    f32 &W() { return w; }
+    const f32 &X() const { return x; }
+    const f32 &Y() const { return y; }
+    const f32 &Z() const { return z; }
+    Vec(f32 a, f32 b, f32 c) { X() = a; Y() = b; Z() = c; }
+    Vec(const f32 &a, const f32 &b, const f32 &c, const f32 &d) { X() = a; Y() = b; Z() = c; W() = d; }
     Vec(const Vec &v) { q = v.q; }
     Vec &operator=(const Vec &v) { q = v.q; return *this; }
-    Vec &operator-=(const Vec &v) { f32 &tx = x, &ty = y, &tz = z; const f32 &vx = v.x, &vy = v.y, &vz = v.z; tx -= vx; ty -= vy; tz -= vz; return *this; }
+    Vec &operator-=(const Vec &v) { X() -= v.X(); Y() -= v.Y(); Z() -= v.Z(); return *this; }
     Vec &operator*=(f32 s) { x *= s; y *= s; z *= s; return *this; }
     void set(const f32 &a, const f32 &b, const f32 &c) { x = a; y = b; z = c; }
-    void setNeg(const Vec &v) { f32 &tx = x, &ty = y, &tz = z; tx = -v.x; ty = -v.y; tz = -v.z; }
+    void setNeg(const Vec &v) { X() = -v.x; Y() = -v.y; Z() = -v.z; }
     Vec operator-() const { Vec r; r.setNeg(*this); return r; }
-    Vec xyz() const { return Vec(x, y, z); }
+    Vec xyz() const { return Vec(X(), Y(), Z()); }
     Vec point() const { return Vec(x, y, z, 1.0f); }
     f32 lengthSq() const { return x * x + y * y + z * z; }
 } __attribute__((aligned(16)));
@@ -85,8 +90,10 @@ struct Body {
 
 struct Grip {
     char pad0[0x20];
-    Vec targetL;        /* 0x20 */
-    Vec targetR;        /* 0x30 */
+    Vec targetL_;       /* 0x20 */
+    Vec targetR_;       /* 0x30 */
+    const Vec &targetL() const { return targetL_; }
+    const Vec &targetR() const { return targetR_; }
 };
 
 struct Params {
@@ -114,7 +121,6 @@ struct Debug {
     char pad[0xD0];
     Vec poleL;
     Vec poleR;
-    void setPoles(const Vec *l, const Vec *r) { if (l) poleL = *l; if (r) poleR = *r; }
 };
 
 extern "C" {
@@ -153,8 +159,7 @@ static inline f32 dot(const Vec &a, const Vec &b) { f32 bx = b.x, ax = a.x, by =
 static inline f32 maxf(const f32 &a, const f32 &b) { f32 r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline f32 minf(const f32 &a, const f32 &b) { f32 r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline f32 clampf(const f32 &v, const f32 &lo, const f32 &hi) { return minf(maxf(v, lo), hi); }
-template <class T> static inline T clampT(const T &v, const T &lo, const T &hi) { return minf(maxf(v, lo), hi); }
-static inline f32 angleBetween(const Vec &a, const Vec &b) { f32 c = dot(a, b); return PI_2_ - func_0059D2A0(clampT(c, -1.0f, 1.0f)); }
+static inline f32 angleBetween(const Vec &a, const Vec &b) { f32 c = dot(a, b); return PI_2_ - func_0059D2A0(clampf(c, -1.0f, 1.0f)); }
 static inline void rotX(Quat *q, const Angle &a) { func_00487A58(q, a.a); }
 static inline void setRot(Quat *q, const Vec &axis, const Angle &a) { func_00487830(q, &axis, a.a); }
 static inline void turn(Quat *q, const Vec &axis, const Angle &a) { func_004878C0(q, &axis, a.a); }
@@ -169,22 +174,22 @@ static inline void legPoles(Params *p, Body *b, Grip *g, Vec &right, Vec &left, 
     func_00421C58(&xf.m, &b->rot);
     right.set(m.f[0][0], m.f[0][1], m.f[0][2]);
     left = -right;
-    Vec dL = g->targetL - func_004187A0(&xf, &b->hipOfsL);
-    Vec dR = g->targetR - func_004187A0(&xf, &b->hipOfsR);
+    Vec dL = g->targetL() - func_004187A0(&xf, &b->hipOfsL);
+    Vec dR = g->targetR() - func_004187A0(&xf, &b->hipOfsR);
     dL = normalized(mt * dL);
     dR = normalized(mt * dR);
-    Quat qL, qR;
-    rotX(&qL, Angle(p->liftL * 0.5f * PI));
-    rotX(&qR, Angle(p->liftR * -0.5f * PI));
-    func_00488948(&qL, &D_00622B40, &dL);
-    func_00488948(&qR, &D_00622B40, &dR);
-    poleL = func_00421DC0(&qL);
-    poleR = func_00421DC0(&qR);
+    Quat q[2];
+    rotX(&q[0], Angle(p->liftL * 0.5f * PI));
+    rotX(&q[1], Angle(p->liftR * -0.5f * PI));
+    func_00488948(&q[0], &D_00622B40, &dL);
+    func_00488948(&q[1], &D_00622B40, &dR);
+    poleL = func_00421DC0(&q[0]);
+    poleR = func_00421DC0(&q[1]);
     poleL = m * poleL;
     poleR = m * poleR;
 }
 
-extern "C" s32 func_0041E678(Params *p, Body *b, Grip *g, s32 unused, Result *res, Debug *dbg) {
+extern "C" s32 func_0041E678(Params *p, Body *b, Grip *g, const Vec *unused, Result *res, Debug *dbg) {
     Vec hipL = b->hipOfsL.point();
     Vec hipR = b->hipOfsR.point();
     Result local;
@@ -195,14 +200,16 @@ extern "C" s32 func_0041E678(Params *p, Body *b, Grip *g, s32 unused, Result *re
     Vec right, left;
     Vec poleL, poleR;
     legPoles(p, b, g, right, left, poleL, poleR);
-    if (dbg)
-        dbg->setPoles(&poleL, &poleR);
+    if (dbg) {
+        dbg->poleL = poleL;
+        dbg->poleR = poleR;
+    }
     {
         Angle minAngle;
         Degree five(5.0f);
         minAngle.set(five);
         func_00420510(&flag, &b->upperL, &b->lowerL, func_0041B9D8(&b->upperL), func_0041B9D8(&b->lowerL), &poleL,
-                      &hipL.xyz(), &g->targetL, &D_00622B40, &D_00622B20, 0.0f, minAngle, 0);
+                      &hipL.xyz(), &g->targetL(), &D_00622B40, &D_00622B20, 0.0f, minAngle, 0);
         res->setReachedL(flag);
     }
     {
@@ -210,7 +217,7 @@ extern "C" s32 func_0041E678(Params *p, Body *b, Grip *g, s32 unused, Result *re
         Degree five(5.0f);
         minAngle.set(five);
         func_00420510(&flag, &b->upperR, &b->lowerR, func_0041B9D8(&b->upperR), func_0041B9D8(&b->lowerR), &poleR,
-                      &hipR.xyz(), &g->targetR, &D_00622B40, &D_00622B20, 0.0f, minAngle, 0);
+                      &hipR.xyz(), &g->targetR(), &D_00622B40, &D_00622B20, 0.0f, minAngle, 0);
         res->setReachedR(flag);
     }
     Vec kneeL = func_00421DC0(&b->lowerL.rot);
@@ -223,32 +230,33 @@ extern "C" s32 func_0041E678(Params *p, Body *b, Grip *g, s32 unused, Result *re
     else if (angR < 0.0f) angR = 0.0f;
     angL *= p->bendL * 0.5f;
     angR *= p->bendR * 0.5f;
-    Quat qL = b->lowerL.rot;
-    Quat qR = b->lowerR.rot;
-    Quat rL, rR;
-    setRot(&rL, func_0041B9E0(&b->lowerL), Angle(angL));
-    setRot(&rR, func_0041B9E0(&b->lowerR), Angle(-angR));
-    qL *= rL;
-    qR *= rR;
-    b->lowerL.rot = qL;
-    b->lowerR.rot = qR;
+    Quat q[2];
+    q[0] = b->lowerL.rot;
+    q[1] = b->lowerR.rot;
+    Quat bend[2];
+    setRot(&bend[0], func_0041B9E0(&b->lowerL), Angle(angL));
+    setRot(&bend[1], func_0041B9E0(&b->lowerR), Angle(-angR));
+    q[0] *= bend[0];
+    q[1] *= bend[1];
+    b->lowerL.rot = q[0];
+    b->lowerR.rot = q[1];
     b->footL.pos = func_0041B898(&b->lowerL);
     b->footR.pos = func_0041B898(&b->lowerR);
-    qL *= rL;
-    qR *= rR;
-    b->footL.rot = qL;
-    b->footR.rot = qR;
+    q[0] *= bend[0];
+    q[1] *= bend[1];
+    b->footL.rot = q[0];
+    b->footR.rot = q[1];
     f32 twL = (p->twistL - 0.5f) * LIM;
     f32 twR = (p->twistR - 0.5f) * -LIM;
-    turn(&qL, func_0041B9E0(&b->footL), Angle(twL));
-    turn(&qR, func_0041B9E0(&b->footR), Angle(twR));
+    turn(&q[0], func_0041B9E0(&b->footL), Angle(twL));
+    turn(&q[1], func_0041B9E0(&b->footR), Angle(twR));
     f32 rollL = p->rollL;
     f32 rollR = -Angle(p->rollR).value();
-    Vec axisL = func_00421D50(&qL);
-    Vec axisR = -func_00421D50(&qR);
-    turn(&qL, axisL, rollL);
-    turn(&qR, axisR, rollR);
-    b->footL.rot = qL;
-    b->footR.rot = qR;
+    Vec axisL = func_00421D50(&q[0]);
+    Vec axisR = -func_00421D50(&q[1]);
+    turn(&q[0], axisL, rollL);
+    turn(&q[1], axisR, rollR);
+    b->footL.rot = q[0];
+    b->footR.rot = q[1];
     return 1;
 }
