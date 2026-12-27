@@ -5,6 +5,10 @@
  * cache is full, the buffer of the entry unused for longest. The returned data stays valid until its
  * entry is reused. A failed read returns 0 and leaves the entry marked invalid.
  *
+ * The capacity must be positive: a full cache takes its buffer from an existing entry, and
+ * `added.data` is set only when an entry has a nonzero age. Only an entry whose read has just failed
+ * has age 0, so the game's capacity of 6 always leaves one to reuse.
+ *
  * With a full cache the loop that closes the gap stops one entry early (at count - 2), and the loop
  * that opens a new one starts there; both are as in the original. */
 unsigned char *func_00548A80(unsigned int sector, int mode) throw()
