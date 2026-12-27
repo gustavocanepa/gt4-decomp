@@ -1,7 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 3 of 303 instructions differ. Not part of the build.
+/* NOT MATCHING: 12 of 303 instructions differ. Not part of the build.
  *
- * What's left: the projected y value. The original keeps it in $f3 for its whole life (its only three
+ * Nine of them are the order in which the arguments of func_004A6668 are set up. An earlier version of
+ * this draft declared that function as returning f32, which hid them (3 of 303); it returns nothing.
+ *
+ * The other three: the projected y value. The original keeps it in $f3 for its whole life (its only three
  * uses are `lwc1 $f3,0x114($sp)`, `neg.s $f20,$f3` and `div.s $f21,$f0,$f3`); this source puts it in
  * $f21, sharing a variable with the quotient `a`. Given its own variable it gets $f2 and z moves to $f3.
  *
@@ -59,7 +62,7 @@ extern "C" void func_004A2A10(s32);
 extern "C" void func_004A5348(s32);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
-extern "C" f32 func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void func_004A74B4(Mtx *);
 extern "C" void func_004A7550(Mtx *);
 extern "C" void func_004A7698(Mtx *);

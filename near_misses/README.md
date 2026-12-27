@@ -15,16 +15,16 @@ This is a snapshot from 2026-12-05.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
-| [001024A8](func_001024A8.cpp) | 24 | 80 | ee-gcc2.96-no-strict-aliasing |
+| [001024A8](func_001024A8.cpp) | 14 | 80 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
 | [00580CD8](func_00580CD8.c) | 4 | 186 | ee-gcc2.9-991111 |
-| [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
-| [004AB6D8](func_004AB6D8.c) | 13 | 150 | ee-gcc2.96-no-strict-aliasing |
+| [00216988](func_00216988.cpp) | 12 | 303 | ee-gcc2.96-no-strict-aliasing |
+| [004AB6D8](func_004AB6D8.c) | 6 | 150 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 1 | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
-| [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
+| [0011A2D8](func_0011A2D8.cpp) | 8 (92 without a do-while barrier) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
