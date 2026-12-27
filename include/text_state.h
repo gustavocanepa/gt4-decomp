@@ -101,4 +101,16 @@ typedef char TextLine_size_check[sizeof(TextLine) == 0x1C ? 1 : -1];
 typedef char TextState_line_check[(u32)&((TextState *)0)->line == 0x84 ? 1 : -1];
 typedef char TextState_next_check[(u32)&((TextState *)0)->next_code == 0xA0 ? 1 : -1];
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* The width of a text; 0 when wrapping is on. The first formats its text, the second takes it as it is. */
+f32 func_00490A98(TextState *self, const char *format, ...);
+f32 func_00490B38(TextState *self, const char *text);
+/* Moves x on by `advance`. Returns 1 while it stays left of the right edge or the text is aligned, else 0. */
+s32 func_00490660(TextState *self, f32 advance);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

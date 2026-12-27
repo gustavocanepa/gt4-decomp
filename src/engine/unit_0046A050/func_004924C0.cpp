@@ -1,7 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "text_state.h"
 extern int D_00624988;
-extern "C" bool func_00490660(TextState *,float);
 extern "C" void func_00490760(TextState *);
 extern "C" void func_00491F98();
 extern "C" void func_004923F8(WideImage *,float,float,float,float);

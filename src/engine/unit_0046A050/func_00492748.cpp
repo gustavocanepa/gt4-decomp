@@ -3,7 +3,6 @@
 extern s32 D_00624988;
 extern "C" void func_00491F98(void);
 extern "C" void func_004923F8(WideImage *, f32, f32, f32, f32);
-extern "C" s32 func_00490660(TextState *, f32);
 
 
 extern "C" s32 func_00492748(s32 code, DrawWide draw, TextState *t) {
