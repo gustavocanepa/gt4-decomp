@@ -8,6 +8,8 @@ typedef struct PoolEntry {
 } PoolEntry;
 typedef char PoolEntrySizeCheck[sizeof(PoolEntry) == 8 ? 1 : -1];
 
+struct ConversionDictionary;
+
 /* Known prefix; the complete object has additional fields used by other functions. */
 typedef struct ConversionContext {
     char pad0[0x10];
@@ -16,7 +18,7 @@ typedef struct ConversionContext {
     unsigned char *initialized;
     unsigned short *maxUsed;
     unsigned short *lastIndex;
-    void *dictionary;
+    struct ConversionDictionary *dictionary; /* conversion_dictionary.h */
 } ConversionContext;
 
 #ifdef __cplusplus
