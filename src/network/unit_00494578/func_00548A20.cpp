@@ -1,22 +1,14 @@
-#include "types.h"
+#include "sector_cache.h"
 
-struct Blk {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    s32 wC;
-    s32 w10;
-};
+/* The entries come first, then the sector buffers on a 64-byte boundary. */
+void func_00548A20(void *memory, int size)
+{
+    SectorCache *cache = &D_0064C3D0;
+    unsigned int n;
 
-extern struct Blk D_0064C3D0;
-
-extern "C" void func_00548A20(s32 arg0, s32 arg1) {
-    struct Blk *g = &D_0064C3D0;
-    u32 n;
-
-    g->w4 = 0;
-    n = (u32)(arg1 - 0x40) / 0x80C;
-    g->wC = arg0;
-    g->w0 = (s32)n;
-    g->w10 = (arg0 + (s32)(n * 12) + 0x3F) & ~0x3F;
+    cache->count = 0;
+    n = (unsigned int)(size - 0x40) / (sizeof(SectorCacheEntry) + 0x800);
+    cache->entries = (SectorCacheEntry *)memory;
+    cache->capacity = n;
+    cache->buffers = (unsigned char *)(((int)memory + (int)(n * sizeof(SectorCacheEntry)) + 0x3F) & ~0x3F);
 }

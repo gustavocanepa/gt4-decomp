@@ -1,10 +1,14 @@
-# 00548A80: sorted sector-cache near miss
+# 00548A80: sorted sector cache
 
-This function is **unmatched: 5 of 167 instructions differ**. The readable draft is
-[near_misses/func_00548A80.cpp](../near_misses/func_00548A80.cpp). It is not installed
-in `src/`, built, linked or counted as recovered code. OpenAI Codex assisted with
-source reconstruction, experiments, compiler tracing, documentation and submission.
-Names and layouts below are descriptive, not recovered original declarations.
+**Solved on 2026-12-27**: [func_00548A80.cpp](../src/network/unit_00494578/func_00548A80.cpp) matches all
+167 instructions. One local holds the middle of the binary search and then the capacity, so the capacity
+is not local to one block, as the allocator trace below called for. In a variable of its own it leaves 5
+differences, in `low` or `position` 2, in `last` 24 and in the move index 44. The original bound needs no
+saved copy: the count is read again after the search. `sector_cache.h` holds the layout.
+
+The rest of this note describes the earlier near miss (5 of 167), whose draft is in the git history at
+`near_misses/func_00548A80.cpp`. OpenAI Codex assisted with that research. Names and layouts are
+descriptive, not recovered original declarations.
 
 ## Upstream comparison and reproduction
 
