@@ -5,9 +5,10 @@ struct V {
     V() {}
     V(const V &o) { *(u128 *)this = *(const u128 *)&o; }
 } __attribute__((aligned(16)));
-extern "C" void func_00487390(int a, V *out);
-extern "C" V func_00421DC0(int a) {
+struct Quat;
+extern "C" void func_00487390(const Quat *q, V *out);
+extern "C" V func_00421DC0(const Quat *q) {
     V r;
-    func_00487390(a, &r);
+    func_00487390(q, &r);
     return r;
 }

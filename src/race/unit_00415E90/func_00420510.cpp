@@ -14,13 +14,12 @@ struct Q : V { Q() {} };
 struct Angle { float x; Angle(float a) : x(a) {} Angle(const Angle &a) : x(a.x) {} };
 struct Entry { short delta, index; void (*fn)(V *, void *); };
 struct Joint { V pos; Q rot; Entry *vt; };
-struct Frame { V pos; Q rot; };
 extern "C" float func_0059D2A0(float);
 extern "C" void func_0048D4C0(V *, const V *, const V *);
 extern "C" void func_00487830(Q *, const V *, float);
 extern "C" void func_004878C0(Q *, const V *, float);
 extern "C" V Numerical_Math__Quaternion__rotate(Q *, const V &);
-extern "C" void func_00488B98(Q *, void *, void *, const V *, const V *);
+extern "C" void func_00488B98(Q *, const V *, const V *, const V *, const V *);
 static inline float sqrtf_(float a) { float r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(a)); return r; }
 static inline float maxf(float a, float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
 static inline float minf(float a, float b) { float r; __asm__("min.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
@@ -34,8 +33,11 @@ static inline V cross(const V &a, const V &b) { V r; func_0048D4C0(&r, &a, &b); 
 static inline void setRot(Q *q, const V &axis, const Angle &a) { func_00487830(q, &axis, a.x); }
 static inline void addRot(Q *q, const V &axis, const Angle &a) { func_004878C0(q, &axis, a.x); }
 static inline V getEnd(Joint *j) { Entry *e = j->vt + 1; return ((V (*)(void *))e->fn)((char *)j + e->delta); }
-extern "C" int func_00420510(int *flag, Joint *j, Frame *out, const V *pole, const V *base, const V *target,
-                             void *p0, void *p1, float l1, float l2, float tol, const float *minAngle) {
+/* Two-bone IK: poses `upper` and `lower` so that the end of the second bone reaches `target` from `base`,
+ * bending towards `pole`. l1 and l2 are the bone lengths. Clears *flag if the target is out of reach.
+ * Both callers pass 0 as the last argument; it is never read here. Names are inferred. */
+extern "C" int func_00420510(int *flag, Joint *upper, Joint *lower, float l1, float l2, const V *pole, const V *base, const V *target,
+                             const V *axisRef, const V *upRef, float tol, const Angle &minAngle, int mode) {
     int result = 1;
     float adiff = fabsf_(l1 - l2);
     float sum = l1 + l2;
@@ -63,22 +65,22 @@ extern "C" int func_00420510(int *flag, Joint *j, Frame *out, const V *pole, con
     float b2 = l2 * l2;
     float angA = acosf_((d2 + a2 - b2) / ((len + len) * l1));
     float angB = acosf_((a2 + b2 - d2) / ((l1 + l1) * l2));
-    if (angB < *minAngle) angB = *minAngle;
+    if (angB < minAngle.x) angB = minAngle.x;
     V dir = d * (1.0f / len);
     V axis = normalize(cross(dir, *pole));
     Q q;
     setRot(&q, axis, Angle(0x1.921fb4p+0f));
     V up = Numerical_Math__Quaternion__rotate(&q, dir);
-    func_00488B98(&q, p0, p1, &dir, &up);
+    func_00488B98(&q, axisRef, upRef, &dir, &up);
     addRot(&q, axis, Angle(angA));
-    j->pos = *base;
-    j->rot = q;
-    V elbow = getEnd(j);
+    upper->pos = *base;
+    upper->rot = q;
+    V elbow = getEnd(upper);
     axis = cross(elbow - *base, dir);
     axis = normalize(axis);
     angB = 0x1.921fb4p+1f - angB;
     addRot(&q, axis, Angle(angB));
-    out->pos = elbow;
-    out->rot = q;
+    lower->pos = elbow;
+    lower->rot = q;
     return result;
 }
