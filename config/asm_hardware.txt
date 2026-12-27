@@ -1,0 +1,5 @@
+# Functions that may call a named hardware helper of include/ee_hardware.h (see tools/asm_policy.py).
+# One "ADDRESS HELPER" per line; any other address or helper is refused. Discussed in PR #356.
+00562820 WaitDmacCondition
+00568248 WaitDmacCondition
+004A03C0 StartPerformanceCounters
