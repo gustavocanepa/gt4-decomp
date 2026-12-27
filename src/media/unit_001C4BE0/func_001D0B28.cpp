@@ -5,6 +5,8 @@
 #include <stl_uninitialized.h>
 #include <stl_vector.h>
 
+#include "file_key.h"
+
 typedef int s32;
 typedef char u8;
 extern "C" void func_00575DA0(int p) throw();
@@ -37,15 +39,10 @@ public:
 };
 
 extern char D_00695120[];
-/* a 64-bit stamp returned in a register by the owner (func_001CD840); bits 32..48 name the file */
-struct Stamp {
-    long long v;
-    int id() const { return (int)(v >> 32) & 0x1FFFF; }
-};
 struct Self {
     char pad0[0x78];
     char name[0x20];
-    Stamp stamp() __asm__("func_001CD840");
+    FileKey key() __asm__("func_001CD840");
 };
 struct Src { int a; char *start; char *finish; };
 extern "C" void func_0057DA20(char *, const char *, ...);
@@ -56,8 +53,8 @@ extern "C" void func_001D4D10(u8 *, s32, s32, s32, float, float);
 extern "C" s32 func_001CCEC8(Self *, void *, u8 *, s32, s32);
 
 extern "C" s32 func_001D0B28(Self *self, void *arg1, void *arg2, s32 arg3) {
-    Stamp t = self->stamp();
-    func_0057DA20(self->name, D_00695120, t.id());
+    FileKey key = self->key();
+    func_0057DA20(self->name, D_00695120, key.slot());
     if (!func_001CF400(self, arg1)) return 1;
     Src *src = func_00335638(arg2);
     s32 n = src->finish - src->start;
