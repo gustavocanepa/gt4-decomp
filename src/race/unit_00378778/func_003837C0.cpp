@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 struct Vec {float x,y,z; float &X(){return x;} float &Y(){return y;} float &Z(){return z;} };
-struct Obj {char pad[0x100]; char matrix[0x40]; int frame; char p144[0x3c]; void *rng; void *scene; char controllers[0x14c]; float roll; Vec from, to, aimFrom, aimTo; float duration, timeout; unsigned long flags;};
+struct Obj {char pad[0x100]; char matrix[0x40]; int frame; char p144[0x3c]; void *rng; CourseScene *scene; char controllers[0x14c]; float roll; Vec from, to, aimFrom, aimTo; float duration, timeout; unsigned long flags;};
 struct Entry {char pad[0x18]; void *car;};
 struct Context {char pad[0x10]; Entry *entry;};
 extern "C" {
@@ -10,7 +11,7 @@ void func_0036F710(void*,float,float,float,float); float func_0036F778(void*,flo
 void func_00384928(void*,void*,float,float); float func_00384A20(void*);
 void func_00384E58(void*,void*,float,float,float); void func_00384EE8(void*,void*,int,float,float);
 void func_003FCE70(void*); void func_003FCEA8(void*,void*,void*,float);
-int func_003FE7B0(void*,void*,void*,void*,int*,float);
+int func_003FE7B0(CourseScene*,void*,void*,void*,int*,float);
 void func_004A0690(); void func_004A06F0(); void func_004A53F8(); void func_004A5400(); void func_004A7454(); void func_004A7550(void*);
 void func_004A7844(float,float,float); void func_004A7988(float); void func_004A79B0(float); void func_004A79D8(float);
 void func_005F5040(void*,void*); void func_005F5230(void*,void*); void func_005F5268(void*,void*);

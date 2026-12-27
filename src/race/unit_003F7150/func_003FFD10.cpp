@@ -4,7 +4,9 @@
  * ground below it); then, when the car has a body, random points at regular angles around it that
  * func_003FFA48 accepts, until the list is full. Names are inferred.
  * The original keeps the address of `dir` in a register through the last loop, which `dirp` gives;
- * that `d` had such a pointer too is inferred. */
+ * that `d` had such a pointer too is inferred.
+ * The list comes from malloc, which does not clear it, and only the high half of a spot's flags is
+ * cleared here. The low half keeps whatever was in that memory, as in the original. */
 #include "camera_spot.h"
 
 static inline float fsqrt(float x) {
@@ -15,7 +17,7 @@ static inline float fsqrt(float x) {
 
 struct CourseNode { int flags; float x, y, z; };
 struct Body;
-struct Race { char pad[0x80]; void *course; };
+struct Race { char pad[0x80]; CourseScene *course; };
 struct CarInfo { char pad[0x18]; Body *body; };
 struct Car { char pad[0x10]; CarInfo *info; };
 
@@ -32,14 +34,14 @@ extern "C" float func_0036EA50(const SpotVec *);
 extern "C" float func_0036EA98(const SpotVec *);
 extern "C" float func_0036EBE8(float, float, float);
 extern "C" int func_003FDC50(Race *, Car *, CourseNode **, int);
-extern "C" float func_003FE358(void *, SpotVec *, int *);
+extern "C" float func_003FE358(CourseScene *, SpotVec *, int *);
 extern "C" float func_00578598(void *);
-extern "C" unsigned func_003FFA48(float, void *, Body *, void *, SpotVec *, float *);
+extern "C" unsigned func_003FFA48(float, CourseScene *, Body *, void *, SpotVec *, float *);
 
 extern "C" void func_003FFD10(CameraSpotList *self, Race *race, Car *car, void *rng, CameraPlacement *current)
 {
     int idx = -1;
-    void *course = race->course;
+    CourseScene *course = race->course;
     func_003FF9A0(self);
     self->course = race->course;
     self->spots = (CameraSpot *)func_00575DC8(0x1D00);

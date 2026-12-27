@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 static inline float fsqrt(float x) {
     float r;
     __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x));
@@ -18,13 +19,13 @@ extern "C" float func_003F3738(void *) throw();
 extern "C" void func_003F3748(void *) throw();
 extern "C" void func_003FCE70(Self *) throw();
 extern "C" void func_003FCEA8(Self *, Vec3 *, void *, float) throw();
-extern "C" float func_003FE358(void *, float *, int *) throw();
-extern "C" int func_003FE7B0(void *, float *, Vec3 *, float *, int *, float) throw();
+extern "C" float func_003FE358(CourseScene *, float *, int *) throw();
+extern "C" int func_003FE7B0(CourseScene *, float *, Vec3 *, float *, int *, float) throw();
 extern "C" float func_00578598(void *);
 extern "C" float func_0057D1F0(float);
 extern "C" float func_0057D2B8(float) throw();
 
-extern "C" unsigned func_003FFA48(float ang, void *course, Obj *obj, void *rng, float *spot, float *ground)
+extern "C" unsigned func_003FFA48(float ang, CourseScene *course, Obj *obj, void *rng, float *spot, float *ground)
 {
     Vec3 pos;
     float v[3];

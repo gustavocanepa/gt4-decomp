@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-nsa-nosib */
+#include "course_scene.h"
 /* Places a camera at a random point around a car: resets the camera (func_00378CB8), picks a random field of view
  * (45 to 70 degrees), and when the context has a collision set, picks a random offset inside the car's bounding size
  * (func_003F37xx), transforms it by the car's matrix, and tries positions on a circle of radius r + 0.1 around it,
@@ -29,12 +30,11 @@ struct Cam {
     f32 fov;
 };
 
-struct Coll;
 struct Ctx {
     char pad0[0x60];
     char *list;
     char pad64[0x80 - 0x64];
-    Coll *coll;
+    CourseScene *coll;
 };
 
 static inline void initDir(Cam *c, f32 x, f32 y, f32 z) { c->dir.x = x; c->dir.y = y; c->dir.z = z; }
@@ -54,12 +54,12 @@ extern "C" f32 func_0057D1F0(f32);
 extern "C" f32 func_00344798(void *, f32);
 extern "C" f32 func_003447F8(void *, f32);
 extern "C" f32 func_00344828(void *, f32);
-extern "C" s32 func_003FE7B0(f32, Coll *, V3 *, V3 *, V3 *, s32 *);
-extern "C" f32 func_003FE358(Coll *, V3 *, s32 *);
+extern "C" s32 func_003FE7B0(f32, CourseScene *, V3 *, V3 *, V3 *, s32 *);
+extern "C" f32 func_003FE358(CourseScene *, V3 *, s32 *);
 
 extern "C" void func_00383D98(Cam *self, Ctx *ctx, s32 idx) {
     s32 seed = self->seed;
-    Coll *coll = ctx->coll;
+    CourseScene *coll = ctx->coll;
     V3 *dir = &self->dir;
     func_00378CB8(self);
     self->x148 = 0xF;
