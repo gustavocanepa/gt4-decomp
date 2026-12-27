@@ -1,4 +1,4 @@
-extern "C" void func_00395910(int, float *, int *, float *);
+extern "C" void func_00395910(void *, float *, int *, float *);
 extern "C" void func_004A0690(void);
 extern "C" void func_004A06F0(void);
 extern "C" void func_004A53F8(void);
@@ -8,7 +8,7 @@ extern "C" void func_004A7844(float, float, float);
 extern "C" void func_004A7A54(void);
 extern "C" void func_004A7AA8(void *, void *);
 
-extern "C" float func_003FE358(int a, float *p, int *q)
+extern "C" float func_003FE358(void *course, float *p, int *q)
 {
     float v[4];
     float r[4];
@@ -33,7 +33,7 @@ extern "C" float func_003FE358(int a, float *p, int *q)
     r[0] = v[0];
     r[1] = *vy;
     r[2] = *vz;
-    func_00395910(a, r, q, pl);
+    func_00395910(course, r, q, pl);
     if (*q >= 0 && pl[1] != 0.0f)
         res = -(r[0] * pl[0] + r[2] * pl[2] + pl[3]) / pl[1];
     func_004A5400();
