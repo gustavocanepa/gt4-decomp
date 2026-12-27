@@ -5,7 +5,7 @@ extern Obj D_006497B0;
 extern "C" void func_00503A90(Obj*) throw();
 extern "C" Node *func_00503D80(Obj*,int,int) throw();
 extern "C" void func_00504528(S*);
-extern "C" long func_00578560();
+#include "ee_time.h"
 extern "C" void func_00578B10(int);
 extern "C" int func_00504270(S *s,int a,int b) {
  Obj *o=s->obj;
@@ -18,12 +18,12 @@ extern "C" int func_00504270(S *s,int a,int b) {
  Node *n=func_00503D80(o,a,b);
  s->node=n;
  if(n) {
-  long start=func_00578560();
+  long start=(long)func_00578560();
   int v = 0x055d4a7f;
   while(!s->node->ready) {
    func_00504528(s);
    func_00578B10(10000);
-   if(func_00578560()-start>v) return 0;
+   if((long)func_00578560()-start>v) return 0;
   }
   return 1;
  }

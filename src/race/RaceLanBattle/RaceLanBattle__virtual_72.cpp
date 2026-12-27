@@ -29,7 +29,7 @@ extern "C" void RacePS2Base__raceEnd(void *);
 extern "C" void RaceDisplay__update(void *, float);
 extern "C" void RaceOrganization__raceRealTimeUpdate(void *, float);
 extern "C" s32 RaceLanControlManager__virtual_04(void *) throw();
-extern "C" s64 func_00578560(void);
+#include "ee_time.h"
 extern "C" void func_00337260(void *) throw();
 
 static inline Sub *subp(Self *self) { return (Sub *)((char *)self + 0xE488); }
@@ -48,13 +48,13 @@ extern "C" s32 RaceLanBattle__virtual_72(Self *self) {
         return 0;
     }
     if (RaceLanControlManager__virtual_04(subp(self)) == 0) {
-        if ((func_00578560() - self->fE460) > 0x4C4B3F || D_0064652C != 0) {
+        if (((s64)func_00578560() - self->fE460) > 0x4C4B3F || D_0064652C != 0) {
             func_00337260(self);
         }
         return 0;
     } else {
         self->fF374 = 1;
-        self->fE460 = func_00578560();
+        self->fE460 = (s64)func_00578560();
         return 1;
     }
 }

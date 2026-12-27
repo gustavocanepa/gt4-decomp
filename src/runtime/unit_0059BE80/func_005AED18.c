@@ -1,4 +1,6 @@
 /* compiler: ee-gcc2.9-991111 */
+#include "ee_time.h"
+
 typedef struct {
     int count, max_count, initial_count, waiting_threads;
     unsigned int attributes;

@@ -5,7 +5,7 @@ extern int D_00657A78;
 extern int D_00657A7C;
 extern u8 D_00875858[];
 extern unsigned int func_005835B0(int, int, int, int, u8 *);
-extern void func_005AED18(int);
+#include "ee_time.h"
 extern void func_005B0750(const char *, ...);
 extern void func_005B0F78(void *, int);
 

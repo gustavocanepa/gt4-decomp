@@ -5,7 +5,7 @@ struct Obj {
     int m3C;
 };
 
-extern "C" unsigned long func_00578560(void);
+#include "ee_time.h"
 
 extern "C" int func_001CBAD0(Obj *o, int x) {
     if (o->m3C == x)

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" u64 func_005B8450(void);
+#include "ee_time.h"
 
 /* Microseconds since start-up: the bus clock count (147.456 MHz) times 125 / 18432. */
 extern "C" u64 func_00578560(void) {

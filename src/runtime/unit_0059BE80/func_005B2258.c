@@ -1,8 +1,7 @@
 /* compiler: ee-gcc2.9-991111 */
 extern int func_005B19B0(void *, int, int, void *, int, void *, int,
                        void (*)(void *), void *);
-extern int func_005AED18(int);
-
+#include "ee_time.h"
 /* Retry failed RPC submissions with a capped exponential delay. The return
  * value reports failure, rather than returning the RPC routine's error code. */
 unsigned int func_005B2258(void *client, int command, int mode,

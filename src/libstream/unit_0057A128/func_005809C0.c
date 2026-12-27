@@ -3,7 +3,7 @@ extern int D_00655ED0;
 extern int D_00655EF4;
 extern char D_00657090[];
 extern char D_006CE0D8[];
-void func_005AED18(int);
+#include "ee_time.h"
 void func_005B0750(const char *, ...);
 int func_005B1BB0(void *);
 
