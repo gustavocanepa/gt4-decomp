@@ -5,7 +5,7 @@ struct Img { s32 w,h,pitch,unk,dst,src,extra; };
 struct Rect { s32 x,y,w,h,px,py; };
 struct Rec { char pad[0x34]; Rect bounds; };
 struct Obj { char pad[0x10]; Img img[4]; Img small[4]; Img work; Rec rec[4]; s32 value, value2; char pad244[0x2c]; s32 w,h; char pad278[0x1c]; s32 result,flag,x,y,rw,rh; char pad2ac[0x18]; s32 level,levy,x0,y0,w0,h0; };
-extern "C" void func_001C1678(s32,s32,s32,s32) throw();
+extern "C" s32 func_001C1678(s32,s32,s32,s32) throw();
 extern "C" void func_001C1760(s32,s32,s32,s32) throw();
 extern "C" void func_001C1850(s32,s32,s32,s32,s32) throw();
 extern "C" void func_001C18B0(s32,s32,s32,s32,s32) throw();

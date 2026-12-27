@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 extern "C" {
-s32 RaceEntryCar__update(s32);                     /* extern */
+void RaceEntryCar__update(s32);
 s32 func_004A6100(f32, f32, f32, f32);          /* extern */
 s32 func_004A74B4(s32);                         /* extern */
 
