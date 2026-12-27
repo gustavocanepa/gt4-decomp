@@ -1,7 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "conversion_candidate.h"
 extern "C" void *func_004C4070(void *, const void *, unsigned) throw();
-extern "C" int func_004C5EC0(ConversionContext *, unsigned short *, unsigned *, Candidate **, CandidateRecord *);
 
 extern "C" int func_004C5DC8(void *context, unsigned short *a1, unsigned *a2, CandidateRecord **out, CandidateRecord *last) {
     ConversionContext *a0 = (ConversionContext *)context;

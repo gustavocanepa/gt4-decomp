@@ -1,7 +1,6 @@
 #include "conversion_candidate.h"
 
 void *func_004C4070(void *, const void *, unsigned);
-int func_004C5EC0(ConversionContext *, unsigned short *, unsigned *, struct Candidate **, struct CandidateRecord *);
 
 int func_004C5D48(void *context, unsigned short *text, unsigned *filter, void *out)
 {
