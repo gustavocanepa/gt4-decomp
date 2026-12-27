@@ -1,45 +1,37 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Vec3 { float x, y, z; };
-struct Vec4 { float x, y, z, w; };
-struct Obj {
-    char pad[8];
-    short flags, length;
-    Vec3 position;
-    float one;
-    Vec3 velocity;
-    float inverse, factor;
-    Vec4 color;
-    float value, initial;
-    int kind;
-};
+#include "spark_particle.h"
+
 static inline float root(float x) {
     float result;
     __asm__("sqrt.s %0, %1" : "=f"(result) : "f"(x));
     return result;
 }
-extern "C" void func_003C1358(Obj *o, Vec3 *p, Vec3 *v, Vec4 *c, int kind, float mass, float factor, float value) {
-    o->flags = 0;
-    o->position.x = p->x;
-    o->position.y = p->y;
-    o->position.z = p->z;
-    o->one = 1.0f;
-    o->velocity.x = v->x;
-    o->velocity.y = v->y;
-    o->velocity.z = v->z;
-    o->inverse = 1.0f / mass;
-    o->factor = factor;
-    o->color.x = c->x;
-    o->color.y = c->y;
-    o->color.z = c->z;
-    o->color.w = c->w;
-    o->value = value;
-    o->initial = value;
-    o->kind = kind;
-    float x = v->x, y = v->y, z = v->z;
-    int len = (int)(root(x*x + y*y + z*z) * 1024.0f);
-    if (len <= 0x7FFF) {
-        o->length = len;
+
+void func_003C1358(SparkParticle *p, Vec3 *pos, Vec3 *vel, float mass, float size,
+                   Plane *ground, float life, unsigned int color) throw()
+{
+    p->flags = 0;
+    p->pos.x = pos->x;
+    p->pos.y = pos->y;
+    p->pos.z = pos->z;
+    p->unk18 = 1.0f;
+    p->vel.x = vel->x;
+    p->vel.y = vel->y;
+    p->vel.z = vel->z;
+    p->inverseMass = 1.0f / mass;
+    p->size = size;
+    p->ground.a = ground->a;
+    p->ground.b = ground->b;
+    p->ground.c = ground->c;
+    p->ground.d = ground->d;
+    p->life = life;
+    p->lifeStart = life;
+    p->color = color;
+    float x = vel->x, y = vel->y, z = vel->z;
+    int speed = (int)(root(x*x + y*y + z*z) * 1024.0f);
+    if (speed <= 0x7FFF) {
+        p->speed = speed;
         return;
     }
-    o->length = 0x7FFF;
+    p->speed = 0x7FFF;
 }

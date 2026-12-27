@@ -5,15 +5,12 @@ typedef unsigned int u32;
 typedef unsigned long u64;
 typedef float f32;
 
-struct Vec3 { f32 x, y, z; };
-struct Plane { f32 a, b, c, d; };
+#include "spark_particle.h"
 struct Mesh { char pad[0x30]; s32 count; Plane *verts; };
 struct Car { char pad0[8]; void *course; char pad1[0x5AC - 0xC]; s32 id; char pad2[0x648 - 0x5B0]; Vec3 pos; };
 struct Self;
 struct VEntry { s16 delta; s16 index; void *fn; };
 class Self { public: void *model; Car *car; virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual Mesh *mesh(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void plane(Plane *out, f32 t); };
-struct Shadow { char pad[0x98]; f32 radius; s32 lo; s32 hi; f32 scale; s32 always; };
-extern "C" Shadow particle_param_;
 typedef Mesh *(*MeshFn)(void *self);
 typedef void (*PlaneFn)(void *self, Plane *out, f32 t);
 
@@ -25,7 +22,6 @@ extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A7454(void);
 extern "C" void func_004A7844(f32, f32, f32);
-extern "C" void func_003C24A8(void *, Vec3 *, Vec3 *, Plane *, s32);
 
 static inline void store_row31(Vec3 *v) {
     u64 lo;
@@ -48,7 +44,7 @@ extern "C" void RaceCarModel__virtual_33(Self *self, void *out, f32 t) {
     void *course = car->course;
     s32 n;
     s32 i;
-    Shadow *sh;
+    SparkParticleParam *sh;
     Vec3 *pos;
     Vec3 *qp;
 
@@ -92,11 +88,11 @@ extern "C" void RaceCarModel__virtual_33(Self *self, void *out, f32 t) {
             store_row31(&m);
             h = -(ground.a * m.x + ground.c * m.z + ground.d) / ground.b;
             if (m.y < h || sh->always) {
-                s32 k = (s32)((h - m.y) * sh->scale);
-                if (k < sh->lo)
-                    k = sh->lo;
-                if (sh->hi < k)
-                    k = sh->hi;
+                s32 k = (s32)((h - m.y) * sh->countScale);
+                if (k < sh->countMin)
+                    k = sh->countMin;
+                if (sh->countMax < k)
+                    k = sh->countMax;
                 m.y = -(plane.a * m.x + plane.c * m.z + plane.d) / plane.b + 0.049999998137354854f;
                 func_003C24A8(out, &m, &q, &plane, k);
             }

@@ -15,7 +15,6 @@ This is a snapshot from 2026-12-05.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
-| [003C1430](func_003C1430.cpp) | 38 | 189 | ee-gcc2.96-no-strict-aliasing |
 | [001024A8](func_001024A8.cpp) | 24 | 80 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
