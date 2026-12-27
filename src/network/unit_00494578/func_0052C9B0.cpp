@@ -1,41 +1,46 @@
-/* compiler: ee-gcc2.96-exceptions */
-struct Raw8 { unsigned char b[8]; };
-struct Data { Raw8 id; int value; };
-union Word { unsigned char b[2]; unsigned short h; };
-struct Header { Word low, high; unsigned short extra; };
-struct Entry { void *ptr; int len; };
-struct Table { Entry e[8]; int total, count; };
-struct Node; struct S;
-extern "C" Node *func_0052DD98(S *);
-extern "C" int func_0052D5A8(S *, Node *, Table *) throw();
-static inline void add(Table *t, void *p, int len) {
-    if (t->count < 8) {
-        t->e[t->count].ptr = p;
-        t->e[t->count].len = len;
-        t->total = t->total + len;
-        t->count = t->count + 1;
-    }
-}
-extern "C" int func_0052C9B0(char *self, unsigned char *p, long id, int value) {
-    Data d;
-    Table t;
-    Header h;
-        d.id = *(Raw8 *)&id;
-    d.value = value;
-    h.high.b[0] = p[0]; h.high.b[1] = p[1];
-    h.low.b[0] = p[0]; h.low.b[1] = p[1];
-    h.low.h &= 0x7ff;
-    h.high.h &= 0xf800;
-    if (h.high.h & 0x6000) h.extra = 4; else h.extra = 2;
-    t.count = 0; t.total = 0;
-    add(&t, p, h.extra + h.low.h);
-    if (t.count < 8) {
-        t.e[t.count].ptr = &d;
-        t.e[t.count].len = 12;
-        t.total += 12;
-        t.count++;
-    }
-    Node *n = func_0052DD98((S *)(self + 12));
-    if (!n) return 3;
-    func_0052D5A8((S *)(self + 12),n,&t);
+#include "datagram_socket.h"
+
+extern "C" QueuedMessage *func_0052DD98(MessageQueue *);
+extern "C" int func_0052D5A8(MessageQueue *, QueuedMessage *, MessageBuffers *);
+
+union Word {
+    unsigned char b[2];
+    unsigned short h;
+};
+
+/* A record's first two bytes as func_0052C640 reads them: 11 length bits and 5 type bits. */
+struct RecordHeader {
+    Word length, type;
+    unsigned short size;        /* of the header itself */
+};
+
+/* Follows each record in the socket's own queue. */
+struct RecordSender {
+    PeerAddress address;
+    int port;
+};
+
+/* Queues a record that came from an address without a peer, followed by that address and port.
+ * Returns 3 when the queue has no entry, otherwise the result of func_0052D5A8 (0: queued). */
+extern "C" DatagramStatus func_0052C9B0(DatagramSocket *socket, unsigned char *record, PeerAddress from, int port) {
+    RecordSender sender;
+    MessageBuffers message;
+    RecordHeader header;
+
+    sender.address = from;
+    sender.port = port;
+    header.type.b[0] = record[0];
+    header.type.b[1] = record[1];
+    header.length.b[0] = record[0];
+    header.length.b[1] = record[1];
+    header.length.h &= 0x7FF;
+    header.type.h &= 0xF800;
+    if (header.type.h & 0x6000) header.size = 4;
+    else header.size = 2;
+    message.init();
+    message.add(record, header.size + header.length.h);
+    message.add(&sender, sizeof(sender));
+    QueuedMessage *last = func_0052DD98(&socket->received);
+    if (!last) return 3;
+    return func_0052D5A8(&socket->received, last, &message);
 }
