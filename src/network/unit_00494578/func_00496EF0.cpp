@@ -75,6 +75,6 @@ extern "C" float func_00496EF0(Vec3In *in, float *sx, float *sy) {
     *sy = (float)(fix.i[1] - spr->offsetY) / div;
     fix.i[2] >>= 4;
     fix.i[3] >>= 4;
-    spr->fogZ = fix.i[3] << 24 | fix.i[2];
+    spr->fogZ = (u32)fix.i[3] << 24 | fix.i[2];
     return depth;
 }
