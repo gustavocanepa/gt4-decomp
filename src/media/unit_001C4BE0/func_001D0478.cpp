@@ -1,22 +1,21 @@
 #include "types.h"
+#include "file_key.h"
 
+/* GT4MC file whose key is random apart from the slot number and one flag. */
 struct S0478 {
     char pad0[0x144];
     s32 f144;
 };
 
 extern "C" s32 func_00579358(void);
-extern "C" void func_001CD5F8(void *arg0, s32 arg1, s64 *bits);
 
-extern "C" void func_001D0478(void *arg0, s32 arg1) {
-    S0478 *self = (S0478 *)arg0;
-    s64 sp0 = (s64)func_00579358() << 32;
-    u64 lo = (u32)func_00579358();
-    u64 t = (u64)sp0 | lo;
-    t = t & 0xFFFE0000FFFFFFFFULL;
-    u64 flag = (u64)(self->f144 != 0);
-    t = t & ~1ULL;
-    t = t | flag;
-    sp0 = (s64)t;
-    func_001CD5F8(arg0, arg1, &sp0);
+/* Draws a random key, records in bit 0 whether the word at +0x144 is set, and lets func_001CD5F8
+ * pick the slot number and name the file. */
+extern "C" void func_001D0478(S0478 *self, Device *dev) {
+    FileKey key;
+    key.value = (u64)func_00579358() << 32;
+    key.value |= (u32)func_00579358();
+    key.part.slot = 0;
+    key.part.flag = self->f144 != 0;
+    func_001CD5F8(self, dev, &key);
 }

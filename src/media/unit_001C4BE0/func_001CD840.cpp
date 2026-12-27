@@ -1,6 +1,6 @@
-extern void func_001CBEB0(int);
+#include "file_key.h"
 
-void func_001CD840(int arg0)
-{
-    func_001CBEB0(arg0 + 0x24);
+/* The key encoded in the file's name. */
+extern "C" FileKey func_001CD840(void *file) {
+    return func_001CBEB0((char *)file + 0x24);
 }
