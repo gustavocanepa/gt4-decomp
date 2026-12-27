@@ -2,7 +2,8 @@
 extern volatile int D_00655F20;
 extern volatile int D_00655F24, D_00655EF4;
 extern volatile int D_00655EE8, D_00655EE0;
-extern volatile int D_00655ED4, D_00874D80;
+extern volatile int D_00655ED4;
+extern void (*D_00874D80)(int);
 extern int func_005ADCD0(int);
 void func_0057FF10(int *p) {
  D_00655F20 = *p;

@@ -215,7 +215,6 @@
 0048d530 vector/MMI code, 9 asm statements (was func_0048D530.cpp)
 0048ea48 vector/MMI code, 28 asm statements (was func_0048EA48.cpp)
 0048eb10 vector/MMI code, 10 asm statements (was func_0048EB10.cpp)
-00496ef0 vector/MMI code, 15 asm statements (was func_00496EF0.cpp)
 004998a8 vector/MMI code, 16 asm statements (was func_004998A8.cpp)
 00499f18 vector/MMI code, 16 asm statements (was func_00499F18.cpp)
 0049b2c8 vector/MMI code, 12 asm statements (was func_0049B2C8.cpp)

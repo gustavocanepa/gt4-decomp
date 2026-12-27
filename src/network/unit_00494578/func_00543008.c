@@ -1,29 +1,28 @@
+#include "network_memory.h"
 #include "types.h"
 #define NULL 0
-void *memcpy(void *, const void *, unsigned int);
+void *func_005A4724(void *, const void *, unsigned int);
 
-s32 func_00538830(s32);                             /* extern */
-s32 func_00538988();                                /* extern */
-s32 func_00538B08(void *, s32);             /* extern */
+s32 func_00538830(void *);                           /* extern */
+s32 func_00538988(s32);                              /* extern */
 void *func_00542928();                              /* extern */
 s32 func_005429F0(s32, void *);                 /* extern */
 void *func_00542A28(s32, s32);                      /* extern */
-s32 memcpy(s32, s32, s32);           /* extern */
-s32 func_005A48D8(s32, s32, s32);       /* extern */
+void *func_005A48D8(void *, s32, u32);     /* extern */
 
 struct func_00543008_var_s0 {
     char pad0[0x8];
     s32 unk8;
-    s32 unkC;
+    void *unkC;
 };
 
-s32 func_00543008(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a0;
+s32 func_00543008(s32 arg0, s32 arg1, void *arg2) {
+    void *temp_a0;
     s32 temp_v0;
     s32 var_v0;
     void *var_s0;
 
-    temp_v0 = func_00538988();
+    temp_v0 = func_00538988(arg0);
     var_v0 = -1;
     if (temp_v0 != 0) {
         var_s0 = func_00542A28(temp_v0, arg1);
@@ -41,9 +40,9 @@ s32 func_00543008(s32 arg0, s32 arg1, s32 arg2) {
                 func_005429F0(temp_v0, var_s0);
             }
             if (((struct func_00543008_var_s0 *)var_s0)->unkC == 0) {
-                func_00538B08(var_s0 + 0xC, 0x40);
+                func_00538B08(&((struct func_00543008_var_s0 *)var_s0)->unkC, 0x40);
             }
-            memcpy(((struct func_00543008_var_s0 *)var_s0)->unkC, arg2, 0x40);
+            func_005A4724(((struct func_00543008_var_s0 *)var_s0)->unkC, arg2, 0x40);
         }
         var_v0 = 0;
     }

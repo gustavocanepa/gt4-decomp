@@ -31,7 +31,7 @@ extern "C" s32 func_004359A8(void *);
 extern "C" void func_00435630(void *);
 extern "C" s32 func_001CE868(void *, void *, void *, s32, s32) throw();
 extern "C" char *func_001CE460(void *, char *) throw();
-extern "C" unsigned long func_00578560(void);
+#include "ee_time.h"
 extern "C" u32 func_00572C90(void *, u32);
 extern "C" int func_005792E8(void *, s32);
 extern "C" u32 func_00579330(void *);

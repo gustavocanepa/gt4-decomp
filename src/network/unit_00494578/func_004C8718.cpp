@@ -6,7 +6,7 @@ struct Info { u32 flags; union { u8 data[12]; u8 *ptr; } u; u8 suffix; u8 length
 struct Stack { u16 text[48]; u8 small[32]; int offset; int kind; };
 extern "C" int func_004C8ED0(u16 *);
 extern "C" void func_004C8F08(u16 *,u16 *);
-extern "C" int func_004C1788(int,u16 *,u32,Info *) throw();
+extern "C" int func_004C1788(struct ConversionContext *,u16 *,u32,Info *) throw();
 extern "C" void func_004C4D68(u16 *,u16 *,int) throw();
 extern "C" void *func_004C4070(void *,const void *,unsigned) throw();
 extern "C" void func_004C5BF8(u16 *,int,u8 *) throw();
@@ -17,7 +17,8 @@ extern "C" void func_004C5328(u16 *,u8 *,int,u32) throw();
 extern "C" void func_004C53E8(u16 *,u8 *,int,u32) throw();
 extern "C" int func_004C4E58(u16 *) throw();
 extern "C" void func_004C55D8(u16 *,u16 *,int,int,u32) throw();
-extern "C" int func_004C8718(int arg0,u16 *out,u32 cap,u16 *in,Info *info) {
+extern "C" int func_004C8718(struct ConversionContext *context,u16 *out,u32 cap,u16 *in,void *record) {
+    Info *info=(Info *)record;
     u16 text[48];
     u8 small[32];
     int offset;
@@ -53,7 +54,7 @@ extern "C" int func_004C8718(int arg0,u16 *out,u32 cap,u16 *in,Info *info) {
     if(cap < (u32)(total*2+2)) return 0x80001007;
     switch(kind) {
     case -1: {
-        int r=func_004C1788(arg0,out,cap,info);
+        int r=func_004C1788(context,out,cap,info);
         if(r<0)return r;
         break;
     }

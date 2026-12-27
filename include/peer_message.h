@@ -20,19 +20,34 @@ typedef union PeerAddress {
     Ipv4Octets ipv4;
 } PeerAddress;
 
+/* What open copies into the socket; without one func_00520D58 clears it. */
+typedef enum NetSocketType {
+    NET_SOCKET_TYPE_0, NET_SOCKET_DATAGRAM, NET_SOCKET_TYPE_2, NET_SOCKET_TYPE_3
+} NetSocketType;
+typedef struct NetSocketOptions {
+    NetSocketType type;         /* the modes of func_00522718, of which only 1 has a known meaning */
+    int bufferSize;             /* used by func_00522718 for datagrams */
+    int word8;
+} NetSocketOptions;
+
 /* A socket of the library below; func_00522098 allocates it, func_00520D88 fills it. */
 typedef struct NetSocket {
     int word0;
     int used;
     int handle;
-    int type;                   /* first word of the options given to open; 1 for datagrams */
-    char pad10[0x20 - 0x10];
+    NetSocketOptions options;
+    int port;
+    int word1C;                 /* the flag func_00522718 stores through its last argument */
 } NetSocket;
 
 /* Socket and address library, D_0064B4B0. func_005209E8 fills the table, so each
  * slot's arguments are those of the function it stores there. */
 typedef struct PeerAddressOps {
-    char pad0[0x18];
+    char pad0[0x8];
+    int (*start)(void);         /* func_00520C48: counted, undone by stop */
+    void (*stop)(void);         /* func_00520CB0 */
+    char pad10[0x14 - 0x10];
+    int (*open)(NetSocket **out, PeerAddressBits address, int port, NetSocketOptions *options); /* func_00520D88 */
     void (*release)(NetSocket *socket); /* func_00520E60 */
     char pad1C[0x20 - 0x1C];
     int (*sendTo)(NetSocket *socket, PeerAddress to, int port, const void *data, int size,
@@ -43,7 +58,9 @@ typedef struct PeerAddressOps {
     char pad38[0x40 - 0x38];
     int (*queryFirst)(PeerAddress *out);  /* func_00523130: the word at D_0064B448 */
     int (*querySecond)(PeerAddress *out); /* func_00523160: the word at D_0064B44C */
-    char pad48[0x64 - 0x48];
+    char pad48[0x5C - 0x48];
+    int (*localPort)(NetSocket *socket, int *out); /* func_00521688 */
+    char pad60[0x64 - 0x60];
     int (*finish)(void);
     char pad68[0x6C - 0x68];
     void (*clear)(PeerAddress *out);
@@ -89,7 +106,7 @@ typedef struct DatagramPeer DatagramPeer;
 typedef void (*PeerEventCallback)(DatagramSocket *socket, DatagramPeer *peer, int event, int reason,
                                   void *context);
 typedef void (*PeerDataCallback)(DatagramSocket *socket, DatagramPeer *peer, unsigned char *data,
-                                 unsigned short size, int word80, void *context);
+                                 unsigned int size, int word80, void *context);
 
 /* What open copies into the socket. The callbacks receive the socket first. */
 typedef struct DatagramConfig {
@@ -147,6 +164,7 @@ typedef struct NetworkSettings {
 } NetworkSettings;
 
 typedef char PeerAddressSizeCheck[sizeof(PeerAddress) == 8 ? 1 : -1];
+typedef char NetSocketOptionsSizeCheck[sizeof(NetSocketOptions) == 0xC ? 1 : -1];
 typedef char NetSocketSizeCheck[sizeof(NetSocket) == 0x20 ? 1 : -1];
 typedef char PeerAddressOpsSizeCheck[sizeof(PeerAddressOps) == 0x84 ? 1 : -1];
 typedef char MessageBuffersSizeCheck[sizeof(MessageBuffers) == 0x48 ? 1 : -1];

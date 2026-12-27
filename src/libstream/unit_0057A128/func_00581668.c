@@ -15,7 +15,7 @@ int func_005807D0(int);
 void func_005B0750(const char *,...);
 void func_005B0F78(void *,int);
 void func_005ADCC0(int);
-void func_0057FF10(void);
+void func_0057FF10(void *);
 int func_005B19B0(void *,int,int,void *,int,void *,int,void *,void *);
 int func_00581668(unsigned *tag,unsigned char *mode) {
  struct Packet *p=&D_00655FC0;

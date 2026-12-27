@@ -1,9 +1,8 @@
+#include "network_memory.h"
 struct Cfg { int count; int kind; unsigned int size; void *a; void *b; void *c; };
 enum Kind { KIND_ANY };
 struct Input { int id; Kind kind; };
 #define F(p,o) (*(int *)((char *)(p)+(o)))
-extern "C" int func_00538BF8(int *, unsigned long);
-extern "C" int func_00538B08(int *, unsigned long);
 extern "C" int func_00512120(int, int, int *);
 extern "C" int func_00511050();
 extern "C" int func_005110C0();
@@ -26,7 +25,7 @@ extern "C" int func_005109A0(Cfg *cfg, Input *input, int *out) {
  if (!cfg || !out || !cfg->a || !cfg->b || !cfg->c || !cfg->size || !cfg->kind) return 1;
  if (input->kind && input->kind != cfg->kind) return 1;
  *out = 0;
- r = func_00538BF8(&p, 0x70);
+ r = func_00538BF8((void **)&p, 0x70);
  if (r == 0) {
   F(p,0x3c) = cfg->count;
   F(p,0x40) = cfg->kind;
@@ -49,11 +48,11 @@ extern "C" int func_005109A0(Cfg *cfg, Input *input, int *out) {
   F(p,52) = (int)func_00510E30;
   if (input->kind == 0) F(p,32) = (int)func_00510C80;
   else F(p,32) = (int)func_00511648;
-  r = func_00538BF8((int *)(p + 0x48), (unsigned long)(unsigned int)(F(p,0x3c) * 8));
+  r = func_00538BF8((void **)(p + 0x48), (unsigned long)(unsigned int)(F(p,0x3c) * 8));
   if (r == 0) {
    r = func_00512120(input->id, input->kind, (int *)(p + 0x64));
    if (r == 0) {
-    r = func_00538B08((int *)(p + 0x60), (unsigned long)(unsigned int)F(p,0x44));
+    r = func_00538B08((void **)(p + 0x60), (unsigned long)(unsigned int)F(p,0x44));
     if (r == 0) {
      *out = p;
      return r;

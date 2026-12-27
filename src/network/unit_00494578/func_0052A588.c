@@ -10,7 +10,6 @@ extern struct Ops *D_0064B710;
 extern unsigned D_0064B458;
 u16 func_00528770(void *);
 int func_0052A3F8(DatagramSocket *);
-void func_0052D4E0(void *);
 void func_0052D550(void *);
 int func_0052D8B0(MessageQueue *, QueuedMessage *);
 QueuedMessage *func_0052DD60(MessageQueue *);

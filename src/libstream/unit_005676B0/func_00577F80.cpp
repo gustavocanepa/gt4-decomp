@@ -1,7 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 extern "C" void func_005763B0(void);
-extern "C" void func_005AED18(int usec);
-
+#include "ee_time.h"
 /* Waits 2000 microseconds with the thread delay when interrupts are on; does nothing with them off. */
 extern "C" void func_00577F80(void) {
     unsigned int status;

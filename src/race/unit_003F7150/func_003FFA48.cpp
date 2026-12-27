@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 static inline float fsqrt(float x) {
     float r;
     __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x));
@@ -18,13 +19,13 @@ extern "C" float func_003F3738(void *) throw();
 extern "C" void func_003F3748(void *) throw();
 extern "C" void func_003FCE70(Self *) throw();
 extern "C" void func_003FCEA8(Self *, Vec3 *, void *, float) throw();
-extern "C" float func_003FE358(int, float *, int *) throw();
-extern "C" int func_003FE7B0(int, float *, Vec3 *, float *, int *, float) throw();
-extern "C" float func_00578598(int);
+extern "C" float func_003FE358(CourseScene *, float *, int *) throw();
+extern "C" int func_003FE7B0(CourseScene *, float *, Vec3 *, float *, int *, float) throw();
+extern "C" float func_00578598(void *);
 extern "C" float func_0057D1F0(float);
 extern "C" float func_0057D2B8(float) throw();
 
-extern "C" unsigned func_003FFA48(int arg0, Obj *obj, int arg2, float *arg3, float *out, float ang)
+extern "C" unsigned func_003FFA48(float ang, CourseScene *course, Obj *obj, void *rng, float *spot, float *ground)
 {
     Vec3 pos;
     float v[3];
@@ -41,7 +42,7 @@ extern "C" unsigned func_003FFA48(int arg0, Obj *obj, int arg2, float *arg3, flo
     float m = r1;
     if (m < r2) m = r2;
     if (m < c) m = c;
-    float d = func_00578598(arg2) * 8.0f + m + 0.19999999f;
+    float d = func_00578598(rng) * 8.0f + m + 0.19999999f;
     Self *ps = &self;
     float rad = ang * 0x1.921fb4p+1f / 180.0f;
     float px = d * func_0057D2B8(rad);
@@ -59,8 +60,8 @@ extern "C" unsigned func_003FFA48(int arg0, Obj *obj, int arg2, float *arg3, flo
     v[1] = t1;
     v[2] = t2;
     s20 = obj->f5AC;
-    func_003FE7B0(arg0, pv, &pos, arg3, &s20, 0.15f);
+    func_003FE7B0(course, pv, &pos, spot, &s20, 0.15f);
     s20 = -1;
-    *out = func_003FE358(arg0, arg3, &s20);
+    *ground = func_003FE358(course, spot, &s20);
     return (unsigned)~s20 >> 31;
 }

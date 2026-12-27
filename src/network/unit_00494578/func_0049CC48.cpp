@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 7 of 100 instructions differ. Not part of the build. */
 /* Loads one texture's GS registers into the scratchpad register cache.
  *
  * t points at a 40-byte block of GS register values (TEX0, TEX1, MIPTBP1, MIPTBP2, CLAMP). When the
@@ -11,6 +10,13 @@
  * used. Every register written is flagged in the dirty word at 0x1D8. */
 #include "spr.h"
 typedef unsigned long u64;
+
+/* Inverts x with one `not` instruction. The helper and its name are inferred. */
+static inline u64 not64(u64 x) {
+    u64 r;
+    __asm__("not %0, %1" : "=r"(r) : "r"(x));
+    return r;
+}
 
 /* The GS register values of one texture. */
 struct TexRegs {
@@ -82,7 +88,7 @@ extern "C" void func_0049CC48(TexRegs *t)
     if (tex0 >> 61) {
         /* CSA set: PSMT8 at CLUT offset 0 */
         if ((tex0 >> 56) & 0x1F) {
-            tex0 &= ~((0x1FUL << 56) | (0x3FUL << 20));
+            tex0 &= not64((0x1FUL << 56) | (0x3FUL << 20));
             tex0 |= 0x13UL << 20;
         }
         spr->tex0Load = tex0;

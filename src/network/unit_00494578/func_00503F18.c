@@ -1,11 +1,10 @@
 /* compiler: ee-gcc2.96-nsa-nosib */
-#include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
+#include "datagram_socket.h"
 
-s32 func_00503CC8(s32, s32);                    /* extern */
-s32 func_00503ED0();                                /* extern */
+void func_00503CC8(void *owner, void *item);
+void *func_00503ED0(void *owner, DatagramPeer *peer);
 
-void func_00503F18(s32 arg0) {
-    func_00503CC8(arg0, func_00503ED0());
+/* Releases the item that has `peer`, if any. */
+void func_00503F18(void *owner, DatagramPeer *peer) {
+    func_00503CC8(owner, func_00503ED0(owner, peer));
 }

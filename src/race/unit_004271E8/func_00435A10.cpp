@@ -16,7 +16,7 @@ struct Obj_00435A10 {
 };
 
 extern "C" u64 func_00548918(void);
-extern "C" u64 func_00578560(void);
+#include "ee_time.h"
 extern "C" s32 func_00572C90(void *data, s32 size);
 
 extern "C" void func_00435A10(Obj_00435A10 *o) {

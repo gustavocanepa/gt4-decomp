@@ -3,6 +3,7 @@
    is full, and gives it one slot object (two for type 1). Writes the index to *out. Returns 0, 2 for
    bad arguments, 100 when a slot object cannot be made, or the first allocation or size error.
    Names are provisional, inferred from the code. */
+#include "network_memory.h"
 struct Slot { int kind; int pad[2]; void *owner; };
 struct Entry {
     unsigned int index;
@@ -16,8 +17,6 @@ struct Entry {
 };
 extern unsigned int D_0064AE10;
 extern struct Entry **D_0064AE14;
-extern int func_00538BF8(void *out, unsigned long long size);
-extern void func_00538C68(void *p);
 extern void func_005A4724(void *dst, const void *src, unsigned int n);
 extern void *func_0051BDF8(void);
 extern struct Slot *func_0051D838(unsigned int index, unsigned int a, unsigned int b);
@@ -46,16 +45,16 @@ int func_0051D920(unsigned int *out, unsigned int type, unsigned int sizeA, unsi
             table = 0;
             /* These two checks jump to the shared exit, so status is not a constant there and its
                initial 2 stays at the top of the function in $v0. */
-            status = func_00538BF8(&table, (unsigned long long)(grown * 4));
+            status = func_00538BF8((void **)&table, (unsigned long long)(grown * 4));
             if (status != 0) goto done;
             if (D_0064AE14 != 0) {
                 func_005A4724(table, D_0064AE14, D_0064AE10 * 4);
-                func_00538C68(&D_0064AE14);
+                func_00538C68((void **)&D_0064AE14);
             }
             D_0064AE10 = grown;
             D_0064AE14 = table;
         }
-        status = func_00538BF8(&entry, 0x9C);
+        status = func_00538BF8((void **)&entry, 0x9C);
         if (status != 0) goto done;
         D_0064AE14[i] = entry;
         entry->index = i;

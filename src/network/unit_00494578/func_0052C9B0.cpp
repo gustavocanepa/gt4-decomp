@@ -14,13 +14,13 @@ struct RecordHeader {
     unsigned short size;        /* of the header itself */
 };
 
-/* Follows each record in the socket's own queue. */
+/* Precedes each record in the socket's own queue. */
 struct RecordSender {
     PeerAddress address;
     int port;
 };
 
-/* Queues a record that came from an address without a peer, followed by that address and port.
+/* Queues a record that came from an address without a peer, preceded by that address and port.
  * Returns 3 when the queue has no entry, otherwise the result of func_0052D5A8 (0: queued). */
 extern "C" DatagramStatus func_0052C9B0(DatagramSocket *socket, unsigned char *record, PeerAddress from, int port) {
     RecordSender sender;

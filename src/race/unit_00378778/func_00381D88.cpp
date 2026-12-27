@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 struct Vec { float x,y,z; float &X() { return x; } float &Y() { return y; } float &Z() { return z; } };
-struct Obj { char p[8]; float distance,range; char q[0x170]; void *rng; void *course; };
+struct Obj { char p[8]; float distance,range; char q[0x170]; void *rng; CourseScene *course; };
 extern "C" {
 float func_00344720(void *); float func_00344748(void *); float func_00344770(void *);
 float func_00344798(void *,float); float func_003447F8(void *,float); float func_00344828(void *,float);
@@ -8,8 +9,8 @@ int func_0034C518(void *,int,int,Vec *,float);
 float func_0036EA98(Vec *) throw();
 float RaceCourse__getVPosition(void *,void *);
 int func_003FCB20(void *,Vec *);
-float func_003FE358(void *,Vec *,int *);
-int func_003FE7B0(void *,Vec *,Vec *,Vec *,int *,float);
+float func_003FE358(CourseScene *,Vec *,int *);
+int func_003FE7B0(CourseScene *,Vec *,Vec *,Vec *,int *,float);
 void func_004A0690(); void func_004A06F0(); void func_004A53F8(); void func_004A5400(); void func_004A7454();
 void func_004A7550(void *); void func_004A7844(float,float,float); void func_004A7988(float); void func_004A79B0(float); void func_004A79D8(float);
 float func_00578598(void *); float func_005F5010(Vec *);
@@ -35,7 +36,7 @@ extern "C" int func_00381D88(Obj *self,void *car,void *path,float factor) {
  pos.X() += 2.0f*func_00578598(rng)-1.0f;
  pos.Y() = origin.Y()+3.0f;
  pos.Z() += 2.0f*func_00578598(rng)-1.0f;
- void *course=self->course;
+ CourseScene *course=self->course;
  struct Query { Vec v; int id; } query;
  Vec hit;
  int id=-1;

@@ -1,7 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 struct V { float x,y,z; float &X() {return x;} float &Y() {return y;} float &Z() {return z;} };
 struct EulerAngles { float heading, pitch, roll; };
-struct Obj { char pad[8]; float dist,range; char pad10[0x18]; V trans; EulerAngles angles; char pad40[0x140]; void *rng; void *scene; };
+struct Obj { char pad[8]; float dist,range; char pad10[0x18]; V trans; EulerAngles angles; char pad40[0x140]; void *rng; CourseScene *scene; };
 extern "C" {
 float func_00344720(void *);
 float func_00344748(void *);
@@ -15,8 +16,8 @@ float func_003F3720(void *);
 float func_003F3738(void *);
 void func_003FCE70(void *);
 void func_003FCEA8(void *,void *,void *,float);
-float func_003FE358(void *,void *,int *);
-int func_003FE7B0(void *,void *,void *,void *,int *,float);
+float func_003FE358(CourseScene *,void *,int *);
+int func_003FE7B0(CourseScene *,void *,void *,void *,int *,float);
 void func_004A0690();
 void func_004A06F0();
 void func_004A53F8();
@@ -69,7 +70,7 @@ extern "C" int func_00382708(Obj *self, void *car) {
  if(func_00578598(rng)<0.5f) pos.X()=-pos.X();
  if(func_00578598(rng)<0.5f) *pz=-*pz;
  func_003FCEA8(pcb,&pos,car,0.0f);
- void *scene=self->scene;
+ CourseScene *scene=self->scene;
  id=*(int *)((char *)car+0x5ac);
  V *ps=&start, *ph=&hit;
  x=func_00344798(car,0.0f); y=func_003447F8(car,0.0f); z=func_00344828(car,0.0f);

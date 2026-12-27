@@ -747,6 +747,55 @@ DATA_DIR = os.path.join(ROOT, "data")
 DATA_AT = re.compile(r"/\*\s*data-at:\s*0x([0-9A-Fa-f]{1,8})\s*\*/")
 
 
+def merged_ranges(ranges):
+    """Disjoint sorted half-open ranges, including adjacent ranges."""
+    out = []
+    for lo, hi in sorted(ranges):
+        if out and lo <= out[-1][1]:
+            out[-1] = (out[-1][0], max(hi, out[-1][1]))
+        else:
+            out.append((lo, hi))
+    return out
+
+
+def covers_range(ranges, lo, hi):
+    i = bisect.bisect_right(ranges, (lo, float("inf"))) - 1
+    return i >= 0 and ranges[i][1] >= hi
+
+
+def select_data_placements(functions, standalone, sizes, releasable):
+    """Prefer complete typed data over a duplicate function constant section.
+
+    Each function placement was independently verified against the original.
+    It may be located NOLOAD only when the *selected* standalone objects cover
+    its entire interval. Otherwise retain the normal function-first priority.
+    Standalone objects still have to pass the final byte-for-byte link check;
+    no bytes of a shared section are counted a second time.
+    """
+    interval = lambda p: (p[2], p[2] + sizes[p[0], p[1]])
+    candidate_ranges = merged_ranges(interval(p) for p in standalone)
+    deferred = {p for p in functions if p in releasable
+                and covers_range(candidate_ranges, *interval(p))}
+    while True:
+        taken = merged_ranges(interval(p) for p in functions if p not in deferred)
+        selected, dropped = [], []
+        for p in standalone:
+            lo, hi = interval(p)
+            i = bisect.bisect_left(taken, (hi,))
+            if i and taken[i - 1][1] > lo:
+                dropped.append(p)
+                continue
+            selected.append(p)
+            taken.insert(i, (lo, hi))
+        loaded = merged_ranges(interval(p) for p in selected)
+        uncovered = {p for p in deferred if not covers_range(loaded, *interval(p))}
+        if not uncovered:
+            return selected, dropped, deferred
+        # A competing placement may prevent a covering object from loading.
+        # Restore priority for those constants and make the decision again.
+        deferred -= uncovered
+
+
 def data_sources():
     """{address: path} of the data sources under data/: C files whose first line is
     `/* data-at: 0xADDRESS */`. Each defines the game's own data (strings, tables of pointers and
@@ -1022,8 +1071,7 @@ cd "$d/src"
     # Data sources (data/): each object lies where its first line says, unless it overlaps constants
     # the functions already place there or does not fit in the .data segment; those are reported
     # and left out (the image keeps the original's bytes there).
-    taken = sorted((b_, b_ + parsed[a_]["sections"][s_]) for a_, s_, b_ in placements)
-    placed_data, dropped_data = [], []
+    candidate_data, dropped_data = [], []
     bss_units, bss_taken = [], []
     for addr_ in sorted(dsrc):
         secs = {k: v for k, v in parsed.get(addr_, {}).get("sections", {}).items()
@@ -1053,12 +1101,17 @@ cd "$d/src"
         if not (data_addr <= addr_ and addr_ + size_ <= data_addr + data_size):
             dropped_data.append((addr_, "outside the .data segment"))
             continue
-        if any(lo < addr_ + size_ and addr_ < hi for lo, hi in taken):
-            dropped_data.append((addr_, "overlaps constants placed from a function"))
-            continue
-        placed_data.append((addr_, section_, addr_))
-        taken.append((addr_, addr_ + size_))
-        taken.sort()
+        candidate_data.append((addr_, section_, addr_))
+    sizes_ = {(a_, s_): parsed[a_]["sections"][s_] for a_, s_, _ in placements + candidate_data}
+    # Exact/padded .rodata sections have independently verified original bytes.
+    # By-reference sections already have separate relocation/NOLOAD handling.
+    releasable = {p_ for p_ in placements if p_[1] == ".rodata" and p_[0] not in byref_at}
+    placed_data, overlaps, typed_shared = select_data_placements(
+        placements, candidate_data, sizes_, releasable)
+    dropped_data.extend((a_, "overlaps constants placed from a function or another data source")
+                        for a_, _, _ in overlaps)
+    if typed_shared:
+        print(f"  {len(typed_shared)} function constant sections covered by typed data", flush=True)
     for addr_, why in dropped_data:
         print(f"  data source {addr_:08X} left out: {why}")
     placements = placements + placed_data
@@ -1068,7 +1121,7 @@ cd "$d/src"
     byref = [(addr, base) for addr, section, base in placements if section == ".rodata" and addr in byref_at]
     placements = [p_ for p_ in placements if not (p_[1] == ".rodata" and p_[0] in byref_at)]
     for addr, section, base in sorted(placements, key=lambda item: item[2]):
-        if base < end or (addr, section) in PADDED_DATA:
+        if base < end or (addr, section) in PADDED_DATA or (addr, section, base) in typed_shared:
             # Sharing is safe only after the independent original-byte check; a padded section is
             # located the same way, its padding never overwriting the original's next bytes.
             shared.append((addr, section, base))

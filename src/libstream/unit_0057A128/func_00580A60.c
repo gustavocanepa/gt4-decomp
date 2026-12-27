@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.9-991111 */
 int func_005B0750(const char *fmt, ...);
-void func_005AED18(int usec);
+#include "ee_time.h"
 int func_005B1BB0(void *sema);
 extern int D_00655ED0;
 extern char D_006CE0E8[];

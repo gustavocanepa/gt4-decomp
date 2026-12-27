@@ -1,8 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "network_memory.h"
 #include "address_session.h"
 
-extern "C" int func_00538BF8(void **block, unsigned long size) throw();
-extern "C" int func_00538C68(void **block) throw();
 
 /* Creates a session: allocates it and its owner record, reads this host's address into `local` and
  * stores the caller's word and port. Returns 0, 2 for a null `out` or a zero word, or the error of

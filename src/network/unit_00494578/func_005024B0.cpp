@@ -90,7 +90,7 @@ struct Event { char pad[0x30]; };
 extern "C" void func_00574EB0(Event *e);
 extern "C" void func_00574E78(Event *e);
 
-extern "C" long func_00578560();
+#include "ee_time.h"
 extern "C" void func_00578B10(s32 usec);
 inline void sleepFor(const s32 &usec) { func_00578B10(usec); }
 
@@ -243,10 +243,10 @@ extern "C" void func_005024B0(Sync *self)
                 MutexLock lock(&self->mutex);
                 for (Node *node = self->clients.first(); node != 0; node = node->next) {
                     Peer *peer = node->peer;
-                    long start = func_00578560();
+                    long start = (long)func_00578560();
                     s32 ok = 1;
                     while (!peer->send(buf, frameSize)) {
-                        if (func_00578560() - start >= 5000000) {
+                        if ((long)func_00578560() - start >= 5000000) {
                             ok = 0;
                             break;
                         }

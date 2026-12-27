@@ -67,7 +67,7 @@ struct DatagramSocket {
     NetSocket *socket;
     DatagramPeer *peers;
     struct Session *session;
-    MessageQueue received;      /* from addresses without a peer; address and port follow each */
+    MessageQueue received;      /* from addresses without a peer; address and port precede each record */
     MessageQueue broadcast;     /* func_0052B508 sends these to broadcastAddress */
     TimeStamp broadcastSent;
     int broadcastNow;
@@ -78,8 +78,7 @@ struct DatagramSocket {
     unsigned int maxSize;
     unsigned int timeout;
     int word64;
-    unsigned short id;
-    char pad6A[2];
+    int id;                     /* random, 1 to 0x3FE */
     unsigned short sequence;
     char pad6E[2];
     int accepted;               /* nonzero: answer a new connection at once */
@@ -115,6 +114,26 @@ extern "C" {
 #endif
 
 int func_0053A878(void *now);
+
+/* A random number from 1 to limit - 1. */
+unsigned int func_00528940(unsigned int limit);
+/* Allocates a queue's buffer of `size` bytes, a multiple of 4 above 8. Returns 0, 2 or 100. */
+int func_0052D448(MessageQueue *queue, unsigned int size)
+#ifdef __cplusplus
+    throw()
+#endif
+    ;
+void func_0052D4E0(MessageQueue *queue)
+#ifdef __cplusplus
+    throw()
+#endif
+    ;
+
+int func_00528BA8(DatagramSocket **out, DatagramConfig *config);
+void func_00528E38(DatagramSocket *socket);
+int func_0052CF60(DatagramSocket *socket);
+int func_0052D068(DatagramSocket *socket);
+int func_0052D158(DatagramConfig *config, DatagramSocket **out);
 
 int func_0052B610(DatagramSocket *socket);
 int func_0052B6A0(DatagramSocket *socket, PeerAddress from, int port, unsigned int size);
