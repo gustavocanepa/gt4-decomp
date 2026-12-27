@@ -42,7 +42,6 @@ extern char D_00695120[];
 struct Self {
     char pad0[0x78];
     char name[0x20];
-    FileKey key() __asm__("func_001CD840");
 };
 struct Src { int a; char *start; char *finish; };
 extern "C" void func_0057DA20(char *, const char *, ...);
@@ -53,7 +52,7 @@ extern "C" void func_001D4D10(u8 *, s32, s32, s32, float, float);
 extern "C" s32 func_001CCEC8(Self *, void *, u8 *, s32, s32);
 
 extern "C" s32 func_001D0B28(Self *self, void *arg1, void *arg2, s32 arg3) {
-    FileKey key = self->key();
+    FileKey key = func_001CD840(self);
     func_0057DA20(self->name, D_00695120, key.slot());
     if (!func_001CF400(self, arg1)) return 1;
     Src *src = func_00335638(arg2);

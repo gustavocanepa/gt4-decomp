@@ -1,3 +1,5 @@
+#include "file_key.h"
+
 struct Vt { short off; short pad; int (*fn)(void *); };
 struct Cls { char p[0xD0]; Vt v; };
 struct Self { char p[0x4C]; Cls *vptr; };
@@ -9,7 +11,6 @@ struct Blk { long a, b, c; int d; short e; };
 extern "C" void func_004AE230(void *, char *, int);
 extern "C" int func_0057F260(char *);
 extern "C" void func_001D0438(char *, char *);
-extern "C" long func_001CD840(void *);
 extern "C" void func_0057DA20(char *, char *, ...);
 extern "C" void func_001CBD18(char *, char *);
 extern "C" void func_001CBED0(char *, char *);
@@ -31,7 +32,7 @@ extern "C" int func_001CD088(Self *self, int a1, char *a2, int a3) {
     func_001D0438(name + func_0057F260(name), a2);
     Vt *v = &self->vptr->v;
     if (v->fn((char *)self + v->off) == 0) {
-        func_0057DA20(buf, D_00694DF8, ((int)(func_001CD840(self) >> 32) & 0x1FFFF) + 1);
+        func_0057DA20(buf, D_00694DF8, func_001CD840(self).slot() + 1);
         func_001CBD18(name + func_0057F260(name), buf);
     }
     func_001CBED0(h, name);

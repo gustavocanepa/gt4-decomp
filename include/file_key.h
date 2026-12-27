@@ -13,13 +13,35 @@ union FileKey {
         unsigned long slot : 17;
         unsigned long rest : 15;
     } part;
+    struct Settings {               /* the low word as func_001CFD50 fills it and func_001CD900 reads it */
+        unsigned int field0 : 9;    /* from func_00448368 */
+        unsigned int field9 : 6;
+        unsigned int field15 : 8;
+        unsigned int field23 : 1;
+        unsigned int field24 : 1;
+
+        int getField0() const { return field0; }
+        int getField9() const { return field9; }
+        int getField15() const { return field15; }
+        int getField24() const { return field24; }
+    } settings;
 
     FileKey() {}
-    FileKey(long high, unsigned int low) { value = (high << 32) | low; }
+    explicit FileKey(long bits) : value(bits) {}
+    FileKey(long high, unsigned int low) { value = ((unsigned long)high << 32) | low; }
 
     int slot() const { return (int)(value >> 32) & 0x1FFFF; }
 };
 
 typedef char FileKey_size_check[sizeof(FileKey) == 8 ? 1 : -1];
+
+class Device;
+
+extern "C" {
+FileKey func_001CBEB0(const char *name);                        /* decodes a file name */
+FileKey func_001CD840(void *file);                              /* the key in the file's name */
+void func_001CD8A0(FileKey key, int kind, char *out);           /* builds the file name */
+int func_001CD5F8(void *file, Device *device, FileKey *key);    /* picks a free slot number */
+}
 
 #endif

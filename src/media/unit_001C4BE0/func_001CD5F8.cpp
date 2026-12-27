@@ -69,11 +69,10 @@ public:
 
 extern "C" void func_001CD580(char *buf, int c);
 extern "C" void *func_005A48D8(void *dst, s32 c, u32 n);
-extern "C" FileKey func_001CBEB0(const char *name);
-extern "C" void func_001CD8A0(FileKey key, s32 kind, char *out);
 
-extern "C" s32 func_001CD5F8(File *self, Device *dev, FileKey *out)
+extern "C" s32 func_001CD5F8(void *file, Device *dev, FileKey *out)
 {
+    File *self = (File *)file;
     char path[0x30];
     unsigned char used[0x80];
     Entry list[16];
