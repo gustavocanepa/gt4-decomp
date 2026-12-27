@@ -84,8 +84,8 @@ int func_0048D280(Vec *, Mat *, Vec *);
 void func_0049AB58(f32);
 void func_004A29A8(s32);
 void *func_003CC920(void *);
-void func_003D0BD0(void *, s32, const struct BoneMatrix *, char *);
-f32 func_00455000(char *, f32);
+void func_003D0BD0(void *, s32, const struct BoneMatrix *, float *);
+f32 func_00455000(void *, f32);
 void func_004567E0(s32);
 Mat *func_003C9F18p(s32) __asm__("func_003C9F18");
 void func_003CA698(Frame *, char *, f32, f32);
@@ -269,7 +269,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             RaceEntryCar__update(0);
             func_004A7698(fm);
             func_004A29A8(0);
-            func_003D0BD0(func_003CC920(self), 0, *(const BoneMatrix **)(slot + 0x540), pos);
+            func_003D0BD0(func_003CC920(self), 0, *(const BoneMatrix **)(slot + 0x540), (float *)pos);
             func_004A29A8(1);
             RaceEntryCar__update(1);
             func_004A5400();
@@ -283,7 +283,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             }
             func_003CC8E8(self)->out[5] = (s32)D_00845680;
             func_004567E0(0);
-            func_003D0BD0(func_003CC8E8(self), *(s32 *)(slot + 0xA98), *(const BoneMatrix **)(slot + 0x540), pos);
+            func_003D0BD0(func_003CC8E8(self), *(s32 *)(slot + 0xA98), *(const BoneMatrix **)(slot + 0x540), (float *)pos);
             func_004567E0(1);
             func_004A5400();
             if (Pitmen__is_tireman(i)) {
