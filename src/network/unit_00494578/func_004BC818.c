@@ -1,29 +1,23 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* The track tables' records (include/track_records.h): packing, checksums, the three sorted index columns, searching
- * them and inserting a record (func_004BDF68).
+/* The conversion engine's dictionary records (include/conversion_dictionary.h): packing, checksums, the three sorted
+ * index columns, searching them and inserting a record (func_004BDF68).
  *
- * These 20 functions are kept as one C file because the original compiler had seen them together: two callees of
- * func_004BDF68, func_004BC818 and func_004BDAE8, are compiled there as functions known not to throw, which this
- * compiler learns in C only from a body earlier in the file. */
-#include "track_records.h"
+ * These 20 functions are kept as one C file. The original compiler treats two callees of func_004BDF68, func_004BC818 and
+ * func_004BDAE8, as functions that cannot throw, which in C it knows only from a body earlier in the same file (see
+ * tools/unit_map.py). That these functions share a file follows from that; where the original file began and ended is
+ * inferred. */
+#include "conversion_dictionary.h"
 
-typedef struct TableKind200 {
-    char pad0[0x40];
-    TrackEntry e[16];
-} TableKind200;
-typedef struct TableOther {
-    char pad0[0x50];
-    TrackEntry e[16];
-} TableOther;
 typedef struct IndexRow {
     u8 b[6];
 } IndexRow;
 
-/* Row of track id in the table at list base off (0x40 for kind 0x200, else 0x50). */
-#define ENT(tbl, id, off) ((TrackEntry *)((u32)(tbl) + (((id) & 0xFF) * 16 + (off))))
+/* Entry of dictionary id in the array at offset off (0x40 for kind 0x200, else 0x50). The original adds the entry's
+ * offset to off before it adds the dictionary's address, which &dictionary->kind300[id & 0xFF] does not give. */
+#define ENT(tbl, id, off) ((DictionaryEntry *)((u32)(tbl) + (((id) & 0xFF) * 16 + (off))))
 
-u8 *func_004C0508(char *, u16, u16);
-u16 func_004BC758(char *, u16, TrackRecord *);
+u8 *func_004C0508(ConversionDictionary *, u16, u16);
+u16 func_004BC758(ConversionDictionary *, u16, DictionaryRecord *);
 u16 func_004C07F8(void *, int, int, int);
 int func_004C4CB8(u16);
 s32 func_004C8ED0(u16 *);
@@ -32,7 +26,7 @@ void func_004C8FD8(void *, s32);
 int func_004C92D8(const u8 *, const u8 *, u32);
 void *func_004C3E98(u8 *, int, u32);
 int func_004BD8F0(const u8 *, const u8 *, unsigned, unsigned);
-int func_004BDD68(TrackStore *, u16, const u8 *, int, int, u16 *, int *);
+int func_004BDD68(ConversionContext *, u16, const u8 *, int, int, u16 *, int *);
 
 /* Reads bytes / 2 big-endian 16-bit values from src. */
 void func_004BC818(u16 *dst, u8 *src, s32 bytes) {
@@ -59,7 +53,7 @@ void func_004BC868(u8 *dst, const u16 *src, int count) {
     }
 }
 
-u16 func_004BC8A0(TrackRecord *h) {
+u16 func_004BC8A0(DictionaryRecord *h) {
     int i;
     u16 sum;
     sum = 1;
@@ -78,11 +72,11 @@ u16 func_004BC8A0(TrackRecord *h) {
     return sum;
 }
 
-/* First address past a track's data area. */
+/* First address past a dictionary's data. */
 #define END(tbl, id) (((id) & 0xFF00) == 0x200 \
-    ? ((TableKind200 *)(tbl))->e[(id) & 0xFF].p + ((TableKind200 *)(tbl))->e[(id) & 0xFF].size \
-    : ((TableOther *)(tbl))->e[(id) & 0xFF].p + ((TableOther *)(tbl))->e[(id) & 0xFF].size)
-static inline u32 destination(u32 base, u32 off, u32 count)
+    ? tbl->kind200[(id) & 0xFF].data + tbl->kind200[(id) & 0xFF].size \
+    : tbl->kind300[(id) & 0xFF].data + tbl->kind300[(id) & 0xFF].size)
+static inline u8 *destination(u8 *base, u32 off, u32 count)
 {
     base += off;
     base += count * 6;
@@ -90,29 +84,27 @@ static inline u32 destination(u32 base, u32 off, u32 count)
     return base;
 }
 
-/* Reads record rec->index of a track into *rec (inverse of func_004BCC50). Returns 0 for an empty
+/* Reads record rec->index of a dictionary into *rec (inverse of func_004BCC50). Returns 0 for an empty
    record, -1 for a bad index, payload span or (when check is set) checksum, 1 otherwise. */
-int func_004BC978(char *tbl, u16 id, TrackRecord *rec, int check) {
+int func_004BC978(ConversionDictionary *tbl, u16 id, DictionaryRecord *rec, int check) {
     int index = rec->index;
     int limit;
     u32 off;
-    u32 pos;
     u8 *src;
     u8 *p;
     int n1, n2;
     u16 *h14;
-    if ((id & 0xFF00) == 0x200) limit = ((TableKind200 *)tbl)->e[id & 0xFF].a;
-    else { TrackEntry *e = ENT(tbl, id, 0x50); limit = e->a + e->b; }
+    if ((id & 0xFF00) == 0x200) limit = tbl->kind200[id & 0xFF].a;
+    else { DictionaryEntry *e = ENT(tbl, id, 0x50); limit = e->a + e->b; }
     if (index >= limit + 1) return -1;
     off = index * 20;
     if ((id & 0xFF00) == 0x200) {
-        TrackEntry *e = ENT(tbl, id, 0x40);
-        pos = destination(e->p, off, e->a);
+        DictionaryEntry *e = ENT(tbl, id, 0x40);
+        src = destination(e->data, off, e->a);
     } else {
-        TrackEntry *e = ENT(tbl, id, 0x50);
-        pos = destination(e->p, off, e->a + e->b);
+        DictionaryEntry *e = ENT(tbl, id, 0x50);
+        src = destination(e->data, off, e->a + e->b);
     }
-    src = (u8 *)pos;
     func_004BC818(&rec->checksum, src, 2);
     if (rec->checksum == 0) return 0;
     h14 = &rec->h14;
@@ -121,22 +113,21 @@ int func_004BC978(char *tbl, u16 id, TrackRecord *rec, int check) {
     func_004BC818(&rec->hA, src + 8, 2);
     func_004BC818(&rec->u.s.hC, src + 10, 2);
     rec->u.s.len1 = src[12]; rec->u.s.len2 = src[13];
-    rec->tail.word = (src[14] << 24) | (src[15] << 16) | (src[16] << 8) | src[17];
+    rec->tail.word = ((u32)src[14] << 24) | (src[15] << 16) | (src[16] << 8) | src[17];
     func_004BC818(h14, src + 18, 2);
     p = func_004C0508(tbl, id, *h14);
     rec->p18 = p;
-    if (p == 0 || (u32)p >= END(tbl, id) - 1) return -1;
+    if (p == 0 || p >= END(tbl, id) - 1) return -1;
     n1 = rec->u.s.len1; n2 = rec->u.s.len2; p = rec->p18;
-    if (END(tbl, id) - n1 - n2 - 1 < (u32)p) return -1;
+    if (END(tbl, id) - n1 - n2 - 1 < p) return -1;
     rec->p1c = p + n1;
     if (check && func_004BC8A0(rec) != rec->checksum) return -1;
     return 1;
 }
 
-void func_004BCC50(TrackStore *fs,TrackRecord *rec,u16 id) {
-    char *tbl=fs->tbl;
+void func_004BCC50(ConversionContext *fs,DictionaryRecord *rec,u16 id) {
+    ConversionDictionary *tbl=fs->dictionary;
     u32 off=rec->index*20;
-    u32 dst;
     u8 *out;
     u16 *h;
     u16 *h14;
@@ -144,13 +135,12 @@ void func_004BCC50(TrackStore *fs,TrackRecord *rec,u16 id) {
     u8 *d;
     int i;
     if ((id&0xff00)==0x200) {
-        TrackEntry *e=(TrackEntry *)((u32)tbl+((id&255)*16+0x40));
-        dst=destination(e->p,off,e->a);
+        DictionaryEntry *e=ENT(tbl, id, 0x40);
+        out=destination(e->data,off,e->a);
     } else {
-        TrackEntry *e=(TrackEntry *)((u32)tbl+((id&255)*16+0x50));
-        dst=destination(e->p,off,e->a+e->b);
+        DictionaryEntry *e=ENT(tbl, id, 0x50);
+        out=destination(e->data,off,e->a+e->b);
     }
-    out=(u8 *)dst;
     rec->checksum=0;
     h=&rec->checksum;
     h14=&rec->h14;
@@ -179,10 +169,10 @@ void func_004BCC50(TrackStore *fs,TrackRecord *rec,u16 id) {
     func_004BC868(out,h,1);
 }
 
-s32 func_004BCE90(TrackStore *obj, TrackRecord *q, u16 key, u16 *out)
+s32 func_004BCE90(ConversionContext *obj, DictionaryRecord *q, u16 key, u16 *out)
 {
-    TrackRecord e;
-    TrackRecord *ep = &e;
+    DictionaryRecord e;
+    DictionaryRecord *ep = &e;
     u16 v;
     s32 cnt;
     s32 r;
@@ -205,8 +195,8 @@ s32 func_004BCE90(TrackStore *obj, TrackRecord *q, u16 key, u16 *out)
         return 0;
     }
     for (i = 0; i < cnt; i++) {
-        ep->index = func_004C07F8(obj->tbl, key, v, 4);
-        r = func_004BC978(obj->tbl, key, ep, 0);
+        ep->index = func_004C07F8(obj->dictionary, key, v, 4);
+        r = func_004BC978(obj->dictionary, key, ep, 0);
         if (r > 0 && (q->u.w0C & 0xFFFF0000) == (ep->u.w0C & 0xFFFF0000) &&
             func_004BD8F0(q->p18, ep->p18, q->u.s.len1, ep->u.s.len1) == 0 && q->hA == ep->hA && q->u.s.hC == ep->u.s.hC) {
             r = func_004C92D8((const u8 *)q->p1c, (const u8 *)ep->p1c, ep->u.s.len2);
@@ -220,43 +210,43 @@ s32 func_004BCE90(TrackStore *obj, TrackRecord *q, u16 key, u16 *out)
     return 0;
 }
 
-u32 func_004BD038(TrackStore *obj, unsigned short id, int a2, int a3, u32 s4) {
-    TrackRecord sp;
-    TrackRecord sp20;
-    TrackRecord *p = &sp;
-    TrackRecord *q = &sp20;
-    u32 sp40;
-    u32 s1;
-    u32 a0;
-    u32 s3;
+u32 func_004BD038(ConversionContext *obj, unsigned short id, int a2, int a3, u32 s4) {
+    DictionaryRecord sp;
+    DictionaryRecord sp20;
+    DictionaryRecord *p = &sp;
+    DictionaryRecord *q = &sp20;
+    u8 *sp40;
+    u8 *s1;
+    u8 *a0;
+    u8 *s3;
     u16 r;
-    sp40 = (u32)func_004C0508(obj->tbl, id, 0);
+    sp40 = func_004C0508(obj->dictionary, id, 0);
     if ((id & 0xFF00) == 0x200) {
-        s3 = ((TableKind200 *)obj->tbl)->e[id & 0xFF].p + ((TableKind200 *)obj->tbl)->e[id & 0xFF].size - 1;
+        s3 = obj->dictionary->kind200[id & 0xFF].data + obj->dictionary->kind200[id & 0xFF].size - 1;
     } else {
-        s3 = ((TableOther *)obj->tbl)->e[id & 0xFF].p + ((TableOther *)obj->tbl)->e[id & 0xFF].size - 1;
+        s3 = obj->dictionary->kind300[id & 0xFF].data + obj->dictionary->kind300[id & 0xFF].size - 1;
     }
     s1 = sp40;
     if (a2 != 0) {
         p->index = a2;
-        if (func_004BC978(obj->tbl, id, p, 0) <= 0) return 0x80001E70;
-        r = func_004BC758(obj->tbl, id, p);
+        if (func_004BC978(obj->dictionary, id, p, 0) <= 0) return 0x80001E70;
+        r = func_004BC758(obj->dictionary, id, p);
         if (r == 0) return r;
-        s1 = (u32)func_004C0508(obj->tbl, id, r);
-        if (s1 == 0) return s1;
+        s1 = func_004C0508(obj->dictionary, id, r);
+        if (s1 == 0) return 0;
     }
     a0 = s3;
     if (a3 != 0) {
         q->index = a3;
-        if (func_004BC978(obj->tbl, id, q, 0) < 0) return 0x80001E70;
-        a0 = (u32)func_004C0508(obj->tbl, id, q->h14);
-        if (a0 == 0) return a0;
+        if (func_004BC978(obj->dictionary, id, q, 0) < 0) return 0x80001E70;
+        a0 = func_004C0508(obj->dictionary, id, q->h14);
+        if (a0 == 0) return 0;
     }
     if (a0 < sp40 + s4 || s3 - s4 < s1 || a0 < s1 + s4) return 0;
     return 1;
 }
 
-void func_004BD1F0(TrackRecord *arg0) {
+void func_004BD1F0(DictionaryRecord *arg0) {
     arg0->index = 0;
     arg0->bytes[0] = 0;
     arg0->bytes[1] = 0;
@@ -274,19 +264,19 @@ void func_004BD1F0(TrackRecord *arg0) {
     arg0->tail.word = 0;
 }
 
-void func_004BD230(TrackStore *fs, u16 id) {
-    TrackRecord q;
+void func_004BD230(ConversionContext *fs, u16 id) {
+    DictionaryRecord q;
     int kind = id & 0xff00;
-    char *tbl = fs->tbl;
+    ConversionDictionary *tbl = fs->dictionary;
     u8 *ptr;
     u32 size;
-    if (kind == 0x200) ((TableKind200 *)tbl)->e[(id & 0xff)].used = 1;
-    else ((TableOther *)tbl)->e[(id & 0xff)].used = 1;
-    if (kind == 0x200) ptr = (u8 *)((TableKind200 *)tbl)->e[(id & 0xff)].p;
-    else ptr = (u8 *)((TableOther *)tbl)->e[(id & 0xff)].p;
-    if (kind == 0x200) size = ((TrackEntry *)(tbl + (id & 0xff) * 16 + 0x40))->a * 26 + 26;
+    if (kind == 0x200) tbl->kind200[(id & 0xff)].used = 1;
+    else tbl->kind300[(id & 0xff)].used = 1;
+    if (kind == 0x200) ptr = tbl->kind200[(id & 0xff)].data;
+    else ptr = tbl->kind300[(id & 0xff)].data;
+    if (kind == 0x200) size = tbl->kind200[id & 0xFF].a * 26 + 26;
     else {
-        TrackEntry *e = (TrackEntry *)((u32)tbl + ((id & 0xff) * 16 + 0x50));
+        DictionaryEntry *e = ENT(tbl, id, 0x50);
         size = (e->a + e->b) * 26 + 26;
     }
     func_004C3E98(ptr, 0, size);
@@ -299,17 +289,17 @@ void func_004BD230(TrackStore *fs, u16 id) {
 
 /* Opens (insert > 0) or closes a gap at index idx in one index column (byte offset off): shifts the
  * column's values up from the end, or down over idx and clears the last one. */
-int func_004BD378(char *tbl, unsigned short id, int off, int idx, int insert) {
+int func_004BD378(ConversionDictionary *tbl, unsigned short id, int off, int idx, int insert) {
     int count;
     int i;
     unsigned char *cur;
     unsigned char *next;
-    if ((id & 0xFF00) == 0x200) count = ((TableKind200 *)tbl)->e[id & 0xFF].used;
-    else count = ((TableOther *)tbl)->e[id & 0xFF].used;
+    if ((id & 0xFF00) == 0x200) count = tbl->kind200[id & 0xFF].used;
+    else count = tbl->kind300[id & 0xFF].used;
     if (insert > 0) {
         int o = count * 6;
-        if ((id & 0xFF00) == 0x200) next = (unsigned char *)((TableKind200 *)tbl)->e[id & 0xFF].p + o + off;
-        else next = (unsigned char *)((TableOther *)tbl)->e[id & 0xFF].p + o + off;
+        if ((id & 0xFF00) == 0x200) next = tbl->kind200[id & 0xFF].data + o + off;
+        else next = tbl->kind300[id & 0xFF].data + o + off;
         for (i = count; i >= idx; i--) {
             cur = next - 6;
             next[0] = cur[0];
@@ -318,8 +308,8 @@ int func_004BD378(char *tbl, unsigned short id, int off, int idx, int insert) {
         }
     } else {
         int o = idx * 6;
-        if ((id & 0xFF00) == 0x200) cur = (unsigned char *)((TableKind200 *)tbl)->e[id & 0xFF].p + o + off;
-        else cur = (unsigned char *)((TableOther *)tbl)->e[id & 0xFF].p + o + off;
+        if ((id & 0xFF00) == 0x200) cur = tbl->kind200[id & 0xFF].data + o + off;
+        else cur = tbl->kind300[id & 0xFF].data + o + off;
         for (i = idx; i < count - 1; i++) {
             next = cur + 6;
             cur[0] = next[0];
@@ -334,9 +324,9 @@ int func_004BD378(char *tbl, unsigned short id, int off, int idx, int insert) {
 
 static inline int get16(const u8 *p) { return (p[0] << 8) | p[1]; }
 
-int func_004BD4A8(TrackStore *self, u16 id, u32 arg, TrackRecord *out, int mode) {
-    TrackRecord rec;
-    char *tbl = self->tbl;
+int func_004BD4A8(ConversionContext *self, u16 id, u32 arg, DictionaryRecord *out, int mode) {
+    DictionaryRecord rec;
+    ConversionDictionary *tbl = self->dictionary;
     int count = 0;
     int first = 0;
     int last = 0;
@@ -348,37 +338,37 @@ int func_004BD4A8(TrackStore *self, u16 id, u32 arg, TrackRecord *out, int mode)
     int r;
     switch (mode) {
     case 1: {
-        TrackEntry *e = ENT(tbl, id, 0x50);
+        DictionaryEntry *e = ENT(tbl, id, 0x50);
         first = 1;
         last = e->a;
-        if ((id & 0xFF00) == 0x200) count = ((TableKind200 *)tbl)->e[id & 0xFF].used;
+        if ((id & 0xFF00) == 0x200) count = tbl->kind200[id & 0xFF].used;
         else count = e->used;
         break;
     }
     case 2:
     case 3: {
-        TrackEntry *e = ENT(tbl, id, 0x50);
+        DictionaryEntry *e = ENT(tbl, id, 0x50);
         first = e->a + 1;
         last = e->a + e->b;
-        if ((id & 0xFF00) == 0x200) count = ((TableKind200 *)tbl)->e[id & 0xFF].used;
+        if ((id & 0xFF00) == 0x200) count = tbl->kind200[id & 0xFF].used;
         else count = e->used;
         break;
     }
     }
     off = first * 20;
     if ((id & 0xFF00) == 0x200) {
-        TrackEntry *e = ENT(tbl, id, 0x40);
-        p = (u8 *)&((IndexRow *)(e->p + off))[e->a] + 6;
+        DictionaryEntry *e = ENT(tbl, id, 0x40);
+        p = (u8 *)&((IndexRow *)(e->data + off))[e->a] + 6;
     } else {
-        TrackEntry *e = ENT(tbl, id, 0x50);
-        p = (u8 *)&((IndexRow *)(e->p + off))[e->a + e->b] + 6;
+        DictionaryEntry *e = ENT(tbl, id, 0x50);
+        p = (u8 *)&((IndexRow *)(e->data + off))[e->a + e->b] + 6;
     }
     for (j = first; j <= last; j++) {
         if ((p[0] | p[1]) == 0) break;
         p += 20;
     }
     if (j > last) return 0x80003A6C;
-    p = (u8 *)(((id & 0xFF00) == 0x200 ? ((TableKind200 *)tbl)->e[id & 0xFF].p : ((TableOther *)tbl)->e[id & 0xFF].p) + 8);
+    p = ((id & 0xFF00) == 0x200 ? tbl->kind200[id & 0xFF].data : tbl->kind300[id & 0xFF].data) + 8;
     prev = 0;
     if (count < 2) {
         r = func_004BD038(self, id, 0, 0, arg);
@@ -489,18 +479,18 @@ int func_004BD9A8(const u8 *p, const u8 *q, unsigned lp, unsigned lq, unsigned n
     return 0;
 }
 
-int func_004BDA70(TrackStore *o, unsigned short code, int off, int flag) {
+int func_004BDA70(ConversionContext *o, unsigned short code, int off, int flag) {
     unsigned short value;
     unsigned char *p;
     if (flag == 0) value = 0;
     else value = 0x100;
-    if ((code & 0xff00) == 0x200) p = (u8 *)ENT(o->tbl, code, 0x40)->p + off;
-    else p = (u8 *)ENT(o->tbl, code, 0x50)->p + off;
+    if ((code & 0xff00) == 0x200) p = o->dictionary->kind200[code & 0xff].data + off;
+    else p = o->dictionary->kind300[code & 0xff].data + off;
     func_004BC868(p, &value, 1);
     return 0;
 }
 
-int func_004BDAE8(char *tbl, int flags, TrackRecord *b, int mode, const u8 **out0, int *out1) {
+int func_004BDAE8(ConversionDictionary *tbl, int flags, DictionaryRecord *b, int mode, const u8 **out0, int *out1) {
     if ((flags & 0xff00) == 0x200) {
         *out0 = b->p18;
         *out1 = b->u.s.len1;
@@ -514,8 +504,8 @@ int func_004BDAE8(char *tbl, int flags, TrackRecord *b, int mode, const u8 **out
     return 0;
 }
 
-int func_004BDB48(TrackStore *self, u16 id, const u8 *key, int keyLength, int mode, int start, u16 *first, int *exact) {
-    TrackRecord d;
+int func_004BDB48(ConversionContext *self, u16 id, const u8 *key, int keyLength, int mode, int start, u16 *first, int *exact) {
+    DictionaryRecord d;
     const u8 *name;
     int length;
     int count;
@@ -525,7 +515,7 @@ int func_004BDB48(TrackStore *self, u16 id, const u8 *key, int keyLength, int mo
     u8 *p;
     int off;
     int kind = id & 0xFF00;
-    TrackRecord *pd = &d;
+    DictionaryRecord *pd = &d;
     *first = 0;
     name = 0;
     length = 0;
@@ -533,24 +523,24 @@ int func_004BDB48(TrackStore *self, u16 id, const u8 *key, int keyLength, int mo
     count = 0;
     found = 0;
     if (kind == 0x200) {
-        char *tbl = self->tbl;
-        total = ((TrackEntry *)(tbl + (id & 0xFF) * 16 + 0x40))->used;
+        ConversionDictionary *tbl = self->dictionary;
+        total = tbl->kind200[id & 0xFF].used;
     } else {
-        char *tbl = self->tbl;
-        total = ((TrackEntry *)(tbl + (id & 0xFF) * 16 + 0x50))->used;
+        ConversionDictionary *tbl = self->dictionary;
+        total = tbl->kind300[id & 0xFF].used;
     }
     off = start * 6;
     if (kind == 0x200) {
-        p = (u8 *)((TrackEntry *)(self->tbl + (id & 0xFF) * 16 + 0x40))->p + off + mode;
+        p = self->dictionary->kind200[id & 0xFF].data + off + mode;
     } else {
-        p = (u8 *)((TrackEntry *)(self->tbl + (id & 0xFF) * 16 + 0x50))->p + off + mode;
+        p = self->dictionary->kind300[id & 0xFF].data + off + mode;
     }
     for (i = start; i < total; i++) {
         int r;
         func_004BC818(&d.index, p, 2);
         p += 6;
-        if (func_004BC978(self->tbl, id, pd, 0) <= 0) return 0x80001E7C;
-        func_004BDAE8(self->tbl, id, pd, mode, &name, &length);
+        if (func_004BC978(self->dictionary, id, pd, 0) <= 0) return 0x80001E7C;
+        func_004BDAE8(self->dictionary, id, pd, mode, &name, &length);
         if (length >= keyLength) {
             if (mode == 0) {
                 r = func_004C92D8(key, name, keyLength);
@@ -576,9 +566,9 @@ int func_004BDB48(TrackStore *self, u16 id, const u8 *key, int keyLength, int mo
 
 static inline int midpoint(int a, int b) { return (a + b) / 2; }
 
-int func_004BDD68(TrackStore *obj, u16 key, const u8 *input, int length, int mode, u16 *out, int *out2) {
-    TrackRecord token;
-    TrackRecord *pt = &token;
+int func_004BDD68(ConversionContext *obj, u16 key, const u8 *input, int length, int mode, u16 *out, int *out2) {
+    DictionaryRecord token;
+    DictionaryRecord *pt = &token;
     const u8 *data = 0;
     int size = 0;
     int found = 0;
@@ -587,16 +577,16 @@ int func_004BDD68(TrackStore *obj, u16 key, const u8 *input, int length, int mod
     int middle;
     *out = 0;
     *out2 = 0;
-    if ((key & 0xff00) == 0x200) { char *base = obj->tbl; high = *(u16 *)(base + (key & 0xff) * 16 + 0x48) - 1; }
-    else { char *base = obj->tbl; high = *(u16 *)(base + (key & 0xff) * 16 + 0x58) - 1; }
+    if ((key & 0xff00) == 0x200) { ConversionDictionary *base = obj->dictionary; high = base->kind200[key & 0xFF].used - 1; }
+    else { ConversionDictionary *base = obj->dictionary; high = base->kind300[key & 0xFF].used - 1; }
     middle = midpoint(high, low);
     if (high > 0) {
         do {
             int n;
             int cmp;
-            pt->index = func_004C07F8(obj->tbl, key, middle, mode);
-            if (func_004BC978(obj->tbl, key, pt, 0) <= 0) return -1;
-            func_004BDAE8(obj->tbl, key, pt, mode, &data, &size);
+            pt->index = func_004C07F8(obj->dictionary, key, middle, mode);
+            if (func_004BC978(obj->dictionary, key, pt, 0) <= 0) return -1;
+            func_004BDAE8(obj->dictionary, key, pt, mode, &data, &size);
             n = length < size ? length : size;
             if (mode == 0) cmp = func_004C92D8(input, data, n);
             else cmp = func_004BD9A8(input, data, length, size, n);
@@ -612,14 +602,14 @@ int func_004BDD68(TrackStore *obj, u16 key, const u8 *input, int length, int mod
     return func_004BDB48(obj, key, input, length, mode, low, out, out2);
 }
 
-/* Inserts key into the three sorted index columns of track id. Each column is walked until a free
+/* Inserts key into the three sorted index columns of dictionary id. Each column is walked until a free
  * (zero) row or the first record that sorts after key; there the column is shifted open
  * (func_004BD378) and key's index is written in. Returns -1 when a listed record cannot be read,
  * else 0. */
-int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
+int func_004BDF68(ConversionContext *fs, u16 id, DictionaryRecord *key)
 {
     int kind = id & 0xFF00;
-    TrackRecord rec;
+    DictionaryRecord rec;
     u16 idx;
     const u8 *name0;
     int len0 = 0;
@@ -630,20 +620,20 @@ int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
     int cmp;
     int klen;
     u32 total;
-    TrackEntry *row;
+    DictionaryEntry *row;
 
     if (kind == 0x200) {
-        total = (u16)(((TableKind200 *)fs->tbl)->e[id & 0xFF].a + 1);
+        total = (u16)(fs->dictionary->kind200[id & 0xFF].a + 1);
     } else {
-        row = ENT(fs->tbl, id, 0x50);
+        row = ENT(fs->dictionary, id, 0x50);
         total = (u16)(row->a + row->b + 1);
     }
 
-    func_004BDAE8(fs->tbl, id, key, 4, &name0, &len0);
+    func_004BDAE8(fs->dictionary, id, key, 4, &name0, &len0);
     if (kind == 0x200) {
-        p = (u8 *)((TableKind200 *)fs->tbl)->e[id & 0xFF].p + 10;
+        p = fs->dictionary->kind200[id & 0xFF].data + 10;
     } else {
-        p = (u8 *)((TableOther *)fs->tbl)->e[id & 0xFF].p + 10;
+        p = fs->dictionary->kind300[id & 0xFF].data + 10;
     }
     for (cur = 1; cur < total; cur++, p += 6) {
         func_004BC818(&idx, p, 2);
@@ -652,8 +642,8 @@ int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
             break;
         }
         rec.index = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) <= 0) return -1;
-        func_004BDAE8(fs->tbl, id, &rec, 4, &name1, &len1);
+        if (func_004BC978(fs->dictionary, id, &rec, 0) <= 0) return -1;
+        func_004BDAE8(fs->dictionary, id, &rec, 4, &name1, &len1);
         cmp = func_004BD8F0(name0, name1, len0, len1);
         if (cmp == 0 && len0 == len1) {
             len1 = rec.u.s.len2;
@@ -663,17 +653,17 @@ int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
             klen = len0;
         }
         if (cmp < 0 || (cmp == 0 && len1 >= klen)) {
-            func_004BD378(fs->tbl, id, 4, cur, 1);
+            func_004BD378(fs->dictionary, id, 4, cur, 1);
             func_004BC868(p, &key->index, 1);
             break;
         }
     }
 
-    func_004BDAE8(fs->tbl, id, key, 0, &name0, &len0);
+    func_004BDAE8(fs->dictionary, id, key, 0, &name0, &len0);
     if (kind == 0x200) {
-        p = (u8 *)((TableKind200 *)fs->tbl)->e[id & 0xFF].p + 6;
+        p = fs->dictionary->kind200[id & 0xFF].data + 6;
     } else {
-        p = (u8 *)((TableOther *)fs->tbl)->e[id & 0xFF].p + 6;
+        p = fs->dictionary->kind300[id & 0xFF].data + 6;
     }
     for (cur = 1; cur < total; cur++, p += 6) {
         func_004BC818(&idx, p, 2);
@@ -682,21 +672,21 @@ int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
             break;
         }
         rec.index = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) return -1;
-        func_004BDAE8(fs->tbl, id, &rec, 0, &name1, &len1);
+        if (func_004BC978(fs->dictionary, id, &rec, 0) < 0) return -1;
+        func_004BDAE8(fs->dictionary, id, &rec, 0, &name1, &len1);
         klen = len1;
         cmp = func_004C92D8(name0, name1, len0 < klen ? len0 : klen);
         if (cmp < 0 || (cmp == 0 && len0 < len1)) {
-            func_004BD378(fs->tbl, id, 0, cur, 1);
+            func_004BD378(fs->dictionary, id, 0, cur, 1);
             func_004BC868(p, &key->index, 1);
             break;
         }
     }
 
     if (kind == 0x200) {
-        p = (u8 *)((TableKind200 *)fs->tbl)->e[id & 0xFF].p + 8;
+        p = fs->dictionary->kind200[id & 0xFF].data + 8;
     } else {
-        p = (u8 *)((TableOther *)fs->tbl)->e[id & 0xFF].p + 8;
+        p = fs->dictionary->kind300[id & 0xFF].data + 8;
     }
     for (cur = 1; cur < total; cur++, p += 6) {
         func_004BC818(&idx, p, 2);
@@ -705,9 +695,9 @@ int func_004BDF68(TrackStore *fs, u16 id, TrackRecord *key)
             break;
         }
         rec.index = idx;
-        if (func_004BC978(fs->tbl, id, &rec, 0) < 0) return -1;
+        if (func_004BC978(fs->dictionary, id, &rec, 0) < 0) return -1;
         if (key->h14 < rec.h14) {
-            func_004BD378(fs->tbl, id, 2, cur, 1);
+            func_004BD378(fs->dictionary, id, 2, cur, 1);
             func_004BC868(p, &key->index, 1);
             break;
         }

@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-#include "track_records.h"
+#include "conversion_dictionary.h"
 
-extern "C" int func_004BF3A8(TrackStore *, int, int);
-extern "C" int func_004BEB40(TrackStore *self, u16 id, TrackRecord *p) {
+extern "C" int func_004BF3A8(ConversionContext *, int, int);
+extern "C" int func_004BEB40(ConversionContext *self, u16 id, DictionaryRecord *p) {
     u16 sp[8];
     int result = func_004BCE90(self, p, id, sp);
     if (result < 0) return result;

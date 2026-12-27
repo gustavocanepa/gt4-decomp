@@ -1,42 +1,34 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-#include "track_records.h"
+#include "conversion_dictionary.h"
 
-struct TableKind200 {
-    char pad0[0x40];
-    TrackEntry e[16];
-};
-struct TableOther {
-    char pad0[0x50];
-    TrackEntry e[16];
-};
 extern "C" void *func_004C3E98(u8 *, int, u32);
 
-extern "C" int func_004BE3B8(TrackStore *fs, u16 id)
+extern "C" int func_004BE3B8(ConversionContext *fs, u16 id)
 {
     int kind = id & 0xFF00;
     int cnt;
     u8 *ptr;
     u32 size;
     u16 cur;
-    TrackRecord rec;
+    DictionaryRecord rec;
 
     if (kind == 0x200) {
-        cnt = ((TableKind200 *)fs->tbl)->e[id & 0xFF].a;
+        cnt = fs->dictionary->kind200[id & 0xFF].a;
     } else {
-        TrackEntry *e = (TrackEntry *)((u32)fs->tbl + ((id & 0xFF) * 16 + 0x50));
+        DictionaryEntry *e = (DictionaryEntry *)((u32)fs->dictionary + ((id & 0xFF) * 16 + 0x50));
         cnt = e->a + e->b;
     }
     cnt += 1;
     u32 total = cnt & 0xFFFF;
     if (kind == 0x200) {
-        ptr = (u8 *)((TableKind200 *)fs->tbl)->e[id & 0xFF].p;
+        ptr = fs->dictionary->kind200[id & 0xFF].data;
     } else {
-        ptr = (u8 *)((TableOther *)fs->tbl)->e[id & 0xFF].p;
+        ptr = fs->dictionary->kind300[id & 0xFF].data;
     }
     if (kind == 0x200) {
-        size = ((TrackEntry *)(fs->tbl + (id & 0xFF) * 16 + 0x40))->a * 6 + 6;
+        size = fs->dictionary->kind200[id & 0xFF].a * 6 + 6;
     } else {
-        TrackEntry *e = (TrackEntry *)((u32)fs->tbl + ((id & 0xFF) * 16 + 0x50));
+        DictionaryEntry *e = (DictionaryEntry *)((u32)fs->dictionary + ((id & 0xFF) * 16 + 0x50));
         size = (e->a + e->b) * 6 + 6;
     }
     func_004C3E98(ptr, 0, size);
@@ -44,7 +36,7 @@ extern "C" int func_004BE3B8(TrackStore *fs, u16 id)
     while (cur < total) {
         int r;
         rec.index = cur;
-        r = func_004BC978(fs->tbl, id, &rec, 0);
+        r = func_004BC978(fs->dictionary, id, &rec, 0);
         if (r < 0) {
             return -1;
         }
