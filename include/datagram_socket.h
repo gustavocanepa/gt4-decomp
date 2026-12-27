@@ -67,7 +67,7 @@ struct DatagramSocket {
     NetSocket *socket;
     DatagramPeer *peers;
     struct Session *session;
-    MessageQueue received;      /* from addresses without a peer; address and port follow each */
+    MessageQueue received;      /* from addresses without a peer; address and port precede each record */
     MessageQueue broadcast;     /* func_0052B508 sends these to broadcastAddress */
     TimeStamp broadcastSent;
     int broadcastNow;
