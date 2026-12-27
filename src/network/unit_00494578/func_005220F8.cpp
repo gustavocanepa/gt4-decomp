@@ -11,7 +11,7 @@ extern "C" s32 func_005220F8(NetSocket *arg0) {
         if (r != 0) {
             r = arg0->used;
             if (r != 0) {
-                if ((u32)arg0->type < 4) {
+                if ((u32)arg0->options.type < 4) {
                     return 1;
                 }
             }

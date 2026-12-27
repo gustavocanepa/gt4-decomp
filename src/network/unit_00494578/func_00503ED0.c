@@ -1,13 +1,14 @@
 /* compiler: ee-gcc2.96-nosib */
-#include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
-#include "m2c_macros.h"
+#include "datagram_socket.h"
 
-s32 func_005038F0();                        /* extern */
+/* The list's item whose word at +0x10 is `peer`, or 0. */
+void *func_005038F0(void *list, DatagramPeer *peer);
 
-void func_00503ED0(s32 arg0, s32 arg1) {
-    if (func_005038F0(arg0 + 0x3C) == 0) {
-        func_005038F0(arg0 + 0x48, arg1);
+/* Finds the item that has `peer` in the owner's second or third list. */
+void *func_00503ED0(void *owner, DatagramPeer *peer) {
+    void *item = func_005038F0((char *)owner + 0x3C, peer);
+    if (item == 0) {
+        item = func_005038F0((char *)owner + 0x48, peer);
     }
+    return item;
 }

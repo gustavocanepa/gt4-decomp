@@ -1,7 +1,5 @@
 /* Variant of func_0052DE00 that rebuilds the queue object arg0 with a new size arg1: returns 2 for an invalid object, 300 when arg1 is smaller than the current size field (+0xC), otherwise saves and clears the 0x18-byte header, re-initialises it for arg1 (func_0052D448; restores the old header on error) and pushes every node of the old chain back as a one-element gather list. Unlike func_0052DE00 it has no cursor to fix up. Meaning of the object (some buffer queue) is not determined. */
 #include "datagram_socket.h"
-extern "C" int func_0052D448(MessageQueue *, unsigned int) throw();
-extern "C" void func_0052D4E0(MessageQueue *) throw();
 extern "C" int func_0052D5A8(MessageQueue *, QueuedMessage *, MessageBuffers *) throw();
 extern "C" QueuedMessage *func_0052DD98(MessageQueue *) throw();
 extern "C" void *func_005A48D8(void *, int, unsigned int) throw();

@@ -13,7 +13,7 @@ int func_00520F90(NetSocket *ctx, PeerAddress id, int a2, const void *a3, int a4
         return 2;
     if (func_005220F8(ctx) == 0)
         return 2;
-    if (ctx->type != 1)
+    if (ctx->options.type != 1)
         return 0xC355;
     {
         int r = func_00522B60(ctx->handle, id, a2, a3, a4, out);

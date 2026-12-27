@@ -1,3 +1,5 @@
+#include "session_key.h"
+
 extern char *D_0064B70C;
 extern "C" void *func_005A4724(void *, const void *, unsigned);
 extern "C" void *func_005A48D8(void *, int, unsigned);

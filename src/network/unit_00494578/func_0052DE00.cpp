@@ -1,7 +1,5 @@
 /* Re-inserts the buffer chain of a queue object: after validating the object (returns 2 if any of its fields +8/+0x10/+0x14 is empty), the 0x18-byte header is saved, cleared and re-initialised through func_0052D448; the node list that the header used to hold (nodes of {len, next} followed by their data) is then walked and each node is pushed back with func_0052D5A8 as a one-element gather list. If the caller's cursor *arg1 points at a node that was moved, it is updated to the node's new address. The saved header is restored when the re-init fails. The names are descriptive of the pattern; the owning subsystem is not determined. */
 #include "datagram_socket.h"
-extern "C" int func_0052D448(MessageQueue *, unsigned int) throw();
-extern "C" void func_0052D4E0(MessageQueue *) throw();
 extern "C" int func_0052D5A8(MessageQueue *, QueuedMessage *, MessageBuffers *) throw();
 extern "C" QueuedMessage *func_0052DD98(MessageQueue *) throw();
 extern "C" void *func_005A48D8(void *, int, unsigned int);
