@@ -3,7 +3,7 @@ extern int D_00655F08;
 extern int D_00874D88;
 extern void *D_00874D8C;
 extern int D_00874D90;
-extern void func_00580438(void);
+extern int func_00580438(void);
 extern int func_005B72A8(void);
 extern void func_005B72F8(void);
 

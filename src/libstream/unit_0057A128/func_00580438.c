@@ -9,8 +9,8 @@ s32 func_005B72F8();                            /* extern */
 
 extern s32 D_00655EE4;
 extern s32 D_00655F08;
-void func_005803E0();
-s32 func_00580438(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void func_005803E0(void);
+s32 func_00580438(void) {
     s32 temp_s0;
 
     D_00655EE4 = 1;
