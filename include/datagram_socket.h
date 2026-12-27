@@ -95,9 +95,19 @@ struct DatagramSocket {
     void *requestContext;
 };
 
+/* What func_0052C9B0 returns, in one register: 0, 3 when the queue has no entry, or an error of
+ * func_0052D5A8. The type and its constructor are inferred; callers use only the number. */
+typedef struct DatagramStatus {
+    int code;
+#ifdef __cplusplus
+    DatagramStatus(int c) : code(c) {}
+#endif
+} DatagramStatus;
+
 /* The sizes func_00528BA8 allocates. */
 typedef char MessageQueueSizeCheck[sizeof(MessageQueue) == 0x18 ? 1 : -1];
 typedef char DatagramPeerSizeCheck[sizeof(DatagramPeer) == 0x49C ? 1 : -1];
+typedef char DatagramStatusSizeCheck[sizeof(DatagramStatus) == 4 ? 1 : -1];
 typedef char DatagramSocketSizeCheck[sizeof(DatagramSocket) == 0x9C ? 1 : -1];
 
 #ifdef __cplusplus
@@ -115,6 +125,7 @@ int func_0052C3D8(DatagramPeer *peer);
 int func_0052C428(DatagramSocket *socket, DatagramHeader *message, DatagramPeer *peer);
 int func_0052C4A8(DatagramPeer *peer, unsigned short *acks, unsigned int size, unsigned short *used);
 int func_0052C640(DatagramSocket *socket, unsigned char *record, DatagramPeer *peer);
+DatagramStatus func_0052C9B0(DatagramSocket *socket, unsigned char *record, PeerAddress from, int port);
 DatagramPeer *func_0052CAE0(DatagramSocket *socket, DatagramHeader *message, PeerAddress from, int port);
 
 #ifdef __cplusplus

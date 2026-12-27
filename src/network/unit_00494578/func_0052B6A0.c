@@ -1,9 +1,4 @@
-/* Individual instruction match (267/267), but not part of the build.
- * The return contract of func_0052C9B0 on the successful queue path is unresolved
- * in the existing C++ source; this caller relies on that return value.
- * Therefore keep this candidate outside src and the progress count. */
 #include "datagram_socket.h"
-extern int func_0052C9B0(DatagramSocket *, unsigned char *, PeerAddress, int);
 
 /* Session-key library, D_0064B710; func_005426D8 fills the table. */
 struct Hooks {
@@ -22,7 +17,7 @@ extern struct Hooks *D_0064B710;
    Each record has a 2-byte header (5 type bits, 11 length bits), 2 more header bytes when the type
    has a bit of 0x6000, the body, and a 4-byte checksum when the type has 0x8000.
    `from`, `port` and `size` are the sender's address and port and the datagram's size.
-   A datagram for an unknown peer may open one (0x800) or is answered directly (id 0x1C3). For a known or
+   A datagram for an unknown peer may open one (0x800) or goes to the socket's own queue (id 0x1C3). For a known or
    new peer, every record is checked and passed to the handshake or data handler.
    Returns 0, 2 for a refused sender, 0xD2F5 for a malformed datagram, or a handler's error. */
 int func_0052B6A0(DatagramSocket *socket, PeerAddress from, int port, unsigned int size)
@@ -86,7 +81,7 @@ int func_0052B6A0(DatagramSocket *socket, PeerAddress from, int port, unsigned i
                     handshake = 1;
                 }
             } else if ((msg->flags & 0x3FF) == 0x1C3) {
-                r = func_0052C9B0(socket, record, from, port);
+                r = func_0052C9B0(socket, record, from, port).code;
                 if (r) return r;
             }
         } else {
