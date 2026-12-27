@@ -22,6 +22,9 @@ This is a snapshot from 2026-12-05.
 | [00216988](func_00216988.cpp) | 12 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.c) | 6 | 150 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
+| [004A03C0](func_004A03C0.cpp) | 16 (4 aligned) | 144 | ee-gcc2.96-no-strict-aliasing |
+| [00562820](func_00562820.cpp) | 17 (8 aligned) | 148 | ee-gcc2.96-no-strict-aliasing |
+| [00568248](func_00568248.cpp) | 23 (9 aligned) | 166 | ee-gcc2.96-no-strict-aliasing |
 | [004A0F68](func_004A0F68.cpp) | 1 | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 8 (92 without a do-while barrier) | 122 | ee-gcc2.96-no-strict-aliasing |
