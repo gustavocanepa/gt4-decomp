@@ -4,6 +4,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef long s64;
 
+struct Championship;
 struct Cfg { char pad[0x5B6]; u8 b5B6; };
 struct C0 { char pad[0x18]; Cfg *p18; };
 struct B8 { C0 *p0; };
@@ -18,14 +19,14 @@ extern char *D_00622F4C;
 
 extern "C" s32 func_00110570(S1 *, s32);
 extern "C" void func_00110898(Arg0 *, S1 *);
-extern "C" void func_00119F28(Arg0 *, s32, Arg1 *);
-extern "C" void func_0011A168(Arg0 *, s32, Arg1 *);
+extern "C" void func_00119F28(Arg0 *, Championship *, Arg1 *);
+extern "C" void func_0011A168(Arg0 *, Championship *, Arg1 *);
 extern "C" s32 func_0035E3F0(Cfg *);
 extern "C" void RaceEntryBase__sortByRank(A60 *);
 extern "C" u8 RaceOrganization__getScore(S1 *, s32);
-extern "C" void func_003EEFE0(s32, S1 *);
-extern "C" void func_003EF1E8(s32, S1 *);
-extern "C" s32 func_003EF330(s32);
+extern "C" void func_003EEFE0(Championship *, S1 *);
+extern "C" void func_003EF1E8(Championship *, S1 *);
+extern "C" s32 func_003EF330(Championship *);
 extern "C" void func_0042F270(void *, s32, u8, u8, s32);
 extern "C" s32 func_00430A20(void *, s32);
 extern "C" void func_00430A58(void *, s32, u8);
@@ -34,7 +35,7 @@ extern "C" void func_0043AFF0(void *, u32);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s32 func_004475A8(void *, u32);
 
-extern "C" void func_00119CB8(Arg0 *arg0, s32 arg1, Arg1 *arg2) {
+extern "C" void func_00119CB8(Arg0 *arg0, Championship *arg1, Arg1 *arg2) {
     s32 flag;
     S1 *s1;
     s32 name;
