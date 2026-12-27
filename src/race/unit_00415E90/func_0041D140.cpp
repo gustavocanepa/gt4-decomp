@@ -170,7 +170,7 @@ static inline void turn(Quat *q, const Vec &axis, const Angle &a) { func_004878C
 #define PI_2 0x1.921fb4p+0f
 #define PI_10 0x1.41b2f4p-2f
 
-extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, s32 unused, Result *res, Debug *dbg) {
+extern "C" s32 func_0041D140(Params *p, Body *b, Grip *g, const Vec *unused, Result *res, Debug *dbg) {
     Vec endL, endR;
     Quat qL, qR;
     Result local;

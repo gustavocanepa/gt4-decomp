@@ -27,18 +27,18 @@ extern "C" u8 RaceOrganization__getScore(S1 *, s32);
 extern "C" void func_003EEFE0(Championship *, S1 *);
 extern "C" void func_003EF1E8(Championship *, S1 *);
 extern "C" s32 func_003EF330(Championship *);
-extern "C" void func_0042F270(void *, s32, u8, u8, s32);
+extern "C" void func_0042F270(void *, const char *, s32, s32, s32);
 extern "C" s32 func_00430A20(void *, s32);
-extern "C" void func_00430A58(void *, s32, u8);
-extern "C" void *func_00430D20(void *, s32);
+extern "C" s32 func_00430A58(void *, s32, s32);
+extern "C" void *func_00430D20(void *, const char *);
 extern "C" void func_0043AFF0(void *, u32);
-extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
+extern "C" const char *SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s32 func_004475A8(void *, u32);
 
 extern "C" void func_00119CB8(Arg0 *arg0, Championship *arg1, Arg1 *arg2) {
     s32 flag;
     S1 *s1;
-    s32 name;
+    const char *name;
     char *g;
     void *s7;
     char *s4, *s2;

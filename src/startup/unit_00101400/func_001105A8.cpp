@@ -61,7 +61,7 @@ extern char *D_00622F4C;
 extern char D_0068D308[];
 
 extern "C" void func_0010F718(Record *, char *) throw();
-extern "C" void func_00430A58(void *, s32, s32);
+extern "C" s32 func_00430A58(void *, s32, s32);
 extern "C" void *func_00430D20(void *, s32);
 extern "C" void func_004320B8(void *, u32, s32, char *);
 extern "C" void *func_004323D0(void *, s32);

@@ -55,8 +55,8 @@ extern "C" u8 RaceOrganization__getScore(RaceState *, s32);
 extern "C" s32 func_00430A20(Slot *, s32);
 extern "C" s32 func_0035E3F0(Car *);
 extern "C" s32 func_003EF298(Championship *);
-extern "C" s32 func_00430A58(Slot *, s32, u8);
-extern "C" void func_0042F270(Calendar &, const char *, u8, u8, s32);
+extern "C" s32 func_00430A58(Slot *, s32, s32);
+extern "C" void func_0042F270(Calendar &, const char *, s32, s32, s32);
 extern "C" s32 func_003EF2D8(Championship *);
 extern "C" void func_0011A168(Screen *, Championship *, Session *);
 
@@ -100,8 +100,8 @@ extern "C" void func_00119F28(Screen *screen, Championship *champ, Session *sess
     }
     stats->money += prize + bonus;
     s32 shownRank = rank < 0 ? 15 : rank;
-    func_0042F270(calendar, label, shownRank, icon, value);
-    func_00430A58(raceRecord, 2, rank);
+    func_0042F270(calendar, label, (u8)shownRank, icon, value);
+    func_00430A58(raceRecord, 2, (u8)rank);
     screen->prize = prize;
     screen->bonus = bonus;
     screen->count = func_003EF2D8(champ);

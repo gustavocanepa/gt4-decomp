@@ -6,7 +6,7 @@ typedef unsigned char u8;
 struct Rep { s32 len; s32 cap; s32 ref; s32 sel; };
 struct S00659988 { const char *name; };
 struct Str { char *p; char pad[0xC]; };
-struct HO { char pad[0x10]; s32 f10; };
+struct HO { char pad[0x10]; void *f10; };
 struct VEntS { s16 delta; s16 pad; void (*fn)(void *, void *); };
 struct VEntI { s16 delta; s16 pad; s32 (*fn)(void *); };
 struct VT { char pad[0x18]; VEntS e18; char pad1[0x58 - 0x18 - 8]; VEntI e58; };
@@ -19,7 +19,7 @@ void func_00326798(void *, s32, s32, const char *);
 s32 func_0042EF68(const char *);
 s32 func_00431C60(const char *);
 s32 func_00431CB8(const char *);
-void func_0042F270(s32, const char *, s32, s32, s32);
+void func_0042F270(void *, const char *, s32, s32, s32);
 struct S00659988 *func_005C11A8(void);
 
 static inline Rep *str_rep(Str *s) { return (Rep *)s->p - 1; }

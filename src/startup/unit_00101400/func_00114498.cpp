@@ -27,20 +27,20 @@ extern "C" void func_00114390(Arg0 *, Arg1 *);
 extern "C" s32 func_0035E3F0(Cfg *);
 extern "C" void RaceEntryBase__sortByRank(A60 *);
 extern "C" u8 RaceOrganization__getScore(S1 *, s32);
-extern "C" void func_0042F270(void *, s32, u8, u8, s32);
+extern "C" void func_0042F270(void *, const char *, s32, s32, s32);
 extern "C" void func_0042F448(void *, void *, s32, u8, u8, s32);
 extern "C" s32 func_00430A20(void *, s32);
-extern "C" void func_00430A58(void *, s32, u8);
-extern "C" void *func_00430D20(void *, s32);
+extern "C" s32 func_00430A58(void *, s32, s32);
+extern "C" void *func_00430D20(void *, const char *);
 extern "C" void func_0043AFF0(void *, u32);
-extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
+extern "C" const char *SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s32 func_004475A8(void *, u32);
-extern "C" s32 func_0057F238(s32, const char *);
+extern "C" s32 func_0057F238(const char *, const char *);
 
 extern "C" void func_00114498(Arg0 *screen, Arg1 *session, u8 *bestRank) {
     s32 flag = 0;
     S1 *state;
-    s32 name;
+    const char *name;
     char *globals;
     char *messageQueue, *resultRecord;
     void *raceRecord;

@@ -10,7 +10,8 @@ struct Bits {
 
 static inline const int &ref(const int &x) { return x; }
 
-extern "C" int func_00430A58(Bits *t, int want, unsigned char val) {
+extern "C" int func_00430A58(Bits *t, int want, int value) {
+    unsigned char val = (unsigned char)value;
     int cur = t->mode;
     int r;
     if (ref(cur) != 0 && ref(want) != ref(cur)) return 0;
