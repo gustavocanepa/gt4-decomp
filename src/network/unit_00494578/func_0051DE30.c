@@ -1,3 +1,4 @@
+#include "network_memory.h"
 #include "types.h"
 struct Owner;
 struct Vt {
@@ -25,8 +26,6 @@ int func_0051E158(struct Owner *, unsigned, int, const void *, unsigned, int);
 int func_00520230(int);
 void func_00520280(u8 *, u8 *, u8 *);
 int func_00530F88(void);
-int func_00538BF8(void **, unsigned long long);
-int func_00538C68(void **);
 int func_00538F70(void *, unsigned);
 int func_00539068(void *, unsigned);
 void *func_005A4724(void *, const void *, unsigned);

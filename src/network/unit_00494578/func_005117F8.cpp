@@ -1,3 +1,4 @@
+#include "network_memory.h"
 #include "types.h"
 
 struct Node {
@@ -27,8 +28,6 @@ struct Crc {
 };
 
 extern Crc D_0064A568[];
-extern "C" s32 func_00538B08(u8 **, unsigned long);
-extern "C" s32 func_00538C68(u8 **);
 
 extern "C" s32 func_005117F8(Table *t, Cb *cb, u32 *out)
 {
@@ -44,7 +43,7 @@ extern "C" s32 func_005117F8(Table *t, Cb *cb, u32 *out)
     u32 crc = 0;
     if (cb != 0) {
         u8 *buf = 0;
-        func_00538B08(&buf, cb->unk0);
+        func_00538B08((void **)&buf, cb->unk0);
         if (buf == 0) {
             return 2;
         }
@@ -60,7 +59,7 @@ extern "C" s32 func_005117F8(Table *t, Cb *cb, u32 *out)
                 }
             }
         }
-        func_00538C68(&buf);
+        func_00538C68((void **)&buf);
     } else {
         for (i = 0; i < t->count; i++) {
             for (n = t->buckets[i].head; n != 0; n = n->next) {

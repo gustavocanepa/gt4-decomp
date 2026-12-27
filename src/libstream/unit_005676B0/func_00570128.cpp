@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "network_memory.h"
 struct Node {
     int kind;
     int size;
@@ -12,8 +13,6 @@ struct Desc {
     char padC[0x20 - 0xC];
     int size;
 };
-extern "C" int func_00538BF8(Node **, int);
-extern "C" int func_00538C68(Node **);
 extern "C" int func_0056EF70(int, int, int *);
 extern "C" int func_00571530(Node *);
 extern "C" int func_005715D8(Node *);
@@ -23,7 +22,7 @@ extern "C" int func_00570128(int a, int b, Node **out, Desc *d) {
     if (out == 0 || d == 0) return -0x200;
     *out = 0;
     n = 0;
-    if (func_00538BF8(&n, 0x28) != 0) return -0x1F5;
+    if (func_00538BF8((void **)&n, 0x28) != 0) return -0x1F5;
     if (n == 0) return -0x1F5;
     n->kind = d->handle;
     n->size = d->size;
@@ -34,13 +33,13 @@ extern "C" int func_00570128(int a, int b, Node **out, Desc *d) {
         n->mode = 0;
     }
     if (func_00571530(n) != 0) {
-        func_00538C68(&n);
+        func_00538C68((void **)&n);
         return -0x1F5;
     }
     r = func_0056EF70(a, b, &d->handle);
     if (r < 0) {
         func_005715D8(n);
-        func_00538C68(&n);
+        func_00538C68((void **)&n);
         return r;
     }
     n->handle = r;

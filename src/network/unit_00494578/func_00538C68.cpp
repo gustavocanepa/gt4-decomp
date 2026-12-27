@@ -1,18 +1,17 @@
-#include "types.h"
+#include "network_memory.h"
 
-extern "C" void free(s32 arg0);
-extern "C" void (*D_0064B71C)(s32);
+extern "C" void free(void *block);
 
-extern "C" s32 func_00538C68(s32 *arg0) {
-    s32 temp_a0 = *arg0;
-    if (temp_a0 != 0) {
-        void (*fp)(s32) = D_0064B71C;
-        if (fp == 0) {
-            free(temp_a0);
+extern "C" int func_00538C68(void **block) {
+    void *p = *block;
+    if (p != 0) {
+        void (*release)(void *) = D_0064B71C;
+        if (release == 0) {
+            free(p);
         } else {
-            fp(temp_a0);
+            release(p);
         }
-        *arg0 = 0;
+        *block = 0;
     }
     return 0;
 }

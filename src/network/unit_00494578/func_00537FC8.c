@@ -1,6 +1,6 @@
+#include "network_memory.h"
 #include "stream_record.h"
 void *memset(void *, int, unsigned int);
-int func_00538BF8(int *, unsigned long);
 
 int func_00537FC8(void *ring, unsigned int n, char *arg) {
     ByteStream *q = (ByteStream *)ring;
@@ -9,7 +9,7 @@ int func_00537FC8(void *ring, unsigned int n, char *arg) {
     if (n == 0)
         return 2;
     memset(q, 0, sizeof(ByteStream));
-    if (func_00538BF8((int *)&q->data, n) != 0)
+    if (func_00538BF8((void **)&q->data, n) != 0)
         return 100;
     if (q->data == 0)
         return 100;

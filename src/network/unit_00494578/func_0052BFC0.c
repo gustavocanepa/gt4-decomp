@@ -22,11 +22,9 @@ struct Hooks {
 extern struct Hooks *D_0064B710;
 extern unsigned char *func_005288B0(DatagramHeader *message);
 extern DatagramPeer *func_0052AA18(DatagramSocket *socket);
-extern int func_00528940(int v);
 extern int func_00528770(unsigned char *p);
 extern int func_005A4724(void *d, const void *s, unsigned int n);
 extern int func_0053A860(void *now);
-extern int func_0052D448(MessageQueue *queue, unsigned int size);
 extern int func_0052CC10(DatagramSocket *socket, DatagramPeer *peer);
 extern int func_0052D390(int x, struct Info **out);
 extern int func_005288E8(void);

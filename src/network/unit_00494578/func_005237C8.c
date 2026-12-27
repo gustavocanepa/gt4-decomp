@@ -6,6 +6,8 @@
  * (strict aliasing) compiler. The six callbacks have distinct function-pointer types, count is read as an int, and
  * the x14/x18 fields are void * and char *; those alias sets give the original's load and store order. Field and
  * callback names are placeholders. */
+#include "network_memory.h"
+
 typedef void (*F0)(int);
 typedef void (*F1)(int, int);
 typedef void (*F2)(int, int, int);
@@ -53,7 +55,6 @@ struct Host {
 };
 typedef struct Req Req;
 struct Req { unsigned short id; void (*cb1)(void); void (*cb2)(void); Host *h; };
-int func_00538BF8(void *, ...);
 unsigned short func_00539528(void);
 int func_0052D200(Req *, Host *);
 void func_005256A8(void);
@@ -67,7 +68,7 @@ int func_005237C8(Cfg *cfg, Host **out)
     unsigned int n;
     Host *h = 0;
     int r;
-    r = func_00538BF8(&h, 0xEC);
+    r = func_00538BF8((void **)&h, 0xEC);
     if (r) return r;
     *out = h;
     h->xC8 = cfg->x0;
@@ -80,11 +81,11 @@ int func_005237C8(Cfg *cfg, Host **out)
     h->cb4 = cfg->cb4;
     h->cb5 = cfg->cb5;
     h->xC4 = 1;
-    func_00538BF8(&h->p84, h->count * 0x44);
+    func_00538BF8((void **)&h->p84, h->count * sizeof(Ent44));
     if (!h->p84) return 100;
-    func_00538BF8(&h->p94, h->count * 4);
+    func_00538BF8((void **)&h->p94, h->count * sizeof(int));
     if (!h->p84) return 100;
-    func_00538BF8(&h->p90, h->count * 4);
+    func_00538BF8((void **)&h->p90, h->count * sizeof(int));
     if (!h->p84) return 100;
     for (i = 0; i < h->count; i++) {
         h->p84[i].f4 = 0;
@@ -110,14 +111,14 @@ int func_005237C8(Cfg *cfg, Host **out)
         h->channels = cfg->channels;
         h->xC0 = cfg->x14;
         h->xCC = cfg->x18;
-        func_00538BF8(&h->p88, (unsigned long)(h->channels * 0x18));
+        func_00538BF8((void **)&h->p88, h->channels * sizeof(Ent18));
         if (!h->p88) return 100;
         for (i = 0; i < h->channels; i++) {
             h->p88[i].f14 = h->xC0;
-            func_00538BF8(&h->p88[i].f0, h->count * 4);
+            func_00538BF8((void **)&h->p88[i].f0, h->count * sizeof(int));
             if (!h->p88[i].f0) return 100;
         }
-        func_00538BF8(&h->p98, h->count * 3);
+        func_00538BF8((void **)&h->p98, h->count * 3u);
         if (!h->p98) return 100;
     }
     return err;

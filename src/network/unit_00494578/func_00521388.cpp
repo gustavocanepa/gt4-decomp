@@ -11,7 +11,7 @@ extern "C" int func_00521388(NetSocket *socket, PeerAddress *from, int *port, vo
     *received = 0;
     if (data == 0) return 2;
     if (func_005220F8(socket) == 0) return 2;
-    if (socket->type != 1) return 0xC355;
+    if (socket->options.type != 1) return 0xC355;
     int r = func_00522F18(socket->handle, from, port, data, size, received);
     if (r != 0) return r;
     func_005221B0(0, *received, 0x1C);

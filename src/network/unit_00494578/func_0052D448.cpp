@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-nosib */
 #include "datagram_socket.h"
+#include "network_memory.h"
 extern "C" int func_0052E120(MessageQueue *);
-extern "C" int func_00538B08(void **, unsigned long);
 extern "C" void *func_005A48D8(void *,int,unsigned);
 extern "C" int func_0052D448(MessageQueue *o,unsigned size) {
  if(!o) return 2;
