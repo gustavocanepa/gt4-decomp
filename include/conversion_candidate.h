@@ -119,6 +119,7 @@ static inline short wordPosition(struct WordRecord *word)
 extern "C" {
 #endif
 int func_004C0D00(struct ConversionContext *context, unsigned short *text, unsigned *allowed, struct Run **runs);
+int func_004C0D60(struct ConversionContext *context, unsigned short *text, unsigned *allowed, struct Run **runs);
 int func_004C0D30(struct ConversionContext *context, unsigned short *text, unsigned *allowed, struct Run **runs);
 int func_004C2758(int kind, int length, unsigned *allowed, struct Entry *entry);
 int func_004C6F00(struct ConversionContext *context, unsigned short *text, unsigned *values, unsigned *initial,
@@ -130,6 +131,14 @@ int func_004C7478(struct ConversionContext *context, struct Candidate **head, un
                   unsigned *allowed, struct Run *run, struct Prefix *prefix, int prefixLength, struct Entry *last);
 int func_004C7B38(struct ConversionContext *context, unsigned short *text, unsigned *initial,
                   struct Prefix *prefix, struct Candidate **head, struct Entry *last);
+int func_004C5EC0(struct ConversionContext *context, unsigned short *text, unsigned *values, struct Candidate **out,
+                  struct CandidateRecord *first);
+int func_004C80E0(struct ConversionContext *context, struct Candidate **list, unsigned short *text,
+                  struct Prefix *prefix, unsigned *allowed);
+int func_004C81D8(struct ConversionContext *context, struct Candidate **list, int count, struct Entry *entries,
+                  struct Prefix *prefix);
+int func_004C8438(struct ConversionContext *context, struct Candidate **list, unsigned short *text,
+                  struct Prefix *prefix);
 void func_004C8B50(struct ConversionContext *context, struct Candidate *candidates);
 void func_004C8BB0(struct ConversionContext *context, struct Run *runs);
 #ifdef __cplusplus
