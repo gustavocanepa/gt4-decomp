@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct B { char p[0x18]; char *buf; };
-struct S { char p[0x1C]; B *b; };
+#include "text_state.h"
+
+struct FontImage { char p[0x18]; char *buf; };
 struct G {
     char p0[0x2C];
     int idx;
@@ -11,20 +12,20 @@ struct G {
     int mode;
 };
 extern int D_006D618C;
-extern B *D_006D6184;
+extern FontImage *D_006D6184;
 extern G *PDISTD__global_font_manager;
 extern float D_0062498C;
 extern float D_00624990;
-extern "C" int func_00499728(B *);
+extern "C" int func_00499728(FontImage *);
 extern "C" void func_0049CC48(char *);
 extern "C" void func_0049FE28(void);
 extern "C" void func_00499948(float, float, float, float, float, float, float, float);
 extern "C" void func_004A6668(float, float, float, float, float, float, float, float);
 
-extern "C" void func_00491FC0(S *self, int a, int b, int c, int d, float f0, float f1, float f2, float f3)
+extern "C" void func_00491FC0(Font *self, float f0, float f1, float f2, float f3, int a, int b, int c, int d)
 {
     if (D_006D618C != 1) {
-        B *bb = self->b;
+        FontImage *bb = self->image;
         if (D_006D6184 != bb) {
             D_006D6184 = bb;
             func_00499728(bb);

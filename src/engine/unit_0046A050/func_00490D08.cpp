@@ -13,108 +13,73 @@
  * original string. Layout of the context as used by the neighbouring functions
  * (func_00491028, func_00490B38, func_004906C8).
  */
-typedef int s32;
-typedef float f32;
+#include "text_state.h"
 
-struct Font {
-    char pad0[0xE];
-    signed char height;
-};
+static inline void resetLine(TextLine *line)
+{
+    line->position = 0;
+    line->word_count = 0;
+    line->space_width = 0.0f;
+    line->break_position = -1;
+    line->break_width = 0.0f;
+    line->hard_break = 0;
+    line->char_bytes = 1;
+}
 
-/* Per-line layout state. */
-struct Line {
-    void reset()
-    {
-        pos = 0;
-        count = 0;
-        spacing = 0.0f;
-        last = -1;
-        width = 0.0f;
-        brk = 0;
-        first = 1;
-    }
-    s32 pos;      /* 0x84: offset of the next character */
-    s32 count;    /* 0x88: words on the line */
-    f32 spacing;  /* 0x8C: gap between words */
-    s32 last;     /* 0x90: offset of the last break, -1 if none */
-    f32 width;    /* 0x94 */
-    s32 brk;      /* 0x98: the line ended at a hard break */
-    s32 first;    /* 0x9C */
-};
-
-struct TextLayout {
-    char pad0[0x14];
-    Font *font;
-    char pad18[0x28 - 0x18];
-    f32 scale;
-    char pad2c[0x30 - 0x2C];
-    s32 result;   /* 0x30: cleared before each pass */
-    f32 y;        /* 0x34: cursor height */
-    char pad38[0x54 - 0x38];
-    f32 left;
-    char pad58[0x5C - 0x58];
-    f32 right;
-    char pad60[0x78 - 0x60];
-    s32 state;
-    char pad7c[0x84 - 0x7C];
-    Line line;
-};
-
-typedef s32 (*DrawChar)(s32, s32, s32);
 extern "C" s32 func_0057F260(const char *s);                  /* strlen */
 extern "C" char *func_005A609C(char *dst, const char *src);   /* strcpy */
 extern "C" s32 func_00491AC0(Font *font);
-extern "C" s32 func_004940E8(TextLayout *self, DrawChar draw, s32 nested, const char *text);
-extern "C" s32 func_00493408(s32, s32, s32);                  /* measure callback */
-extern "C" s32 func_004933E0(s32, s32, s32);                  /* draw callback */
-extern "C" f32 func_00490640(TextLayout *self) throw();
-extern "C" void func_00490FC8(Line *line, f32 avail, f32 height);
-extern "C" f32 func_00490830(TextLayout *self);
-extern "C" s32 func_004906C8(TextLayout *self, f32 step);
+extern "C" s32 func_004940E8(TextState *self, DrawChar draw, s32 nested, const char *text);
+extern "C" s32 func_00493408(s32 code, char *out, TextState *state);  /* measure callback */
+extern "C" s32 func_004933E0(s32 code, char *out, TextState *state);  /* draw callback */
+extern "C" f32 func_00490640(TextState *self) throw();
+extern "C" void func_00490FC8(TextLine *line, f32 avail, f32 height);
+extern "C" f32 func_00490830(TextState *self);
+extern "C" s32 func_004906C8(TextState *self, f32 step);
 
-extern "C" void func_00490D08(TextLayout *self, const char *text)
+extern "C" void func_00490D08(TextState *self, const char *text, s32)
 {
-    self->line.reset();
+    resetLine(&self->line);
     s32 done = 0;
-    self->y = (f32)self->font->height * self->scale;
+    self->y = (f32)self->font->baseline * self->scale_y;
     s32 len = func_0057F260(text);
     char *buf = (char *)__builtin_alloca(len + 1);
     func_005A609C(buf, text);
-    Line *line = &self->line;
+    TextLine *line = &self->line;
     for (;;) {
-        s32 pos = self->line.pos;
+        s32 pos = self->line.position;
         if (pos == len) break;
         char *p = buf + pos;
 
         /* measure the line */
-        self->line.count = 0;
-        self->line.spacing = (f32)func_00491AC0(self->font);
-        self->line.last = -1;
-        self->line.width = 0.0f;
-        self->line.brk = 0;
+        self->line.word_count = 0;
+        self->line.space_width = (f32)func_00491AC0(self->font);
+        self->line.break_position = -1;
+        self->line.break_width = 0.0f;
+        self->line.hard_break = 0;
         if (func_004940E8(self, func_00493408, 1, p) < 0) {
-            s32 prev = self->line.pos - 1;
+            s32 prev = self->line.position - 1;
             if (text[prev] != '\n') {
                 f32 avail = self->right - self->left - func_00490640(self);
                 func_00490FC8(line, avail, (f32)func_00491AC0(self->font));
             }
         } else {
-            self->line.last = -1;
+            self->line.break_position = -1;
         }
 
         /* draw it */
-        self->line.pos = pos;
-        self->result = 0;
+        self->line.position = pos;
+        self->x = 0.0f;
         if (func_004940E8(self, func_004933E0, 0, p) < 0) {
             for (;;) {
-                s32 q = self->line.pos;
-                if (q < len && buf[q] == ' ') self->line.pos = q + 1;
+                s32 q = self->line.position;
+                if (q < len && buf[q] == ' ') self->line.position = q + 1;
                 else break;
             }
-            self->result = 0;
-            if (self->line.brk && self->line.pos < len && buf[self->line.pos] == '\n') self->line.pos++;
+            self->x = 0.0f;
+            if (self->line.hard_break && self->line.position < len && buf[self->line.position] == '\n') self->line.position++;
             func_004906C8(self, func_00490830(self));
-            self->state = 0;
+            self->previous = 0;
         } else {
             done = 1;
         }

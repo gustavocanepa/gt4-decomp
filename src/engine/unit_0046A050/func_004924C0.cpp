@@ -1,33 +1,30 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef float f32;
-struct Glyph { char pad[16]; unsigned char w,h; signed char x,y; unsigned char advance; };
-struct State { char pad[0x14]; Glyph *glyph; void *image; float width,height,sx,sy; int p2c; float x,y; char p38[0x10]; int color; char p4c[8]; float dx,dy; char p5c[12]; int wrap; int p6c; float shadow; int p74; int flag; char p7c[0x24]; int code; };
+#include "text_state.h"
 extern int D_00624988;
-extern "C" bool func_00490660(State *,float);
-extern "C" void func_00490760(State *);
+extern "C" bool func_00490660(TextState *,float);
+extern "C" void func_00490760(TextState *);
 extern "C" void func_00491F98();
-extern "C" void func_004923F8(void *,float,float,float,float);
-typedef void (*Draw)(void *,int,float,float,float,float);
-extern "C" int func_004924C0(int code, Draw draw, State *s) {
+extern "C" void func_004923F8(WideImage *,float,float,float,float);
+extern "C" int func_004924C0(int code, DrawWide draw, TextState *s) {
  float x,y,right,bottom;
- Glyph *g=s->glyph;
- int bold=s->flag!=0;
- float ox=(float)(g->x+bold);
- float oy=(float)g->y;
- float w=(float)g->w;
- float sx=s->sx;
+ Font *g=s->font;
+ int bold=s->previous!=0;
+ float ox=(float)(g->wide_offset_x+bold);
+ float oy=(float)g->wide_offset_y;
+ float w=(float)g->wide_width;
+ float sx=s->scale_x;
  float bx=s->x;
- float sy=s->sy;
+ float sy=s->scale_y;
  x=bx+ox*sx;
  y=s->y+oy*sy;
  right=x+w*sx;
- bottom=y+((float)g->h)*sy;
- void *image=s->image;
- if(draw && image && x+s->dx<s->width && right+s->dx>0.0f && y+s->dy<s->height && bottom+s->dy>0.0f) {
+ bottom=y+((float)g->wide_height)*sy;
+ WideImage *image=s->image;
+ if(draw && image && x+s->left<s->clip_width && right+s->left>0.0f && y+s->top<s->clip_height && bottom+s->top>0.0f) {
   float shadow=s->shadow;
   if(shadow>0.0f) {
    int old=D_00624988;
-   D_00624988=s->color;
+   D_00624988=s->shadow_color;
    func_00491F98();
    draw(image,code,x+shadow,y+shadow,right+shadow,bottom+shadow);
    D_00624988=old;
@@ -35,10 +32,10 @@ extern "C" int func_004924C0(int code, Draw draw, State *s) {
    func_004923F8(image,x,y,right,bottom);
   } else draw(image,code,x,y,right,bottom);
  }
- if(!func_00490660(s,(float)g->advance*sx) && s->wrap) {
-  int c=s->code;
+ if(!func_00490660(s,(float)g->size*sx) && s->wrap) {
+  int c=s->next_code;
   if(code!=0xff63 && (unsigned)(c-0x3001)>=2 && c!=0x300c && c!=0x3083 && c!=0x3085 && c!=0x3087 && c!=0x3063 && c!=0xff0c && c!=0xff0d && c!=0x2e && c!=0x2c && c!=0x27) func_00490760(s);
  }
- s->flag=0;
+ s->previous=0;
  return 0;
 }
