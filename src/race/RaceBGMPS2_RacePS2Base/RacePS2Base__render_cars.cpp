@@ -10,13 +10,8 @@
  * the per-car light context is a loop-body local; the frame table has a current() accessor; the
  * member at +0x3624 is the 4-byte handle object constructed by func_003EFB78, read through an inline
  * getter; the runway flag is read through an inline bool accessor. */
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef float f32;
+#include "race/light_selection.h"
 
-struct Vec3 { f32 x, y, z; };
 class Handle {
 public:
     s32 id;
@@ -28,11 +23,6 @@ struct ViewInfo { char x[0x30]; };
 class VehicleModel;
 struct RaceEntryCar { char pad[0x2880]; VehicleModel *model; };
 
-class Node {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual Vec3 position(f32 t);
-};
 class CameraManager {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -48,7 +38,7 @@ public:
 };
 class VehicleModel {
 public:
-    Node *node;
+    ModelNode *node;
     CarEntry *entry;
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6();
@@ -124,10 +114,7 @@ struct Sorter {
 };
 
 struct CarList { u32 count; s32 pad; RaceEntryCar **cars; };
-struct Scene { char pad[0x54]; f32 scale; };
-struct View { char pad[0x80]; Scene *scene; };
-struct Env { char pad[4]; View *view; };
-struct RaceInfo { char pad[0x60]; CarList *list; char pad64[0x80 - 0x64]; Env *env; };
+struct RaceInfo { char pad[0x60]; CarList *list; char pad64[0x80 - 0x64]; CourseScene *scene; };
 
 class RacePS2Base : public RaceVBase {
 public:
@@ -142,15 +129,6 @@ public:
     void render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 group);
 };
 
-struct Ctx {
-    char lights[0x230];
-    s32 count;
-    s32 pad234;
-    s32 flag;
-    void *obj;
-    char pad240[0x10];
-};
-
 struct Frame { char pad[0x28]; s32 id; char pad2c[0x3C - 0x2C]; };
 struct FrameTable {
     Frame buf[2];
@@ -162,17 +140,12 @@ extern "C" char D_006883F8[];
 
 struct Mat { char x[0x40]; };
 struct Light { void *vt; char x[0x6C]; };
-struct Info {
-    char pad[0x40];
-    u16 f40;
-    bool isHalf() const { return f40; }
-};
 
 extern "C" {
 void ModelSet2__farClip(s32);
 void func_004568C0(s32);
-void func_00397E38(Scene *);
-void func_00398718(Scene *);
+void func_00397E38(CourseLightTable *);
+void func_00398718(CourseLightTable *);
 void func_00340738(Sorter *, VehicleModel *);
 void func_003407D8(Sorter *);
 s32 func_00340550(VehicleModel *, f32);
@@ -182,15 +155,10 @@ void func_004A5FE0(s32);
 void func_00105250(Mat *);
 void func_00105280(Mat *, s32);
 void func_00105378(Mat *, void *);
-Info *CourseData__getRunway(View *);
 void func_00105460(Mat *, s32, s32);
 void func_00105528(Mat *);
 void GSBuffer__getTexture(Mat *, ViewInfo *);
-void func_0038E7F8(Ctx *, View *, Node *, f32);
-void func_0038EFF8(Ctx *);
-void func_0038F168(Ctx *, s32);
-void func_0038F240(Ctx *);
-void func_0038F5D0(Ctx *, Mat *, void *, Light *, s32);
+void func_0038F5D0(ModelLights *, Mat *, void *, Light *, s32);
 void func_0044EEA8(Light *);
 void func_0044EF18(Light *, f32, f32, f32);
 void CameraBase__structor_1(Light *, s32);
@@ -206,10 +174,10 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
     Mat mat;
 
     ModelSet2__farClip(1);
-    Scene *scene = race->env->view->scene;
-    func_00397E38(scene);
-    func_00398718(scene);
-    View *view = race->env->view;
+    CourseLightTable *table = ((CourseData *)race->scene->data)->lightTable;
+    func_00397E38(table);
+    func_00398718(table);
+    CourseData *course = (CourseData *)race->scene->data;
     CameraManager *cm = getGT4CameraManager(0);
     CarList *list = race->list;
     cm->getDirection(&dir, 0.0f);
@@ -226,13 +194,13 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
     isUseProjectionShadow();
     func_00105250(&mat);
     func_00105378(&mat, buffer);
-    if (CourseData__getRunway(view)->isHalf()) {
+    if (CourseData__getRunway(course)->hasLights()) {
         func_00105460(&mat, 0x100, 0x100);
         func_00105528(&mat);
     }
     GSBuffer__getTexture(&mat, &vi);
     for (EntryIterator it = sorter.begin(); it != sorter.end(); ++it) {
-        Ctx ctx;
+        ModelLights lights;
         CarEntry *ce = it->model->entry;
         if (group >= 0 && ce->group != group)
             continue;
@@ -248,34 +216,34 @@ void RacePS2Base::render_cars(void *buffer, s32 pass, f32 t, bool shadow, s32 gr
         }
         it->model->setPass(pass);
         if (it->model == focus)
-            focus->setScale(scene->scale * 0.5f);
+            focus->setScale(table->modelScale * 0.5f);
         else
-            it->model->setScale(scene->scale);
-        func_0038E7F8(&ctx, view, it->model->node, t);
-        if (ctx.flag != 0) {
-            const Vec3 &pos = it->model->node->position(t);
+            it->model->setScale(table->modelScale);
+        func_0038E7F8(&lights, course, it->model->node, t);
+        if (lights.selected != 0) {
+            const Vector3 &pos = it->model->node->position(t);
             Light light;
             func_0044EEA8(&light);
             func_0044EF18(&light, pos.x, pos.y, pos.z);
-            func_0038F5D0(&ctx, &mat, buffer, &light, it->model == focus);
+            func_0038F5D0(&lights, &mat, buffer, &light, it->model == focus);
             light.vt = D_006883F8;
             CameraBase__structor_1(&light, 0);
         }
-        func_0038EFF8(&ctx);
+        func_0038EFF8(&lights);
         s32 few = 0;
         it->model->begin(t, pass >= 2, 1);
-        if (ctx.count >= 2) {
-            s32 n = ctx.count;
+        if (lights.count >= 2) {
+            s32 n = lights.count;
             if (it->model != focus && n >= 3)
                 n = 2;
             for (s32 k = 0; k < n; k++) {
-                func_0038F168(&ctx, k);
+                func_0038F168(&lights, k);
                 it->model->addLight(t, 1);
             }
         } else {
             few = 1;
         }
-        func_0038F240(&ctx);
+        func_0038F240(&lights);
         s32 lit = 1;
         if (group >= 0)
             lit = func_003D2A68(pitmen, ce) != 0;
