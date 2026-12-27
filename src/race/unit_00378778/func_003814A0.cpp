@@ -19,11 +19,11 @@
 static inline float sqrt_s(float x) { float r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
 
 struct V3 {
-    f32 x, y, z;
-    f32 &X() { return x; }
-    f32 &Y() { return y; }
-    f32 &Z() { return z; }
-    f32 &operator[](s32 i) { return (&x)[i]; }
+    f32 v[3];
+    f32 &X() { return v[0]; }
+    f32 &Y() { return v[1]; }
+    f32 &Z() { return v[2]; }
+    f32 &operator[](s32 i) { return v[i]; }
 };
 static inline void scale(V3 *p, f32 t) { p->X() *= t; p->Y() *= t; p->Z() *= t; }
 static inline void setv(V3 &v, f32 x, f32 y, f32 z) { v.X() = x; v.Y() = y; v.Z() = z; }
@@ -54,7 +54,7 @@ struct Cam {
     s32 flags;              /* 0xEC */
     char padF0[0x10];
     char view[0x80];        /* 0x100 */
-    s32 seed;               /* 0x180 */
+    void *rng;              /* 0x180: random generator, passed to func_00578598 */
     s32 timer;              /* 0x184 */
     union {
         f32 duration;       /* 0x188 */
@@ -92,7 +92,7 @@ struct Holder { char pad[0x10]; Car *car; };
 
 extern "C" void func_0036F710(void *, f32, f32, f32, f32);
 extern "C" s32 func_0036EC60(s32);
-extern "C" void func_00384928(Filter *, s32, f32, f32);
+extern "C" void func_00384928(Filter *, void *, f32, f32);
 extern "C" f32 func_0036F7D8(void *, f32);
 extern "C" f32 func_0036F778(void *, f32);
 extern "C" void func_005F5040(const V3 *, V3 *);
@@ -179,9 +179,9 @@ extern "C" s32 func_003814A0(Cam *self, void *a1, void *a2, Holder *h) {
     func_0036F710(ease, 0.1f, self->easeLen, 1.0f, 0.01f);
     self->timer = func_0036EC60(self->timer);
     f32 fov = self->baseFov;
-    s32 seed = self->seed;
-    func_00384928(&self->shakeX, seed, level, 0.1f);
-    func_00384928(&self->shakeY, seed, level, 0.1f);
+    void *rng = self->rng;
+    func_00384928(&self->shakeX, rng, level, 0.1f);
+    func_00384928(&self->shakeY, rng, level, 0.1f);
 
     f32 t = (f32)self->timer / self->duration;
     if (t <= zero) t = zero;
@@ -258,9 +258,9 @@ extern "C" s32 func_003814A0(Cam *self, void *a1, void *a2, Holder *h) {
     setv(self->offset, -look.X(), -look.Y(), -look.Z());
     self->roll = 0.0f;
     self->rollSpeed = 0.0f;
-    self->target.x = -func_00344798(car, 0.0f);
-    self->target.y = -func_003447F8(car, 0.0f);
-    self->target.z = -func_00344828(car, 0.0f);
+    self->target[0] = -func_00344798(car, 0.0f);
+    self->target[1] = -func_003447F8(car, 0.0f);
+    self->target[2] = -func_00344828(car, 0.0f);
     self->flags = 0x4000;
     return 1;
 }
