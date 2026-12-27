@@ -1,18 +1,24 @@
-#include "types.h"
-extern "C" void func_00493C70(void *a0, void *a1, s32 a2, s32 a3, s32 a4);
-extern "C" void func_004940E8(void *a0, void *a1, s32 a2, s32 a3);
-extern char D_00492EA8[];
-extern char D_00492ED0[];
-extern "C" void func_00491380(void *a0, s32 a1, s32 a2, s32 a3, s32 t0) {
-    if (t0 == 0) {
-        if (a3 != 0) {
-            return func_00493C70(a0, D_00492EA8, 0, a1, a2);
+/* Draws (func_00492EA8) or only measures (func_00492ED0) one text, through the formatter func_00493C70 when `formatted`
+ * is set and as it stands through func_004940E8 otherwise. */
+#include "text_state.h"
+
+extern "C" int func_00493C70(TextState *state, DrawChar draw, char *out, const char *format, __builtin_va_list args);
+extern "C" int func_004940E8(TextState *state, DrawChar draw, int nested, const char *text);
+extern "C" s32 func_00492EA8(s32 code, char *out, TextState *state);
+extern "C" s32 func_00492ED0(s32 code, char *out, TextState *state);
+
+extern "C" void func_00491380(TextState *self, const char *text, __builtin_va_list args, s32 formatted, s32 measureOnly) {
+    if (measureOnly == 0) {
+        if (formatted != 0) {
+            func_00493C70(self, func_00492EA8, 0, text, args);
+            return;
         }
-        func_004940E8(a0, D_00492EA8, 0, a1);
+        func_004940E8(self, func_00492EA8, 0, text);
         return;
     }
-    if (a3 != 0) {
-        return func_00493C70(a0, D_00492ED0, 0, a1, a2);
+    if (formatted != 0) {
+        func_00493C70(self, func_00492ED0, 0, text, args);
+        return;
     }
-    func_004940E8(a0, D_00492ED0, 1, a1);
+    func_004940E8(self, func_00492ED0, 1, text);
 }

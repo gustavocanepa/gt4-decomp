@@ -1,19 +1,12 @@
-#include "types.h"
-void *memcpy(void *, const void *, unsigned int);
+/* Picture callback of the decoder: converts the decoded macroblocks to 32-bit pixels in the next free frame and marks
+ * that frame ready. */
+#include "libstream/frame_ring.h"
 
-s32 func_00562A70(s32, s32, s32);               /* extern */
-s32 func_00564888(s32);                             /* extern */
-s32 func_00564910(s32);                         /* extern */
+s32 func_00562A70(char *dst, char *src, s32 macroblocks);
+void func_00564910(FrameRing *ring);
 
-struct func_0054FA48_arg0 {
-    char pad0[0xC];
-    s32 unkC;
-    char pad10[0x10];
-    s32 unk20;
-};
-
-s32 func_0054FA48(struct func_0054FA48_arg0 *arg0, s32 arg1) {
-    func_00562A70(func_00564888(arg0->unkC), arg1, arg0->unk20);
-    func_00564910(arg0->unkC);
+s32 func_0054FA48(PictureStream *stream, char *decoded) {
+    func_00562A70(func_00564888(stream->ring), decoded, stream->macroblocks);
+    func_00564910(stream->ring);
     return 0;
 }

@@ -3,18 +3,8 @@
    Simulation Group's mpeg2decode slice() (getpic.c), with the block decoding
    done by the IPU into scratchpad memory. */
 
+#include "libstream/block_request.h"
 #include "libstream/mpeg_macroblock.h"
-
-/* Parameters handed to the IPU block decoder. */
-struct BlockRequest {
-    unsigned char *blocks;               /* 0x00 */
-    int macroblock_type;                 /* 0x04 */
-    int picture_coding_type;             /* 0x08 */
-    int dct_type;                        /* 0x0C */
-    int quantizer_scale;                 /* 0x10 */
-    int unknown14[4];
-    int reset_dc_predictors;             /* 0x24 */
-};
 
 #define SCRATCHPAD ((unsigned char *)0x70000000)
 #define MACROBLOCK_QUANT 0x10
@@ -40,7 +30,6 @@ extern "C" int func_00568568(void);
 extern "C" int func_00564368(int *macroblock_type, int *dct_type, MpegMacroblockState *mb);
 extern "C" int func_00563158(int bits);
 extern "C" int func_005686B0(MpegMacroblockState *mb, int s, int h_r_size, int v_r_size);
-extern "C" int func_00568248(BlockRequest *request);
 extern "C" void func_00563258(unsigned bits);
 extern "C" int func_00568940(MpegMacroblockState *mb, int macroblock_type, int bx, int by);
 extern "C" void func_00563E10(int dest, unsigned char *blocks, int add);

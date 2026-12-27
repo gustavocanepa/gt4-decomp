@@ -1,17 +1,12 @@
 #include "types.h"
-
-struct Regs {
-    char pad[0xC30];
-    f32 unkC30;
-    s32 unkC34;
-};
+#include "bone_matrices.h"
 
 extern "C" void func_004A7B40(f32 fparg0) {
-    volatile Regs *ptr = (volatile Regs *)0x70002000;
-    ptr->unkC30 = fparg0;
+    volatile BoneState *state = (volatile BoneState *)0x70002000;
+    state->unkC30 = fparg0;
 }
 
-extern "C" void func_004A7B50(s32 arg0) {
-    volatile Regs *ptr = (volatile Regs *)0x70002000;
-    ptr->unkC34 = arg0;
+extern "C" void func_004A7B50(const BoneMatrix *bones) {
+    volatile BoneState *state = (volatile BoneState *)0x70002000;
+    state->bones = bones;
 }

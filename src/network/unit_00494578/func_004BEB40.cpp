@@ -1,17 +1,14 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef unsigned short u16;
-extern "C" int func_004BCE90(void *, u16 *, int, u16 *) throw();
-extern "C" void func_004BDA70(void *, int, int, int) throw();
-extern "C" void func_004BCC50(void *, u16 *, int) throw();
-extern "C" int func_004BDF68(void *, int, u16 *) throw();
-extern "C" int func_004BF3A8(void *, int, int);
-extern "C" int func_004BEB40(void *self, u16 id, u16 *p) {
+#include "conversion_dictionary.h"
+
+extern "C" int func_004BF3A8(ConversionContext *, int, int);
+extern "C" int func_004BEB40(ConversionContext *self, u16 id, DictionaryRecord *p) {
     u16 sp[8];
     int result = func_004BCE90(self, p, id, sp);
     if (result < 0) return result;
     if (sp[0] != 0) {
         if ((id & 0xff00) != 0x200) {
-            *p = sp[0];
+            p->index = sp[0];
             result = func_004BF3A8(self, id, (sp[0] & 0xffff) | 0x400000);
             if (result < 0) return result;
         }

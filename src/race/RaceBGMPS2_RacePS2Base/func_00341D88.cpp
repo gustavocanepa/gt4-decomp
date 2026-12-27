@@ -7,10 +7,10 @@ void *memcpy(void *, const void *, unsigned int);
 extern "C" void *func_00105378(void *);
 extern "C" void *func_001054D8(void *, s32, s32, s32, s32);
 extern "C" void *func_001056A0(void *);
-extern "C" void *pglPushAttrib(s32);
+extern "C" void pglPushAttrib(s32);
 extern "C" void *func_004A3088(f32);
 extern "C" void *func_004A3230(s32);
-extern "C" void *func_004A5688();
+extern "C" void func_004A5688();
 extern "C" void func_00105280(void *, s32);
 
 extern "C" void func_00341D88(char *arg0) {

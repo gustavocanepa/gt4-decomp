@@ -68,3 +68,28 @@ The one-field opaque calendar reference and pointer forms denote the same
 address in the EE ABI; the reference-producing accessor is retained where
 it accounts for original scheduling. These are inferred contracts, not
 assertions of original source spelling.
+
+### Follow-up: skinning position and graphics DMA table (#348, #352)
+
+* `003D0BD0` reads three floats from its fourth argument (original
+  `003D0CF8/FC/0D04`), so the two calls in `003D1BE0` at slot +0xA8C
+  now explicitly pass a float pointer. The nearby `00455000` also
+  forwards the integer-class address argument to `00454F40`: the
+  latter saves a0 at `00454F50` and reads a 12-byte vector at
+  `00454F58..64`. Previously its no-argument declaration omitted
+  this dependence. The pointer is now explicit, consistent with other
+  callers; both changed functions match.
+* The original `004A0070` stores address 0x628DC8 into 0x628DC0;
+  the preceding pointer word and four padding bytes are zero in the
+  original data. The 0x1000-byte stack fits up to 0x629DC8.
+  The original three words at 0x629DC8 are 0x10008000,
+  0x10009000 and 0x1000A000. `004A0D98` initializes channels 0, 1,
+  and 2 through `004A0D00`; the other two table consumers use the
+  same addresses and DMA register offsets. Use one shared register
+  layout and three-entry pointer table, rather than declaring a
+  one-word array in one translation unit and indexing subsequent
+  independent data fragments. `004ABA50` writes the tag address
+  at +0x30, not the memory address at +0x10. The following zero
+  word and unrelated words remain source data without a guessed
+  meaning. The three source consumers match; data intervals are
+  unchanged.

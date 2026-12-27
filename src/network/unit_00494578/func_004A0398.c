@@ -1,8 +1,7 @@
 #include "types.h"
-void *memcpy(void *, const void *, unsigned int);
 
-s32 func_004A03C0(s32, s32, s32, s32); /* extern */
+void func_004A03C0(u8 reset, s32 interlace, s32 mode, s32 field);
 
-void func_004A0398(s32 arg0) {
-    func_004A03C0(1, 1, arg0, 1);
+void func_004A0398(s32 mode) {
+    func_004A03C0(1, 1, mode, 1);
 }

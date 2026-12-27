@@ -1,7 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 #include "spr.h"
-struct Dma { unsigned int control; char pad[0xc]; unsigned int address; char pad1[0xc]; int count; };
-extern volatile Dma *D_00629DC8[];
+#include "dma_channel.h"
 struct Entry { char pad[0xd]; volatile unsigned char flag; };
 extern "C" int func_004A0F68(int) throw();
 static inline Entry *get_flag(void *base, int n) {
@@ -9,7 +8,7 @@ static inline Entry *get_flag(void *base, int n) {
  return (Entry *)((char *)base + offset);
 }
 extern "C" void func_004A1140(int channel, unsigned int address, int count) {
- volatile Dma *d = D_00629DC8[channel];
+ volatile GraphicsDmaChannel *d = D_00629DC8[channel];
  func_004A0F68(channel);
  char *s = (char *)spr_base();
  Entry *p = get_flag(s, channel);
