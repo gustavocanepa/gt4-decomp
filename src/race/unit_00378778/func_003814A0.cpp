@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 /* Per-frame update of a chase camera following a car (Holder +0x10 -> car, its body at +0x18).
  * Advances the blend timer at +0x184 and the two shake filters (+0x20C/+0x21C), turns the
  * elapsed fraction into an eased blend u (slow mode below speed 0.3 uses the curve at +0x1D8,
@@ -60,7 +61,7 @@ struct Cam {
         f32 duration;       /* 0x188 */
         u64 status;         /* 0x188: byte 4 wall hit, byte 5 floor flag */
     };
-    s32 group;              /* 0x190 */
+    CourseScene *course;    /* 0x190 */
     s32 floorInfo;          /* 0x194 */
     s32 mode;               /* 0x198 */
     f32 fixedT;             /* 0x19C */
@@ -106,8 +107,8 @@ extern "C" void func_003FCEA8(Rot *, V3 *, Body *, f32);
 extern "C" f32 func_00344798(Body *, f32);
 extern "C" f32 func_003447F8(Body *, f32);
 extern "C" f32 func_00344828(Body *, f32);
-extern "C" s32 func_003FE7B0(s32, V3 *, V3 *, V3 *, s32 *, f32);
-extern "C" f32 func_003FE358(s32, V3 *, s32 *);
+extern "C" s32 func_003FE7B0(CourseScene *, V3 *, V3 *, V3 *, s32 *, f32);
+extern "C" f32 func_003FE358(CourseScene *, V3 *, s32 *);
 extern "C" f32 func_0036EA98(const V3 *);
 extern "C" f32 func_0036EA50(const V3 *);
 extern "C" void func_004A0690(void);
@@ -137,10 +138,10 @@ static inline void probe(Cam *self, Body *car, f32 ang, V3 &eye, V3 &look, V3 &h
     func_003FCEA8(&rot, &tmp, car, 0.0f);
     setv(hit, func_00344798(car, 0.0f), func_003447F8(car, 0.0f), func_00344828(car, 0.0f));
     info = car->surface;
-    s32 wall = func_003FE7B0(self->group, &hit, &tmp, &out, &info, 0.15f);
+    s32 wall = func_003FE7B0(self->course, &hit, &tmp, &out, &info, 0.15f);
     if (wall != 0) self->bump = 1.4f;
     info = -1;
-    f32 floor = func_003FE358(self->group, &out, &info) + 0.2f;
+    f32 floor = func_003FE358(self->course, &out, &info) + 0.2f;
     func_005F5040(&out, &eye);
     if (info >= 0) {
         if (eye[1] < floor) eye[1] = floor;
