@@ -26,6 +26,10 @@ The functions in config/asm_gp128.txt may call the named one-instruction GP pres
 helpers in ee_kernel.h. The owner approved these two ERX addresses in discussion #100.
 No raw GP por assembly or other instruction exemption is added.
 
+config/asm_hardware.txt pairs an address with the one helper of include/ee_hardware.h it may call
+(the DMAC condition wait, the performance counter start). Each helper is one asm statement of
+several instructions that C cannot express. The same assembly written in a source stays refused.
+
     asm_policy.py FILE...    print the violations; exit 1 if any
 """
 import os
@@ -44,6 +48,7 @@ FILE_SCOPE = re.compile(r'^(?:__asm__|asm)\s*\(', re.M)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _grandfathered = None
 GP128_HELPERS = re.compile(r"\b(?:ReadGp128|WriteGpPointer|RestoreGp128)\b")
+HARDWARE_HELPERS = re.compile(r"\b(?:WaitDmacCondition|StartPerformanceCounters)\b")
 UNALIGNED_STORES = {"usd", "usw"}
 VECTOR = re.compile(r"(?:v[a-z0-9]+|qmfc2|qmtc2|lqc2|sqc2|cfc2|ctc2|usd|usw|"
                     r"p(?:cpy|ext|pac|add|sub|and|or|xor|nor|sll|srl|sra|max|min|rot|ex[ec]|inte|cgt|ceq|mfhl|mult|madd)"
@@ -58,6 +63,18 @@ def address_list(name):
             w = line.split("#")[0].split()
             if w:
                 out.add(int(w[0], 16))
+    return out
+
+
+def hardware_helpers():
+    """{(address, helper)} of config/asm_hardware.txt."""
+    out = set()
+    path = os.path.join(ROOT, "config", "asm_hardware.txt")
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            w = line.split("#")[0].split()
+            if len(w) == 2:
+                out.add((int(w[0], 16), w[1]))
     return out
 
 
@@ -99,6 +116,9 @@ def violations(src, addr=None):
                    "the original code did not choose its registers by hand")
     if GP128_HELPERS.search(src) and addr not in address_list("asm_gp128.txt"):
         out.append("ERX GP preservation helpers restricted to config/asm_gp128.txt")
+    for name in sorted(set(HARDWARE_HELPERS.findall(src))):
+        if (addr, name) not in hardware_helpers():
+            out.append(f"hardware helper {name} restricted to config/asm_hardware.txt")
     count = 0
     exempt = INTRINSICS
     if addr is not None and addr in address_list("asm_unaligned.txt"):
@@ -142,7 +162,8 @@ if __name__ == "__main__":
     for path in sys.argv[1:]:
         text = open(path, encoding="utf-8").read()
         v = violations(text, addr=-1)
-        if v and any("inline asm statements" in x or "ERX GP preservation helpers" in x for x in v):
+        if v and any("inline asm statements" in x or "ERX GP preservation helpers" in x
+                     or "hardware helper" in x for x in v):
             v = violations(text, addr=address_of(path))
         if v:
             bad += 1
