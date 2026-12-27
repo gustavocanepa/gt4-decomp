@@ -12,6 +12,8 @@
  * probes the light there; when the probe hits and the member is number 5 (func_003CC970), the member's y
  * is set from the probe, keeping its x and z. Names are inferred.
  */
+#include "race/concourse_lighting.h"
+
 static inline void add(float &a, float b) { a += b; }
 
 struct Vec3 {
@@ -28,34 +30,13 @@ struct Vec3 {
 struct Quat { float x, y, z, w; };
 struct Matrix { float m[3][4]; Vec3 trans; float w; };
 
-struct CourseView;
-
-/* Course surface query record (func_00395760). */
-struct SurfaceHit {
-    Vec3 position;
-    int id;
-    float pad10;
-    float lightA, lightB;
-    char pad1C[0x30 - 0x1C];
-    unsigned char missed;
-    char pad31[0x40 - 0x31];
-};
-
-/* Lighting probe result (func_00409B68). */
-struct LightProbe {
-    float height, light;
-    float plane[4];
-    int id;
-    void clear() { height = 0.0f; light = 0.0f; id = 0; plane[3] = 0.0f; plane[2] = 0.0f; plane[1] = 0.0f; plane[0] = 0.0f; }
-};
-
 struct MotionPlayer { int data[4]; };
 struct Motion;
 
 struct TinyEntity { char pad0[0x74]; };
 struct TinyTeam {
     TinyEntity entity[4];
-    char light[0x14C];
+    ConcourseLighting light;
     int countField;
     TinyEntity &getEntity(int i) { return entity[i]; }
     int count() const { return 4; }
@@ -72,7 +53,8 @@ struct CrewMember {
     Vec3 position;
     float angle;
     char pad14[0x1C - 0x14];
-    char light[0x178 - 0x1C];
+    ConcourseLighting light;
+    char pad168[0x178 - 0x168];
 };
 struct Crew { CrewMember member[6]; char pad[0x8D0 - 6 * 0x178]; };
 struct MotionSlot { int id; char pad4[0xAA4 - 0x4]; };
@@ -91,15 +73,14 @@ extern "C" void func_003D4A58(TinyEntity *, int, float *, float *);
 extern "C" void func_003D4A88(TinyEntity *, int, float, float);
 extern "C" void func_0048AF20(Quat *, float);
 extern "C" void func_0048A3B8(Quat *, Vec3 *, Vec3 *);
-extern "C" void func_00395760(CourseView *, SurfaceHit *);
-extern "C" int func_00409B68(char *, CourseView *, LightProbe *, float, float, float);
+extern "C" void func_00395760(CourseScene *, SurfaceHit *);
 extern "C" void func_00427820(MotionPlayer *);
 extern "C" Motion *Pitmen__getMotion(Pitmen *);
 extern "C" void GT4_Motion__MotionSetPlayer__set(MotionPlayer *, int, Motion *);
 extern "C" int func_00428F88(MotionPlayer *, int, float, const char *, void *, float *, float);
 extern "C" int func_003CC970(int);
 
-extern "C" void func_003CCC28(Pitmen *self, int team, char *conductor, CourseView *course)
+extern "C" void func_003CCC28(Pitmen *self, int team, char *conductor, CourseScene *course)
 {
     int i;
     int area;
@@ -133,7 +114,7 @@ extern "C" void func_003CCC28(Pitmen *self, int team, char *conductor, CourseVie
     {
         LightProbe probe;
         probe.clear();
-        func_00409B68(self->tiny.getTeam(team).light, course, &probe, base.x, base.z, -base.y);
+        func_00409B68(&self->tiny.getTeam(team).light, base.x, base.z, -base.y, course, &probe);
     }
     for (i = 0; i < 6; i++) {
         CrewMember &m = self->crews[team].member[i];
@@ -160,8 +141,8 @@ extern "C" void func_003CCC28(Pitmen *self, int team, char *conductor, CourseVie
         local.Z() -= base.y;
         LightProbe probe;
         probe.clear();
-        if (func_00409B68(m.light, course, &probe, local.X(), local.Y(), local.Z()) && func_003CC970(i)) {
-            m.position.set(m.position.X(), probe.light - base.z, m.position.Z());
+        if (func_00409B68(&m.light, local.X(), local.Y(), local.Z(), course, &probe) && func_003CC970(i)) {
+            m.position.set(m.position.X(), probe.surfaceHeight - base.z, m.position.Z());
         }
     }
 }

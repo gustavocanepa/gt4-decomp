@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-nogcse */
-typedef int s32; typedef short s16; typedef float f32;
+#include "race/light_selection.h"
 #define F(p,t,o) (*(t *)((char *)(p)+(o)))
 struct E { s16 delta,index; void *fn; };
 struct EF { s16 delta,index; f32 (*fn)(char *,f32); };
@@ -10,14 +10,13 @@ struct EVIF { s16 delta,index; void (*fn)(char *,f32,s32); };
 struct EVIIF { s16 delta,index; void (*fn)(char *,f32,s32,s32); };
 struct Mat { char x[0x40]; };
 struct View { char x[0x30]; };
-struct Ctx { char x[0x250]; };
 extern "C" {
-void GSBuffer__getTexture(char *,View *); void func_0038E7F8(Ctx *,char *,char *,f32); void func_0038EFF8(Ctx *); s32 RaceEntryBase__sortEntryCar(char *,f32,f32,f32);
+void GSBuffer__getTexture(char *,View *); s32 RaceEntryBase__sortEntryCar(char *,f32,f32,f32);
 void ModelSet2__farClip(s32); void func_004A1638(s32); void pglFrontFace(s32); void func_004A53F8(); void func_004A5400(); void func_004A7550(Mat *);
 void func_004A7774(Mat *); void func_004A7A54();void func_004A7B18(Mat *);void func_004AB040(s32);
 }
 extern "C" void RacePS2Base__render_reflection_cars(char *p,char *camera,f32 rate) {
-    Mat m; View v; Ctx c; Mat m2;
+    Mat m; View v; ModelLights c; Mat m2;
     f32 b,a,zero;
     ModelSet2__farClip(1);
     zero=0.0f;
@@ -26,7 +25,7 @@ extern "C" void RacePS2Base__render_reflection_cars(char *p,char *camera,f32 rat
     char *obj=((char *(*)(char *,s32))e->fn)(p+e->delta,0);
     char *r=F(p,char *,0x6C);
     char *list=F(r,char *,0x60);
-    char *env=F(F(r,char *,0x80),char *,4);
+    CourseData *course=(CourseData *)F(r,CourseScene *,0x80)->data;
     EF *ef=(EF *)(F(obj,char *,0)+0x30);
     a=ef->fn(obj+ef->delta,zero);
     EF *efb=(EF *)(F(obj,char *,0)+0x28);
@@ -38,13 +37,13 @@ extern "C" void RacePS2Base__render_reflection_cars(char *p,char *camera,f32 rat
     char *n=F(list,char *,0x10);
     if(n!=0) {
         f32 loopzero=zero;
-        Ctx *pc=&c; Mat *pm=&m2;
+        ModelLights *pc=&c; Mat *pm=&m2;
         do {
             E *test=(E *)(F(obj,char *,0)+0x1A8);
             if(((s32 (*)(char *,char *,char *))test->fn)(obj+test->delta,F(p,char *,0x6C),n)!=0 && F(F(n,char *,0x18),unsigned char,0x545)==0) {
                 E *test2=(E *)(F(p,char *,0x64)+0x4A0);
                 if(((s32 (*)(char *,char *))test2->fn)(p+test2->delta,n)!=0) {
-                    func_0038E7F8(pc,env,F(F(n,char *,0x2880),char *,0),loopzero);
+                    func_0038E7F8(pc,course,F(F(n,char *,0x2880),ModelNode *,0),loopzero);
                     func_004A53F8();
                     char *car=F(n,char *,0x2880);
                     EVF *vf=(EVF *)(F(car,char *,8)+0x118); vf->fn(car+vf->delta,loopzero);

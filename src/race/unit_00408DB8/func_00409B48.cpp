@@ -1,8 +1,7 @@
-#include "types.h"
+#include "race/concourse_lighting.h"
 
-extern "C" void func_00409A48(s32 arg0, void *arg1, s32 arg2);
-
-extern "C" void func_00409B48(s32 arg0, s32 arg1) {
-    s32 local[16];
-    func_00409A48(arg0, local, arg1);
+/* Ground probe for callers that do not need the surface record. */
+extern "C" s32 func_00409B48(CourseScene *scene, LightProbe *probe, f32 x, f32 y, f32 z) {
+    SurfaceHit hit;
+    return func_00409A48(scene, &hit, probe, x, y, z);
 }
