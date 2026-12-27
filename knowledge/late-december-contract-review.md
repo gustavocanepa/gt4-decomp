@@ -36,3 +36,35 @@ matching the original executable from a future portable implementation.
   instructions; moving it from the assembly list back to the target inventory
   is justified only together with its verified C++ source. This increases the
   function denominator by one, independently of the newly matched count.
+
+### Driver leg IK and championship records
+
+The original arm and leg IK callers of `00420510` store zero at outgoing
+stack offset 8 after each call (six arm calls and two leg calls, in the
+delay slots). The mode parameter is unused by the callee; its spelling is
+inferred. The paired quaternion arrays occupy adjacent original stack
+slots. The quaternion temporary in `00488948` is a 16-byte aligned object.
+The arithmetic in `00486FF8` reads quaternion xyzw, vector xyz, and writes
+only vector xyz. The original also copies complete 128-bit vector values
+even when the fourth component of a direction is indeterminate. Do not
+treat that lane as initialized or introduce a fabricated store. A portable
+implementation should avoid depending on the indeterminate lane.
+The hips passed to the four-component transform are points with w=1.
+The head and arm wrappers now declare the actual six forwarded arguments;
+unused formal names are not inferred beyond their caller roles.
+
+The championship calendar field at game +0x568 is corroborated by the
+calendar accessor and its callers. The race label lookup returns a string
+pointer: `00443E60` splits the full 64-bit key, `00443E90` selects a
+table, and `00449AF8` returns either null or the string following the
+row data. Typed pointer and key declarations preserve the original
+instructions. `0042F270` masks a3 and a2 to eight bits in its own
+prologue, and `00430A58` masks a2 before its comparison/state update.
+The script callers pass full-width integers (rather than pre-masking),
+so the recovered definitions take integer arguments and narrow them
+internally. Callers which actually narrow rank before the call retain
+their explicit conversion; all affected matches were rechecked.
+The one-field opaque calendar reference and pointer forms denote the same
+address in the EE ABI; the reference-producing accessor is retained where
+it accounts for original scheduling. These are inferred contracts, not
+assertions of original source spelling.

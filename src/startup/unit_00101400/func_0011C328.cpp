@@ -11,7 +11,7 @@ void RaceEntryBase__sortByRank(void *);
 s32 RaceOrganization__getScore(void *, s32);
 void func_0042F350(void *, s32, s32, s32, s32);
 s32 func_00430A20(void *, s32);
-void func_00430A58(void *, s32, s32);
+s32 func_00430A58(void *, s32, s32);
 void *func_00430D20(void *, s32);
 s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 s32 func_004475A8(void *, s32);

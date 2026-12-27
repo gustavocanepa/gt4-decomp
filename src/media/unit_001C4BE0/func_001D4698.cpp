@@ -49,7 +49,7 @@ extern "C" int func_0057F238(const char *, const char *) throw();
 extern "C" int func_0057DA20(char *, const char *, ...);
 extern "C" void *func_00430D20(char *, char *);
 extern "C" int func_00430C50(void *);
-extern "C" void func_00430A58(void *, int, int);
+extern "C" int func_00430A58(void *, int, int);
 extern char *D_00622F4C;
 extern char D_0068BB20[];
 extern char D_00695468[];

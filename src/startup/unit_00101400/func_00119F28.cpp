@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 7 of 144 instructions differ. Not part of the build. */
 /*
  * Records the result of one championship race. Looks up the race label of the session's race
  * spec and the per-race records of that label and of the championship name (obj+0x130) in the
@@ -10,17 +9,17 @@
  * in session modes 0 and 2, the race record keeps the score from RaceOrganization::getScore.
  * When func_003EF298 reports the championship complete, a bonus of 100 per point (+0x2C of
  * the race spec) is added and the championship record gets state 2. The prize plus bonus is
- * added to the 64-bit money total, the result is posted to the queue at +0x568 (rank 15 when
- * there is none, icon 0 when complete, else 14, and the car's value from func_0035E3F0), the
- * race record gets state 2 with the rank, and prize, bonus and func_003EF2D8's count are stored
- * at +0x4A4..+0x4AC of the screen before func_0011A168 continues. Field meanings beyond the
- * callee names are inferred.
+ * added to the 64-bit money total and the result is posted to the calendar at +0x568 of the game
+ * object (the address MGame::get_calendar wraps): rank 15 when there is none, icon 0 when the
+ * championship is complete, else 14, and the car's value from func_0035E3F0. The race record gets
+ * state 2 with the rank, and prize, bonus and func_003EF2D8's count are stored at +0x4A4..+0x4AC
+ * of the screen before func_0011A168 continues. Field and accessor names are inferred.
  */
 #include "types.h"
 
 struct Slot;
 struct RecordTable { char data[1]; };
-struct Queue { char data[1]; };
+struct Calendar { char data[1]; };
 struct Car { char pad[0x5B6]; u8 configured; };
 struct Entry { char pad[0x18]; Car *car; };
 struct EntryList { Entry *first; };
@@ -35,9 +34,11 @@ struct Game {
     char pad0[0x348];
     Stats stats;
     char pad398[0x568 - 0x398];
-    Queue queue;
+    Calendar calendar_;
     char pad569[0x13E28 - 0x569];
     RecordTable records;
+
+    Calendar &calendar() { return calendar_; }
 };
 
 extern "C" Game *D_00622F4C;
@@ -54,38 +55,30 @@ extern "C" u8 RaceOrganization__getScore(RaceState *, s32);
 extern "C" s32 func_00430A20(Slot *, s32);
 extern "C" s32 func_0035E3F0(Car *);
 extern "C" s32 func_003EF298(Championship *);
-extern "C" void func_00430A58(Slot *, s32, u8);
-extern "C" void func_0042F270(Queue *, const char *, u8, u8, s32);
+extern "C" s32 func_00430A58(Slot *, s32, s32);
+extern "C" void func_0042F270(Calendar &, const char *, s32, s32, s32);
 extern "C" s32 func_003EF2D8(Championship *);
 extern "C" void func_0011A168(Screen *, Championship *, Session *);
 
 extern "C" void func_00119F28(Screen *screen, Championship *champ, Session *session)
 {
-    const char *label;
-    Slot *raceRecord;
-    Slot *champRecord;
-    Queue *queue;
-    s32 prize;
-    s32 scored, rank, bonus, value, lap;
-    RaceState *state;
-    RecordTable *table;
-    const char *champName;
-    Stats *stats;
-
-    scored = 0;
+    s32 scored = 0;
     if (session->mode == 0 || session->mode == 2) scored = 1;
-    state = session->state;
-    champName = champ->name;
-    prize = 0;
-    rank = -1;
-    label = SPEC_DATABASE__RaceSpec__getRaceLabel(state->spec);
+
+    RaceState *state = session->state;
+    const char *champName = champ->name;
+    const char *label = SPEC_DATABASE__RaceSpec__getRaceLabel(state->spec);
     Game *game = D_00622F4C;
-    table = &game->records;
-    stats = &game->stats;
-    queue = &game->queue;
-    raceRecord = func_00430D20(table, label);
-    champRecord = func_00430D20(table, champName);
+    RecordTable *table = &game->records;
+    Stats *stats = &game->stats;
+
+    Slot *raceRecord = func_00430D20(table, label);
+    Slot *champRecord = func_00430D20(table, champName);
     RaceEntryBase__sortByRank(state->entries);
+
+    Calendar &calendar = game->calendar();
+    s32 prize = 0;
+    s32 rank = -1;
     if (state->entries->list->first->car->configured == 0) {
         func_003EF1E8(champ, state);
         func_0043AFF0(stats, 0);
@@ -96,18 +89,19 @@ extern "C" void func_00119F28(Screen *screen, Championship *champ, Session *sess
         func_0043AFF0(stats, rank + 1);
         if (scored) func_00430A20(raceRecord, RaceOrganization__getScore(state, 0));
     }
+
     u8 icon = 14;
-    bonus = 0;
-    value = func_0035E3F0(state->entries->list->first->car);
+    s32 bonus = 0;
+    s32 value = func_0035E3F0(state->entries->list->first->car);
     if (func_003EF298(champ)) {
         icon = 0;
         bonus = state->spec->points * 100;
         func_00430A58(champRecord, 2, 0);
     }
     stats->money += prize + bonus;
-    lap = rank < 0 ? 15 : rank;
-    func_0042F270(queue, label, lap, icon, value);
-    func_00430A58(raceRecord, 2, rank);
+    s32 shownRank = rank < 0 ? 15 : rank;
+    func_0042F270(calendar, label, (u8)shownRank, icon, value);
+    func_00430A58(raceRecord, 2, (u8)rank);
     screen->prize = prize;
     screen->bonus = bonus;
     screen->count = func_003EF2D8(champ);

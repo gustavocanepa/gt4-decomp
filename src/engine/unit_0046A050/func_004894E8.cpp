@@ -1,7 +1,10 @@
-typedef int s32;
+struct Matrix;
+struct Vec;
 
-extern "C" void func_0048EB10(s32 a0, s32 a1);
+extern "C" void func_0048EB10(const Matrix *m, float *out, const Vec *v);
 
-extern "C" void func_004894E8(s32 arg0, s32 arg1) {
-    func_0048EB10(arg1, arg0);
+/* func_0048EB10 with the result first. */
+extern "C" void func_004894E8(float *out, const Matrix *m, const Vec *v)
+{
+    func_0048EB10(m, out, v);
 }

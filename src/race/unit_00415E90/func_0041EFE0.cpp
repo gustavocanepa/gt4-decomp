@@ -129,9 +129,10 @@ static inline Quat operator*(const Quat &a, const Quat &b) { return func_0048D53
 struct F { f32 v; }; static inline F mk(f32 x) { F r; r.v = x; return r; } static inline f32 cl(const F &v, f32 lo, f32 hi) { f32 r = v.v; __asm__("max.s %0, %0, %1" : "+f"(r) : "f"(lo)); __asm__("min.s %0, %0, %1" : "+f"(r) : "f"(hi)); return r; }static inline Quat assign(Quat &dst, const Quat &src) { dst = src; return dst; }
 static inline f32 wrap(const Angle &a, f32 base) { return func_00420F00(&a, base); }
 
+struct Grip; struct Debug;
 extern "C" s32 func_0041EFE0
 
-(Self *self, Body *b, s32 unused, const Vec *target, Result *out) {
+(Self *self, Body *b, Grip *unused, const Vec *target, Result *out, Debug *debug) {
     Result local;
     if (out == 0) out = &local;
     b->head.pos = func_0041B898(&b->neck);

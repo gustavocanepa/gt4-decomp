@@ -5,9 +5,11 @@ struct V {
     V() {}
     V(const V &o) { *(u128 *)this = *(const u128 *)&o; }
 } __attribute__((aligned(16)));
-extern "C" void func_00486FF8(int a, V *out);
-extern "C" V Numerical_Math__Quaternion__rotate(int a) {
+struct Quat;
+extern "C" void func_00486FF8(const Quat *q, V *out, const V *v);
+/* Returns v rotated by q. */
+extern "C" V Numerical_Math__Quaternion__rotate(const Quat *q, const V *v) {
     V r;
-    func_00486FF8(a, &r);
+    func_00486FF8(q, &r, v);
     return r;
 }

@@ -7,7 +7,7 @@ struct S00659988 { const char *name; };
 struct Str { char *p; };
 struct VEntry { s16 delta; s16 index; void (*fn)(void *, void *); };
 struct VObj { char pad0[4]; VEntry *vtbl; };
-struct HO { char pad[0x10]; s32 f10; };
+struct HO { char pad[0x10]; void *f10; };
 
 extern char D_00692A98[];
 
@@ -17,7 +17,7 @@ extern "C" void func_001A4808(void *, int) throw();
 extern "C" void func_001A4860(void *, void *) throw();
 extern "C" s32 func_00430990(const char *);
 extern "C" s32 func_00431C60(const char *);
-extern "C" void func_00430A58(s32, s32, s32);
+extern "C" s32 func_00430A58(void *, s32, s32);
 
 static inline void vcall(void *ret, VObj *o) {
     VEntry *e = &o->vtbl[3];
