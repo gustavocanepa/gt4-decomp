@@ -1,9 +1,10 @@
+#include "course_scene.h"
 /* Picks a random trackside camera spot ahead of the car (replay/TV camera placement, inferred from the camera matrix
  * calls at the end and the 'dist'/'range' fields it fills): samples the track a few seconds ahead of the car, offsets it sideways
  * by 2 to 7 units, drops it onto the ground with a ray cast, and aims the camera back at the car with a small random tilt.
  * Returns non-zero when the spot is usable (track query succeeded, ground found, car inside half the view range). */
 struct V { float x,y,z; float &X() { return x; } float &Y() { return y; } float &Z() { return z; } };
-struct Obj { char pad[8]; float dist,range; char pad10[0x18]; V trans, angles; char pad40[0x140]; void *rng; void *scene; };
+struct Obj { char pad[8]; float dist,range; char pad10[0x18]; V trans, angles; char pad40[0x140]; void *rng; CourseScene *scene; };
 extern "C" {
 float func_00344720(void *);
 float func_00344748(void *);
@@ -17,8 +18,8 @@ float func_003F3720(void *);
 float func_003F3738(void *);
 void func_003FCE70(void *);
 void func_003FCEA8(void *,void *,void *,float);
-float func_003FE358(void *,void *,int *);
-int func_003FE7B0(void *,void *,void *,void *,int *,float);
+float func_003FE358(CourseScene *,void *,int *);
+int func_003FE7B0(CourseScene *,void *,void *,void *,int *,float);
 void func_004A0690();
 void func_004A06F0();
 void func_004A53F8();
@@ -95,7 +96,7 @@ extern "C" int func_003821F0(Obj *self,void *car,void *track,float lookAheadSeco
   float sz=func_0057D1F0(angle)*shift;
   set(sideOffset,sx*shift,0.0f,sz);
   func_005F5230(&pos,sideOffset);
-  void *scene=self->scene;
+  CourseScene *scene=self->scene;
   V *rayStartPtr=&start,*rayHitPtr=&hit;
   set(rayStartPtr,a.x,a.y,a.z);
   id=func_003FCB20(scene,rayStartPtr);

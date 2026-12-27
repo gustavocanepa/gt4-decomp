@@ -1,15 +1,15 @@
 /* compiler: ee-gcc2.96-stl */
+#include "course_scene.h"
 typedef int s32;
 typedef long long s64;
 typedef float f32;
 struct Data { char pad[0xD0]; s32 start; s32 replay; };
-struct Path { s32 a; Data *data; };
 struct Car { char p[0x18]; void *obj; char p2[0x3444-0x1C]; s32 flags; };
 struct Context { char p[8]; s32 mode; s32 c; Car *car; };
 struct Obj {
     char p[0xE8]; s32 flags;
     char p2[0x148-0xEC]; s32 type;
-    char p3[0x180-0x14C]; Path *path;
+    char p3[0x180-0x14C]; CourseScene *path;
     s32 m184; s32 m188; s32 m18C; s32 m190; s32 m194;
     f32 pos[3]; f32 rot[3]; f32 out[3]; f32 last[3];
     char p4[8]; s64 state;
@@ -22,10 +22,10 @@ extern "C" f32 func_00344798(void *, f32);
 extern "C" f32 func_003447F8(void *, f32);
 extern "C" f32 func_00344828(void *, f32);
 extern "C" f32 func_003448B8(void *, f32);
-extern "C" void func_003FCA08(f32 *, Output *, Path *, s32);
-extern "C" f32 func_003FE358(Path *, f32 *, s32 *);
+extern "C" void func_003FCA08(f32 *, Output *, CourseScene *, s32);
+extern "C" f32 func_003FE358(CourseScene *, f32 *, s32 *);
 extern char D_0069FB48[], D_0069FB60[];
-extern "C" void CameraSys__CameraPathanim__initialize(Obj *o, Context *ctx, Path *path, s32 count, s32 mode) {
+extern "C" void CameraSys__CameraPathanim__initialize(Obj *o, Context *ctx, CourseScene *path, s32 count, s32 mode) {
     Output result;
     func_00378CB8(o);
     o->type = 6;
@@ -47,7 +47,7 @@ extern "C" void CameraSys__CameraPathanim__initialize(Obj *o, Context *ctx, Path
     s64 low = mode & 0xFF;
     o->state = ((o->state & ~0xFFLL) | low) & mask;
     if (path) {
-        Data *data = path->data;
+        Data *data = (Data *)path->data;
         o->m18C = mode ? count + 60 : count - 60;
         s32 *target = &o->m184;
         if (mode) {

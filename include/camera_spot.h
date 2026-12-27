@@ -13,6 +13,7 @@ struct SpotVec {
 };
 
 struct CourseNode;
+struct CourseScene;
 
 struct CameraSpot {
     struct CourseNode *node;    /* 0x00: the course node it was made from, or 0 */
@@ -30,12 +31,12 @@ struct CameraSpot {
     int unk48, unk4C, unk50, unk54;
     float unk58;
     char pad5C[0x10];
-    unsigned flags;             /* 0x6C: only the low half is kept */
+    unsigned flags;             /* 0x6C: low half never set, see func_003FFD10 */
     char pad70[4];
 };
 
 struct CameraSpotList {
-    void *course;               /* 0x00 */
+    struct CourseScene *course; /* 0x00 */
     int count;                  /* 0x04 */
     struct CameraSpot *spots;   /* 0x08: room for 64 */
     int selected;               /* 0x0C */

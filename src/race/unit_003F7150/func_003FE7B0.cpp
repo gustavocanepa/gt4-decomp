@@ -1,8 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "course_scene.h"
 struct Vec { float x,y,z; };
 struct Collision { Vec start,end; int hit; Vec point; float distance; };
 struct Search { char pad[44]; unsigned short low; short high; };
-struct Scene { int a; void *course; };
 extern "C" {
 void func_00395A38(void *,void *,void *,int,float,float,float,float);
 void *CourseData__getRunway(void *);
@@ -19,7 +19,7 @@ static inline void scale(Vec *v,float f) {
  int o1=4,o2=8; float *y=(float*)((char*)v+o1), *z=(float*)((char*)v+o2);
  v->x*=f;*y*=f;*z*=f;
 }
-extern "C" int func_003FE7B0(Scene *scene,Vec *start,Vec *end,Vec *out,int *id,float margin) {
+extern "C" int func_003FE7B0(CourseScene *scene,Vec *start,Vec *end,Vec *out,int *id,float margin) {
  Vec delta,prev,next;
  Collision collision;
  Search search;
@@ -70,7 +70,7 @@ extern "C" int func_003FE7B0(Scene *scene,Vec *start,Vec *end,Vec *out,int *id,f
   unsigned short *lo=&search.low; Search *ps=&search;
   *lo=0xffff;search.high=-1;
   collision.start.x=element(&next,0);collision.start.y=element(&next,1)+10.0f;collision.start.z=element(&next,2);
-  if(GT4Course__RunwayData__search(CourseData__getRunway(scene->course),ps,&collision.start)) {
+  if(GT4Course__RunwayData__search(CourseData__getRunway(scene->data),ps,&collision.start)) {
    *id=(search.high<<16)|*lo;
   } else {
    func_005F5040(&prev,out);return 0;

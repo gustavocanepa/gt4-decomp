@@ -1,3 +1,4 @@
+#include "course_scene.h"
 extern "C" void func_00395910(void *, float *, int *, float *);
 extern "C" void func_004A0690(void);
 extern "C" void func_004A06F0(void);
@@ -8,7 +9,7 @@ extern "C" void func_004A7844(float, float, float);
 extern "C" void func_004A7A54(void);
 extern "C" void func_004A7AA8(void *, void *);
 
-extern "C" float func_003FE358(void *course, float *p, int *q)
+extern "C" float func_003FE358(CourseScene *course, float *p, int *q)
 {
     float v[4];
     float r[4];
