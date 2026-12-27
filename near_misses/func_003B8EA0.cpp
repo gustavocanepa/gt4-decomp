@@ -1,5 +1,9 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
-/* NOT MATCHING: 7 of 218 instructions differ. Not part of the build. */
+/* NOT A MATCH FOR src/: exact (218 instructions) only while the floats of VuOut are volatile, which has no support
+ * beyond the repeated loads. Without that one word 154 of 206 instructions differ. Not part of the build.
+ * The original stores each VU0 result as two complete unaligned doublewords and then loads the eye vector's
+ * x, y and z three times each in one block.
+ * The first cse pass merges those loads when the local is ordinary. */
 typedef unsigned long u64;
 typedef unsigned int u128 __attribute__((mode(TI)));
 
@@ -21,16 +25,20 @@ static inline float rsqrt_s(float a, float b) {
     return r;
 }
 
-union VuOut {
-    u64 d[2];
-    float f[4];
-};
+/* (buf) = $vfN, stored as two unaligned doublewords (the read macro of func_003D51B0). */
+#define VU_READ(n, buf) do { u64 _lo, _hi; VU_QMFC2(_lo, n); MMI_PCPYUD(_hi, _lo); USD((buf).d[0], _lo); USD((buf).d[1], _hi); } while (0)
+/* $vfN = (p), loaded as two unaligned doublewords. */
+#define VU_LOAD(n, p) do { u128 _v; u64 _xy = (p).xy; u64 _zw = (p).zw; MMI_PCPYLD(_v, _zw, _xy); VU_QMTC2(_v, n); } while (0)
+
+/* Four floats read back from a VU0 register. */
+union VuOut { u64 d[2]; volatile float f[4]; };
+
 
 struct Point4 { u64 xy; u64 zw; } __attribute__((packed));
 
 struct Light {
     char pad0[0x20];
-    Point4 pos;
+    Point4 dir;
     float x, y, z;
     char pad3C[4];
     float size;
@@ -53,86 +61,72 @@ extern "C" int pglAllocatePacket(int amount);
 extern "C" void func_004A7454(void);
 extern "C" void func_004A7844(float x, float y, float z);
 
+/*
+ * Draws one car light as a flat coloured quad facing the viewer. Nothing is drawn when the light is not at
+ * least half a unit in front of the eye, or when its transformed direction points against the line from the
+ * eye to the light. The projection of that direction on the line scales the colour (together with alpha) and
+ * sets the half length between the owner's minimum and maximum, times the light's size. Across, the quad runs
+ * from maxW, limited to the light's own y, to depth; it is turned to follow the light's y axis on screen. The
+ * centre is moved half a unit towards the eye along the line of sight. Each colour channel is the light's
+ * times the owner's, limited to 255.
+ */
 extern "C" void func_003B8EA0(Owner *self, Light *l, float alpha) {
-    union VuOut m, n, t;
-#define M(i) (((volatile float *)m.f)[i])
-#define T(i) (((volatile float *)t.f)[i])
-#define N(i) (((volatile float *)n.f)[i])
-    u64 lo, hi, pxy, pzw;
-    u128 v;
-    float z, s, mz;
+    VuOut eye, axis;
 
     func_004A53F8();
     func_004A7844(l->x, l->y, l->z);
     VU_NOP();
-    VU_QMFC2(lo, 31);
-    MMI_PCPYUD(hi, lo);
-    USD(m.d[0], lo);
-    USD(m.d[1], hi);
-    VU_QMFC2(lo, 29);
-    MMI_PCPYUD(hi, lo);
-    USD(n.d[0], lo);
-    USD(n.d[1], hi);
-    z = m.f[2] + 0.5f;
-    if (z > 0.0f) goto out;
-    pxy = l->pos.xy;
-    pzw = l->pos.zw;
-    MMI_PCPYLD(v, pzw, pxy);
-    VU_QMTC2(v, 1);
+    VU_READ(31, eye);
+    VU_READ(29, axis);
+    float z = eye.f[2] + 0.5f;
+    if (z > 0.0f) {
+        func_004A5400();
+        return;
+    }
+    VU_LOAD(1, l->dir);
     VU_MULAX(28, 1);
     VU_MADDAY(29, 1);
     VU_MADDAZ(30, 1);
     VU_MADDW(1, 31, 1);
-    VU_QMFC2(lo, 1);
-    MMI_PCPYUD(hi, lo);
-    USD(t.d[0], lo);
-    USD(t.d[1], hi);
-    s = rsqrt_s(T(0) * M(0) + T(1) * M(1) + T(2) * M(2),
-                M(0) * M(0) + M(1) * M(1) + M(2) * M(2));
+    VuOut facing;
+    VU_READ(1, facing);
+    float s = rsqrt_s(facing.f[0] * eye.f[0] + facing.f[1] * eye.f[1] + facing.f[2] * eye.f[2],
+                      eye.f[0] * eye.f[0] + eye.f[1] * eye.f[1] + eye.f[2] * eye.f[2]);
     if (s < 0.0f) {
-    out:
         func_004A5400();
         return;
     }
-    {
-        alpha *= s;
-        float k = z / M(2);
-        float cx = M(0) * k;
-        float cy = M(1) * k;
-        float *vtx = (float *)pglAllocatePacket(3);
-        int *col = (int *)pglAllocatePacket(1);
-        func_004A7454();
-        float h = (self->maxH - self->minH) * s + self->minH;
-        h *= l->size;
-        float w = self->maxW;
-        float d = self->depth;
-        if (l->y < w) w = l->y;
-        float c = N(0);
-        float sn = -N(1);
-        vtx[2] = z;
-        vtx[5] = z;
-        vtx[8] = z;
-        vtx[11] = z;
-        vtx[0] = cx + (h * sn - -w * c);
-        vtx[1] = cy + (h * c + -w * sn);
-        vtx[3] = cx + (-h * sn - -w * c);
-        vtx[4] = cy + (-h * c + -w * sn);
-        vtx[6] = cx + (h * sn - -d * c);
-        vtx[7] = cy + (h * c + -d * sn);
-        vtx[9] = cx + (-h * sn - -d * c);
-        vtx[10] = cy + (-h * c + -d * sn);
-        float r = l->r * alpha * self->r;
-        float g = l->g * alpha * self->g;
-        float b = l->b * alpha * self->b;
-        if (r > 255.0f) r = 255.0f;
-        if (g > 255.0f) g = 255.0f;
-        if (b > 255.0f) b = 255.0f;
-        int rgb = (int)r | ((int)g << 8) | ((int)b << 16);
-        col[3] = rgb;
-        col[2] = rgb;
-        col[1] = rgb;
-        col[0] = rgb;
-        func_0049C0D8(4, (int)vtx, (int)D_006A2660, (int)col, 0, 0);
-        func_004A5400();
-    }
+    alpha *= s;
+    float k = z / eye.f[2];
+    float cx = eye.f[0] * k;
+    float cy = eye.f[1] * k;
+    float *vtx = (float *)pglAllocatePacket(3);
+    int *col = (int *)pglAllocatePacket(1);
+    func_004A7454();
+    float h = (self->maxH - self->minH) * s + self->minH;
+    h *= l->size;
+    float w = self->maxW;
+    float d = self->depth;
+    if (l->y < w) w = l->y;
+    float c = axis.f[0];
+    float sn = -axis.f[1];
+    vtx[11] = vtx[8] = vtx[5] = vtx[2] = z;
+    vtx[0] = cx + (h * sn - -w * c);
+    vtx[1] = cy + (h * c + -w * sn);
+    vtx[3] = cx + (-h * sn - -w * c);
+    vtx[4] = cy + (-h * c + -w * sn);
+    vtx[6] = cx + (h * sn - -d * c);
+    vtx[7] = cy + (h * c + -d * sn);
+    vtx[9] = cx + (-h * sn - -d * c);
+    vtx[10] = cy + (-h * c + -d * sn);
+    float r = l->r * alpha * self->r;
+    float g = l->g * alpha * self->g;
+    float b = l->b * alpha * self->b;
+    if (r > 255.0f) r = 255.0f;
+    if (g > 255.0f) g = 255.0f;
+    if (b > 255.0f) b = 255.0f;
+    int rgb = (int)r | ((int)g << 8) | ((int)b << 16);
+    col[0] = col[1] = col[2] = col[3] = rgb;
+    func_0049C0D8(4, (int)vtx, (int)D_006A2660, (int)col, 0, 0);
+    func_004A5400();
 }
