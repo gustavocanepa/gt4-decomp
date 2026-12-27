@@ -6,7 +6,7 @@ extern "C" {
 s32 ModelSet2__render(s32, s32);                    /* extern */
 s32 ModelSet2__texLOD(s32);                     /* extern */
 s32 ModelSet2__texLevel(s32);                     /* extern */
-s32 func_00456918(f32);                         /* extern */
+void func_00456918(f32);
 s32 func_004A1638(s32);                     /* extern */
 s32 func_004A19B0(s32);                     /* extern */
 s32 pglFrontFace(s32);                     /* extern */
