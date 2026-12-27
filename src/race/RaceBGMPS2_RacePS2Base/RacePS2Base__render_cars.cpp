@@ -158,7 +158,6 @@ void func_00105378(Mat *, void *);
 void func_00105460(Mat *, s32, s32);
 void func_00105528(Mat *);
 void GSBuffer__getTexture(Mat *, ViewInfo *);
-void func_0038F5D0(ModelLights *, Mat *, void *, Light *, s32);
 void func_0044EEA8(Light *);
 void func_0044EF18(Light *, f32, f32, f32);
 void CameraBase__structor_1(Light *, s32);

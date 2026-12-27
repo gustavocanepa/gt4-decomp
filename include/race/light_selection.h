@@ -8,6 +8,9 @@
 #include "types.h"
 #include "course_scene.h"
 
+struct Mat;
+struct Light;
+
 struct Vector3 { f32 x, y, z; };
 struct Vector4 { f32 f[4]; };
 
@@ -44,13 +47,15 @@ struct CourseLightType {
     f32 unk70[4];
 };
 
+/* `types` has room for 19 entries between 0xE0 and groundColor. Nothing in the code that reads it checks
+ * CourseLight::type against a limit, so how many entries the course data really uses is not known. */
 struct CourseLightTable {
     char pad0[0x38];
     f32 colorScale;             /* colours are divided by it before they are sent */
     char pad3C[0x54 - 0x3C];
     f32 modelScale;
     char pad58[0xE0 - 0x58];
-    CourseLightType types[19];  /* the length is inferred: the next known field follows directly */
+    CourseLightType types[19];  /* storage up to the next known field; see below */
     Vector4 groundColor;        /* 0xA60 */
     char padA70[0xA78 - 0xA70];
     f32 lightScale;
@@ -69,7 +74,7 @@ struct RunwayKey {
     s16 section;
     RunwayKey() { index = -1; section = -1; }
     RunwayKey(s32 packed) { index = packed; section = packed >> 16; }
-    s32 packed() const { return (section << 16) | index; }
+    s32 packed() const { return ((u32)section << 16) | index; }
 };
 
 struct Runway {
@@ -82,7 +87,9 @@ struct Runway {
     bool hasLights() const { return lit != 0; }
 };
 
-/* A light under consideration: its weight, and the direction from the point to it. */
+/* A light under consideration: its weight, and the direction from the point to it. The direction is not set
+ * for a directional light. The original leaves it unset too, and copies whole candidates as plain bytes when
+ * it sorts them; only the code for lights with a range reads it. */
 struct LightCandidate {
     CourseLight *light;
     f32 weight;
@@ -142,6 +149,9 @@ extern "C" void func_0038E7F8(ModelLights *self, CourseData *course, ModelNode *
 extern "C" void func_0038EFF8(ModelLights *self);             /* sends the lights to the renderer */
 extern "C" void func_0038F168(ModelLights *self, s32 index);
 extern "C" void func_0038F240(ModelLights *self);
+/* Draws the point lights. The original caller passes whether the model is the camera's target as a fifth
+ * argument, which the function never reads. */
+extern "C" void func_0038F5D0(ModelLights *self, Mat *mat, void *buffer, Light *light, s32 focus);
 extern "C" Runway *CourseData__getRunway(CourseData *data);
 /* The light indices of a part of the runway, or null. */
 extern "C" s16 *func_003E6C60(Runway *runway, RunwayKey *key);

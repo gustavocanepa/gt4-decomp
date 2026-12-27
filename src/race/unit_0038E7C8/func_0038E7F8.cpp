@@ -10,12 +10,15 @@
  * Names are inferred. */
 #include "race/light_selection.h"
 
+/* All 0x30 bytes are written by GT4Course__RunwayData__checkHit, through the search. */
 struct RunwayHit {
-    char pad0[0x14];
+    Vector3 position;
+    s32 type, flags;
     f32 lightA, lightB;
-    char pad1C[0x2C - 0x1C];
-    RunwayKey key;
+    f32 plane[4];
+    RunwayKey key;          /* triangle and section */
 };
+typedef char RunwayHitSizeCheck[sizeof(RunwayHit) == 0x30 ? 1 : -1];
 
 extern "C" s32 GT4Course__RunwayData__search(Runway *runway, RunwayHit *hit, const Vector3 *position);
 
