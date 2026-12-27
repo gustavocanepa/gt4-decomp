@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 13 of 150 instructions differ (reported by contributor). Not part of the build. */
+/* NOT MATCHING: 6 of 150 instructions differ (order of the wake-up list address). Not part of the build. */
 /* DMA channel interrupt handler. Channel 1 (VIF1) counts finished chunks and starts the next with
    func_004AB930 or ends the readback with func_004AB9C0; channel 2 (GIF) restarts the transfer or resets
    VIF1. When a channel is finished it clears its busy flag and wakes every waiting thread. Returns 1.
@@ -19,12 +19,13 @@ struct Dma { volatile unsigned int chcr; char pad[0x1c]; volatile unsigned int q
 extern struct Dma *D_00629DC8[];
 void func_004AB930(volatile struct State *);
 void func_004AB9C0(volatile struct State *);
-void func_005AEB68(int);
+int func_005AEB68(int);
 #define VIF1_FBRST (*(volatile unsigned int *)0x10003c10)
 int func_004AB6D8(int ch) {
     volatile struct State *s = (volatile struct State *)((char *)spr_base() + 0x50);
     unsigned int chcr = D_00629DC8[ch]->chcr;
     struct Node *n;
+    int v;
     if (((chcr >> 2) & 3) == 1) {
         switch ((chcr >> 28) & 7) {
         case 6:
@@ -40,7 +41,8 @@ int func_004AB6D8(int ch) {
         switch (ch) {
         case 1:
             ++s->x15;
-            if (s->x15 == 2) func_004AB930(s);
+            v = s->x15;
+            if (v == 2) func_004AB930(s);
             break;
         case 2:
             if (chcr & 0x40000) {
@@ -49,7 +51,7 @@ int func_004AB6D8(int ch) {
             } else {
                 if (!(chcr & 0x10000) || (--s->x17, s->x17 >= 0)) {
                     struct Dma *d = (struct Dma *)0x1000a000;
-                    unsigned int v = d->chcr;
+                    v = d->chcr;
                     d->qwc = 0;
                     d->chcr = v | 0x100;
                     __asm__ volatile("sync");
