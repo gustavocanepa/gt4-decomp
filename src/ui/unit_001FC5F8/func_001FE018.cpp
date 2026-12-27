@@ -5,7 +5,7 @@
 extern "C" s32 func_004A7C60(void);
 extern "C" s32 func_0054EDA0(void *);
 extern "C" s32 func_0054EF30(void *);
-extern "C" s32 func_0054EF70(void *);
+extern "C" char *func_0054EF70(void *);
 extern "C" void func_0054EFB0(void *);
 extern "C" void func_0054F5E0(long long, long long);
 
@@ -17,7 +17,7 @@ extern "C" void func_001FE018(MovieStream *self) {
             movie_u128 *v = (movie_u128 *)func_0054EF70(self->decoder);
             if (v != self->latest) {
                 self->latest = v;
-                if (self->hasAlpha != 0 && v != 0) func_001FDE68(self, v);
+                if (self->expandAlpha != 0 && v != 0) func_001FDE68(self, v);
                 self->repeated = 0;
                 self->frameCount = self->frameCount + 1;
             } else {
@@ -38,7 +38,7 @@ extern "C" void func_001FE018(MovieStream *self) {
                 func_0054F5E0(0, -1ULL >> 1);
             }
         } else {
-            if (self->hasAlpha != 0) {
+            if (self->expandAlpha != 0) {
                 movie_u128 *a = self->shown;
                 if (a != 0) func_001FDE68(self, a);
             }

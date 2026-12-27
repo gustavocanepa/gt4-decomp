@@ -17,7 +17,7 @@ struct MovieStream {
     int frameCount;         /* 0xA4 */
     int unkA8;
     int unkAC;
-    int hasAlpha;           /* 0xB0: an alpha picture follows the colour picture */
+    int expandAlpha;        /* 0xB0: set by the script method MMovieFace::expandAlpha; an alpha picture follows the colour picture */
     void *decoder;          /* 0xB4 */
 };
 

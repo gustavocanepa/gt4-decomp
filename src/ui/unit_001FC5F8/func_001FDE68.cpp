@@ -53,7 +53,14 @@ extern "C" int func_004A7C60(void);
  * The alpha picture follows it in the same layout at half the horizontal resolution, so one of its strips serves the
  * two neighbouring colour strips handled by each pass of the outer loop. Each picture holds the two fields one after
  * the other, `height` / 2 rows each. The first is used when func_004A7C60 returns 3, otherwise the second;
- * func_001FD968, which uploads the picture, tests the same value. */
+ * func_001FD968, which uploads the picture, tests the same value.
+ *
+ * `image` is a frame of the decoder's ring (libstream/frame_ring.h). The first frame is 0x80-byte aligned and the second
+ * follows after the constructor's width * height * 4 bytes, so both are 16-byte aligned when that is a multiple of 16.
+ * func_00562A70 writes the frame by DMA, 0x400 bytes for each 16x16 macroblock, which gives the strips. The strides here
+ * hold when `height` is a multiple of 16 and `width` a multiple of 64. The two pictures take width * height * 3 bytes,
+ * which fits a frame allocated for the same size.
+ * Neither this function nor its caller checks that: it is what the movies have to provide. */
 extern "C" void func_001FDE68(MovieStream *self, u128 *image) throw() {
     s32 field = func_004A7C60() ^ 3;
     u128 *src = (u128 *)((char *)image + self->width / 2 * self->height * 4);

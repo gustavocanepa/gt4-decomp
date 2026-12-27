@@ -1,25 +1,17 @@
-struct Stream {
-    int base;
-    int pad4;
-    int size;
-    int padC;
-    int index;
-    int pad14[2];
-    volatile int waitSema;
-    int lockSema;
-};
+/* Waits until the ring has a free frame (or is shut down) and returns the frame to write next. */
+#include "libstream/frame_ring.h"
 
 extern "C" int func_005ADCE0(int sema);
 extern "C" int func_005ADCC0(int sema);
-extern "C" int func_005647F0(Stream *s);
+extern "C" int func_005647F0(FrameRing *ring);
 
-extern "C" int func_00564888(Stream *s) {
+extern "C" char *func_00564888(FrameRing *ring) {
     do {
-        if (s->waitSema != -1)
-            func_005ADCE0(s->waitSema);
-    } while (s->waitSema != -1 && func_005647F0(s));
-    func_005ADCE0(s->lockSema);
-    int pos = s->base + s->index * s->size;
-    func_005ADCC0(s->lockSema);
-    return pos;
+        if (ring->freeSema != -1)
+            func_005ADCE0(ring->freeSema);
+    } while (ring->freeSema != -1 && func_005647F0(ring));
+    func_005ADCE0(ring->lockSema);
+    char *frame = ring->frames + ring->writeIndex * ring->frameSize;
+    func_005ADCC0(ring->lockSema);
+    return frame;
 }
