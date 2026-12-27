@@ -1,7 +1,6 @@
-#include "types.h"
+extern "C" void func_005F5040(const float *from, float *to);
 
-extern "C" void func_005F5040(s32 arg0);
-
-extern "C" void func_003FC618(s32 arg0) {
-    func_005F5040(arg0 + 0x14);
+/* Copies the car's position. */
+extern "C" void func_003FC618(void *car, float *out) {
+    func_005F5040((const float *)((char *)car + 0x14), out);
 }

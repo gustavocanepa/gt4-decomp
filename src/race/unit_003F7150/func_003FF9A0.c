@@ -1,18 +1,18 @@
-#include "types.h"
-#define NULL 0
-void *memcpy(void *, const void *, unsigned int);
+#include "camera_spot.h"
 
-void free(s32);
-void func_003FF9A0(s32 *arg0) {
-    if (arg0[2] != 0) {
-        free(arg0[2]);
-        arg0[2] = 0;
+void free(void *);
+
+/* Releases both blocks and empties the list. */
+void func_003FF9A0(struct CameraSpotList *list) {
+    if (list->spots != 0) {
+        free(list->spots);
+        list->spots = 0;
     }
-    if (arg0[4] != 0) {
-        free(arg0[4]);
-        arg0[4] = 0;
+    if (list->buffer != 0) {
+        free(list->buffer);
+        list->buffer = 0;
     }
-    arg0[1] = 0;
-    arg0[3] = 0;
-    arg0[0] = 0;
+    list->count = 0;
+    list->selected = 0;
+    list->course = 0;
 }

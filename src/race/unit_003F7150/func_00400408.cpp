@@ -1,24 +1,21 @@
-struct Cursor {
-    int f0;
-    int count;
-    int f8;
-    int cur;
-    void set(int v) {
-        if (v >= 0 && v < count) {
-            cur = v;
-        }
-    }
-};
+#include "camera_spot.h"
 
-extern "C" bool func_00400408(Cursor *c, int delta) {
-    int old = c->cur;
-    int v = old + delta;
-    if (v < 0) {
-        v = c->count - 1;
+static inline void select(CameraSpotList *list, int index) {
+    if (index >= 0 && index < list->count) {
+        list->selected = index;
     }
-    if (v >= c->count) {
-        v = 0;
+}
+
+/* Moves the selection by `step`, wrapping at both ends; returns whether it changed. */
+extern "C" bool func_00400408(CameraSpotList *list, int step) {
+    int old = list->selected;
+    int index = old + step;
+    if (index < 0) {
+        index = list->count - 1;
     }
-    c->set(v);
-    return old != c->cur;
+    if (index >= list->count) {
+        index = 0;
+    }
+    select(list, index);
+    return old != list->selected;
 }
