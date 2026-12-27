@@ -297,4 +297,6 @@
 005b9d00 exception handler: COP0 save/restore, syscall, eret
 0058b120 kernel-call stub table (break 0,1 / addiu $zero,$zero,N entries)
 0058b1e0 kernel-call stub table (break 0,1 / addiu $zero,$zero,N entries)
+0058b2b0 kernel-call stub table (break 0,1 / addiu $zero,$zero,N entries; 0x50 bytes)
 0058b300 kernel-call stub table (break 0,1 / addiu $zero,$zero,N entries)
+0058b370 kernel-call stub table (break 0,1 / addiu $zero,$zero,N entries; 0x34 bytes)

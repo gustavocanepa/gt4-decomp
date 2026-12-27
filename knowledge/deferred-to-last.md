@@ -23,7 +23,7 @@ tries anyway). When their turn comes:
 |---|---|---|
 | 0058a280, 0058a4a8, 0058a5f8, 0058a668, 0058ab08 | inflate: bit reader and main loop | borrow `s5`-`s7`, jump into each other; one function cut in pieces? gzip/zlib source |
 | 0058ac20 | fragment | uses caller's `s3`-`s7` and `ra` |
-| 0058b2b0, 0058b370 | syscall stub tables | `break` / `addiu $zero,n` pairs: check against `config/asm_functions.txt` |
+| 0058b2b0, 0058b370 | syscall stub tables | Verified original hand-written trap runs on 2026-12-27; excluded from C targets, see [break-stub audit](break-stub-audit.md). No new source recovery. |
 | 0057f768 | soft-double divide | trapping `daddi`/`dsub`, `movz` chains, `t5`-`t9`; ~100 instructions off whatever the profile |
 | 0057f3c0 | saturating double bits to u64 | fully if-converted `daddi`/`movz`/`movn` |
 | 0057fa98 | `fixdfsi` | trapping `daddi`/`dsub`, branchless `movz` chains |
