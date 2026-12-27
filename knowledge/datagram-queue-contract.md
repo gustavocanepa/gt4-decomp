@@ -2,8 +2,8 @@
 
 The names are descriptive, not recovered original identifiers. Alain Lacroix's
 PR #306 supplied the shared datagram records and the individual matching
-candidate for `0052B6A0`. This change retains the independently checked layout
-and contracts without claiming that the candidate can yet enter the build.
+candidate for `0052B6A0`. PR #306 retained the independently checked layout and contracts; PR #327
+completed the caller and resolved the return contract described below.
 
 - `00528BA8` allocates the socket (0x9C) and indexes peers with a stride of
   0x49C. The socket's two queues and the peer's two queues use the same
@@ -21,11 +21,14 @@ and contracts without claiming that the candidate can yet enter the build.
   callers and table entries; the known pointer and integer fields keep their
   original offsets.
 
-The new caller `0052B6A0` is retained only in `near_misses/`. Its original
-267 instructions match independently, but the existing source for
-`0052C9B0` falls through a non-void return path. The original returns the
-queue writer's result on that path, and this new caller relies on it. An
-explicit return is semantically right but did not yet match the old compiler's
-schedule. No exact-source-spelling claim is needed; the unresolved, defined
-return contract is the reason this caller remains outside the build. The
-existing `0052C9B0` source is left unchanged.
+PR #327 resolves the formerly held `0052B6A0` (267 instructions). The
+original `0052C9B0` returns the queue writer's result in v0, or 3 if
+there is no queue entry. The shared four-byte `DatagramStatus` and its
+constructor are inferred; this source form reproduces both functions
+without falling through a non-void function. The caller reads only
+the status word. All 32 sources using the shared header were checked
+individually; the full original text and data are byte-identical.
+
+The sender address and port are stored **before** the datagram record
+in the queued bytes. `0052D5A8` copies the gather entries in reverse
+order, and `0052A588` reads the 12-byte sender before the record.
