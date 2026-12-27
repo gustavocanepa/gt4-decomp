@@ -1,7 +1,9 @@
-extern int PDISTD__global_font_manager;
-extern int func_00490A98(int);
+/* Measures a text with the global text state: passes the text on to func_00490A98 and returns its width. The first
+ * argument, the caller's font object, is not used. */
+#include "text_state.h"
 
-int func_0044DFC8(void)
-{
-    return func_00490A98(PDISTD__global_font_manager);
+extern TextState *PDISTD__global_font_manager;
+
+extern "C" f32 func_0044DFC8(void *, const char *text) {
+    return func_00490A98(PDISTD__global_font_manager, text);
 }

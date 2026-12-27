@@ -1,29 +1,19 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-typedef int s32;
-typedef float f32;
-extern "C" void func_00493C70(void *, void *, s32, s32, __builtin_va_list);
-extern char D_00492ED0[];
-struct Obj {
-    char p0[0x30];
-    s32 f30;
-    char p34[0x44 - 0x34];
-    s32 f44;
-    char p48[0x68 - 0x48];
-    s32 f68;
-    char p6C[0x78 - 0x6C];
-    s32 f78;
-};
-extern "C" f32 func_00490A98(struct Obj *self, s32 arg1, ...) {
-    f32 r = 0.0f;
+/* Measures a formatted text: runs the formatter func_00493C70 with the measuring callback func_00492ED0 from x = 0 and
+ * returns the x it ends at. The colour is restored and the previous glyph forgotten. Returns 0 when wrapping is on. */
+#include "text_state.h"
+
+extern "C" int func_00493C70(TextState *state, DrawChar draw, char *out, const char *format, __builtin_va_list args);
+extern "C" s32 func_00492ED0(s32 code, char *out, TextState *state);
+
+extern "C" f32 func_00490A98(TextState *self, const char *format, ...) {
+    if (self->wrap != 0) return 0.0f;
     __builtin_va_list args;
-    if (self->f68 == 0) {
-        __builtin_stdarg_start(args, arg1);
-        s32 t = self->f44;
-        self->f30 = 0;
-        func_00493C70(self, D_00492ED0, 0, arg1, args);
-        self->f44 = t;
-        self->f78 = 0;
-        r = *(f32 *)&self->f30;
-    }
-    return r;
+    __builtin_stdarg_start(args, format);
+    s32 color = self->color;
+    self->x = 0.0f;
+    func_00493C70(self, func_00492ED0, 0, format, args);
+    self->color = color;
+    self->previous = 0;
+    return self->x;
 }

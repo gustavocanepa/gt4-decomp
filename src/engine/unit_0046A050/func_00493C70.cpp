@@ -3,24 +3,22 @@
  * parses flags, width, precision (a '*' precision writes into the width, as in the original), the h/l/L size and the
  * conversion, fetching arguments with va_arg. Returns the total written or -1 on an output error. The float
  * (E G e f g) and pointer/count (n p) conversions only consume their argument. */
-typedef unsigned long long u64;
-typedef long long s64;
-struct Ctx { char pad[0x74]; int esc; char pad2[0xA0 - 0x78]; int state; };
-typedef int (*OutFn)(int, char *, Ctx *);
+#include "text_state.h"
 extern "C" int func_00493438(const unsigned char **, int *) throw();
 extern "C" int func_00493B78(const unsigned char **) throw();
-extern "C" int func_00493918(OutFn, char **, Ctx *, int, int, int, u64, int, int) throw();
-extern "C" int func_00493A28(OutFn, char **, Ctx *, int, int, int, u64, int) throw();
-extern "C" int func_00493AB0(OutFn, char **, Ctx *, int, int, int, u64, int) throw();
-extern "C" int func_00493468(OutFn, char **, Ctx *, int, int, int, const char *) throw();
+extern "C" int func_00493918(DrawChar, char **, TextState *, int, int, int, u64, int, int) throw();
+extern "C" int func_00493A28(DrawChar, char **, TextState *, int, int, int, u64, int) throw();
+extern "C" int func_00493AB0(DrawChar, char **, TextState *, int, int, int, u64, int) throw();
+extern "C" int func_00493468(DrawChar, char **, TextState *, int, int, int, const char *) throw();
 
-extern "C" int func_00493C70(Ctx *ctx, OutFn out, char *dst, const unsigned char *fmt, __builtin_va_list ap) {
+extern "C" int func_00493C70(TextState *ctx, DrawChar out, char *dst, const char *format, __builtin_va_list ap) {
+    const unsigned char *fmt = (const unsigned char *)format;
     int total = 0;
     int c, n;
     int flags;
-    ctx->state = -1;
+    ctx->next_code = -1;
     while (c = func_00493438(&fmt, &n), total += n, c != 0) {
-        if (ctx->esc == 0) {
+        if (ctx->escapes_enabled == 0) {
             if (out(c, dst, ctx)) return -1;
             if (dst) dst++;
             continue;

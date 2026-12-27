@@ -1,28 +1,9 @@
-#include "types.h"
-
-/* Text renderer state used while printing a formatted message. */
-struct TextCursor { const char *font_name; };
-struct TextContext {
-    char pad0[0x14];
-    TextCursor *cursor;   /* 0x14: current font */
-    char pad18[0x24 - 0x18];
-    float scale_x;        /* 0x24 */
-    float scale_y;        /* 0x28 */
-    char pad2c[0x44 - 0x2C];
-    u32 color;            /* 0x44 */
-    char pad48[0x74 - 0x48];
-    int escapes_enabled;  /* 0x74: '%' sequences are interpreted */
-    char pad78[0x9C - 0x78];
-    int char_bytes;       /* 0x9C: byte length of the character being drawn */
-    int next_char;        /* 0xA0: the character after it */
-};
-
-typedef int (*DrawChar)(int ch, int arg, TextContext *ctx);
+#include "text_state.h"
 
 extern "C" int func_00493438(const char **p, int *bytes) throw();
-extern "C" int func_00493BC0(const char **p, int flag, TextContext *ctx);
-extern "C" void func_00490290(TextContext *ctx, const char *font);
-extern "C" int func_00490420(TextContext *ctx, const char *font);
+extern "C" int func_00493BC0(const char **p, int flag, TextState *ctx);
+extern "C" void func_00490290(TextState *ctx, const char *font);
+extern "C" int func_00490420(TextState *ctx, const char *font);
 extern "C" void func_00491EB0(void);
 extern "C" void func_00491F98(void);
 extern "C" void func_004924B8(void);
@@ -36,7 +17,7 @@ extern char D_006AE748[];
 /* Draws a UTF-8 string through a per-character callback, interpreting the escapes
    %% (a literal percent), %C<rgb> (colour), %B<c..f> (a Gaiji symbol in one of four
    colours) and %F<font name> (font change). Returns the number of bytes consumed. */
-extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const char *text)
+extern "C" int func_004940E8(TextState *ctx, DrawChar draw, int nested, const char *text)
 {
     const char *p = text;
     int bytes;
@@ -46,21 +27,21 @@ extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const 
 
     while (c != 0) {
         int next = func_00493438(&p, &next_bytes);
-        ctx->next_char = next;
+        ctx->next_code = next;
         total += next_bytes;
         if (ctx->escapes_enabled == 0) {
-            ctx->char_bytes = bytes;
+            ctx->line.char_bytes = bytes;
             if (draw(c, 0, ctx) != 0)
                 return -1;
         } else if (c != '%') {
         literal:
-            ctx->char_bytes = bytes;
+            ctx->line.char_bytes = bytes;
             if (draw(c, 0, ctx) != 0)
                 return -1;
         } else if (next == c) {
             /* "%%" draws one percent sign */
             next = func_00493438(&p, &next_bytes);
-            ctx->next_char = next;
+            ctx->next_code = next;
             total += next_bytes;
             goto literal;
         } else {
@@ -90,7 +71,7 @@ extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const 
                 D_00624988 = rgb;
                 func_00491F98();
                 float sx = ctx->scale_x;
-                const char *font = ctx->cursor->font_name;
+                const char *font = ctx->font->name;
                 float sy = ctx->scale_y;
                 if (nested == 0)
                     func_004924B8();
@@ -113,7 +94,7 @@ extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const 
             }
             argument_done:
                 next = func_00493438(&p, &next_bytes);
-                ctx->next_char = next;
+                ctx->next_code = next;
                 total += next_bytes;
                 break;
             case 'F': {
@@ -136,14 +117,14 @@ extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const 
                     func_00490290(ctx, name);
                     next = 0;
                 }
-                ctx->next_char = next;
+                ctx->next_code = next;
                 if (nested == 0)
                     func_00491EB0();
                 break;
             }
             default:
                 next = func_00493438(&p, &next_bytes);
-                ctx->next_char = next;
+                ctx->next_code = next;
                 total += next_bytes;
                 if (draw(c, 0, ctx) != 0)
                     return -1;
@@ -153,6 +134,6 @@ extern "C" int func_004940E8(TextContext *ctx, DrawChar draw, int nested, const 
         c = next;
         bytes = next_bytes;
     }
-    ctx->next_char = 0;
+    ctx->next_code = 0;
     return total;
 }
