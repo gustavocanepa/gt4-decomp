@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.9-991111 */
-typedef void (*Handler)(void);
+typedef void (*Handler)(int);
 
 extern Handler D_00874D80;
 extern void *D_00874D84;

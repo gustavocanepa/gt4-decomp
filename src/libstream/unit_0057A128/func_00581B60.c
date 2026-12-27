@@ -12,7 +12,7 @@ extern int D_00657080;
 extern char D_00657090[];
 int func_00580928(void);
 int func_005807D0(int);
-void func_0057FF10(int a);
+void func_0057FF10(void *);
 void func_005ADCC0(int);
 void func_005B0750(const char *, ...);
 void func_005B0F78(void *, int);
@@ -38,7 +38,7 @@ int func_00581B60(unsigned int lbn, unsigned int sectors, void *buf, u8 *mode)
     func_005B0F78(cmd, 0x18);
     D_00655F20 = 1;
     D_00655EF4 = 1;
-    if (func_005B19B0(D_00657090, 0xD, 1, cmd, 0x18, 0, 0, (void *)func_0057FF10, (void *)&D_00655F20) < 0) {
+    if (func_005B19B0(D_00657090, 0xD, 1, cmd, 0x18, 0, 0, func_0057FF10, (void *)&D_00655F20) < 0) {
         D_00655F20 = 0;
         D_00655EF4 = 0;
         func_005ADCC0(D_00655EE8);
