@@ -1,8 +1,8 @@
 #include "types.h"
-extern "C" {
-s64 func_005B8450(void);
-void __udivdi3(s64 a, int b);
-}
-extern "C" void func_00578560(void) {
-    __udivdi3(func_005B8450() * 0x7D, 0x4800);
+
+extern "C" u64 func_005B8450(void);
+
+/* Microseconds since start-up: the bus clock count (147.456 MHz) times 125 / 18432. */
+extern "C" u64 func_00578560(void) {
+    return func_005B8450() * 0x7D / 0x4800;
 }
