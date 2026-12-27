@@ -1,12 +1,12 @@
 /* compiler: ee-gcc2.96-nsa-as2004 */
 /* Counterpart of pglPushAttrib (a medium-confidence GT HD name): takes the attribute groups that function
- * saved off the byte stack whose top is D_00628DC0 and puts them back into the
- * graphics state in the scratchpad at 0x70002000.
+ * saved off a byte stack and puts them back into the graphics state in the scratchpad at 0x70002000.
  *
- * The stack grows up and is packed, so any value on it can be unaligned. The mask is on top, one bit per
- * saved group. pglPushAttrib pushes the groups 0x40, 0x800, 0x80, 2, 1, 4 and then the mask; this function
- * takes them off in exactly the reverse order, value by value (153 bytes when all groups are saved). A
- * restored group is followed by the update call or dirty flags it needs, and the new top is stored last.
+ * D_00628DC0 is the top of the stack. func_0049FFA0 points it at D_00628DC8, 0x1000 bytes that end at the DMA
+ * channel table. The stack grows up and is packed, so any value on it can be unaligned. The mask is on top, one
+ * bit per saved group. pglPushAttrib pushes the groups 0x40, 0x800, 0x80, 2, 1, 4 and then the mask; this
+ * function takes them off in exactly the reverse order, value by value (153 bytes when all groups are saved).
+ * A restored group is followed by the update call or dirty flags it needs, and the new top is stored last.
  * Neither function checks the stack's bounds. Field and type names are inferred. */
 #include "spr.h"
 
@@ -49,9 +49,9 @@ typedef char StateSizeCheck[sizeof(State) == 0x2E0 ? 1 : -1];
 /* Each macro takes one value off the stack: step the stack pointer down, then copy the value out. The
  * grouping and the macros are inferred, not known from the original.
  *
- * POP8: the original restores all five bytes with lb, andi 0xFF, sb, so a signed byte passes through a
- * register value wider than 32 bits before it is narrowed to the field. `long` is 64 bits on the EE;
- * the original's exact type is not known. */
+ * POP8: the original restores all five bytes with lb, andi 0xFF, sb. That fits a signed byte passing through a
+ * wider value before it is narrowed to the field, but does not prove the type of that value. `long` (64 bits on
+ * the EE) is inferred. */
 #define POP8(dst) \
     do { \
         sp -= 1; \
