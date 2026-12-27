@@ -1,10 +1,7 @@
-#include "types.h"
+#include "network_memory.h"
 
-extern s32 D_0064B714;
-extern s32 D_0064B71C;
-
-extern "C" s32 func_00538E10(s32 arg0, s32 arg1) {
-    D_0064B714 = arg0;
-    D_0064B71C = arg1;
+extern "C" int func_00538E10(void *(*allocate)(int size), void (*release)(void *block)) {
+    D_0064B714 = allocate;
+    D_0064B71C = release;
     return 0;
 }

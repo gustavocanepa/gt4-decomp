@@ -1,3 +1,4 @@
+#include "network_memory.h"
 typedef struct func_00540BF8_Ctx func_00540BF8_Ctx;
 struct func_00540BF8_Ctx {
     void *parser;
@@ -6,7 +7,6 @@ struct func_00540BF8_Ctx {
     void *data;
 };
 
-int func_00538BF8(void *pp, unsigned int size);
 int func_00540FB8(func_00540BF8_Ctx *ctx, int a, int b);
 void func_00540EB0(func_00540BF8_Ctx *ctx);
 int func_00541150(void *parser, void *user);
@@ -78,7 +78,7 @@ setup:
     *out = ctx;
     return 0;
 start:
-    err = func_00538BF8(&ctx, 0x214);
+    err = func_00538BF8((void **)&ctx, 0x214);
     if (err != 0) goto fail;
     err = func_00540FB8(ctx, 0, arg);
     if (ctx->parser != 0 && err == 0) goto setup;

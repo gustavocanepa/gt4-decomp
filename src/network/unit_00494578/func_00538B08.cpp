@@ -1,5 +1,6 @@
+#include "network_memory.h"
+
 extern "C" void *malloc(int size) throw();
-extern "C" void *(*D_0064B714)(int);
 extern "C" int func_00538B08(void **out, unsigned long size) {
     void *(*alloc)(int) = D_0064B714;
     if (alloc == 0) {

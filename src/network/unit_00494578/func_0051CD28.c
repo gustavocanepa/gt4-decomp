@@ -4,6 +4,7 @@
    through func_0051D448. Returns 0 from there, 2 for bad arguments, 3 or 0xCB20 for a bad state, or
    the first error. The types matter to the scheduler: enum fields and the called functions' int
    returns decide which loads and stores may be reordered, and which registers stay free. */
+#include "network_memory.h"
 struct Addr { int a, b; } __attribute__((packed));
 struct Stamp { int a, b; };
 enum Kind { KIND_0, KIND_1 };
@@ -86,7 +87,6 @@ extern unsigned int D_0064AE10;
 extern int func_0051D920(int *out, enum Kind type, unsigned int a, unsigned int b);
 extern struct Entry *func_0051DD50(int index);
 extern int func_005A4724(void *dst, const void *src, unsigned int n);
-extern int func_00538BF8(void *out, unsigned long long size);
 extern int func_0053A860(void *);
 extern int func_005380B8(void *p);
 extern int func_005A48D8(void *p, int c, unsigned int n);

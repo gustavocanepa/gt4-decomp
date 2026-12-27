@@ -1,10 +1,9 @@
-extern "C" int func_00538BF8(int *,int);
-extern "C" int func_00538B08(int *,unsigned long);
+#include "network_memory.h"
 extern "C" int func_00512268(int);
 #define F(p,o) (*(int *)((char *)(p)+(o)))
 extern "C" int func_00512120(int count,int size,int *out) {
  int sp[4]; int e;
- int r=func_00538BF8(sp,0x1c);
+ int r=func_00538BF8((void **)sp,0x1c);
  if(r==0) {
   F(sp[0],0)=count;
   F(sp[0],8)=size;
@@ -12,7 +11,7 @@ extern "C" int func_00512120(int count,int size,int *out) {
   F(sp[0],12)=F(sp[0],0)*F(sp[0],4);
   int n=F(sp[0],12);
   if(n) {
-   e=func_00538B08((int *)((char *)sp[0]+16),(unsigned long)(unsigned int)n);
+   e=func_00538B08((void **)((char *)sp[0]+16),(unsigned long)(unsigned int)n);
    if(e!=0) goto error;
    {
     unsigned int last=count-1, i=0;

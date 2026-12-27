@@ -1,9 +1,9 @@
 /* A fixed-size pool handing out untyped blocks: each block starts with its payload pointer and
    carries the free-list link at +8; the payload follows the 16-byte header when the pool has one. */
+#include "network_memory.h"
 struct Block { void *data; unsigned pad4; void *next; unsigned padC; };
 struct Pool { unsigned pad0, size; int count; unsigned padC, pad10; void *freelist; };
 
-extern "C" int func_00538B08(void **out, unsigned long size);
 extern "C" void *func_005A4724(void *dst, const void *src, unsigned n);
 
 extern "C" void *func_005122A8(Pool *p, void *src) {

@@ -1,8 +1,7 @@
+#include "network_memory.h"
 struct Obj { char pad[0x40]; void *x; char pad44[0x24]; Obj *owner; Obj *next; };
 struct Cfg { int count; int x; unsigned int size; void *a; void *b; void *c; };
 #define F(p,o) (*(int *)((char *)(p)+(o)))
-extern "C" int func_00538BF8(int *, unsigned long);
-extern "C" int func_00538B08(int *, unsigned long);
 extern "C" int func_00512120(int,int,int *);
 extern "C" void func_00511050();
 extern "C" void func_005110C0();
@@ -35,7 +34,7 @@ invalid:
  return 1;
 create:
  *out=0;
- if(func_00538BF8(&p,0x70)==0) {
+ if(func_00538BF8((void **)&p,0x70)==0) {
   F(p,0x68)=self;
   F(p,0x40)=(int)((Obj *)self)->x;
   F(p,0x3c)=cfg->count;
@@ -57,9 +56,9 @@ create:
   F(p,44)= (int)func_00510C80;
   F(p,48)= (int)func_00510C80;
   F(p,52)= (int)func_00510C80;
-  if(func_00538BF8((int *)(p+0x48),(unsigned long)(unsigned int)(F(p,0x3c)*8))==0) {
+  if(func_00538BF8((void **)(p+0x48),(unsigned long)(unsigned int)(F(p,0x3c)*8))==0) {
    if(func_00512120(*count,0,(int *)(p+0x64))==0) {
-    int r=func_00538B08((int *)(p+0x60),(unsigned long)(unsigned int)F(p,0x44));
+    int r=func_00538B08((void **)(p+0x60),(unsigned long)(unsigned int)F(p,0x44));
     if(r==0) {
      F(p,0x6c)=(int)((Obj *)self)->next;
      ((Obj *)self)->next=(Obj *)p;

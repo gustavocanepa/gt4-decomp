@@ -1,13 +1,13 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "network_memory.h"
 struct Entry { int used,value; };
 struct Self { char pad0[0x3c]; unsigned int n; char pad40[8]; Entry *entries; };
 struct Obj { int destroy,advance,retreat,put,get,other; int self; unsigned int type,index; int value; int pad[2]; };
-extern "C" int func_00538BF8(int *,int);
 extern "C" void func_00511B90(),func_00511DC0(),func_00511DE8(),func_00511BB8(),func_00511C90(),func_00511EB8(),func_00511C48(),func_00511D68(),func_00511FB8();
 extern "C" int func_005119F0(Self *self,unsigned int type,int *out) {
     int p;
     if (self && out && type<3 && type) {
-    if(func_00538BF8(&p,0x30)) return 2;
+    if(func_00538BF8((void **)&p,0x30)) return 2;
     {
     ((Obj *)p)->self=(int)self;
     ((Obj *)p)->type=type;
