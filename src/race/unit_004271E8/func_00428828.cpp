@@ -1,3 +1,4 @@
+#include "bone_matrices.h"
 struct Model { char pad[0x2e]; unsigned short n; };
 struct Elem { int x; char *loops; char *motions; int z; };
 struct Data { char pad[16]; Elem *elems; };
@@ -23,8 +24,8 @@ void ModelSet2___render(Model*,int,void*);
 void func_004A53F8();
 void func_004A7454();
 void func_004A7844(float,float,float);
-void func_004A7B60(void*,int);
 void func_004A5400();
+void func_004A7B60(const BoneMatrix*,int);
 extern char D_006A4BA8[];
 void func_00428828(Self *self,int index,int a,int b,void *buffer,void *render,float *out,float time,float blend) {
  Context ctx;
@@ -53,7 +54,7 @@ void func_00428828(Self *self,int index,int a,int b,void *buffer,void *render,fl
     int i=0;
     func_004A53F8(); func_004A7454();
     func_004A7844(ctx.x,ctx.y,ctx.z);
-    func_004A7B60(work,bones);
+    func_004A7B60((const BoneMatrix *)work,bones);
     for(;i<count;i++) {
      int id=entries->id; entries++;
      if(func_0042A828(&ctx,(unsigned short)id)) ModelSet2___render(self->model,id,render);
