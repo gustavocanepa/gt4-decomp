@@ -1,4 +1,5 @@
 #include "peer_message.h"
+#include "sync_session.h"
 
 typedef struct Record {
     int port;
@@ -13,8 +14,9 @@ int func_00535F28(void *, int *);
  * set and the address func_00530F98 finds otherwise; the message port replaces the port when
  * func_00535F28 sets the flag. Always returns 4, taken to be the
  * number of query bytes used, as the sibling handler func_00530630 returns its packet's length. */
-int func_00537188(int arg0, int arg1, int arg2, int *queriedId)
+int func_00537188(SyncSession *arg0, int arg1, int arg2, void *payload)
 {
+    int *queriedId = (int *)payload;
     PeerAddress to;
     Record record;
     int flag = 0;

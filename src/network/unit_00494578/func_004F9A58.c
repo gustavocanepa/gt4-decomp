@@ -89,7 +89,7 @@ typedef s64 M2C_UNK64;
 
 M2C_UNK func_004F8820(s32, s32);                    /* extern */
 M2C_UNK func_004F9C08(u32, s32);                         /* extern */
-s32 func_00515A68(s32);                             /* extern */
+s32 func_00515A68(unsigned int);                             /* extern */
 
 s32 func_004F9A58(u32 arg0, s32 arg1) {
     s32 *temp_v0;

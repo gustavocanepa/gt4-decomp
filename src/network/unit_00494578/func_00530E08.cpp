@@ -1,9 +1,9 @@
 #include "types.h"
+#include "sync_entry.h"
 
 extern s32 D_0064B4A8;
 extern s32 D_0064B4AC;
 extern s32 D_0064B4B0;
-extern s32 D_0064B4B4;
 extern s32 D_0064B4B8;
 extern s32 D_0064B4BC;
 extern s32 D_0064B710;

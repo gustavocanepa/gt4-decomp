@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-nogcse */
 #include "types.h"
+#include "sync_session.h"
 #include "peer_message.h"
 
 struct Obj;
@@ -48,7 +49,7 @@ extern VtD *D_0064B4A8;
 extern s32 D_0064B4F0;
 
 extern "C" {
-s32 func_00535A48(Obj *);
+s32 func_00535A48(SyncSession *);
 int func_0053A860(void *);
 int func_0053A890(void *, u32 *);
 void *func_005A48D8(void *, int, unsigned int);
@@ -96,7 +97,7 @@ extern "C" s32 func_005354B8(Obj *o)
             }
         }
         if (o->unk17C == 0) {
-            func_00535A48(o);
+            func_00535A48((SyncSession *)o);
         }
     }
     D_0064B4B0->clear(&D_0064B47C->address50);

@@ -1,20 +1,21 @@
-struct Sub { char pad[12]; int c, d, e; };
-struct Obj { char pad[0x100]; Sub *sub; int id; char pad2[0x60]; int a,b,c,d; };
+#include "sync_session.h"
+/* Legacy reset-only view of SyncState. Tuned typed equivalent is still three stores off;
+ * keep existing exact PS2 word layout until the cleanup can be reconciled independently. */
 struct Global { char pad[0x104]; int a,b,c,d,e,f,g,h,i,j,k,l,m; };
 extern Global D_00854038;
 extern Global *D_0064B4B4;
 extern "C" {
-int func_00534990(Obj *, int);
+int func_00534990(SyncSession *, int);
 int func_00536568(int);
 int func_00532588(void *, int, int, int, const void *);
-void func_00518C80() throw();
+int func_00518C80() throw();
 int func_005164D0() throw();
 extern "C" void func_0051B9F0(void *);
-void func_005310D0(Obj *, unsigned int);
-Obj *func_00535A18(unsigned int);
-int func_00518B58(Obj *, int) throw();
+void func_005310D0(SyncSession *, unsigned int);
+SyncSession *func_00535A18(unsigned int);
+int func_00518B58(SyncSession *, int) throw();
 }
-extern "C" int func_00518D28(Obj *o) {
+extern "C" int func_00518D28(SyncSession *o) {
     unsigned char buf;
     if (!o) return 0x17;
     Global *g=&D_00854038;
@@ -26,20 +27,20 @@ extern "C" int func_00518D28(Obj *o) {
     func_005164D0();
     func_0051B9F0(o);
     g->f=0;
-    Sub *s=o->sub;
+    SyncPeer *s=o->localPeer;
     Global *q=D_0064B4B4;
     q->b=0;
     q->c=0;
     if (!s) return 0x17;
-    s->c=2;
-    s->d=0;
-    s->e=0;
+    s->state=SYNC_PEER_2;
+    s->word10=0;
+    s->word14=0;
     func_005310D0(o,-1);
     for (int i=0;i<4;i++) {
-        Obj *r=func_00535A18(i);
+        SyncSession *r=func_00535A18(i);
         if (r) {
             func_00518B58(r,0x100);
-            o->a=0; o->b=0; o->c=0; o->d=0;
+            o->onHolder=0; o->holderContext=0; o->acceptHolder=0; o->acceptContext=0;
         }
     }
     Global *q2=D_0064B4B4;

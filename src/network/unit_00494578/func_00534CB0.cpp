@@ -1,4 +1,5 @@
 #include "peer_message.h"
+#include "sync_session.h"
 
 struct Entry { PeerAddress p; int n,z,arg,time; int *obj; unsigned int idx; };
 struct Msg { int a; signed char idx,kind; char pad[10]; };
@@ -6,7 +7,7 @@ extern Entry D_008A05B0[];
 extern "C" int func_00534A08() throw();
 extern "C" int func_00531CA8() throw();
 extern "C" int func_0052EAF8(signed char,int *,unsigned int,int,int,int,Msg *) throw();
-extern "C" PeerAddress *func_00535C88(int *,unsigned int);
+extern "C" SyncPeer *func_00535C88(SyncSession *,unsigned int);
 extern "C" PeerAddress func_00535D78(int *);
 extern "C" int func_00534CB0(int *obj,unsigned int idx,int arg) {
     Msg m;
@@ -28,11 +29,11 @@ extern "C" int func_00534CB0(int *obj,unsigned int idx,int arg) {
         n=g->messagePort;
         e->idx=64;
     } else {
-        PeerAddress *p = func_00535C88(obj,idx);
+        SyncPeer *p = func_00535C88((SyncSession *)obj,idx);
         if (!p) return 23;
-        e->p=*p;
+        __builtin_memcpy(&e->p,&p->address,8);
         e->obj=obj;
-        n=*((int *)(p+1));
+        n=p->word8;
         e->idx=idx;
     }
     e->n=n; e->arg=arg; e->z=0;

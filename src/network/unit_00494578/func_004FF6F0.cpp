@@ -1,14 +1,15 @@
+#include "sync_session.h"
 extern char D_00645570[];
-int func_0052F6F0(void *, int);
+int func_0052F6F0(int *, SyncSession *);
 
 struct func_004FF6F0_arg0 {
-    int unk0;
+    SyncSession *unk0;
     int unk4;
 };
 
 struct func_004FF6F0_glob {
     char pad0[0x3F3C];
-    int unk3F3C;
+    SyncSession *unk3F3C;
     int unk3F40;
 };
 

@@ -3,26 +3,26 @@ struct A {int w[21];};
 struct B {int state; signed char x,y; char pad[222];};
 struct Ent {int id,kind,type,pad;};
 struct List {Ent a[32]; int n;};
-struct Handle {char pad[28];void *p;};
+#include "sync_entry.h"
 struct Obj {char p0[0x154];int mode;char p1[0xcc0-0x158];int cc0,cc4,cc8,ccc,cd0,cd4;List list;char p2[0x88]; A a;int active,unused,fc0,fc4,fc8,fcc,fd0,fd4,fd8;char p3[0x2240-0xfdc];int flags[16];B b[16];};
 extern "C" {
 int func_004F68C8(Obj *);
 void func_004F9CE8(Obj *) throw();
 int func_004F9E60(Obj *,int) throw();
 int func_004FB1E8(Obj *);
-int func_00515998(Handle **,int);
+int func_00515998(SyncEntry **,unsigned int);
 void func_00576100(Obj *);
 void func_00576140(Obj *);
 }
 void func_004FA590(Obj *o) {
- Handle *h;
+ SyncEntry *h;
  int host; B *own; int active,allx,ally,allfour; unsigned any;
  if(o->active) {
  host=func_004F68C8(o);
  if(!host) {
  h=0;
  if(!func_00515998(&h,o->cc0)&&h) {
- A *p=(A *)h->p;
+ A *p=(A *)h->data;
  if(p) {int old=o->a.w[1];o->a=*p;if((old^o->a.w[1])<0)func_004F9CE8(o);}
  }
  }
@@ -40,9 +40,9 @@ void func_004FA590(Obj *o) {
  B *b=(B *)((char *)o+k*0xe4+0x2280);
  if(kind!=k) {
  h=0;
- if(func_00515998(&h,id)||!h||!h->p)goto next;
+ if(func_00515998(&h,id)||!h||!h->data)goto next;
  func_00576100(o);
- if(!o->flags[k])*b=*(B *)h->p;
+ if(!o->flags[k])*b=*(B *)h->data;
  func_00576140(o);
  }
  if(active) {if(!b->x)allx=0;if(!b->y)ally=0;}

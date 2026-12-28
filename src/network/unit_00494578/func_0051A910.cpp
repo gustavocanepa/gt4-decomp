@@ -2,7 +2,8 @@
 extern "C" SyncEntry *func_00515DD8(unsigned int) throw();
 extern "C" void func_00516030(int,int,unsigned int) throw();
 extern "C" void *func_005A48D8(void *,int,unsigned int);
-extern "C" int func_0051A910(SyncSession *self,int unused1,int unused2,unsigned short *id) {
+extern "C" int func_0051A910(SyncSession *self,int unused1,int unused2,void *payload) {
+    unsigned short *id = (unsigned short *)payload;
  int result=-1;
  if(id) {
   SyncEntry *entry=func_00515DD8(*id);

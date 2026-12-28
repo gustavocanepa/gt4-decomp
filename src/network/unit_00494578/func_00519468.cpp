@@ -1,10 +1,8 @@
 #include "player_range.h"
 #include "stream_record.h"
 #include "sync_entry.h"
-/* Slot of one player in the session. */
-struct Entry {int a,b,start,len;unsigned pos,count;};
 extern signed char D_00862670[];
-extern "C" Entry* func_00535C88(SyncSession *,int);
+extern "C" SyncPeer* func_00535C88(SyncSession *,unsigned int);
 extern "C" PlayerRange* func_0051B8A8(void *,unsigned);
 extern "C" int func_00515F98(int*,SyncSession *) throw();
 extern "C" int func_00519748(SyncSession *,int,int*);
@@ -19,8 +17,8 @@ extern "C" void func_00519468(SyncSession *obj,int idx){
  if(!obj)return;
  void *node=&D_00854038;
  if(obj!=((SyncState*)node)->session)return;
- Entry *e=func_00535C88(obj,idx);if(!e)return;
- e->len=2;e->pos=0;e->count=0;
+ SyncPeer *e=func_00535C88(obj,idx);if(!e)return;
+ e->state=SYNC_PEER_2;e->word10=0;e->word14=0;
  PlayerRange *entry=func_0051B8A8(obj,idx);if(!entry)return;
  func_00515F98(&value,obj);result=value;
  if(idx==value){if(func_00519748(obj,idx,&result))return;if(result==i)return;}

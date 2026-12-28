@@ -30,7 +30,9 @@ void *func_005A48D8(void *dst, int value, unsigned size);
 void *func_005A4724(void *dst, const void *src, unsigned size);
 char *func_005A609C(char *dst, const char *src);
 
-int func_00519E08(SyncSession *self, int unused, u32 from, SyncHeader *h) {
+int func_00519E08(SyncSession *self, int unused, int peer, void *payload) {
+    SyncHeader *h = (SyncHeader *)payload;
+    u32 from = peer;
     SyncState *g = D_0064B4B4;
     int result = -1;
     SyncEntry *entry = 0;

@@ -2,7 +2,7 @@
 #include "sync_entry.h"
 #include "player_range.h"
 #include "peer_message.h"
-struct Msg { unsigned char id,b1,b2,b3,b4,b5; unsigned short capacity,f8,length; char data[1]; };
+struct SyncStreamPacket { unsigned char id,b1,b2,b3,b4,b5; unsigned short capacity,f8,length; char data[1]; };
 
 extern "C" StreamRecord *func_00515EE8(unsigned) throw();
 extern "C" int func_00515F98(int *,SyncSession *) throw();
@@ -16,7 +16,8 @@ extern "C" int func_00538418(void *,int);
 extern "C" int func_005385B0(void *,unsigned *);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
 static inline char *end(char *base,unsigned n) { return base + n; }
-extern "C" int func_0051A9D8(void *self,int unused,int slot,Msg *m) {
+extern "C" int func_0051A9D8(SyncSession *self,int unused,int slot,void *payload) {
+    SyncStreamPacket *m = (SyncStreamPacket *)payload;
     int selected = 256;
     if (!self) return -1;
     StreamRecord *r = func_00515EE8(m->id);
@@ -41,7 +42,7 @@ extern "C" int func_0051A9D8(void *self,int unused,int slot,Msg *m) {
             r->stamp = 0;
         }
         r->state = 2;
-        func_00515F98(&selected,(SyncSession *)self);
+        func_00515F98(&selected,self);
         if (slot != selected) r->sender = slot;
         else {
             for (int i = 0; i < 64; ++i) {

@@ -1,9 +1,6 @@
-struct Obj20 {
-    char pad0[0x20];
-    int flag;
-};
+#include "sync_session.h"
 
-extern "C" int func_00535C88(int *arg0, unsigned int arg1);
+extern "C" SyncPeer *func_00535C88(SyncSession *arg0, unsigned int arg1);
 
 extern "C" int func_00536428(int arg0, unsigned int arg1, int *arg2) {
     if (arg0 == 0) {
@@ -16,11 +13,11 @@ extern "C" int func_00536428(int arg0, unsigned int arg1, int *arg2) {
         return 0x17;
     }
     *arg2 = 0xFFFFFF;
-    int temp = func_00535C88((int *)arg0, arg1);
+    SyncPeer *temp = func_00535C88((SyncSession *)arg0, arg1);
     if (temp == 0) {
         return 0x17;
     }
-    if (((Obj20 *)temp)->flag != 0) {
+    if (temp->word20 != 0) {
         *arg2 = 1;
     } else {
         *arg2 = 0;

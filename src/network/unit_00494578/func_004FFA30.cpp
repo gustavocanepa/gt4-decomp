@@ -1,11 +1,12 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef int s32;
+#include "sync_session.h"
 struct B8 { char b[8]; };
-struct Obj { s32 f0; char pad[8]; s32 fC; s32 *f10; };
+struct Obj { SyncSession *f0; char pad[8]; s32 fC; s32 *f10; };
 extern "C" void func_00503300(void *, s32, s32);
 extern "C" void func_005223B8(void *, B8);
 extern "C" void func_00523130(B8 *);
-extern "C" s32 func_0052F6F0(s32 *, s32);
+extern "C" s32 func_0052F6F0(s32 *, SyncSession *);
 extern "C" void func_004FFA30(Obj *o) {
     B8 a;
     char obj[16];

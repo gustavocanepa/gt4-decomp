@@ -1,8 +1,9 @@
 /* compiler: ee-gcc2.96-nogcse */
+#include "sync_session.h"
 struct S { char pad[0xA3C]; int field; };
 struct Arg { int value, unused, value8; };
 struct Request { char pad[0x18]; int value, flag; char tail[0x30]; };
-extern "C" int func_0052F6F0(int *, int);
+extern "C" int func_0052F6F0(int *, SyncSession *);
 extern "C" int func_004F9800(S *);
 extern "C" void func_004F8820(S *, int) throw();
 extern "C" void func_004F8858(S *, int) throw();
@@ -14,7 +15,7 @@ extern volatile int D_0085147C[1];
 extern "C" void func_00500CB8(S *s, Arg *arg) {
     int status = -999;
     Request request;
-    int r = func_0052F6F0(&status, arg->value);
+    int r = func_0052F6F0(&status, (SyncSession *)arg->value);
     if (r == 0) {
         if (func_004F9800(s) != 0) {
             request.flag = 1;
