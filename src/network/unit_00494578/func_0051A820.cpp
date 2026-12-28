@@ -1,10 +1,11 @@
 #include "types.h"
 #include "sync_entry.h"
-struct Packet { u8 value, pad; u16 id; u8 type; };
+struct SyncHolderPacket { u8 value, pad; u16 id; u8 type; };
 extern "C" SyncEntry *func_00515DD8(unsigned int);
 extern "C" void func_00516030(int, int, unsigned int) throw();
 extern "C" void *func_005A48D8(void *, int, unsigned int);
-extern "C" int func_0051A820(SyncSession *self, int arg1, int arg2, Packet *p) {
+extern "C" int func_0051A820(SyncSession *self, int arg1, int arg2, void *payload) {
+    SyncHolderPacket *p = (SyncHolderPacket *)payload;
     u8 value;
     if (self->onHolder == 0) {
         if (p->type == 1) {

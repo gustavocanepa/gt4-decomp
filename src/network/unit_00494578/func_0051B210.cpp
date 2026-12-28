@@ -1,17 +1,18 @@
 #include "types.h"
-struct State { int a,b,c,type; };
-struct Self { char pad[0x100]; State *state; };
-struct Packet { u8 id; char pad[7]; u16 a,b,c,d,e; char pad12[4]; char text[1]; };
+#include "sync_entry.h"
+
+struct SyncPlayerRangePacket { u8 id; char pad[7]; u16 a,b,c,d,e; char pad12[4]; char text[1]; };
 #include "player_range.h"
 extern "C" PlayerRange *func_0051B8A8(void *, unsigned int);
 extern "C" PlayerRange *func_0051B968(void *, unsigned int);
-extern "C" void func_00518EE0(Self *, unsigned int) throw();
+extern "C" void func_00518EE0(SyncSession *, unsigned int) throw();
 extern "C" char *func_005A609C(char *, const char *);
-extern "C" int func_0051B210(Self *self, int arg1, int arg2, Packet *p) {
+extern "C" int func_0051B210(SyncSession *self, int arg1, int arg2, void *payload) {
+    SyncPlayerRangePacket *p = (SyncPlayerRangePacket *)payload;
     if (self == 0) return 0x24;
-    State *state = self->state;
+    SyncPeer *state = self->localPeer;
     if (state == 0) return 0x24;
-    if ((unsigned)(state->type - 4) < 2) {
+    if ((unsigned)(state->state - 4) < 2) {
     u8 id = p->id;
     if (id >= 0x40) return 0x24;
     PlayerRange *e = func_0051B8A8(self, id);

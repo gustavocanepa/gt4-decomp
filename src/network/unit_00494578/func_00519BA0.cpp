@@ -1,26 +1,22 @@
-struct Node { char pad[12]; int state, a, b, pad18, f1c, active; };
-struct Obj { Node *slots[64]; int f100; unsigned selected; char pad108[0x14c-0x108]; int busy; };
-#include "player_range.h"
-struct Event { int code, data; };
-struct Global { char pad[0x108]; int f108; char pad10c[0x10]; int mode; void (*cb)(Event *); int data; };
-extern Global *D_0064B4B4;
-extern "C" Node *func_00535C88(Obj *, unsigned);
+#include "sync_entry.h"
+
+extern "C" SyncPeer *func_00535C88(SyncSession *, unsigned);
 extern "C" PlayerRange *func_0051B8A8(void *, unsigned);
-extern "C" void func_005310D0(Obj *, unsigned);
-extern "C" int func_00518B58(Obj *, int) throw();
-extern "C" void func_00518E68(Obj *, int) throw();
-extern "C" int func_00534990(Obj *, int);
-extern "C" void func_0051B018(Obj *, unsigned, int, int);
-extern "C" void func_00519BA0(Obj *o) {
+extern "C" void func_005310D0(SyncSession *, unsigned);
+extern "C" int func_00518B58(SyncSession *, int) throw();
+extern "C" void func_00518E68(SyncSession *, int) throw();
+extern "C" int func_00534990(SyncSession *, int);
+extern "C" void func_0051B018(SyncSession *, unsigned, int, int);
+extern "C" void func_00519BA0(SyncSession *o,int unused1,int unused2,int unused3) {
  int count=0;
  unsigned selected=256;
- Event ev;
+ SyncCompletionEvent ev;
  if (!o) return;
- if (o->busy) return;
- if ((unsigned)(D_0064B4B4->mode-1)>=2) return;
+ if (o->word14C) return;
+ if ((unsigned)(D_0064B4B4->mode11C-1)>=2) return;
  for (unsigned i=0;i<64;i++) {
-  Node *n=func_00535C88(o,i);
-  if (n && n->active) {
+  SyncPeer *n=func_00535C88(o,i);
+  if (n && n->word20) {
    int state=n->state;
    if (state==0) return;
    if (state==5) return;
@@ -29,36 +25,36 @@ extern "C" void func_00519BA0(Obj *o) {
   }
  }
  if (count) return;
- if (selected!=o->selected) return;
+ if (selected!=(unsigned)o->id) return;
  PlayerRange *r=func_0051B8A8(o,selected);
  if (!r) {
-  o->slots[selected]->state=2;
+  o->peers[selected]->state=SYNC_PEER_2;
   func_005310D0(o,-1);
-  if (D_0064B4B4->cb) {
-   ev.data=D_0064B4B4->data; ev.code=22;
-   D_0064B4B4->cb(&ev);
-   D_0064B4B4->cb=0;
-   D_0064B4B4->data=0;
+  if (D_0064B4B4->onComplete) {
+   ev.context=D_0064B4B4->completionContext; ev.code=22;
+   D_0064B4B4->onComplete(&ev);
+   D_0064B4B4->onComplete=0;
+   D_0064B4B4->completionContext=0;
    return;
   }
  }
- o->slots[selected]->state=5;
- o->slots[selected]->f1c=1;
+ o->peers[selected]->state=SYNC_PEER_5;
+ o->peers[selected]->word1C=1;
  func_00518B58(o,selected);
  func_005310D0(o,-1);
  r->entryStart=0; r->start=0;
- D_0064B4B4->f108=1;
+ D_0064B4B4->status108=1;
  func_00534990(o,1);
  func_00518E68(o,selected);
- if (D_0064B4B4->cb) {
-  ev.data=D_0064B4B4->data; ev.code=0;
-  D_0064B4B4->cb(&ev);
-  D_0064B4B4->cb=0;
-  D_0064B4B4->data=0;
+ if (D_0064B4B4->onComplete) {
+  ev.context=D_0064B4B4->completionContext; ev.code=0;
+  D_0064B4B4->onComplete(&ev);
+  D_0064B4B4->onComplete=0;
+  D_0064B4B4->completionContext=0;
  }
  for (unsigned i=0;i<64;i++) {
-  Node *n=func_00535C88(o,i);
-  if(n && n->active && n->state==3 && selected!=i)
-   func_0051B018(o,i,n->a,n->b);
+  SyncPeer *n=func_00535C88(o,i);
+  if(n && n->word20 && n->state==3 && selected!=i)
+   func_0051B018(o,i,n->word10,n->word14);
  }
 }

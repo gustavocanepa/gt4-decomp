@@ -1,16 +1,14 @@
 #include "types.h"
-typedef int (*Handler)(int,int,int,void *);
-typedef void (*Update)(int*,int*,int*);
-typedef void (*Observer)(u32,u32,int,int,int,void*);
+#include "sync_entry.h"
 extern unsigned char D_0064C0F4;
 extern int D_0064C0FC,D_0064C100;
 extern void *D_0064C0F8;
 extern u32 *D_0064C104;
-extern Observer D_0064C108;
+extern SyncMessageObserver D_0064C108;
 extern u32 D_0086B3D8,D_0086B3DC,D_0086B3E0;
-extern "C" int func_0053A510(u32,u32,Handler *);
+extern "C" int func_0053A510(u32,u32,SyncMessageHandler *);
 extern "C" void *func_005A4724(void*,const void*,u32);
-extern "C" int func_0053A300(int a,int b,int c,unsigned char *p,u32 size,Update update) {
+extern "C" int func_0053A300(SyncSession *a,int b,int c,unsigned char *p,u32 size,SyncMessageUpdate update) {
  if(D_0064C0F4!=1) return 5;
  if(!D_0064C0FC) return 5;
  if(!D_0064C100) return 5;
@@ -20,8 +18,9 @@ extern "C" int func_0053A300(int a,int b,int c,unsigned char *p,u32 size,Update 
  if(size<2) return 2;
  if(size>D_0086B3E0) return 2;
  {
-   Handler handler;
-   int x=a,y=b,z=c;
+   SyncMessageHandler handler;
+   SyncSession *x=a;
+   int y=b,z=c;
    u32 off=0;
    while(off<size) {
     unsigned char *cursor=p+off;

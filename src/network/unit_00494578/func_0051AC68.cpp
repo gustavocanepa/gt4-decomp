@@ -4,7 +4,8 @@ extern "C" StreamRecord *func_00515EE8(unsigned int);
 extern "C" int func_00515F98(int *,SyncSession *) throw();
 extern "C" void func_00531738(void *);
 extern "C" int func_00538068(void *);
-extern "C" int func_0051AC68(SyncSession *o,int unused,int arg2,u8 *msg) {
+extern "C" int func_0051AC68(SyncSession *o,int unused,int arg2,void *payload) {
+    u8 *msg = (u8 *)payload;
     int out=0x100;
     if (!o) return -1;
     StreamRecord *e=func_00515EE8(*msg);

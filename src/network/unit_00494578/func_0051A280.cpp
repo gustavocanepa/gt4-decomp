@@ -7,11 +7,13 @@
 #include "types.h"
 #include "peer_message.h"
 #include "sync_entry.h"
-struct Header { u8 type, count; u16 id; };
+struct SyncUpdateHeader { u8 type, count; u16 id; };
 extern "C" SyncEntry *func_00515DD8(u32) throw();
 extern "C" void func_00516030(int, int, u32) throw();
 extern "C" void *func_005A4724(void *, const void *, u32);
-extern "C" int func_0051A280(int unused0, int unused1, u32 rangeCheckedArg, Header *header) {
+extern "C" int func_0051A280(SyncSession *unused0, int unused1, int peer, void *payload) {
+    SyncUpdateHeader *header = (SyncUpdateHeader *)payload;
+    u32 rangeCheckedArg = peer;
     if (rangeCheckedArg >= 64) return -1;
     if (header->id >= 4096) return -1;
     SyncState **contextSlot = &D_0064B4B4;

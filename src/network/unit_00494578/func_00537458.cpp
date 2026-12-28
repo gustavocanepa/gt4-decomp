@@ -1,4 +1,5 @@
 #include "types.h"
+#include "sync_session.h"
 
 struct B8 {
     char d[8];
@@ -16,10 +17,6 @@ struct Pkt {
     s32 unk0;
     u8 unk4;
     signed char unk5;
-};
-struct Slot {
-    char pad0[0x20];
-    s32 unk20;
 };
 struct Msg {
     s32 v;
@@ -40,18 +37,19 @@ s32 func_00531878(void *, Entry *) throw();
 s32 func_00531CA8() throw();
 s32 func_00531CC8() throw();
 s32 func_00532310(s32, s32, s32, s32, s32, s32, Msg *) throw();
-Slot *func_00535C88(s32 *, u32) throw();
+SyncPeer *func_00535C88(SyncSession *, u32) throw();
 }
 
-extern "C" s32 func_00537458(s32 *arg0, s32 arg1, s32 arg2, Pkt *p)
+extern "C" s32 func_00537458(SyncSession *arg0, s32 arg1, s32 arg2, void *payload)
 {
+    Pkt *p = (Pkt *)payload;
     if (p->unk5 != 0) {
         if (arg0 != 0) {
             if (arg2 != 0x100) {
-                Slot *sl = func_00535C88(arg0, arg2);
+                SyncPeer *sl = func_00535C88(arg0, arg2);
                 if (sl == 0) return 8;
                 {
-                    if (sl->unk20 != 0) {
+                    if (sl->word20 != 0) {
                         Msg m;
                         m.v = func_00531CC8();
                         m.b4 = p->unk4;

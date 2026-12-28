@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-exceptions-as2004 */
+#include "sync_session.h"
 typedef unsigned long U64 __attribute__((aligned(4)));
 struct Block {int a[19];};
 struct Handle {int a,b,c,d;};
@@ -14,7 +15,8 @@ extern "C" int func_0057DA20(void*,const char*,...);
 extern "C" void *func_005A4724(void*,const void*,unsigned);
 extern "C" void *func_005A48D8(void*,int,unsigned);
 static inline void *clear_source(Source *s, int v, unsigned n) { return func_005A48D8(s, v, n); }
-extern "C" int func_00530B00(int a,int b,int c,unsigned char *packet){
+extern "C" int func_00530B00(SyncSession *a,int b,int c,void *payload){
+ unsigned char *packet=(unsigned char *)payload;
  unsigned char buf[0x130];Output out;
  func_005A48D8(&out,0,0x90);
  if(D_0064B488.call){

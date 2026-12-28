@@ -1,13 +1,12 @@
 /* compiler: ee-gcc2.96-g */
 #include "peer_message.h"
+#include "sync_session.h"
 
-enum EntryState { ES0 };
-struct Entry { PeerAddress address; int stamp; enum EntryState state; int f10; int f14; char p18[8]; int f20; };
 struct Self;
 enum NodeState { NS0 };
 struct Msg { struct Self *self; int state; int result; int code; void *arg; };
 struct Self {
- char p0[0x100]; struct Entry *entry; unsigned int index; char p108[0x1c]; void (*callback)(struct Msg *); void *arg;
+ char p0[0x100]; SyncPeer *entry; unsigned int index; char p108[0x1c]; void (*callback)(struct Msg *); void *arg;
  char p12c[0x18]; enum NodeState state; char p148[4]; int retries; int count; char p154[4]; int kind;
  char p15c[4]; int id;
 };
@@ -17,7 +16,7 @@ extern struct Mgr *D_0064B4AC;
 extern struct Log *D_0064B4A8;
 extern char D_0086869C[];
 extern int func_00531040(PeerAddress *);
-extern int func_00535CB0(struct Self *, unsigned, struct Entry **);
+extern int func_00535CB0(SyncSession *, unsigned, SyncPeer **);
 enum Result { R0 };
 extern int func_005330A8(enum Result *, unsigned);
 extern void func_00534990(struct Self *, int, int);
@@ -26,7 +25,7 @@ void func_00533318(struct Self *self, int start, int index, int retries, unsigne
  PeerAddress cachedAddress;
  PeerAddress address;
  struct Msg m;
- struct Entry *e;
+ SyncPeer *e;
  enum Result result = 0;
  int reason;
  int kind;
@@ -34,29 +33,29 @@ void func_00533318(struct Self *self, int start, int index, int retries, unsigne
  if (start) {
   if (self == 0 || index >= self->count) goto fail;
   e = 0;
-  func_00535CB0(self, index, &e);
+  func_00535CB0((SyncSession *)self, index, &e);
   if (!e) return;
   if (D_0064B4AC && D_0064B4AC->active(self, e) && retries == 1 && D_0064B4AC->start(self, index)) return;
   self->entry = e;
   self->index = index;
   self->retries = retries - 1;
-  e->state = 2;
+  e->state = SYNC_PEER_2;
   result = 0;
   reason = 0;
-  e->f10 = 0;
+  e->word10 = 0;
   self->state = 1;
-  e->f14 = 0;
+  e->word14 = 0;
   {
    func_00531040(&address);
    func_00530F98(&cachedAddress);
    if (isSamePeerAddress(&address, &cachedAddress))
     D_0064B4A8->print(self->id, D_0086869C);
   }
-  func_00531040(&e->address);
+  func_00531040((PeerAddress *)&e->address);
   stamp = D_0064B47C->messagePort;
   kind = self->kind;
-  e->stamp = stamp;
-  e->f20 = 1;
+  e->word8 = stamp;
+  e->word20 = 1;
   if (kind == 4) func_00534990(self, 1, 4);
   goto done;
  fail:

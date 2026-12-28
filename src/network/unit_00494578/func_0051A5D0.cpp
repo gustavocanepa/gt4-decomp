@@ -7,7 +7,8 @@ extern "C" void func_00516030(int,int,u32) throw();
 extern "C" int func_00536568(int);
 extern "C" int func_00532588(void *, int, int, int, const void *);
 extern "C" void *func_005A48D8(void *,int,u32);
-extern "C" int func_0051A5D0(SyncSession *obj,int unused,int handle,u16 *input) {
+extern "C" int func_0051A5D0(SyncSession *obj,int unused,int handle,void *payload) {
+    u16 *input = (u16 *)payload;
  Frame sp;
  SyncState **gp = &D_0064B4B4;
  if (obj != (*gp)->session) return -1;

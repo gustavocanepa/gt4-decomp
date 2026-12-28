@@ -1,50 +1,48 @@
-struct Input { unsigned char c0,c1; char pad2[2]; unsigned short size; char pad6[2]; unsigned char c8; char pad9[3]; unsigned len; };
-struct Key { int owner, id; int kind; unsigned char c0,c1; char padE[2]; };
-struct Entry { unsigned state; int size; unsigned len; int fC; Key key; int f20; char *buf24, *buf28; };
-extern Entry D_0086A8D8[64];
+#include "sync_chunk.h"
+extern SyncChunkEntry D_0086A8D8[64];
 extern "C" char *func_005316F8(unsigned) throw();
 extern "C" void func_00531738(void *);
-extern "C" Entry *func_00537C20(int owner,int id,Input *in) {
+extern "C" SyncChunkEntry *func_00537C20(SyncSession *owner,int id,SyncChunkPacket *in) {
  unsigned freeIndex=-1;
- Entry *result=0;
+ SyncChunkEntry *result=0;
  if (!((unsigned)(id+1)<65 || id==65535)) {
      return result;
  }
  for(unsigned i=0;i<64;i++) {
-  Entry *e=&D_0086A8D8[i];
+  SyncChunkEntry *e=&D_0086A8D8[i];
   switch(e->state) {
    case 2: {
-    if(owner==D_0086A8D8[i].key.owner && id==D_0086A8D8[i].key.id && in->size==D_0086A8D8[i].size && in->len==D_0086A8D8[i].len && in->c8==(unsigned char)D_0086A8D8[i].key.kind && in->c0==D_0086A8D8[i].key.c0 && in->c1==D_0086A8D8[i].key.c1) result=e;
+    if(owner==D_0086A8D8[i].key.owner && id==D_0086A8D8[i].key.id && in->count==D_0086A8D8[i].count && in->length==D_0086A8D8[i].length && in->kind==(unsigned char)D_0086A8D8[i].key.kind && in->row==D_0086A8D8[i].key.row && in->column==D_0086A8D8[i].key.column) result=e;
    } break;
    case 0:
     if(freeIndex==-1U) freeIndex=i;
     break;
    default: {
-    func_00531738(&D_0086A8D8[i].buf28);
-    func_00531738(&D_0086A8D8[i].buf24);
+    func_00531738(&D_0086A8D8[i].data);
+    func_00531738(&D_0086A8D8[i].flags);
     e->state=0;
     freeIndex=(freeIndex==-1U) ? i : freeIndex;
    }
   }
  }
  if(!result && freeIndex!=-1U) {
-  unsigned short size=in->size;
+  unsigned short size=in->count;
   result=&D_0086A8D8[freeIndex];
   result->state=2;
   result->key.owner=owner;
-  result->size=size;
-  unsigned len=in->len;
+  result->count=size;
+  unsigned len=in->length;
   result->key.id=id;
-  result->fC=0;
-  result->len=len;
-  result->key.kind=in->c8;
-  result->key.c0=in->c0;
-  result->key.c1=in->c1;
-  result->buf28=func_005316F8(in->len);
-  result->buf24=func_005316F8(in->size);
-  if(!result->buf28 || !result->buf24) {
-   func_00531738(&result->buf28);
-   func_00531738(&result->buf24);
+  result->total=0;
+  result->length=len;
+  result->key.kind=in->kind;
+  result->key.row=in->row;
+  result->key.column=in->column;
+  result->data=func_005316F8(in->length);
+  result->flags=(unsigned char *)func_005316F8(in->count);
+  if(!result->data || !result->flags) {
+   func_00531738(&result->data);
+   func_00531738(&result->flags);
    result->state=0;
    result=0;
   }

@@ -1,9 +1,8 @@
 #include "types.h"
+#include "sync_entry.h"
 struct A { char pad0[0x74]; s32 unk74; char data[8]; };
-struct Vt { char pad0[0xE0]; s32 (*fE0)(s32); };
 extern s32 D_0064B480;
 extern A *D_0064B47C;
-extern Vt *D_0064B4B4;
 extern "C" s32 func_00535780(s32);
 extern "C" s32 func_00539818(void *, s32);
 extern "C" s32 func_00539990(void *, s32 *);

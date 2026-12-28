@@ -3,18 +3,13 @@ struct Config { int version, id; Block block; int *name, *key; int val5c,val60,v
 enum Error { ERR_OK = 0, ERR_12 = 0x12, ERR_17 = 0x17, ERR_26 = 0x26 };
 struct Result { int state; Error error; char data[1]; };
 struct Settings { int id; Block block; char pad50[0x1c]; int a,b; };
-struct Api {
- char pad[0x4c]; int (*init)(); char pad50[0xa4]; int f4,f8,fc,f100,f104;
- char pad108[0x30]; char b138[0x40],b178[0x40],b1b8[0x40];
- char pad1f8[0xa440]; char buf[0x4000]; int e638;
-};
+#include "sync_entry.h"
 struct Client { char pad[0x184]; char key[0x80]; };
 struct Message { char pad[0xc]; int (*startup)(int *); };
 struct Entry { char pad[0x10]; int active; char tail[0xc]; };
 enum Mode { MODE_0, MODE_1, MODE_2 };
 struct Status { int state,unk4,unk8,a; Mode c; int unk14,unk18,b; };
 extern Settings *D_0064B47C;
-extern Api *D_0064B4B4;
 extern Client *D_0064B70C;
 extern void *D_0064B710;
 extern Message *D_0064B4A8;
@@ -26,10 +21,10 @@ extern "C" int func_0052E4A8(void *) throw();
 extern "C" void func_00530600(int,int) throw();
 extern "C" void func_005316E8(int) throw();
 extern "C" int func_00532D98();
-extern "C" int func_00537998();
+extern "C" void func_00537998();
 extern "C" int func_00537F28();
 extern "C" void func_00539670(int);
-extern "C" int func_00539FD8(int,int,int,int);
+extern "C" int func_00539FD8(int,unsigned int,unsigned int,SyncMessageObserver);
 extern "C" int func_0053A860(void *);
 extern "C" int func_0057D9C0(const char *,...);
 extern "C" void *func_005A4724(void *,const void *,unsigned);
@@ -54,19 +49,19 @@ extern "C" int func_005328D0(Config *cfg,Result *out) {
  if(func_00539FD8(0x600,0x100,6,0)) return 0x1e;
  for(int i=126;i>=0;i--) D_008A05B0[i].active=0;
  if(D_0064B4B4) {
-  D_0064B4B4->f8=0;
-  D_0064B4B4->f4=0;
-  D_0064B4B4->fc=1;
-  D_0064B4B4->f100=0;
-  D_0064B4B4->f104=0;
-  func_005A48D8(D_0064B4B4->buf,0,0x4000);
-  D_0064B4B4->e638=0;
-  func_005A48D8(D_0064B4B4->b138,0,0x40);
-  func_005A48D8(D_0064B4B4->b178,0,0x40);
-  func_005A48D8(D_0064B4B4->b1b8,0,0x40);
+  D_0064B4B4->fieldCount=0;
+  D_0064B4B4->recordCount=0;
+  D_0064B4B4->filterCount=1;
+  D_0064B4B4->streamTypeCount=0;
+  D_0064B4B4->entryCount=0;
+  func_005A48D8(D_0064B4B4->entries,0,0x4000);
+  D_0064B4B4->stateWords[0]=0;
+  func_005A48D8(D_0064B4B4->onEntryCreated,0,0x40);
+  func_005A48D8(D_0064B4B4->onEntryChanged,0,0x40);
+  func_005A48D8(D_0064B4B4->onEntryRemoved,0,0x40);
  }
  func_00537998();
- if(D_0064B4B4) D_0064B4B4->init();
+ if(D_0064B4B4) D_0064B4B4->f4C();
  int r=func_00537F28();
  if(r) return r;
  func_005A48D8(D_0086A848,0,0x80);

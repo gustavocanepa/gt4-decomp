@@ -135,15 +135,11 @@ typedef struct Ops3 {
     char pad[0x80];
     void (*copy)(void *, void *);
 } Ops3;
-typedef struct Ops4 {
-    char pad[0x44];
-    void (*f44)(Conn *, int);
-} Ops4;
+#include "sync_entry.h"
 
 extern NetOps *D_0064B4A8;
 extern Ops2 *D_0064B4AC;
 extern Ops3 *D_0064B4B0;
-extern Ops4 *D_0064B4B4;
 extern int D_0064B4E4;
 extern int D_0064B4E8;
 
@@ -296,7 +292,7 @@ int func_00533790(Ctx *ctx, Dest *dst, Out *out)
         }
         return out->err;
     }
-    if (D_0064B4B4 != 0) D_0064B4B4->f44(conn, 0x100);
+    if (D_0064B4B4 != 0) D_0064B4B4->f44((SyncSession *)conn, 0x100);
     {
         int e = func_00535DF0(conn, dst->addr);
         out->err = e;

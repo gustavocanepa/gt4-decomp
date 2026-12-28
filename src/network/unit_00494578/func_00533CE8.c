@@ -21,14 +21,13 @@ struct Dest { enum DestKind kind; struct Entry e[2]; };
 struct Cfg { struct Addr a; struct Addr b; int x10; int x14; };
 struct Out { int x0; int err; struct Node *node; };
 struct Api { int x0; int (*start)(struct Node *, int, const struct Info *); void (*stop)(struct Node *); char pc[0x50]; int x5c; };
-struct Api2 { char p0[0x44]; void (*setup)(struct Node *, int); };
+#include "sync_entry.h"
 struct Api3 { char p0[0x34]; int (*open)(void *, struct Cfg *, void (*)(void)); };
 struct Api4 { char p0[0x80]; void (*copy)(void *, const void *); };
 struct Settings { char p0[0x6c]; int x6c; };
 extern struct Settings *D_0064B47C;
 extern struct Api *D_0064B4AC;
 extern struct Api4 *D_0064B4B0;
-extern struct Api2 *D_0064B4B4;
 extern struct Api3 *D_0064B4B8;
 extern int func_00535B50(int, struct Node **);
 extern int func_00532EA0(struct Node *, int, int, int, int, int, int);
@@ -83,7 +82,7 @@ int func_00533CE8(const struct In *a, const struct Dest *d, struct Out *out) {
         out->err = func_00532EA0(p, 0, a->x4, 0, 0, 0, 0);
     r = out->err;
     if (r || !p->handle) return r;
-    if (D_0064B4B4) D_0064B4B4->setup(p, 0x100);
+    if (D_0064B4B4) D_0064B4B4->f44((SyncSession *)p, 0x100);
     p->x148 = 1;
     p->x150 = a->x4;
     p->x104 = 0x100;

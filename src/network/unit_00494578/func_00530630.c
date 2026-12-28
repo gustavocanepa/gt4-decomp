@@ -6,6 +6,7 @@
  * The total length goes into the packet's first two bytes and the packet is sent. Returns the
  * length of the request packet. */
 #include "peer_message.h"
+#include "sync_session.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -39,8 +40,9 @@ int func_00538F70(u8 *, unsigned int);
 Conn *func_00535A18(unsigned int);
 int func_00531D40(int *, Conn *);
 
-int func_00530630(int a, int b, int c, Packet *packet)
+int func_00530630(SyncSession *a, int b, int c, void *payload)
 {
+    Packet *packet = (Packet *)payload;
     Packet out;
     u8 buf[0x130];
     Request req;
