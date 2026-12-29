@@ -12,10 +12,17 @@ the instructions of `CORE.GT4`. Only exact matches are merged.
 
 ## Getting started
 
-Follow **Setup** in [README.md](README.md). Then pick work in one of these ways:
+Follow **Setup** in [README.md](README.md). Use the [live coverage report](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.json)
+and its [build provenance](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.meta.json)
+to identify actual remaining C/C++ targets. With the corresponding local build, run
+`python tools/coverage.py --top 30`; see [the coverage map](knowledge/coverage-map.md).
+The report distinguishes matched functions from those fully linked from source.
+A missing address-named file does not imply a missing function: named and nested sources
+are common. Original assembly and non-code spans are excluded from the C/C++ target inventory
+(see `config/asm_functions.txt` and `config/noncode_text_splits.txt`). Then pick work:
 
-1. **Match a function by hand.** Take an unmatched address from `build/functions.csv` (functions
-   without a `src/func_XXXXXXXX.*` file), look at it with `python tools/match.py asm ADDR`, write
+1. **Match a function by hand.** Take a verified unmatched address from the report and use `build/functions.csv`
+   to locate its span. Look at it with `python tools/match.py asm ADDR`, write
    `src/func_ADDR.cpp` and run `python tools/match.py check ADDR src/func_ADDR.cpp`. When it
    matches, run `python tools/dedup.py apply ADDR` to settle its exact copies too.
 2. **Run the guided queue** (works for humans and AI agents alike):
