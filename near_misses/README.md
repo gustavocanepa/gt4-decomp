@@ -1,7 +1,9 @@
 # Near misses
 
 Drafts that are close but do **not** match yet. They are not built, not linked and not counted
-as progress. Help closing any of them is welcome.
+as progress. Help closing the remaining C/C++ targets is welcome. Check the
+[live coverage report](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.json)
+and [coverage map](../knowledge/coverage-map.md) before choosing an address.
 
 To try one:
 
@@ -11,7 +13,7 @@ Notes on what has already been tried are in `knowledge/attempts.jsonl` (search f
 in lowercase); please read them first. When a function matches, send a pull request that adds the
 source under `src/` and removes the draft here. The rules in `tools/asm_policy.py` apply.
 
-This is a snapshot from 2026-12-05.
+The table is a historical draft snapshot (not a fresh compiler check or the current backlog).
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
@@ -30,7 +32,6 @@ This is a snapshot from 2026-12-05.
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00336068](func_00336068.cpp) | 2 | 98 | ee-gcc2.96-no-strict-aliasing |
-| [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [001CB3A0](func_001CB3A0.cpp) | 0 (two strings never read) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
@@ -39,3 +40,10 @@ This is a snapshot from 2026-12-05.
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
 | [0057D788](func_0057D788.c) | 36 | 59 | ee-gcc2.96-no-strict-aliasing |
 | [0039ECD0](func_0039ECD0.cpp) | 66 | 78 | ee-gcc2.96-no-strict-aliasing |
+
+## Archived research (not a C/C++ target)
+
+- [004AC400](func_004AC400.cpp): historical three-instruction-off VU0 random-float draft.
+  The original routine is classified as handwritten assembly in
+  [config/asm_functions.txt](../config/asm_functions.txt) after extensive compiler trials.
+  The draft is retained for reference; it is not an open C/C++ matching task or progress credit.
