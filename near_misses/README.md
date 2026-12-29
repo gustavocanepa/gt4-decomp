@@ -38,7 +38,6 @@ The table is a historical draft snapshot (not a fresh compiler check or the curr
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
-| [0057D788](func_0057D788.c) | 36 | 59 | ee-gcc2.96-no-strict-aliasing |
 | [0039ECD0](func_0039ECD0.cpp) | 66 | 78 | ee-gcc2.96-no-strict-aliasing |
 
 ## Archived research (not a C/C++ target)
