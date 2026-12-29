@@ -1,5 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 10 of 283 instructions differ. Not part of the build. */
 /* Moves each active edge node along its polyline: for the 8 edges (0x44 bytes at obj+8, active when flag bit 0 is set)
  * it steps the node back to the previous point when the offset's projection on the direction is negative, or forward
  * when the segment is shorter than that projection, re-normalising the direction and recomputing the offset after a
@@ -96,9 +95,11 @@ extern "C" void func_0045D0E0(Obj *p) {
                 V2 r = p->e[i].pos;
                 r -= p->pos;
                 p->spin -= cross2(r, old) * p->f498 * p->f4;
-                continue;
+            } else {
+                p->maskFlags(i, ~1);
             }
+        } else {
+            p->maskFlags(i, ~1);
         }
-        p->maskFlags(i, ~1);
     }
 }
