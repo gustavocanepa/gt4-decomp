@@ -3,7 +3,7 @@ struct Pair { int a,b; };
 struct Block { char pad[0x15]; unsigned char a,b,c,d; };
 struct State { char pad[0x50]; Block block; char p[0x20c-0x50-sizeof(Block)]; Pair *current; };
 extern "C" void func_004A0F08(int) throw();
-extern "C" void func_004A0F68(int) throw();
+extern "C" int func_004A0F68(int) throw();
 extern "C" void func_004A0F38(int) throw();
 extern "C" void func_004ABA50(int,int);
 extern "C" void func_004A11F8(Pair *p) {

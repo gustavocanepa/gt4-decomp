@@ -24,7 +24,6 @@ The table is a historical draft snapshot (not a fresh compiler check or the curr
 | [00216988](func_00216988.cpp) | 12 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.c) | 6 | 150 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 1 | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 0 (154 without an unsupported `volatile`) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003B8530](func_003B8530.cpp) | 0 (119 without an unsupported `volatile`) | 198 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 8 (92 without a do-while barrier) | 122 | ee-gcc2.96-no-strict-aliasing |
