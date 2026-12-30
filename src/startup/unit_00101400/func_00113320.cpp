@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 struct A8 { s32 p0; };
 struct B60 { char pad[8]; s32 p8; };
@@ -25,7 +26,7 @@ extern "C" s32 func_004462E0(void *);
 extern "C" s32 func_00446320(void *);
 extern "C" s32 func_004472A0(s32);
 extern "C" s32 func_004482C0(s32);
-extern "C" s32 func_00448398(s32);
+
 extern "C" s32 func_0044AC20(void);
 
 extern "C" void func_00113320(W *arg0, s32 *arg1) {
@@ -38,7 +39,7 @@ extern "C" void func_00113320(W *arg0, s32 *arg1) {
     func_00364868(&f, s0, 0);
     f.f30 = func_0044AC20();
     f.f34 = func_004482C0(func_004454C0(s0));
-    f.f38 = func_00448398(s1);
+    f.f38 = func_00448398((const char *)s1);
     f.f3C = 0;
     f.f40 = func_00364E90(&f, f.sp60, 0x7073, 0);
     s32 v = func_00364FA8(&f, 0x6B67);

@@ -1,8 +1,8 @@
+#include "specdb_key.h"
 typedef int s32;
 
-extern s32 func_00447C50(void);
-extern s32 func_004483B8(s32 a);
+extern "C" s32 func_004483B8(SpecDbKey a);
 
-s32 func_004483E8(void) {
-    return func_004483B8(func_00447C50());
+extern "C" s32 func_004483E8(const char *name) {
+    return func_004483B8(func_00447C50(name));
 }

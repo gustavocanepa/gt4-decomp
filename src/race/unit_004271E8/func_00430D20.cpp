@@ -1,5 +1,6 @@
+#include "specdb_key.h"
 extern char D_0068BB20[],D_006A5510[];
-extern "C" long long func_00447C50(const char *);
+
 struct Slot;
 extern "C" Slot* func_00430E08(void*,long long);
 extern "C" char *func_005A6AB0(char *,const char *,int);

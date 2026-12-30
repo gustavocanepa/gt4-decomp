@@ -1,9 +1,10 @@
+#include "specdb_key.h"
 #include "types.h"
 struct Base {
     char pad[0x12C];
     virtual void v0();
     virtual void v1();
-    virtual s32 v2();
+    virtual u64 v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -28,8 +29,8 @@ extern "C" {
 void func_003BB440(s32, char *);
 void func_003EDD80(void *, void *);
 long *func_00441248(void *);
-s32 func_004471E0(void *, char *);
-s32 func_00447F48(s32, void *);
+s32 func_004471E0(void *, const char *);
+
 s32 func_0057F260(char *);
 }
 extern char *D_00622F4C;

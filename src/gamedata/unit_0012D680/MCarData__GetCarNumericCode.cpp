@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Rep {
@@ -20,9 +21,9 @@ extern Rep D_00659FA8;
 extern char D_0068E828[];
 extern "C" void * func_00312370(void *, s32);
 extern "C" s32 func_00314AD8(s32);
-extern "C" s32 func_00447BB8(s32);
+
 extern "C" void func_00312318(void *, s32);
-extern "C" void * func_0057DA20(void *, void *, s32);
+extern "C" void * func_0057DA20(void *, void *, ...);
 extern "C" char * func_005C2560(Rep *);
 extern "C" s32 func_0057F260(void *);
 extern "C" void * func_005C2630(void *, s32, s32, void *, s32);
@@ -46,17 +47,17 @@ extern "C" void MCarData__GetCarNumericCode(s32 *arg0, void *arg1, s32 arg2) {
     s32 buf2[4];
     s32 buf3[4];
     Str s4;
-    s32 v_s0;
+    SpecDbKey v_s0;
     s32 *p_s1;
     Str *p_s3;
     s32 newVal;
     s32 oldVal;
     if ((s32)arg1 > 0) {
         func_00312370(buf0, arg2);
-        v_s0 = func_00447BB8(func_00314AD8(buf0[0]));
+        v_s0 = func_00447BB8((const char *)func_00314AD8(buf0[0]));
         func_00312318(buf0, 0x2);
         p_s1 = buf1;
-        func_0057DA20(p_s1, &D_0068E828, v_s0);
+        func_0057DA20(p_s1, &D_0068E828, (unsigned long)v_s0);
         p_s3 = &s4;
         {
             Rep *r = &D_00659FA8;

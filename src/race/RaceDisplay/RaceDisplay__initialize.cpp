@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 /* RaceDisplay::initialize sets up the HUD on its first update. The display owns
  * the widgets below. The organization supplies race state and the default start logo.
  * The partial layouts describe fields used here or by the corresponding render
@@ -254,7 +255,7 @@ void RaceMiniMap__virtual_07(void *, short width, short height);
 void RaceDisplayObjectBase__setAlignment(void *, int, int);
 void RaceDisplayObjectBase__selectTexture(void *, const char *);
 void func_003BECB0(MiniMap *, Organization *);
-bool func_00447F48(u64 raceId, RaceRecord *);
+
 }
 
 static const u32 lightGray = 0x80C8C8C8;

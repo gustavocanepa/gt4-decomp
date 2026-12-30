@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 /* Opens the course's ".ad" file (path built from the race spec of `id`) and
    copies the five words after its header into the object. The data pointer
    is read through the file handle again for every word, as in the original:
@@ -14,7 +15,7 @@ struct Obj { char pad[0x8C]; File file; int v[5]; };
 
 extern char D_006A0340[];
 extern "C" void func_00446F90(Spec *spec);
-extern "C" int SPEC_DATABASE__RaceSpec__setCourse(Spec *spec, u64 id);
+
 extern "C" int func_00447730(Spec *spec);
 extern "C" char *func_00397868(u64 course, char *path);
 extern "C" char *func_005A5DC8(char *dst, const char *src);

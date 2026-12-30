@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef long long s64;
 struct A8 { s32 p0; };
@@ -25,7 +26,7 @@ extern "C" s32 func_004462E0(char *);
 extern "C" s32 func_00446320(char *);
 extern "C" char *func_004472A0(void *);
 extern "C" s32 func_004482C0(s64);
-extern "C" s32 func_00448398(char *);
+
 extern "C" s32 func_0044AC20(void);
 
 extern "C" void func_00117898(W *arg0, s32 *arg1) {

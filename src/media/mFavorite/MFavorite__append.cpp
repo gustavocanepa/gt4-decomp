@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef long s64;
@@ -17,8 +18,7 @@ extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" void func_003285A8(s32);
 extern "C" void func_003285F8(s32);
 extern "C" s32 func_004303F8(void *, s64);
-extern "C" s32 func_00447BB8(const char *);
-extern "C" s32 func_00447C78(const char *);
+
 extern "C" S00659988 *func_005C11A8(void);
 extern char D_00693BE8[];
 
@@ -41,7 +41,7 @@ extern "C" void MFavorite__append(s32 *arg0, void *arg1, s32 arg2, Obj **arg3) {
         Obj *o = *arg3;
         VE *ve = (VE *)((char *)o->vt + 0x18);
         const char *name;
-        s32 id;
+        SpecDbKey id;
         s32 r;
         ve->fn(&s, (char *)o + ve->d);
         name = c_str(&s);

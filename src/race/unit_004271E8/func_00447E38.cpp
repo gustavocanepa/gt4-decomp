@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Global;
@@ -8,12 +9,11 @@ struct Info {
     char pad8[0x18];
 };
 
-extern "C" s64 func_00443E00(Global *g, const char *key, s32 kind);
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__IsExistID(Global *g, s64 id);
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__getRow(Global *g, s64 id, Info *info);
 extern "C" const char *func_00443E60(Global *g, s64 id);
 
-extern "C" const char *func_00447E38(const char *key) {
+extern "C" const char *func_00447E38(const char *key, void *unused) {
     Info info;
     s64 id = func_00443E00(&D_006235A8, key, 0);
     if (id == -1) {

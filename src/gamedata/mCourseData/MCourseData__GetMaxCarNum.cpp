@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Rep {
@@ -41,8 +42,7 @@ extern char D_00693270[];
 
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" s32 func_00447C78(const char *s);
-extern "C" bool func_00447F48(s32 id, Rec *out);
+
 extern "C" void func_002FE278(void *arg0, s32 arg1);
 extern "C" void func_002FC870(void *arg0, int arg1);
 extern "C" void func_003285A8(s32 arg0);
@@ -74,7 +74,7 @@ extern "C" void MCourseData__GetMaxCarNum(s32 *arg0, s32 arg1, VObj **arg2) {
     if (arg1 > 0) {
         U u;
         Rec rec;
-        s32 s3;
+        SpecDbKey s3;
         bool ok;
         s32 newVal;
         s32 oldVal;

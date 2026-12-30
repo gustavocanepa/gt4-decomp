@@ -7,7 +7,7 @@ extern "C" char *D_00622F4C;
 extern "C" char D_0068DA18[];
 extern "C" void func_003BB440(S *arg0, char *arg1);
 extern "C" s32 func_0057F260(void *arg0);
-extern "C" void func_004471E0(void *arg0, void *arg1);
+extern "C" int func_004471E0(void *arg0, const char *arg1);
 extern "C" void func_003EDD80(void *arg0, void *arg1);
 extern "C" void *func_00441248(void *arg0);
 
@@ -18,7 +18,7 @@ extern "C" void func_0011B160(S *arg0) {
     if (func_0057F260(s0) != 0) {
         V *e = (V *)((char *)arg0->table + 0x98);
         void *r = ((void *(*)(void *))e->fn)((char *)arg0 + e->delta);
-        func_004471E0(r, s0);
+        func_004471E0(r, (const char *)s0);
     }
     V *e2 = (V *)((char *)arg0->table + 0x50);
     ((void (*)(void *, s32))e2->fn)((char *)arg0 + e2->delta, 1);

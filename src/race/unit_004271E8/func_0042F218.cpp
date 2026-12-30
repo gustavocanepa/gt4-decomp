@@ -1,8 +1,8 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Cmd0042F218 { u8 type; u8 x; s16 n; s32 pad; s64 handle; };
 
-extern "C" s64 func_00447BB8(const char *s);
 extern "C" void func_0042F0E0(void *self, Cmd0042F218 *c);
 
 extern "C" void func_0042F218(void *self, const char *input, u8 x, s32 n) {

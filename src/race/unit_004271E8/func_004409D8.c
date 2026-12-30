@@ -1,10 +1,9 @@
+#include "specdb_key.h"
 #include "types.h"
 void *memcpy(void *, const void *, unsigned int);
 
-s32 func_00447CF8(s32, s32);                    /* extern */
-
-s32 func_004409D8(s32 arg0) {
-    s32 var_v1;
+SpecDbKey func_004409D8(const char *arg0) {
+    SpecDbKey var_v1;
 
     var_v1 = -1;
     if (arg0 != 0) {

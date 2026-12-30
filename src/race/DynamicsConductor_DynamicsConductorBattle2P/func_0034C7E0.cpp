@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
@@ -29,7 +30,6 @@ struct Self {
     u8 code[8];
 };
 
-extern "C" bool func_00447F48(u64 id, Rec *out);
 extern "C" const char *func_00447F08(u64 key);
 extern "C" void *func_005A48D8(void *, int, unsigned int);
 

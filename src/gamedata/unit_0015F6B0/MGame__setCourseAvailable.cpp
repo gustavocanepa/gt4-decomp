@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Rep {
@@ -37,8 +38,8 @@ extern char D_006901F0[];
 extern "C" void func_0015F388(void *arg0, int arg1);
 extern "C" void func_0015F3E0(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" void func_0042EA38(void *arg0, void *arg1);
-extern "C" s32 func_00447C78(s32 arg0);
+extern "C" void func_0042EA38(void *arg0, unsigned long long arg1);
+
 extern "C" struct S00659988 *func_005C11A8(void);
 
 static inline const char *c_str(Str *s) {
@@ -59,7 +60,7 @@ extern "C" void MGame__setCourseAvailable(void *arg0, void *arg1, s32 arg2, Obj 
         Obj *o = *arg3;
         VEntry *e = (VEntry *)(o->vtbl + 0x18);
         e->fn(&u.s, (char *)o + e->delta);
-        s32 r = func_00447C78((s32)c_str(&u.s));
+        SpecDbKey r = func_00447C78(c_str(&u.s));
         {
             Rep *q = (Rep *)(u.s.p - 0x10);
             if (--q->ref == 0) {
@@ -70,7 +71,7 @@ extern "C" void MGame__setCourseAvailable(void *arg0, void *arg1, s32 arg2, Obj 
         if (r != -1) {
             func_0015F3E0(&u, arg1);
             s32 h = u.buf[0];
-            func_0042EA38(((Hnd *)h)->p10 + 0x36550, (void *)r);
+            func_0042EA38(((Hnd *)h)->p10 + 0x36550, (unsigned long long)r);
             func_0015F388(&u, 2);
         }
     }

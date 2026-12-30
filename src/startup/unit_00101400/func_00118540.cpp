@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 struct Q { char pad[0x3E]; u8 b3e; };
 struct G { char pad[4]; char x4[0xC0]; s32 c4; };
@@ -6,7 +7,7 @@ struct Base {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual s32 v3(s32);
+    virtual void v3(SpecDbKey);
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -30,7 +31,7 @@ extern "C" {
 void func_003BB440(s32, s32);
 s64 *func_00441248(void *);
 void func_004452F8(void *, void *);
-s32 func_00447C78(void *);
+
 }
 extern char D_0068D898[];
 extern G *D_00622F4C;
@@ -43,7 +44,7 @@ extern "C" void func_00118540(Obj *self) {
         n = self->v18()->b3e;
     }
     self->v9(n);
-    self->v3(func_00447C78(D_00622F4C->x4));
+    self->v3(func_00447C78((const char *)D_00622F4C->x4));
     char *t = (char *)D_00622F4C + 0x13938;
     s32 eq = (~*func_00441248(t)) == 0;
     if (!eq) {

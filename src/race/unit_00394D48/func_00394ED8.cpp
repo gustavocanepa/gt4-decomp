@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef unsigned long u64;
 struct Spec { char pad[0xb0]; };
 struct Rec { char pad[0x14]; unsigned char valid; char tail[0xb]; };
@@ -7,9 +8,9 @@ struct Obj { char *base; void *course; char pad[0x14]; Block block; char tail[0x
 extern char RaceCourse__model_arena_[];
 extern int D_006214D0, D_006214D4;
 extern "C" void func_00446F90(Spec *);
-extern "C" int SPEC_DATABASE__RaceSpec__setCourse(Spec *,u64);
+
 extern "C" char *func_004638D8(void *,int);
-extern "C" bool func_00447F48(u64,Rec *);
+
 extern "C" unsigned char func_00447FD0(Rec *);
 extern "C" void func_003D5920(Block *,int,char *,int);
 extern "C" int func_003D59F8(Block *);

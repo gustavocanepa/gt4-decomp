@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern "C" void func_00447E38(s32 arg0, void *arg1);
+extern "C" const char *func_00447E38(const char *name, void *unused);
 
-extern "C" void func_00447E18(s32 arg0) {
+extern "C" const char *func_00447E18(const char *arg0) {
     char local[0x10];
-    func_00447E38(arg0, &local);
+    return func_00447E38(arg0, &local);
 }

@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Local {
@@ -6,9 +7,7 @@ struct Local {
     char pad2[0x20 - 0x10 - 1];
 };
 
-extern "C" void func_00447F48(s32 arg0, Local *arg1);
-
-extern "C" u8 func_00448040(s32 arg0) {
+extern "C" u8 func_00448040(u64 arg0) {
     Local loc;
     func_00447F48(arg0, &loc);
     return loc.unk10;

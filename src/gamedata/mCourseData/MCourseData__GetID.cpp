@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 /* Script native for MCourseData.GetID (inferred from the symbol name): turns a course name string into an integer id.
  * args[0] is read as a string through vtable slot 0x18 (the union u holds the string, then is reused as an int handle buffer),
  * c_str() is taken (empty string falls back to D_00693270), the std::string is released, and func_00447C78(name) gives the id,
@@ -19,7 +20,7 @@ extern char D_00693270[];
 
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
-extern "C" long func_00447C78(const char *s);
+
 extern "C" void func_002FE278(void *ret, s32 argc);
 extern "C" void func_002FC870(void *ret, int argc);
 extern "C" void func_003285A8(s32 ret);

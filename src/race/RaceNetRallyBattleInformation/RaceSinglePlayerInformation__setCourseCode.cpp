@@ -1,6 +1,6 @@
-extern void SPEC_DATABASE__RaceSpec__setCourse(void);
+#include "specdb_key.h"
 
-void RaceSinglePlayerInformation__setCourseCode(void)
+extern "C" void RaceSinglePlayerInformation__setCourseCode(void *self, long long key)
 {
-    SPEC_DATABASE__RaceSpec__setCourse();
+    SPEC_DATABASE__RaceSpec__setCourse(self, key);
 }

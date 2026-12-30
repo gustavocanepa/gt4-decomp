@@ -1,7 +1,8 @@
+#include "specdb_key.h"
 struct R { char pad[62];unsigned char count; };struct V { short delta,index;void *fn; };struct S { char pad[0x12C];V *table;char member[1]; };struct G { char pad[0xC4];int count;char pad2[16];char member[1]; };
 extern "C" G *D_00622F4C;
 extern "C" void func_003BB440(S *,void *);
-extern "C" long long func_00447C78(const char*);
+
 extern "C" void func_003D63A8(void *,void *);
 static inline R *get(S *s) { V *v=(V*)((char*)s->table+0x98);return ((R*(*)(void*))v->fn)((char*)s+v->delta); }
 static inline void set(S *s,int off,int n) { V *v=(V*)((char*)s->table+off);((void(*)(void*,int))v->fn)((char*)s+v->delta,n); }

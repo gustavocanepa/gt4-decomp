@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
@@ -89,8 +90,7 @@ struct CodeType_00447F48 {
     unsigned char kind_10;
     char unknown_11[0x7];
 };
-extern "C" s64 func_00447C78(const char *);
-extern "C" int func_00447F48(s64, CodeType_00447F48 *);
+
 static inline unsigned int code_kind(const char *name) {
     unsigned int result = 0;
     CodeType_00447F48 type;

@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Global;
@@ -12,7 +13,6 @@ struct Obj {
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__IsExistID(Global *g, s64 id);
 extern "C" s32 SPEC_DATABASE__DatabaseStorage__getRow(Global *g, s64 id, void *info);
 extern "C" void func_004470C0(Obj *self);
-extern "C" s32 SPEC_DATABASE__RaceSpec__setCourse(Obj *self, s64 ref);
 
 extern "C" s32 func_004470E8(Obj *self, s64 id) {
     if (self->cur == id) {

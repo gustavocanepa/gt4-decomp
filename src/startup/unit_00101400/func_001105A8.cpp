@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -69,7 +70,7 @@ extern "C" s64 func_004454C0(s64 *);
 extern "C" s32 SPEC_DATABASE__RaceSpec__getRaceLabel(void *);
 extern "C" s32 func_004472A0(void *);
 extern "C" s32 func_004482C0(s64);
-extern "C" s32 func_00448398(s32);
+
 extern "C" s32 func_0044AC20(void);
 
 extern "C" void func_001105A8(Race *self, s32 *bestKind, u32 *bestTime) {
@@ -109,7 +110,7 @@ extern "C" void func_001105A8(Race *self, s32 *bestKind, u32 *bestTime) {
     s32 out;
     rec.date = func_0044AC20();
     rec.car = func_004482C0(func_004454C0(key));
-    rec.course = func_00448398(name);
+    rec.course = func_00448398((const char *)name);
     rec.f0C = 0;
     rec.f10 = car.getParam(&out, 0x7073, 0);
     rec.f14 = car.getValue(0x6B67);

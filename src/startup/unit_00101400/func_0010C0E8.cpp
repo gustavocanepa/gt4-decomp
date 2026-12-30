@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef long s64;
@@ -65,11 +66,11 @@ extern "C" void RaceSplitBattleInformation__structor_1(Info *, s32);
 extern "C" void RaceSplitBattle__structor_0(Run *);
 extern "C" Course *func_003B7850(Info *);
 extern "C" void func_003BB440(Info *, char *);
-extern "C" void RaceInformation__setCourseCode(Info *, s32);
+extern "C" void RaceInformation__setCourseCode(Info *, SpecDbKey);
 extern "C" void RaceInformation__setEntryCars(Info *, s32);
 extern "C" s64 *func_00441248(char *);
 extern "C" s64 func_004454C0(s64 *);
-extern "C" s32 func_00447C78(char *);
+
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10(void);
 extern "C" void *exception__structor_0(u32);

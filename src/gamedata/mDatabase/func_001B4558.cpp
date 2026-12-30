@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
@@ -12,7 +13,7 @@ extern char D_00693320[];
 extern "C" void func_00326798(void *, s32, s32, const char *);
 extern "C" void func_003285A8(s32);
 extern "C" void func_003285F8(s32);
-extern "C" s32 func_00448398(const char *);
+
 extern "C" u32 func_0057F260(const char *) throw();
 extern "C" S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *);

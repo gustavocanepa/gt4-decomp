@@ -1,13 +1,13 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Database {
     char pad0[0x88];
-    void *tables[1];
+    void *tables[0x2B];
 };
 
-extern "C" int func_00449A20(void *table, int key);
-
-extern "C" s64 func_00443E00(Database *db, int key, int type) {
+extern "C" SpecDbKey func_00443E00(void *database, const char *key, int type) {
+    Database *db = (Database *)database;
     void *t = db->tables[type];
     if (!t)
         return -1;
