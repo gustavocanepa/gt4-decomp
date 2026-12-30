@@ -1,4 +1,4 @@
-#include "types.h"
+#include "race/race_display_update.h"
 
 struct VEntry {
     s16 delta;
@@ -11,13 +11,8 @@ struct Owner {
     VEntry *vtbl;
 };
 
-struct Obj {
-    s32 unk0;
-    Owner *owner;
-};
-
-extern "C" s32 func_003445F0(Obj *self) {
-    Owner *o = self->owner;
+extern "C" s32 func_003445F0(Automobile *self) {
+    Owner *o = (Owner *)self->conductor;
     VEntry *e = o->vtbl + 34;
     return e->fn((char *)o + e->delta, self);
 }

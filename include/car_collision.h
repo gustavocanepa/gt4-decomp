@@ -8,9 +8,17 @@ namespace CarCollision {
 struct Car;
 struct Course;
 struct Conductor;
-struct RunwayVertex;
+// 16-byte runway records; signed connection offset and flags at +0xC/+0xE.
+struct RunwayVertex { float x, y, z; short index; unsigned short flags; };
 
-struct Vec2 { float x, y; };
+struct Vec2 {
+    float x, y;
+    Vec2() {}
+    Vec2(float ax, float ay) : x(ax), y(ay) {}
+    void set(float ax, float ay) { x = ax; y = ay; }
+    Vec2 &operator+=(const Vec2 &o) { x += o.x; y += o.y; return *this; }
+    Vec2 &operator-=(const Vec2 &o) { x -= o.x; y -= o.y; return *this; }
+};
 
 struct Vertex {
     Vec2 local;                 // 0x00
@@ -114,7 +122,12 @@ struct Body {
     float peakImpact;           // 0x4E4
     int eventTicks;             // 0x4E8
     float eventThreshold;       // 0x4EC
+    void maskFlags(int i, int mask) { vertices[i].flags &= mask; }
 };
+
+typedef char RunwayVertexSizeCheck[sizeof(RunwayVertex) == 0x10 ? 1 : -1];
+typedef char BodySizeCheck[sizeof(Body) == 0x4F0 ? 1 : -1];
+typedef char VertexSizeCheck[sizeof(Vertex) == 0x44 ? 1 : -1];
 
 struct Group {
     Conductor *conductor;       // 0x00

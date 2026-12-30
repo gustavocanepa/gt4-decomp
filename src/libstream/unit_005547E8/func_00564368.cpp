@@ -1,49 +1,51 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* Polls the card/port state (func_005684E0) and classifies it; names are provisional. */
-struct Status { int c; int b; int a; int err; char pad10[4]; int three; };
+/* Reads macroblock type through the IPU and the motion/DCT mode bits from the stream.
+ * The independently reconstructed #200/#368 body predates the separate MSSG-derived
+ * #272 proposal. Field names follow the shared decoder layout; inferred from callers. */
+#include "libstream/mpeg_macroblock.h"
 extern int D_00654DA0;
 extern int D_00654DB8;
 extern int D_00654DC0;
 extern "C" int func_005684E0(int mode);
 extern "C" int func_00563158(int arg0);
 
-extern "C" int func_00564368(int *outFlags, int *outExtra, Status *st) {
-    int *errOut = &st->err;
-    int *threeOut = &st->three;
-    int err = -0x27;
-    int flags = func_005684E0(D_00654DA0);
-    if (flags & 0xC) {
+extern "C" int func_00564368(int *macroblockType, int *dctType, MpegMacroblockState *st) {
+    int *motionTypeOut = &st->motion_type;
+    int *dualPrimeOut = &st->dmv.on;
+    int motionType = -0x27;
+    int macroblockFlags = func_005684E0(D_00654DA0);
+    if (macroblockFlags & 0xC) {
         if (D_00654DB8 == 3) {
-            if (D_00654DC0 == 0) err = func_00563158(2);
-            else err = 2;
+            if (D_00654DC0 == 0) motionType = func_00563158(2);
+            else motionType = 2;
         } else {
-            err = func_00563158(2);
+            motionType = func_00563158(2);
         }
     }
-    int a, b;
+    int vectorCount, vectorFormat;
     if (D_00654DB8 == 3) {
         int two = 2;
         int one = 1;
-        if (err == one) a = two; else a = one;
-        b = err == two;
+        if (motionType == one) vectorCount = two; else vectorCount = one;
+        vectorFormat = motionType == two;
     } else {
-        a = err == 2 ? 2 : 1;
-        b = 0;
+        vectorCount = motionType == 2 ? 2 : 1;
+        vectorFormat = 0;
     }
-    int three = err == 3;
-    int c = 0;
-    if (!b) c = D_00654DB8 == 3;
-    int extra;
-    if (D_00654DB8 == 3 && D_00654DC0 == 0 && (flags & 3))
-        extra = func_00563158(1);
+    int dualPrime = motionType == 3;
+    int verticalScale = 0;
+    if (!vectorFormat) verticalScale = D_00654DB8 == 3;
+    int dct;
+    if (D_00654DB8 == 3 && D_00654DC0 == 0 && (macroblockFlags & 3))
+        dct = func_00563158(1);
     else
-        extra = 0;
-    *outFlags = flags;
-    *outExtra = extra;
-    *errOut = err;
-    st->a = a;
-    st->b = b;
-    st->c = c;
-    *threeOut = three;
+        dct = 0;
+    *macroblockType = macroblockFlags;
+    *dctType = dct;
+    *motionTypeOut = motionType;
+    st->format.motion_vector_count = vectorCount;
+    st->format.mv_format = vectorFormat;
+    st->format.mvscale = verticalScale;
+    *dualPrimeOut = dualPrime;
     return 0;
 }

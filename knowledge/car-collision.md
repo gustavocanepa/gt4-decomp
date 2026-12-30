@@ -27,7 +27,7 @@
 
 - Vertex +0x38 remains four unknown bytes repeated eight times. Body +0x38 for the first vertex is **vertex +0x30**, the tangent. 0045CDC8 and 0045CF18 serialize whole vertex records and convert the segment pointer at vertex +0x2C to and from a runway index with stride 16. Whole-record copying alone gives no type for +0x38.
 - Vertex flags bit 0 is set by 0045E028 and bit 1 by 0045F340. 0045E9D8 consumes the persistent partner indices. Edge +0x1C is cleared in 0045C170 and tested by 0045CA60. Its precise meaning is open.
-- The angular triples are inferred from the copy pattern. Only the final component of each has a demonstrated planar role. The meaning of runway flag 0x2 beyond the crossing test is open. Pointer pointee types are intentionally opaque.
+- The angular triples are inferred from the copy pattern. Only the final component of each has a demonstrated planar role. The meaning of runway flag 0x2 beyond the crossing test is open. Pointer pointee types are intentionally opaque except the runway vertex record, whose 16-byte stride, XYZ coordinates, signed connection offset at +0xC and flags at +0xE are confirmed by 0045D550 and 0045D0E0.
 
 ### What the watchpoint caught
 
@@ -40,3 +40,5 @@ For edge i the provisional state word is at body offset `0x244 + 0x2C*i`. 0045C3
 ### Cross-check against Tourist Trophy
 
 The public Tourist Trophy reconstructions of [00426748](https://github.com/gustavocanepa/tt-decomp/blob/e4947f848402619985f5d4e285b54c4dd862d992/src/engine/unit_00457510_00425300/func_00426748.c) and [00426F08](https://github.com/gustavocanepa/tt-decomp/blob/e4947f848402619985f5d4e285b54c4dd862d992/src/engine/unit_00457510_00426C38/func_00426F08.c) show similar radius tables and eight vertex translations. That game's body stride is 0x4F4. Its vertex array starts at +0xC and the two tables start at +0x4B0 and +0x4C8. All three offsets are four bytes higher than in GT4. The comparison leaves the two open questions above unresolved.
+
+0045D0E0 walks each active vertex contact along its runway polyline and clears bit 0 when the velocity or position fails the cross-product contact test. The backwards wrap computes the final EE address before conversion to a pointer (no transient before-array pointer). 0045C578 forwards the same Body pointer to both the car-contact and runway-contact update passes.
