@@ -3,7 +3,7 @@ struct Entry { void *data; unsigned int desc; unsigned short x, y; };
 struct Obj { char pad0[0x16]; unsigned short count; int pad18; Entry *entries; };
 extern "C" int func_004A0F08(int);
 extern "C" int func_004A0F38(int);
-extern "C" int func_004A0F68(int);
+extern "C" int func_004A0F68(int) throw();
 extern "C" int func_004A1140(int, void *, int);
 extern "C" void func_004A20C8();
 extern "C" int func_004A4CA8(void *, void *, int, int, unsigned short, unsigned short);

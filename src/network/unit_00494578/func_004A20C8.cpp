@@ -8,7 +8,7 @@ typedef int s32;
 #define GIF_MODE (*(volatile u32 *)0x10003010)
 #define GIF_STAT (*(volatile u32 *)0x10003020)
 
-extern "C" s32 func_004A0F68(s32 ch);
+extern "C" int func_004A0F68(int) throw();
 
 /* Waits for VIF1, VU1 and the GIF to go idle, resetting each one that stays busy too long. */
 extern "C" void func_004A20C8(void) {
