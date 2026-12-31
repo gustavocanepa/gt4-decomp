@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 /* Script method insertEntryMaxSpeed: with at least 4 script arguments it opens the course-record list of the unit (func_0015AAC0), reads the max-speed value from argument 0 (virtual slot +0x60, a float), the car/entry name from argument 1 (virtual slot +0x18, a string) and calls arguments 2 and 3 for their integer values (results unused here, as in the source), then builds a 0x28-byte request with the name and fixed flags, packs it into a 0x20-byte record (func_0044B258) and stores it with func_00433348 into the list. Sibling of insertEntry (func_00433260, integer key). Which slot is which game value is inferred from the method name only; the request layout is not determined. Note the name pointer is used after the temporary string was released, as in the original. */
 typedef int s32;
 typedef short s16;
@@ -61,8 +62,8 @@ extern "C" void func_0015AA68(void *arg0, int arg1) throw();
 extern "C" void func_0015AAC0(void *arg0, void *arg1) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" s32 func_00433348(s32 list, float key, const char *arg2, B32 *src);
-extern "C" s32 func_00447BB8(const char *arg0);
-extern "C" s32 func_004482C0(s32 a);
+
+extern "C" s32 func_004482C0(unsigned long a);
 extern "C" void func_0044B258(In *src, B32 *dst, s32 n);
 extern "C" void func_005A48D8(void *p, s32 c, s32 n);
 extern "C" struct S00659988 *func_005C11A8(void);

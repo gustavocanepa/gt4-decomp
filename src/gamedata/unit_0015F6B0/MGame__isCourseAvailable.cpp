@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 /* Script method isCourseAvailable(name): resolves the course name in args[0] to an index (func_00447C78; nothing is returned when it is -1), asks the course table in the game data at +0x36550 (func_0042EAE8) whether that course is available and returns the answer as a script number through *out. Sibling of isCarAvailable. 'Available' is taken from the method name. */
 #include "types.h"
 
@@ -47,8 +48,8 @@ extern "C" void func_002FE278(void *arg0, void *arg1) throw();
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name) throw();
 extern "C" void func_003285A8(void *p) throw();
 extern "C" void func_003285F8(void *p) throw();
-extern "C" int func_0042EAE8(void *arg0, void *arg1) throw();
-extern "C" s32 func_00447C78(s32 arg0) throw();
+extern "C" int func_0042EAE8(void *arg0, unsigned long long arg1) throw();
+
 extern "C" struct S00659988 *func_005C11A8(void) throw();
 
 static inline void str_release(Str *s) {
@@ -78,13 +79,13 @@ extern "C" void MGame__isCourseAvailable(void **out, void *object, s32 argCount,
             e = (VEntry *)(o->vtbl + 0x18);
             e->fn(&scratch.s, (char *)o + e->delta);
         }
-        s32 courseIndex = func_00447C78((s32)c_str(&scratch.s));
+        SpecDbKey courseIndex = func_00447C78(c_str(&scratch.s));
         str_release(&scratch.s);
         if (courseIndex != -1) {
             gameHandle = &h;
             func_0015F3E0(gameHandle, object);
             Obj *gameData = *(Obj **)((char *)gameHandle->p + 0x10);
-            int answer = func_0042EAE8((char *)gameData + 0x36550, (void *)courseIndex);
+            int answer = func_0042EAE8((char *)gameData + 0x36550, (unsigned long long)courseIndex);
             func_002FE278(&scratch.res, (void *)answer);
             if ((void *)out != (void *)&scratch.res) {
                 void *p = scratch.res.p;

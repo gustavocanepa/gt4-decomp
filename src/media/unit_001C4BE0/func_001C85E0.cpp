@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 /* Initialiser of a photo-mode style race scene: runs the base initialiser, installs the vtable D_00660DE8 at +0x64 (the destructor func_001C8778 uses the same pointer), allocates a 0x1F640-byte RacePhotoMode and stores it twice (+0xA4, +0xA8), then builds a RaceMachineTestInformation from the global block D_00622F4C (entry cars = 1, course code from the string at global+4 via func_00447C78, car source taken from the global car buffer at +0xE0 when func_004443A8 accepts it, else from the default at +0x13938), stores the resulting info on the photo-mode object, starts it (func_00387EF0 with 2,1) and registers the member at +0xAC with the singleton from func_001D3A60. Role guessed from the class names. */
 typedef int s32;
 struct G { char pad0[4]; char f4[0xDC]; char fE0[0x40]; s32 f120; };
@@ -15,7 +16,7 @@ extern "C" void func_003335F0(void *, void *);
 extern "C" void func_00387EF0(void *, s32, s32);
 extern "C" void *func_003B7850(void *);
 extern "C" void func_003BB440(void *, void *);
-extern "C" void RaceInformation__setCourseCode(void *, s32);
+extern "C" void RaceInformation__setCourseCode(void *, SpecDbKey);
 extern "C" void RaceInformation__setEntryCars(void *, s32);
 extern "C" s32 RaceMachineTestInformation__structor_0(void *);
 extern "C" void RaceMachineTestInformation__structor_1(void *, s32);
@@ -26,7 +27,7 @@ extern "C" void SPEC_DATABASE__CarEquipments__setVariationOrder(void *, s32);
 extern "C" s32 func_004443A8(void *, void *);
 extern "C" void func_004452F8(void *, void *);
 extern "C" void func_00445880(void *, s32);
-extern "C" s32 func_00447C78(void *);
+
 extern "C" void *exception__structor_0(s32);
 extern "C" void func_001C85E0(Obj *self) {
     char carBuf[0x180];
@@ -58,7 +59,7 @@ extern "C" void func_001C85E0(Obj *self) {
     func_003BB440(raceInfo, (char *)D_00622F4C + 0x44);
     RaceInformation__setEntryCars(raceInfo, 1);
     func_004452F8(carCopy, carSource);
-    RaceInformation__setCourseCode(raceInfo, func_00447C78(courseName));
+    RaceInformation__setCourseCode(raceInfo, func_00447C78((const char *)courseName));
     Item *photo = (Item *)self->fA8;
     photo->f6C = func_003B7850(raceInfo);
     func_00387EF0(self->fA8, 2, 1);

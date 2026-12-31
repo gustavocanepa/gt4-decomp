@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 /* Initialises a race-setup screen object from the global block D_00622F4C: base set-up func_003BB440 with the block at +0x44, then
  * through virtual calls (slot +0x98 returns an object whose byte at +62 is a count) it sets slot +0x50 to min(global count at +0xC4,
  * that count), slot +0x20 to a 64-bit key made by func_00447C78 from the string at block+4, and finally copies the block at +0xD8 into the
@@ -9,7 +10,7 @@ struct S { char pad[0x12C];V *table;char member[1]; };
 struct G { char pad[0xC4];int count;char pad2[16];char member[1]; };
 extern "C" G *D_00622F4C;
 extern "C" void func_003BB440(S *,void *);
-extern "C" long long func_00447C78(const char*);
+
 extern "C" void func_003D63A8(void *,void *);
 static inline R *get(S *self) { V *entry=(V*)((char*)self->table+0x98);return ((R*(*)(void*))entry->fn)((char*)self+entry->delta); }
 static inline void set(S *self,int off,int value) { V *entry=(V*)((char*)self->table+off);((void(*)(void*,int))entry->fn)((char*)self+entry->delta,value); }

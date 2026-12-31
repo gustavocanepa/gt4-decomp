@@ -65,7 +65,6 @@ static inline void release(Str *s) {
     }
 }
 
-
 extern Rep D_00659FA8;
 extern "C" char *func_005C2560(Rep *arg0);
 extern "C" s32 func_0057F260(const char *arg0);
@@ -86,7 +85,7 @@ static inline void empty(Str *s) {
 }
 extern char D_0068E800[], D_0068BB20[], D_0068E810[];
 extern "C" Str *func_00314920(s32);
-extern "C" const char *func_00447E38(const char *, s32 *);
+extern "C" const char *func_00447E38(const char *, void *);
 static inline void append(Str *s, const char *text) {
     s32 length = func_0057F260(text);
     func_005C2630(s, ((Rep *)s->p)[-1].len, 0, text, length);

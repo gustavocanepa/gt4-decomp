@@ -1,9 +1,9 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Global;
 extern Global D_006235A8;
 
-extern "C" s64 func_00443E00(Global *g, const char *key, s32 kind);
 extern "C" s32 func_00444690(void *out, s64 id);
 
 extern "C" s32 func_00444638(void *out, const char *key) {

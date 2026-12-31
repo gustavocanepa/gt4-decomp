@@ -1,5 +1,5 @@
 #include "types.h"
-extern "C" void func_0042E968(int unused, u64 x, u64 *arr, int n) {
+extern "C" void func_0042E968(void *unused, u64 x, u64 *arr, int n) {
     int pos = -1;
     int i;
     for (i = 0; i < n; i++) {

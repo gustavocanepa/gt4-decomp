@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 typedef unsigned long long U64;
 struct Car { U64 key;char unknown8[0x58];int index;Car() __asm__("func_00430750");~Car() __asm__("func_004307A0"); };
 struct Info { char unknown0[0x110];U64 metadata;char unknown118[8];int option;char unknown124[0x98c];U64 courseKey;int selected;Info() __asm__("func_00338658");~Info() __asm__("func_003386A0"); };
@@ -10,7 +11,7 @@ extern "C" char* D_00622F4C;
 extern "C" void func_0044CA98(int,int,int,int),func_0044CB10();
 extern "C" int func_00430830(void*);
 extern "C" void RaceNetBattleInformation__virtual_20(Info*,void*),RaceNetBattleInformation__virtual_03(Info*,U64);
-extern "C" U64 func_00447C78(const char*);
+
 extern "C" int func_00329858(int*,const char*);
 extern "C" int func_004F9E60(void*,int),func_004F9EC0(void*,int);
 extern "C" void*func_004F9F18(void*,int);

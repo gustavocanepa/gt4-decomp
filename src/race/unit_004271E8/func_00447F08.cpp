@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Mgr {
@@ -14,10 +15,10 @@ struct Rec {
 
 extern Mgr D_006235A8;
 extern char D_006A6FA8[];
-extern "C" s32 func_00447F48(s32, Rec *);
+
 extern "C" const char *func_00449CD8(s32, s32);
 
-extern "C" const char *func_00447F08(s32 key) {
+extern "C" const char *func_00447F08(u64 key) {
     Rec rec;
     const char *r;
     if (func_00447F48(key, &rec) == 0)

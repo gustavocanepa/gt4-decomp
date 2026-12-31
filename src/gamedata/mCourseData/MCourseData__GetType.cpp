@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Rep {
@@ -41,8 +42,7 @@ extern "C" void func_00314B20(void *arg0, void *arg1);
 extern "C" void func_00326798(void *p, s32 size, s32 align, const char *name);
 extern "C" void func_003285A8(void *p);
 extern "C" void func_003285F8(void *p);
-extern "C" s32 func_00447C78(s32 arg0);
-extern "C" bool func_00447F48(s32 id, Rec *out);
+
 extern "C" s32 func_0057F260(const char *s);
 extern "C" struct S00659988 *func_005C11A8(void);
 extern "C" char *func_005C2560(Rep *r);
@@ -64,10 +64,10 @@ extern "C" void MCourseData__GetType(void **arg0, s32 arg1, void *arg2) {
         Str s;
         Str *ps;
         const char *w;
-        s32 id;
+        SpecDbKey id;
 
         func_00312370(&h0, arg2);
-        id = func_00447C78((s32)func_00314AD8(h0.p));
+        id = func_00447C78((const char *)func_00314AD8(h0.p));
         func_00312318(&h0, 2);
         {
             s32 found = func_00447F48(id, &rec);

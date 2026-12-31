@@ -1,3 +1,4 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct V { short delta; short index; void *fn; };
@@ -6,7 +7,7 @@ struct S { char pad[0x12C]; V *table; char member[1]; };
 extern "C" char *D_00622F4C;
 extern "C" char D_0068D7C8[];
 extern "C" void func_003BB440(S *arg0, char *arg1);
-extern "C" long long func_00447C78(const char *arg0);
+
 extern "C" void *func_00441248(void *arg0);
 extern "C" void func_004452F8(void *arg0, void *arg1);
 

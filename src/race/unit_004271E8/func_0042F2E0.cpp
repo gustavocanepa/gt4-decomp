@@ -1,8 +1,8 @@
+#include "specdb_key.h"
 #include "types.h"
 
 struct Packet0042F2E0 { u8 kind; u8 a; u8 b; s32 value; s64 data; };
 
-extern "C" s64 func_00447C50(const char *arg);
 extern "C" void func_0042F0E0(void *self, Packet0042F2E0 *p);
 
 extern "C" void func_0042F2E0(void *self, const char *arg, u8 a, u8 b, s32 value) {

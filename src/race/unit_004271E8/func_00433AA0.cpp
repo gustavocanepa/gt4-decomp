@@ -1,10 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 struct Row { unsigned long long key; char rest[0x230]; };
 struct Tab { int pad; Row *rows; int count; };
-extern "C" unsigned long long func_00447C78(int);
+
 extern "C" void func_00432EB8(Row *) throw();
 extern "C" Row *func_00433AA0(Tab *t, int a) {
-    unsigned long long k = func_00447C78(a);
+    unsigned long long k = func_00447C78((const char *)a);
     int n = t->count;
     for (int i = 0; i < n; ++i) {
         Row *r = t->rows + i;

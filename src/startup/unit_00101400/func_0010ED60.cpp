@@ -1,4 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+#include "specdb_key.h"
 typedef unsigned long long U64;
 typedef unsigned char u8;
 struct Entry { short delta, unknown; void (*call)(void *, int); };
@@ -22,7 +23,7 @@ extern "C" char *D_00622F4C;
 extern "C" void func_0044CA98(int, int, int, int);
 extern "C" void func_0044CB10();
 extern "C" void func_003BB440(Info *, char *);
-extern "C" U64 func_00447C78(char *);
+
 extern "C" void RaceSinglePlayerInformation__setCourseCode(Info *, U64);
 extern "C" void RaceInformation__setEntryCars(Info *, int);
 extern "C" void func_003D63A8(void *, char *);
