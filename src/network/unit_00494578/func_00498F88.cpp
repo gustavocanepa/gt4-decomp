@@ -4,40 +4,11 @@
  * across its keys (abs(len) is a key's duration). mode 0 loops, mode 1 ping-pongs (dir is the step) and
  * mode 2 plays once, holding at the ends. Crossing a key with a negative length stops the track
  * (stop++, time 0). The track's time, ratio (1 - time / current key length) and changed flag are updated. */
-struct Key { float len; float val; };
+#include "animation_tracks.h"
 
 static inline float absf(float a) { float r; __asm__("abs.s %0, %1" : "=f"(r) : "f"(a)); return r; }
 
 static inline float maxf(float a, float b) { float r; __asm__("max.s %0, %1, %2" : "=f"(r) : "f"(a), "f"(b)); return r; }
-
-struct Item {
-    unsigned short key;
-    unsigned short mode;
-    char pad4[2];
-    unsigned short count;
-    char pad8[4];
-    Key *keys;
-    unsigned short cur;
-    unsigned short next;
-    float time;
-    float ratio;
-    short stop;
-    signed char dir;
-    unsigned char flag;
-
-    void update(float dt);
-};
-
-struct Table {
-    unsigned short count;
-    char pad[2];
-    unsigned int entries;   /* file offset, relocated to an address by func_00499418 */
-
-    Item *item(int i) const { return (Item *)(i * sizeof(Item) + entries); }
-
-    void update(int key, float dt);
-};
-struct Obj { char pad[0x24]; Table *t; };
 
 inline void Item::update(float dt)
 {

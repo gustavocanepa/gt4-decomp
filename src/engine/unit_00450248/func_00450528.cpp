@@ -1,19 +1,19 @@
-typedef int s32;
+/* Forwards to func_004992F8 for the object's asset, if it has one: the animation tracks with this key
+   (every track when key < 0) each lose one stop. */
+struct Obj;
 
 struct SomeStruct {
     char pad[0x1C];
-    s32 unk1C;
+    Obj *unk1C;
 };
 
-extern void func_004992F8(s32);
+extern "C" void func_004992F8(Obj *, int key);
 
-void func_00450528(struct SomeStruct *arg0) {
-    s32 temp_v0;
-
+extern "C" void func_00450528(SomeStruct *arg0, int key) {
     if (arg0 != 0) {
-        temp_v0 = arg0->unk1C;
-        if (temp_v0 != 0) {
-            func_004992F8(temp_v0);
+        Obj *obj = arg0->unk1C;
+        if (obj != 0) {
+            func_004992F8(obj, key);
         }
     }
 }
