@@ -2,16 +2,19 @@
 #define GT4_ANIMATION_TRACKS_H
 
 /* Keyframe animation tracks of a loaded asset (the object func_00498B28 relocates, which keeps its
- * track table at +0x24). Shared by func_00498F18, func_00498F88, func_004992F8 and func_00499370.
- * Names are inferred from those functions. */
-struct Key { float len; float val; };
+ * track table at +0x24). Shared by func_00498F18, func_00498E48, func_00498F88, func_004992F8 and func_00499370.
+ * Names are inferred from those functions. func_00499418 relocates entries, out, keys and image. */
+struct Key {
+    float len;              /* duration; negative: the track stops here */
+    unsigned int *image;    /* the key's image: Item::size words, four bytes each */
+};
 
 struct Item {
     unsigned short key;
     unsigned short mode;
-    char pad4[2];
-    unsigned short count;
-    char pad8[4];
+    unsigned short size;    /* words in each image */
+    unsigned short count;   /* number of keys */
+    unsigned int *out;      /* the blended image */
     Key *keys;
     unsigned short cur;
     unsigned short next;
