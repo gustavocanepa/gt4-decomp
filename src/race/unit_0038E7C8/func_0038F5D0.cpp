@@ -18,7 +18,7 @@ extern "C" void func_004A2808(int,float);
 extern "C" void func_004A2980(int);
 extern "C" void func_004A3998(int,float);
 extern "C" void func_004A4910();
-extern "C" void RaceEntryCar__update(int);
+extern "C" void pglMatrixMode(int);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void pglPushAttrib(int);
@@ -32,9 +32,9 @@ extern "C" void func_0038F5D0(ModelLights *self,Mat *mat,void *buffer,Light *lig
     Vec transformed[6];
     int entryIndex=0;
     pglPushAttrib(0x8c7);
-    RaceEntryCar__update(1); func_004A53F8(); func_004A7454();
+    pglMatrixMode(1); func_004A53F8(); func_004A7454();
     func_004A5A90(-0.9f,0.9f,-0.9f,0.9f,-1.0f,1.0f);
-    RaceEntryCar__update(0); func_004A53F8(); func_004A7454();
+    pglMatrixMode(0); func_004A53F8(); func_004A7454();
     func_004A7890(-1.0f,1.0f,-1.0f);
     VE *e=light->vt+3;
     e->fn((char *)light+e->delta,0.0f);
@@ -65,6 +65,6 @@ extern "C" void func_0038F5D0(ModelLights *self,Mat *mat,void *buffer,Light *lig
         func_0038F408(destVec,sourceVec,*fieldG);
     }
     func_0049BBF0();func_004A2980(-1);func_004AB040(6);func_004A1638(15);
-    RaceEntryCar__update(1);func_004A5400();RaceEntryCar__update(0);func_004A5400();
+    pglMatrixMode(1);func_004A5400();pglMatrixMode(0);func_004A5400();
     func_004A5688();func_0049FE28();func_004A4910();
 }

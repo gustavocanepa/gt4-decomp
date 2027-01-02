@@ -59,7 +59,7 @@ extern "C" void func_004A1638(s32);
 extern "C" void func_004A2808(s32, f32);
 extern "C" void func_004A29A8(s32);
 extern "C" void func_004A2A10(s32);
-extern "C" void func_004A5348(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A6668(f32, f32, f32, f32, f32, f32, f32, f32);
@@ -100,7 +100,7 @@ extern "C" void func_00216988(Tex *self, Rect *rect) {
                   (f32)(self->x + self->w) + half, (f32)(self->y + self->h) + off);
     Mtx m;
     func_004A7550(&m);
-    func_004A5348(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7698(&m);
     func_004A7A00();
@@ -108,7 +108,7 @@ extern "C" void func_00216988(Tex *self, Rect *rect) {
     Mtx inv;
     func_00216660(&inv, &m);
     func_004A5400();
-    func_004A5348(0);
+    pglMatrixMode(0);
     func_001056A0(self);
     func_004A1638(6);
     func_004A2808(0x44, 1.0f);

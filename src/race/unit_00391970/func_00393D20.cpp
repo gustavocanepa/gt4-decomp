@@ -107,7 +107,7 @@ void func_004A3230(s32);
 void func_004A40B0(f32, f32);
 void func_004A4550(s32, s32);
 void func_004A4910(void);
-void RaceEntryCar__update(s32);
+void pglMatrixMode(s32);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A59B8(f32, f32, f32, f32, f32, f32, f32);
@@ -186,11 +186,11 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
     f32 cosv;
     if (small) {
         f32 fw = (f32)bw;
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A7454();
         f32 fh = (f32)bh;
         func_004A5A90((f32)-bw * 0.5f, fw * 0.5f, (f32)-bh * 0.5f, fh * 0.5f, 0.0f, 20.0f);
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A7454();
         f32 aspect = fw / fh;
         if (sx / sy < aspect)
@@ -202,7 +202,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
         func_004A79B0(90.0f);
     } else {
         f32 fw = (f32)bw;
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A7454();
         f32 fh0 = (f32)h;
         f32 angle = 158.0f;
@@ -212,7 +212,7 @@ extern "C" void func_00393D20(Obj *self, s32 index, GSBuffer *dst, s32 w, s32 h,
         f32 half = fw * 0.5f;
         s32 negHeight = -bh;
         func_004A59B8((f32)-bw * 0.5f, half, (f32)negHeight * 0.5f, fh * 0.5f, 0.01f, dist + half, dist);
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A7454();
         f32 zoom = fh0 * 30.0f * 0.03125f;
         func_004A7844(0.0f, 0.0f, -dist);

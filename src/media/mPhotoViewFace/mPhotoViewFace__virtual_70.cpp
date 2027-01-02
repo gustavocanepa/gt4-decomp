@@ -13,7 +13,7 @@ extern "C" {
 void mWidget__virtual_70(void *,View *,int);
 Race *func_001BD3C8(View *) throw();
 float func_002313E0(View *); float func_00231400(View *); float func_00231420(View *); float func_00231440(View *);
-void RaceEntryCar__update(int); void func_004A53F8(); void pglPushAttrib(int); void func_004A2980(int); void func_004A3078(int); void func_004A3088(float); void pglFrontFace(int);
+void pglMatrixMode(int); void func_004A53F8(); void pglPushAttrib(int); void func_004A2980(int); void func_004A3078(int); void func_004A3088(float); void pglFrontFace(int);
 void func_003C7DA8(Race *); int func_001052E0(void *,int,int,int); void func_00105338(void *,void *,int);
 void func_0033E368(Race *,void *,void *,float,int); void func_003C7A50(Race *,void *); int func_003C7838(Race *);
 float func_003784B8(Camera *,float,float,float,float);
@@ -37,7 +37,7 @@ extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) 
  input.x=x; input.y=y; input.w=w; input.h=h;
  Rect r(0.0f,0.0f,0.0f,0.0f);
  project(view,&r,&input);
- RaceEntryCar__update(1);func_004A53F8();RaceEntryCar__update(0);func_004A53F8();
+ pglMatrixMode(1);func_004A53F8();pglMatrixMode(0);func_004A53F8();
  pglPushAttrib(0xc1);func_004A2980(-1);func_004A3078(0);func_004A3088(1.0f);pglFrontFace(0);
  Camera *cam=camera(race);
  int *params=&cam->a;
@@ -70,7 +70,7 @@ extern "C" void mPhotoViewFace__virtual_70(void *arg0, View *view, int enabled) 
  if(*(int*)(D_00622F4C+0x38cc4)) rad=r.w*0.75f*0.5f; else rad=half;
  func_004A4810(0,0,b.a[4]+b.a[6]-1);func_004A4810(1,0,b.a[5]+b.a[7]-1);
  func_004A6668(mid-rad,r.y,mid+rad,r.y+r.h,0.0f,0.0f,(float)width,(float)(height-1));
- func_004A5400();RaceEntryCar__update(1);func_004A5400();RaceEntryCar__update(0);
+ func_004A5400();pglMatrixMode(1);func_004A5400();pglMatrixMode(0);
  func_004AB040(15);func_004A1638(17);func_004A1638(6);func_004A2808(0x44,1.0f);
  func_00105280(&c,2);func_00105280(&b,2);
  }

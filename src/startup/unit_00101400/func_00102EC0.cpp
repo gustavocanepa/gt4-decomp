@@ -10,7 +10,7 @@ extern "C" void func_0049CC48(s32);
 extern "C" void pgluTriangleStrip3fv(s32, void *, void *, s32, s32, s32);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A2808(s32, float);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A5A90(float, float, float, float, float, float);
@@ -22,11 +22,11 @@ extern "C" void func_00102EC0(V4 *arg0) {
     float one = 1.0f;
     Q *s1 = D_00618304;
     s32 s2 = s1->f18;
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7454();
     func_004A5A90(-320.0f, 320.0f, -224.0f, 224.0f, -1.0f, one);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     func_004A7454();
     func_004AB040(0xF);
@@ -41,8 +41,8 @@ extern "C" void func_00102EC0(V4 *arg0) {
     func_0049CC48(s2);
     func_004AA1D8(arg0->x, arg0->y, arg0->z, arg0->w);
     pgluTriangleStrip3fv(4, D_00618340, D_00618400, 0, 0, 0);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5400();
 }

@@ -56,7 +56,7 @@ void *func_003CC840(void *) throw();
 void func_003CC498(void *, void *, void *, s32);
 void *func_0034C190(void *, s32);
 s32 func_003CF5C8(void *, s32, void *, s32, s32);
-void RaceEntryCar__update(s32);
+void pglMatrixMode(s32);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A7454(void);
@@ -164,7 +164,7 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
         if (busy)
             continue;
         s32 redraw = 1;
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A53F8();
         func_004A7454();
         CrewState *crew = (CrewState *)(self + 8);
@@ -263,17 +263,17 @@ extern "C" void func_003D1BE0(Pitmen *pit, s32 view, void *race, s32 arg)
             fm->m[0][3] = 0.0f; fm->m[1][3] = 0.0f; fm->m[2][3] = 0.0f; fm->m[3][3] = 1.0f;
             func_004A7698(&world);
             func_004A53F8();
-            RaceEntryCar__update(1);
+            pglMatrixMode(1);
             func_004A53F8();
             func_0049AB58(0.01f);
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             func_004A7698(fm);
             func_004A29A8(0);
             func_003D0BD0(func_003CC920(self), 0, *(const BoneMatrix **)(slot + 0x540), (float *)pos);
             func_004A29A8(1);
-            RaceEntryCar__update(1);
+            pglMatrixMode(1);
             func_004A5400();
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             func_004A5400();
             if (kind >= 0) {
                 setLightKind(kind);

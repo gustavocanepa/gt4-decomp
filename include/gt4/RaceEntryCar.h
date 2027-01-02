@@ -27,7 +27,6 @@ public:
     void copyVehicleModel(const VehicleModel *);  /* 0x003B5020 */
     void toGhost(RaceEntryCar &, bool);  /* 0x003B5070 */
     s32 checkToGhost();  /* 0x003B52A0 */
-    void update();  /* 0x004A5348 */
 };
 #else
 struct RaceEntryCar {
@@ -49,7 +48,6 @@ s32 RaceEntryCar__updateBodyColor(struct RaceEntryCar *);
 void RaceEntryCar__copyVehicleModel(struct RaceEntryCar *, const struct VehicleModel *);
 void RaceEntryCar__toGhost(struct RaceEntryCar *, struct RaceEntryCar *, s32);
 s32 RaceEntryCar__checkToGhost(struct RaceEntryCar *);
-void RaceEntryCar__update(struct RaceEntryCar *);
 #ifdef __cplusplus
 }
 #endif

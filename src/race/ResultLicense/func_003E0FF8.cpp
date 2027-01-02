@@ -47,7 +47,7 @@ void func_004A2C58(s32, s32, float);
 void func_004A3088(float);
 void func_004A3998(s32, float);
 void func_004A4550(s32, s32);
-void RaceEntryCar__update(s32);
+void pglMatrixMode(s32);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A6788(float, float, float, float, float, float, float, float);
@@ -101,11 +101,11 @@ void ResultLicense::renderTrophy(GSBuffer *target) {
     func_004A2980(-1);
     func_004A3088(1.0f);
     func_004AB040(4);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7454();
     func_0049AC00(50.0f, fixAspect(640.0f / 448.0f, D_006184D0.wide), 0.1f, 100.0f);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     setupLights();
     s32 passes = 3;
     for (s32 i = 0; i < passes; i++) {
@@ -140,9 +140,9 @@ void ResultLicense::renderTrophy(GSBuffer *target) {
         func_004A3998(6, 1.0f / (float)(i + 1));
         func_004A5400();
     }
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004AB040(5);
     func_004A1638(6);
     func_004A2980(0xFFFFFF);

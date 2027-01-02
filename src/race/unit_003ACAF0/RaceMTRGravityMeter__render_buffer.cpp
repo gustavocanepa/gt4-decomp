@@ -19,7 +19,7 @@ void func_004A2980(int);
 void func_004A29A8(int);
 void func_004A3078(int);
 void func_004A3230(int);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8();
 void func_004A5400();
 void pglPushAttrib(int);
@@ -55,11 +55,11 @@ extern "C" void RaceMTRGravityMeter__render_buffer(Self *s, Buffer *b) {
     float height = (float)h;
     func_004A29A8(0);
     func_004A2808(0x44, 0.0f);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7454();
     func_004A5A90(0.0f, width, height, 0.0f, -1.0f, 1.0f);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     func_004A7454();
     func_003AF4F8(s->back, 0.0f, 0.0f, width, height, 0, 0);
@@ -75,8 +75,8 @@ extern "C" void RaceMTRGravityMeter__render_buffer(Self *s, Buffer *b) {
     func_003AF2F0(s->vertical, x, 0.0f, 2, 0, 0, 0);
     func_004AB040(4);
     func_004A5400();
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5688();
 }

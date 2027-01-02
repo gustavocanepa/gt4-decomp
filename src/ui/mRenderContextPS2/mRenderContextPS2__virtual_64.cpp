@@ -48,7 +48,7 @@ void func_0049CE68(int);
 void func_001FE5B0(void *, Holder *);
 void func_004A60B0(float, float, float, float);
 void func_0049F7D8(float, float, float, float, float, float);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8(void);
 void func_004A7454(void);
 int func_00105818(void *);
@@ -137,7 +137,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     float half = 0.5f;
     func_0049F7D8(0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
     Cam *cam = static_cast<Cam *>(func_0021A798(view));
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7454();
     float cx = out.x + out.w * half;
@@ -153,7 +153,7 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
     float t = func_0057D380(fov);
     func_004A59B8(-cx, right, bottom, cy, nearz, farz, hh / t);
     func_00107328(D_006184D0);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     func_004A2980(0xFFFFFF);
     func_004A3078(0x80000000);
@@ -201,9 +201,9 @@ extern "C" void mRenderContextPS2__virtual_64(Self *self, View *view, View *othe
         func_004A6788(zero, zero, tw, th, res->x, res->y, res->x + res->w, res->y + res->h);
     }
     func_0049CE68(0);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5400();
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
     func_001055C0(&a);
     func_001055C0(&b);

@@ -25,7 +25,7 @@ void func_0044EEA8(void *); void func_0044EF18(void *,float,float,float); void C
 int ModelSet2__texLOD(int); void func_004568A0(float); void func_004568B0(float); void func_004568C0(void *); void func_00456918(float);
 void func_004A1638(int); void func_004A19B0(int); void pglFrontFace(int); void func_004A26F0(int);
 void func_004A2808(int,float); void func_004A2980(int); void func_004A29A8(int); void func_004A3078(int); void func_004A3088(float); void func_004A3230(int);
-void func_004A40B0(float,float); void func_004A4550(int,int); void RaceEntryCar__update(int); void func_004A53F8(); void func_004A5400(); void pglPushAttrib(int); void func_004A5688(); void func_004A7454(); void func_004AA4A0(); void func_004AB040(int);
+void func_004A40B0(float,float); void func_004A4550(int,int); void pglMatrixMode(int); void func_004A53F8(); void func_004A5400(); void pglPushAttrib(int); void func_004A5688(); void func_004A7454(); void func_004AA4A0(); void func_004AB040(int);
 }
 extern "C" void func_001D5C00(Obj *o,int arg) {
  char root[0x40]; Temp u;
@@ -40,21 +40,21 @@ extern "C" void func_001D5C00(Obj *o,int arg) {
  Buf *other=&g->other;
  func_001052E0(root,0,256,256);
  func_001D5258(o); func_001D5408(o);
- RaceEntryCar__update(1); func_004A53F8();
+ pglMatrixMode(1); func_004A53F8();
  if(func_00427E18(sub,o->id)) {
   func_004A7454();
   func_00427FE8(sub,o->id,0,o->alpha,(float)view->w/(float)func_00105818(view),0.1f,100.0f,0.0f);
   func_00107328((char*)g-0x3c);
  }
- RaceEntryCar__update(0); func_004A53F8();
+ pglMatrixMode(0); func_004A53F8();
  if(func_004278B8(sub,o->id)) { func_004A7454(); func_00427A70(sub,o->id,o->alpha,0,0.0f); }
  if(o->flag) {
-  RaceEntryCar__update(1); func_004A53F8(); RaceEntryCar__update(0); func_004A53F8();
+  pglMatrixMode(1); func_004A53F8(); pglMatrixMode(0); func_004A53F8();
   Camera *c=&u.cam;
   func_0044EEA8(c); func_0044EF18(c,o->x,o->y,o->z);
   float zero=0.0f; c->a=zero; c->b=zero;
   func_0044EB10(root,c,func_001D5AE8,o,128,256,view->a);
-  func_004A5400(); RaceEntryCar__update(1); func_004A5400(); RaceEntryCar__update(0);
+  func_004A5400(); pglMatrixMode(1); func_004A5400(); pglMatrixMode(0);
   c->vt=D_006883F8; CameraBase__structor_1(c,0);
  }
  float total=0.0f;
@@ -71,6 +71,6 @@ extern "C" void func_001D5C00(Obj *o,int arg) {
   func_001D6378(o,view,c,b,(arg+1)*2);
   func_00105280(c,2);func_00105280(b,2);
  }
- func_001D6220(o,view);func_004A5400();RaceEntryCar__update(1);func_004A5400();func_004A1638(6);func_004A2808(0x44,1.0f);
+ func_001D6220(o,view);func_004A5400();pglMatrixMode(1);func_004A5400();func_004A1638(6);func_004A2808(0x44,1.0f);
  func_004AB040(5);func_004AB040(4);func_004AB040(100);func_004A29A8(0);func_004AB040(15);func_004A5688();func_00105280(root,2);
 }

@@ -3,7 +3,7 @@
 void *memcpy(void *, const void *, unsigned int);
 
 extern "C" {
-void RaceEntryCar__update(s32);
+void pglMatrixMode(s32);
 s32 func_004A6100(f32, f32, f32, f32);          /* extern */
 s32 func_004A74B4(s32);                         /* extern */
 
@@ -16,9 +16,9 @@ struct func_003D6930_arg0 {
 };
 
 void func_003D6930(char *arg0) {
-    RaceEntryCar__update(2);
+    pglMatrixMode(2);
     func_004A74B4((s32)(arg0 + 4));
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A6100(((struct func_003D6930_arg0 *)arg0)->unk44, ((struct func_003D6930_arg0 *)arg0)->unk48, ((struct func_003D6930_arg0 *)arg0)->unk4C, ((struct func_003D6930_arg0 *)arg0)->unk50);
 }
 

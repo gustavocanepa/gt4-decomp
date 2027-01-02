@@ -1,4 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* Fills one frame's sound parameters for a car: volumes, pitches, positions and 11 levels. The mixer
+ * func_00392640 reads them. Called from RacePS2Base::updateRace. The original name is unknown
+ * (knowledge/race-car-sound.md). */
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -91,7 +94,7 @@ static inline void callVoidF(Camera *c, int off, f32 a) {
 
 extern "C" void RaceCarSound__playStop(void *, s32);
 extern "C" void RaceCarSound__playStart(void *);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A7454(void);
 extern "C" void func_00372080(Camera *, s32);
 extern "C" f32 func_00344798(Automobile *, f32);
@@ -142,7 +145,7 @@ static inline void silence(PlayerParam &p, f32 zero, f32 pitch) { set(p, zero, p
 
 /*
  * Per-frame car sound update of a race entry (inferred; GT HD's medium-confidence name for this
- * address is pglMatrixMode, kept as the symbol). Builds the parameter block that the car sound
+ * address is func_003B5E80, kept as the symbol). Builds the parameter block that the car sound
  * mixer func_00392640 consumes on the stack:
  *  - starts/stops the sound with the camera, and points a split-screen camera at this car;
  *  - Doppler pitch from the car and camera positions and their previous positions (0x1.618bfp+2,
@@ -157,7 +160,7 @@ static inline void silence(PlayerParam &p, f32 zero, f32 pitch) { set(p, zero, p
  * The wheel emitters are declared with their float parameters first: the EE passes the same
  * registers, and the original's argument copies follow that order.
  */
-extern "C" void pglMatrixMode(RaceEntryCar *self, Camera *camera, s32 muted) {
+extern "C" void func_003B5E80(RaceEntryCar *self, Camera *camera, s32 muted) {
     Info info;
     Vec pos;
     u16 rpm;
@@ -172,7 +175,7 @@ extern "C" void pglMatrixMode(RaceEntryCar *self, Camera *camera, s32 muted) {
     if (several(camera)) {
         s32 index = self->index;
         if (index < camera->count) {
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             func_004A7454();
             s32 target = index;
             CameraTarget *targets = (CameraTarget *)camera;

@@ -21,7 +21,7 @@ void func_004A1638(int);
 void func_004A2980(int);
 void func_004A3078(int);
 void func_004A3230(int);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A5A90(float, float, float, float, float, float);
 void func_004A7454();
 void func_004AB040(int);
@@ -70,11 +70,11 @@ extern "C" void func_003DA150(char *arg0) {
             }
             var_s2 = (u8 *)(arg0 + 0x358);
             if (*var_s2 != 0) {
-                RaceEntryCar__update(1);
+                pglMatrixMode(1);
                 func_004A7454();
                 var_f13 = width(&D_006184D0);
                 func_004A5A90(0.0f, var_f13, 480.0f, 0.0f, -1.0f, 1.0f);
-                RaceEntryCar__update(0);
+                pglMatrixMode(0);
                 func_004A7454();
                 var_f12 = scale(&D_006184D0);
                 func_0044E390(D_00623838, var_f12, 1.0f);
