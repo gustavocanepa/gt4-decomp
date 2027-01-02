@@ -47,6 +47,15 @@ command = 'bash {tools}/cc_as.sh "$HOME/.local/share/gt4/ee-gcc2.96/bin/ee-as -G
 archive = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.xz"
 needs = { "ee-gcc2.96" = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz" }
 
+# The SDK's compiler with the later assembler (the one in Sony's ee-gcc 3.2, 2004-09-21): it expands gcc's
+# unaligned-word macros (ulw/usw) right half first, as the module loader has them (0058B8E8). See the
+# 2.96 entries with the same assembler below.
+[compilers."ee-gcc2.9-as2004"]
+dir = "~/.local/share/gt4/compilers/ee-gcc2.9-991111"
+command = 'bash {tools}/cc_as.sh "$HOME/.local/share/gt4/compilers/ee-gcc3.2-040921/bin/ee-as -G0" "{dir}/bin/ee-gcc -O2 -G0 -fno-exceptions -Iinclude"'
+archive = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.xz"
+needs = { "ee-gcc3.2-040921" = "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc3.2-040921.tar.xz" }
+
 # The later 991111-01 build of the SDK compiler: same code generation as ee-gcc2.9-991111, but it
 # pads `div.s` with two nops when the divisor/dividend was just loaded (the EE divide hazard), as
 # retail SDK float code does (005B8DF8).

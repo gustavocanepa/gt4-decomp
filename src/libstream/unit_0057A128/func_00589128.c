@@ -1,17 +1,16 @@
 /* compiler: ee-gcc2.9-991111 */
+#include "module_relocation.h"
 struct Ops { int x0,x4; int (*begin)(int,int,unsigned); int (*section)(int,int,unsigned); };
 struct Request { char pad[0x18]; unsigned mode; int option; char pad20[16]; struct Ops *ops; int context; };
 struct Info { int type; unsigned base; int x8,xc; unsigned entry,init,gp; unsigned text,data,bss,fini,x2c,x30; };
 struct Elf { char pad[0x20]; unsigned shoff; char pad24[10]; unsigned short shentsize,shnum; char pad32[38]; unsigned offset; char pad5c[8]; unsigned filesz; char pad68[56]; };
 struct Section { unsigned name,type,flags,addr,offset,size,link,info,align,entsize; };
-struct Reloc { unsigned offset; unsigned char type; unsigned char extra[3]; };
 int func_00588C68(struct Ops *,int,int,int,void *,unsigned,int *);
 void *func_0058B1B8(void);
 void func_0058B1C0(void *);
 int func_005898C0(struct Elf *,struct Info *,unsigned char,int,int *);
 void *func_0058B138(int,unsigned,int);
 void func_0058B140(void *);
-void func_0058B8E8(unsigned,void *,unsigned,unsigned,unsigned);
 void *func_005A48D8(void *,int,unsigned);
 void func_0058B260(struct Info *,void *);
 void func_00589A70(void *,int);

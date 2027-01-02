@@ -1,9 +1,9 @@
 /* compiler: ee-gcc2.9-991111 */
+#include "module_relocation.h"
 struct Ent { int p0; int p4; int p8; int pc; int p10; unsigned p14; int p18; int p1c; int p20; unsigned p24; };
 struct Sec { char pad[0x24]; int p24; int pad2[2]; unsigned p30; unsigned p34; };
 struct Hdr { char pad[0x1c]; int p1c; int p20; char pad2[0xC]; unsigned short p30; };
 struct Blk { int p0; int p4; int p8; int pc; int p10; int p14; int p18; int p1c; int p20; int p24; int p28; int p2c; int p30; };
-extern void func_0058B8E8(int, void *, unsigned, int, int);
 extern void func_005A4724(int, void *, unsigned);
 extern void func_005A48D8(int, int, unsigned);
 
@@ -30,7 +30,7 @@ void func_0058B770(struct Hdr *h, struct Blk *b, int n) {
             if (en->p4 == 9) {
                 unsigned cnt = en->p14 / en->p24;
                 struct Ent *o = (struct Ent *)tab + en->p1c;
-                func_0058B8E8(n, (char *)h + en->p10, cnt, o->pc, o->p14);
+                func_0058B8E8(n, (struct Reloc *)((char *)h + en->p10), cnt, o->pc, o->p14);
             }
             i++;
         } while (i < h->p30);
