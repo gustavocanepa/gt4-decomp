@@ -2,7 +2,7 @@ struct Vec{float x,y,z;};
 struct Self{char unknown0[0x1c];Vec linear,angular;char unknown34[0x10];unsigned char index;};
 struct Params{char unknown0[3];signed char count;float ix,iy,iz;char unknown10[0x84];float mass;};
 extern char* D_006D6054;extern float D_006A396C;
-extern "C" void func_003E3840(Self*,int,const Vec*);
+extern "C" int func_003E3840(Self*,int,const Vec*);
 extern "C" void func_003E3218(Self*);
 inline float inverseRoot(float a,float b){float r;__asm__("rsqrt.s %0,%1,%2":"=f"(r):"f"(a),"f"(b));return r;}
 inline Params*params(Self*s){return (Params*)(D_006D6054+160*s->index+32);}

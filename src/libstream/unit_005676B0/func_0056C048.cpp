@@ -12,7 +12,7 @@ struct Sub {
 struct Audio {
  Mode **mode; void *low; int n8,nC,n10,n14,n18,first;
  int n20,enh,scratch; int *lowout; int n30; int *high;
- void *p38,*p3C,*p40,*p44; int *exc;
+ int *p38,*p3C,*p40,*p44; int *exc;
  short *lsp,*old,*interp,*lpc; int *mem,*pi;
  int select; Sub **subs; int sub;
 };
@@ -29,13 +29,14 @@ extern "C" void func_0056D5D0(short *,int,int);
 extern "C" void func_0056D3B0(short *,short *,int,int);
 extern "C" void func_0056DD70(short,short *,short *,int);
 extern "C" void func_0056DDE0(int *,int *,int,int);
-extern "C" int func_0056DE38(int *,int);
-extern "C" void func_0056DF58(int *,short *,short *,int *,int,int,int *);
-extern "C" void func_0056E170(int *,short *,int *,int,int,int *);
-extern "C" void func_0056E2C0(int *,void *,void *,int,int,void *,int);
+extern "C" short func_0056DE38(const int *,int);
+extern "C" void func_0056DF58(const int *,const short *,const short *,int *,int,int,int *);
+extern "C" void func_0056E170(const int *,const short *,int *,int,int,int *);
+extern "C" void func_0056E2C0(const int *,const short *,int *,int,int,int *,int);
 extern "C" void *func_005A48D8(void *,int,unsigned);
 extern "C" float func_0057D488(float);
-extern char D_006CAE80[],D_006CAF00[],D_006CAF80[];
+extern const short D_006CAE80[],D_006CAF00[];
+extern char D_006CAF80[];
 extern unsigned short D_006CAE60[];
 static inline int peek(void *bits) { if(func_00567C48(bits)<=0) return 0; return func_00567BE8(bits); }
 extern "C" int func_0056C048(Audio *h,void *bits,void *out) {
