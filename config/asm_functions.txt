@@ -231,7 +231,7 @@
 0049f658 vector/MMI code, 44 asm statements (was func_0049F658.cpp)
 0049f7d8 vector/MMI code, 58 asm statements (was func_0049F7D8.cpp)
 0049ffa0 vector/MMI code, 13 asm statements (was func_0049FFA0.cpp)
-004a5348 vector/MMI code, 10 asm statements (was RaceEntryCar__update.cpp)
+004a5348 vector/MMI code, 10 asm statements (pglMatrixMode, was RaceEntryCar__update.cpp)
 004a72f0 vector/MMI code, 8 asm statements (was func_004A72F0.cpp)
 004abd40 vector/MMI code, 8 asm statements (was func_004ABD40.cpp)
 004abec0 vector/MMI code, 21 asm statements (was func_004ABEC0.cpp)

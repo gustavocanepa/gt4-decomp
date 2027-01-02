@@ -72,7 +72,7 @@ extern "C" void func_004A2808(s32, f32);
 extern "C" void func_004A3078(s32);
 extern "C" void func_004A3230(s32);
 extern "C" void func_004A4550(s32, s32);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void pglPushAttrib(s32);
@@ -105,9 +105,9 @@ extern "C" void func_00120CF0(Obj *self, s32 arg1, Rect *rc) {
     rt.setFormat(0);
     rt.create();
     pglPushAttrib(0x887);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     s32 oldW;
     s32 oldH;
@@ -136,10 +136,10 @@ extern "C" void func_00120CF0(Obj *self, s32 arg1, Rect *rc) {
     func_004AB040(6);
     func_004AB040(3);
     func_004AB040(0xF);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A7454();
     func_004A5A90(self->f2D4, self->f2DC, self->f2D8, self->f2E0, -100.0f, 100.0f);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A7454();
     s32 n0 = 0;
     if (func_00123500(0)->f1D0 == 0) {
@@ -198,9 +198,9 @@ extern "C" void func_00120CF0(Obj *self, s32 arg1, Rect *rc) {
         f->f1C = (f32)oldW;
         f->f20 = (f32)oldH;
     }
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5400();
     func_004A5688();
     pglPushAttrib(0x887);

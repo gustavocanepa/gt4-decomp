@@ -47,7 +47,7 @@ extern "C" void func_00456918(f32);                     /* extern */
 extern "C" void func_004A1638(int);                     /* extern */
 extern "C" void func_004A3078(int);                     /* extern */
 extern "C" void func_004A3230(int);                     /* extern */
-extern "C" void RaceEntryCar__update(int);                     /* extern */
+extern "C" void pglMatrixMode(int);                     /* extern */
 extern "C" void func_004A7454();                            /* extern */
 extern "C" void func_004A7890(f32, f32, f32);           /* extern */
 extern "C" void func_004AB040(int);                     /* extern */
@@ -104,7 +104,7 @@ extern "C" void RacePS2Base__render_world_split(char *arg0, char *arg1, s32 arg2
     func_00105708(&sp_.sp40);
     func_004A3078(0);
     func_004A3230(3);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A7454();
     var_f1 = M2C_FIELD(temp_s3, f32 *, 0x20);
     if (arg2 != 0) {
@@ -117,7 +117,7 @@ extern "C" void RacePS2Base__render_world_split(char *arg0, char *arg1, s32 arg2
     temp_f20 = func_001058E8(arg1);
     func_004A7890((temp_f20 / func_001058E8(&D_0061850C.v[D_0061850C.cur])) * fparg0, fparg0, 1.0f);
     func_00456918(1.0f);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A7454();
     temp_v0_2 = M2C_FIELD(temp_s5, char **, 0) + 0x18;
     M2C_FIELD(temp_v0_2, void (**)(char *, f32), 4)(temp_s5 + M2C_FIELD(temp_v0_2, s16 *, 0), 0);

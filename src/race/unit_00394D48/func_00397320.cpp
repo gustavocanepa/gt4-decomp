@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern "C" void RaceEntryCar__update(s32 mode);
+extern "C" void pglMatrixMode(s32 mode);
 extern "C" void func_004A53F8();
 extern "C" void func_0049AB58(float shift);
 extern "C" void ModelSet2__begin(void *obj, s32 arg1);
@@ -28,7 +28,7 @@ struct ObjA {
 
 extern "C" void func_00397320(ObjA *arg0, Vec4 *arg1) {
     if (arg0->unkAC != 0) {
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A53F8();
         func_0049AB58(0.005f);
         s32 s0 = arg0->unkAC->unk7C;
@@ -37,6 +37,6 @@ extern "C" void func_00397320(ObjA *arg0, Vec4 *arg1) {
         ModelSet2___render(arg0->unkAC, 0, s0);
         ModelSet2__end(arg0->unkAC);
         func_004A5400();
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
     }
 }

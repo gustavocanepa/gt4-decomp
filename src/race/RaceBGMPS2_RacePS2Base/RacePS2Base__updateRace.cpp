@@ -12,9 +12,9 @@ struct Obj;
 
 extern "C" void RaceBase__updateRace(void *);
 extern "C" void RacePS2Base__updateVolume(void *);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A7454(void);
-extern "C" void pglMatrixMode(void *, void *, s32);
+extern "C" void func_003B5E80(void *, void *, s32);
 extern "C" void func_003B5E10(void *);
 extern "C" void RaceCourseSound__playUpdate(void *, void *);
 
@@ -31,7 +31,7 @@ extern "C" void RacePS2Base__updateRace(char *arg0) {
     VEntry *e1 = (VEntry *)(*(char **)(arg0 + 0x64) + 0xD0);
     char *s5 = ((GetFn)e1->fn)(arg0 + e1->delta, 0);
     if (*(s32 *)(arg0 + 0xCD0) == 0) {
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A7454();
         VEntry *e2 = (VEntry *)(*(char **)s5 + 0x18);
         ((VoidFn)e2->fn)(s5 + e2->delta, 0.0f);
@@ -44,7 +44,7 @@ extern "C" void RacePS2Base__updateRace(char *arg0) {
             char *c = (char *)s6->list->items[i];
             i++;
             if (*(s32 *)(arg0 + 0xCD0) == 0 && f) {
-                pglMatrixMode(c, s5, *(s32 *)(arg0 + 0xCC8) != 0);
+                func_003B5E80(c, s5, *(s32 *)(arg0 + 0xCC8) != 0);
             }
             if (*(s32 *)(c + 0x2888) != 0) {
                 char *a2 = *(char **)(c + 0x2880);

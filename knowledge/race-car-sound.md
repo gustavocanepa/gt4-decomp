@@ -73,7 +73,7 @@ disassembly or data; [inferred] = our reading.
 | getter `float f(row, slot)` | 0x002B2AF8 | **0x003F3A68** (`func_003F3A68`, matched) | [confirmed] |
 | setter `void f(row, slot, float)` | 0x002B2B20 | **0x003F3A90** (`func_003F3A90`, matched) | [confirmed] |
 | loader: 5 rows x 24 slots, `short * 0.01f` into the float table | 0x002B2B48 loop | **0x003F3AB8** (176 bytes, matched as `SetupBrakeHeatParameters`) | [confirmed] |
-| caller that builds `level[band]` on its stack (0x2B0..0x2C8($sp)) | 0x0027E420 | **0x003B5E80** (2,944 bytes, unmatched) | [confirmed] shape: slot 3 and 5 come from the getter and are multiplied by a float in the car object |
+| caller that builds `level[band]` on its stack (0x2B0..0x2C8($sp)) | 0x0027E420 | **0x003B5E80** (2,944 bytes, matched) | [confirmed] shape: slot 3 and 5 come from the getter and are multiplied by a float in the car object |
 | float in the car object ("how far the valve is open") | +0x524 | **+0x504** | [confirmed] `lwc1 $f1, 0x504($s4)` right after the slot-3 getter call at 0x003B65FC |
 
 Values of slot 3 in v1.01 (the short, before `* 0.01`): row 0 = 1200, rows 1..3 = 0, row 4 = 400
@@ -81,9 +81,17 @@ Values of slot 3 in v1.01 (the short, before `* 0.01`): row 0 = 1200, rows 1..3 
 Which view uses which row is not established here (row index `s3` in 0x003B5E80 comes from
 `func_003FA910`) [unknown].
 
-Names do not agree: GT HD (medium confidence) calls the loader `SetupBrakeHeatParameters` and 0x003B5E80
-`pglMatrixMode`, but the loader fills a table read by a sound-level calculation, and 0x003B5E80 is a large
-per-frame function that computes the levels, so at least the second name looks wrong [inferred]. The table
+Names: GT HD (medium confidence) calls the loader `SetupBrakeHeatParameters`, but it fills a table read by a
+sound-level calculation [inferred]. The same pairing gave 0x003B5E80 the name `pglMatrixMode` and 0x004A5348 the
+name `RaceEntryCar::update`. The code contradicts both, so neither is applied:
+
+- 0x003B5E80 fills one frame's sound parameters for a car (volumes, pitches, positions, 11 levels), which
+  0x00392640 reads. It stays `func_003B5E80`; its original name is unknown.
+- 0x004A5348 takes a mode (every call in the sources passes 0, 1 or 2), saves the current matrix registers in the
+  old mode's slot and loads the new mode's. It is now `pglMatrixMode` [inferred from that role and its `pgl`
+  neighbours].
+
+The table
 may be a general per-view parameter table that more than one system reads; slot 3 may feed other turbo
 sounds besides the blow-off [unknown].
 

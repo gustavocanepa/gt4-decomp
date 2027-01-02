@@ -27,7 +27,7 @@ extern "C" void func_004A29A8(int);
 extern "C" void func_004A3078(int);
 extern "C" void func_004A3088(float);
 extern "C" void func_004A3230(int);
-extern "C" void RaceEntryCar__update(int);
+extern "C" void pglMatrixMode(int);
 extern "C" Vec *pglAllocatePacket(int);
 extern "C" void func_004A70E8(Vec *,Vec *);
 extern "C" void func_004A7454();
@@ -56,10 +56,10 @@ extern "C" void func_00194DB0(Owner *self,Face *face) {
   int i=0;
   void *model=scene->model;
   t=target(face);
-  RaceEntryCar__update(1);func_004A7454();
+  pglMatrixMode(1);func_004A7454();
   char *camera=(char *)t+0xE28;
   call(t,0x210);
-  RaceEntryCar__update(0);func_004A7454();call(t,0x218);
+  pglMatrixMode(0);func_004A7454();call(t,0x218);
   ModelSet2__render(model,0);
   func_004AB040(15);func_004AB040(4);func_004AB040(2);func_004A1638(6);func_004A2808(0x44,1.0f);
   for (;i<scene->count;i++) {

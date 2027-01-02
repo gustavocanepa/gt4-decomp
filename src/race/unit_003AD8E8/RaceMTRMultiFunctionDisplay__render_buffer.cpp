@@ -68,7 +68,7 @@ void func_004A2980(int mask);
 void func_004A29A8(int on);
 void func_004A3078(int on);
 void func_004A3230(int on);
-void RaceEntryCar__update(int mode);
+void pglMatrixMode(int mode);
 void func_004A53F8(void);
 void func_004A5400(void);
 void pglPushAttrib(int mask);
@@ -112,11 +112,11 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     func_004AB040(5);
     func_004A29A8(0);
     func_004A2808(0x44, 0.0f);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A53F8();
     func_004A7454();
     func_004A5A90(0.0f, fw, fh, 0.0f, -1.0f, 1.0f);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     func_004A7454();
     func_004AA1D8(1.0f, 1.0f, 1.0f, self->fader.get());
@@ -168,11 +168,11 @@ extern "C" void RaceMTRMultiFunctionDisplay__render_buffer(Self *self, Target *t
     D_00623838.flags = 0;
     func_0044D988(&D_00623838);
     func_004AB040(4);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5400();
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A5400();
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_0044E390(&D_00623838, sx, sy);
     func_004A5688();
 }

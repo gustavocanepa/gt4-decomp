@@ -1,6 +1,6 @@
 /* Sets up and runs a short drawing sequence on the script engine's draw context (purpose unknown; inferred only from the call order):
  * when no context object exists yet it creates one with colour 0x80ffffff, then switches draw modes, optionally installs
- * drawData, and calls func_004A74B4(drawArg) between two RaceEntryCar__update calls (name as in the symbol table). */
+ * drawData, and calls func_004A74B4(drawArg) between two pglMatrixMode calls (name as in the symbol table). */
 #include "types.h"
 
 struct Rep {
@@ -24,7 +24,7 @@ extern "C" void func_00473380(s32, s32);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004AB040(s32);
 extern "C" void func_00473750(s32, void *);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A74B4(s32);
 
 struct func_00478B30_arg0 {
@@ -52,7 +52,7 @@ extern "C" void func_00478B30(s32 *self, void *drawData, s32 drawArg) {
     if (drawData != 0) {
         func_00473750(((struct func_00478B30_arg0 *)self)->unk6E14, drawData);
     }
-    RaceEntryCar__update(0x2);
+    pglMatrixMode(0x2);
     func_004A74B4(drawArg);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
 }

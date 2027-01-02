@@ -13,7 +13,7 @@ extern Views D_0061850C;
 extern char D_00821D18[];
 extern "C" void mWidget__virtual_70(Obj *,void *,int);
 extern "C" void pglPushAttrib(int);
-extern "C" void RaceEntryCar__update(int);
+extern "C" void pglMatrixMode(int);
 extern "C" void func_004A53F8();
 extern "C" void func_004A5400();
 extern "C" void func_004A5688();
@@ -36,9 +36,9 @@ extern "C" void mSceneViewFace__virtual_70(Obj *self, void *arg, int enabled) {
     mWidget__virtual_70(self,arg,enabled);
     if (enabled) {
         pglPushAttrib(0x8C7);
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A53F8();
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A53F8();
         if (D_00618840 && self->a0 == 0) {
             if (self->b0 == 0) {
@@ -74,9 +74,9 @@ extern "C" void mSceneViewFace__virtual_70(Obj *self, void *arg, int enabled) {
             func_004A6140(0,0,c,func_00105818(v));
         }
         func_004A5688();
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A5400();
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A5400();
     }
 }

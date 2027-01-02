@@ -12,7 +12,7 @@ union VuOut {
 
 extern "C" void func_003D49D0(char *self, int renderArg, int model, int arg3, int arg4, char *extra);
 extern "C" void func_003D4AA8(char *self, float *a, float *b);
-extern "C" void RaceEntryCar__update(int mode);
+extern "C" void pglMatrixMode(int mode);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A60E0(float r, float g, float b, float a);
@@ -30,11 +30,11 @@ extern "C" void func_003D51B0(char *self, int index, int renderArg, int **table,
         VU_READ(31, m);
         float depth = -m.f[2];
         if (depth != 0.0f) {
-            RaceEntryCar__update(1);
+            pglMatrixMode(1);
             union VuOut n;
             VU_READ(28, n);
             float scale = n.f[0];
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             if (__builtin_fabsf(scale / depth) > 0.025f) {
                 int i;
                 int off = index * 16;

@@ -4,7 +4,7 @@
 #include "types.h"
 
 extern "C" s32 func_003CC8E8(void);
-extern "C" void RaceEntryCar__update(s32 arg0);
+extern "C" void pglMatrixMode(s32 arg0);
 extern "C" s32 func_003D5660(void *s);
 extern "C" void func_003D56A0(void *arg0);
 extern "C" void func_003D5728(void *a0, s32 a1, s32 a2, f32 f12, f32 f13, f32 f14, f32 f15);
@@ -15,7 +15,7 @@ extern "C" void func_003D1AA8(void *arg0, void *race, s32 passArg, s32 excludedC
     if (func_003CC8E8() == 0) {
         return;
     }
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     if (*(s32 *)(self + 0x9680) == 0) {
         return;
     }

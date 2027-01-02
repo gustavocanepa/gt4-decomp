@@ -15,7 +15,7 @@ float func_003983E0(Render*,float,float);
 void func_003E53B8(int,int);
 void func_0049AB58(float);
 void func_004A29A8(int);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8();
 void func_004A5400();
 void func_004A60E0(float,float,float,float);
@@ -35,10 +35,10 @@ extern "C" void func_003E4A28(Obj* o) {
  func_00398058(r,fa,fb);D_00621D0C=o->a;D_00621D10=o->b;
  }
  if(D_00621D24) {
- func_003E4968(o,n);RaceEntryCar__update(1);func_004A53F8();func_0049AB58(0x1.47ae14p-8f);
- RaceEntryCar__update(0);func_004A53F8();func_004A7698(n);func_004A7698(m);func_004A29A8(0);
+ func_003E4968(o,n);pglMatrixMode(1);func_004A53F8();func_0049AB58(0x1.47ae14p-8f);
+ pglMatrixMode(0);func_004A53F8();func_004A7698(n);func_004A7698(m);func_004A29A8(0);
  func_004A60E0(1,1,1,func_003983E0(r,fa,fb));func_003E53B8(o->index,1);func_004A29A8(1);
- RaceEntryCar__update(1);func_004A5400();RaceEntryCar__update(0);func_004A5400();
+ pglMatrixMode(1);func_004A5400();pglMatrixMode(0);func_004A5400();
  }
  func_004A53F8();func_004A7698(m);func_003E53B8(o->index,0);func_004A5400();
  }

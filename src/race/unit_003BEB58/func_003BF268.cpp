@@ -23,7 +23,7 @@ void func_004A2980(int);
 void func_004A29A8(int);
 void func_004A3078(int);
 void func_004A3230(int);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8();
 void func_004A5400();
 void pglPushAttrib(int);
@@ -52,10 +52,10 @@ extern "C" void func_003BF268(Self *s,Target *t,Context *ctx,int idx) {
   func_004A2980(-1); func_004A3078(0); func_004A3230(1);
   func_004A1638(6); func_004A1638(4); func_004AB040(15); func_004AB040(5); func_004A29A8(0);
   func_004A2808(0x44,0); func_004A2750(6,0); func_004A27C8(0);
-  RaceEntryCar__update(1); func_004A53F8(); func_004A7454();
+  pglMatrixMode(1); func_004A53F8(); func_004A7454();
   float tw=t->w, th=t->h;
   func_004A5A90(0,tw,th,0,-1,1);
-  RaceEntryCar__update(0); func_004A53F8(); func_004A7454();
+  pglMatrixMode(0); func_004A53F8(); func_004A7454();
   func_004A7844(tw-w*0.5f,th-h*0.5f,0);
   float scale=minf(tw/w,th/h); scale=minf(scale,1);
   func_004A7890(scale,scale,1);
@@ -70,6 +70,6 @@ extern "C" void func_003BF268(Self *s,Target *t,Context *ctx,int idx) {
    func_004A1638(4); func_004A2750(6,0.5f); func_004A27C8(0);
    func_003BF150(s,selected,1,func_003AFEC8(0x80ffffff,s->pulse*0.7f+0.3f),1);
   } else func_003BF150(s,selected,1,0x805ea8f2,1);
-  func_004AB040(4); func_004A5400(); RaceEntryCar__update(1); func_004A5400(); RaceEntryCar__update(0); func_004A5688();
+  func_004AB040(4); func_004A5400(); pglMatrixMode(1); func_004A5400(); pglMatrixMode(0); func_004A5688();
  }
 }

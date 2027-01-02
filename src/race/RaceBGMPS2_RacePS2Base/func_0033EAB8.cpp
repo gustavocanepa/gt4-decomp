@@ -50,7 +50,7 @@ void func_004A1638(s32);
 void func_004A3078(s32);
 void func_004A3088(f32);
 void func_004A3230(s32);
-void RaceEntryCar__update(s32);
+void pglMatrixMode(s32);
 void func_004A53F8();
 void func_004A5400();
 void func_004A7454();
@@ -74,13 +74,13 @@ extern "C" void func_0033EAB8(char *self, void *buf, void *cur, void *aux, f32 t
     func_004A3230(3);
     func_0033EA30(self, buf);
     func_001056A0(buf);
-    RaceEntryCar__update(1);
+    pglMatrixMode(1);
     func_004A7454();
     F(cam, 0xA08) = F(scene, 0x20);
     { V *e = entry(cam, 0x10); ((FnF)e->fn)(cam + e->d, t); }
     func_004A7698(self + 0xE36C);
     func_00456918(one);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A7454();
     { V *e = entry(cam, 0x18); ((FnF)e->fn)(cam + e->d, t); }
     func_00397CE0(scene);

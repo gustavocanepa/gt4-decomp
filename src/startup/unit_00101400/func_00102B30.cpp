@@ -12,7 +12,7 @@ extern "C" int func_00499728(void *);
 extern "C" void func_0049CC48(void *);
 extern "C" void func_004A1638(s32);
 extern "C" void func_004A2808(s32, float);
-extern "C" void RaceEntryCar__update(s32);
+extern "C" void pglMatrixMode(s32);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void func_004A5A90(float, float, float, float, float, float);
@@ -35,11 +35,11 @@ extern "C" void func_00102B30(O *self, void *arg1) {
         if (idx >= 0) {
             G *g = D_00618300;
             char *ent = g->p18 + idx * 0x28;
-            RaceEntryCar__update(1);
+            pglMatrixMode(1);
             func_004A53F8();
             func_004A7454();
             func_004A5A90(-320.0f, 320.0f, -224.0f, 224.0f, -1.0f, 1.0f);
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             func_004A53F8();
             func_004A7454();
             func_004AB040(0xF);
@@ -56,9 +56,9 @@ extern "C" void func_00102B30(O *self, void *arg1) {
             if (D_006184F0) func_004A7890(0.75f, 1.0f, 1.0f);
             func_004A7844(0.0f, -117.0f, 0.0f);
             func_00102D00((char *)self);
-            RaceEntryCar__update(1);
+            pglMatrixMode(1);
             func_004A5400();
-            RaceEntryCar__update(0);
+            pglMatrixMode(0);
             func_004A5400();
         }
     }

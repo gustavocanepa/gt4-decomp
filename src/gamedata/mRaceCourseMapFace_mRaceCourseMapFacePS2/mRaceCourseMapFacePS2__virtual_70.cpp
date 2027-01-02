@@ -64,7 +64,7 @@ void func_0049CC48(Tex *);
 void func_004A4810(int, unsigned int, unsigned int);
 void func_004A4550(unsigned, int);
 void func_004AA1D8(f32, f32, f32, f32);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8(void);
 void func_004A5400(void);
 void func_004A7844(f32, f32, f32);
@@ -148,7 +148,7 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
     func_004A4550(5, 2);
     setColor(&self->color);
     draw(r, xy, puv);
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A53F8();
     func_004A7844(cx, cy, 0.0f);
     View *view = self->view;
@@ -182,7 +182,7 @@ extern "C" void mRaceCourseMapFacePS2__virtual_70(Obj *self, Render *r) {
             }
         }
     }
-    RaceEntryCar__update(0);
+    pglMatrixMode(0);
     func_004A5400();
     func_004A1638(4);
     func_004A2750(6, 0.5f);

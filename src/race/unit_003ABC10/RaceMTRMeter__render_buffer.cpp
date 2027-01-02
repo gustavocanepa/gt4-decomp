@@ -24,7 +24,7 @@ void func_004A2980(int);
 void func_004A29A8(int);
 void func_004A3078(int);
 void func_004A3230(int);
-void RaceEntryCar__update(int);
+void pglMatrixMode(int);
 void func_004A53F8();
 void func_004A5400();
 void pglPushAttrib(int);
@@ -49,8 +49,8 @@ extern "C" void RaceMTRMeter__render_buffer(Meter *m,Buffer *buf) {
  float fh=h;
  func_004A29A8(0); func_004A2808(0x44,0.0f);
  float cx=fw*0.5f, cy=fh*0.5f;
- RaceEntryCar__update(1); func_004A53F8(); func_004A7454(); func_004A5A90(0,fw,fh,0,-1,1);
- RaceEntryCar__update(0); func_004A53F8(); func_004A7454(); func_003AF4F8(m->tex,0,0,fw,fh,0,0); func_004A2980(0xffffff);
+ pglMatrixMode(1); func_004A53F8(); func_004A7454(); func_004A5A90(0,fw,fh,0,-1,1);
+ pglMatrixMode(0); func_004A53F8(); func_004A7454(); func_003AF4F8(m->tex,0,0,fw,fh,0,0); func_004A2980(0xffffff);
  float base,end1,end2;
  
  if((m->flags&1)==0) {base=0;end1=m->b*60;end2=m->a*60;} else {base=180;end1=180-m->b*60;end2=180-m->a*60;}
@@ -69,5 +69,5 @@ extern "C" void RaceMTRMeter__render_buffer(Meter *m,Buffer *buf) {
  if(m->mode1==2||m->mode2==2) Oscillator__setCount(osc,1,0);
  func_004AA168(RaceDisplayUtil__getScaledColor(0x800099ff,values[m->mode1],1)); func_003AF2F0(m->asmtex,0,fh,0,1,0,0);
  func_004AA168(RaceDisplayUtil__getScaledColor(0x800000c8,values[m->mode2],1)); func_003AF2F0(m->tcs,0,0,0,0,0,0);
- func_004AB040(4); func_004A5400(); RaceEntryCar__update(1); func_004A5400(); RaceEntryCar__update(0); func_004A5688();
+ func_004AB040(4); func_004A5400(); pglMatrixMode(1); func_004A5400(); pglMatrixMode(0); func_004A5688();
 }

@@ -4,7 +4,7 @@
  * +0x80) + 0x60 with 1.0 through func_00397DA0, reads a 16-float matrix with func_004A7550, multiplies element 14
  * by 100 (element 14 of a 4x4 matrix is the z translation in column-major order, inferred) and writes the matrix
  * back with func_004A74B4 before the model set is rendered with ModelSet2__render. The calls to
- * RaceEntryCar__update with 1 and 0 around it are symbol-table names for helpers whose real purpose is unknown,
+ * pglMatrixMode with 1 and 0 around it are symbol-table names for helpers whose real purpose is unknown,
  * and so are func_004A53F8 / func_004A5400 / func_004A5688, which look like a matching begin and end set (inferred
  * from their order). */
 #include "types.h"
@@ -14,7 +14,7 @@ extern "C" void ModelSet2__render(s32 a0, s32 a1);
 extern "C" void func_004A2980(s32 a0);
 extern "C" void func_004A3078(s32 a0);
 extern "C" void func_004A3230(s32 a0);
-extern "C" void RaceEntryCar__update(s32 a0);
+extern "C" void pglMatrixMode(s32 a0);
 extern "C" void func_004A53F8(void);
 extern "C" void func_004A5400(void);
 extern "C" void pglPushAttrib(s32 a0);
@@ -31,16 +31,16 @@ extern "C" void func_00396D40(char *panel) {
         func_004A3230(3);
         func_004A2980(-1);
         func_00397DA0(*(char **)(panel + 0x80) + 0x60, 1.0f);
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A53F8();
         func_004A7550(matrix);
         matrix[14] = matrix[14] * 100.0f;
         func_004A74B4(matrix);
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         ModelSet2__render(*(s32 *)(panel + 0x58), 0);
-        RaceEntryCar__update(1);
+        pglMatrixMode(1);
         func_004A5400();
-        RaceEntryCar__update(0);
+        pglMatrixMode(0);
         func_004A5688();
     }
 }

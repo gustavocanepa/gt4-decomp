@@ -7,7 +7,7 @@ extern "C" void func_00105728(Tex *);
 extern "C" int pgluTriangleStrip3fv(int,float*,float*,int,int,int);
 extern "C" void func_004A29A8(int);
 extern "C" void func_004A4550(int,int);
-extern "C" void RaceEntryCar__update(int);
+extern "C" void pglMatrixMode(int);
 extern "C" void func_004A5A90(float,float,float,float,float,float);
 extern "C" float *pglAllocatePacket(int);
 extern "C" void func_004A7454();
@@ -20,10 +20,10 @@ static inline u32 pow2(u32 n) { int r; n--; __asm__("plzcw %0, %1":"=r"(r):"r"(n
 static inline float ratio(u32 n) { float v=(float)n; return v/(float)pow2(n); }
 extern "C" void func_003C5AB8(void *, Tex *t, int mode) {
  int flag=D_00622F4C->flag;
- RaceEntryCar__update(1); func_004A7454();
+ pglMatrixMode(1); func_004A7454();
  float width=410.0f;
  func_004A5A90(0.0f,640.0f,480.0f,0.0f,-1.0f,1.0f);
- RaceEntryCar__update(0); func_004A7454();
+ pglMatrixMode(0); func_004A7454();
  float height=308.0f;
  if(mode) { if(flag) { func_004A7844(289.5f,20.0f,0.0f); func_004A7890(0.75f,1.0f,1.0f); } else {func_004A7844(328.0f,20.0f,0.0f);} func_004A79D8(90.0f); }
  else { if(flag) {func_004A7844(72.48f,20.0f,0.0f);func_004A7890(0.75f,1.0f,1.0f);} else {func_004A7844(20.0f,20.0f,0.0f);} }
