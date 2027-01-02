@@ -2,8 +2,8 @@
 int func_005B72A8(void);
 void func_005B72F8(void);
 void func_005B7B98(unsigned int);
-int func_005B8400(void);
-void func_005B7F08(int);
+unsigned long func_005B8400(void);
+void func_005B7F08(unsigned long);
 
 int func_005B7DF8(void)
 {

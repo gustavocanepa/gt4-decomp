@@ -2,7 +2,7 @@
 #include "types.h"
 struct Obj { char pad[0x40]; char buf[0x40]; };
 extern "C" void func_005A6AB0(void *, const void *, s32);
-extern "C" void func_005A6900(void *, const void *, s32);
+extern "C" char *func_005A6900(char *, const char *, unsigned int);
 
 extern char D_0068BB20[];
 extern char D_006A6288[];

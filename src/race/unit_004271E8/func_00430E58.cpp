@@ -3,7 +3,7 @@ extern char D_0068BB20[],D_006A5510[];
 
 extern "C" int func_00430F40(int,SpecDbKey);
 extern "C" char *func_005A6AB0(char *,const char *,int);
-extern "C" char *func_005A6900(char *,const char *,int);
+extern "C" char *func_005A6900(char *, const char *, unsigned int);
 extern "C" int func_00430E58(int self,char *name){
  char buf[64];
  SpecDbKey n=func_00447C50(name);

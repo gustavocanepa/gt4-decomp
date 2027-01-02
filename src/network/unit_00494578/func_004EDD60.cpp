@@ -14,7 +14,7 @@ extern "C" int func_0057F238(const char*,const char*) throw();
 extern "C" int func_0057F260(const char*) throw();
 extern "C" int func_005A2F88(const char*) throw();
 extern "C" void *func_005A48D8(void*,int,unsigned);
-extern "C" void func_005A6900(char*,const char*,unsigned);
+extern "C" char *func_005A6900(char *, const char *, unsigned int);
 extern "C" void func_005A6AB0(char*,const char*,unsigned) throw();
 extern "C" void func_004EDD60(Obj *o,int id,const char *name,const char *a,const char *b) {
  char buf[256]; struct { int f[10]; } flags; char result[16];

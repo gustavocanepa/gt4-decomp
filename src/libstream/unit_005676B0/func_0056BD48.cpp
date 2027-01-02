@@ -4,17 +4,17 @@ struct Coeff { char pad[0x30]; short a,b,c; };
 struct Audio {
     char pad0[8]; int n8, nC; char pad10[8]; int n18, n1C;
     char pad20[4]; int n24; char pad28[4]; int *p2C;
-    char pad30[4]; int *p34; void *p38, *p3C, *p40, *p44;
+    char pad30[4]; int *p34; int *p38, *p3C, *p40, *p44;
     int *p48; char pad4C[12]; short *p58; int *p5C;
     char pad60[8]; Coeff **p68; int n6C;
 };
 extern "C" void func_0056BA50(void *,void *,void *,int) throw();
 extern "C" void func_0056DD70(short,short *,short *,int);
-extern "C" void func_0056DF58(int *,short *,short *,int *,int,int,int *);
-extern "C" void func_0056E170(int *,short *,int *,int,int,int *);
-extern "C" void func_0056E2C0(int *,void *,void *,int,int,void *,int);
+extern "C" void func_0056DF58(const int *,const short *,const short *,int *,int,int,int *);
+extern "C" void func_0056E170(const int *,const short *,int *,int,int,int *);
+extern "C" void func_0056E2C0(const int *,const short *,int *,int,int,int *,int);
 extern "C" void *func_005A48D8(void *,int,unsigned int);
-extern char D_006CAE80[], D_006CAF00[];
+extern const short D_006CAE80[], D_006CAF00[];
 extern "C" void func_0056BD48(Audio *h, void *out, int flag, int scratch) {
     int old = 0;
     if (flag) { old = h->n6C; h->n6C = 1; }

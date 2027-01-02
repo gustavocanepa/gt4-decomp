@@ -2,7 +2,7 @@ extern "C" int func_0053B5E0(const char *, const char *, int) throw();
 extern "C" int func_0053BB70(char *, int, void *) throw();
 extern "C" unsigned func_0057F260(const char *) throw();
 extern "C" void func_005A6AB0(void *, const void *, int);
-extern "C" void func_005A6900(void *, const void *, int);
+extern "C" char *func_005A6900(char *, const char *, unsigned int);
 extern char D_006C3C48[];
 extern "C" int func_0053BC28(char *self, int kind, char *out) {
     char *path = self + 0x1104;

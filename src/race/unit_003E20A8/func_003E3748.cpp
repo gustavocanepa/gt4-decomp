@@ -4,7 +4,8 @@
 #include "types.h"
 
 extern "C" void func_003E3218(void *a0);
-extern "C" void func_003E3840(void *a0, s32 a1, void *a2);
+/* Returns 0 when the point is already separating, otherwise 1. */
+extern "C" int func_003E3840(void *body, int k, const void *normal);
 
 extern "C" void func_003E3748(char *body, char *points, s32 pointCount) {
     char *point = points;
